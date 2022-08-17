@@ -1,23 +1,17 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: enable native-comp
-Date: Wed, 17 Aug 2022 13:13:20 +0000
-Message-ID: <176780.rc947914416@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 13:15:26 +0000
+Message-ID: <176780.c1217996210@nixpkgs.nixlore.dev>
 In-Reply-To: <176780@nixpkgs.nixlore.dev>
 References: <176780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176780#discussion_r947914416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176780#issuecomment-1217996210
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/site-start.el b/pkgs/applications/editors/emacs/site-start.el
-> @@ -53,6 +53,9 @@ least specific (the system profile)"
->                          (nix--profile-paths))
->                  native-comp-eln-load-path)))
->  
-> +;;; Disable asynchronously deferred native-comp by default
-> +(setq native-comp-deferred-compilation nil)
+Also, I've had problems building emacs packages on aarch64 in the past, package builds would crash. Let's run a couple packages through ofborg to make sure this is fixed, and if not only enable it on x86 by default.
 
-Why do we want this? Wouldn't it have performance benefits to leave this enabled?
+@ofborg build emacsPackagesNg.magit emacsPackagesNg.counsel emacsPackagesNg.vterm
