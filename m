@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
-Date: Wed, 17 Aug 2022 13:47:25 +0000
-Message-ID: <186834.c1218034332@nixpkgs.nixlore.dev>
-In-Reply-To: <186834@nixpkgs.nixlore.dev>
-References: <186834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81.packages.composer: 2.3.10 -> 2.4.0
+Date: Wed, 17 Aug 2022 13:55:47 +0000
+Message-ID: <187018.c1218044953@nixpkgs.nixlore.dev>
+In-Reply-To: <187018@nixpkgs.nixlore.dev>
+References: <187018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1218034332
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187018#issuecomment-1218044953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash commits.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1103
