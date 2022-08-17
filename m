@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coq-record-update:_0.3.0_=E2=86=92_?= =?utf-8?q?0.3.1?=
-Date: Wed, 17 Aug 2022 19:28:06 +0000
-Message-ID: <186280.c1218407282@nixpkgs.nixlore.dev>
-In-Reply-To: <186280@nixpkgs.nixlore.dev>
-References: <186280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dexed: init at unstable-2022-07-09
+Date: Wed, 17 Aug 2022 20:31:38 +0000
+Message-ID: <186137.c1218462407@nixpkgs.nixlore.dev>
+In-Reply-To: <186137@nixpkgs.nixlore.dev>
+References: <186137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186280#issuecomment-1218407282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186137#issuecomment-1218462407
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/582
+Should be done now. Note that this application is technically already packaged as part of `distrho` which I noticed after starting this, but this is the upstream version and is packaged for more platforms.
