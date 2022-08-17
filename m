@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] gst_all_1: 1.20.1 -> 1.20.3, fix CVE-2022-(192[0-5]|2122)
-Date: Wed, 17 Aug 2022 09:13:44 +0000
-Message-ID: <186080.c1217727112@nixpkgs.nixlore.dev>
-In-Reply-To: <186080@nixpkgs.nixlore.dev>
-References: <186080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/spice-webdavd: init
+Date: Wed, 17 Aug 2022 10:36:29 +0000
+Message-ID: <186536.c1217837149@nixpkgs.nixlore.dev>
+In-Reply-To: <186536@nixpkgs.nixlore.dev>
+References: <186536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186080#issuecomment-1217727112
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186536#issuecomment-1217837149
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat
+Hey! Sharing that new directory worked just fine the first try (:
+
+And, yes.. Random files sneak into it and I have a hex `1b` (invalid unicode) file, another with spaces, and yet another with Hebrew.. The builtin `ls` and `exa` seem to also disagree about how to display those. (^:
+
+(Also, removing the invalid unicode file makes remote-viewer crash instead. Delightful!)
