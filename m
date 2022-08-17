@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.38.2 -> 1.39.1
-Date: Wed, 17 Aug 2022 12:35:01 +0000
-Message-ID: <182409.merged.1660739701@nixpkgs.nixlore.dev>
-In-Reply-To: <182409@nixpkgs.nixlore.dev>
-References: <182409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander: 2.37.3 -> 3.5.0
+Date: Wed, 17 Aug 2022 13:07:45 +0000
+Message-ID: <182079.c1217987780@nixpkgs.nixlore.dev>
+In-Reply-To: <182079@nixpkgs.nixlore.dev>
+References: <182079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182409
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182079#issuecomment-1217987780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97bcc3a2e01a78539f16fc0e07fa1603937f7e5a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/581
