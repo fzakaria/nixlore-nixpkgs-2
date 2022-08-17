@@ -1,29 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_blackfire:_2.8.1_=E2=86=92_2.10.0?=
-Date: Wed, 17 Aug 2022 14:37:18 +0000
-Message-ID: <186922.rc948026179@nixpkgs.nixlore.dev>
-In-Reply-To: <186922.rc946765604@nixpkgs.nixlore.dev>
-References: <186922@nixpkgs.nixlore.dev> <186922.rc946765604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mavproxy: add lxml dependency
+Date: Wed, 17 Aug 2022 14:40:56 +0000
+Message-ID: <186868.c1218103887@nixpkgs.nixlore.dev>
+In-Reply-To: <186868@nixpkgs.nixlore.dev>
+References: <186868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186922#discussion_r948026179
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186868#issuecomment-1218103887
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
-> @@ -8,37 +8,11 @@
-> [...]
-> -in
->  stdenv.mkDerivation rec {
->    pname = "blackfire";
-> -  inherit version;
-> +  version = "2.10.0";
->  
-> -  src = sources.${stdenv.hostPlatform.system};
-> +  src = passthru.sources.${stdenv.hostPlatform.system};
+There is no upstream issue, probably because few people actually run `mp_tile.py` directly. Normally it is imported as a library, which unfortunately doesn't work either because of the shell script wrapper. This latter issue is not specific to mavproxy, see: https://github.com/NixOS/nixpkgs/issues/72345
 
-> but sometimes you want to evaluate (not build) the package on other platforms eg maintainer scripts or nixpkgs-review and that shouldn't fail.
-
-Well, it will fail either way. The question is whether the default error is sufficient or if we need a more specific one.
+IMO neither of these issues should block a routine update. I created a PR to fix the default tile service (https://github.com/ArduPilot/MAVProxy/pull/1100), but I don't we need to backport it, especially given the frequency of mavproxy releases.
