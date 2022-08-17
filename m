@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcw-gmt: 2.1.0 -> 2.1.1
-Date: Tue, 16 Aug 2022 15:18:24 +0000
-Message-ID: <174538.merged.1660663104@nixpkgs.nixlore.dev>
-In-Reply-To: <174538@nixpkgs.nixlore.dev>
-References: <174538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.6 -> 4.6.1
+Date: Wed, 17 Aug 2022 14:50:42 +0000
+Message-ID: <174377.c1218116226@nixpkgs.nixlore.dev>
+In-Reply-To: <174377@nixpkgs.nixlore.dev>
+References: <174377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174538
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174377#issuecomment-1218116226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71bcefa910e20c6f51c78f69fe257f621099d68e.
+Successfully created backport PR #187129 for `release-22.05`.
