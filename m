@@ -1,37 +1,19 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xpadneo: don't disable ertm on kernel 5.12 or later
-Date: Wed, 17 Aug 2022 14:54:29 +0000
-Message-ID: <187131.patch.0ef3e08870d4@nixpkgs.nixlore.dev>
-In-Reply-To: <187131@nixpkgs.nixlore.dev>
-References: <187131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] vkBasalt: 0.3.2.5 -> 0.3.2.6
+Date: Wed, 17 Aug 2022 14:54:31 +0000
+Message-ID: <187128.c1218121713@nixpkgs.nixlore.dev>
+In-Reply-To: <187128@nixpkgs.nixlore.dev>
+References: <187128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187131/commits/0ef3e08870d4751a24d1d15bed68f99148c90145
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187128#issuecomment-1218121713
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [v0.9.2 changelog](https://github.com/atar-axis/xpadneo/releases/tag/v0.9.2)
-mentions that ERTM should no longer be unconditionally disabled on
-kernels later than 5.12.
+Result of `nixpkgs-review pr 187128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit bda6036d2e7d6f9bd475727f861b3bede3c342ae)
----
- nixos/modules/hardware/xpadneo.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/nixos/modules/hardware/xpadneo.nix b/nixos/modules/hardware/xpadneo.nix
-index dbc4ba212560..092f36729b31 100644
---- a/nixos/modules/hardware/xpadneo.nix
-+++ b/nixos/modules/hardware/xpadneo.nix
-@@ -15,7 +15,8 @@ in
-       # https://wiki.archlinux.org/index.php/Gamepad#Connect_Xbox_Wireless_Controller_with_Bluetooth
-       extraModprobeConfig =
-         mkIf
--          config.hardware.bluetooth.enable
-+          (config.hardware.bluetooth.enable &&
-+           (lib.versionOlder config.boot.kernelPackages.kernel.version "5.12"))
-           "options bluetooth disable_ertm=1";
- 
-       extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
+- vkBasalt
