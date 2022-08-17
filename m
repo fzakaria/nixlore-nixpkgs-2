@@ -1,15 +1,27 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] outline: init at 0.65.2
-Date: Wed, 17 Aug 2022 09:25:50 +0000
-Message-ID: <161805.c1217750300@nixpkgs.nixlore.dev>
-In-Reply-To: <161805@nixpkgs.nixlore.dev>
-References: <161805@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 12:22:10 +0000
+Message-ID: <161805.rc947862057@nixpkgs.nixlore.dev>
+In-Reply-To: <161805.rc946753704@nixpkgs.nixlore.dev>
+References: <161805@nixpkgs.nixlore.dev> <161805.rc946753704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#issuecomment-1217750300
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805#discussion_r947862057
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, would have asked anyhow ;)
+> diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  # the only occurrence:
+> +  # https://github.com/outline/outline/search?l=TypeScript&q=yarn
+> +  patches = [ ./sequelize-command.patch ];
+> +
+> +  yarnOfflineCache = yarn2nix-moretea.importOfflineCache ./yarn.nix;
+> +
+> +  configurePhase = ''
+> +    export HOME=$PWD/yarn_home
+
+We don't want to pollute $PWD incase we copy something from there.
