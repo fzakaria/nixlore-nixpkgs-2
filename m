@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
-Date: Wed, 17 Aug 2022 11:31:33 +0000
-Message-ID: <184562.rc947816013@nixpkgs.nixlore.dev>
-In-Reply-To: <184562.patch.52edc85c1f45@nixpkgs.nixlore.dev>
-References: <184562@nixpkgs.nixlore.dev> <184562.patch.52edc85c1f45@nixpkgs.nixlore.dev>
+Date: Wed, 17 Aug 2022 11:49:18 +0000
+Message-ID: <184562.rc947831217@nixpkgs.nixlore.dev>
+In-Reply-To: <184562.rc939106197@nixpkgs.nixlore.dev>
+References: <184562@nixpkgs.nixlore.dev> <184562.rc939106197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r947816013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r947831217
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13498,6 +13498,15 @@
->      githubId = 619015;
->      name = "Svintsov Dmitry";
->    };
-> +  urandom = {
+> diff --git a/pkgs/development/tools/gotags/default.nix b/pkgs/development/tools/gotags/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    repo = pname;
+> +    rev = "4c0c4330071a994fbdfdff68f412d768fbcca313";
+> +    sha256 = "sha256-cHTgt+zW6S6NDWBE6NxSXNPdn84CLD8WmqBe+uXN8sA=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "ctags-compatible tag generator for Go";
+> +    homepage = "https://${goPackagePath}";
 
-```suggestion
-  arnottcr = {
-```
-Can you please use a name that is somehow related to your existing profile to make it easier to request review from or ping you?
+sorry, looks like it is just the repo; I am mostly mirroring the old derivation, and linking to pkg.go.dev seems like bad form.
