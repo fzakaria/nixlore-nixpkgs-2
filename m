@@ -1,31 +1,50 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "jhackenberg" <jhackenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] fixup! remove extra space
-Date: Wed, 17 Aug 2022 22:05:46 +0000
-Message-ID: <187178.patch.0e5f2dacc36a@nixpkgs.nixlore.dev>
-In-Reply-To: <187178@nixpkgs.nixlore.dev>
-References: <187178@nixpkgs.nixlore.dev>
+Subject: Snipe-IT: barcode generation fails due to missing directory
+Date: Wed, 17 Aug 2022 22:08:56 +0000
+Message-ID: <187179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178/commits/0e5f2dacc36a34572bebb61b3a01abdfe474437f
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187179
+X-GitHub-Login: jhackenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Snipe-IT needs the directory public/uploads/barcodes/ in order to generate barcodes and QR codes for asset labels. This directory should be created during installation, but isn't. Creating this directory manually fixes the problem.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6fc839254760..40cd8e857c16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3987,7 +3987,7 @@ with pkgs;
-   hebcal = callPackage ../tools/misc/hebcal {};
- 
-   hebbot = callPackage ../servers/matrix-hebbot {
--     inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-   hexio = callPackage ../development/tools/hexio { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Setup a Snipe-IT instance.
+2. Add an asset.
+3. Generate an asset label.
+
+### Expected behavior
+The directory (public/uploads/barcodes/) should exist and have the same content as in the Snipe-IT GitHub repository.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@yayayayaka
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.88, NixOS, 22.05 (Quokka), 22.05.2473.cfabaa15e98`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05-small"`
+ - channels(helmholtzschule): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187179
