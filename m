@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "iagocq" <iagocq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbdplus: 0.1.2 -> 0.2.0
-Date: Thu, 18 Aug 2022 22:02:58 +0000
-Message-ID: <182921.merged.1660860178@nixpkgs.nixlore.dev>
-In-Reply-To: <182921@nixpkgs.nixlore.dev>
-References: <182921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio.pkgs.gsm: 2016-08-25 -> 2021-05-05
+Date: Thu, 18 Aug 2022 23:52:10 +0000
+Message-ID: <182749.c1220087783@nixpkgs.nixlore.dev>
+In-Reply-To: <182749@nixpkgs.nixlore.dev>
+References: <182749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182921
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182749#issuecomment-1220087783
+X-GitHub-Login: iagocq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d021ef3739e3e541a3a3def7ef17fced7869b308.
+@billewanick you can build and test it with `nix build --impure --expr 'let gr = (import ./. {}).pkgs.gnuradio3_8; in gr.override { extraPackages = [ gr.pkgs.gsm ]; }'`. It's a bit weird but should work then. Btw you need to cd to the update-gr-gsm nixpkgs or change the import to point to it.
