@@ -1,32 +1,25 @@
-From: "Winter" <winter@winter.cafe>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dendrite: disable tests
-Date: Thu, 18 Aug 2022 02:41:13 +0000
-Message-ID: <187208.patch.d32ceba03a93@nixpkgs.nixlore.dev>
-In-Reply-To: <187208@nixpkgs.nixlore.dev>
-References: <187208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_[Backport_release-22.05]_zynaddsubfx:_3.0.5_?= =?utf-8?q?=E2=86=92_3.0.6?=
+Date: Thu, 18 Aug 2022 02:44:55 +0000
+Message-ID: <187206.c1218952917@nixpkgs.nixlore.dev>
+In-Reply-To: <187206@nixpkgs.nixlore.dev>
+References: <187206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187208/commits/d32ceba03a938e1730da1abca25c9c971abc19ac
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187206#issuecomment-1218952917
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dendrite/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 187206` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 29ddaa0ce956..889b8bd83d12 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -14,6 +14,9 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-tgVImIfn1lPTYGXczoAxVta3L+VR0v13KowLIYQ7bwY=";
- 
-+  # some tests are racy, re-enable once upstream has fixed them
-+  doCheck = false;
-+
-   checkInputs = [
-     postgresqlTestHook
-     postgresql
+  1 package marked as broken and skipped:
+
+- zyn-fusion
+
+  3 packages built:
+
+- zynaddsubfx
+- zynaddsubfx-fltk
+- zynaddsubfx-ntk
