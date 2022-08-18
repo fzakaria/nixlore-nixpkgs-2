@@ -1,15 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.4.0 -> 3.4.1
-Date: Thu, 18 Aug 2022 21:21:18 +0000
-Message-ID: <187275.merged.1660857678@nixpkgs.nixlore.dev>
-In-Reply-To: <187275@nixpkgs.nixlore.dev>
-References: <187275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: unstable-2021-05-04 -> unstable-2022-03-19
+Date: Thu, 18 Aug 2022 21:22:57 +0000
+Message-ID: <187322.c1219978305@nixpkgs.nixlore.dev>
+In-Reply-To: <187322@nixpkgs.nixlore.dev>
+References: <187322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187322#issuecomment-1219978305
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3311e7d1355f6b28ba82e0f2e5b2f1d2bd3f3c7b.
+Result of `nixpkgs-review pr 187322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_18.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_18_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_19.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_4_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_latest_libre.rtl8188eus-aircrack
+- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
+- linuxKernel.packages.linux_testing_bcachefs.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack
+- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
+
+  13 packages built:
+
+- linuxKernel.packages.linux_4_14.rtl8188eus-aircrack
+- linuxKernel.packages.linux_4_14_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_4_19.rtl8188eus-aircrack
+- linuxKernel.packages.linux_4_19_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_4_9.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_10.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_10_hardened.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_15.rtl8188eus-aircrack
+- linuxKernel.packages.linux_hardened.rtl8188eus-aircrack (linuxKernel.packages.linux_5_15_hardened.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_5_4.rtl8188eus-aircrack
+- linuxKernel.packages.linux_libre.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod_tt.rtl8188eus-aircrack
