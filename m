@@ -1,42 +1,90 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.grpclib: init at 0.4.3
-Date: Thu, 18 Aug 2022 00:04:27 +0000
-Message-ID: <187193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.grpclib: init at 0.4.3
+Date: Thu, 18 Aug 2022 00:04:28 +0000
+Message-ID: <187193.patch.5da692923a49@nixpkgs.nixlore.dev>
+In-Reply-To: <187193@nixpkgs.nixlore.dev>
+References: <187193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187193/commits/5da692923a49e26cdf2b3c304a1a8349e494af07
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-grpclib is a Pure-Python gRPC implementation for asyncio
-https://github.com/vmagamedov/grpclib
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187193
-base-commit: 3e43b5e4bc1d80da0a39bf0155357d9bd4495cae
+ .../python-modules/grpclib/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/grpclib/default.nix
+
+diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
+new file mode 100644
+index 000000000000..1eb93ece6d6c
+--- /dev/null
++++ b/pkgs/development/python-modules/grpclib/default.nix
+@@ -0,0 +1,51 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, pythonOlder
++, h2
++, multidict
++, pytestCheckHook
++, pytest-asyncio
++, async-timeout
++, faker
++, googleapis-common-protos
++, certifi
++}:
++let
++  pname = "grpclib";
++  version = "0.4.3";
++in
++buildPythonPackage {
++  inherit pname version;
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "vmagamedov";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-zjctvsuX5yJl1EXIAaiukWGYJbdgU7OZllgOYAmp1b4=";
++  };
++
++  propagatedBuildInputs = [
++    h2
++    multidict
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    async-timeout
++    faker
++    googleapis-common-protos
++    certifi
++  ];
++
++  pythonImportsCheck = [ "grpclib" ];
++
++  meta = with lib; {
++    description = "Pure-Python gRPC implementation for asyncio";
++    homepage = "https://github.com/vmagamedov/grpclib";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ nikstur ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 37e657c5f325..7ec33a246c53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3944,6 +3944,8 @@ in {
+ 
+   grpcio-tools = callPackage ../development/python-modules/grpcio-tools { };
+ 
++  grpclib = callPackage ../development/python-modules/grpclib { };
++
+   gruut = callPackage ../development/python-modules/gruut { };
+ 
+   gruut-ipa = callPackage ../development/python-modules/gruut-ipa {
