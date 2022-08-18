@@ -1,19 +1,27 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NSS patch 'nss-3.15.4-pem-support-20140109.patch.xz' URL is a 404
-Date: Thu, 18 Aug 2022 17:19:18 +0000
-Message-ID: <187314.c1219741533@nixpkgs.nixlore.dev>
-In-Reply-To: <187314@nixpkgs.nixlore.dev>
-References: <187314@nixpkgs.nixlore.dev>
+Subject: Re: Gnome-shell/rt-scheduler: Failed to set RT scheduler: Operation not permitted
+Date: Thu, 18 Aug 2022 17:20:07 +0000
+Message-ID: <187296.c1219742244@nixpkgs.nixlore.dev>
+In-Reply-To: <187296@nixpkgs.nixlore.dev>
+References: <187296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187314#issuecomment-1219741533
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187296#issuecomment-1219742244
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a quick fix, a copy of it is still available in:
+> Try recording the D-Bus traffic with Bustle and seeing where the “Operation not permitted” comes from.
 
-https://web.archive.org/web/20210305023555/http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz
+It's my first time trying, I ran `bustle-pcap -y sys.log` from a root TTY while my session was closed and then logged in.
+Here's the result: https://paulg.fr/sys.log
+Looks like the error is in there, but I don't know what to look for exactly.
 
-I guess we could just add it as a file to the folder and not reference the URL anymore
+> The ibus-daemon error is unrelated and not an issue since IBus is launched by `org.freedesktop.IBus.session.GNOME.service` systemd service (though there are some issues on 22.05 that were resolved by #176881).
+
+Ok!
+
+> By the way, WORLDofPEACE is no [longer with the project](https://discourse.nixos.org/t/walking-away-from-the-project/12320).
+
+Oh ok, thanks for the link, I read the post..
