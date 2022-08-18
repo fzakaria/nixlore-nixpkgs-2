@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hostapd-mana: init at 2.6.5
-Date: Thu, 18 Aug 2022 21:05:23 +0000
-Message-ID: <186986.rc949601394@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 21:09:55 +0000
+Message-ID: <186986.rc949604528@nixpkgs.nixlore.dev>
 In-Reply-To: <186986.rc949363333@nixpkgs.nixlore.dev>
 References: <186986@nixpkgs.nixlore.dev> <186986.rc949363333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186986#discussion_r949601394
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186986#discussion_r949604528
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace Makefile --replace /usr/local $out
 > +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config --cflags libnl-3.0)"
 
-``lib.versions.major libnl.version`` would return 3.
+perfect!
