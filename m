@@ -1,31 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Thu, 18 Aug 2022 18:36:30 +0000
-Message-ID: <186975.rc949473721@nixpkgs.nixlore.dev>
-In-Reply-To: <186975.rc948961568@nixpkgs.nixlore.dev>
-References: <186975@nixpkgs.nixlore.dev> <186975.rc948961568@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 18:38:20 +0000
+Message-ID: <186975.rc949476241@nixpkgs.nixlore.dev>
+In-Reply-To: <186975.patch.062e9089d883@nixpkgs.nixlore.dev>
+References: <186975@nixpkgs.nixlore.dev> <186975.patch.062e9089d883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r949473721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r949476241
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-> @@ -123,6 +123,14 @@ rec {
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -110,8 +117,17 @@ rec {
 > [...]
-> +  # Same example again, but this time specify an os, an arch and a cpu variant
-> +  busyboxFromDockerHub = pkgsCross.armv7l-hf-multiplatform.pullImage {
-> +    imageName = "docker.io/library/busybox";
-> +    imageDigest = "sha256:ef320ff10026a50cf5f0213d35537ce0041ac1d96e9b7800bafd8bc9eff6c693";
-> +    sha256 = "sha256-9T6tP/xnZwaTH+qkbkVuXhCk+qZGE3WBY8T+Ug4qCmc=";
-> +    finalImageName = "docker.io/library/busybox";
-> +    finalImageTag = "stable-uclibc";
-> +  }
+> +    , os ? null
+> +    , arch ? null
+> +    , variant ? null
+>      }:
+>  
+> +    assert os != null -> throw "`os` parameter is no longer needed by `pullImage` function";
+> +    assert arch != null -> throw "`arch` parameter is no longer needed by `pullImage` function";
+> +    assert variant != null -> throw "`variant` parameter is no longer needed by `pullImage` function";
 
-I'm sorry too. I shouldn't have assumed anything about you or your work.
-
->  I don't have a compatible remote builder
-
-Maybe [`nix-community`](https://matrix.to/#/#nix-community:nixos.org) can help, or if you happen to have a different combination, you could change it temporarily to use two `system` values that you can build with a remote builder.
+Would be nice to add some instructions for doing a "cross fetch" so to speak.
