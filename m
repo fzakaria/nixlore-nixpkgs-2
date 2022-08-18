@@ -1,27 +1,17 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.trim-nvim: init at 2022-06-16
-Date: Thu, 18 Aug 2022 14:58:44 +0000
-Message-ID: <187295.c1219600246@nixpkgs.nixlore.dev>
-In-Reply-To: <187295@nixpkgs.nixlore.dev>
-References: <187295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 2.05 -> 2.06
+Date: Thu, 18 Aug 2022 14:59:06 +0000
+Message-ID: <187229.r1077523164@nixpkgs.nixlore.dev>
+In-Reply-To: <187229@nixpkgs.nixlore.dev>
+References: <187229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187295#issuecomment-1219600246
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187229#pullrequestreview-1077523164
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187295` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- gnvim
-- nvimpager
-
-  4 packages built:
-
-- neovim
-- neovim-qt
-- spacevim
-- vimPlugins.trim-nvim
+Reviewed-by: smancill <smancill@users.noreply.github.com>
