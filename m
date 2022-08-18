@@ -1,48 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nss: drop multiple patches
-Date: Thu, 18 Aug 2022 22:34:39 +0000
-Message-ID: <187357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nss: Drop nss-pem patchset
+Date: Thu, 18 Aug 2022 22:34:40 +0000
+Message-ID: <187357.patch.7f01443ef1cf@nixpkgs.nixlore.dev>
+In-Reply-To: <187357@nixpkgs.nixlore.dev>
+References: <187357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187357/commits/7f01443ef1cf09be0dd772af0a58409a4a02ccb1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
+The patch url went 404 and other distros¹ have discarded it as well in
+favor of packaging nss-pem²
 
-Removed a bunch of patches that I don't believe serve a purpose any more.
-
-- nss-pem patchset went 404 and if people still want that functionality they/we should patch nss-pem
-- The ckpem patch was added for darwin compat, waiting for ofBorg to see if that is necessary
-- Quickly tested `pkgsCross.raspberryPi.nss` without the cross-compilation patch, built just fine
-  - but pkgsCross.armv7l-hf-multiplatform.nss fails without the patch, commit dropped.
-
-Based on master for easier testing, but will go into staging, once people are happy with it.
-
-Open question: What were the consumer of the nss-pem patch? Should we package nss-pem in this PR?
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://gitweb.gentoo.org/repo/gentoo.git/commit/dev-libs/nss?id=5eca3e02c87163b3c541cdee893830d201abfb86
+[2] https://github.com/kdudka/nss-pem
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187357
-base-commit: 784a588a1067d548b17b6065626489ebf8008d31
+ pkgs/development/libraries/nss/generic.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index febc2423388e..c0d07cd382c6 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -19,11 +19,6 @@
+ }:
+ 
+ let
+-  nssPEM = fetchurl {
+-    url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
+-    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+-  };
+-
+   underscoreVersion = lib.replaceStrings [ "." ] [ "_" ] version;
+ in
+ stdenv.mkDerivation rec {
+@@ -45,13 +40,6 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ nspr ];
+ 
+   prePatch = ''
+-    # strip the trailing whitespace from the patch line and the renamed CKO_NETSCAPE_ enum to CKO_NSS_
+-    xz -d < ${nssPEM} | sed \
+-       -e 's/-DIRS = builtins $/-DIRS = . builtins/g' \
+-       -e 's/CKO_NETSCAPE_/CKO_NSS_/g' \
+-       -e 's/CKT_NETSCAPE_/CKT_NSS_/g' \
+-       | patch -p1
+-
+     patchShebangs nss
+ 
+     for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
