@@ -1,47 +1,76 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/xdg/xdg-open: init
-Date: Thu, 18 Aug 2022 14:38:50 +0000
-Message-ID: <187293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdg-open-with-portal: init
+Date: Thu, 18 Aug 2022 14:38:51 +0000
+Message-ID: <187293.patch.41ef90f014dc@nixpkgs.nixlore.dev>
+In-Reply-To: <187293@nixpkgs.nixlore.dev>
+References: <187293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187293/commits/41ef90f014dc2c8f08fb91339278306d637357f3
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Potential fix for #160923 although is not currently enabled by default.
-
-MERGED ~~Until https://github.com/NixOS/nixpkgs/pull/181171 gets merged, this relies on enabling an overlay for all those packages to actually use the xdg-open implementation from the path.~~
-
-~~Many other packages rely on it implicitly without adding it in a wrapper so will work already without the overlay.~~
-
-Some other things like the steam FHS env also require the overlay currently. Could get them to pick it up from the PATH in a subsequent PR?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187293
-base-commit: 141475ad5a02f143af95cc8553c9599ebe6f2d97
+ .../X11/xdg-open-with-portal/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/X11/xdg-open-with-portal/default.nix
+
+diff --git a/pkgs/tools/X11/xdg-open-with-portal/default.nix b/pkgs/tools/X11/xdg-open-with-portal/default.nix
+new file mode 100644
+index 000000000000..df3517299378
+--- /dev/null
++++ b/pkgs/tools/X11/xdg-open-with-portal/default.nix
+@@ -0,0 +1,37 @@
++{ writeShellScriptBin
++, glib
++}:
++writeShellScriptBin "xdg-open" ''
++  # uncomment to get logs somewhere and tail -f it.
++  # exec > >(tee -i ~/dev/xdg-open-portal-log.txt)
++  # exec 2>&1
++
++  set -xeuo pipefail
++
++  targetFile=$1
++
++  # Some programs run xdg-open with no stderr available so || true is needed
++  >&2 echo "xdg-open workaround: using org.freedesktop.portal to open $targetFile" || true
++
++  if [ -e "$targetFile" ]; then
++    exec {targetFileReadFd}< "$targetFile"
++    ${glib}/bin/gdbus call --session \
++      --dest org.freedesktop.portal.Desktop \
++      --object-path /org/freedesktop/portal/desktop \
++      --method org.freedesktop.portal.OpenURI.OpenFile \
++      --timeout 5 \
++      "" "$targetFileReadFd" {}
++      exec {targetFileReadFd}>&- || true
++  else
++    if ! echo "$targetFile" | grep -q '://'; then
++      targetFile="https://$targetFile"
++    fi
++
++    ${glib}/bin/gdbus call --session \
++      --dest org.freedesktop.portal.Desktop \
++      --object-path /org/freedesktop/portal/desktop \
++      --method org.freedesktop.portal.OpenURI.OpenURI \
++      --timeout 5 \
++      "" "$targetFile" {}
++  fi
++''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f50864cf6b41..46f802fab253 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31713,6 +31713,8 @@ with pkgs;
+     w3m = buildPackages.w3m-batch;
+   };
+ 
++  xdg-open-with-portal = callPackage ../tools/X11/xdg-open-with-portal { };
++
+   xdgmenumaker = callPackage ../applications/misc/xdgmenumaker { };
+ 
+   xdotool = callPackage ../tools/X11/xdotool { };
