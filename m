@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gimp needs a more recent cairo or green fringe will appear on text
-Date: Thu, 18 Aug 2022 07:19:07 +0000
-Message-ID: <185385.closed.1660807147@nixpkgs.nixlore.dev>
-In-Reply-To: <185385@nixpkgs.nixlore.dev>
-References: <185385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udev: enable initrd-udevadm-cleanup-db.service in systemd stage 1
+Date: Thu, 18 Aug 2022 07:39:54 +0000
+Message-ID: <185116.c1219141779@nixpkgs.nixlore.dev>
+In-Reply-To: <185116@nixpkgs.nixlore.dev>
+References: <185116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185385
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185116#issuecomment-1219141779
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+LVM devices on cryptsetup utterly broken and udev not finding them iirc
