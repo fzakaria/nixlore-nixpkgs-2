@@ -1,15 +1,22 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa-lib and alsa-plugins: impurities by default
-Date: Thu, 18 Aug 2022 17:42:46 +0000
-Message-ID: <187308.c1219762550@nixpkgs.nixlore.dev>
-In-Reply-To: <187308@nixpkgs.nixlore.dev>
-References: <187308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.trim-nvim: init at 2022-06-16
+Date: Thu, 18 Aug 2022 17:44:30 +0000
+Message-ID: <187295.rc949428210@nixpkgs.nixlore.dev>
+In-Reply-To: <187295.patch.6b9070a24037@nixpkgs.nixlore.dev>
+References: <187295@nixpkgs.nixlore.dev> <187295.patch.6b9070a24037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187308#issuecomment-1219762550
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187295#discussion_r949428210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is a bug, because it's for "plugins".
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+> @@ -643,6 +643,7 @@ https://github.com/folke/tokyonight.nvim/,,
+>  https://github.com/markonm/traces.vim/,,
+>  https://github.com/tjdevries/train.nvim/,,
+>  https://github.com/tremor-rs/tremor-vim/,,
+> +https://github.com/cappyzawa/trim.nvim/,HEAD,
+
+Why do we need head here?
