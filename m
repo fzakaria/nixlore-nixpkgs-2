@@ -1,22 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: fix cross-compilation
-Date: Thu, 18 Aug 2022 00:23:23 +0000
-Message-ID: <182175.rc948547562@nixpkgs.nixlore.dev>
-In-Reply-To: <182175.rc925286961@nixpkgs.nixlore.dev>
-References: <182175@nixpkgs.nixlore.dev> <182175.rc925286961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
+Date: Thu, 18 Aug 2022 15:22:34 +0000
+Message-ID: <182360.c1219627288@nixpkgs.nixlore.dev>
+In-Reply-To: <182360@nixpkgs.nixlore.dev>
+References: <182360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182175#discussion_r948547562
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1219627288
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
-> @@ -81,6 +81,7 @@ stdenv.mkDerivation rec {
->      patchShebangs .
->      sed -e "s|systemd_dir = .*|systemd_dir = '$out/lib/systemd/system'|" -i SConscript
->      export TAR=noop
-> +    substituteInPlace SConscript --replace "env['CCVERSION']" "env['CC']"
+> [SuperSandro2000](https://github.com/SuperSandro2000) added the [2.status: merge conflict](https://github.com/NixOS/nixpkgs/labels/2.status%3A%20merge%20conflict) label [3 days ago](https://github.com/NixOS/nixpkgs/pull/182360#event-7189852229)
 
-I am sorry, I cannot figure out if the commit message was updated or not, as requested.
+Rebased onto current `nixos-unstable` ( 762b003329510ea855b4097a37511eb19c7077f0 ) and resolved the conflict (just had to rerun `md-to-db.sh`).  cups-pdf vm test still passes.
