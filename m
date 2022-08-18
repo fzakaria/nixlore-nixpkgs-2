@@ -1,30 +1,20 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: init 7.0
-Date: Thu, 18 Aug 2022 20:16:48 +0000
-Message-ID: <187133.c1219918011@nixpkgs.nixlore.dev>
-In-Reply-To: <187133@nixpkgs.nixlore.dev>
-References: <187133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bless: init at 0.2.4
+Date: Thu, 18 Aug 2022 20:19:13 +0000
+Message-ID: <187335.c1219920164@nixpkgs.nixlore.dev>
+In-Reply-To: <187335@nixpkgs.nixlore.dev>
+References: <187335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#issuecomment-1219918011
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187335#issuecomment-1219920164
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yeah, I found them, but decided not to include them. They are mostly used for cross AOT compilation I think - they arent included, when for example building a package for another RID. I therefore decided that they aren't needed and baloon the nix store too much.
-> 
-> The ones I was on the fence about were the following:
-> - `Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.*`
-> - `Microsoft.NETCore.App.Runtime.Mono.LLVM.*`
-> - `runtime.*.Microsoft.NETCore.ILAsm`
-> - `runtime.*.Microsoft.NETCore.ILDAsm`
-> - `runtime.*.runtime.native.System.IO.Ports`
-> 
-> Since they don't really have anything to do with cross compilation.
+Result of `nixpkgs-review pr 187335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I dont think AOT is used in any packages in nixpkgs, so I dont think they are needed. Same with mono packages.
+  2 packages built:
 
-Keep in mind that I only excluded them due to disk space concerns - if we prefer to be safer and dont worry about storage used, we  can include them. 
-
-We can also for example wait until their exclusion starts causing problems when updating. Maybe someone else can chime in here - @IvarWithoutBones ?
+- python310Packages.bless
+- python39Packages.bless
