@@ -1,44 +1,17 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 104.0.5112.81 -> 104.0.5112.102
-Date: Thu, 18 Aug 2022 06:27:50 +0000
-Message-ID: <187228.patch.d2a0defa04d4@nixpkgs.nixlore.dev>
-In-Reply-To: <187228@nixpkgs.nixlore.dev>
-References: <187228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nuget-to-nix: small fixes, ryujinx: 1.1.213 -> 1.1.223
+Date: Thu, 18 Aug 2022 06:32:24 +0000
+Message-ID: <187150.r1076765638@nixpkgs.nixlore.dev>
+In-Reply-To: <187150@nixpkgs.nixlore.dev>
+References: <187150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187228/commits/d2a0defa04d490db7c0cd0c72448ef5273b1093d
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187150#pullrequestreview-1076765638
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index cda4a3738812..2a617587775c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,8 +45,8 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "104.0.5112.81",
--    "sha256": "0x17jzzvn2aqx3ahqyi6ijyn70sn79kg648r0ks9m5gib1bbgf0y",
-+    "version": "104.0.5112.102",
-+    "sha256": "0sjpmfln6c96c2i83q8c2v1jfii8527951nbnyqi0g4wam5jqrfj",
-     "sha256bin64": null,
-     "deps": {
-       "gn": {
-@@ -56,8 +56,8 @@
-         "sha256": "1q06vsz9b4bb764wy1wy8n177z2pgpm97kq3rl1hmq185mz5fhra"
-       },
-       "ungoogled-patches": {
--        "rev": "104.0.5112.81-1",
--        "sha256": "0dvwh470h06x5a4p8kw22pi4lvch16knh90i2kh10y0wfggqz78w"
-+        "rev": "104.0.5112.102-1",
-+        "sha256": "06l6af4a6ywjn6x02dgb5ywk057p30rylrvr483iwvrj4jlhqvii"
-       }
-     }
-   }
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
