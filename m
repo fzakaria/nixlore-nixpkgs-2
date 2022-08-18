@@ -1,46 +1,75 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vdrPlugins: update plugins
-Date: Thu, 18 Aug 2022 20:50:12 +0000
-Message-ID: <187345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vdrPlugins.vaapidevice: Remove broken plugin
+Date: Thu, 18 Aug 2022 20:50:13 +0000
+Message-ID: <187345.patch.e99522ee4cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <187345@nixpkgs.nixlore.dev>
+References: <187345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187345/commits/e99522ee4cd44a75dabbf5529188431c2bcb9fe2
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Following VDR plugins are changed:
-
-- vaapidevice: Remove broken plugin
-- markad: unstable -> 2.0.4
-- softhddevice: init at 1.9.0
-- streamdev: init at 0.6.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The plugin is not compatible with ffmpeg.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187345
-base-commit: 56858c1715d24edc6ca2d02858dd6c3772c72e3f
+ pkgs/applications/video/vdr/plugins.nix | 41 ++-----------------------
+ 1 file changed, 2 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+index e8675263720c..eaf27ec78862 100644
+--- a/pkgs/applications/video/vdr/plugins.nix
++++ b/pkgs/applications/video/vdr/plugins.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchgit, vdr, alsa-lib, fetchFromGitHub
+-, libvdpau, libxcb, xcbutilwm, graphicsmagick, libav, pcre, xorgserver, ffmpeg
++{ lib, stdenv, fetchurl, fetchgit, vdr, fetchFromGitHub
++, graphicsmagick, libav, pcre, xorgserver, ffmpeg
+ , libiconv, boost, libgcrypt, perl, util-linux, groff, libva, xorg, ncurses
+ , callPackage
+ }: let
+@@ -47,43 +47,6 @@ in {
+ 
+   };
+ 
+-  vaapidevice = stdenv.mkDerivation {
+-    pname = "vdr-vaapidevice";
+-    version = "20190525";
+-
+-    buildInputs = [
+-      vdr libxcb xcbutilwm ffmpeg
+-      alsa-lib
+-      libvdpau # vdpau
+-      libva # va-api
+-    ] ++ (with xorg; [ libxcb libX11 ]);
+-
+-    makeFlags = [ "DESTDIR=$(out)" ];
+-
+-    postPatch = ''
+-      substituteInPlace vaapidev.c --replace /usr/bin/X ${xorgserver}/bin/X
+-      # https://github.com/rofafor/vdr-plugin-vaapidevice/issues/5
+-      substituteInPlace Makefile --replace libva libva-x11
+-    '';
+-
+-    src = fetchFromGitHub {
+-      owner = "pesintta";
+-      repo = "vdr-plugin-vaapidevice";
+-      sha256 = "1gwjp15kjki9x5742fhaqk3yc2bbma74yp2vpn6wk6kj46nbnwp6";
+-      rev = "d19657bae399e79df107e316ca40922d21393f80";
+-    };
+-
+-    meta = with lib; {
+-      homepage = "https://github.com/pesintta/vdr-plugin-vaapidevice";
+-      description = "VDR SoftHDDevice Plug-in (with VA-API VPP additions)";
+-      maintainers = [ maintainers.ck3d ];
+-      license = licenses.gpl2;
+-      platforms = [ "i686-linux" "x86_64-linux" ];
+-    };
+-
+-  };
+-
+-
+   markad = stdenv.mkDerivation rec {
+     pname = "vdr-markad";
+     version = "unstable-2017-03-13";
