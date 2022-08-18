@@ -1,41 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: add a few TODOs aroung libgcc_s.so hack
-Date: Thu, 18 Aug 2022 05:37:20 +0000
-Message-ID: <187225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: add a few TODOs aroung libgcc_s.so hack
+Date: Thu, 18 Aug 2022 05:37:21 +0000
+Message-ID: <187225.patch.198a940c6190@nixpkgs.nixlore.dev>
+In-Reply-To: <187225@nixpkgs.nixlore.dev>
+References: <187225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187225/commits/198a940c6190da94acdbe5c7f4ba2b8c6ee98748
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Make it clearer why the hack is still there.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187225
-base-commit: e3cbce4bf2966a7133f5f5f124409932aae6ab68
+ pkgs/development/libraries/glibc/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index ba782321559d..f941f7be769d 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -64,8 +64,12 @@ callPackage ./common.nix { inherit stdenv; } {
+     # store path than that determined when built (as a source for the
+     # bootstrap-tools tarball)
+     # Building from a proper gcc staying in the path where it was installed,
+-    # libgcc_s will not be at {gcc}/lib, and gcc's libgcc will be found without
++    # libgcc_s will now be at {gcc}/lib, and gcc's libgcc will be found without
+     # any special hack.
++    # TODO: remove this hack. Things that rely on this hack today:
++    # - dejagnu: during linux bootstrap tcl SIGSEGVs
++    # - clang-wrapper in cross-compilation
++    # Last attempt: https://github.com/NixOS/nixpkgs/pull/36948
+     preInstall = ''
+       if [ -f ${stdenv.cc.cc}/lib/libgcc_s.so.1 ]; then
+           mkdir -p $out/lib
