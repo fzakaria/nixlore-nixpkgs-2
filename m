@@ -1,13 +1,13 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mangal: init at version 3.10.0
-Date: Thu, 18 Aug 2022 21:41:42 +0000
-Message-ID: <178002.rc949626353@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 22:11:47 +0000
+Message-ID: <178002.rc949643111@nixpkgs.nixlore.dev>
 In-Reply-To: <178002.rc948423333@nixpkgs.nixlore.dev>
 References: <178002@nixpkgs.nixlore.dev> <178002.rc948423333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#discussion_r949626353
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#discussion_r949643111
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postInstall = ''
 
-While I do not do cross-compilation myself, I trust the commenter in the link above requesting the fix for cross-compilation in another PR, who is a code owner of the Go compiler, and thus I ask the same when reviewing PRs.
+Ok, I updated the derivation as suggested. I'm still not that expert in Nix, that's why I'm often asking for more details
