@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyshark: remove stale comment
-Date: Thu, 18 Aug 2022 12:55:29 +0000
-Message-ID: <186509.merged.1660827329@nixpkgs.nixlore.dev>
-In-Reply-To: <186509@nixpkgs.nixlore.dev>
-References: <186509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirt: Do not add autostart network
+Date: Thu, 18 Aug 2022 13:46:33 +0000
+Message-ID: <186358.rc949154896@nixpkgs.nixlore.dev>
+In-Reply-To: <186358.rc948598160@nixpkgs.nixlore.dev>
+References: <186358@nixpkgs.nixlore.dev> <186358.rc948598160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186358#discussion_r949154896
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 524d281acddd6b014d17ac7667b9bec8af945ed8.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -293,7 +293,7 @@ in
+>          # Copy default libvirt network config .xml files to /var/lib
+>          # Files modified by the user will not be overwritten
+>          for i in $(cd ${cfg.package}/var/lib && echo \
+> -            libvirt/qemu/networks/*.xml libvirt/qemu/networks/autostart/*.xml \
+
+I see your point and I do agree. Thanks. :)
