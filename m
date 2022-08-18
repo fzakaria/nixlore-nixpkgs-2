@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.related: 0.7.2 -> 0.7.3
-Date: Thu, 18 Aug 2022 02:32:27 +0000
-Message-ID: <187207.patch.1674683cbc42@nixpkgs.nixlore.dev>
-In-Reply-To: <187207@nixpkgs.nixlore.dev>
-References: <187207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qcengine: 0.24.0 -> 0.24.1
+Date: Thu, 18 Aug 2022 02:35:51 +0000
+Message-ID: <187205.r1076629244@nixpkgs.nixlore.dev>
+In-Reply-To: <187205@nixpkgs.nixlore.dev>
+References: <187205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187207/commits/1674683cbc42d3d40b590e1f98a2f0022e1973e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187205#pullrequestreview-1076629244
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/related/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/related/default.nix b/pkgs/development/python-modules/related/default.nix
-index ddcedc4eae6d..3d6b7941a430 100644
---- a/pkgs/development/python-modules/related/default.nix
-+++ b/pkgs/development/python-modules/related/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "related";
--  version = "0.7.2";
-+  version = "0.7.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "w0XmNWh1xF08qitH22lQgTRNqO6qyYrYd2dc6x3Fop0=";
-+    sha256 = "sha256-IqmbqAW6PubN9GBXrMs5Je4u1XkgLl9camSGNrlrFJA=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 187205 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.qcengine
+- python39Packages.qcengine
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
