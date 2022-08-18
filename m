@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioecowitt: 2022.7.0 -> 2022.08.2
-Date: Thu, 18 Aug 2022 19:13:01 +0000
-Message-ID: <187332.patch.7d23e75d63a9@nixpkgs.nixlore.dev>
-In-Reply-To: <187332@nixpkgs.nixlore.dev>
-References: <187332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.10.0 -> 1.10.1
+Date: Thu, 18 Aug 2022 19:13:02 +0000
+Message-ID: <187297.r1077871076@nixpkgs.nixlore.dev>
+In-Reply-To: <187297@nixpkgs.nixlore.dev>
+References: <187297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187332/commits/7d23e75d63a9dd8a15c5d5e011a8183f9adf615e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187297#pullrequestreview-1077871076
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioecowitt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
-index 32a6152efc12..22da8e2f404d 100644
---- a/pkgs/development/python-modules/aioecowitt/default.nix
-+++ b/pkgs/development/python-modules/aioecowitt/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioecowitt";
--  version = "2022.7.0";
-+  version = "2022.08.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GALBhapE31CM2mqBrgcdQf5SJV+edN3kj35r0cf7BcU=";
-+    hash = "sha256-y0oPEsCW3jdd7jzBelCsUnrvDpzxP+Dtb/pQRrGTYDQ=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
