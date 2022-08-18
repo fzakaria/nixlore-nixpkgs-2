@@ -1,15 +1,17 @@
-From: "wesnel" <wesnel@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roundrobin: init at 0.0.4
-Date: Thu, 18 Aug 2022 19:05:03 +0000
-Message-ID: <185087.c1219842718@nixpkgs.nixlore.dev>
-In-Reply-To: <185087@nixpkgs.nixlore.dev>
-References: <185087@nixpkgs.nixlore.dev>
+Subject: Re: Python3Packages.debugpy build error under aarch64-darwin
+Date: Thu, 18 Aug 2022 19:59:58 +0000
+Message-ID: <185289.c1219901092@nixpkgs.nixlore.dev>
+In-Reply-To: <185289@nixpkgs.nixlore.dev>
+References: <185289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185087#issuecomment-1219842718
-X-GitHub-Login: wesnel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185289#issuecomment-1219901092
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @jonringer for inquiring about release tags in linnik/roundrobin#3. now that those have been added, i've updated this pull request to use the `0.0.4` tag.
+> I doubt this will make a difference, but debugpy was recently updated to 1.6.3. It looks like hydra still hasn't gotten around to building it yet: https://hydra.nixos.org/eval/1776603?filter=debugpy&compare=1776531&full=
+
+Yeah, it doesn't make a difference on my machine as well. 😬
