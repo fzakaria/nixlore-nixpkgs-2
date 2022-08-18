@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asdf: 2.12.0 -> 2.12.1
-Date: Thu, 18 Aug 2022 14:42:24 +0000
-Message-ID: <187294.patch.a3d14cefba0e@nixpkgs.nixlore.dev>
-In-Reply-To: <187294@nixpkgs.nixlore.dev>
-References: <187294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lizard: init at 1.17.10
+Date: Thu, 18 Aug 2022 14:44:28 +0000
+Message-ID: <187155.rc949236266@nixpkgs.nixlore.dev>
+In-Reply-To: <187155.rc948760856@nixpkgs.nixlore.dev>
+References: <187155@nixpkgs.nixlore.dev> <187155.rc948760856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187294/commits/a3d14cefba0e7200269926b401d3ad2fee3e5e9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187155#discussion_r949236266
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/lizard/default.nix b/pkgs/development/python-modules/lizard/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    "lizard"
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "A code analyzer without caring the C/C++ header files. It works with Java, C/C++, JavaScript, Python, Ruby, Swift, Objective C. Metrics includes cyclomatic complexity number etc";
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index b34001d866eb..253ec1b71ce2 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "asdf";
--  version = "2.12.0";
-+  version = "2.12.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WRSDTQd7o79ouar9xka58nzl5W4cJBFn1GHe5DsQI+k=";
-+    hash = "sha256-0qXRYWXKC17JiL1D+jjuGVoOGAJuGbJje7OZyd2k3o8=";
-   };
- 
-   nativeBuildInputs = [
+makes sense! I'll change it
