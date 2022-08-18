@@ -1,21 +1,26 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yuzu-{ea,mainline}: {2901,1131} -> {2907,1137}
-Date: Thu, 18 Aug 2022 20:17:20 +0000
-Message-ID: <186683.c1219918469@nixpkgs.nixlore.dev>
-In-Reply-To: <186683@nixpkgs.nixlore.dev>
-References: <186683@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
+Date: Thu, 18 Aug 2022 20:35:03 +0000
+Message-ID: <186963.c1219933760@nixpkgs.nixlore.dev>
+In-Reply-To: <186963@nixpkgs.nixlore.dev>
+References: <186963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186683#issuecomment-1219918469
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1219933760
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for renaming the early access package, it looks like only the AUR calls it yuzu-early-access (though also no one besides nixpkgs calls it yuzu-ea), but it certainly also makes it clearer what it is.
+@PaulGrandperrin NixOS activation is done "in stage 2" (but actually somewhere in between stages 1 and 2) when using the traditional scripted initrd. Specifically, it does the switch-root and execs into stage-2-init.sh, which runs activation; then the *real* stage 2 starts by starting systemd. With systemd stage 1, we instead run activation in a chroot during stage 1.
 
-Yeah, I noticed after placing that comments that "all other package repositories" really doesnt hold up :sweat_smile: 
+> ```
+> nix-repl> nixosConfigurations.nixos-macbook.config.boot.initrd.systemd.contents."/lib/firmware"           
+> error: attribute '/lib/firmware' missing
+> ```
 
-> Also, because you mentioned this in https://github.com/NixOS/nixpkgs/pull/187070: Maybe we could add --set QT_QPA_PLATFORM xcb to the makeWrapper arguments to simplify running it from Wayland (where often the platform is forced to wayland or wayland-egl)?
+This is rather concerning regardless of whether the driver is in initrd or not. What specific revision of nixpkgs are you on?
 
-Good idea, thanks for the suggestion! I've added the environment variable. Also switched our `makeWrapper` flags to `qtWrapperArgs` to avoid double wrapping.
+> My weak undertanding of the situation is that, in stage1, the activation script triggers the wifi driver to load, but at this stage (before the pivot_root), the kernel looks for the firmware in the wrong directory.
+
+Activation shouldn't cause any drivers to load. That should be handled by `systemd-modules-load.service`. Given that your `config.boot.initrd.kernelModules` and `config.boot.initrd.availableKernelModules` don't contain the driver, this service shouldn't be loading it in stage 1. So that service in stage 2 *should* be loading it just fine. Confusing...
