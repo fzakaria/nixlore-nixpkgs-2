@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-autoconfig: init module
-Date: Thu, 18 Aug 2022 08:00:12 +0000
-Message-ID: <184973.r1076850082@nixpkgs.nixlore.dev>
-In-Reply-To: <184973@nixpkgs.nixlore.dev>
-References: <184973@nixpkgs.nixlore.dev>
+Subject: Re: python3.10-nbclassic-0.4.3: npm unavailable
+Date: Thu, 18 Aug 2022 13:49:50 +0000
+Message-ID: <185028.closed.1660830590@nixpkgs.nixlore.dev>
+In-Reply-To: <185028@nixpkgs.nixlore.dev>
+References: <185028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184973#pullrequestreview-1076850082
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185028
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-module looks okay, not into go packaging enough to say anything about that part though. would be nice to have so more hardening options set in the module (and a test would be nice too, but seeing how simple the module is a test can't really do anything useful).
+Closed.
