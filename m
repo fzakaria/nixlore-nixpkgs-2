@@ -1,15 +1,20 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added package: adwaita-dark-amoled gtk theme
-Date: Thu, 18 Aug 2022 08:48:22 +0000
-Message-ID: <187146.c1219206511@nixpkgs.nixlore.dev>
-In-Reply-To: <187146@nixpkgs.nixlore.dev>
-References: <187146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 104.0.5112.81 -> 104.0.5112.102
+Date: Thu, 18 Aug 2022 08:50:18 +0000
+Message-ID: <187242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187146#issuecomment-1219206511
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187242
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what do I do about it now? Do I have to uncommit my changes and commit them separately with the commit messages also like in the manual?
+Bot-based backport to `release-22.05`, triggered by a label in #187228.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187242
+base-commit: 890fdd28ed9a39538fbfb10239ad1624a20f4a66
