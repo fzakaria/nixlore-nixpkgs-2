@@ -1,43 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: unstable-2021-05-04 -> unstable-2022-03-19
-Date: Thu, 18 Aug 2022 21:22:57 +0000
-Message-ID: <187322.c1219978305@nixpkgs.nixlore.dev>
-In-Reply-To: <187322@nixpkgs.nixlore.dev>
-References: <187322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.xdis: Fix build
+Date: Thu, 18 Aug 2022 21:23:15 +0000
+Message-ID: <187285.rc949614482@nixpkgs.nixlore.dev>
+In-Reply-To: <187285.patch.fc6b3c45d5b8@nixpkgs.nixlore.dev>
+References: <187285@nixpkgs.nixlore.dev> <187285.patch.fc6b3c45d5b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187322#issuecomment-1219978305
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187285#discussion_r949614482
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+> @@ -35,20 +41,26 @@ buildPythonPackage rec {
+>      "xdis"
+>    ];
+>  
+> +  # import file mismatch:
+> +  # imported module 'test_disasm' has this __file__ attribute:
+> +  #   /build/source/pytest/test_disasm.py
+> +  # which is not the same as the test file we want to collect:
+> +  #   /build/source/test_unit/test_disasm.py
 
-  9 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_18.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_18_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_19.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_4_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_latest_libre.rtl8188eus-aircrack
-- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
-- linuxKernel.packages.linux_testing_bcachefs.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack
-- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
-
-  13 packages built:
-
-- linuxKernel.packages.linux_4_14.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_14_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_19.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_19_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_4_9.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_10.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_10_hardened.rtl8188eus-aircrack
-- linuxKernel.packages.linux_5_15.rtl8188eus-aircrack
-- linuxKernel.packages.linux_hardened.rtl8188eus-aircrack (linuxKernel.packages.linux_5_15_hardened.rtl8188eus-aircrack)
-- linuxKernel.packages.linux_5_4.rtl8188eus-aircrack
-- linuxKernel.packages.linux_libre.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod_tt.rtl8188eus-aircrack
+Both tests in this file appear to be missing their fixtures anyway.
