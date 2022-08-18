@@ -1,27 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempo: 1.4.1 -> 1.5.0
-Date: Thu, 18 Aug 2022 05:38:34 +0000
-Message-ID: <187223.rc948667954@nixpkgs.nixlore.dev>
-In-Reply-To: <187223.rc948665747@nixpkgs.nixlore.dev>
-References: <187223@nixpkgs.nixlore.dev> <187223.rc948665747@nixpkgs.nixlore.dev>
+Subject: Pulseaudio interface to pipewire does not work
+Date: Thu, 18 Aug 2022 05:39:55 +0000
+Message-ID: <187226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187223#discussion_r948667954
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187226
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-> @@ -2,23 +2,22 @@
-> [...]
->    vendorSha256 = null;
->  
->    subPackages = [
->      "cmd/tempo-cli"
->      "cmd/tempo-query"
-> -    # FIXME: build is broken upstream, enable for next release
-> -    # "cmd/tempo-serverless"
-> +    "cmd/tempo-serverless"
+### Describe the bug
 
-No, it's example code, but it's worth building to make sure it's correct.
+Pavucontrols hangs at `Establishing connection to Pulseaudio`, KDE sees no audio devices, and firefix can't play audio. But qjackctl works, and pianoteq succesfully outputs audio via JACK interface.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable pipewire with `pulse.enable = true;` and `jack.enable = true;`
+
+Strangely, I can't reproduce this on my desktop, but have this issue on my laptop.
+
+### Expected behavior
+Pulseaudio interface to Pipewire should work. It used to work before some update.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.11 (Raccoon), 22.11pre400958.762b0033295`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos"`
+ - channels(suhr): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187226
