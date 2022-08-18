@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Gridcoinresearch
-Date: Thu, 18 Aug 2022 11:15:44 +0000
-Message-ID: <187264.c1219368190@nixpkgs.nixlore.dev>
-In-Reply-To: <187264@nixpkgs.nixlore.dev>
-References: <187264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tickrs: 0.14.4 -> 0.14.6
+Date: Thu, 18 Aug 2022 11:15:50 +0000
+Message-ID: <187184.r1077163758@nixpkgs.nixlore.dev>
+In-Reply-To: <187184@nixpkgs.nixlore.dev>
+References: <187184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187264#issuecomment-1219368190
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187184#pullrequestreview-1077163758
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They also have packages for other distros at the bottom of the page.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
