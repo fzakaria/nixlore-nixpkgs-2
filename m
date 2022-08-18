@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
-Date: Thu, 18 Aug 2022 20:12:26 +0000
-Message-ID: <185620.rc949554361@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 20:30:33 +0000
+Message-ID: <185620.rc949570966@nixpkgs.nixlore.dev>
 In-Reply-To: <185620.rc949521638@nixpkgs.nixlore.dev>
 References: <185620@nixpkgs.nixlore.dev> <185620.rc949521638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949554361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949570966
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-This should be disabled, we never want to run linters when building.
+I personally don't agree, unless the linter in question is purely focused on style enforcement. Even then, I would only diverge from upstream and disable it if it is causing other problems.
+
+If this is a policy within `nixpkgs`, I don't mind following it, however.
