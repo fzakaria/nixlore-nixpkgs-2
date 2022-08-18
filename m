@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
-Date: Thu, 18 Aug 2022 23:22:10 +0000
-Message-ID: <187204.rc949676671@nixpkgs.nixlore.dev>
-In-Reply-To: <187204.rc949024563@nixpkgs.nixlore.dev>
-References: <187204@nixpkgs.nixlore.dev> <187204.rc949024563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spglib: 1.16.5 -> 2.0.0
+Date: Thu, 18 Aug 2022 23:22:14 +0000
+Message-ID: <187212.r1078111182@nixpkgs.nixlore.dev>
+In-Reply-To: <187212@nixpkgs.nixlore.dev>
+References: <187212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204#discussion_r949676671
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187212#pullrequestreview-1078111182
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-> @@ -47,11 +50,22 @@ stdenv.mkDerivation rec {
-> [...]
->      pkg-config
-> -    autoreconfHook
-> +    (autoreconfHook.override {
-> +      automake = automake.overrideAttrs (attrs: {
-> +        patches = attrs.patches or [ ] ++ [
-> +          # Unable to find Python 3.10
-> +          (fetchpatch {
-> +            url = "https://github.com/autotools-mirror/automake/commit/930a9a73f4bb776ec334eff4cf6e182802841daa.patch";
+Approved.
 
-I am unable to reproduce it any more.
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
