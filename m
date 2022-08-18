@@ -1,23 +1,27 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] hebbot: init at 2.1
-Date: Thu, 18 Aug 2022 20:25:33 +0000
-Message-ID: <187178.rc949565009@nixpkgs.nixlore.dev>
-In-Reply-To: <187178.rc949554003@nixpkgs.nixlore.dev>
-References: <187178@nixpkgs.nixlore.dev> <187178.rc949554003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ryujinx: Add dependencies for the Avalonia UI
+Date: Thu, 18 Aug 2022 20:26:28 +0000
+Message-ID: <187070.rc949566046@nixpkgs.nixlore.dev>
+In-Reply-To: <187070.rc949456833@nixpkgs.nixlore.dev>
+References: <187070@nixpkgs.nixlore.dev> <187070.rc949456833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178#discussion_r949565009
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187070#discussion_r949566046
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3986,6 +3986,10 @@ with pkgs;
+> diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
+> @@ -56,12 +64,27 @@ buildDotnetModule rec {
+> [...]
 >  
->    hebcal = callPackage ../tools/misc/hebcal {};
+>    patches = [
+>      ./appdir.patch # Ryujinx attempts to write to the nix store. This patch redirects it to "~/.config/Ryujinx" on Linux.
+>    ];
 >  
-> +  hebbot = callPackage ../servers/matrix-hebbot {
-> +     inherit (darwin.apple_sdk.frameworks) Security;
+> +  makeWrapperArgs = [
+> +    "--set GDK_BACKEND x11"
+> +    "--set SDL_VIDEODRIVER x11"
 
-I think splitting the difference here should be correct, right? One space less?
+Ah, my bad :sweat_smile:
