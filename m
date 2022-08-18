@@ -1,20 +1,19 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fipy: 3.4.2.1 -> 3.4.3
-Date: Thu, 18 Aug 2022 17:14:26 +0000
-Message-ID: <187106.c1219737166@nixpkgs.nixlore.dev>
-In-Reply-To: <187106@nixpkgs.nixlore.dev>
-References: <187106@nixpkgs.nixlore.dev>
+Subject: Re: NSS patch 'nss-3.15.4-pem-support-20140109.patch.xz' URL is a 404
+Date: Thu, 18 Aug 2022 17:19:18 +0000
+Message-ID: <187314.c1219741533@nixpkgs.nixlore.dev>
+In-Reply-To: <187314@nixpkgs.nixlore.dev>
+References: <187314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187106#issuecomment-1219737166
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187314#issuecomment-1219741533
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+For a quick fix, a copy of it is still available in:
 
-  2 packages built:
+https://web.archive.org/web/20210305023555/http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz
 
-- python310Packages.fipy
-- python39Packages.fipy
+I guess we could just add it as a file to the folder and not reference the URL anymore
