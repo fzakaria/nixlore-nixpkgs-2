@@ -1,38 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 2.5.2 -> 2.5.3
-Date: Thu, 18 Aug 2022 15:48:49 +0000
-Message-ID: <187304.patch.887e9eb57871@nixpkgs.nixlore.dev>
-In-Reply-To: <187304@nixpkgs.nixlore.dev>
-References: <187304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: init 7.0
+Date: Thu, 18 Aug 2022 15:50:35 +0000
+Message-ID: <187133.c1219657636@nixpkgs.nixlore.dev>
+In-Reply-To: <187133@nixpkgs.nixlore.dev>
+References: <187133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187304/commits/887e9eb57871bdba93449d78a6af92773f3ce6f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#issuecomment-1219657636
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/okteto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The listing I got from nuget.org also had these packages but I'm not sure if we should include them:
 
-diff --git a/pkgs/development/tools/okteto/default.nix b/pkgs/development/tools/okteto/default.nix
-index c116cd929f53..47de8a0f534a 100644
---- a/pkgs/development/tools/okteto/default.nix
-+++ b/pkgs/development/tools/okteto/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "okteto";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     rev = version;
--    sha256 = "sha256-VNtlH8Syj3myVEE4WAZpBnP10rl0e73cFg7TgCFh0EY=";
-+    sha256 = "sha256-6Iqgj5KPE6oy2mSdTdnlAgVuFafh/INbDsNs+Y4XAcs=";
-   };
- 
-   vendorSha256 = "sha256-W1/QBMnMdZWokWSFmHhPqmOu827bpGXS8+GFp5Iu9Ig=";
+Long package list
+```
+Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm
+Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64
+Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64
+Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86
+Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.browser-wasm
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x86
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.browser-wasm
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x86
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvos-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-arm64
+Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm.Msi.x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64.Msi.x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64.Msi.x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86.Msi.x64
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm
+Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm.Msi.x64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-arm64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-x64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.osx-x64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-arm64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-x64
+Microsoft.NETCore.App.Runtime.Mono.LLVM.osx-x64
+Microsoft.NETCore.App.Runtime.win-arm.Msi.arm64
+Microsoft.NETCore.App.Runtime.win-arm.Msi.x64
+Microsoft.NETCore.App.Runtime.win-arm.Msi.x86
+Microsoft.NETCore.App.Runtime.win-arm64.Msi.arm64
+Microsoft.NETCore.App.Runtime.win-arm64.Msi.x64
+Microsoft.NETCore.App.Runtime.win-arm64.Msi.x86
+Microsoft.NETCore.App.Runtime.win-x64.Msi.arm64
+Microsoft.NETCore.App.Runtime.win-x64.Msi.x64
+Microsoft.NETCore.App.Runtime.win-x64.Msi.x86
+Microsoft.NETCore.App.Runtime.win-x86.Msi.arm64
+Microsoft.NETCore.App.Runtime.win-x86.Msi.x64
+Microsoft.NETCore.App.Runtime.win-x86.Msi.x86
+runtime.linux-arm.Microsoft.NETCore.ILAsm
+runtime.linux-arm.Microsoft.NETCore.ILDAsm
+runtime.linux-arm.runtime.native.System.IO.Ports
+runtime.linux-arm64.Microsoft.NETCore.ILAsm
+runtime.linux-arm64.Microsoft.NETCore.ILDAsm
+runtime.linux-arm64.runtime.native.System.IO.Ports
+runtime.linux-musl-arm.Microsoft.NETCore.ILAsm
+runtime.linux-musl-arm.Microsoft.NETCore.ILDAsm
+runtime.linux-musl-arm64.Microsoft.NETCore.ILAsm
+runtime.linux-musl-arm64.Microsoft.NETCore.ILDAsm
+runtime.linux-musl-x64.Microsoft.NETCore.ILAsm
+runtime.linux-musl-x64.Microsoft.NETCore.ILDAsm
+runtime.linux-x64.Microsoft.NETCore.ILAsm
+runtime.linux-x64.Microsoft.NETCore.ILDAsm
+runtime.linux-x64.runtime.native.System.IO.Ports
+runtime.osx-arm64.Microsoft.NETCore.ILAsm
+runtime.osx-arm64.Microsoft.NETCore.ILDAsm
+runtime.osx-arm64.runtime.native.System.IO.Ports
+runtime.osx-x64.Microsoft.NETCore.ILAsm
+runtime.osx-x64.Microsoft.NETCore.ILDAsm
+runtime.osx-x64.runtime.native.System.IO.Ports
+runtime.win-arm.Microsoft.NETCore.ILAsm
+runtime.win-arm.Microsoft.NETCore.ILDAsm
+runtime.win-arm64.Microsoft.DotNet.ILCompiler
+runtime.win-arm64.Microsoft.NETCore.ILAsm
+runtime.win-arm64.Microsoft.NETCore.ILDAsm
+runtime.win-x64.Microsoft.DotNet.ILCompiler
+runtime.win-x64.Microsoft.NETCore.ILAsm
+runtime.win-x64.Microsoft.NETCore.ILDAsm
+runtime.win-x86.Microsoft.NETCore.ILAsm
+runtime.win-x86.Microsoft.NETCore.ILDAsm
+```
