@@ -1,34 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-bootstrap-tools.nix: drop libelf.so from tootstrap tarballs
-Date: Thu, 18 Aug 2022 07:27:03 +0000
-Message-ID: <187233.patch.7f92320f6667@nixpkgs.nixlore.dev>
-In-Reply-To: <187233@nixpkgs.nixlore.dev>
-References: <187233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bucketstore: init at 0.2.2
+Date: Thu, 18 Aug 2022 07:34:49 +0000
+Message-ID: <187194.rc948752645@nixpkgs.nixlore.dev>
+In-Reply-To: <187194.patch.95b72e4231fa@nixpkgs.nixlore.dev>
+References: <187194@nixpkgs.nixlore.dev> <187194.patch.95b72e4231fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187233/commits/7f92320f6667ce823d4f5cfe17813f0a9f98999b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187194#discussion_r948752645
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc stopped using libelf in commit 48215350c24 ("re PR lto/46273 (Failed
-to bootstrap)") around 2010, before gcc-4.6.0.
+> diff --git a/pkgs/development/python-modules/bucketstore/default.nix b/pkgs/development/python-modules/bucketstore/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "00xl1wjpv7417pnsxml22ibkjxakqv96x7gpq2jya3fv7viwp1sd";
+> +  };
+> +
+> +  propagatedBuildInputs = [ boto3 ];
+> +  doCheck = false;
 
-Bootstrap tools don't use it either.
----
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index b2d04c8667d5..c6112766781e 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -152,7 +152,6 @@ in with pkgs; rec {
-         cp -d ${mpfr.out}/lib/libmpfr*.so* $out/lib
-         cp -d ${libmpc.out}/lib/libmpc*.so* $out/lib
-         cp -d ${zlib.out}/lib/libz.so* $out/lib
--        cp -d ${libelf}/lib/libelf.so* $out/lib
- 
-       '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-         # These needed for cross but not native tools because the stdenv
+The repo contains [tests](https://github.com/jpetrucciani/bucketstore/tree/master/tests). Using from `fetchFromGitHub` would perhaps allow to execute them if they don't need network access. A short comment that stated why the tests are disabled would help for the future.
