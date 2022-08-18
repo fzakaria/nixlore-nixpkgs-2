@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: assorted build cleanups
-Date: Thu, 18 Aug 2022 16:32:03 +0000
-Message-ID: <187252.rc949365136@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 16:36:38 +0000
+Message-ID: <187252.rc949370090@nixpkgs.nixlore.dev>
 In-Reply-To: <187252.rc949063247@nixpkgs.nixlore.dev>
 References: <187252@nixpkgs.nixlore.dev> <187252.rc949063247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187252#discussion_r949365136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187252#discussion_r949370090
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +            patchShebangs "$i"
 > +        done
 
-> also we only use 4 spaces in script only files.
-
-you missed the second point to this
+Fixed that.
