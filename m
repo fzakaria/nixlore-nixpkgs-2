@@ -1,39 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: use lib.boolToCMakeString where possible
-Date: Thu, 18 Aug 2022 21:05:55 +0000
-Message-ID: <187347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/trivial: add lib.boolToCMakeString
+Date: Thu, 18 Aug 2022 21:05:56 +0000
+Message-ID: <187347.patch.d3db6f160a21@nixpkgs.nixlore.dev>
+In-Reply-To: <187347@nixpkgs.nixlore.dev>
+References: <187347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187347/commits/d3db6f160a216bf38b15e99708709f9cd8623524
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+to not reinvent the function in many cmake based packages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187347
-base-commit: 7e533d199f5956f776686439f8006c2aa04b5461
+ lib/default.nix | 2 +-
+ lib/trivial.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index e2a93e63ac1f..9858c2c93dbd 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -66,7 +66,7 @@ let
+       lessThan listToAttrs pathExists readFile replaceStrings seq
+       stringLength sub substring tail trace;
+     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+-      bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
++      bitNot boolToString boolToCMakeString mergeAttrs flip mapNullable inNixShell isFloat min max
+       importJSON importTOML warn warnIf warnIfNot throwIf throwIfNot checkListOfEnum
+       info showWarnings nixpkgsVersion version isInOldestRelease
+       mod compare splitByAndCompare
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 5d4fad8266bc..9b1bfb0fb2ed 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -113,6 +113,12 @@ rec {
+   */
+   boolToString = b: if b then "true" else "false";
+ 
++  /* Convert a boolean to a CMake string.
++
++     Type: boolToCMakeString :: bool -> string
++  */
++  boolToCMakeString = b: if b then "ON" else "OFF";
++
+   /* Merge two attribute sets shallowly, right side trumps left
+ 
+      mergeAttrs :: attrs -> attrs -> attrs
