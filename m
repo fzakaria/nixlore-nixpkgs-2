@@ -1,15 +1,23 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoctorj: 2.5.4 -> 2.5.5
-Date: Thu, 18 Aug 2022 19:59:21 +0000
-Message-ID: <183158.merged.1660852761@nixpkgs.nixlore.dev>
-In-Reply-To: <183158@nixpkgs.nixlore.dev>
-References: <183158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libofx: 0.10.3 -> 0.10.5
+Date: Thu, 18 Aug 2022 21:46:35 +0000
+Message-ID: <183495.c1219999118@nixpkgs.nixlore.dev>
+In-Reply-To: <183495@nixpkgs.nixlore.dev>
+References: <183495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183158
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183495#issuecomment-1219999118
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c79d832a804771b4c6d80047b67fafd88145d4e2.
+Result of `nixpkgs-review pr 183495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gnucash
+
+  1 package built:
+
+- libofx
