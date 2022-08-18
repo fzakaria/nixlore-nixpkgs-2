@@ -1,41 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pulseaudio interface to pipewire does not work
-Date: Thu, 18 Aug 2022 05:39:55 +0000
-Message-ID: <187226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pax-utils: fix cross-compilation (missing native C compiler)
+Date: Thu, 18 Aug 2022 05:47:30 +0000
+Message-ID: <187224.merged.1660801650@nixpkgs.nixlore.dev>
+In-Reply-To: <187224@nixpkgs.nixlore.dev>
+References: <187224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187226
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187224
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-Pavucontrols hangs at `Establishing connection to Pulseaudio`, KDE sees no audio devices, and firefix can't play audio. But qjackctl works, and pianoteq succesfully outputs audio via JACK interface.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable pipewire with `pulse.enable = true;` and `jack.enable = true;`
-
-Strangely, I can't reproduce this on my desktop, but have this issue on my laptop.
-
-### Expected behavior
-Pulseaudio interface to Pipewire should work. It used to work before some update.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.59, NixOS, 22.11 (Raccoon), 22.11pre400958.762b0033295`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(suhr): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/187226
+Merged into master as 04e45b881cc610e58c055f783ed2cce536be812a.
