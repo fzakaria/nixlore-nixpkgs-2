@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/installation: fix alignment of created partitions
-Date: Tue, 16 Aug 2022 04:10:48 +0000
-Message-ID: <171562.c1216121690@nixpkgs.nixlore.dev>
-In-Reply-To: <171562@nixpkgs.nixlore.dev>
-References: <171562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
+Date: Thu, 18 Aug 2022 02:08:13 +0000
+Message-ID: <171680.c1218910526@nixpkgs.nixlore.dev>
+In-Reply-To: <171680@nixpkgs.nixlore.dev>
+References: <171680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171562#issuecomment-1216121690
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#issuecomment-1218910526
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #186890 for `release-22.05`.
+Note that I believe that by now ZFS can be hibernated, ***as long as you do not import any pools before resuming.***  Until we can make assurances to that effect in nixos, we probably *should* have something like this though.
