@@ -1,88 +1,39 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aitrack: init at 0.6.5
+Subject: [PATCH 1/1] imagemagick: 7.1.0-45 -> 7.1.0-46
 Date: Thu, 18 Aug 2022 13:46:59 +0000
-Message-ID: <187286.patch.7059a8ee8fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <187286@nixpkgs.nixlore.dev>
-References: <187286@nixpkgs.nixlore.dev>
+Message-ID: <187287.patch.5cbe6c5635ce@nixpkgs.nixlore.dev>
+In-Reply-To: <187287@nixpkgs.nixlore.dev>
+References: <187287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187286/commits/7059a8ee8fd50d678c008cb044ff0694a83f79cb
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187287/commits/5cbe6c5635ce186de1803fd88221a5a7fa8a9ef2
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 86f9d4bdcd5a8e7206c86f0fcc6776816cc6681d)
 ---
- pkgs/applications/misc/aitrack/default.nix | 51 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/misc/aitrack/default.nix
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/aitrack/default.nix b/pkgs/applications/misc/aitrack/default.nix
-new file mode 100644
-index 000000000000..48e0afe13ebd
---- /dev/null
-+++ b/pkgs/applications/misc/aitrack/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, pkg-config
-+, qmake
-+, wrapQtAppsHook
-+, opencv
-+, spdlog
-+, onnxruntime
-+, qtx11extras
-+}: stdenv.mkDerivation {
-+  pname = "aitrack";
-+  version = "0.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "mdk97";
-+    repo = "aitrack-linux";
-+    rev = "00bcca9b685abf3a19e4eab653198ca2b1895ae4";
-+    sha256 = "sha256-pPvYVLUPYdjtJKdxqZI+JN7OZ4xw9gZ3baYTnJUSTGE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    qmake
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    opencv
-+    spdlog
-+    qtx11extras
-+    onnxruntime
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Client/src/Main.cpp \
-+      --replace "/usr/share/" "$out/share/"
-+  '';
-+
-+  postInstall = ''
-+    install -Dt $out/bin aitrack
-+    install -Dt $out/share/aitrack/models models/*
-+  '';
-+
-+  meta = with lib; {
-+    description = "6DoF Head tracking software";
-+    maintainers = with maintainers; [ ck3d ];
-+    platforms = platforms.linux;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffb545896903..cf141d0e9e75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36512,4 +36512,6 @@ with pkgs;
-   swift-corelibs-libdispatch = callPackage ../development/libraries/swift-corelibs-libdispatch { };
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 0aadae57dc97..18e7dcfd09d9 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -45,13 +45,13 @@ in
  
-   swaysettings = callPackage ../applications/misc/swaysettings { };
-+
-+  aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
- }
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.1.0-45";
++  version = "7.1.0-46";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = version;
+-    hash = "sha256-fiygwb15dbMyTZ62iWbhWaHpdmoK4rKeb46v0sojgpc=";
++    hash = "sha256-yts86tQMPgdF9Zk1vljVza21mlx1g3XcoHjvtsMoZhA=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
