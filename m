@@ -1,13 +1,13 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
-Date: Thu, 18 Aug 2022 19:33:57 +0000
-Message-ID: <185620.rc949524297@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 20:12:26 +0000
+Message-ID: <185620.rc949554361@nixpkgs.nixlore.dev>
 In-Reply-To: <185620.rc949521638@nixpkgs.nixlore.dev>
 References: <185620@nixpkgs.nixlore.dev> <185620.rc949521638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949524297
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949554361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-It appears that `go vet` or some portion of it runs automatically as part of `go test`.
+This should be disabled, we never want to run linters when building.
