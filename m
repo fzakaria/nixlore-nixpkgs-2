@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
-Date: Thu, 18 Aug 2022 05:48:16 +0000
-Message-ID: <186894.r1076728611@nixpkgs.nixlore.dev>
-In-Reply-To: <186894@nixpkgs.nixlore.dev>
-References: <186894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: 5.5.1 -> 5.5.2
+Date: Thu, 18 Aug 2022 07:07:38 +0000
+Message-ID: <186955.merged.1660806458@nixpkgs.nixlore.dev>
+In-Reply-To: <186955@nixpkgs.nixlore.dev>
+References: <186955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#pullrequestreview-1076728611
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186955
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Merged into master as c476f232a6f31f446f8987c1e767c8ceee94b60f.
