@@ -1,15 +1,27 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Wed, 17 Aug 2022 22:44:45 +0000
-Message-ID: <177578.c1218565216@nixpkgs.nixlore.dev>
-In-Reply-To: <177578@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangal: init at version 3.10.0
+Date: Thu, 18 Aug 2022 14:01:53 +0000
+Message-ID: <178002.rc949173099@nixpkgs.nixlore.dev>
+In-Reply-To: <178002.rc948423333@nixpkgs.nixlore.dev>
+References: <178002@nixpkgs.nixlore.dev> <178002.rc948423333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1218565216
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#discussion_r949173099
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the investigation!  I guess it makes sense that the export templates derivation is only generating NixOS templates...  Maybe it should even be called *template*, singular.  I'll see what I can do about the glue version...
+> diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  vendorSha256 = "sha256-PrslSjWkiLJiHnJFuIz2+RU7S446ahcf31nQ6GYfAhU=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+
+This is required, as explained in the linked comment.
