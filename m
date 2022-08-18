@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.13.0 -> 0.14.0
-Date: Thu, 18 Aug 2022 21:45:06 +0000
-Message-ID: <187258.merged.1660859106@nixpkgs.nixlore.dev>
-In-Reply-To: <187258@nixpkgs.nixlore.dev>
-References: <187258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.typed-settings: Fix build
+Date: Thu, 18 Aug 2022 21:45:35 +0000
+Message-ID: <187282.r1078047353@nixpkgs.nixlore.dev>
+In-Reply-To: <187282@nixpkgs.nixlore.dev>
+References: <187282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187258
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187282#pullrequestreview-1078047353
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5ad3776aa79d331d1f19c724368817d4849d696.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
