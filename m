@@ -1,15 +1,16 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elinks: 0.15.0 -> 0.15.1
-Date: Wed, 17 Aug 2022 21:58:06 +0000
-Message-ID: <184564.merged.1660773486@nixpkgs.nixlore.dev>
-In-Reply-To: <184564@nixpkgs.nixlore.dev>
-References: <184564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 6.61 -> 6.65
+Date: Thu, 18 Aug 2022 03:46:46 +0000
+Message-ID: <184663.c1219010531@nixpkgs.nixlore.dev>
+In-Reply-To: <184663@nixpkgs.nixlore.dev>
+References: <184663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184564
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184663#issuecomment-1219010531
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e36f0c4d18a55630954ff2206b1c05ec3fb8bb5.
+Replaced with https://github.com/NixOS/nixpkgs/pull/187215 for the version update.
+I'll fix the updater in another PR.
