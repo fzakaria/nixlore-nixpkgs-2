@@ -1,63 +1,96 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
-Date: Thu, 18 Aug 2022 01:49:46 +0000
-Message-ID: <187204@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
+Date: Thu, 18 Aug 2022 01:49:47 +0000
+Message-ID: <187204.patch.b1f6c0325851@nixpkgs.nixlore.dev>
+In-Reply-To: <187204@nixpkgs.nixlore.dev>
+References: <187204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204/commits/b1f6c032585124451b6c7b7431c69d32d4cb0ace
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.9.14...v2.10.0
-
 - Massive cleanups
 - CVE-2022-2309
 - More security fixes
+- Removal of outdated development manpage libxml.3
 
-<del>
+https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.9.14...v2.10.0
 
-Unfortunately, one of the clean ups means using Automake for finding Python,
-which does not support Python 3.10:
-
-    checking for PYTHON... no
-    configure: error: Package requirements (python-3.1) were not met:
-
-    No package 'python-3.1' found
-
-https://gitlab.gnome.org/GNOME/libxml2/-/issues/392
-
-We have to patch it. Doing it locally to reduce the rebuild time since this is security critical.
-
-</del>
-
-Python detection was further broken by strictDeps for unknown reasons.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Python detection is broken by `strictDeps` for unknown reasons.
+- Also replaced `moveToOutput` with more declarative `outputMan`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187204
-base-commit: f035fcf4f3f7d69191263e8e15afa468a0773ef9
+ .../development/libraries/libxml2/default.nix | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index c4571feb81ef..474afc4ba6ca 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , zlib
+ , pkg-config
+ , autoreconfHook
+@@ -21,15 +22,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxml2";
+-  version = "2.9.14";
++  version = "2.10.0";
+ 
+-  outputs = [ "bin" "dev" "out" "man" "doc" ]
++  outputs = [ "bin" "dev" "out" "doc" ]
+     ++ lib.optional pythonSupport "py"
+     ++ lib.optional (enableStatic && enableShared) "static";
++  outputMan = "bin";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1vnzk33wfms348lgz9pvkq9li7jm44pvm73lbr3w1khwgljlmmv0";
++    sha256 = "LdMxEOp3hnbeFL6kmZ7hFzxMpV1f8UUryiJOBvAVJZU=";
+   };
+ 
+   patches = [
+@@ -45,9 +47,18 @@ stdenv.mkDerivation rec {
+     #   https://github.com/NixOS/nixpkgs/pull/63174
+     #   https://github.com/NixOS/nixpkgs/pull/72342
+     ./utf8-xmlErrorFuncHandler.patch
+-  ];
+ 
+-  strictDeps = true;
++    # Fix PostgreSQL tests
++    # https://gitlab.gnome.org/GNOME/libxml2/-/issues/397
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/4ad71c2d72beef0d10cf75aa417db10d77846f75.patch";
++      sha256 = "gubGDhBhHNYdEty+sFQFd3pSWB9isN5AjD//ksujGQk=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/5b2d07a72670513e41b481a9d922c983a64027ca.patch";
++      sha256 = "7jYvMW6bgImXubbaWpQhrIw3xBBnaNn+iJt3EQiW3yU=";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -88,6 +99,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = lib.optionals pythonSupport [
+     "pythondir=\"${placeholder "py"}/${python.sitePackages}\""
++    "pyexecdir=\"${placeholder "py"}/${python.sitePackages}\""
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -110,7 +122,6 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     moveToOutput bin/xml2-config "$dev"
+     moveToOutput lib/xml2Conf.sh "$dev"
+-    moveToOutput share/man/man1 "$bin"
+   '' + lib.optionalString (enableStatic && enableShared) ''
+     moveToOutput lib/libxml2.a "$static"
+   '';
