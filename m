@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kics: 1.5.13 -> 1.5.14
-Date: Thu, 18 Aug 2022 13:05:28 +0000
-Message-ID: <187280.patch.2021c40b0bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <187280@nixpkgs.nixlore.dev>
-References: <187280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: add SAML `providerName` option.
+Date: Thu, 18 Aug 2022 13:06:29 +0000
+Message-ID: <187246.c1219470500@nixpkgs.nixlore.dev>
+In-Reply-To: <187246@nixpkgs.nixlore.dev>
+References: <187246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187280/commits/2021c40b0bb5ce55270e1187a6f22c47455cd998
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187246#issuecomment-1219470500
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/kics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Arbitrary options are allowed in `hedgedoc.settings` but it's not obvious by looking at the available options or even the source itself.
+https://github.com/NixOS/nixpkgs/blob/69347cc5fc2a1835bfa98230829184c567de1561/nixos/modules/services/web-apps/hedgedoc.nix#L979
 
-diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
-index 8bf7544fdba6..3296beb4ca23 100644
---- a/pkgs/tools/admin/kics/default.nix
-+++ b/pkgs/tools/admin/kics/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kics";
--  version = "1.5.13";
-+  version = "1.5.14";
- 
-   src = fetchFromGitHub {
-     owner = "Checkmarx";
-     repo = "kics";
-     rev = "v${version}";
--    sha256 = "sha256-+trrtcK0zIjgl8SzURbvaabB/RtDKMEYyU8ZttD0hOs=";
-+    sha256 = "sha256-6ZxkKtzav9mq6MTTuf83l3F8aH1EYyX4cV/xKqyv+2Q=";
-   };
- 
--  vendorSha256 = "sha256-/hoyT/PJ/nEQFg/1CJTb4lwOQ8ZYZtuHQeQUpPZepvc=";
-+  vendorSha256 = "sha256-G19VVoba15pCJld5hSIWZGr5bYDUcdC82GYWXdx0OMc=";
- 
-   subPackages = [ "cmd/console" ];
- 
+The module is inconstistent with the rest of NixOS because some options are documented but others not. I would prefer to remove all the options in `settings` and simply refer to upstream documentation for the release, but it's not a no-go for me.
