@@ -1,35 +1,44 @@
-From: "Have a good time" <i@niconiconi.xyz>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cataclysm-dda-git: 2022-08-19 -> 2022-08-20
-Date: Thu, 18 Aug 2022 02:55:26 +0000
-Message-ID: <187209.patch.b33dc7c92bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <187209@nixpkgs.nixlore.dev>
-References: <187209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchgit: Remove comment regarding path needing to be a string
+Date: Thu, 18 Aug 2022 02:56:53 +0000
+Message-ID: <187210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187209/commits/b33dc7c92bd7c7194cfdce35e37a06c4ad9bbfcc
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187210
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cataclysm-dda/git.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The path was changed in 2019 from being a string type to an actual path
+type, and has apparently been working since then.
 
-diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-index 6ad8b0a07e08..21a7c66dbbac 100644
---- a/pkgs/games/cataclysm-dda/git.nix
-+++ b/pkgs/games/cataclysm-dda/git.nix
-@@ -2,9 +2,9 @@
- , tiles ? true, Cocoa
- , debug ? false
- , useXdgDir ? false
--, version ? "2022-08-19"
--, rev ? "725e825d6f77d7d8cd70b9be39a5e67d5186969d"
--, sha256 ? "sha256-h+swzUuxP7xz0iYTD2mRNgxZp47fVJ1zHiqLWOlc9Z0="
-+, version ? "2022-08-20"
-+, rev ? "f65b2bc4c6dea24bd9a993b8df146e5698e7e36f"
-+, sha256 ? "sha256-00Tp9OmsM39PYwAJXKKRS9zmn7KsGQ9s1eVmEqghkpw="
- }:
- 
- let
+Closes #143846
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187210
+base-commit: a6d96a709a1d0c64e361ae6a824ec4f62c426ad5
