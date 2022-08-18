@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-08-16
-Date: Thu, 18 Aug 2022 11:01:00 +0000
-Message-ID: <186941.c1219355705@nixpkgs.nixlore.dev>
-In-Reply-To: <186941@nixpkgs.nixlore.dev>
-References: <186941@nixpkgs.nixlore.dev>
+Subject: Re: screeninfo: is broken on X11
+Date: Thu, 18 Aug 2022 12:41:43 +0000
+Message-ID: <186978.c1219445283@nixpkgs.nixlore.dev>
+In-Reply-To: <186978@nixpkgs.nixlore.dev>
+References: <186978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186941#issuecomment-1219355705
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186978#issuecomment-1219445283
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `libreoffice*` builds have issues due to gpgme update.  `configure.ac` detection fails, apparently due to the check mixing C and C++ incorrectly.  ~~But when I force-skip that, I end up with linker errors during build anyway, e.g.:~~
-  ```
-  docpasswordhelper.cxx:(.text+0x2c74): undefined reference to `GpgME::initializeLibrary()'
-  ```
-  EDIT: I modified it incorrectly, retrying now.  I'm not good with autotools.
-  
-  maintainers: @7c6f434c
+As far as I know there is no infrastructure in place that lets `find_library("X11")` (in util.py) work correctly, since it has no knowledge about the Nix store or the buildInputs of screeninfo.
+
+There used to be a `substituteInPlace` call which replaced all find_library calls with store paths, but it was removed in https://github.com/NixOS/nixpkgs/commit/e9120ab7773f8483ab41de5c48263db25665e984. I think the two load_library related substitutions need to be added back in (compare with [nextcord](https://github.com/NixOS/nixpkgs/blob/d6673a51bc974753373714c15a9a8f5c191e1336/pkgs/development/python-modules/nextcord/default.nix#L32-L38), which contains comparable code).
