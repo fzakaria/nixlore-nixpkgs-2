@@ -1,30 +1,21 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot: 3.4.4 -> 3.5
-Date: Thu, 18 Aug 2022 15:02:35 +0000
-Message-ID: <186692.c1219604294@nixpkgs.nixlore.dev>
-In-Reply-To: <186692@nixpkgs.nixlore.dev>
-References: <186692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.78.0 -> 1.79.0
+Date: Thu, 18 Aug 2022 15:18:33 +0000
+Message-ID: <186853.c1219621958@nixpkgs.nixlore.dev>
+In-Reply-To: <186853@nixpkgs.nixlore.dev>
+References: <186853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186692#issuecomment-1219604294
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186853#issuecomment-1219621958
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> y = import <nixpkgs> {}                        
+Result of `nixpkgs-review pr 186853` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-nix-repl> x = import (builtins.getFlake "github:leiserfg/nixpkgs/update-godot") {}         
+  1 package built:
 
-nix-repl> x.alsa-lib.version
-"1.2.6.1"
+- doctl
 
-nix-repl> y.alsa-lib.version                                                       
-"1.2.7.2"
-```
-This may explain some of the behavior. Your PR is based on alsa 1.2.6.1, whereas my system is based on alsa 1.2.7.2.
-
-`alsa-lib` in Nixpkgs was updated recently via
-- https://github.com/NixOS/nixpkgs/commit/a1edc2fe67a6efd0c4fd0febb8008091daa5c2ef
-- https://github.com/NixOS/nixpkgs/commit/020ca659d7fd00f117c6aa308d1aaa276480f1f8
+Runs.
