@@ -1,19 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spglib: 1.16.5 -> 2.0.0
-Date: Thu, 18 Aug 2022 23:22:14 +0000
-Message-ID: <187212.r1078111182@nixpkgs.nixlore.dev>
-In-Reply-To: <187212@nixpkgs.nixlore.dev>
-References: <187212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: init 7.0
+Date: Thu, 18 Aug 2022 23:23:29 +0000
+Message-ID: <187133.rc949677314@nixpkgs.nixlore.dev>
+In-Reply-To: <187133.rc948093078@nixpkgs.nixlore.dev>
+References: <187133@nixpkgs.nixlore.dev> <187133.rc948093078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187212#pullrequestreview-1078111182
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#discussion_r949677314
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -585,6 +585,7 @@ with pkgs;
+>    dotnet-sdk_3 = dotnetCorePackages.sdk_3_1;
+>    dotnet-sdk_5 = dotnetCorePackages.sdk_5_0;
+>    dotnet-sdk_6 = dotnetCorePackages.sdk_6_0;
+> +  dotnet-sdk_7 = dotnetCorePackages.sdk_7_0;
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Bump @GGG-KILLER
