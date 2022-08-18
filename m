@@ -1,32 +1,25 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcgroup: 0.42.2 -> 2.0.2
-Date: Thu, 18 Aug 2022 11:31:30 +0000
-Message-ID: <185260.c1219382149@nixpkgs.nixlore.dev>
-In-Reply-To: <185260@nixpkgs.nixlore.dev>
-References: <185260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzenadj: 0.10.0 -> 0.11.1
+Date: Thu, 18 Aug 2022 14:59:11 +0000
+Message-ID: <185267.c1219600718@nixpkgs.nixlore.dev>
+In-Reply-To: <185267@nixpkgs.nixlore.dev>
+References: <185267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185260#issuecomment-1219382149
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185267#issuecomment-1219600718
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this diff fixes the build:
+LGTM:
 
-```
-diff --git a/pkgs/os-specific/linux/libcgroup/default.nix b/pkgs/os-specific/linux/libcgroup/default.nix
-index fb72be4f69f..715aa690277 100644
---- a/pkgs/os-specific/linux/libcgroup/default.nix
-+++ b/pkgs/os-specific/linux/libcgroup/default.nix
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0bw2xsmkpaj1qgv0kgmyp4yhfrknh4l497i00ndk74bjajj09pjr";
-+    hash = "sha256-o9eXbsgtGhODEbpbEn30RbYfYpXo6xkU5ptU1och5tU=";
-+    fetchSubmodules = true;
-   };
- 
-   buildInputs = [ pam bison flex ];
+```console
+ ✘ asbachb@nixos-t14s  ~  sudo /nix/store/giq3f04kn9w79i7djkwzxzn25jahwdk4-ryzenadj-0.11.0/bin/ryzenadj -i
+CPU Family: Renoir
+SMU BIOS Interface Version: 20
+Version: v0.11.0
+Sucessfully set coall to 0
+Sucessfully set coper to 0
+set_cogfx is not supported on this SMU
 ```
