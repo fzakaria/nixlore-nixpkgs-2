@@ -1,39 +1,73 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.flax: 0.5.2 -> 0.6.0
-Date: Thu, 18 Aug 2022 11:23:28 +0000
-Message-ID: <187267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.flax: 0.5.2 -> 0.6.0
+Date: Thu, 18 Aug 2022 11:23:29 +0000
+Message-ID: <187267.patch.54fd3e5b7f3e@nixpkgs.nixlore.dev>
+In-Reply-To: <187267@nixpkgs.nixlore.dev>
+References: <187267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187267/commits/54fd3e5b7f3eeea588ecd2d1c4a4c7bc14fab6a9
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187267
-base-commit: c15110ebf5e42aead45f70682c549f5015d72c49
+ .../python-modules/flax/default.nix           | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 5eda127fb1c0..ebdb3ac898ad 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonPackage
+ , fetchFromGitHub
+ , jaxlib
++, jax
+ , keras
+ , lib
+ , matplotlib
+@@ -10,26 +11,40 @@
+ , pytest-xdist
+ , pytestCheckHook
+ , tensorflow
++, fetchpatch
++, rich
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "flax";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-t24JZ08EmvuAINZC26OQI1icklUhUkfz6ZRKPr2COAw=";
++    sha256 = "sha256-egTYYFZxhE/Kk7jXRi1HmjCjyFia2LoRigH042isDu0=";
+   };
+ 
++  patches = [
++    # Bump rich dependency, should be fixed in releases after 0.6.0
++    # https://github.com/google/flax/pull/2407
++    (fetchpatch {
++      url = "https://github.com/google/flax/commit/72189153f9779022b97858ae747c23fbaf571e3d.patch";
++      sha256 = "sha256-hKOn/M7qpBM6R1RIJpnXpRoZgIHqkwQZApN4L0fBzIE=";
++      name = "bump_rich_dependency.patch";
++    })
++  ];
++
+   buildInputs = [ jaxlib ];
+ 
+   propagatedBuildInputs = [
++    jax
+     matplotlib
+     msgpack
+     numpy
+     optax
++    rich
+   ];
+ 
+   pythonImportsCheck = [
