@@ -1,15 +1,30 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
-Date: Thu, 18 Aug 2022 14:55:38 +0000
-Message-ID: <186963.c1219596865@nixpkgs.nixlore.dev>
-In-Reply-To: <186963@nixpkgs.nixlore.dev>
-References: <186963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot: 3.4.4 -> 3.5
+Date: Thu, 18 Aug 2022 15:02:35 +0000
+Message-ID: <186692.c1219604294@nixpkgs.nixlore.dev>
+In-Reply-To: <186692@nixpkgs.nixlore.dev>
+References: <186692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1219596865
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186692#issuecomment-1219604294
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-forgot to tag devs: @dasJ @ElvishJerricco
+```
+nix-repl> y = import <nixpkgs> {}                        
+
+nix-repl> x = import (builtins.getFlake "github:leiserfg/nixpkgs/update-godot") {}         
+
+nix-repl> x.alsa-lib.version
+"1.2.6.1"
+
+nix-repl> y.alsa-lib.version                                                       
+"1.2.7.2"
+```
+This may explain some of the behavior. Your PR is based on alsa 1.2.6.1, whereas my system is based on alsa 1.2.7.2.
+
+`alsa-lib` in Nixpkgs was updated recently via
+- https://github.com/NixOS/nixpkgs/commit/a1edc2fe67a6efd0c4fd0febb8008091daa5c2ef
+- https://github.com/NixOS/nixpkgs/commit/020ca659d7fd00f117c6aa308d1aaa276480f1f8
