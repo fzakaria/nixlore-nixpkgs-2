@@ -1,83 +1,15 @@
-From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8188eus: unstable-2021-05-04 -> unstable-2022-03-19
-Date: Thu, 18 Aug 2022 18:13:48 +0000
-Message-ID: <187322.patch.0e790351a047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: unstable-2021-05-04 -> unstable-2022-03-19
+Date: Thu, 18 Aug 2022 18:14:29 +0000
+Message-ID: <187322.c1219791153@nixpkgs.nixlore.dev>
 In-Reply-To: <187322@nixpkgs.nixlore.dev>
 References: <187322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187322/commits/0e790351a047e1d19a3ee7e9aaff6180e2d24927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187322#issuecomment-1219791153
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/rtl8188eus-aircrack/default.nix     | 33 +++++++++++--------
- 1 file changed, 20 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-index f9f3ce47cb32..0f2e00c8382f 100644
---- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-+++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-@@ -1,22 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, kernel, bc }:
-+{ lib, stdenv, fetchFromGitHub, kernel, bc, fetchpatch }:
- 
- stdenv.mkDerivation {
-   pname = "rtl8188eus-aircrack";
--  version = "${kernel.version}-unstable-2021-05-04";
-+  version = "${kernel.version}-unstable-2022-03-19";
- 
-   src = fetchFromGitHub {
-     owner = "aircrack-ng";
-     repo = "rtl8188eus";
--    rev = "6146193406b62e942d13d4d43580ed94ac70c218";
--    sha256 = "sha256-85STELbFB7QmTaM8GvJNlWvAg6KPAXeYRiMb4cGA6RY=";
-+    rev = "0958f294f90b49d6bad4972b14f90676e5d858d3";
-+    sha256 = "sha256-dkCcwvOLxqU1IZ/OXTp67akjWgsaH1Cq4N8d9slMRI8=";
-   };
- 
--  nativeBuildInputs = [ bc ];
--
--  buildInputs = kernel.moduleBuildDependencies;
--
--  hardeningDisable = [ "pic" ];
--
-   prePatch = ''
-     substituteInPlace ./Makefile \
-       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
-@@ -25,17 +19,30 @@ stdenv.mkDerivation {
-       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-   '';
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/aircrack-ng/rtl8188eus/commit/daa3a2e12290050be3af956915939a55aed50d5f.patch";
-+      hash = "sha256-VsvaAhO74LzqUxbmdDT9qwVl6Y9lXfGfrHHK3SbnOVA=";
-+    })
-+  ];
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [ bc ];
-+
-+  buildInputs = kernel.moduleBuildDependencies;
-+
-   preInstall = ''
-     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-   '';
- 
--  enableParallelBuilding = true;
--
-   meta = with lib; {
-     description = "RealTek RTL8188eus WiFi driver with monitor mode & frame injection support";
-     homepage = "https://github.com/aircrack-ng/rtl8188eus";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ fortuneteller2k ];
--    broken = kernel.kernelAtLeast "5.15" || kernel.isHardened;
-+    broken = (lib.versionAtLeast kernel.version "5.17") || ((lib.versions.majorMinor kernel.version) == "5.4" && kernel.isHardened);
-   };
- }
+I wasn't able to build everything on my machine, my RAM was depleted, I hope ofborg can do a better job.
