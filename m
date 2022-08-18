@@ -1,27 +1,15 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lizard: init at 1.17.10
-Date: Thu, 18 Aug 2022 14:44:42 +0000
-Message-ID: <187155.rc949236520@nixpkgs.nixlore.dev>
-In-Reply-To: <187155.rc948760993@nixpkgs.nixlore.dev>
-References: <187155@nixpkgs.nixlore.dev> <187155.rc948760993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: fix with ghc-lib >= 9.0 and ghc <= 8.10.7
+Date: Thu, 18 Aug 2022 14:50:24 +0000
+Message-ID: <187284.c1219591113@nixpkgs.nixlore.dev>
+In-Reply-To: <187284@nixpkgs.nixlore.dev>
+References: <187284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187155#discussion_r949236520
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187284#issuecomment-1219591113
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lizard/default.nix b/pkgs/development/python-modules/lizard/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "A code analyzer without caring the C/C++ header files. It works with Java, C/C++, JavaScript, Python, Ruby, Swift, Objective C. Metrics includes cyclomatic complexity number etc";
-> +    homepage = "http://www.lizard.ws";
-
-good catch! I'll add it
+@flokli Thanks!  Could you rebase this on `haskell-updates`?  We generally ask haskell-related PRs to go to the `haskell-updates` branch.
