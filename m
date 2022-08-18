@@ -1,15 +1,19 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfis: init at 0.2.2
-Date: Thu, 18 Aug 2022 08:49:26 +0000
-Message-ID: <187048.c1219207499@nixpkgs.nixlore.dev>
-In-Reply-To: <187048@nixpkgs.nixlore.dev>
-References: <187048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcp: 0.9.0 -> 0.9.1
+Date: Thu, 18 Aug 2022 09:01:03 +0000
+Message-ID: <187055.c1219219329@nixpkgs.nixlore.dev>
+In-Reply-To: <187055@nixpkgs.nixlore.dev>
+References: <187055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187048#issuecomment-1219207499
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187055#issuecomment-1219219329
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The program UI is really raw, first try it complains about a missing API. No man page and no --help / -h, I had to look on wtfis project page to get information.
+Result of `nixpkgs-review pr 187055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xcp
