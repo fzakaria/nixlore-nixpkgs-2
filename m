@@ -1,17 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jql: 4.0.7 -> 5.0.1
-Date: Thu, 18 Aug 2022 21:35:46 +0000
-Message-ID: <186869.r1078038555@nixpkgs.nixlore.dev>
-In-Reply-To: <186869@nixpkgs.nixlore.dev>
-References: <186869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd-mana: init at 2.6.5
+Date: Thu, 18 Aug 2022 21:40:32 +0000
+Message-ID: <186986.rc949625615@nixpkgs.nixlore.dev>
+In-Reply-To: <186986.rc949363070@nixpkgs.nixlore.dev>
+References: <186986@nixpkgs.nixlore.dev> <186986.rc949363070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186869#pullrequestreview-1078038555
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186986#discussion_r949625615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/hostapd-mana/default.nix b/pkgs/tools/networking/hostapd-mana/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    CONFIG_SAE=y
+> +  '';
+> +
+> +  configurePhase = ''
+> +    cd hostapd
+> +    cp -v defconfig .config
+> +    echo "$extraConfig" >> .config
+> +    substituteInPlace Makefile --replace /usr/local $out
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+I only meant the line I commented on 😅
