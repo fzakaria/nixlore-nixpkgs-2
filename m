@@ -1,31 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pugixml: simplify outputs
-Date: Thu, 18 Aug 2022 21:08:27 +0000
-Message-ID: <187349.patch.05766cd33c70@nixpkgs.nixlore.dev>
-In-Reply-To: <187349@nixpkgs.nixlore.dev>
-References: <187349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
+Date: Thu, 18 Aug 2022 21:11:14 +0000
+Message-ID: <187303.rc949605609@nixpkgs.nixlore.dev>
+In-Reply-To: <187303.patch.8e89e1cd8bca@nixpkgs.nixlore.dev>
+References: <187303@nixpkgs.nixlore.dev> <187303.patch.8e89e1cd8bca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187349/commits/05766cd33c706c7795e1a8a09635d28ea29575ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r949605609
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pugixml/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    libXext
+> +    libXinerama
+> +    libXrandr
+> +  ];
+> +
+> +  pythonImportsCheck = [ "DisplayCAL" ];
+> +
+> +  doCheck = false; # Tests try to access an X11 session.
 
-diff --git a/pkgs/development/libraries/pugixml/default.nix b/pkgs/development/libraries/pugixml/default.nix
-index 73d890e03a41..0db6d5f98af8 100644
---- a/pkgs/development/libraries/pugixml/default.nix
-+++ b/pkgs/development/libraries/pugixml/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Udjx84mhLPJ1bU5WYDo73PAeeufS+vBLXZP0YbBvqLE=";
-   };
- 
--  outputs = if shared then [ "out" "dev" ] else [ "out" ];
-+  outputs = [ "out" ] ++ lib.optionals shared [ "dev" ];
- 
-   nativeBuildInputs = [ cmake validatePkgConfig ];
- 
+Can we use xvfb-run?
