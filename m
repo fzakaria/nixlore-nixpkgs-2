@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nextcord: 2.0.0 -> 2.1.0
-Date: Thu, 18 Aug 2022 22:02:06 +0000
-Message-ID: <187102.c1220015333@nixpkgs.nixlore.dev>
-In-Reply-To: <187102@nixpkgs.nixlore.dev>
-References: <187102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] linuxPackages.rtl8188eus-aircrack: unstable-2021-05-04 -> unstable-2022-03-19
+Date: Thu, 18 Aug 2022 22:09:33 +0000
+Message-ID: <187352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187102#issuecomment-1220015333
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187352
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For me the result directory seems to be empty :O
+Bot-based backport to `staging-22.05`, triggered by a label in #187322.
 
-It's a test and thus doesn't produce any output.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187352
+base-commit: 1afe0177d74bcfd1aa5a12fa7ba54dea4ae892a0
