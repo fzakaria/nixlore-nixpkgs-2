@@ -1,13 +1,13 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mangal: init at version 3.10.0
-Date: Thu, 18 Aug 2022 19:47:54 +0000
-Message-ID: <178002.rc949534727@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 21:14:11 +0000
+Message-ID: <178002.rc949607793@nixpkgs.nixlore.dev>
 In-Reply-To: <178002.rc948423333@nixpkgs.nixlore.dev>
 References: <178002@nixpkgs.nixlore.dev> <178002.rc948423333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#discussion_r949534727
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#discussion_r949607793
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postInstall = ''
 
-Well, not really hard-required, but why break cross-compilation when it can be supported from the start.
-
-And, yes, the cross-compiled package will have a different output, but it cannot really be avoided, if to generate the completion you need to run the compiled `$out/bin/mangal` binary. I am kinda confused why you say it works.
+Basically I don't know if the cross-compiling build environment also includes by default qemu to run the target application.
+If it doesn't then your change is necessary to not break cross compilation. If it does, then it would just work.
+In my case qemu is enabled in NixOS using `boot.binfmt.emulatedSystems = [ "armv7l-linux" "aarch64-linux" ];` in my config and the binary can be executed during the build and even after.
