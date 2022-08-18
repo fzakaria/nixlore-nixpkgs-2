@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.adafruit-platformdetect: 3.27.0 -> 3.27.1
-Date: Thu, 18 Aug 2022 21:14:10 +0000
-Message-ID: <187350.patch.ecba86f62f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <187350@nixpkgs.nixlore.dev>
-References: <187350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: init 7.0
+Date: Thu, 18 Aug 2022 21:16:05 +0000
+Message-ID: <187133.rc949609155@nixpkgs.nixlore.dev>
+In-Reply-To: <187133.rc949593479@nixpkgs.nixlore.dev>
+References: <187133@nixpkgs.nixlore.dev> <187133.rc949593479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187350/commits/ecba86f62f8db56ddefe15d726a0592e7fa585cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#discussion_r949609155
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+> @@ -51,7 +51,7 @@ platform_sources () {
+>      echo "    };"
+>  }
+>  
+> -sdk_packages () {
+> +aspnetcore_packages () {
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 69f87cc414b1..0cb34b22bd0b 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.27.0";
-+  version = "3.27.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-Ez3VQO52GgPhTXr1xlxr4BvouI41PVzppkutiqVjrUI=";
-+    hash = "sha256-HAymQ08RauE8oATYzKE+UaqMsmNK3O+VyLLd6w/jPFc=";
-   };
- 
-   nativeBuildInputs = [
+This is because the version for ASP.NET Core is different from the .NET Runtime version
