@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NSS patch 'nss-3.15.4-pem-support-20140109.patch.xz' URL is a 404
-Date: Thu, 18 Aug 2022 23:16:40 +0000
-Message-ID: <187314.c1220067475@nixpkgs.nixlore.dev>
-In-Reply-To: <187314@nixpkgs.nixlore.dev>
-References: <187314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythia: add fixDarwinDylibNames
+Date: Thu, 18 Aug 2022 23:19:07 +0000
+Message-ID: <187356.c1220068937@nixpkgs.nixlore.dev>
+In-Reply-To: <187356@nixpkgs.nixlore.dev>
+References: <187356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187314#issuecomment-1220067475
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187356#issuecomment-1220068937
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, we're dropping it #187357.
+```
+$ otool -l results/pythia/lib/libpythia8.dylib
+...
+Load command 3
+          cmd LC_ID_DYLIB
+      cmdsize 104
+         name /nix/store/h1cpg7srr7zfygz3rqzg04xvndw8y5vj-pythia-8.307/lib/libpythia8.dylib (offset 24)
+   time stamp 1 Wed Dec 31 21:00:01 1969
+      current version 0.0.0
+compatibility version 0.0.0
+...
+```
