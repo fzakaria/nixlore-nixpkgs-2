@@ -1,27 +1,17 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krunvm: add support for darwin
-Date: Thu, 18 Aug 2022 03:43:28 +0000
-Message-ID: <187003.rc948622356@nixpkgs.nixlore.dev>
-In-Reply-To: <187003.rc947456764@nixpkgs.nixlore.dev>
-References: <187003@nixpkgs.nixlore.dev> <187003.rc947456764@nixpkgs.nixlore.dev>
+Subject: Re: sbt pkg does not use prescribed JDK instance
+Date: Thu, 18 Aug 2022 04:06:32 +0000
+Message-ID: <186913.c1219018800@nixpkgs.nixlore.dev>
+In-Reply-To: <186913@nixpkgs.nixlore.dev>
+References: <186913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187003#discussion_r948622356
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186913#issuecomment-1219018800
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
-> @@ -22,17 +27,35 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    makeFlags = [ "PREFIX=${placeholder "out"}" ];
->  
-> +  postInstall = ''
-> +    mkdir -p $out/etc
-> +    install -D -m755 ${buildah-unwrapped.src}/docs/samples/registries.conf $out/etc/containers/registries.conf
-> +    install -D -m755 ${buildah-unwrapped.src}/tests/policy.json $out/etc/containers/policy.json
-> +  '';
+Yes, this is in fact how Nix is supposed to work. The overlay solution is somewhat of a large hammer, as that will configure every package which uses `jre` to use that particular one.
 
-I have moved the files to `share/krunvm`.
+Another solution is to say `sbtWithJRE = pkgs.sbt.override { jre = pkgs.jre11 };` to set that input for just that sbt.
