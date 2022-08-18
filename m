@@ -1,42 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.bless: init at 0.2.4
-Date: Thu, 18 Aug 2022 19:44:53 +0000
-Message-ID: <187335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.bless: init at 0.2.4
+Date: Thu, 18 Aug 2022 19:44:54 +0000
+Message-ID: <187335.patch.b1fb66a624bd@nixpkgs.nixlore.dev>
+In-Reply-To: <187335@nixpkgs.nixlore.dev>
+References: <187335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187335/commits/b1fb66a624bd19c1ce2558c518d09da84fd27a4e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library for creating a BLE Generic Attribute Profile (GATT) server
-
-https://github.com/kevincar/bless
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187335
-base-commit: d73c9e73d4da0f43da049d4e53211af216de7cf5
+ .../python-modules/bless/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bless/default.nix
+
+diff --git a/pkgs/development/python-modules/bless/default.nix b/pkgs/development/python-modules/bless/default.nix
+new file mode 100644
+index 000000000000..1bb92c410d8d
+--- /dev/null
++++ b/pkgs/development/python-modules/bless/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aioconsole
++, bleak
++, buildPythonPackage
++, fetchFromGitHub
++, numpy
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "bless";
++  version = "0.2.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "kevincar";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-lC1M6/9uawi4KpcK4/fAygENa9rZv9c7qCVdsZYtl5Q=";
++  };
++
++  propagatedBuildInputs = [
++    bleak
++  ];
++
++  checkInputs = [
++    aioconsole
++    numpy
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "bless"
++  ];
++
++  meta = with lib; {
++    description = "Library for creating a BLE Generic Attribute Profile (GATT) server";
++    homepage = "https://github.com/kevincar/bless";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53b1d402a3b1..18e67dbcdbef 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1363,6 +1363,8 @@ in {
+ 
+   blebox-uniapi = callPackage ../development/python-modules/blebox-uniapi { };
+ 
++  bless = callPackage ../development/python-modules/bless { };
++
+   blessed = callPackage ../development/python-modules/blessed { };
+ 
+   blessings = callPackage ../development/python-modules/blessings { };
