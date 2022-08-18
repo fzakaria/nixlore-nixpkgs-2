@@ -1,22 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirt: Do not add autostart network
-Date: Thu, 18 Aug 2022 13:46:33 +0000
-Message-ID: <186358.rc949154896@nixpkgs.nixlore.dev>
-In-Reply-To: <186358.rc948598160@nixpkgs.nixlore.dev>
-References: <186358@nixpkgs.nixlore.dev> <186358.rc948598160@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 13:48:06 +0000
+Message-ID: <186358.merged.1660830486@nixpkgs.nixlore.dev>
+In-Reply-To: <186358@nixpkgs.nixlore.dev>
+References: <186358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186358#discussion_r949154896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186358
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -293,7 +293,7 @@ in
->          # Copy default libvirt network config .xml files to /var/lib
->          # Files modified by the user will not be overwritten
->          for i in $(cd ${cfg.package}/var/lib && echo \
-> -            libvirt/qemu/networks/*.xml libvirt/qemu/networks/autostart/*.xml \
-
-I see your point and I do agree. Thanks. :)
+Merged into master as 6dc1c73aba11efa3229659bcaf596b21ef6f80bd.
