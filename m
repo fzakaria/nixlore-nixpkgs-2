@@ -1,57 +1,41 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: alsa-lib and alsa-plugins: impurities by default
-Date: Thu, 18 Aug 2022 16:40:15 +0000
-Message-ID: <187308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arkade: 0.8.32 -> 0.8.34
+Date: Thu, 18 Aug 2022 16:49:50 +0000
+Message-ID: <187309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187308
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187309
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When a derivation/program is built with alsa-lib at a specific version, it will look up `ALSA_PLUGIN_DIR` up at runtime, and discover the version of `alsa-plugins` that is available in the current system's closure on NixOS. This leads to errors like
+###### Description of changes
 
-```
-ALSA lib pcm.c:2655:(snd_pcm_open_conf) Either /nix/store/mdgpj79x2j8hmdlzpiby6g9dw631h7r4-alsa-plugins-1.2.7.1/lib/alsa-lib/libasound_module_pcm_pulse.so cannot be opened or _snd_pcm_pulse_open was not defined inside
-```
+https://github.com/alexellis/arkade/releases/tag/0.8.34
 
-This is because the derivation/program I am running was built with `alsa-lib` 1.2.6, but it is discovering `alsa-plugins` 1.2.7.1 at runtime, which makes this incompatible.
+###### Things done
 
-I believe this is an undiscovered impurity that has not been discovered since alsa-lib has not been updated for years. But now that it has, the impurity is obvious.
-
-`alsa-lib` in Nixpkgs was updated recently which exacerbates the issue.
-- https://github.com/NixOS/nixpkgs/commit/a1edc2fe67a6efd0c4fd0febb8008091daa5c2ef
-- https://github.com/NixOS/nixpkgs/commit/020ca659d7fd00f117c6aa308d1aaa276480f1f8
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build a program that uses alsa-lib from an older Nixpkgs like 22.05 or 21.11
-2. Run it, and see if it errors out similar to the error I posted
-
-### Expected behavior
-That the impurity would be fixed and unable to occur, like most things in Nixpkgs.
-
-### Additional context
-This was discovered mainly from debugging the following PR to Godot
-https://github.com/NixOS/nixpkgs/pull/186692#issuecomment-1219604294
-
-### Notify maintainers
-@L-as 
-
-### Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.13, NixOS, 22.11 (Raccoon), 22.11.20220729.2a93ea1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `""`
- - channels(matthew): `""`
- - nixpkgs: `/nix/store/1ha33ma070pyxw5kkcx61qi7ypzzxzah-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/187308
+GitHub: https://github.com/NixOS/nixpkgs/pull/187309
+base-commit: 0167bd19f94657cfaa5db7ce4339d91bd8d21a08
