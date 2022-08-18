@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
-Date: Thu, 18 Aug 2022 19:55:44 +0000
-Message-ID: <155426.rc949540428@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 19:55:57 +0000
+Message-ID: <155426.rc949540570@nixpkgs.nixlore.dev>
 In-Reply-To: <155426.patch.7255cc30da0a@nixpkgs.nixlore.dev>
 References: <155426@nixpkgs.nixlore.dev> <155426.patch.7255cc30da0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#discussion_r949540428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#discussion_r949540570
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/virtualisation/linode-config.nix b/nixos/modules/virtualisation/linode-config.nix
 > @@ -0,0 +1,77 @@
 > [...]
-> +    device = "/dev/sda";
-> +    autoResize = true;
+> +    usePredictableInterfaceNames = false;
+> +    useDHCP = false;
+> +    interfaces.eth0.useDHCP = true;
 > +  };
 > +
-> +  swapDevices = mkDefault [{ device = "/dev/sdb"; }];
-> +
-> +  ### Enable LISH and Linode Booting w/ GRUB
+> +  ### Install diagnostic tools for Linode support
 > +  #
+> +  environment.systemPackages = with pkgs; [
 
 ```suggestion
-  # Enable LISH and Linode Booting w/ GRUB
+  # Install diagnostic tools for Linode support
+  environment.systemPackages = with pkgs; [
 ```
