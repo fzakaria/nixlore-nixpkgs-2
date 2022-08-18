@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghorg: 1.8.5 -> 1.8.7
-Date: Thu, 18 Aug 2022 23:22:08 +0000
-Message-ID: <187362.patch.51c74db26bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <187362@nixpkgs.nixlore.dev>
-References: <187362@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
+Date: Thu, 18 Aug 2022 23:22:10 +0000
+Message-ID: <187204.rc949676671@nixpkgs.nixlore.dev>
+In-Reply-To: <187204.rc949024563@nixpkgs.nixlore.dev>
+References: <187204@nixpkgs.nixlore.dev> <187204.rc949024563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187362/commits/51c74db26bbfc5cc9a956bde55dd5af4f0d4a00e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204#discussion_r949676671
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/ghorg/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -47,11 +50,22 @@ stdenv.mkDerivation rec {
+> [...]
+>      pkg-config
+> -    autoreconfHook
+> +    (autoreconfHook.override {
+> +      automake = automake.overrideAttrs (attrs: {
+> +        patches = attrs.patches or [ ] ++ [
+> +          # Unable to find Python 3.10
+> +          (fetchpatch {
+> +            url = "https://github.com/autotools-mirror/automake/commit/930a9a73f4bb776ec334eff4cf6e182802841daa.patch";
 
-diff --git a/pkgs/applications/version-management/git-and-tools/ghorg/default.nix b/pkgs/applications/version-management/git-and-tools/ghorg/default.nix
-index 175a9ece1695..af2bff403572 100644
---- a/pkgs/applications/version-management/git-and-tools/ghorg/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/ghorg/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ghorg";
--  version = "1.8.5";
-+  version = "1.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "gabrie30";
-     repo = "ghorg";
-     rev = "v${version}";
--    sha256 = "sha256-r+w3r1owvAb8KTha5DcolMJ/jKue+7lAHKxLWe+YllE=";
-+    sha256 = "sha256-3NlGS6DTTE0FCsvNPBNaxxbYcKKwE3gd1jsfdxlTl38=";
-   };
- 
-   doCheck = false;
+I am unable to reproduce it any more.
