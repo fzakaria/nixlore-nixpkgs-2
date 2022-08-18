@@ -1,15 +1,24 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_[Backport_release-22.05]_zynaddsubfx:_3.0.5_?= =?utf-8?q?=E2=86=92_3.0.6?=
-Date: Thu, 18 Aug 2022 03:30:48 +0000
-Message-ID: <187206.merged.1660793448@nixpkgs.nixlore.dev>
-In-Reply-To: <187206@nixpkgs.nixlore.dev>
-References: <187206@nixpkgs.nixlore.dev>
+Subject: `cephes`
+Date: Thu, 18 Aug 2022 03:31:49 +0000
+Message-ID: <187214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187206
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187214
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 890fdd28ed9a39538fbfb10239ad1624a20f4a66.
+**Project description**
+Ancient scientific C library with no dependencies, forms subroutines for `scipy` and `torch`. 
+
+**Metadata**
+
+* homepage URL: https://netlib.org/cephes/
+* source URL: https://github.com/jeremybarnes/cephes
+* license: unclear
+* platforms: unix, linux, darwin, all, I think
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187214
