@@ -1,31 +1,38 @@
-From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vim/plugins/vim-plugin-names
-Date: Thu, 18 Aug 2022 14:53:37 +0000
-Message-ID: <187295.patch.6b9070a24037@nixpkgs.nixlore.dev>
-In-Reply-To: <187295@nixpkgs.nixlore.dev>
-References: <187295@nixpkgs.nixlore.dev>
+Subject: Gnome-shell/rt-scheduler: Failed to set RT scheduler: Operation not permitted
+Date: Thu, 18 Aug 2022 14:53:38 +0000
+Message-ID: <187296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187295/commits/6b9070a2403760e362948a4da84fccc2be61ecbc
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187296
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm trying to enable `rt-scheduler` on NixOS 22.05.
+I have `security.rtkit.enable = true;` and `"org/gnome/mutter" = { experimental-features = [ "scale-monitor-framebuffer" "rt-scheduler" ]; };` (in home-manager, checked using dconf).
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index ab252a8fc28e..20ef2c08aee0 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -643,7 +643,7 @@ https://github.com/folke/tokyonight.nvim/,,
- https://github.com/markonm/traces.vim/,,
- https://github.com/tjdevries/train.nvim/,,
- https://github.com/tremor-rs/tremor-vim/,,
--https://github.com/cappyzawa/trim.nvim/,HEAD,
-+https://github.com/cappyzawa/trim.nvim/,,
- https://github.com/folke/trouble.nvim/,,
- https://github.com/jgdavey/tslime.vim/,,
- https://github.com/Quramy/tsuquyomi/,,
+In my logs, I can see that it's trying to enable it:
+```
+Aug 18 16:35:22 nixos-xps .gnome-shell-wr[4452]: Enabling experimental feature 'rt-scheduler'
+```
+but it fails:
+```
+Aug 18 16:35:22 nixos-xps .gnome-shell-wr[4452]: Failed to set RT scheduler: Operation not permitted
+```
+
+I can see that rtkit is working because I see some lines like that:
+```
+Aug 18 16:35:16 nixos-xps rtkit-daemon[3798]: Successfully made thread 3792 of process 3792 owned by 'gdm' high priority at nice level -11.
+```
+
+I also see many lines like this but I don't know if it's related:
+```
+Aug 18 16:35:17 nixos-xps .gnome-shell-wr[3365]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+```
+
+@jtojnar @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187296
