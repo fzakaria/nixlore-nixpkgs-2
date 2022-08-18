@@ -1,78 +1,25 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vdrPlugins.streamdev: init at 0.6.3
-Date: Thu, 18 Aug 2022 20:50:16 +0000
-Message-ID: <187345.patch.0a1b21ff95d6@nixpkgs.nixlore.dev>
-In-Reply-To: <187345@nixpkgs.nixlore.dev>
-References: <187345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: init 7.0
+Date: Thu, 18 Aug 2022 20:51:19 +0000
+Message-ID: <187133.c1219949144@nixpkgs.nixlore.dev>
+In-Reply-To: <187133@nixpkgs.nixlore.dev>
+References: <187133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187345/commits/0a1b21ff95d641c69ac4b1cc17601f6a10da1481
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#issuecomment-1219949144
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/plugins.nix       |  2 +
- .../video/vdr/streamdev/default.nix           | 39 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/video/vdr/streamdev/default.nix
+> I dont think AOT is used in any packages in nixpkgs, so I dont think they are needed. Same with mono packages.
+>
+> Keep in mind that I only excluded them due to disk space concerns - if we prefer to be safer and dont worry about storage used, we can include them.
+>
+> We can also for example wait until their exclusion starts causing problems when updating. Maybe someone else can chime in here - @IvarWithoutBones ?
 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index 5e94ed562d23..4211faf3f9d4 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -14,6 +14,8 @@ in {
- 
-   softhddevice = callPackage ./softhddevice {};
- 
-+  streamdev = callPackage ./streamdev {};
-+
-   xineliboutput = callPackage ./xineliboutput {};
- 
-   skincurses = (mkPlugin "skincurses").overrideAttrs(oldAttr: {
-diff --git a/pkgs/applications/video/vdr/streamdev/default.nix b/pkgs/applications/video/vdr/streamdev/default.nix
-new file mode 100644
-index 000000000000..6ef00deab096
---- /dev/null
-+++ b/pkgs/applications/video/vdr/streamdev/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv
-+, fetchFromGitHub
-+, lib
-+, vdr
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "vdr-streamdev";
-+  version = "0.6.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "vdr-projects";
-+    repo = "vdr-plugin-streamdev";
-+    rev = version;
-+    sha256 = "sha256-12sASyFAnSuP2xQzr1KL/Am52ez6hiOUH/0zFH2bxhc=";
-+  };
-+
-+  # configure don't accept argument --prefix
-+  dontAddPrefix = true;
-+
-+  makeFlags = [
-+    "DESTDIR=$(out)"
-+    "LIBDIR=/lib/vdr"
-+    "LOCDIR=/share/locale"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [
-+    vdr
-+  ];
-+
-+  meta = with lib;{
-+    homepage = "https://github.com/vdr-projects/vdr-plugin-streamdev";
-+    description = "This PlugIn is a VDR implementation of the VTP (Video Transfer Protocol) Version 0.0.3 (see file PROTOCOL) and a basic HTTP Streaming Protocol.";
-+    maintainers = [ maintainers.ck3d ];
-+    license = licenses.gpl2;
-+    inherit (vdr.meta) platforms;
-+  };
-+}
+I do think disk usage is a valid concern here, although IMO saving ourselves from future issues is preferable as much as possible. Ive never encountered the `Microsoft.NETCore.App.Runtime.Mono.*` packages before though, seeing how nuget.org claims they're both ~50MB each i think we shouldnt add them.
+
+The others are just a few KB each though, Id say its definitely worth adding them. They're currently unused (AFAIK), but that might change in the future.
+
+Itd be nice if we could only propagate SDK deps if a project actually requests them, although im not sure thats possible without IFD.
