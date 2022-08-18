@@ -1,44 +1,35 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "pinn3" <iam@lacking.education>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: Remove comment regarding path needing to be a string
-Date: Thu, 18 Aug 2022 02:56:53 +0000
-Message-ID: <187210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: Remove comment regarding path needing to be a string
+Date: Thu, 18 Aug 2022 02:56:54 +0000
+Message-ID: <187210.patch.bab4cdd43a24@nixpkgs.nixlore.dev>
+In-Reply-To: <187210@nixpkgs.nixlore.dev>
+References: <187210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187210/commits/bab4cdd43a2497dd0fa6303b7f9cc00380e1c185
 X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The path was changed in 2019 from being a string type to an actual path
-type, and has apparently been working since then.
+It was changed in 2019 to be of the actual path type, and has apparently
+been working since then.
 
 Closes #143846
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187210
-base-commit: a6d96a709a1d0c64e361ae6a824ec4f62c426ad5
+ pkgs/build-support/fetchgit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index f516c3d5a03b..34a7a330c045 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -65,7 +65,7 @@ else
+ stdenvNoCC.mkDerivation {
+   inherit name;
+   builder = ./builder.sh;
+-  fetcher = ./nix-prefetch-git;  # This must be a string to ensure it's called with bash.
++  fetcher = ./nix-prefetch-git;
+ 
+   nativeBuildInputs = [ git ]
+     ++ lib.optionals fetchLFS [ git-lfs ];
