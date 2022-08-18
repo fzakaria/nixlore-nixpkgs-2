@@ -1,41 +1,109 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/libvirtd: point qemu-bridge-helper to store path
-Date: Thu, 18 Aug 2022 03:08:01 +0000
-Message-ID: <187211.patch.3e373de30151@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/libvirtd: init
+Date: Thu, 18 Aug 2022 03:08:02 +0000
+Message-ID: <187211.patch.38c67944cbca@nixpkgs.nixlore.dev>
 In-Reply-To: <187211@nixpkgs.nixlore.dev>
 References: <187211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187211/commits/3e373de30151f03ce839aabbf2c62d5e767b5dd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187211/commits/38c67944cbcaa9ba5c0c52ee7260da4f845ca914
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #165897
 ---
- nixos/modules/virtualisation/libvirtd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/libvirtd.nix                      | 49 +++++++++++++++++++
+ .../development/libraries/libvirt/default.nix |  3 ++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 nixos/tests/libvirtd.nix
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index c2ff6b611af5..be6ebb3eacc9 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -282,7 +282,7 @@ in
-       setuid = true;
-       owner = "root";
-       group = "root";
--      source = "/run/${dirName}/nix-helpers/qemu-bridge-helper";
-+      source = "${cfg.qemu.package}/libexec/qemu-bridge-helper";
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c718c292b257..b6192a5f26ad 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -284,6 +284,7 @@ in {
+   libreswan = handleTest ./libreswan.nix {};
+   librewolf = handleTest ./firefox.nix { firefoxPackage = pkgs.librewolf; };
+   libuiohook = handleTest ./libuiohook.nix {};
++  libvirtd = handleTest ./libvirtd.nix {};
+   lidarr = handleTest ./lidarr.nix {};
+   lightdm = handleTest ./lightdm.nix {};
+   lighttpd = handleTest ./lighttpd.nix {};
+diff --git a/nixos/tests/libvirtd.nix b/nixos/tests/libvirtd.nix
+new file mode 100644
+index 000000000000..1ab082c1e9d1
+--- /dev/null
++++ b/nixos/tests/libvirtd.nix
+@@ -0,0 +1,49 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "libvirtd";
++  meta.maintainers = with pkgs.lib.maintainers; [ fpletz ];
++
++  nodes = {
++    virthost =
++      { pkgs, ... }:
++      {
++        virtualisation = {
++          cores = 2;
++          memorySize = 2048;
++
++          libvirtd.enable = true;
++        };
++        networking.nameservers = [ "192.168.122.1" ];
++        security.polkit.enable = true;
++        environment.systemPackages = with pkgs; [ virt-manager ];
++      };
++  };
++
++  testScript = let
++    nixosInstallISO = (import ../release.nix {}).iso_minimal.${pkgs.hostPlatform.system};
++    virshShutdownCmd = if pkgs.stdenv.isx86_64 then "shutdown" else "destroy";
++  in ''
++    start_all()
++
++    virthost.wait_for_unit("sockets.target")
++
++    with subtest("enable default network"):
++      virthost.succeed("virsh net-start default")
++      virthost.succeed("virsh net-autostart default")
++      virthost.succeed("virsh net-info default")
++
++    with subtest("check if partition disk pools works with parted"):
++      virthost.succeed("fallocate -l100m /tmp/foo; losetup /dev/loop0 /tmp/foo; echo 'label: dos' | sfdisk /dev/loop0")
++      virthost.succeed("virsh pool-create-as foo disk --source-dev /dev/loop0 --target /dev")
++      virthost.succeed("virsh vol-create-as foo loop0p1 25MB")
++      virthost.succeed("virsh vol-create-as foo loop0p2 50MB")
++
++    with subtest("check if nixos install iso boots and network works"):
++      virthost.succeed(
++        "virt-install -n nixos --osinfo=nixos-unstable --ram=1024 --graphics=none --disk=`find ${nixosInstallISO}/iso -type f | head -n1`,readonly=on --import --noautoconsole"
++      )
++      virthost.succeed("virsh domstate nixos | grep running")
++      virthost.wait_until_succeeds("ping -c 1 nixos")
++      virthost.succeed("virsh ${virshShutdownCmd} nixos")
++      virthost.wait_until_succeeds("virsh domstate nixos | grep 'shut off'")
++  '';
++})
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index 5f1b0cc00377..adc9409ddf5c 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -36,6 +36,7 @@
+ , xhtml1
+ , yajl
+ , writeScript
++, nixosTests
  
-     systemd.packages = [ cfg.package ];
-@@ -308,7 +308,7 @@ in
-           ln -s --force "$emulator" /run/${dirName}/nix-emulators/
-         done
+   # Linux
+ , acl ? null
+@@ -349,6 +350,8 @@ stdenv.mkDerivation rec {
+     update-source-version perlPackages.SysVirt "$sysvirtVersion" --file="pkgs/top-level/perl-packages.nix"
+   '';
  
--        for helper in libexec/qemu-bridge-helper bin/qemu-pr-helper; do
-+        for helper in bin/qemu-pr-helper; do
-           ln -s --force ${cfg.qemu.package}/$helper /run/${dirName}/nix-helpers/
-         done
- 
++  passthru.tests.libvirtd = nixosTests.libvirtd;
++
+   meta = {
+     homepage = "https://libvirt.org/";
+     description = ''
