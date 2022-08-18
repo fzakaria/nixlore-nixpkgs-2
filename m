@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
-Date: Thu, 18 Aug 2022 21:20:40 +0000
-Message-ID: <185620.rc949612077@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 21:24:55 +0000
+Message-ID: <185620.rc949615498@nixpkgs.nixlore.dev>
 In-Reply-To: <185620.rc949521638@nixpkgs.nixlore.dev>
 References: <185620@nixpkgs.nixlore.dev> <185620.rc949521638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949612077
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949615498
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-> Even then, I would only diverge from upstream and disable it if it is causing other problems.
-
-If it is causing problems it is already extra maintenance burden we could have avoided.
-
-At least for python packages we enforce disabling linters and I think we should follow that in other places, too.
+We are optimizing for different things. Your opinion is legitimate too, no hard feelings. I'm currently not interested in pursuing disabling linting for Go projects. If it's a blocker, I'll close this PR.
