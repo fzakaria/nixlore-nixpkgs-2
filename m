@@ -1,33 +1,26 @@
-From: "Baitinq" <Baitinq@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: install-grub.pl fails when / is tmpfs
-Date: Thu, 18 Aug 2022 23:11:16 +0000
-Message-ID: <187361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: 1.7.3 -> 2.0.0
+Date: Thu, 18 Aug 2022 23:11:24 +0000
+Message-ID: <187260.r1078105378@nixpkgs.nixlore.dev>
+In-Reply-To: <187260@nixpkgs.nixlore.dev>
+References: <187260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187361
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187260#pullrequestreview-1078105378
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm attempting to migrate my root onto a tmpfs. When rebuilding the system, the system errors when switching configurations and the grub boot menu doesn't get properly updated. The exact error is:
+Approved.
 
-```
-Failed to get blkid info (returned 512) for / on none at /nix/store/...-install-grub.pl line 205.
-```
+Thanks, LGTM
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup / as tmpfs
-2. Install grub in efi mode (not sure if it happens as well in legacy mode)
+Result of `nixpkgs-review pr 187260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-Grub installs succesfully
+  2 packages built:
 
-EDIT: My mistake. I had grub attempting to install efi at /boot/efi and itself at /boot, when /boot was part of the tmpfs, and hence obviously couldnt logically install itself there.
+- python310Packages.discordpy
+- python39Packages.discordpy
 
-Duplicate of #94210
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/187361
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
