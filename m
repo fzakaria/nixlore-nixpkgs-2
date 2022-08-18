@@ -1,66 +1,21 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.superqt: 0.3.3 -> 0.3.5
-Date: Thu, 18 Aug 2022 11:28:13 +0000
-Message-ID: <187268.patch.c813975ef519@nixpkgs.nixlore.dev>
-In-Reply-To: <187268@nixpkgs.nixlore.dev>
-References: <187268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-awair: 0.2.3 -> 0.2.4
+Date: Thu, 18 Aug 2022 11:34:15 +0000
+Message-ID: <187137.c1219384386@nixpkgs.nixlore.dev>
+In-Reply-To: <187137@nixpkgs.nixlore.dev>
+References: <187137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187268/commits/c813975ef5193c44ab3c4fb80ec874f4821d81c3
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187137#issuecomment-1219384386
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/superqt/default.nix        | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 187137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index 4b5995104884..b8e1e9a202f3 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -5,25 +5,37 @@
- , pyqt5
- , qtpy
- , typing-extensions
--, pytest
- , pytestCheckHook
-+, pygments
- }:
- 
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.3.3";
-+  version = "0.3.5";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "napari";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-Ns3AFUL0BReIwTHfrlfXr/2GLtLvT7hfSjjh+r7btcY=";
-+    sha256 = "sha256-nKNFV/mzdugQ+UJ/qB0SkCSm5vEpvI/tgHYKJr6NEyg=";
-   };
--  format = "pyproject";
-+
-   nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ pyqt5 qtpy typing-extensions ];
--  checkInputs = [ pytestCheckHook pytest ];
-+
-+  propagatedBuildInputs = [
-+    pyqt5
-+    qtpy
-+    typing-extensions
-+    pygments
-+  ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-   doCheck = false; # Segfaults...
-+
-+  pythonImportsCheck = [ "superqt" ];
-+
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   meta = with lib; {
+  3 packages built:
+
+- home-assistant-component-tests.awair
+- python310Packages.python-awair
+- python39Packages.python-awair
