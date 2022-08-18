@@ -1,39 +1,19 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythia: add fixDarwinDylibNames
-Date: Thu, 18 Aug 2022 22:17:13 +0000
-Message-ID: <187356.patch.91e8f10dbd0b@nixpkgs.nixlore.dev>
-In-Reply-To: <187356@nixpkgs.nixlore.dev>
-References: <187356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpptoml: remove default outputs
+Date: Thu, 18 Aug 2022 22:19:34 +0000
+Message-ID: <187348.r1078072610@nixpkgs.nixlore.dev>
+In-Reply-To: <187348@nixpkgs.nixlore.dev>
+References: <187348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187356/commits/91e8f10dbd0beb873cb137c27cf8f4c23f1f8d6d
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187348#pullrequestreview-1078072610
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library not loaded: @rpath/libpythia8.dylib
----
- pkgs/development/libraries/physics/pythia/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index d33beb665998..a4706520ba4b 100644
---- a/pkgs/development/libraries/physics/pythia/default.nix
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, boost, fastjet, hepmc, lhapdf, rsync, zlib }:
-+{ lib, stdenv, fetchurl, boost, fastjet, fixDarwinDylibNames, hepmc, lhapdf, rsync, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "pythia";
-@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-5bFNRKpZQzMuMt1d2poY/dGgCFxxmOKNhA4EFn+mAT0=";
-   };
- 
--  nativeBuildInputs = [ rsync ];
-+  nativeBuildInputs = [ rsync ]
-+    ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
-   buildInputs = [ boost fastjet hepmc zlib lhapdf ];
- 
-   preConfigure = ''
+Looks like it was there [from the start](https://github.com/NixOS/nixpkgs/commit/43917084766a508d49141d2d6e470de150e5ae34)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
