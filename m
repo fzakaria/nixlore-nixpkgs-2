@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Thu, 18 Aug 2022 20:13:38 +0000
-Message-ID: <182909.r1077939668@nixpkgs.nixlore.dev>
-In-Reply-To: <182909@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbdplus: 0.1.2 -> 0.2.0
+Date: Thu, 18 Aug 2022 22:02:42 +0000
+Message-ID: <182921.c1220015828@nixpkgs.nixlore.dev>
+In-Reply-To: <182921@nixpkgs.nixlore.dev>
+References: <182921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#pullrequestreview-1077939668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182921#issuecomment-1220015828
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 182921` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- libbdplus
