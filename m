@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] hebbot: init at 2.1
-Date: Thu, 18 Aug 2022 17:41:59 +0000
-Message-ID: <187178.c1219761908@nixpkgs.nixlore.dev>
-In-Reply-To: <187178@nixpkgs.nixlore.dev>
-References: <187178@nixpkgs.nixlore.dev>
+Subject: Re: alsa-lib and alsa-plugins: impurities by default
+Date: Thu, 18 Aug 2022 17:42:46 +0000
+Message-ID: <187308.c1219762550@nixpkgs.nixlore.dev>
+In-Reply-To: <187308@nixpkgs.nixlore.dev>
+References: <187308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178#issuecomment-1219761908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187308#issuecomment-1219762550
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try fixing Darwin by adding the security framework?
+I'm not sure this is a bug, because it's for "plugins".
