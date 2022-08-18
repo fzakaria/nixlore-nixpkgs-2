@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymupdf: 1.20.1 -> 1.20.2
-Date: Wed, 17 Aug 2022 23:29:23 +0000
-Message-ID: <186858.merged.1660778963@nixpkgs.nixlore.dev>
-In-Reply-To: <186858@nixpkgs.nixlore.dev>
-References: <186858@nixpkgs.nixlore.dev>
+Subject: Re: `python310Packages.nbconvert` build failure on x86_64-linux as of `a093c35b`
+Date: Thu, 18 Aug 2022 00:52:06 +0000
+Message-ID: <186871.c1218805233@nixpkgs.nixlore.dev>
+In-Reply-To: <186871@nixpkgs.nixlore.dev>
+References: <186871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186858
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186871#issuecomment-1218805233
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e43b5e4bc1d80da0a39bf0155357d9bd4495cae.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/someones-bot-is-creating-multiple-repeated-issues-for-failing-packages/21054/3
