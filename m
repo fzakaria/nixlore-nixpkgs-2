@@ -1,25 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.58.0 -> 1.59.0
-Date: Thu, 18 Aug 2022 03:20:50 +0000
-Message-ID: <186862.r1076651536@nixpkgs.nixlore.dev>
-In-Reply-To: <186862@nixpkgs.nixlore.dev>
-References: <186862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krunvm: add support for darwin
+Date: Thu, 18 Aug 2022 03:43:28 +0000
+Message-ID: <187003.rc948622356@nixpkgs.nixlore.dev>
+In-Reply-To: <187003.rc947456764@nixpkgs.nixlore.dev>
+References: <187003@nixpkgs.nixlore.dev> <187003.rc947456764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186862#pullrequestreview-1076651536
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187003#discussion_r948622356
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
+> @@ -22,17 +27,35 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    makeFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/etc
+> +    install -D -m755 ${buildah-unwrapped.src}/docs/samples/registries.conf $out/etc/containers/registries.conf
+> +    install -D -m755 ${buildah-unwrapped.src}/tests/policy.json $out/etc/containers/policy.json
+> +  '';
 
-Result of `nixpkgs-review pr 186862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- exoscale-cli
-
-Seems to work
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+I have moved the files to `share/krunvm`.
