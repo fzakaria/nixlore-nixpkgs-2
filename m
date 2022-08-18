@@ -1,15 +1,23 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into patch-2
-Date: Thu, 18 Aug 2022 20:24:15 +0000
-Message-ID: <187339.patch.d46a280546ea@nixpkgs.nixlore.dev>
-In-Reply-To: <187339@nixpkgs.nixlore.dev>
-References: <187339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] hebbot: init at 2.1
+Date: Thu, 18 Aug 2022 20:25:33 +0000
+Message-ID: <187178.rc949565009@nixpkgs.nixlore.dev>
+In-Reply-To: <187178.rc949554003@nixpkgs.nixlore.dev>
+References: <187178@nixpkgs.nixlore.dev> <187178.rc949554003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187339/commits/d46a280546ead1ab5a1e33930f2cad86b24128a4
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187178#discussion_r949565009
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d46a280546ead1ab5a1e33930f2cad86b24128a4 is a merge and has no patch of its own.]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3986,6 +3986,10 @@ with pkgs;
+>  
+>    hebcal = callPackage ../tools/misc/hebcal {};
+>  
+> +  hebbot = callPackage ../servers/matrix-hebbot {
+> +     inherit (darwin.apple_sdk.frameworks) Security;
+
+I think splitting the difference here should be correct, right? One space less?
