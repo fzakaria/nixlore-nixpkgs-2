@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Load user's login shell environment for graphical sessions
-Date: Thu, 18 Aug 2022 08:32:13 +0000
-Message-ID: <187191.c1219191059@nixpkgs.nixlore.dev>
-In-Reply-To: <187191@nixpkgs.nixlore.dev>
-References: <187191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 1.12.0 -> 1.12.2
+Date: Thu, 18 Aug 2022 08:32:24 +0000
+Message-ID: <187076.r1076912666@nixpkgs.nixlore.dev>
+In-Reply-To: <187076@nixpkgs.nixlore.dev>
+References: <187076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187191#issuecomment-1219191059
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187076#pullrequestreview-1076912666
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was actually the next thing I wanted to tackle.
-I'll make a PR but I have to check if the SHELL variable is set and available if the script is run with sh on NixOS
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
