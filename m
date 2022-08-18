@@ -1,19 +1,31 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nuget-to-nix: small fixes, ryujinx: 1.1.213 -> 1.1.223
-Date: Thu, 18 Aug 2022 20:29:56 +0000
-Message-ID: <187150.c1219929411@nixpkgs.nixlore.dev>
-In-Reply-To: <187150@nixpkgs.nixlore.dev>
-References: <187150@nixpkgs.nixlore.dev>
+Date: Thu, 18 Aug 2022 20:32:27 +0000
+Message-ID: <187150.rc949573045@nixpkgs.nixlore.dev>
+In-Reply-To: <187150.patch.34281ff4791d@nixpkgs.nixlore.dev>
+References: <187150@nixpkgs.nixlore.dev> <187150.patch.34281ff4791d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187150#issuecomment-1219929411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187150#discussion_r949573045
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Alternatively, should we have a SDK-specific `nuget-to-nix`, like `dotnetCorePackages.sdk_6_0.passthru.nuget-to-nix` that automatically applies the correct exclusion list?
+> diff --git a/pkgs/applications/emulators/ryujinx/updater.sh b/pkgs/applications/emulators/ryujinx/updater.sh
+> @@ -75,16 +75,4 @@ fi
+> [...]
+> -mkdir nuget_tmp.packages
+> -DOTNET_CLI_TELEMETRY_OPTOUT=1 dotnet restore Ryujinx.sln --packages nuget_tmp.packages
+> -
+> -nuget-to-nix ./nuget_tmp.packages >"$DEPS_FILE"
+> -
+> -popd
+> -rm -r "$SRC"
+> +$(nix-build -A ryujinx.fetch-deps --no-out-link) "$DEPS_FILE"
 
-Since `nuget-to-nix` is just meant to generate lockfiles for `buildDotnetModule`, I dont really see the usecase for that. With `buildDotnetModule` it should be based off of the SDK used by the derivation already.
-
-Im opposed to adding it, I just dont understand why you would need it
+Github wont let me comment on the line since its too high above any changes, but https://github.com/NixOS/nixpkgs/pull/187150/files#diff-83a0ea3f9e13f2d6a738a3b9e2bb99b828c78f03af844e9371b762232320cffdR2 should be changed to:
+```shell
+#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl common-updater-scripts nix-prefetch-git jq
+```
+The `fetch-deps` script already propagates `nuget-to-nix` and the SDK.
