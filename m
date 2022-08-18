@@ -1,35 +1,15 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanboard: correct homepage url
-Date: Thu, 18 Aug 2022 09:20:07 +0000
-Message-ID: <187249.patch.60e47734f659@nixpkgs.nixlore.dev>
-In-Reply-To: <187249@nixpkgs.nixlore.dev>
-References: <187249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: unstable-2022-08-01 -> 0.2.7
+Date: Thu, 18 Aug 2022 09:22:18 +0000
+Message-ID: <187245.c1219243743@nixpkgs.nixlore.dev>
+In-Reply-To: <187245@nixpkgs.nixlore.dev>
+References: <187245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187249/commits/60e47734f65967fefaf64a2a84464c8f067491a9
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187245#issuecomment-1219243743
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Kanboard GitHub Repo [1] references https://kanboard.org, not the
-https://kanboard.net.
-
-[1]: https://github.com/kanboard/kanboard
----
- pkgs/applications/misc/kanboard/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/kanboard/default.nix b/pkgs/applications/misc/kanboard/default.nix
-index 49e8688cb59c..10b08bed506d 100644
---- a/pkgs/applications/misc/kanboard/default.nix
-+++ b/pkgs/applications/misc/kanboard/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Kanban project management software";
--    homepage = "https://kanboard.net";
-+    homepage = "https://kanboard.org";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lheckemann ];
-   };
+Doesn't the script install all the themes by default? (all colors, all variants). Why should we change it?
