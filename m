@@ -1,27 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treemix: init at 1.13
-Date: Thu, 18 Aug 2022 00:24:59 +0000
-Message-ID: <181954.rc948548108@nixpkgs.nixlore.dev>
-In-Reply-To: <181954.rc930437060@nixpkgs.nixlore.dev>
-References: <181954@nixpkgs.nixlore.dev> <181954.rc930437060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmc: init at 5.63.0
+Date: Thu, 18 Aug 2022 00:25:21 +0000
+Message-ID: <181597.rc948548226@nixpkgs.nixlore.dev>
+In-Reply-To: <181597.rc948535231@nixpkgs.nixlore.dev>
+References: <181597@nixpkgs.nixlore.dev> <181597.rc948535231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181954#discussion_r948548108
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181597#discussion_r948548226
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/treemix/default.nix b/pkgs/applications/science/biology/treemix/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +  buildInputs = [ zlib gsl boost ];
 > +
-> +  meta = with lib ; {
-> +    description = "Inference of patterns of population splitting and mixing from genome-wide allele frequency data";
-> +    homepage = "https://bitbucket.org/nygcresearch/treemix/wiki/Home";
-> +    license = licenses.gpl3Only;
-> +    maintainers = [ maintainers.bzizou ];
-> +    platforms = platforms.all;
+> +  # TODO: add jbmc support
+> +  cmakeFlags = [ "-DWITH_JBMC=OFF" "-Dsat_impl=cadical" "-Dcadical_INCLUDE_DIR=${cadical.dev}/include" ];
+> +
+> +  preConfigure = ''
+> +    # fix library_check.sh interpreter error
+> +    patchShebangs .
+> +  '';
 
-@bzizou please resolve this.
+Done
