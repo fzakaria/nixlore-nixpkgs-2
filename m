@@ -1,24 +1,27 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotags: reinit at 1.4.1
-Date: Thu, 18 Aug 2022 04:48:31 +0000
-Message-ID: <184562.rc948645887@nixpkgs.nixlore.dev>
-In-Reply-To: <184562.rc947816013@nixpkgs.nixlore.dev>
-References: <184562@nixpkgs.nixlore.dev> <184562.rc947816013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 6.61 -> 6.65
+Date: Thu, 18 Aug 2022 05:22:15 +0000
+Message-ID: <184663.rc948659832@nixpkgs.nixlore.dev>
+In-Reply-To: <184663.rc945129684@nixpkgs.nixlore.dev>
+References: <184663@nixpkgs.nixlore.dev> <184663.rc945129684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184562#discussion_r948645887
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184663#discussion_r948659832
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13498,6 +13498,15 @@
->      githubId = 619015;
->      name = "Svintsov Dmitry";
->    };
-> +  urandom = {
+> diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+> @@ -19,12 +19,12 @@
+> [...]
+> +  version = "6.64";
+>  
+>    src = fetchurl {
+>      url = "https://www.reaper.fm/files/${lib.versions.major version}.x/reaper${builtins.replaceStrings ["."] [""] version}_linux_${stdenv.hostPlatform.qemuArch}.tar.xz";
+>      hash = {
+> -      x86_64-linux = "sha256-Lp2EVky1+ruc86LdMmvhZIisoYl0OxdkVnN3h/u09IQ=";
+> +      x86_64-linux = "sha256-pg4cqhfIhtHKW4x/p/QTeZBqVIZW6DbsHFRvqt8fhNQ=";
+>        aarch64-linux = "sha256-sPLCMA//xAdWXjY7++R6eLWS56Zi0u+9ju7JlICGvVc=";
 
-my online identity is currently centered around the `urandom` handle, unfortunately my github account dates back to high school, and somebody else took that handle before I could correct things here.
-
-you will also note my email domain is `urandom.co.uk`, and I am urandom on [discourse](https://discourse.nixos.org/u/urandom), [sourcehut](https://git.sr.ht/~urandom), and other platforms.
+Fixed the updater in https://github.com/NixOS/nixpkgs/pull/180080
