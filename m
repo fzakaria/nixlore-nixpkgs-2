@@ -1,25 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: enable native-comp
-Date: Thu, 18 Aug 2022 12:44:59 +0000
-Message-ID: <176780.rc949087552@nixpkgs.nixlore.dev>
-In-Reply-To: <176780.rc947914416@nixpkgs.nixlore.dev>
-References: <176780@nixpkgs.nixlore.dev> <176780.rc947914416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pacmc: init at 0.5.2
+Date: Thu, 18 Aug 2022 14:36:00 +0000
+Message-ID: <177032.rc949224378@nixpkgs.nixlore.dev>
+In-Reply-To: <177032.patch.d42bbe534451@nixpkgs.nixlore.dev>
+References: <177032@nixpkgs.nixlore.dev> <177032.patch.d42bbe534451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176780#discussion_r949087552
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177032#discussion_r949224378
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/site-start.el b/pkgs/applications/editors/emacs/site-start.el
-> @@ -53,6 +53,9 @@ least specific (the system profile)"
->                          (nix--profile-paths))
->                  native-comp-eln-load-path)))
->  
-> +;;; Disable asynchronously deferred native-comp by default
-> +(setq native-comp-deferred-compilation nil)
+> diff --git a/pkgs/tools/games/minecraft/pacmc/default.nix b/pkgs/tools/games/minecraft/pacmc/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    url = "https://github.com/jakobkmar/pacmc/releases/download/${version}/pacmc-${version}.tar";
+> +    sha256 = "06qskp4n9ik3pya8j61zsi0dz0h2wx1r8w9qldlyp41qrl5g8zl7";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
 
-Regarding upstream's default, one may argue that upstream does not enable native-comp by default. However, since this change is mentioned in the release notes, it should be fine.
-
-@lheckemann What you suggested has been done.
+It can be removed, `makeWrapper` will create it.
