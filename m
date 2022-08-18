@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bless: init at 0.2.4
-Date: Thu, 18 Aug 2022 20:19:13 +0000
-Message-ID: <187335.c1219920164@nixpkgs.nixlore.dev>
-In-Reply-To: <187335@nixpkgs.nixlore.dev>
-References: <187335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.colord: enable the daemon
+Date: Thu, 18 Aug 2022 20:22:35 +0000
+Message-ID: <187121.c1219923054@nixpkgs.nixlore.dev>
+In-Reply-To: <187121@nixpkgs.nixlore.dev>
+References: <187121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187335#issuecomment-1219920164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187121#issuecomment-1219923054
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.bless
-- python39Packages.bless
+Oh right, `pkgsStatic.colord` is transitively broken because it depends on systemd.  Well, that's something to fix, but it's out of scope for this PR.
