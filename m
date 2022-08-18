@@ -1,27 +1,21 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd-mana: init at 2.6.5
-Date: Thu, 18 Aug 2022 17:47:06 +0000
-Message-ID: <186986.rc949430420@nixpkgs.nixlore.dev>
-In-Reply-To: <186986.rc949363070@nixpkgs.nixlore.dev>
-References: <186986@nixpkgs.nixlore.dev> <186986.rc949363070@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging Request] ryujinx-ldn
+Date: Thu, 18 Aug 2022 18:33:33 +0000
+Message-ID: <187020.c1219808308@nixpkgs.nixlore.dev>
+In-Reply-To: <187020@nixpkgs.nixlore.dev>
+References: <187020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186986#discussion_r949430420
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187020#issuecomment-1219808308
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/hostapd-mana/default.nix b/pkgs/tools/networking/hostapd-mana/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    CONFIG_SAE=y
-> +  '';
-> +
-> +  configurePhase = ''
-> +    cd hostapd
-> +    cp -v defconfig .config
-> +    echo "$extraConfig" >> .config
-> +    substituteInPlace Makefile --replace /usr/local $out
+Hi! I am one of the maintainers of the existing Ryujinx package and thought I'd give my two cents on this.
 
-done
+The source code for Ryujinx LDN is currently not released, because of that we would have to `patchelf` a precompiled binary which can be quite a pain with dotnet application if I recall correctly.
+
+I've also talked to upstream devs about this version before, i believe they said the code needs a rework and won't be released to the public before that's done. Based on the link in the issue description it also hasn't been updated for quite a while.
+
+I'm personally inclined to wait with packaging this build until that's finished.
