@@ -1,27 +1,25 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added package: adwaita-dark-amoled gtk theme
-Date: Fri, 19 Aug 2022 14:01:16 +0000
-Message-ID: <187146.rc950222294@nixpkgs.nixlore.dev>
-In-Reply-To: <187146.rc950199521@nixpkgs.nixlore.dev>
-References: <187146@nixpkgs.nixlore.dev> <187146.rc950199521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-kernels: 5.19.1 -> 5.19.2
+Date: Fri, 19 Aug 2022 14:02:03 +0000
+Message-ID: <187126.c1220718137@nixpkgs.nixlore.dev>
+In-Reply-To: <187126@nixpkgs.nixlore.dev>
+References: <187126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187146#discussion_r950222294
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187126#issuecomment-1220718137
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/adwaita-dark-amoled/default.nix b/pkgs/data/themes/adwaita-dark-amoled/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  '';
-> +
-> +  preferLocalBuild = true;
-> +
-> +  meta = with lib; {
-> +    description = "A full black GTK3 theme, based on Adwaita";
-> +    homepage = "https://gitlab.com/tearch-linux/artworks/themes-and-icons/adwaita-dark-amoled";
-> +    license = licenses.gpl3;
+Hello driver maintainers!
 
-Oh wait, it is. It's just hidden in between the GPL text.
+Upstream kernel 5.19  is breaking drivers:
+* rtl8189fs: @puffnfresh
+* rtl8814au: @lassulus #187496
+* rtl8821au: @plchldr
+* rtl8821ce: @hhm @ivar
+* rtl8821cu: @contrun
+* rtl88x2bu: @ralith #187457
+
+Would be nice to have packages updated to avoid driver being marked as broken.
