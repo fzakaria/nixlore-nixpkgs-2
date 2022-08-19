@@ -1,15 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: implementation of cr16 cross-compile
-Date: Tue, 19 Apr 2022 14:16:06 +0000
-Message-ID: <102049.c1102711436@nixpkgs.nixlore.dev>
-In-Reply-To: <102049@nixpkgs.nixlore.dev>
-References: <102049@nixpkgs.nixlore.dev>
+Subject: Re: Cinnamon crashes and breaks when launching "Virtual keyboard"
+Date: Fri, 19 Aug 2022 09:51:06 +0000
+Message-ID: <101881.c1220480478@nixpkgs.nixlore.dev>
+In-Reply-To: <101881@nixpkgs.nixlore.dev>
+References: <101881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102049#issuecomment-1102711436
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101881#issuecomment-1220480478
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I can confirm installing caribou fixes the issue. I haven't really looked into it yet, the related line is likely at
+https://github.com/linuxmint/cinnamon/blob/5.4.10/js/ui/virtualKeyboard.js#L268
+
+And I managed to SIGSEGV gjs-console (cjs-console) in a `nix-shell -p cinnamon.cjs -p gnome.caribou` shell with:
+
+```js
+const Caribou = imports.gi.Caribou;
+new Caribou.KeyboardModel({ keyboard_type: 'tablet' });
+```
+I search for the output `Failed to load keyboard file tablet/us: Could not find layout file for us`, and found this https://github.com/GNOME/caribou/blob/master/libcaribou/xml-deserializer.vala#L33
+
+So I do `XDG_DATA_DIRS=$(nix-build -A gnome.caribou)/share:$XDG_DATA_DIRS` and the SIGSEGV is gone. So I guess caribou is needed for this case.
