@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty-themes: 2022-05-04 -> 2022-08-11
-Date: Fri, 19 Aug 2022 02:53:19 +0000
-Message-ID: <186552.c1220186185@nixpkgs.nixlore.dev>
-In-Reply-To: <186552@nixpkgs.nixlore.dev>
-References: <186552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] abseil-cpp: lock in provided vocabulary types
+Date: Fri, 19 Aug 2022 04:15:48 +0000
+Message-ID: <186490.c1220230753@nixpkgs.nixlore.dev>
+In-Reply-To: <186490@nixpkgs.nixlore.dev>
+References: <186490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186552#issuecomment-1220186185
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186490#issuecomment-1220230753
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can do a squash merge. Yeah for trivial update one commit for one package is enough, some committers prefer to sign their merge / some PRs are not suitable for squash merge (like those that touches more than one package) and merging maybe blocked in that case so it is always a good idea to fixup the change when possible.
+> I mean, of course it doesn’t, because you’ve now configured it to never use std::string_view. Since that isn’t a configuration or-tools supports, I’m somewhat worried that we’ll need to maintain a growing number of patches like this over time.
+>
+> What do you think of allowing `cxxStandard` to vary as long as `static = true` (which it is for `or-tools`)?
+
+I think it's better to patch `or-tools` than to complicate the interface to `abseil`. I wouldn't expect this to require too many patches like this, but the risk of it is the reason I suggested to switch to the standard implementations in a somewhat timely manner.
+
+> > I think we can try to switch over to the `std` provided implementations with 202206 and start phasing out the older LTSs soon.
+> 
+> Does 202206 change something relevant here?
+
+No, but in my opinion a new version is a good opportunity to do the switch.
+
+> Abseil’s `options.h` documents that forcing the `std` implementations “requires that all code using Abseil is built in C++17 mode or later”, which was evidently not the case at least as of #143967.
+
+`grpc` and dependents work fine with C++17. [Fedora](https://src.fedoraproject.org/rpms/grpc/blob/f37/f/grpc.spec), [Arch](https://github.com/archlinux/svntogit-community/blob/packages/grpc/trunk/PKGBUILD#L36), and [Homebrew](https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/grpc.rb#L64) all do this already, so we wouldn't be the only ones.
