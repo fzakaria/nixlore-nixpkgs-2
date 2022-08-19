@@ -1,27 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.distutils_extra: remove blank line
-Date: Fri, 19 Aug 2022 09:55:17 +0000
-Message-ID: <187423.patch.a59d71c826be@nixpkgs.nixlore.dev>
-In-Reply-To: <187423@nixpkgs.nixlore.dev>
-References: <187423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
+Date: Fri, 19 Aug 2022 09:56:00 +0000
+Message-ID: <187204.rc950023239@nixpkgs.nixlore.dev>
+In-Reply-To: <187204.patch.b1f6c0325851@nixpkgs.nixlore.dev>
+References: <187204@nixpkgs.nixlore.dev> <187204.patch.b1f6c0325851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187423/commits/a59d71c826bed0b35ef2502b0519ff50d527d95b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204#discussion_r950023239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/distutils_extra/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -47,8 +48,6 @@ stdenv.mkDerivation rec {
+>      ./utf8-xmlErrorFuncHandler.patch
+>    ];
+>  
+> -  strictDeps = true;
 
-diff --git a/pkgs/development/python-modules/distutils_extra/default.nix b/pkgs/development/python-modules/distutils_extra/default.nix
-index 3279fa2ca659..9214c3b430a9 100644
---- a/pkgs/development/python-modules/distutils_extra/default.nix
-+++ b/pkgs/development/python-modules/distutils_extra/default.nix
-@@ -1,4 +1,3 @@
--
- { lib
- , buildPythonPackage
- , fetchurl
+Maybe this can now be added back? Also maybe it looks for the python in nativeBuildInputs?
