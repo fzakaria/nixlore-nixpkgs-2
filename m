@@ -1,37 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.types-pytz: 2022.1.2 -> 2022.2.1.0
-Date: Fri, 19 Aug 2022 10:43:43 +0000
-Message-ID: <187433.patch.3f23670311f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.types-requests: 2.28.8 -> 2.28.9
+Date: Fri, 19 Aug 2022 10:43:44 +0000
+Message-ID: <187433.patch.1f5f7712921e@nixpkgs.nixlore.dev>
 In-Reply-To: <187433@nixpkgs.nixlore.dev>
 References: <187433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187433/commits/3f23670311f468eb3b737ae940093c3f67868722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187433/commits/1f5f7712921e4759057f7e90a5f63e2a326cc538
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-pytz/default.nix | 4 ++--
+ pkgs/development/python-modules/types-requests/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
-index fe533ab5ea3c..a74673b05518 100644
---- a/pkgs/development/python-modules/types-pytz/default.nix
-+++ b/pkgs/development/python-modules/types-pytz/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
+index f8b663abe6fe..12b38156473b 100644
+--- a/pkgs/development/python-modules/types-requests/default.nix
++++ b/pkgs/development/python-modules/types-requests/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "types-pytz";
--  version = "2022.1.2";
-+  version = "2022.2.1.0";
+   pname = "types-requests";
+-  version = "2.28.8";
++  version = "2.28.9";
    format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-GoslwiXF5r2EaKqetF3dOzN/ZxbUByrQqk7x5BR47rw=";
-+    sha256 = "sha256-R8+xnFK591iWRAVB2zkv0xKjWyecYwelMdtxFS6mPis=";
+-    sha256 = "sha256-ep97FS1ZShwY3UkyzdJZa4777t/XPKpOSrs3VYBbRoU=";
++    sha256 = "sha256-/q9YG9WASXpH/oRdUG+juRtITPcG/yd3TodlmDfemWI=";
    };
  
-   # Modules doesn't have tests
+   propagatedBuildInputs = [
