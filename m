@@ -1,27 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: init at 0.0-2172-g238b6df6
-Date: Fri, 19 Aug 2022 18:15:39 +0000
-Message-ID: <186224.rc950455411@nixpkgs.nixlore.dev>
-In-Reply-To: <186224.rc950417323@nixpkgs.nixlore.dev>
-References: <186224@nixpkgs.nixlore.dev> <186224.rc950417323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] gst_all_1: 1.20.1 -> 1.20.3, fix CVE-2022-(192[0-5]|2122)
+Date: Fri, 19 Aug 2022 18:18:59 +0000
+Message-ID: <186080.merged.1660933139@nixpkgs.nixlore.dev>
+In-Reply-To: <186080@nixpkgs.nixlore.dev>
+References: <186080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186224#discussion_r950455411
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186080
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/verible/default.nix b/pkgs/development/tools/verible/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    flex       # We use local flex and bison as WORKSPACE sources fail
-> +    bison      # .. to compile with newer glibc
-> +    python3
-> +  ];
-> +
-> +  postPatch = ''
-> +    patchShebangs .
-
-They are not in a common directory, there are in the order of 45 files in 15 directories involved. Is there a way to narrow the patchShebang pattern with a recursive match of `**/*.py`, `**/*.sh` ?
+Merged into staging-22.05 as 29b1be147067c4cf81529efb0af303e54e7ec8b2.
