@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "karthanistyr" <karthanistyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] haskellPackages: update stackage and hackage
-Date: Fri, 19 Aug 2022 12:45:19 +0000
-Message-ID: <185755.merged.1660913119@nixpkgs.nixlore.dev>
-In-Reply-To: <185755@nixpkgs.nixlore.dev>
-References: <185755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uboot: Copy additional DT property for pi400 PHY
+Date: Fri, 19 Aug 2022 14:20:32 +0000
+Message-ID: <185905.c1220737873@nixpkgs.nixlore.dev>
+In-Reply-To: <185905@nixpkgs.nixlore.dev>
+References: <185905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185755
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185905#issuecomment-1220737873
+X-GitHub-Login: karthanistyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd80584a491ccae05657490f95edd9c12b1a28dc.
+Resent to u-boot for lack of feedback… https://patchwork.ozlabs.org/project/uboot/list/?series=314524
