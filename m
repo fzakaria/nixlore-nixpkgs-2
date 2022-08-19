@@ -1,27 +1,16 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tessen: init at 2.1.2
-Date: Fri, 19 Aug 2022 00:19:45 +0000
-Message-ID: <187148.rc949698011@nixpkgs.nixlore.dev>
-In-Reply-To: <187148.patch.9ba64cc54fd8@nixpkgs.nixlore.dev>
-References: <187148@nixpkgs.nixlore.dev> <187148.patch.9ba64cc54fd8@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 00:20:57 +0000
+Message-ID: <187148.r1078137944@nixpkgs.nixlore.dev>
+In-Reply-To: <187148@nixpkgs.nixlore.dev>
+References: <187148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#discussion_r949698011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#pullrequestreview-1078137944
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tessen/default.nix b/pkgs/applications/misc/tessen/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      wtype
-> +    ];
-> +  in ''
-> +    patchShebangs $out/bin
-> +    wrapProgram $out/bin/tessen --prefix PATH : ${wrapperPath}
-> +  '';
-> +
-> +  meta = with lib; {
-
-Since this is linux/wayland-only, could you add `platform = platforms.linux`?
+Awesome, looks good, just noticed some small issues.
+Also, please squash the change - it should be a single commit only.
