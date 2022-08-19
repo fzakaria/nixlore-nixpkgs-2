@@ -1,42 +1,39 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl88x2bu: 2022-05-23 -> 2022-08-18
-Date: Fri, 19 Aug 2022 14:28:49 +0000
-Message-ID: <187457.patch.e5f96e7551ea@nixpkgs.nixlore.dev>
-In-Reply-To: <187457@nixpkgs.nixlore.dev>
-References: <187457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papermc: 1.18.2r313 -> 1.19.2r131
+Date: Fri, 19 Aug 2022 14:28:52 +0000
+Message-ID: <187458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187457/commits/e5f96e7551ea33f765068bc92dd61313492c0e6f
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187458
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build with 5.19.2 and 6.0.
+###### Description of changes
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index cd13c48779ea..adc11f17272a 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rtl88x2bu";
--  version = "${kernel.version}-unstable-2022-05-23";
-+  version = "${kernel.version}-unstable-2022-08-18";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "88x2bu-20210702";
--    rev = "3fbe980a9a8cee223e4671449128212cf7514b3c";
--    sha256 = "1p4bp8g94ny385nl3m2ca824dbm6lhjvh7s5rqyzk220il2sa0nd";
-+    rev = "6dda660a6af1b18654bbbbedd933cdf30683b7a1";
-+    sha256 = "sha256-o+SLc8EQA3DHYdZQToyoZS0TFkuVEnFStQQUOCFPYXI=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/187458
+base-commit: cd907d4b84c7bd6a0bbdf89a8695a65101da5fb4
