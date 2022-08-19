@@ -1,41 +1,15 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.uamqp: fix build on Darwin
-Date: Fri, 19 Aug 2022 17:31:36 +0000
-Message-ID: <187475.patch.58c4d8ad86e1@nixpkgs.nixlore.dev>
-In-Reply-To: <187475@nixpkgs.nixlore.dev>
-References: <187475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portunus: 1.1.0-beta.2 -> 1.1.0
+Date: Fri, 19 Aug 2022 17:32:32 +0000
+Message-ID: <187460.merged.1660930352@nixpkgs.nixlore.dev>
+In-Reply-To: <187460@nixpkgs.nixlore.dev>
+References: <187460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187475/commits/58c4d8ad86e1cffe18acdbb2091aeaaf1a30199b
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uamqp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 261e50b9afab..1a087c10d8f1 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -9,6 +9,7 @@
- , fetchpatch
- , fetchPypi
- , isPy3k
-+, libcxxabi
- , openssl
- , Security
- , six
-@@ -58,6 +59,10 @@ buildPythonPackage rec {
-     enum34
-   ];
- 
-+  LDFLAGS = lib.optionals stdenv.isDarwin [
-+    "-L${lib.getLib libcxxabi}/lib"
-+  ];
-+
-   dontUseCmakeConfigure = true;
- 
-   # Project has no tests
+Merged into master as d148f6dedf12ad81a547ecb0236a2fd4d6ca9484.
