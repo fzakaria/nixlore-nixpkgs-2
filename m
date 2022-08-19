@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_4_hardened: don't build on x86_64-linux anymore
-Date: Fri, 19 Aug 2022 19:06:33 +0000
-Message-ID: <187409.c1221012316@nixpkgs.nixlore.dev>
-In-Reply-To: <187409@nixpkgs.nixlore.dev>
-References: <187409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pep8-naming: fix tests for flake8 => 5
+Date: Fri, 19 Aug 2022 19:06:36 +0000
+Message-ID: <187461.c1221012348@nixpkgs.nixlore.dev>
+In-Reply-To: <187461@nixpkgs.nixlore.dev>
+References: <187461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187409#issuecomment-1221012316
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187461#issuecomment-1221012348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought so originally but then I found that older branches build and even 5.4 builds on aarch64-linux, so _theoretically_ those might be used by someone.
+@ofborg build python310Packages.pep8-naming
