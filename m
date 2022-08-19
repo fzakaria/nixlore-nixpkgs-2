@@ -1,23 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.scikitimage: 0.18.3 -> 0.19.3 + broken packages
-Date: Fri, 19 Aug 2022 17:25:00 +0000
-Message-ID: <181972.rc950418804@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 17:25:15 +0000
+Message-ID: <181972.rc950418991@nixpkgs.nixlore.dev>
 In-Reply-To: <181972.r1079139978@nixpkgs.nixlore.dev>
 References: <181972@nixpkgs.nixlore.dev> <181972.r1079139978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972#discussion_r950418804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972#discussion_r950418991
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4258,7 +4261,13 @@ in {
+> @@ -1195,7 +1195,10 @@ in {
 >  
->    img2pdf = callPackage ../development/python-modules/img2pdf { };
+>    basiciw = callPackage ../development/python-modules/basiciw { };
 >  
-> -  imgaug = callPackage ../development/python-modules/imgaug { };
-> +  imgaug = callPackage ../development/python-modules/imgaug {
+> -  batchgenerators = callPackage ../development/python-modules/batchgenerators { };
+> +  batchgenerators = callPackage ../development/python-modules/batchgenerators {
 
-this, too
+
+
+This is propagating
