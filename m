@@ -1,19 +1,17 @@
-From: "mofrim" <mofrim@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim: 0.16.0 -> 0.16.0.post0
-Date: Fri, 19 Aug 2022 09:10:08 +0000
-Message-ID: <182781.r1078524289@nixpkgs.nixlore.dev>
-In-Reply-To: <182781@nixpkgs.nixlore.dev>
-References: <182781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
+Date: Fri, 19 Aug 2022 15:32:38 +0000
+Message-ID: <183051.c1220811798@nixpkgs.nixlore.dev>
+In-Reply-To: <183051@nixpkgs.nixlore.dev>
+References: <183051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182781#pullrequestreview-1078524289
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#issuecomment-1220811798
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> now merged! @mcwitt could you please rebase on top of that and then we can get this PR moving?
 
-Upstream authors forgot about adding one extra version requirement which should have been included in 0.16.0 release. That's why 0.16.0.post0 release has been added. Also with https://github.com/NixOS/nixpkgs/pull/187315 being merged build will succeed again.
-
-Reviewed-by: mofrim <mofrim@users.noreply.github.com>
+Just FYI, I'll be traveling for a few days and won't have a chance to work on this again before next week. If anyone needs it sooner, feel free to take over! Otherwise I should have a chance to rebase and upgrade to 0.3.16 next week.
