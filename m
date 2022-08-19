@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird*: 102.0.3 -> 102.1.2
-Date: Fri, 19 Aug 2022 18:01:35 +0000
-Message-ID: <187428.merged.1660932095@nixpkgs.nixlore.dev>
-In-Reply-To: <187428@nixpkgs.nixlore.dev>
-References: <187428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
+Date: Fri, 19 Aug 2022 18:02:22 +0000
+Message-ID: <187065.rc950445194@nixpkgs.nixlore.dev>
+In-Reply-To: <187065.patch.e1a705d11131@nixpkgs.nixlore.dev>
+References: <187065@nixpkgs.nixlore.dev> <187065.patch.e1a705d11131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187428
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#discussion_r950445194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9c66f883bd8ccd71279a7faabe1a5556b9ccb2.
+> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+> @@ -1,15 +1,17 @@
+>  { lib, stdenv, fetchFromGitHub, llvmPackages, ncurses, cmake, libxml2
+> -, symlinkJoin, breakpointHook, cudaPackages, enableCUDA ? false }:
+> +, symlinkJoin, breakpointHook, cudaPackages, enableCUDA ? false
+> +, libobjc
+
+```suggestion
+, libobjc, Cocoa, Foundation
+```
