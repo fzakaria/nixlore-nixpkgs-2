@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogecoin: cleanup and fix darwin build
-Date: Sun, 31 Jul 2022 18:23:43 +0000
-Message-ID: <146197.merged.1659291823@nixpkgs.nixlore.dev>
-In-Reply-To: <146197@nixpkgs.nixlore.dev>
-References: <146197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Update nodePackages with node2nix 1.10.0
+Date: Fri, 19 Aug 2022 03:31:20 +0000
+Message-ID: <146440.c1220208386@nixpkgs.nixlore.dev>
+In-Reply-To: <146440@nixpkgs.nixlore.dev>
+References: <146440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146440#issuecomment-1220208386
+X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a778d9b98941fe28f0ac4b8400749a16dbb03fe.
+I believe this is blocking [fixing mongosh](https://github.com/NixOS/nixpkgs/issues/187337) and pretty much [all nodejs_16x packages](https://github.com/NixOS/nixpkgs/issues/132456). 
+
+It seems like it was approved but never merged, so this should be low-hanging fruit if the merge conflict isn't too difficult?
