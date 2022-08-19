@@ -1,42 +1,58 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fmt_9: init at 9.0.0
-Date: Fri, 19 Aug 2022 18:13:10 +0000
-Message-ID: <187482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmt_9: init at 9.0.0
+Date: Fri, 19 Aug 2022 18:13:11 +0000
+Message-ID: <187482.patch.45c0bb79c6bb@nixpkgs.nixlore.dev>
+In-Reply-To: <187482@nixpkgs.nixlore.dev>
+References: <187482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187482/commits/45c0bb79c6bb6f2cd5c5efb7805e126bc11bafa3
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* upstream release with [new features and many bugfixes](https://github.com/fmtlib/fmt/releases/tag/9.0.0)
-* fix for the homepage (was a http-only server which redirects to the current homepage)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187482
-base-commit: f0b18881191cba3e3861f99a49c0d4da6bba9d03
+ pkgs/development/libraries/fmt/default.nix | 7 ++++++-
+ pkgs/top-level/all-packages.nix            | 3 ++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index bec7860223af..07adb5fde829 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -33,7 +33,7 @@ let
+           fmt (formerly cppformat) is an open-source formatting library. It can be
+           used as a fast and safe alternative to printf and IOStreams.
+         '';
+-        homepage = "http://fmtlib.net/";
++        homepage = "https://fmt.dev/";
+         downloadPage = "https://github.com/fmtlib/fmt/";
+         maintainers = [ maintainers.jdehaas ];
+         license = licenses.mit;
+@@ -51,4 +51,9 @@ in
+     version = "8.1.1";
+     sha256 = "sha256-leb2800CwdZMJRWF5b1Y9ocK0jXpOX/nwo95icDf308=";
+   };
++
++  fmt_9 = generic {
++    version = "9.0.0";
++    sha256 = "sha256-nwlAzMkY1JdhLtes48VaNH9LS7GzqtPCwk2dZA/bGmQ=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 971b60085e82..7eb539ba12d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17856,9 +17856,10 @@ with pkgs;
+ 
+   flyway = callPackage ../development/tools/flyway { };
+ 
+-  inherit (callPackages ../development/libraries/fmt { }) fmt_7 fmt_8;
++  inherit (callPackages ../development/libraries/fmt { }) fmt_7 fmt_8 fmt_9;
+ 
+   fmt = fmt_7;
++  fmt_latest = fmt_9;
+ 
+   fplll = callPackage ../development/libraries/fplll {};
+   fplll_20160331 = callPackage ../development/libraries/fplll/20160331.nix {};
