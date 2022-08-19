@@ -1,41 +1,42 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mullvad{,-vpn}: 2022.2 -> 2022.4
-Date: Fri, 19 Aug 2022 14:56:15 +0000
-Message-ID: <187462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mullvad: 2022.2 -> 2022.4
+Date: Fri, 19 Aug 2022 14:56:16 +0000
+Message-ID: <187462.patch.48ed969f3ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <187462@nixpkgs.nixlore.dev>
+References: <187462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187462/commits/48ed969f3ed05b049894698a3c8339b496414fb3
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Mullvad packages to 2022.4.
-Closes #187152.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187462
-base-commit: c2a02ccc2f40d06d8c01396fcd68d95d5a7148a4
+ pkgs/applications/networking/mullvad/mullvad.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index 49f4a44702a8..65aeab2de49d 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -15,16 +15,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "mullvad";
+-  version = "2022.2";
++  version = "2022.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mullvad";
+     repo = "mullvadvpn-app";
+     rev = version;
+-    hash = "sha256-ZtQKzbFrkacrfPIkMz/UOfIwQBXQUoVVlFla//jmMwY=";
++    hash = "sha256-s0Cmeh10lQUB5BK4i1qxkDy/ylx/3c6V66dxH+kcnLs=";
+   };
+ 
+-  cargoHash = "sha256-J6h3KY1RDCnAc/tQHNGEyOlVQoQNhRqjWbmimPitydQ=";
++  cargoHash = "sha256-HPURL+CFUVLWRq8nzLiZxDhckgH76b6JBUObLGtoEEw=";
+ 
+   nativeBuildInputs = [
+     pkg-config
