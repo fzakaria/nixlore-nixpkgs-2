@@ -1,23 +1,32 @@
-From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
-Date: Fri, 19 Aug 2022 19:57:33 +0000
-Message-ID: <187065.c1221047539@nixpkgs.nixlore.dev>
-In-Reply-To: <187065@nixpkgs.nixlore.dev>
-References: <187065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wofi-emoji: 2021-05-24 -> 2022-08-19
+Date: Fri, 19 Aug 2022 19:57:44 +0000
+Message-ID: <187494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#issuecomment-1221047539
-X-GitHub-Login: elliottslaughter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187494
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, Darwin is passing again: https://logs.nix.ci/?key=nixos/nixpkgs.187065&attempt_id=1d95acaa-b19a-44ac-a5e5-b83c6cb1577a
+###### Description of changes
 
-It is a little strange though, now I'm seeing this in AArch64 Linux: https://logs.nix.ci/?key=nixos/nixpkgs.187065&attempt_id=a0dd5c35-2201-4f33-be0c-bb3c13c1cc3f
+No upstream changelog, GitHub diff of the previous and this commit: https://github.com/dln/wofi-emoji/compare/bfe35c1..HEAD
+Added missing dependencies; without those the program would fail at runtime (it did previously)
 
-I think this may be an intermittent error because I saw that in my last push (when I cleaned up the commits) for Darwin x86_64 too, and it went away without any changes on my end. The branch before my rebase (which I confirmed to be identical to post-rebase via `git diff`) passed all three platforms.
+###### Things done
 
-Or if you want to try the run again, I can rebase. Let me know.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+I couldn't get these to run, my low-end hardware ran out of memory :( (or something related to the CPU, not sure)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-But on my end this all looks good now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187494
+base-commit: cfe12e8c8a43a5fe5d8c13cdb97cb2ab0a20c847
