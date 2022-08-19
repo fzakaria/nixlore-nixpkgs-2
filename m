@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
-Date: Fri, 19 Aug 2022 17:53:16 +0000
-Message-ID: <185620.merged.1660931596@nixpkgs.nixlore.dev>
-In-Reply-To: <185620@nixpkgs.nixlore.dev>
-References: <185620@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation Fault in webkitgtk-2.36.5 build for 22.05
+Date: Fri, 19 Aug 2022 19:43:26 +0000
+Message-ID: <185695.c1221037770@nixpkgs.nixlore.dev>
+In-Reply-To: <185695@nixpkgs.nixlore.dev>
+References: <185695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185695#issuecomment-1221037770
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8abd14f11044e32d7d62b89a4d57586e4b988234.
+I wonder why you build your own (changed?) webkit.  It's probably bothersome, as the build is very expensive on CPU and also needs multiple GB RAM per build core.  I can't see any issues on Hydra: https://hydra.nixos.org/job/nixos/release-22.05/nixpkgs.webkitgtk.x86_64-linux
