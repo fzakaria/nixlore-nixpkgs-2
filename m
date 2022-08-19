@@ -1,32 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/sphinx-book-theme/default.nix
-Date: Fri, 19 Aug 2022 07:34:24 +0000
-Message-ID: <187401.patch.34b445ad3099@nixpkgs.nixlore.dev>
-In-Reply-To: <187401@nixpkgs.nixlore.dev>
-References: <187401@nixpkgs.nixlore.dev>
+Subject: Re: rPackages.ExomeDepth 1.1.15 : error: expected ';' before 'extern' in mathcalls.h
+Date: Fri, 19 Aug 2022 07:39:23 +0000
+Message-ID: <187113.c1220353646@nixpkgs.nixlore.dev>
+In-Reply-To: <187113@nixpkgs.nixlore.dev>
+References: <187113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187401/commits/34b445ad309954587f19fd61ddf9015e493f9739
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187113#issuecomment-1220353646
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-book-theme/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sphinx-book-theme/default.nix b/pkgs/development/python-modules/sphinx-book-theme/default.nix
-index 7fedd5d8182c..10f45cb6a7d5 100644
---- a/pkgs/development/python-modules/sphinx-book-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-book-theme/default.nix
-@@ -23,9 +23,6 @@ buildPythonPackage rec {
-     sha256 = "9685959dbbb492af005165ef1b9229fdd5d5431580ac181578beae3b4d012d91";
-   };
- 
--  postPatch = ''
--  '';
--
-   propagatedBuildInputs = [
-     sphinx
-     pydata-sphinx-theme
+We don't build rPackages regularly, only on the r-updates branch which hasn't had a bump for a while now. Need to look further into it and see if upstream are aware.
