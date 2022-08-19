@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.uamqp: fix build on Darwin
-Date: Fri, 19 Aug 2022 18:41:19 +0000
-Message-ID: <187475.c1220991587@nixpkgs.nixlore.dev>
-In-Reply-To: <187475@nixpkgs.nixlore.dev>
-References: <187475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writedisk: 1.2.0 -> 1.3.0
+Date: Fri, 19 Aug 2022 18:43:39 +0000
+Message-ID: <187470.c1220993371@nixpkgs.nixlore.dev>
+In-Reply-To: <187470@nixpkgs.nixlore.dev>
+References: <187470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187475#issuecomment-1220991587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187470#issuecomment-1220993371
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.uamqp
+@ofborg build writedisk
