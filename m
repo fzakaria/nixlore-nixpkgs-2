@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: assorted build cleanups
-Date: Fri, 19 Aug 2022 10:00:29 +0000
-Message-ID: <187252.c1220488708@nixpkgs.nixlore.dev>
-In-Reply-To: <187252@nixpkgs.nixlore.dev>
-References: <187252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
+Date: Fri, 19 Aug 2022 10:03:41 +0000
+Message-ID: <187065.rc950029549@nixpkgs.nixlore.dev>
+In-Reply-To: <187065.patch.e1a705d11131@nixpkgs.nixlore.dev>
+References: <187065@nixpkgs.nixlore.dev> <187065.patch.e1a705d11131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187252#issuecomment-1220488708
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#discussion_r950029549
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more testing results: all the x86_64 kernels build, latest and LTS also build on aarch64 native _and_ x86_64 to aarch64 cross.
+> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+> @@ -83,7 +83,7 @@ in stdenv.mkDerivation rec {
+>      broken = stdenv.isDarwin;
+
+```suggestion
+```
