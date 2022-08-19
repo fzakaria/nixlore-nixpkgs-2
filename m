@@ -1,21 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
-Date: Fri, 19 Aug 2022 08:41:20 +0000
-Message-ID: <186669.c1220409649@nixpkgs.nixlore.dev>
-In-Reply-To: <186669@nixpkgs.nixlore.dev>
-References: <186669@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging Request] ryujinx-ldn
+Date: Fri, 19 Aug 2022 08:52:01 +0000
+Message-ID: <187020.c1220422963@nixpkgs.nixlore.dev>
+In-Reply-To: <187020@nixpkgs.nixlore.dev>
+References: <187020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669#issuecomment-1220409649
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187020#issuecomment-1220422963
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You'll have to add services.netbird.enable = true; to your configuration.nix and run sudo nixos-rebuild switch -I /path/to/nixpkgs/with/netbird.
+I agree with @IvarWithoutBones 
 
-Seems like this does not work with flakes. 
+The release tar.gz would need patching not only of the shared objects the binary is linked to but also the other libraries that are loaded at runtime like libSDL2.so & libsoundio.so, but if someone does get it working then cool
 
-I changed my nixpkgs input in flake.nix to your branch and rebuilt the system - that worked.
-
-I set up two machines with this module, and could see them connected from the web admin interface. However, I could not ping those machines using the `100.x.y.z` IPs provided from each-other. Maybe this is due to something to do with rest of my config (but Tailscale works perfectly). Have you been able to communicate between machines?
+Also I wouldn't really call it MIT licensed until the code is actually public, I'd license it as `unfree` or `unfreeRedistributable` if we get permission
