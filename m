@@ -1,48 +1,41 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
-Date: Fri, 19 Aug 2022 04:27:24 +0000
-Message-ID: <187303.c1220236280@nixpkgs.nixlore.dev>
-In-Reply-To: <187303@nixpkgs.nixlore.dev>
-References: <187303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colmena: 0.3.0 -> 0.3.1
+Date: Fri, 19 Aug 2022 04:28:56 +0000
+Message-ID: <187383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#issuecomment-1220236280
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187383
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/graphics/displaycal/default.nix b/pkgs/applications/graphics/displaycal/default.nix
-index 71956181242..646751b0577 100644
---- a/pkgs/applications/graphics/displaycal/default.nix
-+++ b/pkgs/applications/graphics/displaycal/default.nix
-@@ -45,9 +45,16 @@ buildPythonApplication rec {
- 
-   doCheck = false; # Tests try to access an X11 session.
- 
-+  # no idea why it looks there - symlink .json lang (everything)
-   postInstall = ''
-+    for x in $out/share/DisplayCAL/*; do
-+      ln -s $x $out/lib/python3.10/site-packages/DisplayCAL
-+    done
-+
-     for binary in "$out/bin/"*; do
--      wrapProgram "$binary" --prefix PATH : ${lib.makeBinPath [ argyllcms ]}
-+      wrapProgram "$binary" \
-+        --prefix PYTHONPATH : "$PYTHONPATH" \
-+        --prefix PATH : ${lib.makeBinPath [ argyllcms ]}
-     done
-   '';
-```
+###### Description of changes
 
-(thanks Microsoft GitHub for not allowing `*.patch` files to be uploaded 🙄)
+See [upstream changelogs](https://colmena.cli.rs/0.3/release-notes.html). This should be backported to 22.05.
 
-After applying this patch, similar to the Python 2 version of DisplayCAL, I was able to get this to *mostly* work--at least the critical parts of measuring, calibrating, generating ICC profiles. I did have some residual errors when trying to load anything related to the file systems (such as deleting a profile from the UI or attempting to move the path it saves profiles to). I also do not claim to have any idea why these parts of the patch are needed because I'm 10 years removed from any sort of Python work so I don't know the ecosystem. I'm not a GTK or Gnome expert and don't know if the following problem is with the code, or my system setup.
+###### Things done
 
-```console
-(.displaycal-wrapped:7566): GLib-GIO-ERROR **: 11:19:22.276: No GSettings schemas are installed on the system
-fish: Job 1, 'result/bin/displaycal' terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-A web search for the error brought up `nixpkgs` as the first match so possibly a similar issue. https://github.com/NixOS/nixpkgs/issues/72282
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187383
+base-commit: e25d2f0cffbc9e8db23d68492f0d047adb355df3
