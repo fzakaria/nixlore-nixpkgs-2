@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datasets: 2.3.2 -> 2.4.0
-Date: Fri, 19 Aug 2022 21:01:14 +0000
-Message-ID: <187510.patch.15e579ffab5c@nixpkgs.nixlore.dev>
-In-Reply-To: <187510@nixpkgs.nixlore.dev>
-References: <187510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8814au: unstable-2022-05-23 -> unstable-2022-08-18
+Date: Fri, 19 Aug 2022 21:02:26 +0000
+Message-ID: <187496.r1079351441@nixpkgs.nixlore.dev>
+In-Reply-To: <187496@nixpkgs.nixlore.dev>
+References: <187496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187510/commits/15e579ffab5cec862eb4a26c9421da5f696127e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187496#pullrequestreview-1079351441
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 2c73d62de7df..a8927ea45171 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "datasets";
--  version = "2.3.2";
-+  version = "2.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-VBYCDEOK5KyYuvlybr37LgOchlEUAl/aqiC+J6WQbSA=";
-+    hash = "sha256-1XdOcZjqtpQV5RgkCBwg+Ql5lUzUspgveoV8P/PBmII=";
-   };
- 
-   postPatch = ''
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
