@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: expose serviceDataDir option
-Date: Fri, 19 Aug 2022 13:23:32 +0000
-Message-ID: <187339.r1078810558@nixpkgs.nixlore.dev>
-In-Reply-To: <187339@nixpkgs.nixlore.dev>
-References: <187339@nixpkgs.nixlore.dev>
+Subject: Re: mongosh package uses wrong node version v14.20.0 but needs >= 16.15.0
+Date: Fri, 19 Aug 2022 13:28:36 +0000
+Message-ID: <187337.c1220684019@nixpkgs.nixlore.dev>
+In-Reply-To: <187337@nixpkgs.nixlore.dev>
+References: <187337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187339#pullrequestreview-1078810558
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187337#issuecomment-1220684019
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+See https://github.com/NixOS/nixpkgs/pull/181680
