@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 495 -> 496
-Date: Fri, 19 Aug 2022 13:43:11 +0000
-Message-ID: <187451.patch.c6cdd9216a12@nixpkgs.nixlore.dev>
-In-Reply-To: <187451@nixpkgs.nixlore.dev>
-References: <187451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: unstable-2022-08-01 -> 0.2.7
+Date: Fri, 19 Aug 2022 13:48:22 +0000
+Message-ID: <187245.c1220704955@nixpkgs.nixlore.dev>
+In-Reply-To: <187245@nixpkgs.nixlore.dev>
+References: <187245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187451/commits/c6cdd9216a12d79e0134180023ce2af337747623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187245#issuecomment-1220704955
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 187245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index bc9d1a82a0f3..79b505479c8c 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "495";
-+  version = "496";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-MuSK19oSrRJZebATRpDW1CmUq4NKcpuoPmOuLyvL8A8=";
-+    sha256 = "sha256-Ng3ogPxyzn4cKVE/0iz56VWGyABkM2ZF7ktajaJ9Mn8=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- catppuccin-gtk
