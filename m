@@ -1,34 +1,19 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cataclysm-dda-git: 2021-07-03 -> 2022-08-20
-Date: Fri, 19 Aug 2022 15:58:31 +0000
-Message-ID: <187209.c1220835690@nixpkgs.nixlore.dev>
-In-Reply-To: <187209@nixpkgs.nixlore.dev>
-References: <187209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] newsflash: fix adding xdg-open to PATH
+Date: Fri, 19 Aug 2022 16:10:20 +0000
+Message-ID: <187396.c1220850507@nixpkgs.nixlore.dev>
+In-Reply-To: <187396@nixpkgs.nixlore.dev>
+References: <187396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187209#issuecomment-1220835690
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187396#issuecomment-1220850507
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested this PR on `x86_64-darwin` with
+Result of `nixpkgs-review pr 187396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
-diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-index 3c791cba3f5..6ad8b0a07e0 100644
---- a/pkgs/games/cataclysm-dda/git.nix
-+++ b/pkgs/games/cataclysm-dda/git.nix
-@@ -34,8 +34,6 @@ let
-     meta = common.meta // {
-       maintainers = with lib.maintainers;
-       common.meta.maintainers ++ [ rardiol ];
--      # /nix/store/s8xaq3x7mcysvd752in2nihb1nr6svsl-SDL2-2.0.20-dev/include/SDL2/SDL_events.h:645:65: error: use of old-style cast [-Werror,-Wold-style-cast]
--      broken = (stdenv.isDarwin && stdenv.isx86_64);
-     };
-   });
- in
-```
+  1 package built:
 
-and confirmed that it builds successfully.
-@SallyGordon Could you remove the above two lines?
+- newsflash
