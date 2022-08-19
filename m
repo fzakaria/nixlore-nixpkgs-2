@@ -1,19 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
-Date: Fri, 19 Aug 2022 15:29:35 +0000
-Message-ID: <186963.c1220809024@nixpkgs.nixlore.dev>
-In-Reply-To: <186963@nixpkgs.nixlore.dev>
-References: <186963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.58.0 -> 1.59.0
+Date: Fri, 19 Aug 2022 15:37:41 +0000
+Message-ID: <186862.merged.1660923461@nixpkgs.nixlore.dev>
+In-Reply-To: <186862@nixpkgs.nixlore.dev>
+References: <186862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1220809024
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186862
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the solution 5. : https://github.com/PaulGrandperrin/nixpkgs/commit/c871063bf35b76c19d8b494ecda0b45ae7c51459
-
-And it works perfectly for me ;)
-
-EDIT: The `umount /nix` should be done after the `pivot_root` but I don't know where that is
+Merged into master as 47ee095081b97404e0fe7d0e9d05934b61867713.
