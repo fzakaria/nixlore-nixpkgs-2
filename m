@@ -1,15 +1,17 @@
-From: "benide" <benide@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
-Date: Thu, 18 Aug 2022 01:39:42 +0000
-Message-ID: <158793.c1218893012@nixpkgs.nixlore.dev>
-In-Reply-To: <158793@nixpkgs.nixlore.dev>
-References: <158793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sd-image: make firmware partition reproducible, sd-image, dvd-image: get rid of faketime related warnings
+Date: Fri, 19 Aug 2022 08:20:16 +0000
+Message-ID: <158967.r1078461325@nixpkgs.nixlore.dev>
+In-Reply-To: <158967@nixpkgs.nixlore.dev>
+References: <158967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#issuecomment-1218893012
-X-GitHub-Login: benide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967#pullrequestreview-1078461325
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might need to open a new PR if my understanding of how github works is correct.
+Approved.
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
