@@ -1,33 +1,28 @@
 From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] submitting-changes.chapter.md: Suggest adding cosmetic changes to .git-blame-ignore-revs
-Date: Fri, 19 Aug 2022 20:03:16 +0000
-Message-ID: <187498.patch.45a37a17ba9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] .git-blame-ignore-revs: Adjust to hash of rebased commit
+Date: Fri, 19 Aug 2022 20:03:17 +0000
+Message-ID: <187498.patch.d7ec2a7a230c@nixpkgs.nixlore.dev>
 In-Reply-To: <187498@nixpkgs.nixlore.dev>
 References: <187498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187498/commits/45a37a17ba9c0e4e7731085affafffb840a2708a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187498/commits/d7ec2a7a230c822a3b263b78ec8377c869659637
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/contributing/submitting-changes.chapter.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ .git-blame-ignore-revs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-index d1aa701f0b35..48761bf8abe2 100644
---- a/doc/contributing/submitting-changes.chapter.md
-+++ b/doc/contributing/submitting-changes.chapter.md
-@@ -21,6 +21,10 @@
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+index 9564ce907fee..bf350b0cf8b3 100644
+--- a/.git-blame-ignore-revs
++++ b/.git-blame-ignore-revs
+@@ -38,4 +38,4 @@ d08ede042b74b8199dc748323768227b88efcf7c
+ d1c1a0c656ccd8bd3b25d3c4287f2d075faf3cf3
  
- - Make commits of logical units.
- 
-+- Using a separate commit, register into the `.git-blame-ignore-revs` file any commits that you believe may be distracting when using `git blame`. The most common examples include commits that introduce purely cosmetic changes, such as commits that only rename symbols or adjust indentation.
-+
-+  - It is important that a PR containing both a cosmetic commit and a commit adding the hash to the `.git-blame-ignore-revs` file be taken into the upstream `nixpkgs` repository specifically via a merge commit; if any such PR is taken in via a rebase, for example, the hash of the cosmetic commit will change to something other than what is registered in the `.git-blame-ignore-revs` file.
-+
- - If you removed pkgs or made some major NixOS changes, write about it in the release notes for the next stable release. For example `nixos/doc/manual/release-notes/rl-2003.xml`.
- 
- - Check for unnecessary whitespace with `git diff --check` before committing.
+ # fix indentation in meteor default.nix
+-f76b359e4a55267ddd4e9e149e7cc13ae5cad98a
++a37a6de881ec4c6708e6b88fd16256bbc7f26bbd
