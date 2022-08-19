@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update jetbrains ides
-Date: Fri, 19 Aug 2022 09:57:10 +0000
-Message-ID: <186263.closed.1660903030@nixpkgs.nixlore.dev>
-In-Reply-To: <186263@nixpkgs.nixlore.dev>
-References: <186263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-tauri: init at 1.0.5
+Date: Fri, 19 Aug 2022 12:09:34 +0000
+Message-ID: <186252.rc950123525@nixpkgs.nixlore.dev>
+In-Reply-To: <186252.patch.25cbeb410b62@nixpkgs.nixlore.dev>
+References: <186252@nixpkgs.nixlore.dev> <186252.patch.25cbeb410b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186263
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186252#discussion_r950123525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, pkg-config
+> +, glibc
+> +, libsoup
+> +, cairo
+> +, gtk3
+> +, webkitgtk
+> +}:
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+}:
+
+rustPlatform.buildRustPackage rec {
+```
