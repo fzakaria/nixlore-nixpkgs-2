@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sabnzbd: 3.6.0 -> 3.6.1
-Date: Fri, 19 Aug 2022 17:45:07 +0000
-Message-ID: <187479.patch.0b4b7311ec6d@nixpkgs.nixlore.dev>
-In-Reply-To: <187479@nixpkgs.nixlore.dev>
-References: <187479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
+Date: Fri, 19 Aug 2022 17:45:24 +0000
+Message-ID: <187065.c1220942545@nixpkgs.nixlore.dev>
+In-Reply-To: <187065@nixpkgs.nixlore.dev>
+References: <187065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187479/commits/0b4b7311ec6d7663f8aa4053b1162b3b73d1f410
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#issuecomment-1220942545
+X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sabnzbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the suggestions. The pass rate is higher, but now we're failing with:
 
-diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
-index e299931f9e77..4f320ff2c3a0 100644
---- a/pkgs/servers/sabnzbd/default.nix
-+++ b/pkgs/servers/sabnzbd/default.nix
-@@ -24,14 +24,14 @@ let
-   ]);
-   path = lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
- in stdenv.mkDerivation rec {
--  version = "3.6.0";
-+  version = "3.6.1";
-   pname = "sabnzbd";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-X5O3TxNjQ+8kOd3OakKV0+KncxQr+oQn0mXeBXDV/Xs=";
-+    sha256 = "sha256-xaryCwIJ3705T7znnJKQOfC87ceh8D4e00JCY6e/CI0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```
+387/549 Test #387: objc.t ...........................***Failed    0.71 sec
+error: unknown argument: '-frandom-seed=y8093rsnap'
+ld: framework not found Foundation
+clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+llvm: 
+stack traceback:
+        [C]: in function 'saveobj'
+        /tmp/nix-build-terra-1.0.5.drv-0/source/src/terralib.lua:4326: in function 'saveobj'
+        objc.t:23: in main chunk
+```
+
+https://logs.nix.ci/?key=nixos/nixpkgs.187065&attempt_id=dba4afe8-89a7-4208-a71b-be6cebfefb6a
+
+Something else we're missing associated with Objective-C? Any ideas?
