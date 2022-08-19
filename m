@@ -1,15 +1,27 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.23.0 -> 1.23.1
-Date: Fri, 19 Aug 2022 13:26:35 +0000
-Message-ID: <187025.merged.1660915595@nixpkgs.nixlore.dev>
-In-Reply-To: <187025@nixpkgs.nixlore.dev>
-References: <187025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocketbase: init at 0.4.2
+Date: Fri, 19 Aug 2022 13:27:46 +0000
+Message-ID: <187024.rc950190238@nixpkgs.nixlore.dev>
+In-Reply-To: <187024.patch.5a4313dfa6bb@nixpkgs.nixlore.dev>
+References: <187024@nixpkgs.nixlore.dev> <187024.patch.5a4313dfa6bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187024#discussion_r950190238
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009a5cb9ec73f892fdba04b41b84ec52713a46a8.
+> diff --git a/pkgs/development/web/pocketbase/default.nix b/pkgs/development/web/pocketbase/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  # This is the released subpackage from upstream repo
+> +  subPackages = [ "examples/base" ];
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  ldflags = [
+> +    "-s"
+
+Could you please add a comment what does these flags mean?
