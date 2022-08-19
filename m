@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bleach: 5.0.0 -> 5.0.1
-Date: Thu, 18 Aug 2022 22:39:16 +0000
-Message-ID: <179593.closed.1660862356@nixpkgs.nixlore.dev>
-In-Reply-To: <179593@nixpkgs.nixlore.dev>
-References: <179593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heroic: 2.2.6 -> 2.4.0
+Date: Fri, 19 Aug 2022 17:27:40 +0000
+Message-ID: <179608.c1220917773@nixpkgs.nixlore.dev>
+In-Reply-To: <179608@nixpkgs.nixlore.dev>
+References: <179608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179593
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1220917773
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@WolfangAukang Can you review  this PR? ĉu vi povas kontrollegi tiu PR?
