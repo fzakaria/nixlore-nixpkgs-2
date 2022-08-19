@@ -1,22 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: expose serviceDataDir option
-Date: Fri, 19 Aug 2022 13:21:42 +0000
-Message-ID: <187339.rc950184012@nixpkgs.nixlore.dev>
-In-Reply-To: <187339.patch.a0e59fbfbe03@nixpkgs.nixlore.dev>
-References: <187339@nixpkgs.nixlore.dev> <187339.patch.a0e59fbfbe03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nss: drop multiple patches
+Date: Fri, 19 Aug 2022 13:22:41 +0000
+Message-ID: <187357.merged.1660915361@nixpkgs.nixlore.dev>
+In-Reply-To: <187357@nixpkgs.nixlore.dev>
+References: <187357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187339#discussion_r950184012
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187357
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
-> @@ -22,6 +20,14 @@ in {
->          '';
->        };
->  
-> +      serviceDataDir = mkOption {
-
-By convention we usually call this option `stateDir` in NixOS.
+Merged into staging as 51422b1831366cd8ee56d340bc4183d841dc2d33.
