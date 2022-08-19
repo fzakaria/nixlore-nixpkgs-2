@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-backgroundremoval: init at 0.4.0
-Date: Fri, 19 Aug 2022 11:49:44 +0000
-Message-ID: <187272.merged.1660909784@nixpkgs.nixlore.dev>
-In-Reply-To: <187272@nixpkgs.nixlore.dev>
-References: <187272@nixpkgs.nixlore.dev>
+Subject: Re: Generated haskell packages include incorrect dependencies
+Date: Fri, 19 Aug 2022 11:52:23 +0000
+Message-ID: <187430.c1220585211@nixpkgs.nixlore.dev>
+In-Reply-To: <187430@nixpkgs.nixlore.dev>
+References: <187430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187272
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187430#issuecomment-1220585211
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11d8a148a10a54322df21431a861908c805342b0.
+I understand that it's a hard task to make a "just works solution", however in this case it looks like when generating the hackage nix expression it just doesn't put in the mangled version of the library but instead makes it depend on the non-mangled one which makes it really look like a bug instead of a missing feature.
