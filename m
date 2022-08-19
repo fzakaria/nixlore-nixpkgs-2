@@ -1,22 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
-Date: Fri, 19 Aug 2022 09:56:00 +0000
-Message-ID: <187204.rc950023239@nixpkgs.nixlore.dev>
-In-Reply-To: <187204.patch.b1f6c0325851@nixpkgs.nixlore.dev>
-References: <187204@nixpkgs.nixlore.dev> <187204.patch.b1f6c0325851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.related: 0.7.2 -> 0.7.3
+Date: Fri, 19 Aug 2022 09:57:53 +0000
+Message-ID: <187176.c1220486454@nixpkgs.nixlore.dev>
+In-Reply-To: <187176@nixpkgs.nixlore.dev>
+References: <187176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204#discussion_r950023239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187176#issuecomment-1220486454
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-> @@ -47,8 +48,6 @@ stdenv.mkDerivation rec {
->      ./utf8-xmlErrorFuncHandler.patch
->    ];
->  
-> -  strictDeps = true;
+Result of `nixpkgs-review pr 187176` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe this can now be added back? Also maybe it looks for the python in nativeBuildInputs?
+  5 packages built:
+
+- home-assistant-component-tests.vulcan
+- python310Packages.related
+- python310Packages.vulcan-api
+- python39Packages.related
+- python39Packages.vulcan-api
