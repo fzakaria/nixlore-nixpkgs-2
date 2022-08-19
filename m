@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.31.2 -> 0.31.3
-Date: Fri, 19 Aug 2022 21:13:03 +0000
-Message-ID: <187511.patch.cee7417ce849@nixpkgs.nixlore.dev>
-In-Reply-To: <187511@nixpkgs.nixlore.dev>
-References: <187511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
+Date: Fri, 19 Aug 2022 21:17:01 +0000
+Message-ID: <187507.rc950562551@nixpkgs.nixlore.dev>
+In-Reply-To: <187507.patch.449fde8a09f3@nixpkgs.nixlore.dev>
+References: <187507@nixpkgs.nixlore.dev> <187507.patch.449fde8a09f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187511/commits/cee7417ce84904b69f8851cc868a2a1b96f1f66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#discussion_r950562551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -4,13 +4,31 @@ with lib;
+> [...]
+> +  gamescopeSessionFile = (pkgs.writeTextDir "share/wayland-sessions/steam.desktop" ''
+> +    [Desktop Entry]
+> +    Name=Steam
+> +    Comment=A digital distribution platform
+> +    Exec=${pkgs.writeShellScript "steam-gamescope" ''
+> +      gamescope -- steam -tenfoot -pipewire-dmabuf
+> +    ''}
+> +    Type=Application
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 1521fe567630..a027334db8d9 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.31.2";
-+  version = "0.31.3";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    sha256 = "sha256-btuBVG/ZF996RLTfB6HvMRuuZOwJGAMvoefVtw9SjME=";
-+    sha256 = "sha256-4iljPNw/tS/COStARg2PlrCoeE0lkSQ5+r8BrnxFLMo=";
-   };
- 
--  cargoSha256 = "sha256-r5+BBiC2IS7DAKTwPNW6mM41nlIgSeP4cNPRWXNFkrU=";
-+  cargoSha256 = "sha256-Ilz7Efa8QXXcNXx+GvYzrOeRFNJDnK4+3HfqFIX4V0Q=";
- 
-   nativeBuildInputs = [
-     mandown
+Please use makeDesktopItem
