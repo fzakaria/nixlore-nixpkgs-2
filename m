@@ -1,13 +1,13 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sd-image: make firmware partition reproducible, sd-image, dvd-image: get rid of faketime related warnings
-Date: Fri, 19 Aug 2022 13:20:51 +0000
-Message-ID: <158967.rc950183296@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 13:33:07 +0000
+Message-ID: <158967.rc950195299@nixpkgs.nixlore.dev>
 In-Reply-To: <158967.rc950175241@nixpkgs.nixlore.dev>
 References: <158967@nixpkgs.nixlore.dev> <158967.rc950175241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967#discussion_r950183296
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967#discussion_r950195299
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          mcopy -pvm -i ../firmware_part.img "$f" "::/$f"
 > +        done)
 
-Not the original author; I know this subshell trick as a common idiom to restrict the scope of `cd`
+Yes, it's just about the working directory.
+
+I just left it like that since that is how it was done before, but either way is fine for me.
