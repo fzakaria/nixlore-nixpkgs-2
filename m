@@ -1,31 +1,15 @@
-From: "halturin" <halturin@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim-go in neovim doesn't work anymore
-Date: Fri, 19 Aug 2022 15:22:08 +0000
-Message-ID: <187465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelorama: 0.10.1 -> 0.10.2
+Date: Fri, 19 Aug 2022 15:23:06 +0000
+Message-ID: <187385.c1220802891@nixpkgs.nixlore.dev>
+In-Reply-To: <187385@nixpkgs.nixlore.dev>
+References: <187385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187465
-X-GitHub-Login: halturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187385#issuecomment-1220802891
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-I'm using neovim with vim-go plugin, and now it has become unusable. simple shortcut ctrl-] doesn't go to the term definition as I expected. At the same time, it does work with manually running GoDecls.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.2, NixOS, 22.11 (Raccoon), 22.11pre401467
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(taras): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/187465
+Actually, the build is fine, but it fails during runtime.
