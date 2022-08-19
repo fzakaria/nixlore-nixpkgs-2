@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-town fails to build on Darwin
-Date: Fri, 19 Aug 2022 17:53:17 +0000
-Message-ID: <185096.closed.1660931597@nixpkgs.nixlore.dev>
-In-Reply-To: <185096@nixpkgs.nixlore.dev>
-References: <185096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.unittestCheckHook: init
+Date: Fri, 19 Aug 2022 19:01:53 +0000
+Message-ID: <185430.c1221008812@nixpkgs.nixlore.dev>
+In-Reply-To: <185430@nixpkgs.nixlore.dev>
+References: <185430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185096
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185430#issuecomment-1221008812
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This broke tests in `.bitstring`: https://hydra.nixos.org/build/187598212
+(the "treewide" commit, according to my bisect)
