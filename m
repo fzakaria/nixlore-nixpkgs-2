@@ -1,21 +1,20 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: '__config' file not found and __functional_base with <angled> include; use "quotes" instead and no template named 'unary_function'; did you mean 'binary_function'?
-Date: Fri, 19 Aug 2022 09:10:18 +0000
-Message-ID: <187111.c1220440984@nixpkgs.nixlore.dev>
-In-Reply-To: <187111@nixpkgs.nixlore.dev>
-References: <187111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 5.4.3 -> 5.10.3
+Date: Fri, 19 Aug 2022 09:13:00 +0000
+Message-ID: <187411.c1220443458@nixpkgs.nixlore.dev>
+In-Reply-To: <187411@nixpkgs.nixlore.dev>
+References: <187411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187111#issuecomment-1220440984
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187411#issuecomment-1220443458
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is a nixpkgs bug. Your bug report is hardly actionable for the following reason:
-- your `env.nix` contains paths to hour home directory (`/home/prehonor/CLionProjects/EQL5`), which might influence your build.
-- smokeqt has neither readme nor installation instructions. How are we supposed to build it?
-- smokeqt has been last updated 2 years ago; building it with newest compilers and libraries from nixpkgs may by a problem. Perhaps smokeqt requires older versions, but it's hard to tell without README.
-- Mixing C++ stuff compiled by different compilers (gcc and clang) is often problematic.
+Result of `nixpkgs-review pr 187411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I suggest narrowing the scope you this issue a bit.
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
