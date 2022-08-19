@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] verible: init at 0.0-2172-g238b6df6
-Date: Fri, 19 Aug 2022 17:23:02 +0000
-Message-ID: <186224.rc950417323@nixpkgs.nixlore.dev>
-In-Reply-To: <186224.patch.5f90d90447d0@nixpkgs.nixlore.dev>
-References: <186224@nixpkgs.nixlore.dev> <186224.patch.5f90d90447d0@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 17:36:02 +0000
+Message-ID: <186224.rc950427027@nixpkgs.nixlore.dev>
+In-Reply-To: <186224.rc950417323@nixpkgs.nixlore.dev>
+References: <186224@nixpkgs.nixlore.dev> <186224.rc950417323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186224#discussion_r950417323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186224#discussion_r950427027
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    patchShebangs .
 
-```suggestion
-    patchShebangs WORKSPACE
-```
-if only one file need patching, we should only patch that one. That is a lot faster.
+oh, the shebangs need to be patched all over, there are a bunch of bash and python files in here.
+
+I thought you meant the `patches = []` section.
