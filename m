@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.12.6 -> 1.12.7
-Date: Fri, 19 Aug 2022 12:12:16 +0000
-Message-ID: <187257.merged.1660911136@nixpkgs.nixlore.dev>
-In-Reply-To: <187257@nixpkgs.nixlore.dev>
-References: <187257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: init 7.0
+Date: Fri, 19 Aug 2022 12:12:27 +0000
+Message-ID: <187133.rc950125726@nixpkgs.nixlore.dev>
+In-Reply-To: <187133.rc948093078@nixpkgs.nixlore.dev>
+References: <187133@nixpkgs.nixlore.dev> <187133.rc948093078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187257
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187133#discussion_r950125726
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4bbcfd0cfa85904fddbf6e84265fa8b22f0b0d3.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -585,6 +585,7 @@ with pkgs;
+>    dotnet-sdk_3 = dotnetCorePackages.sdk_3_1;
+>    dotnet-sdk_5 = dotnetCorePackages.sdk_5_0;
+>    dotnet-sdk_6 = dotnetCorePackages.sdk_6_0;
+> +  dotnet-sdk_7 = dotnetCorePackages.sdk_7_0;
+
+done!
