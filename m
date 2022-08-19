@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_5_4_hardened: don't build on x86_64-linux anymore
-Date: Fri, 19 Aug 2022 08:43:33 +0000
-Message-ID: <187409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_5_4_hardened: don't build on x86_64-linux anymore
+Date: Fri, 19 Aug 2022 08:43:34 +0000
+Message-ID: <187409.patch.55812d7b48ed@nixpkgs.nixlore.dev>
+In-Reply-To: <187409@nixpkgs.nixlore.dev>
+References: <187409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187409/commits/55812d7b48ed50ed2c50cb2dd28b5991eaa37dbb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +18,41 @@ on Hydra + tools.
 https://hydra.nixos.org/job/nixpkgs/trunk/linux_5_4_hardened.x86_64-linux/all
 
 Perhaps surprisingly, it works on aarch64-linux and also on older kernels.
-
-###### Things done
-None of the usual list is applicable here, I believe.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187409
-base-commit: b055aadc3d69aa1183d4c88f904c6bda096c9ae5
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 3 ++-
+ pkgs/top-level/linux-kernels.nix                  | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index 3e3cd149c4d9..0beab0725f6a 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -8,13 +8,14 @@
+ #
+ # See also <nixos/modules/profiles/hardened.nix>
+ 
+-{ lib, version }:
++{ stdenv, lib, version }:
+ 
+ with lib;
+ with lib.kernel;
+ with (lib.kernel.whenHelpers version);
+ 
+ assert (versionAtLeast version "4.9");
++assert (stdenv.hostPlatform.isx86_64 -> versions.majorMinor version != "5.4");
+ 
+ {
+   # Report BUG() conditions and kill the offending process.
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index e2e20726525b..5c78eb12f105 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -36,7 +36,7 @@ let
+       modDirVersion' = builtins.replaceStrings [ kernel.version ] [ version ] kernel.modDirVersion;
+     in kernel.override {
+       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
+-        inherit lib version;
++        inherit stdenv lib version;
+       };
+       argsOverride = {
+         inherit version;
