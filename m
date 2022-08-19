@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.rfcat: add missing input
-Date: Fri, 19 Aug 2022 22:51:40 +0000
-Message-ID: <187529.patch.d18f214cbb7f@nixpkgs.nixlore.dev>
-In-Reply-To: <187529@nixpkgs.nixlore.dev>
-References: <187529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware/device-tree: make overlays more reliable
+Date: Fri, 19 Aug 2022 22:53:14 +0000
+Message-ID: <187528.c1221149105@nixpkgs.nixlore.dev>
+In-Reply-To: <187528@nixpkgs.nixlore.dev>
+References: <187528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187529/commits/d18f214cbb7fcc315dcc559a3e5d87dfdf489da4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187528#issuecomment-1221149105
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rfcat/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/rfcat/default.nix b/pkgs/development/python-modules/rfcat/default.nix
-index 0b9149a61b82..0828287ff84a 100644
---- a/pkgs/development/python-modules/rfcat/default.nix
-+++ b/pkgs/development/python-modules/rfcat/default.nix
-@@ -8,6 +8,7 @@
- , pyusb
- , hostPlatform
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
+This together with https://github.com/NixOS/nixpkgs/pull/187252/commits/907b497d7e7669f3c2794ab313f8c42f80929bd6 should probably fix https://github.com/NixOS/nixpkgs/issues/125354.
