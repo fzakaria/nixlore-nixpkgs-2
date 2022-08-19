@@ -1,39 +1,39 @@
-From: "Jo-Blade" <59778661+Jo-Blade@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update mautrix-whatsapp.nix
-Date: Fri, 19 Aug 2022 09:27:51 +0000
-Message-ID: <187416.patch.585bc4a4b3db@nixpkgs.nixlore.dev>
-In-Reply-To: <187416@nixpkgs.nixlore.dev>
-References: <187416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 1.10.1 -> 1.10.2
+Date: Fri, 19 Aug 2022 09:30:11 +0000
+Message-ID: <187417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187416/commits/585bc4a4b3db377b0adf11a9f8d687c594479d74
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187417
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove trailing-whitespaces
----
- nixos/modules/services/matrix/mautrix-whatsapp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/starship/starship/releases/tag/v1.10.2
 
-diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-index 7dafc1c44ee5..08b48c2dd649 100644
---- a/nixos/modules/services/matrix/mautrix-whatsapp.nix
-+++ b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-@@ -47,13 +47,13 @@ in {
-         example = literalExpression ''
-           {
-             homeserver.domain = "mydomain";
--      
-+
-             bridge = {
-               permissions = {
-                 "mydomain.example" = "user";
-                 "@admin:mydomain.example" = "admin";
-               };
--      
-+
-               encryption = {
-                 allow = true;
-                 default = true;
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187417
+base-commit: 84b6c998fdc83721689e60ade59a675c2ffcc2bf
