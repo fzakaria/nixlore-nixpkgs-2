@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gcc12: apply working patch for darwin-aarch64
-Date: Fri, 19 Aug 2022 16:30:48 +0000
-Message-ID: <187393.c1220869838@nixpkgs.nixlore.dev>
-In-Reply-To: <187393@nixpkgs.nixlore.dev>
-References: <187393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writedisk 1.2.0 -> 1.3.0
+Date: Fri, 19 Aug 2022 16:34:06 +0000
+Message-ID: <187467.c1220872790@nixpkgs.nixlore.dev>
+In-Reply-To: <187467@nixpkgs.nixlore.dev>
+References: <187467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187393#issuecomment-1220869838
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187467#issuecomment-1220872790
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg timed out, but it probably will work.  Though it's unclear what we'll do about the upcoming minor bump.
+Ugh, didn't see master -> master, will close and reopen.
