@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terra: 1.0.4 -> 1.0.5
-Date: Fri, 19 Aug 2022 18:03:37 +0000
-Message-ID: <187065.r1079195276@nixpkgs.nixlore.dev>
-In-Reply-To: <187065@nixpkgs.nixlore.dev>
-References: <187065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamescope: 3.11.33-jupiter-3.3-2 -> 3.11.39
+Date: Fri, 19 Aug 2022 18:04:41 +0000
+Message-ID: <187478.c1220961124@nixpkgs.nixlore.dev>
+In-Reply-To: <187478@nixpkgs.nixlore.dev>
+References: <187478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187065#pullrequestreview-1079195276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187478#issuecomment-1220961124
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope thats enough now
+Result of `nixpkgs-review pr 187478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- gamescope
+- libliftoff
