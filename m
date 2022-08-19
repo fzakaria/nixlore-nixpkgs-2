@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vt-py: 0.14.0 -> 0.15.0
-Date: Fri, 19 Aug 2022 20:36:35 +0000
-Message-ID: <187502.c1221073906@nixpkgs.nixlore.dev>
-In-Reply-To: <187502@nixpkgs.nixlore.dev>
-References: <187502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] submitting-changes.chapter.md: Suggest adding cosmetic changes to .git-blame-ignore-revs
+Date: Fri, 19 Aug 2022 20:38:06 +0000
+Message-ID: <187498.rc950543409@nixpkgs.nixlore.dev>
+In-Reply-To: <187498.patch.45a37a17ba9c@nixpkgs.nixlore.dev>
+References: <187498@nixpkgs.nixlore.dev> <187498.patch.45a37a17ba9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187502#issuecomment-1221073906
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187498#discussion_r950543409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -21,6 +21,10 @@
+>  
+>  - Make commits of logical units.
+>  
+> +- Using a separate commit, register into the `.git-blame-ignore-revs` file any commits that you believe may be distracting when using `git blame`. The most common examples include commits that introduce purely cosmetic changes, such as commits that only rename symbols or adjust indentation.
 
-  3 packages built:
-
-- ioccheck
-- python310Packages.vt-py
-- python39Packages.vt-py
+I think we should add to only do this for bigger changes to not collect very small commits.
