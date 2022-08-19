@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dash: 2.6.0 -> 2.6.1
-Date: Fri, 19 Aug 2022 20:43:39 +0000
-Message-ID: <187505.patch.e5555e088117@nixpkgs.nixlore.dev>
-In-Reply-To: <187505@nixpkgs.nixlore.dev>
-References: <187505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde/gear: 22.04.3 -> 22.08.0
+Date: Fri, 19 Aug 2022 20:46:15 +0000
+Message-ID: <187453.rc950547527@nixpkgs.nixlore.dev>
+In-Reply-To: <187453.rc950511295@nixpkgs.nixlore.dev>
+References: <187453@nixpkgs.nixlore.dev> <187453.rc950511295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187505/commits/e5555e088117b7106bfcc87d75af0969e95af8a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187453#discussion_r950547527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/kde/ksanecore.nix b/pkgs/applications/kde/ksanecore.nix
+> @@ -0,0 +1,15 @@
+> [...]
+> +  pname = "ksanecore";
+> +  meta = with lib; {
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ andrevmatos ];
+> +  };
+> +  nativeBuildInputs = [ extra-cmake-modules ];
+> +  buildInputs = [ qtbase ki18n sane-backends ];
+> +}
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 3d1fb2621d6e..98ce06b89453 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.6.0";
-+  version = "2.6.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pZax5qkQ73SVhIKVR+q6xAm6hp+v7jSu6b9HBk5Rr8w=";
-+    hash = "sha256-7RFRaGtgNULcPr9YYZsiVV3jSjyAamo8B2fwyqFKpis=";
-   };
- 
-   propagatedBuildInputs = [
+I more meant to universally fix this across all packages but not now. We can do this later.
