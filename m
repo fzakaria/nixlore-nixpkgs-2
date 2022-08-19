@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysbench: add macOS support
-Date: Fri, 19 Aug 2022 12:39:45 +0000
-Message-ID: <185750.merged.1660912785@nixpkgs.nixlore.dev>
-In-Reply-To: <185750@nixpkgs.nixlore.dev>
-References: <185750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] haskellPackages: update stackage and hackage
+Date: Fri, 19 Aug 2022 12:45:19 +0000
+Message-ID: <185755.merged.1660913119@nixpkgs.nixlore.dev>
+In-Reply-To: <185755@nixpkgs.nixlore.dev>
+References: <185755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185750
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185755
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fd235b40a992d33c3e30956485a7a893ed093bc.
+Merged into master as bd80584a491ccae05657490f95edd9c12b1a28dc.
