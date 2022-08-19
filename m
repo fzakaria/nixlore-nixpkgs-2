@@ -1,15 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/48] Merge pull request #186406 from NixOS/backport-186170-to-staging-22.05
-Date: Fri, 19 Aug 2022 21:49:37 +0000
-Message-ID: <187517.patch.ea9e6b40233e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/48] tzdata: 2022a -> 2022b
+Date: Fri, 19 Aug 2022 21:49:38 +0000
+Message-ID: <187517.patch.44f495291054@nixpkgs.nixlore.dev>
 In-Reply-To: <187517@nixpkgs.nixlore.dev>
 References: <187517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187517/commits/ea9e6b40233e0c96795fc6d22e8a506d611acfe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187517/commits/44f495291054c7e68bcd8528b2eda179d90200c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ea9e6b40233e0c96795fc6d22e8a506d611acfe7 is a merge and has no patch of its own.]
+https://mm.icann.org/pipermail/tz-announce/2022-August/000071.html
+(cherry picked from commit 15323f2c050c46a6a81230442a0388c59aefdb1d)
+---
+ pkgs/data/misc/tzdata/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index b149f448da72..7cb13e0535ee 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,18 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022a";
++  version = "2022b";
+ 
+-  srcs =
+-    [ (fetchurl {
+-        url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-        sha256 = "0r0nhwpk9nyxj5kkvjy58nr5d85568m04dcb69c4y3zmykczyzzg";
+-      })
+-      (fetchurl {
+-        url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-        sha256 = "1iysv8fdkm79k8wh8jizmjmq075q4qjhk090vxjy57my6dz5wmzq";
+-      })
+-    ];
++  srcs = [
++    (fetchurl {
++      url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
++      hash = "sha256-9ZDq8Eo5UkVCbCvk+uccFDrqXOvBEIi3oKVwRGHfOX0=";
++    })
++    (fetchurl {
++      url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
++      hash = "sha256-urINlD5ZoyGENfSNhopOVS8Y1tfz3RKGYMVmDIC4oF8=";
++    })
++  ];
+ 
+   sourceRoot = ".";
+ 
