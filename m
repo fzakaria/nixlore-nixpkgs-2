@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mingw-w64: 9.0.0 -> 10.0.0
-Date: Fri, 19 Aug 2022 07:07:36 +0000
-Message-ID: <173253.merged.1660892856@nixpkgs.nixlore.dev>
-In-Reply-To: <173253@nixpkgs.nixlore.dev>
-References: <173253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Add systemverilog plugin to yosys
+Date: Fri, 19 Aug 2022 17:20:55 +0000
+Message-ID: <173225.c1220912302@nixpkgs.nixlore.dev>
+In-Reply-To: <173225@nixpkgs.nixlore.dev>
+References: <173225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173253
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225#issuecomment-1220912302
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dd8a3687b33b0380adcaa90037ad2a75e4281e3f.
+Oh, very nice, I was not aware that someone already was working on this (so I sent #185626).
+
+I am happy to abandon my PR if we can get this moved forward instead. In particular as you already added the systemverilog module to yosys, which I was about to do next.
