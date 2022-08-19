@@ -1,17 +1,29 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iosevka{,-bin}: 15.5.2 -> 15.6.3
-Date: Fri, 19 Aug 2022 10:49:55 +0000
-Message-ID: <185824.c1220532420@nixpkgs.nixlore.dev>
-In-Reply-To: <185824@nixpkgs.nixlore.dev>
-References: <185824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysbench: add macOS support
+Date: Fri, 19 Aug 2022 12:39:30 +0000
+Message-ID: <185750.rc950146952@nixpkgs.nixlore.dev>
+In-Reply-To: <185750.patch.b4d75c9288de@nixpkgs.nixlore.dev>
+References: <185750@nixpkgs.nixlore.dev> <185750.patch.b4d75c9288de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185824#issuecomment-1220532420
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185750#discussion_r950146952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Building iosevka has always been very long for me and these commits don't seem to make it even longer.
+> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+> @@ -18,10 +27,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +      server.
+> +    '';
+>      homepage = "https://github.com/akopytov/sysbench";
+> +    downloadPage = "https://github.com/akopytov/sysbench/releases/tag/${version}";
+> +    changelog = "https://github.com/akopytov/sysbench/blob/${version}/ChangeLog";
+>      license = lib.licenses.gpl2;
+> -    platforms = lib.platforms.linux;
+> +    mainProgram = pname;
 
-Not sure I can confirm this. Iosevka has always been slow, but it currently builds *extremely* long time on my pretty decently spec'ed system. Is there really nothing that can be done to speed it up? Is there a problem upstream?
+```suggestion
+```
+that is the default
