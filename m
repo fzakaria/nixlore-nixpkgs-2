@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 1.27.1 -> 1.27.2
-Date: Fri, 19 Aug 2022 19:24:02 +0000
-Message-ID: <187489.patch.5323f3ae7098@nixpkgs.nixlore.dev>
-In-Reply-To: <187489@nixpkgs.nixlore.dev>
-References: <187489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mark meilisearch packaged as un-broken on aarch64-darwin
+Date: Fri, 19 Aug 2022 19:24:25 +0000
+Message-ID: <187472.c1221025052@nixpkgs.nixlore.dev>
+In-Reply-To: <187472@nixpkgs.nixlore.dev>
+References: <187472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187489/commits/5323f3ae709800ffc62cfe4244cfe9f141d5dc7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187472#issuecomment-1221025052
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index c807cdeac0d3..a79fdf039aa7 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tfsec";
--  version = "1.27.1";
-+  version = "1.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-9RMSSgpYAmQgIAy4pJRk3tKwx+unaFmSNgXdKK3HYTU=";
-+    hash = "sha256-SFh8LHHEdyjPmQDWcDIH/zfGvJanHcuOfVAjTFBwnoY=";
-   };
- 
-   ldflags = [
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     # "-extldflags '-fno-PIC -static'"
-   ];
- 
--  vendorSha256 = "sha256-o3TGEsYtd7RVGcw7guhqpbKMFkiRBpvCFUeIhnKKIeQ=";
-+  vendorSha256 = "sha256-Z1UIE2sqIoF74uSy6sIUubpvdWdDa04gZB5gDOYJzHk=";
- 
-   subPackages = [
-     "cmd/tfsec"
+@SuperSandro2000 Done
