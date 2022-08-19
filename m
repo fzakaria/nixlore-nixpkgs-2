@@ -1,25 +1,21 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Fri, 19 Aug 2022 08:40:07 +0000
-Message-ID: <186975.rc949950094@nixpkgs.nixlore.dev>
-In-Reply-To: <186975.rc949489229@nixpkgs.nixlore.dev>
-References: <186975@nixpkgs.nixlore.dev> <186975.rc949489229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
+Date: Fri, 19 Aug 2022 08:41:20 +0000
+Message-ID: <186669.c1220409649@nixpkgs.nixlore.dev>
+In-Reply-To: <186669@nixpkgs.nixlore.dev>
+References: <186669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r949950094
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669#issuecomment-1220409649
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-> @@ -257,20 +258,19 @@ pullImage {
->  
->  - `sha256` is the checksum of the whole fetched image. This argument is required.
->  
-> -- `os`, if specified, is the operating system of the fetched image. By default it's `linux`.
-> -
-> -- `arch`, if specified, is the cpu architecture of the fetched image. By default it's `x86_64`.
-> +The host information (arch and cpu variant if available) will be used to fetch the correct image. The target os is set to `linux` by default and can't be changed to another os.
+> You'll have to add services.netbird.enable = true; to your configuration.nix and run sudo nixos-rebuild switch -I /path/to/nixpkgs/with/netbird.
 
-Thanks for the tip, I didn't know the special meaning of that word in this context :sweat_smile:
+Seems like this does not work with flakes. 
+
+I changed my nixpkgs input in flake.nix to your branch and rebuilt the system - that worked.
+
+I set up two machines with this module, and could see them connected from the web admin interface. However, I could not ping those machines using the `100.x.y.z` IPs provided from each-other. Maybe this is due to something to do with rest of my config (but Tailscale works perfectly). Have you been able to communicate between machines?
