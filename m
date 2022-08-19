@@ -1,23 +1,25 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: assorted build cleanups
-Date: Fri, 19 Aug 2022 08:40:49 +0000
-Message-ID: <187252.rc949951085@nixpkgs.nixlore.dev>
-In-Reply-To: <187252.rc949063892@nixpkgs.nixlore.dev>
-References: <187252@nixpkgs.nixlore.dev> <187252.rc949063892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_5_4_hardened: don't build on x86_64-linux anymore
+Date: Fri, 19 Aug 2022 08:43:33 +0000
+Message-ID: <187409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187252#discussion_r949951085
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187409
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -114,10 +114,6 @@ let
->          ++ optional (lib.versionAtLeast version "5.2" && lib.versionOlder version "5.4") ./gen-kheaders-metadata.patch;
->  
->        prePatch = ''
+5.4 hasn't configured successfully on x86_64-linux for months.
+People don't seem to care, but the 5.4 packages clutter failure lists
+on Hydra + tools.
+https://hydra.nixos.org/job/nixpkgs/trunk/linux_5_4_hardened.x86_64-linux/all
 
-not sure about the rest but this bit needs to be done pre
+Perhaps surprisingly, it works on aarch64-linux and also on older kernels.
 
-https://github.com/NixOS/nixpkgs/commit/e9a1ba099fb3bf722fdc1bb8ddc1998ff0ec830a
+###### Things done
+None of the usual list is applicable here, I believe.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187409
+base-commit: b055aadc3d69aa1183d4c88f904c6bda096c9ae5
