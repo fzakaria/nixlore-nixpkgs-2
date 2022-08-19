@@ -1,33 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Fri, 19 Aug 2022 13:58:11 +0000
-Message-ID: <186975.rc950219292@nixpkgs.nixlore.dev>
-In-Reply-To: <186975.rc949492850@nixpkgs.nixlore.dev>
-References: <186975@nixpkgs.nixlore.dev> <186975.rc949492850@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
+Date: Fri, 19 Aug 2022 14:37:50 +0000
+Message-ID: <186963.c1220756660@nixpkgs.nixlore.dev>
+In-Reply-To: <186963@nixpkgs.nixlore.dev>
+References: <186963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r950219292
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1220756660
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -110,8 +117,17 @@ rec {
-> [...]
-> +    , os ? null
-> +    , arch ? null
-> +    , variant ? null
->      }:
->  
-> +    assert os != null -> throw "`os` parameter is no longer needed by `pullImage` function";
-> +    assert arch != null -> throw "`arch` parameter is no longer needed by `pullImage` function";
-> +    assert variant != null -> throw "`variant` parameter is no longer needed by `pullImage` function";
+Arg, I'm doing too many things on too many computers...
 
-I agree that it is not an essential feature.
+Yes, I get the same value :)
 
-You can remove `variant` from the parameter list and asserts here, because it didn't exist before your pr.
-
-For the other two, you should add to the message what else to do, and you could link to the manual.
-
-Removing `arch` is still somewhat of an experiment. I hope we can make this simplification without causing much trouble.
+However, this path is empty on this machine:
+```
+lla /nix/store/m8gaz5dry2q4zpnbqr103kd15fvv4hnx-linux-5.18.16-modules-shrunk/lib/firmware/                                                        
+dr-xr-xr-x root root 2 B Thu Jan  1 01:00:01 1970  .
+dr-xr-xr-x root root 4 B Thu Jan  1 01:00:01 1970  ..
+```
