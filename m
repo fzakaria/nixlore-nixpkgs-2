@@ -1,21 +1,41 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongosh package uses wrong node version v14.20.0 but needs >= 16.15.0
-Date: Fri, 19 Aug 2022 08:48:59 +0000
-Message-ID: <187337.c1220419945@nixpkgs.nixlore.dev>
-In-Reply-To: <187337@nixpkgs.nixlore.dev>
-References: <187337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bthome-ble: init at 0.2.2
+Date: Fri, 19 Aug 2022 08:49:02 +0000
+Message-ID: <187408.c1220420066@nixpkgs.nixlore.dev>
+In-Reply-To: <187408@nixpkgs.nixlore.dev>
+References: <187408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187337#issuecomment-1220419945
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187408#issuecomment-1220420066
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ParetoOptimalDev, thanks for the report!
+Result of `nixpkgs-review pr 187408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, MongoDB things are a little bit complicated at Nix, mostly because of license and packaging issues, I was trying to fix it just to not leave it at a broken state at nixpkgs, but time is a complicated investment.
+  23 packages built:
 
-If you are in a hurry, I suggest that you use mongodb-compass, the expression is not perfect (I still need to find time to fix some  crash issues) but it does have an embedded mongosh that you can use.  The other alternative is to use a container linked to your host network to access your db.
-
-For mongosh specifically, I do not have knowledge about node packages too, but a few experiments here and there, and I get the same results that you related, I think it is best to ping @aaronjheng as the package maintainer, maybe he can help us.
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.bthome-ble
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.qingping-ble
+- python310Packages.sensor-state-data
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.bthome-ble
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.qingping-ble
+- python39Packages.sensor-state-data
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
