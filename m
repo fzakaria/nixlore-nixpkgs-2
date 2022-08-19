@@ -1,27 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
-Date: Fri, 19 Aug 2022 19:28:19 +0000
-Message-ID: <183051.rc950504501@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 19:28:41 +0000
+Message-ID: <183051.rc950504722@nixpkgs.nixlore.dev>
 In-Reply-To: <183051.patch.6bff360532ce@nixpkgs.nixlore.dev>
 References: <183051@nixpkgs.nixlore.dev> <183051.patch.6bff360532ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r950504501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r950504722
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -29,31 +30,23 @@ buildPythonPackage rec {
-> [...]
->    # different versions of jaxlib depending on the desired target hardware. The
->    # JAX project ships separate wheels for CPU, GPU, and TPU. Currently only the
->    # CPU wheel is packaged.
->    propagatedBuildInputs = [
->      absl-py
-> +    (etils.overrideAttrs (_: {
-> +      doInstallCheck = false; # needed to break dependency cycle
-> +    }))
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -48,9 +51,10 @@ let
+>    inherit (cudaPackages) cudatoolkit cudnn nccl;
+>  
+>    pname = "jaxlib";
+> -  version = "0.3.0";
+> +  version = "0.3.15";
+>  
+>    meta = with lib; {
+> +    broken = stdenv.isDarwin;
 
-Please use this https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pylama/default.nix#L70-L72 instead.
+broke goes last in meta. It being first was an automated accident.
