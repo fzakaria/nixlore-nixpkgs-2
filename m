@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srsran: 21.10 -> 22.04
-Date: Fri, 19 Aug 2022 19:11:56 +0000
-Message-ID: <183932.closed.1660936316@nixpkgs.nixlore.dev>
-In-Reply-To: <183932@nixpkgs.nixlore.dev>
-References: <183932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 10.6.2 -> 10.6.3
+Date: Fri, 19 Aug 2022 23:08:29 +0000
+Message-ID: <183784.r1079413879@nixpkgs.nixlore.dev>
+In-Reply-To: <183784@nixpkgs.nixlore.dev>
+References: <183784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183932
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183784#pullrequestreview-1079413879
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
