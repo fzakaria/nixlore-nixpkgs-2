@@ -1,32 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "necauqua" <necauqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_blackfire:_2.8.1_=E2=86=92_2.10.0?=
-Date: Thu, 18 Aug 2022 23:14:30 +0000
-Message-ID: <186922.rc949673556@nixpkgs.nixlore.dev>
-In-Reply-To: <186922.rc946765604@nixpkgs.nixlore.dev>
-References: <186922@nixpkgs.nixlore.dev> <186922.rc946765604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awesome: fix luaModules using pkgs.lua instead of awesome.lua
+Date: Fri, 19 Aug 2022 00:12:17 +0000
+Message-ID: <186876.c1220098377@nixpkgs.nixlore.dev>
+In-Reply-To: <186876@nixpkgs.nixlore.dev>
+References: <186876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186922#discussion_r949673556
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186876#issuecomment-1220098377
+X-GitHub-Login: necauqua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
-> @@ -8,37 +8,11 @@
-> [...]
-> -in
->  stdenv.mkDerivation rec {
->    pname = "blackfire";
-> -  inherit version;
-> +  version = "2.10.0";
->  
-> -  src = sources.${stdenv.hostPlatform.system};
-> +  src = passthru.sources.${stdenv.hostPlatform.system};
+not sure I can request review in githubs UI, for pkgs a bot adds a maintainer but for the nixos module there's no maintainers..
 
-Not convinced this will help anything but I guess tge error is in fact slightly clearer:
-
-```nix
-nix-repl> builtins.tryEval blackfire
-{ success = true; value = «derivation «error: error: Unsupported platform for blackfire: x86_64-linux»; }
-```
+@fpletz sorry to ping you, but you seem like you were involved with nixos/awesome at some point and this change is a simple oneline fix anyway, can you review/approve please?
