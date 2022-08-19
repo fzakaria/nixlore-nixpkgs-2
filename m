@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-22.05] Kernels for 2022-08-17
-Date: Fri, 19 Aug 2022 07:53:45 +0000
-Message-ID: <187404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux: 5.15.60 -> 5.15.61
+Date: Fri, 19 Aug 2022 07:53:46 +0000
+Message-ID: <187404.patch.2979783becff@nixpkgs.nixlore.dev>
+In-Reply-To: <187404@nixpkgs.nixlore.dev>
+References: <187404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187404/commits/2979783becff7a2beb8f7b0c0e3b2ad8b3b94148
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #187138.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7aeb316e7e6884aa4aa4291106f775fd07ab0598)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187404
-base-commit: 29b1be147067c4cf81529efb0af303e54e7ec8b2
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index db9cc5611277..ab9bdee6c30d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.15.60";
++  version = "5.15.61";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -15,6 +15,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0yi3bvqz4qn8nvgr910ic09zvpisafwi282j0y2gvbvgr7vlb59d";
++    sha256 = "0hpx0ziz162lc41jwi2ybj3qgidinjcsp71lchvmp6h0vyiddj9v";
+   };
+ } // (args.argsOverride or { }))
