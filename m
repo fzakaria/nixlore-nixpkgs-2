@@ -1,53 +1,24 @@
-From: "ul" <ul@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsoundio fails to build on macOS 12.5.1 (21G83) Mac mini (M1, 2020)
-Date: Fri, 19 Aug 2022 01:03:10 +0000
-Message-ID: <187375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.combinePackages: refactor
+Date: Fri, 19 Aug 2022 01:11:23 +0000
+Message-ID: <187118.rc949715110@nixpkgs.nixlore.dev>
+In-Reply-To: <187118.rc949698810@nixpkgs.nixlore.dev>
+References: <187118@nixpkgs.nixlore.dev> <187118.rc949698810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187375
-X-GitHub-Login: ul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187118#discussion_r949715110
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behaviour:
-1. `nix-shell -p libsoundio` 
+> diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+> @@ -3,18 +3,29 @@ packages:
+>  let cli = builtins.head packages;
+>  in
+>  assert lib.assertMsg ((builtins.length packages) != 0)
 
-#### Expected behaviour
+Honestly, I didn't touch this part at all, I just kept it as is to avoid breaking any existing usages of it.
+I assume it might be useful if you're programmatically determining the list of packages to be combined and in one edge case it has only 1 and you don't want to special case it to return the package directly.
 
-Shell opens with libsoundio available.
-
-#### Actual behaviour
-
-Build fails with the error `In file included from ../src/pulsecore/core-util.c:114:
-/nix/store/b9bh3z78rqff14bf0fd78xb07b5cnwdw-clang-wrapper-11.1.0/resource-root/include/cpuid.h:11:2: error: this header is for x86 only`.
-
-Note that even tho error itself belongs to a dependency `libpulseaudio`, I'm reporting `libsoundio` because I assume `libpulseaudio` shouldn't be a dependency when building for macOS, or at least there should be a way to disable it.
-
-### Build log
-https://gist.github.com/ul/4df57c6b3d37fdf0704510d88abd8a61
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@andrewrk 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.5.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.10.3`
- - channels(ul): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/187375
+Edit: nevermind what I said. Fixed
