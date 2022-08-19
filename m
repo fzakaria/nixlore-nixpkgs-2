@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/48] Merge #186080: gst_all_1: 1.20.1 -> 1.20.3 (security)
-Date: Fri, 19 Aug 2022 21:49:56 +0000
-Message-ID: <187517.patch.29b1be147067@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/48] mid2key: trivial fixup after commit e0476d93fe71d
+Date: Fri, 19 Aug 2022 21:49:57 +0000
+Message-ID: <187517.patch.3be38cc7338a@nixpkgs.nixlore.dev>
 In-Reply-To: <187517@nixpkgs.nixlore.dev>
 References: <187517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187517/commits/29b1be147067c4cf81529efb0af303e54e7ec8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187517/commits/3be38cc7338a9ea0d3f68cd49dd9c5a5bf491c17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 29b1be147067c4cf81529efb0af303e54e7ec8b2 is a merge and has no patch of its own.]
+It seems like noone cares, but getting it back seems easy.
+
+(cherry picked from commit 2ae3c22cd0dbcf269125d75a87d9a24261ff7f96)
+---
+ pkgs/applications/audio/mid2key/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/mid2key/default.nix b/pkgs/applications/audio/mid2key/default.nix
+index 0a5aecfecb0f..d4af7108c159 100644
+--- a/pkgs/applications/audio/mid2key/default.nix
++++ b/pkgs/applications/audio/mid2key/default.nix
+@@ -7,12 +7,10 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "dnschneid";
+     repo = "mid2key";
+-    rev = "v${version}";
+-    sha256 = "0j2vsjvdgx51nd1qmaa18mcy0yw9pwrhbv2mdwnf913bwsk4y904";
++    rev = "r${version}";
++    sha256 = "Zo0mqdBJ1JKD9ZCA8te3f5opyYslFncYcx9iuXq2B9g=";
+   };
+ 
+-  unpackPhase = "tar xvzf $src";
+-
+   buildInputs = [ alsa-lib libX11 libXi libXtst xorgproto ];
+ 
+   buildPhase = "make";
