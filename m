@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.duckdb-engine: 0.2.0 -> 0.5.0
-Date: Fri, 19 Aug 2022 21:55:53 +0000
-Message-ID: <187520.patch.17fa3e8c274b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.duckdb-engine: update description
+Date: Fri, 19 Aug 2022 21:55:54 +0000
+Message-ID: <187520.patch.092b85b9eb83@nixpkgs.nixlore.dev>
 In-Reply-To: <187520@nixpkgs.nixlore.dev>
 References: <187520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187520/commits/17fa3e8c274b782cba92617bca2ddc5cad401fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187520/commits/092b85b9eb83189220d4ee95462d9667c8f769a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/duckdb-engine/default.nix  | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-index 234f014a7af1..c896793937cc 100644
+index c896793937cc..aa3610622b63 100644
 --- a/pkgs/development/python-modules/duckdb-engine/default.nix
 +++ b/pkgs/development/python-modules/duckdb-engine/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "duckdb-engine";
--  version = "0.2.0";
-+  version = "0.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     repo = "duckdb_engine";
-     owner = "Mause";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UoTGFsno92iejBGvCsJ/jnhKJ41K9eTGwC7DomAp7IE=";
-+    hash = "sha256-6bR2pt7gUHZu4I7VmJgVsFT9u3/e4c9RAKHHlbX/Tyk=";
+@@ -25,16 +25,28 @@ buildPythonPackage rec {
+     hash = "sha256-6bR2pt7gUHZu4I7VmJgVsFT9u3/e4c9RAKHHlbX/Tyk=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = [ duckdb sqlalchemy ];
+-
+-  checkInputs = [ pytestCheckHook hypothesis ipython-sql typing-extensions ];
+-
+-  pythonImportsCheck = [ "duckdb_engine" ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    duckdb
++    sqlalchemy
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++    ipython-sql
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [
++    "duckdb_engine"
++  ];
+ 
+   meta = with lib; {
+-    description = "Very very very basic sqlalchemy driver for duckdb";
++    description = "SQLAlchemy driver for duckdb";
+     homepage = "https://github.com/Mause/duckdb_engine";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cpcloud ];
