@@ -1,15 +1,27 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-town: 7.7.0 -> 7.8.0
-Date: Fri, 19 Aug 2022 04:27:09 +0000
-Message-ID: <185620.reopened.1660883229@nixpkgs.nixlore.dev>
-In-Reply-To: <185620@nixpkgs.nixlore.dev>
-References: <185620@nixpkgs.nixlore.dev>
+Date: Fri, 19 Aug 2022 04:28:29 +0000
+Message-ID: <185620.rc949788957@nixpkgs.nixlore.dev>
+In-Reply-To: <185620.rc949521638@nixpkgs.nixlore.dev>
+References: <185620@nixpkgs.nixlore.dev> <185620.rc949521638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185620#discussion_r949788957
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
+> @@ -1,16 +1,25 @@
+> [...]
+> +  patches = [
+> +    # Fix "go vet" when building using Go 1.18.
+> +    (fetchpatch {
+> +      name = "fix-go-vet-in-go-1.18.patch";
+> +      url = "https://github.com/git-town/git-town/commit/23eb0aca7b28c6a0afc21db553aa0e35d35891aa.patch";
+> +      sha256 = "sha256-EyfhKVrQxRJNrYqaZI04dJogaXs1J+bbOIu7p8g2Clc=";
+> +    })
+> +  ];
+
+I restored the branch and reopened the PR. I can keep it open for discussion.
