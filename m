@@ -1,24 +1,20 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender-hip: add blender with hip support
-Date: Fri, 19 Aug 2022 07:50:21 +0000
-Message-ID: <187241.c1220362554@nixpkgs.nixlore.dev>
-In-Reply-To: <187241@nixpkgs.nixlore.dev>
-References: <187241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.05] Kernels for 2022-08-17
+Date: Fri, 19 Aug 2022 07:53:45 +0000
+Message-ID: <187404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187241#issuecomment-1220362554
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187404
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+Bot-based backport to `release-22.05`, triggered by a label in #187138.
 
-> Could you explain a bit, is there a reason why we can't enable hip by default? I see it builds on ofborg, so it's not unfree, right?
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Right, everything in hip is open source (MIT I think, except llvm, which has its own license).
-Enabling hip by default would be nice, it would increase closure size significantly though (because it pulls in all of hip).
-`nix path-info -Sh .#blender`: 1.4 GB
-`nix path-info -Sh .#blender-hip`: 4.1 GB
-
-What do you think? Should we still enable hip support by default?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187404
+base-commit: 29b1be147067c4cf81529efb0af303e54e7ec8b2
