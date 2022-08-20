@@ -1,17 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] criterion: 2.3.3 -> 2.4.1
-Date: Fri, 19 Aug 2022 22:18:47 +0000
-Message-ID: <181821.r1079396022@nixpkgs.nixlore.dev>
-In-Reply-To: <181821@nixpkgs.nixlore.dev>
-References: <181821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitimage: 0.18.3 -> 0.19.3 + broken packages
+Date: Sat, 20 Aug 2022 07:04:23 +0000
+Message-ID: <181972.c1221247141@nixpkgs.nixlore.dev>
+In-Reply-To: <181972@nixpkgs.nixlore.dev>
+References: <181972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181821#pullrequestreview-1079396022
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181972#issuecomment-1221247141
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Should these packages be marked as broken and `scikitimage_0_18` dropped?
 
-Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
+Yes!
