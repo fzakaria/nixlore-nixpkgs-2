@@ -1,15 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-proxy: 6.15.1 -> 6.18.0
-Date: Sat, 20 Aug 2022 16:56:25 +0000
-Message-ID: <186912.merged.1661014585@nixpkgs.nixlore.dev>
-In-Reply-To: <186912@nixpkgs.nixlore.dev>
-References: <186912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ladybird: unstable-2022-07-20 -> unstable-2022-08-14, add nixos test
+Date: Sat, 20 Aug 2022 17:21:07 +0000
+Message-ID: <186990.rc950719309@nixpkgs.nixlore.dev>
+In-Reply-To: <186990.rc946981061@nixpkgs.nixlore.dev>
+References: <186990@nixpkgs.nixlore.dev> <186990.rc946981061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186912
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186990#discussion_r950719309
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5265d9525592e991386b6521e50b1cb4511c31.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -273,6 +273,7 @@ in {
+>    krb5 = discoverTests (import ./krb5 {});
+>    ksm = handleTest ./ksm.nix {};
+>    kubernetes = handleTestOn ["x86_64-linux"] ./kubernetes {};
+> +  ladybird = handleTest ./ladybird.nix {};
+
+I think handleTestOn is when not all platforms are supported
