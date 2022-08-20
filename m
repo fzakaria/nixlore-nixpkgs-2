@@ -1,27 +1,17 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
-Date: Sat, 20 Aug 2022 23:26:52 +0000
-Message-ID: <186689.rc950757710@nixpkgs.nixlore.dev>
-In-Reply-To: <186689.rc950749779@nixpkgs.nixlore.dev>
-References: <186689@nixpkgs.nixlore.dev> <186689.rc950749779@nixpkgs.nixlore.dev>
+Date: Sat, 20 Aug 2022 23:27:58 +0000
+Message-ID: <186689.c1221425605@nixpkgs.nixlore.dev>
+In-Reply-To: <186689@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r950757710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#issuecomment-1221425605
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    multimediaEnabled = withMultimedia;
-> +    webKitEnabled = withWebKit;
-> +    WebSocketsEnabled = withWebSockets;
-> +  };
-> +
-> +  dontConfigure = true;
-> +
-> +  # Checked using pythonImportsCheck
+@SuperSandro2000 most of the issues you've raised fit the existing PyQt5 package / Qt5 hooks that this was based on.
 
-Package doesn't ship with any tests and testing UI stuff seems hard.
+Should I apply your suggested changes to the existing code too?
