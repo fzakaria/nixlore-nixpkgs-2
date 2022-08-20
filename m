@@ -1,38 +1,24 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: Fix regression when using YubiKey devices
-Date: Sat, 20 Aug 2022 08:31:04 +0000
-Message-ID: <187562.patch.f2805f293dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <187562@nixpkgs.nixlore.dev>
-References: <187562@nixpkgs.nixlore.dev>
+Subject: Re: lightdm-slick-greeter breaks my nixosConfiguration
+Date: Sat, 20 Aug 2022 08:31:09 +0000
+Message-ID: <187561.c1221258490@nixpkgs.nixlore.dev>
+In-Reply-To: <187561@nixpkgs.nixlore.dev>
+References: <187561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187562/commits/f2805f293dd95bbc32bd49134263f52d8212508d
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187561#issuecomment-1221258490
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as smart cards.
----
- pkgs/tools/security/gnupg/23.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Yes I updated the cinnamon module to use slick greeter as default (since it is the default in mint, previously the module does not specify one and you will be default to the gtk-greeter in most case). If you already manually specified a greeter, we won't do any choice for you, so:
 
-diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
-index b93e533e6fd8..af28b4903df2 100644
---- a/pkgs/tools/security/gnupg/23.nix
-+++ b/pkgs/tools/security/gnupg/23.nix
-@@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
- 
-     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
-     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
-+
-+    # Fix regression when using YubiKey devices as smart cards.
-+    # See https://dev.gnupg.org/T6070 for details.
-+    # Committed upstream, remove this patch when updating to the next release.
-+    (fetchpatch {
-+      url = "https://dev.gnupg.org/rGf34b9147eb3070bce80d53febaa564164cd6c977?diff=1";
-+      sha256 = "sha256-J/PLSz8yiEgtGv+r3BTGTHrikV70AbbHQPo9xbjaHFE=";
-+    })
-   ];
-   postPatch = ''
-     sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
+- If you wish to use slick greeter, remove the enso-os line from you configuration.
+- If you wish to use enso-os greeter, add `services.xserver.displayManager.lightdm.greeters.slick.enable = false;`
+
+This is also the behavior if you use Pantheon that we will not silently disable any greeter for you if you explicitly specified one.
+
+---
+
+Edited: Sorry I relied too fast, but it is still worth to mention that for cinnamon users the default is changed and you can follow the above steps if you see a conflict (and to use gtk greeter again just disable the slick greeter). For other lightdm users if you see a greeter change (or a conflict) it is my fault and it is not expected, https://github.com/NixOS/nixpkgs/pull/187564 should be the fix.
