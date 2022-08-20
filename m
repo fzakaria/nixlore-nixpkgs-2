@@ -1,42 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] gomi: 1.1.1 -> 1.1.3
-Date: Sat, 20 Aug 2022 20:49:19 +0000
-Message-ID: <187639.patch.071b27c0cc64@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] systeroid: 0.2.1 -> 0.2.2
+Date: Sat, 20 Aug 2022 20:49:20 +0000
+Message-ID: <187639.patch.b0c5bdadd558@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/071b27c0cc6453ae0c992074ed4708f78b8fc45c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b0c5bdadd5582602f1e5b1238ad9aac67710e0e8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gomi/default.nix | 6 +++---
+ pkgs/tools/system/systeroid/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/gomi/default.nix b/pkgs/tools/misc/gomi/default.nix
-index e205216057fa..1de2c292c4d2 100644
---- a/pkgs/tools/misc/gomi/default.nix
-+++ b/pkgs/tools/misc/gomi/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/system/systeroid/default.nix b/pkgs/tools/system/systeroid/default.nix
+index bb4455afab27..8e414f9e3c06 100644
+--- a/pkgs/tools/system/systeroid/default.nix
++++ b/pkgs/tools/system/systeroid/default.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "gomi";
--  version = "1.1.1";
-+  version = "1.1.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "systeroid";
+-  version = "0.2.1";
++  version = "0.2.2";
  
    src = fetchFromGitHub {
-     owner = "b4b4r07";
+     owner = "orhun";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-zLHP6PI2YeW1Fn6OPuMaiAPHOdudfKO4YP3XTh9HXNc=";
-+    sha256 = "sha256-XXMBEkcZsrr+zYWP4kbIlYDMleZTB2Mygp8mI9UVU1U=";
+-    sha256 = "sha256-+OwixA1m0/17auVNJkBv+cVhYrYgLr6Gv4qr4rzd1Xk=";
++    sha256 = "sha256-Xkpa5W+smNMrcWXylOy0fU1wI7jBF9Bw16pzI5IDFI4=";
    };
  
--  vendorSha256 = "sha256-7Qy7Akp/yP+XbxVQhQuUd1FZ504A3a2BLbHI3eglIqk=";
-+  vendorSha256 = "sha256-Y5Kn2rJptOCWCrjJd7JfWcfNDfY72bZHrb98NmEhGEc=";
+   postPatch = ''
+@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+       --replace '"/usr/share/doc/kernel-doc-*/Documentation/*",' '"${linux-doc}/share/doc/linux-doc/*",'
+   '';
  
-   subPackages = [ "." ];
+-  cargoSha256 = "sha256-FM0xX3adPmHBBJuLtTSOfAd71mBRVduMx/eqkJjw9Q0=";
++  cargoSha256 = "sha256-A9yd/Z94B6beWyiiRl7rJQOj7YMNFHkjhtu5MHG8/XA=";
  
+   buildInputs = [
+     xorg.libxcb
