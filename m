@@ -1,26 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] promise_jsoo: init at 0.3.1
-Date: Sat, 20 Aug 2022 18:15:14 +0000
-Message-ID: <172194.rc950725475@nixpkgs.nixlore.dev>
-In-Reply-To: <172194.patch.2a7df3905c4a@nixpkgs.nixlore.dev>
-References: <172194@nixpkgs.nixlore.dev> <172194.patch.2a7df3905c4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
+Date: Sat, 20 Aug 2022 19:45:32 +0000
+Message-ID: <172237.rc950734030@nixpkgs.nixlore.dev>
+In-Reply-To: <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
+References: <172237@nixpkgs.nixlore.dev> <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194#discussion_r950725475
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r950734030
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/promise_jsoo/default.nix b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, fetchurl, buildDunePackage, ocaml, js_of_ocaml, ppxlib, js_of_ocaml-ppx, gen_js_api }:
-> +
-> +buildDunePackage rec {
-> +  pname = "promise_jsoo";
-> +  version = "0.3.1";
-> +  minimumOCamlVersion = "4.08";
+> diff --git a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml b/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
+> @@ -0,0 +1,41 @@
+> [...]
+> +    and bootable entries.
+> +  </para>
+> +  <para>
+> +    You can replace the built-in bootloader support with your own
+> +    tooling using the <quote>external</quote> bootloader option.
+> +  </para>
+> +  <para>
+> +    Imagine you have created a new packaged called FooBoot. FooBoot
 
-```suggestion
-  minimalOCamlVersion = "4.08";
-```
+package
