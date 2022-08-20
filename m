@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] vault-medusa: 0.3.5 -> 0.3.6
-Date: Sat, 20 Aug 2022 20:48:58 +0000
-Message-ID: <187639.patch.b4cdf04068c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] cargo-expand: 1.0.30 -> 1.0.31
+Date: Sat, 20 Aug 2022 20:48:59 +0000
+Message-ID: <187639.patch.88aad3c59d08@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b4cdf04068c3658d3f15a34654c5fd83537e97a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/88aad3c59d08e321c3ca879055f4fee3549fd0b7
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault-medusa/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vault-medusa/default.nix b/pkgs/tools/security/vault-medusa/default.nix
-index f248890ad03b..84367b04abe1 100644
---- a/pkgs/tools/security/vault-medusa/default.nix
-+++ b/pkgs/tools/security/vault-medusa/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
+index ab26bd514d82..cfa51b4f5978 100644
+--- a/pkgs/development/tools/rust/cargo-expand/default.nix
++++ b/pkgs/development/tools/rust/cargo-expand/default.nix
+@@ -7,16 +7,16 @@
  
- buildGoModule rec {
-   pname = "vault-medusa";
--  version = "0.3.5";
-+  version = "0.3.6";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-expand";
+-  version = "1.0.30";
++  version = "1.0.31";
  
    src = fetchFromGitHub {
-     owner = "jonasvinther";
-     repo = "medusa";
-     rev = "v${version}";
--    sha256 = "sha256-W5OkLOtRH1l/h3liV7ANyS3jqu0IGM5ZnZGAk/Yaz6I=";
-+    sha256 = "sha256-KAKHuUv6nFVi3ucXkXGs9yfy2WFBnIDaDiNLKXsEOlI=";
+     owner = "dtolnay";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-H97B48SrcUTgY7hLMx9NUc4VUENBZtGMwpI6ijTUB08=";
++    sha256 = "sha256-zyh5Tcs0RbZebiLfl9bIH5Ua5cizJPDlNuoVQhW3I/c=";
    };
  
--  vendorSha256 = "sha256-mlZHA5XGtOg4yd1iepWvxPWx0VaIY3XotlW6CEm7i1k=";
-+  vendorSha256 = "sha256-DCq+Dke33trkntrXz49I1mDxsJodVbtZEbg1UF6Tmwk=";
+-  cargoSha256 = "sha256-OCCBmcKNotsDXAAu0A8HCmniDLofkp2MmBm+k3C0ZJ4=";
++  cargoSha256 = "sha256-WMIgBtZowpXElTradzgGjN/TQxDn9RzS7hBKfFAlFEM=";
  
-   meta = with lib; {
-     description = "A cli tool for importing and exporting Hashicorp Vault secrets";
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
