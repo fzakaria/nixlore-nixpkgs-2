@@ -1,38 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.postgis: 3.2.2 -> 3.2.3
-Date: Sat, 20 Aug 2022 07:41:27 +0000
-Message-ID: <187552.patch.461ce34ec12a@nixpkgs.nixlore.dev>
-In-Reply-To: <187552@nixpkgs.nixlore.dev>
-References: <187552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: fix build failure due to failing tests
+Date: Sat, 20 Aug 2022 07:43:49 +0000
+Message-ID: <187315.rc950664166@nixpkgs.nixlore.dev>
+In-Reply-To: <187315.rc950439901@nixpkgs.nixlore.dev>
+References: <187315@nixpkgs.nixlore.dev> <187315.rc950439901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187552/commits/461ce34ec12a15a844bfaf6f325a7d98c3a0c074
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187315#discussion_r950664166
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/postgis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/manim/failing_tests.nix b/pkgs/applications/video/manim/failing_tests.nix
+> @@ -65,6 +65,8 @@
+>  # E           Max relative difference: 255.
+>  [
+>    "test_Text2Color"
+> +  "test_PointCloudDot"
+> +  "test_Torus"
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index d8373f598484..638941e9f71e 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "postgis";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   outputs = [ "out" "doc" ];
- 
-   src = fetchurl {
-     url = "https://download.osgeo.org/postgis/source/postgis-${version}.tar.gz";
--    sha256 = "sha256-GM89AT9FsaqO1Z14vHB+nhJeJQ2PBhU5aum/4918PXw=";
-+    sha256 = "sha256-G02LXHVuWrpZ77wYM7Iu/k1lYneO7KVvpJf+susTZow=";
-   };
- 
-   buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc ]
+The msgs of the failing tests are not exactly equal but very similar to the above. That's why I assume there is a common cause for the failures.
+
+1) `test_PointCloudDot` fails with:
+```
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=1.01
+E           Frame no -1. You can use --show_diff to visually show the difference.
+E           Mismatched elements: 8 / 1639680 (0.000488%)
+E           Max absolute difference: 255
+E           Max relative difference: 0.00787402
+```
+
+2) `test_Torus` fails with:
+```
+E           AssertionError:
+E           Not equal to tolerance rtol=1e-07, atol=1.01
+E           Frame no -1. You can use --show_diff to visually show the difference.
+E           Mismatched elements: 1 / 1639680 (6.1e-05%)
+E           Max absolute difference: 255
+E           Max relative difference: 2.42857143
+```
