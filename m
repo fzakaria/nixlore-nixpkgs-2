@@ -1,15 +1,21 @@
-From: "ethanabrooks" <ethanabrooks@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ERROR: Could not find a version that satisfies the requirement packaging (from > ERROR: No matching distribution found for packaging
-Date: Sat, 20 Aug 2022 22:41:45 +0000
-Message-ID: <186352.c1221420575@nixpkgs.nixlore.dev>
-In-Reply-To: <186352@nixpkgs.nixlore.dev>
-References: <186352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaverwps-t6x: 1.6.5 -> 1.6.6
+Date: Sat, 20 Aug 2022 23:26:03 +0000
+Message-ID: <186501.c1221425358@nixpkgs.nixlore.dev>
+In-Reply-To: <186501@nixpkgs.nixlore.dev>
+References: <186501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186352#issuecomment-1221420575
-X-GitHub-Login: ethanabrooks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186501#issuecomment-1221425358
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both of these fixes worked! How did you know that `mock` was a dependency of `tensorflow`?
+Result of `nixpkgs-review pr 186501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- airgeddon
+- reaverwps-t6x
+- wifite2
