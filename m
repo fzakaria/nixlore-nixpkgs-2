@@ -1,68 +1,87 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] guile-config: init at 0.5.1
-Date: Sat, 20 Aug 2022 09:21:23 +0000
-Message-ID: <187569.patch.e848778692fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] guile-hall: init at 0.4.1
+Date: Sat, 20 Aug 2022 09:21:24 +0000
+Message-ID: <187569.patch.5dcfe728a71e@nixpkgs.nixlore.dev>
 In-Reply-To: <187569@nixpkgs.nixlore.dev>
 References: <187569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187569/commits/e848778692fea8c3bf5bd1f94ee734a13f75b481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187569/commits/5dcfe728a71e02ce537608604b521d0d3c7a2430
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-config/default.nix    | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-config/default.nix
+ .../tools/guile/guile-hall/default.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/tools/guile/guile-hall/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-config/default.nix b/pkgs/development/guile-modules/guile-config/default.nix
+diff --git a/pkgs/development/tools/guile/guile-hall/default.nix b/pkgs/development/tools/guile/guile-hall/default.nix
 new file mode 100644
-index 000000000000..d0fe7be0c87e
+index 000000000000..440b94fab68e
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-config/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, texinfo, guile }:
++++ b/pkgs/development/tools/guile/guile-hall/default.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config
++, texinfo, makeWrapper, guile, guile-config }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "guile-config";
-+  version = "0.5.1";
++  pname = "guile-hall";
++  version = "0.4.1";
 +
 +  src = fetchFromGitLab {
 +    owner = "a-sassmannshausen";
-+    repo = "guile-config";
++    repo = "guile-hall";
 +    rev = version;
-+    hash = "sha256-n4ukGCyIx5G1ITfKSqS6FGJ6dnDBsyxXKSFNi81E4Gg=";
++    hash = "sha256-TUCN8kW44X6iGbSJURurcz/Tc2eCH1xgmXH1sMOMOXs=";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
++  nativeBuildInputs = [ autoreconfHook pkg-config texinfo makeWrapper ];
 +
-+  buildInputs = [ guile ];
++  buildInputs = [ guile guile-config ];
 +
 +  enableParallelBuilding = true;
 +
 +  doCheck = true;
 +
++  postInstall =
++    let
++      guileVersion = lib.versions.majorMinor guile.version;
++    in
++    ''
++      wrapProgram $out/bin/hall \
++        --prefix GUILE_LOAD_PATH : "$out/share/guile/site/${guileVersion}:$GUILE_LOAD_PATH" \
++        --prefix GUILE_LOAD_COMPILED_PATH : "$out/lib/guile/${guileVersion}/site-ccache:$GUILE_LOAD_COMPILED_PATH"
++    '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    export HOME=$TMPDIR
++    $out/bin/hall --version | grep ${version} > /dev/null
++    runHook postInstallCheck
++  '';
++
 +  meta = with lib; {
-+    description = "Configuration management library for GNU Guile";
-+    homepage = "https://gitlab.com/a-sassmannshausen/guile-config";
++    description = "Project manager and build tool for GNU guile";
++    homepage = "https://gitlab.com/a-sassmannshausen/guile-hall";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ sikmir ];
 +    platforms = guile.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78c71be382f8..e042c0a97d44 100644
+index e042c0a97d44..f68031d316e8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15271,6 +15271,8 @@ with pkgs;
+@@ -16222,6 +16222,8 @@ with pkgs;
  
-   guile-commonmark = callPackage ../development/guile-modules/guile-commonmark { };
+   guff = callPackage ../tools/graphics/guff { };
  
-+  guile-config = callPackage ../development/guile-modules/guile-config { };
++  guile-hall = callPackage ../development/tools/guile/guile-hall { };
 +
-   guile-fibers = callPackage ../development/guile-modules/guile-fibers { };
- 
-   guile-gcrypt = callPackage ../development/guile-modules/guile-gcrypt { };
+   guile-lint = callPackage ../development/tools/guile/guile-lint {
+     guile = guile_1_8;
+   };
