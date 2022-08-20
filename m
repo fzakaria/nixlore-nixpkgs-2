@@ -1,12 +1,12 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-artifactory-exporter: 1.9.1 -> 1.9.4
-Date: Sat, 20 Aug 2022 23:36:49 +0000
-Message-ID: <186493.c1221426660@nixpkgs.nixlore.dev>
+Date: Sat, 20 Aug 2022 23:37:14 +0000
+Message-ID: <186493.c1221426701@nixpkgs.nixlore.dev>
 In-Reply-To: <186493@nixpkgs.nixlore.dev>
 References: <186493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186493#issuecomment-1221426660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186493#issuecomment-1221426701
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
