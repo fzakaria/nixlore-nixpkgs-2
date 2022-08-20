@@ -1,42 +1,31 @@
-From: "eboskma" <eboskma@users.noreply.github.com>
+From: "Erwin Boskma" <erwin@datarift.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir-ls: 0.10.0 -> 0.11.0
-Date: Sat, 20 Aug 2022 13:31:56 +0000
-Message-ID: <187600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir-ls: 0.10.0 -> 0.11.0
+Date: Sat, 20 Aug 2022 13:31:57 +0000
+Message-ID: <187600.patch.85aee58f53b8@nixpkgs.nixlore.dev>
+In-Reply-To: <187600@nixpkgs.nixlore.dev>
+References: <187600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187600/commits/85aee58f53b8a9d92ad4aa54477892dc8f889870
 X-GitHub-Login: eboskma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[elixir-ls CHANGELOG](https://github.com/elixir-lsp/elixir-ls/blob/master/CHANGELOG.md#v0110-14-august-2022)
-
-Only `pin.json` was updated with the new version and SHA256
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187600
-base-commit: afbfff1c7c2e992d53cbcd24d12d60a373012a7d
+ pkgs/development/beam-modules/elixir-ls/pin.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/elixir-ls/pin.json b/pkgs/development/beam-modules/elixir-ls/pin.json
+index a10bee67d893..a87393890a15 100644
+--- a/pkgs/development/beam-modules/elixir-ls/pin.json
++++ b/pkgs/development/beam-modules/elixir-ls/pin.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "0.10.0",
+-  "sha256": "sha256-3/Ndf7cOZZ9H+Oq6LQgoMcbtUNoBaDuiy5YKT40yA3E=",
+-  "depsSha256": "sha256-6FghRXKNXgwxwtGeW+ejVsbaCN7rrCDYu3AZgJCYODU="
++  "version": "0.11.0",
++  "sha256": "sha256-z2KkhTjw8AumD1FWbTCxYB6PHZIWmUPnwBnxKbpHfRQ=",
++  "depsSha256": "sha256-BMi9bVnQjbcvfIi1xup3sZ7QrPtHAdHqdcGlzKw+YbE="
+ }
