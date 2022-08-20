@@ -1,19 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc12: 12.1.0 -> 12.2.0
-Date: Sat, 20 Aug 2022 01:44:56 +0000
-Message-ID: <187418.c1221202940@nixpkgs.nixlore.dev>
-In-Reply-To: <187418@nixpkgs.nixlore.dev>
-References: <187418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: fortran: enable stackprotector on M1
+Date: Sat, 20 Aug 2022 01:50:19 +0000
+Message-ID: <187399.r1079453781@nixpkgs.nixlore.dev>
+In-Reply-To: <187399@nixpkgs.nixlore.dev>
+References: <187399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187418#issuecomment-1221202940
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187399#pullrequestreview-1079453781
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use the following patch. I cherry-picked commits from https://github.com/iains/gcc-12-branch over to gcc-12.2.
+Approved.
 
-https://github.com/tjni/gcc-12-branch/compare/releases/gcc-12.2...gcc-12-2-darwin.diff
+I'm in favor of revert.
 
-Can replace with officially maintained one once it is created.
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
