@@ -1,25 +1,64 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Wed, 10 Aug 2022 14:45:01 +0000
-Message-ID: <122608.r1068382175@nixpkgs.nixlore.dev>
-In-Reply-To: <122608@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi4: GPIO Access and Hardware Revision Missing
+Date: Sat, 20 Aug 2022 21:42:33 +0000
+Message-ID: <122993.c1221414184@nixpkgs.nixlore.dev>
+In-Reply-To: <122993@nixpkgs.nixlore.dev>
+References: <122993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#pullrequestreview-1068382175
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122993#issuecomment-1221414184
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> managed to find some time to take care of this
+Here are all my workarounds for getting basic GPIOs working on the Raspberry Pi 3B+ with NixOS 22.05 and python.
 
-Awesome.
+I am using poetry to manage my code, I made a couple hacks to patch in a `/proc/cpuinfo` from raspbian.  This kills auto-detect, but for a personal project it works great.
 
-I hope to merge this soon, so that we have a foundation for further improvements.
-There's a slight risk that something might break, but this is a leap forward because it replaces ad hoc jq queries by readable and testable code.
+```nix
+let
+  proc_cpuinfo = ./proc_cpuinfo.txt;
+in
+poetry2nix.mkPoetryApplication {
+  projectDir = ./.;
+  # Hacks to fix: https://github.com/NixOS/nixpkgs/issues/122993
+  overrides = pkgs.poetry2nix.overrides.withDefaults (self: super: {
+    rpi-gpio = super.rpi-gpio.overridePythonAttrs (old: {
+      postPatch = ''
+        substituteInPlace source/cpuinfo.c \
+          --replace "/proc/cpuinfo" "${proc_cpuinfo}"
+      '';
+    });
+    gpiozero = super.gpiozero.overridePythonAttrs (old: {
+      postPatch = ''
+        substituteInPlace gpiozero/pins/local.py \
+          --replace "/proc/cpuinfo" "${proc_cpuinfo}"
+      '';
+    });
+  });
+};
+```
 
-Reviews by others are very much appreciated. Review checklist
- - [ ] Nix code (solve IFD issue mentioned in review comment, otherwise seems to look good)
- - [ ] Python idioms/packaging: **help wanted**
- - [ ] Review the graph code (**nice to have** because it's experimental anyway. Can be deprioritized IMO)
+Then I got errors because `/dev/gpiomem` did not exist.
+
+I needed to set `boot.kernelPackages` to `pkgs.linuxKernel.packages.linux_rpi3`.
+
+Then it stopped building because of another issue, #154163.
+
+I did the workaround for #154163, an overlay to ignore the problem:
+
+```nix
+nixpkgs.overlays = [
+  (final: super: {
+    makeModulesClosure = x:
+      super.makeModulesClosure (x // { allowMissing = true; });
+  })
+];
+```
+
+Then I had kernel panic at boot because of `brcmfmac`, some closed source binary blob 💩.
+
+Disabling nasty closed source blobs with `hardware.enableRedistributableFirmware = false;` made it boot.
+
+4 hacks/patches later GPIOs work :tada:
