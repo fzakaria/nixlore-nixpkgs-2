@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Imlib2: Add JPEGXL and Postscript support, make webp support optional
-Date: Sat, 20 Aug 2022 01:32:50 +0000
-Message-ID: <186492.rc950630793@nixpkgs.nixlore.dev>
+Date: Sat, 20 Aug 2022 07:56:42 +0000
+Message-ID: <186492.rc950665501@nixpkgs.nixlore.dev>
 In-Reply-To: <186492.rc950566813@nixpkgs.nixlore.dev>
 References: <186492@nixpkgs.nixlore.dev> <186492.rc950566813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#discussion_r950630793
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#discussion_r950665501
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, heifSupport ? false
 > +, webpSupport ? false
 
-That might be fine for the desktop use case, but it means people building docker images for server deployment, where they possibly only ever need to work with one or two common formats end up with _huge_ containers. While  desktop applications are free to use `imlib2Full`.
+We could switch the GUI desktop applications over to the full variant with this PR.
