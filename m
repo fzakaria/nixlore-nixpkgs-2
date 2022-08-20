@@ -1,64 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.magic-wormhole: Fix tests
-Date: Sat, 20 Aug 2022 16:31:18 +0000
-Message-ID: <187578.c1221362051@nixpkgs.nixlore.dev>
-In-Reply-To: <187578@nixpkgs.nixlore.dev>
-References: <187578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jadx: 1.4.3 -> 1.4.4
+Date: Sat, 20 Aug 2022 16:36:26 +0000
+Message-ID: <187617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187578#issuecomment-1221362051
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187617
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixos x86_64:
-```
-____________________________ Wormholes.test_welcome ____________________________
+###### Description of changes
 
-self = <wormhole.test.test_wormhole.Wormholes testMethod=test_welcome>
+https://github.com/skylot/jadx/releases/tag/v1.4.4
 
-    @inlineCallbacks
-    def test_welcome(self):
-        w1 = wormhole.create(APPID, self.relayurl, reactor)
-        wel1 = yield w1.get_welcome()  # early: before connection established
-        wel2 = yield w1.get_welcome()  # late: already received welcome
-        self.assertEqual(wel1, wel2)
-        self.assertIn("current_cli_version", wel1)
-    
-        # cause an error, so a later get_welcome will return the error
-        w1.set_code("123-foo")
-        w2 = wormhole.create(APPID, self.relayurl, reactor)
-        w2.set_code("123-NOT")
-        yield self.assertFailure(w1.get_verifier(), WrongPasswordError)
-    
-        yield self.assertFailure(w1.get_welcome(), WrongPasswordError)  # late
-    
-        yield self.assertFailure(w1.close(), WrongPasswordError)
->       yield self.assertFailure(w2.close(), WrongPasswordError)
+###### Things done
 
-src/wormhole/test/test_wormhole.py:508: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/iwfyzl01xlimlhpl6ss2c2sam7f6372j-python3.10-twisted-22.4.0/lib/python3.10/site-packages/twisted/internet/defer.py:857: in _runCallbacks
-    current.result = callback(  # type: ignore[misc]
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-failure = <twisted.python.failure.Failure wormhole.errors.LonelyError: >
-
-    def _eb(failure):
-        if failure.check(*expectedFailures):
-            return failure.value
-        else:
-            output = "\nExpected: {!r}\nGot:\n{}".format(
-                expectedFailures, str(failure)
-            )
->           raise self.failureException(output)
-E           twisted.trial.unittest.FailTest: 
-E           Expected: (<class 'wormhole.errors.WrongPasswordError'>,)
-E           Got:
-E           [Failure instance: Traceback (failure with no frames): <class 'wormhole.errors.LonelyError'>: 
-E           ]
-
-/nix/store/iwfyzl01xlimlhpl6ss2c2sam7f6372j-python3.10-twisted-22.4.0/lib/python3.10/site-packages/twisted/trial/_asynctest.py:76: FailTest
-```
-Happy on macos 10.15, and also ofborg apparently, :confused:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187617
+base-commit: 4f61e2d54e61c35bf18ecef3c4a660a6cda7237d
