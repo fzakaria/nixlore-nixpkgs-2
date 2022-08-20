@@ -1,43 +1,64 @@
-From: "360ied" <360ied@users.noreply.github.com>
+From: "360ied" <19516527+360ied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] plzip: init at 1.10
-Date: Sat, 20 Aug 2022 01:38:38 +0000
-Message-ID: <187539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plzip: init at 1.10
+Date: Sat, 20 Aug 2022 01:38:39 +0000
+Message-ID: <187539.patch.edafd1c4c759@nixpkgs.nixlore.dev>
+In-Reply-To: <187539@nixpkgs.nixlore.dev>
+References: <187539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187539/commits/edafd1c4c759caaed9d4ee4ad73e9dde8875858e
 X-GitHub-Login: 360ied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Plzip is a massively parallel (multi-threaded) implementation of lzip.
-
-Homepage: https://www.nongnu.org/lzip/plzip.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187539
-base-commit: 674a334425dddcf6ebf740dbfe403f6af8e63274
+ pkgs/tools/compression/plzip/default.nix | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/compression/plzip/default.nix
+
+diff --git a/pkgs/tools/compression/plzip/default.nix b/pkgs/tools/compression/plzip/default.nix
+new file mode 100644
+index 000000000000..b643eab924df
+--- /dev/null
++++ b/pkgs/tools/compression/plzip/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, lzip, lzlib, texinfo }:
++
++stdenv.mkDerivation rec {
++  pname = "plzip";
++  version = "1.10";
++  outputs = [ "out" "man" "info" ];
++
++  nativeBuildInputs = [ lzip texinfo ];
++  buildInputs = [ lzlib ];
++
++  src = fetchurl {
++    url = "mirror://savannah/lzip/plzip/plzip-${version}.tar.lz";
++    sha256 = "62f16a67be0dabf0da7fd1cb7889fe5bfae3140cea6cafa1c39e7e35a5b3c661";
++  };
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://www.nongnu.org/lzip/plzip.html";
++    description =
++      "A massively parallel lossless data compressor based on the lzlib compression library";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c69d97a72659..6b0b686605a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8573,6 +8573,8 @@ with pkgs;
+ 
+   lzip = callPackage ../tools/compression/lzip { };
+ 
++  plzip = callPackage ../tools/compression/plzip { };
++
+   lziprecover = callPackage ../tools/compression/lziprecover { };
+ 
+   luxcorerender = callPackage ../tools/graphics/luxcorerender {
