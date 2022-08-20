@@ -1,17 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.reolink: 0.61 -> 0053
-Date: Sat, 20 Aug 2022 06:57:35 +0000
-Message-ID: <187541.r1079477575@nixpkgs.nixlore.dev>
-In-Reply-To: <187541@nixpkgs.nixlore.dev>
-References: <187541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bitstring: fix unit tests
+Date: Sat, 20 Aug 2022 06:58:12 +0000
+Message-ID: <187531.rc950659822@nixpkgs.nixlore.dev>
+In-Reply-To: <187531.patch.c37f44b755d9@nixpkgs.nixlore.dev>
+References: <187531@nixpkgs.nixlore.dev> <187531.patch.c37f44b755d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187541#pullrequestreview-1079477575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187531#discussion_r950659822
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/bitstring/default.nix b/pkgs/development/python-modules/bitstring/default.nix
+> @@ -12,12 +13,18 @@ buildPythonPackage rec {
+> [...]
+> +    hash = "sha256-CqeOYjZY2fA9L0RX/Ut+kocLKYQKNpPRAHTriwpmU3g=";
+>    };
+>  
+> -  checkInputs = [ unittestCheckHook ];
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-running-unit-tests-using-unittest-hook.patch";
+> +      url = "https://github.com/scott-griffiths/bitstring/pull/233/commits/5be9ddb4ff59825d8be76548695701c20e014a0d.patch";
 
-`0053` is not the release we want.
+```suggestion
+      url = "https://github.com/scott-griffiths/bitstring/5be9ddb4ff59825d8be76548695701c20e014a0d.patch";
+```
