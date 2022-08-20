@@ -1,53 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] neil: 0.1.36 -> 0.1.45
-Date: Sat, 20 Aug 2022 20:50:05 +0000
-Message-ID: <187639.patch.31d03c4081da@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] libbluray: backport bugfix
+Date: Sat, 20 Aug 2022 20:50:06 +0000
+Message-ID: <187639.patch.0233f31c7421@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/31d03c4081dadaf62a25fc192cbc0a0436cf27a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/0233f31c742196a0159e2beef6aa6d8a32c8203e
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update and add jdk to runtime dependecies
 ---
- pkgs/development/tools/neil/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libbluray/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/neil/default.nix b/pkgs/development/tools/neil/default.nix
-index 1f3495de3f0b..289e90aec31d 100644
---- a/pkgs/development/tools/neil/default.nix
-+++ b/pkgs/development/tools/neil/default.nix
-@@ -3,17 +3,18 @@
- , fetchFromGitHub
- , makeWrapper
- , babashka
-+, jdk
- }:
+diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
+index 8217d42f0d9a..f987e7c6497f 100644
+--- a/pkgs/development/libraries/libbluray/default.nix
++++ b/pkgs/development/libraries/libbluray/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, fontconfig, autoreconfHook, DiskArbitration
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, fontconfig, autoreconfHook, DiskArbitration
+ , withJava ? false, jdk, ant
+ , withAACS ? false, libaacs
+ , withBDplus ? false, libbdplus
+@@ -20,6 +20,16 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "neil";
--  version = "0.1.36";
-+  version = "0.1.45";
+   patches = [
+     ./BDJ-JARFILE-path.patch
++    (fetchpatch {
++      name = "Initial-support-for-Java-18.patch";
++      url = "https://code.videolan.org/videolan/libbluray/-/commit/3187c3080096e107f0a27eed1843232b58342577.patch";
++      hash = "sha256-2TSciAoPzELkgmFGB38h1RgynOCJueyCL8hIADxAPHo=";
++    })
++    (fetchpatch {
++      name = "bd-j-BDJSecurityManager-Change-setSecurityManager-de.patch";
++      url = "https://code.videolan.org/videolan/libbluray/-/commit/9a2d23d049760ef9cc9661ff90011a84d90368f1.patch";
++      hash = "sha256-xCc2h5ocXCqnpVMPQaybT2Ncs2YOzifQ0mlCCUhYlc8=";
++    })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "babashka";
-     repo = "neil";
-     rev = "v${version}";
--    sha256 = "sha256-byBQLYwFSUQJioV2FccsFqXGMlESSA1kg8aBeSaWbwA=";
-+    sha256 = "sha256-QEeJWR4aBx1DsXjlTanhDSQn91I9JzEitU+Az+wTVFY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     install -D neil $out/bin/neil
-     wrapProgram $out/bin/neil \
--      --prefix PATH : "${lib.makeBinPath [ babashka ]}"
-+      --prefix PATH : "${lib.makeBinPath [ babashka jdk ]}"
-   '';
- 
-   meta = with lib; {
+   nativeBuildInputs = [ pkg-config autoreconfHook ]
