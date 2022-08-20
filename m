@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Imlib2: Add JPEGXL and Postscript support, make webp support optional
-Date: Sat, 20 Aug 2022 00:17:48 +0000
-Message-ID: <186492.rc950619420@nixpkgs.nixlore.dev>
+Date: Sat, 20 Aug 2022 01:32:50 +0000
+Message-ID: <186492.rc950630793@nixpkgs.nixlore.dev>
 In-Reply-To: <186492.rc950566813@nixpkgs.nixlore.dev>
 References: <186492@nixpkgs.nixlore.dev> <186492.rc950566813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#discussion_r950619420
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186492#discussion_r950630793
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, heifSupport ? false
 > +, webpSupport ? false
 
-To be honest, I would rather just make the full variant the default. As mentioned above, all those libraries will already be part of the system closure of any desktop system. And at that point the minimal variant does not make much sense.
-
-It is hard to tell whether the apps were subtly broken – e.g. if some album art in a music player does not show, the user might just assume it is not available, rather than that it is in webp format and there is a missing dependency.
-
-The point of an image library should be that it can open images and as such, I would say that mere 200 MB increase (most likely amortized) is worth it.
-
-But I am not familiar with imlib2 specifically – maybe each app needs to explicitly declare which formats it wants to use, in which case adding more dependencies would not really do anything.
+That might be fine for the desktop use case, but it means people building docker images for server deployment, where they possibly only ever need to work with one or two common formats end up with _huge_ containers. While  desktop applications are free to use `imlib2Full`.
