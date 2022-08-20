@@ -1,27 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/device-tree: make overlays more reliable
-Date: Sat, 20 Aug 2022 11:34:48 +0000
-Message-ID: <187528.rc950685597@nixpkgs.nixlore.dev>
-In-Reply-To: <187528.rc950660673@nixpkgs.nixlore.dev>
-References: <187528@nixpkgs.nixlore.dev> <187528.rc950660673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oq: 1.3.3 -> 1.3.4
+Date: Sat, 20 Aug 2022 11:37:28 +0000
+Message-ID: <187384.c1221298720@nixpkgs.nixlore.dev>
+In-Reply-To: <187384@nixpkgs.nixlore.dev>
+References: <187384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187528#discussion_r950685597
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187384#issuecomment-1221298720
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/device-tree/default.nix b/pkgs/os-specific/linux/device-tree/default.nix
-> @@ -8,22 +8,29 @@ with lib; {
-> [...]
-> -          mv $dtb{,.in}
-> -          fdtoverlay -o "$dtb" -i "$dtb.in" ${o.dtboFile};
-> -          rm $dtb.in
-> -        fi
-> +        overlayCompat="$(fdtget -t s "${o.dtboFile}" / compatible)"
-> +
-> +        # skip incompatible and non-matching overlays
-> +        [[ ! "$dtbCompat" =~ "$overlayCompat" ]] && continue
+Result of `nixpkgs-review pr 187384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Something like this?
+  1 package built:
+
+- oq
