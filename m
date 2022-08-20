@@ -1,32 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/service/languagetool: init
-Date: Sat, 20 Aug 2022 14:03:47 +0000
-Message-ID: <187147.rc950699195@nixpkgs.nixlore.dev>
-In-Reply-To: <187147.rc949659571@nixpkgs.nixlore.dev>
-References: <187147@nixpkgs.nixlore.dev> <187147.rc949659571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sqlite-fts4: 1.0.1 -> 1.0.3
+Date: Sat, 20 Aug 2022 14:06:15 +0000
+Message-ID: <187492.r1079526761@nixpkgs.nixlore.dev>
+In-Reply-To: <187492@nixpkgs.nixlore.dev>
+References: <187492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#discussion_r950699195
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187492#pullrequestreview-1079526761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    environment.etc."languagetool.conf".text = cfg.configuration;
-> +
-> +    systemd.services.languagetool =  {
-> +      description = "LanguageTool HTTP server";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" ];
-> +      serviceConfig = {
-> +        DynamicUser = true;
+Approved.
 
-```
-CapabilityBoundingSet = [ "" ];
-RestrictNamespaces = [ "" ];
-SystemCallFilter = [ "@system-service" "~ @privileged" ];
-```
-is usually a good start if nothing breaks from that, `ProtectHome` is nice to have as well. other options may require some experimentation.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
