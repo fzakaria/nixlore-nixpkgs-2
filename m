@@ -1,19 +1,24 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Sat, 20 Aug 2022 21:05:57 +0000
-Message-ID: <187636.c1221408275@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] opengl: use requiredKernelConfig
+Date: Sat, 20 Aug 2022 21:12:45 +0000
+Message-ID: <187588.c1221409043@nixpkgs.nixlore.dev>
+In-Reply-To: <187588@nixpkgs.nixlore.dev>
+References: <187588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1221408275
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187588#issuecomment-1221409043
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you offer guidance on how to properly test this? I own an M1 machine.
+> if there is any problem with other platforms than Linux
 
-> Note that libffi closures still will not work on signed apps without the com.apple.security.cs.allow-unsigned-executable-memory entitlement
+NixOS only supports the Linux kernel, so no need to check for anything else.
+I wonder what it does on other architectures like aarch64, which is supported.
+But still, that option probably never intended to support anything other than x86_64.
+EDIT: IA32_EMULATION should be strictly an x86_64 thing, so no issue here.
 
-I'm not sure what the implication of this is, will pyOpenSSL work as it did before? Do I need to make any system configuration changes to test this?
+> if this conflicts with some other build process in which the kernel is not built (i.e., is kernelConfig always available)
+
+Good question: I looked at the code and while `requiredKernelConfig` is always defined `lib.kernelConfig` is not available in a container (`config.boot.isContainer`). However, we don't have to worry because about that because the checks are also skipped in that case.
