@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qnotero: 2.3.0 -> 2.3.1
-Date: Sat, 20 Aug 2022 23:27:25 +0000
-Message-ID: <186497.c1221425523@nixpkgs.nixlore.dev>
-In-Reply-To: <186497@nixpkgs.nixlore.dev>
-References: <186497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setzer: 0.4.7 -> 0.4.8
+Date: Sat, 20 Aug 2022 23:30:54 +0000
+Message-ID: <186110.c1221425985@nixpkgs.nixlore.dev>
+In-Reply-To: <186110@nixpkgs.nixlore.dev>
+References: <186110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186497#issuecomment-1221425523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186110#issuecomment-1221425985
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nico202 Would be nice to prevent double wrapping in this package
+Result of `nixpkgs-review pr 186110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- setzer
