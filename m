@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sqlite-fts4: 1.0.1 -> 1.0.3
-Date: Sat, 20 Aug 2022 14:06:15 +0000
-Message-ID: <187492.r1079526761@nixpkgs.nixlore.dev>
-In-Reply-To: <187492@nixpkgs.nixlore.dev>
-References: <187492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.19.7 -> 0.19.8
+Date: Sat, 20 Aug 2022 14:07:33 +0000
+Message-ID: <187075.c1221321301@nixpkgs.nixlore.dev>
+In-Reply-To: <187075@nixpkgs.nixlore.dev>
+References: <187075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187492#pullrequestreview-1079526761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187075#issuecomment-1221321301
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 187075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- atlantis
