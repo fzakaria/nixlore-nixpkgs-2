@@ -1,33 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] haskell.packages.ghc924.base-compat*: adapt to 0.12.1 -> 0.12.2
-Date: Sat, 20 Aug 2022 10:23:40 +0000
-Message-ID: <187575.patch.73c57d4da890@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] haskell.packages.ghc924.hashable: adapt to 1.4.0.2 -> 1.4.1.0
+Date: Sat, 20 Aug 2022 10:23:41 +0000
+Message-ID: <187575.patch.ff6962c8299e@nixpkgs.nixlore.dev>
 In-Reply-To: <187575@nixpkgs.nixlore.dev>
 References: <187575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187575/commits/73c57d4da8906be934d21285fea011a5a5e4bc19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187575/commits/ff6962c8299e626fa4d20f18f29f2b7467399009
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index d412ac49aa68..9aa8e94be069 100644
+index 9aa8e94be069..e21038d73975 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -73,8 +73,8 @@ self: super: {
-   assoc = doJailbreak super.assoc;
-   async = doJailbreak super.async;
-   base64-bytestring = doJailbreak super.base64-bytestring;
--  base-compat = self.base-compat_0_12_1;
--  base-compat-batteries = self.base-compat-batteries_0_12_1;
-+  base-compat = self.base-compat_0_12_2;
-+  base-compat-batteries = self.base-compat-batteries_0_12_2;
-   binary-instances = doJailbreak super.binary-instances;
-   ChasingBottoms = doJailbreak super.ChasingBottoms;
-   constraints = doJailbreak super.constraints;
+@@ -102,7 +102,7 @@ self: super: {
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_2_4_20220729;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_2_1_1;
+   hackage-security = doJailbreak super.hackage-security;
+-  hashable = super.hashable_1_4_0_2;
++  hashable = super.hashable_1_4_1_0;
+   hashable-time = doJailbreak super.hashable-time;
+   # 1.1.1 introduced support for GHC 9.2.x, so when this assert fails, the jailbreak can be removed
+   hedgehog = assert super.hedgehog.version == "1.0.5"; doJailbreak super.hedgehog;
