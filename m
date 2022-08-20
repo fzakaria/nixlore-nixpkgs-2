@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plzip: init at 1.10
-Date: Sat, 20 Aug 2022 09:32:42 +0000
-Message-ID: <187539.rc950674407@nixpkgs.nixlore.dev>
-In-Reply-To: <187539.patch.46ad5d792c41@nixpkgs.nixlore.dev>
-References: <187539@nixpkgs.nixlore.dev> <187539.patch.46ad5d792c41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.nbconvert: use mistune 2.x
+Date: Sat, 20 Aug 2022 09:47:16 +0000
+Message-ID: <187550.c1221269156@nixpkgs.nixlore.dev>
+In-Reply-To: <187550@nixpkgs.nixlore.dev>
+References: <187550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187539#discussion_r950674407
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187550#issuecomment-1221269156
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/plzip/default.nix b/pkgs/tools/compression/plzip/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://savannah/lzip/plzip/plzip-${version}.tar.lz";
-> +    sha256 = "62f16a67be0dabf0da7fd1cb7889fe5bfae3140cea6cafa1c39e7e35a5b3c661";
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with lib; {
-
-What about `maintainers`?
+We don't have to make `mistune_2_0` the default, we can just use it for nbconvert.
