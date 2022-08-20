@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/lxc-container: split logic into a profile and installation image module
-Date: Sat, 20 Aug 2022 16:45:03 +0000
-Message-ID: <164129.rc950715672@nixpkgs.nixlore.dev>
+Date: Sat, 20 Aug 2022 17:55:26 +0000
+Message-ID: <164129.rc950723680@nixpkgs.nixlore.dev>
 In-Reply-To: <164129.rc950182108@nixpkgs.nixlore.dev>
 References: <164129@nixpkgs.nixlore.dev> <164129.rc950182108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164129#discussion_r950715672
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164129#discussion_r950723680
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Add the overrides from lxd distrobuilder
 > +  systemd.extraConfig = ''
 
-An empty directive will delete the directive during override.
+Ah ok, I understand.
