@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] rmfakecloud: 0.0.8 -> 0.0.9
-Date: Sat, 20 Aug 2022 20:49:22 +0000
-Message-ID: <187639.patch.2ed18c847a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] kubie: 0.18.0 -> 0.19.0
+Date: Sat, 20 Aug 2022 20:49:23 +0000
+Message-ID: <187639.patch.5f9b1a0598f4@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/2ed18c847a8eb1bb662895f1901f852b2984f96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/5f9b1a0598f4d42628956da91f17b405939fa9d8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/rmfakecloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/kubie/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
-index acb55b8bb834..db4b335e666f 100644
---- a/pkgs/servers/rmfakecloud/default.nix
-+++ b/pkgs/servers/rmfakecloud/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/kubie/default.nix b/pkgs/development/tools/kubie/default.nix
+index acc18c350e14..a8054f587ffc 100644
+--- a/pkgs/development/tools/kubie/default.nix
++++ b/pkgs/development/tools/kubie/default.nix
+@@ -2,16 +2,16 @@
  
- buildGoModule rec {
-   pname = "rmfakecloud";
--  version = "0.0.8";
-+  version = "0.0.9";
+ rustPlatform.buildRustPackage rec {
+   pname = "kubie";
+-  version = "0.18.0";
++  version = "0.19.0";
  
    src = fetchFromGitHub {
-     owner = "ddvk";
-     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-Q9zymQW8XWApy5ssfMtojN4AhteqrQzZyMeAkOsJDyw=";
-+    sha256 = "sha256-SefgXJUe0fh4BW7vOIKW6O26oEngq/1+dAYStBfkKao=";
+     owner = "sbstp";
+     repo = "kubie";
+-    sha256 = "sha256-mAm3St5Uc715Y7PCs9mAIp+IYvEHGSoS5ASdWCNPq2A=";
++    sha256 = "sha256-K7zoohyVBnRMqwpizBs+wlN/gkgGjBHNk1cwxY7P3Hs=";
    };
  
-   vendorSha256 = "sha256-NwDaPpjkQogXE37RGS3zEALlp3NuXP9RW//vbwM6y0A=";
+-  cargoSha256 = "sha256-Z3W+XYhDriO+uWUIXAq3zv3GN0x9GFUc5C3ycrPz1e8=";
++  cargoSha256 = "sha256-feNmtUkpN+RdMrvF2ZY2BcZ0p8qEqw6Hr+p4be3YavA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
