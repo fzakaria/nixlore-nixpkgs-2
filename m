@@ -1,51 +1,35 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pulseview: 0.4.1 -> 0.4.2
-Date: Sat, 20 Aug 2022 14:41:42 +0000
-Message-ID: <187608.patch.a07f5c9ef8d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-22.05] sigrok: multiple updates and minor refactoring
+Date: Sat, 20 Aug 2022 14:43:34 +0000
+Message-ID: <187608.c1221327265@nixpkgs.nixlore.dev>
 In-Reply-To: <187608@nixpkgs.nixlore.dev>
 References: <187608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187608/commits/a07f5c9ef8d20c55fb289fd3197dea5026a4b1ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187608#issuecomment-1221327265
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8f986d90268bc641df910f1c916dbf6cb8fb31c)
----
- .../science/electronics/pulseview/default.nix             | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+```
+1 package added:
+sigrok-firmware-fx2lafw (init at 0.1.7)
 
-diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
-index e9496ce60c22..af8daf71309a 100644
---- a/pkgs/applications/science/electronics/pulseview/default.nix
-+++ b/pkgs/applications/science/electronics/pulseview/default.nix
-@@ -1,15 +1,15 @@
- { mkDerivation, lib, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
- , libsigrokdecode, libserialport, libzip, udev, libusb1, libftdi1, glibmm
--, pcre, librevisa, python3, qtbase, qtsvg
-+, pcre, librevisa, python3, qtbase, qtsvg, qttools
- }:
- 
- mkDerivation rec {
-   pname = "pulseview";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchurl {
-     url = "https://sigrok.org/download/source/pulseview/${pname}-${version}.tar.gz";
--    sha256 = "0bvgmkgz37n2bi9niskpl05hf7rsj1lj972fbrgnlz25s4ywxrwy";
-+    sha256 = "1jxbpz1h3m1mgrxw74rnihj8vawgqdpf6c33cqqbyd8v7rxgfhph";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -17,7 +17,7 @@ mkDerivation rec {
-   buildInputs = [
-     glib boost libsigrok libsigrokdecode libserialport libzip udev libusb1 libftdi1 glibmm
-     pcre librevisa python3
--    qtbase qtsvg
-+    qtbase qtsvg qttools
-   ];
- 
-   patches = [
+6 packages updated:
+collectd libsigrok (0.5.1 → 0.5.2) pulseview (0.4.1 → 0.4.2) python310Packages.sigrok (0.5.1 → 0.5.2) python39Packages.sigrok (0.5.1 → 0.5.2) sigrok-cli
+
+1 package removed:
+libsigrok (†0.3.0)
+```
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- collectd
+- libsigrok
+- pulseview
+- python310Packages.sigrok
+- python39Packages.sigrok
+- sigrok-cli
+- sigrok-firmware-fx2lafw
