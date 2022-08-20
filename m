@@ -1,39 +1,74 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tinycss2: 1.1.0 -> 1.1.1
-Date: Sat, 20 Aug 2022 10:50:42 +0000
-Message-ID: <187581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tinycss2: 1.1.0 -> 1.1.1
+Date: Sat, 20 Aug 2022 10:50:43 +0000
+Message-ID: <187581.patch.28fa56d1fce8@nixpkgs.nixlore.dev>
+In-Reply-To: <187581@nixpkgs.nixlore.dev>
+References: <187581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187581/commits/28fa56d1fce801ecb1435edfee997db2d5d9947e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187581
-base-commit: 35162e05396ac3508ed3a18cb7c5df82112d9ad5
+ .../python-modules/tinycss2/default.nix       | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
+index 7e49433bc2f3..8d6d457d31a6 100644
+--- a/pkgs/development/python-modules/tinycss2/default.nix
++++ b/pkgs/development/python-modules/tinycss2/default.nix
+@@ -4,38 +4,41 @@
+ , fetchFromGitHub
+ , webencodings
+ , pytestCheckHook
++, flit-core
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tinycss2";
+-  version = "1.1.0";
+-  disabled = pythonOlder "3.5";
++  version = "1.1.1";
+   format = "flit";
+ 
++  disabled = pythonOlder "3.6";
++
+   src = fetchFromGitHub {
+     owner = "kozea";
+     repo = "tinycss2";
+     rev = "v${version}";
+     # for tests
+     fetchSubmodules = true;
+-    sha256 = "sha256-WA88EYolL76WqeA1UKR3Sfw11j8NuOGOxPezujYizH8=";
++    sha256 = "sha256-RUF/3cjNgDFofoxl9iKY3u5ZAVVQmXu2Qbb5U4brdcQ=";
+   };
+ 
+-  propagatedBuildInputs = [ webencodings ];
+-
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "'pytest-cov', 'pytest-flake8', 'pytest-isort', 'coverage[toml]'" "" \
+-      --replace "--isort --flake8 --cov" ""
++      --replace "--isort --flake8 --cov --no-cov-on-fail" ""
+   '';
+ 
++  nativeBuildInputs = [ flit-core ];
++
++  propagatedBuildInputs = [ webencodings ];
++
++  checkInputs = [ pytestCheckHook ];
++
+   meta = with lib; {
+     description = "Low-level CSS parser for Python";
+     homepage = "https://github.com/Kozea/tinycss2";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ onny ];
+   };
+ }
