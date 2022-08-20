@@ -1,94 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.sensorpro-ble: init at 0.5.0
-Date: Sat, 20 Aug 2022 20:49:36 +0000
-Message-ID: <187639.patch.ff863c1dd7fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] watchexec: 1.20.5 -> 1.20.6
+Date: Sat, 20 Aug 2022 20:49:37 +0000
+Message-ID: <187639.patch.b9a84c20c263@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/ff863c1dd7fbf07dfb5d6ddc54018710d608faab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b9a84c20c26392223493ac39e7212453fdd3a79b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sensorpro-ble/default.nix  | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/sensorpro-ble/default.nix
+ pkgs/tools/misc/watchexec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sensorpro-ble/default.nix b/pkgs/development/python-modules/sensorpro-ble/default.nix
-new file mode 100644
-index 000000000000..66d73b041bea
---- /dev/null
-+++ b/pkgs/development/python-modules/sensorpro-ble/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, bluetooth-data-tools
-+, bluetooth-sensor-state-data
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+, sensor-state-data
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sensorpro-ble";
-+  version = "0.5.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "Bluetooth-Devices";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-B5WtOl1Va2rqm6PZEUCYakN7mE2zz/edGj+TtwDcS+Y=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    bluetooth-data-tools
-+    bluetooth-sensor-state-data
-+    sensor-state-data
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace " --cov=sensorpro_ble --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "sensorpro_ble"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for Sensorpro BLE devices";
-+    homepage = "https://github.com/Bluetooth-Devices/sensorpro-ble";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd5a5b47a107..3e07fd2db148 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9914,6 +9914,8 @@ in {
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index a7ba390b101c..f7b19368581e 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -2,16 +2,16 @@
  
-   sensor-state-data = callPackage ../development/python-modules/sensor-state-data { };
+ rustPlatform.buildRustPackage rec {
+   pname = "watchexec";
+-  version = "1.20.5";
++  version = "1.20.6";
  
-+  sensorpro-ble = callPackage ../development/python-modules/sensorpro-ble { };
-+
-   sensorpush-ble = callPackage ../development/python-modules/sensorpush-ble { };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "cli-v${version}";
+-    sha256 = "sha256-x1weerTOpD4g1Fbm5erbS4S87ZjygF2X3MyyXl+9DXw=";
++    sha256 = "sha256-IF0VnFh3UeJ6pB/DvwlKXzivZqRYzOE4/39qHNcPVcc=";
+   };
  
-   sentencepiece = callPackage ../development/python-modules/sentencepiece {
+-  cargoSha256 = "sha256-hyPIdMVUXc03B8opcqq7y0wS1rqCfOQ1W5M8jDUqr0k=";
++  cargoSha256 = "sha256-9XUZL34yHNIOq9Z9xP2+h8C4KUMkl8wAZbKnzppn300=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
