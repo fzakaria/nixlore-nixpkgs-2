@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 0.10.1 -> 0.10.2
-Date: Sat, 20 Aug 2022 09:00:25 +0000
-Message-ID: <187385.c1221262367@nixpkgs.nixlore.dev>
-In-Reply-To: <187385@nixpkgs.nixlore.dev>
-References: <187385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plzip: init at 1.10
+Date: Sat, 20 Aug 2022 09:32:42 +0000
+Message-ID: <187539.rc950674407@nixpkgs.nixlore.dev>
+In-Reply-To: <187539.patch.46ad5d792c41@nixpkgs.nixlore.dev>
+References: <187539@nixpkgs.nixlore.dev> <187539.patch.46ad5d792c41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187385#issuecomment-1221262367
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187539#discussion_r950674407
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/compression/plzip/default.nix b/pkgs/tools/compression/plzip/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "mirror://savannah/lzip/plzip/plzip-${version}.tar.lz";
+> +    sha256 = "62f16a67be0dabf0da7fd1cb7889fe5bfae3140cea6cafa1c39e7e35a5b3c661";
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/587
+What about `maintainers`?
