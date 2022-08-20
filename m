@@ -1,46 +1,39 @@
-From: "Ivar Scholten" <ivar.scholten@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nodejs-18_x: fix cross compilation to aarch64-linux
-Date: Sat, 20 Aug 2022 20:50:14 +0000
-Message-ID: <187639.patch.5c70ec42c561@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] gnome.aisleriot: 3.22.24 -> 3.22.25
+Date: Sat, 20 Aug 2022 20:50:15 +0000
+Message-ID: <187639.patch.ed71f4ce3895@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/5c70ec42c561ed115375c930e8c185f9bf2d8ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/ed71f4ce3895e07deffe21ba005183a9bf406ee8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a patch reverting https://github.com/nodejs/node/pull/43200 because it breaks
-cross compilation to aarch64-linux. Gcc would not recognize the
-`-msign-return-address=all` flag causing compilation to fail.
 ---
- pkgs/development/web/nodejs/v18.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome/games/aisleriot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 27d9022f31dd..84dd3a91ceba 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,4 +1,4 @@
--{ callPackage, python3, enableNpm ? true }:
-+{ callPackage, fetchpatch, python3, enableNpm ? true }:
+diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
+index d06761e66c5e..8092a212d7d0 100644
+--- a/pkgs/desktops/gnome/games/aisleriot/default.nix
++++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
+@@ -19,14 +19,14 @@
  
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -10,6 +10,14 @@ buildNodejs {
-   version = "18.8.0";
-   sha256 = "sha256-K12YJdBe3mYU8WaKjZfXdP6S68gQiOxf31gYTc48hrk=";
-   patches = [
-+    (fetchpatch {
-+      # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
-+      name = "revert-arm64-pointer-auth.patch";
-+      url = "https://github.com/nodejs/node/pull/43200/commits/d42c42cc8ac652ab387aa93205aed6ece8a5040a.patch";
-+      sha256 = "sha256-ipGzg4lEoftTJbt6sW+0QJO/AZqHvUkFKe0qlum+iLY=";
-+      revert = true;
-+    })
-+
-     ./disable-darwin-v8-system-instrumentation.patch
-   ];
- }
+ stdenv.mkDerivation rec {
+   pname = "aisleriot";
+-  version = "3.22.24";
++  version = "3.22.25";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-G3JSqrHc2ca32RZOO6gFY8iVlEFX+kukZDcTb8O5UHk=";
++    sha256 = "sha256-ur29fKSYRGzQBv14L5efN+UuAdTE8e8ooop6DGvO+Rg=";
+   };
+ 
+   nativeBuildInputs = [
