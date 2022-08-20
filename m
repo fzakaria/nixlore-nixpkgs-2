@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-08-02 -> unstable-2022-10-03
-Date: Sat, 20 Aug 2022 20:01:40 +0000
-Message-ID: <187449.c1221397927@nixpkgs.nixlore.dev>
-In-Reply-To: <187449@nixpkgs.nixlore.dev>
-References: <187449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: 4.9.2 -> 4.9.3
+Date: Sat, 20 Aug 2022 20:04:20 +0000
+Message-ID: <187452.r1079575842@nixpkgs.nixlore.dev>
+In-Reply-To: <187452@nixpkgs.nixlore.dev>
+References: <187452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#issuecomment-1221397927
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187452#pullrequestreview-1079575842
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build open-watcom-v2.passthru.tests
+Approved.
+
+LGTM
+
+Reviewed-by: Creator54 <Creator54@users.noreply.github.com>
