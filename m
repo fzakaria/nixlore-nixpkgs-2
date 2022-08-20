@@ -1,41 +1,43 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jaxlib: fix linux build
-Date: Sat, 20 Aug 2022 00:19:18 +0000
-Message-ID: <187536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jaxlib: fix linux build
+Date: Sat, 20 Aug 2022 00:19:19 +0000
+Message-ID: <187536.patch.684a55a2551c@nixpkgs.nixlore.dev>
+In-Reply-To: <187536@nixpkgs.nixlore.dev>
+References: <187536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187536/commits/684a55a2551cc6d4c513f057729da35860004c6c
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes the issue reported in https://github.com/NixOS/nixpkgs/pull/184395/files#r950559631.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187536
-base-commit: 287e8bfb2dc42c15836c458b5a7adc1eef17181a
+ pkgs/development/python-modules/jaxlib/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index 54b4c36dc5a2..eee432f71853 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -248,16 +248,16 @@ let
+         done
+         substituteInPlace ../output/external/org_tensorflow/tensorflow/compiler/xla/python/pprof_profile_builder.cc \
+           --replace "status.message()" "std::string{status.message()}"
+-        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
+-          --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
+-        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
+-          --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
+       '' + lib.optionalString cudaSupport ''
+         patchShebangs ../output/external/org_tensorflow/third_party/gpus/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc.tpl
+       '' + lib.optionalString stdenv.isDarwin ''
+         # Framework search paths aren't added by bintools hook
+         # https://github.com/NixOS/nixpkgs/pull/41914
+         export NIX_LDFLAGS+=" -F${IOKit}/Library/Frameworks"
++        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
++          --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
++        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
++          --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
+       '' + (if stdenv.cc.isGNU then ''
+         sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
+         sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
