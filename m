@@ -1,829 +1,379 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/32] haskell.compiler: ghc941 -> ghc942
-Date: Sat, 20 Aug 2022 10:23:51 +0000
-Message-ID: <187575.patch.970a97f97368@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/32] haskell.compiler: clean up unused patches
+Date: Sat, 20 Aug 2022 10:23:52 +0000
+Message-ID: <187575.patch.f06a4d73c039@nixpkgs.nixlore.dev>
 In-Reply-To: <187575@nixpkgs.nixlore.dev>
 References: <187575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187575/commits/970a97f97368dea975713e8979d0c472d9d17e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187575/commits/f06a4d73c0390bc7eec4cf0a5bff6a4dc97442d8
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/9.4.1.nix | 381 -----------------------
- pkgs/development/compilers/ghc/9.4.2.nix | 371 ++++++++++++++++++++++
- pkgs/top-level/haskell-packages.nix      |  12 +-
- 3 files changed, 377 insertions(+), 387 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/9.4.1.nix
- create mode 100644 pkgs/development/compilers/ghc/9.4.2.nix
+ .../backport-dylib-command-size-limit.patch   |  24 --
+ ...1-fix-bootstrapping-with-profiling-2.patch |  18 --
+ .../compilers/ghc/issue-18549.patch           | 296 ------------------
+ 3 files changed, 338 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/backport-dylib-command-size-limit.patch
+ delete mode 100644 pkgs/development/compilers/ghc/ghc-9.4.1-fix-bootstrapping-with-profiling-2.patch
+ delete mode 100644 pkgs/development/compilers/ghc/issue-18549.patch
 
-diff --git a/pkgs/development/compilers/ghc/9.4.1.nix b/pkgs/development/compilers/ghc/9.4.1.nix
+diff --git a/pkgs/development/compilers/ghc/backport-dylib-command-size-limit.patch b/pkgs/development/compilers/ghc/backport-dylib-command-size-limit.patch
 deleted file mode 100644
-index 71921f5e7639..000000000000
---- a/pkgs/development/compilers/ghc/9.4.1.nix
+index d0d94717d9c4..000000000000
+--- a/pkgs/development/compilers/ghc/backport-dylib-command-size-limit.patch
 +++ /dev/null
-@@ -1,381 +0,0 @@
--# Preliminary GHC 9.4.1 expression using the make build system.
--# TODO(@sternenseemann): port to hadrian, so we are prepared for 9.6
--# where make support will be dropped.
--{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
+@@ -1,24 +0,0 @@
+-diff --git a/compiler/main/DriverPipeline.hs b/compiler/main/DriverPipeline.hs
+-index acd0d61..3e83c15 100644
+---- a/compiler/main/DriverPipeline.hs
+-+++ b/compiler/main/DriverPipeline.hs
+-@@ -1916,6 +1916,7 @@ linkBinary' staticLink dflags o_files dep_packages = do
+-                       ++ pkg_framework_opts
+-                       ++ debug_opts
+-                       ++ thread_opts
+-+                      ++ (if (platformOS platform `elem` [OSDarwin]) then [ "-Wl,-dead_strip_dylibs" ] else [])
+-                     ))
+- 
+- exeFileName :: Bool -> DynFlags -> FilePath
+-diff --git a/compiler/main/SysTools.hs b/compiler/main/SysTools.hs
+-index 1ab5b13..2ebbf51 100644
+---- a/compiler/main/SysTools.hs
+-+++ b/compiler/main/SysTools.hs
+-@@ -1737,6 +1737,7 @@ linkDynLib dflags0 o_files dep_packages
+-                  ++ map Option pkg_lib_path_opts
+-                  ++ map Option pkg_link_opts
+-                  ++ map Option pkg_framework_opts
+-+                 ++ [ Option "-Wl,-dead_strip_dylibs" ]
+-               )
+-         OSiOS -> throwGhcExceptionIO (ProgramError "dynamic libraries are not supported on iOS target")
+-         _ -> do
+diff --git a/pkgs/development/compilers/ghc/ghc-9.4.1-fix-bootstrapping-with-profiling-2.patch b/pkgs/development/compilers/ghc/ghc-9.4.1-fix-bootstrapping-with-profiling-2.patch
+deleted file mode 100644
+index e10fb5cb280d..000000000000
+--- a/pkgs/development/compilers/ghc/ghc-9.4.1-fix-bootstrapping-with-profiling-2.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/ghc.mk b/ghc.mk
+-index dd65e7adfe..b91af56078 100644
+---- a/ghc.mk
+-+++ b/ghc.mk
+-@@ -509,11 +509,13 @@ libraries/containers/containers/dist-install/build/Data/IntMap/Internal.o: libra
+- libraries/containers/containers/dist-install/build/Data/Graph.o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.hi
+- libraries/containers/containers/dist-install/build/Data/Set/Internal.o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.hi
+- libraries/containers/containers/dist-install/build/Data/IntSet/Internal.o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.hi
+-+libraries/containers/containers/dist-install/build/Data/Sequence/Internal.o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.hi
+- 
+- libraries/containers/containers/dist-install/build/Data/IntMap/Internal.p_o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.p_hi
+- libraries/containers/containers/dist-install/build/Data/Graph.p_o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.p_hi
+- libraries/containers/containers/dist-install/build/Data/Set/Internal.p_o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.p_hi
+- libraries/containers/containers/dist-install/build/Data/IntSet/Internal.p_o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.p_hi
+-+libraries/containers/containers/dist-install/build/Data/Sequence/Internal.p_o: libraries/template-haskell/dist-install/build/Language/Haskell/TH/Lib/Internal.p_hi
+- 
+- ifeq "$(BIGNUM_BACKEND)" "gmp"
+- GMP_ENABLED = YES
+diff --git a/pkgs/development/compilers/ghc/issue-18549.patch b/pkgs/development/compilers/ghc/issue-18549.patch
+deleted file mode 100644
+index eb30d9d9dd4c..000000000000
+--- a/pkgs/development/compilers/ghc/issue-18549.patch
++++ /dev/null
+@@ -1,296 +0,0 @@
+-From fac083e7ac8a37b61a4082bbbca2848e52fd1bb2 Mon Sep 17 00:00:00 2001
+-From: Ben Gamari <ben@smart-cactus.org>
+-Date: Sun, 9 Aug 2020 09:15:16 -0400
+-Subject: [PATCH] Revert "[linker/rtsSymbols] More linker symbols"
 -
--# build-tools
--, bootPkgs
--, autoconf, automake, coreutils, fetchpatch, fetchurl, perl, python3, m4, sphinx
--, xattr, autoSignDarwinBinariesHook
--, bash
+-This reverts commit aa2e5863699306920513b216f337de09e29b5bb8.
+----
+- rts/RtsSymbols.c | 224 ++++-------------------------------------------
+- 1 file changed, 17 insertions(+), 207 deletions(-)
 -
--, libiconv ? null, ncurses
--, glibcLocales ? null
+-diff --git a/rts/RtsSymbols.c b/rts/RtsSymbols.c
+-index d10a6900db..b2f90a892d 100644
+---- a/rts/RtsSymbols.c
+-+++ b/rts/RtsSymbols.c
+-@@ -58,6 +58,7 @@
+-       SymI_HasProto(signal_handlers)            \
+-       SymI_HasProto(stg_sig_install)            \
+-       SymI_HasProto(rtsTimerSignal)             \
+-+      SymI_HasProto(atexit)                     \
+-       SymI_NeedsDataProto(nocldstop)
+- #endif
+- 
+-@@ -976,213 +977,29 @@
+-       RTS_USER_SIGNALS_SYMBOLS                                          \
+-       RTS_INTCHAR_SYMBOLS
+- 
+-+
+- // 64-bit support functions in libgcc.a
+--// See https://gcc.gnu.org/onlinedocs/gccint/Libgcc.html#Libgcc
+--#define RTS_LIBGCC_SYMBOLS_32                          \
+--      SymI_NeedsProto(__fixunsdfdi)                    \
+--      /* 4 The GCC low-level runtime library         */\
+--      /* 4.1.1 Arithmetic functions                  */\
+--      /* SymI_NeedsProto(__ashlsi3) */\
+--      SymI_NeedsProto(__ashldi3) \
+--      /* SymI_NeedsProto(__ashlti3) */\
+--      /* These functions return the result of shifting a left by b bits. */\
+--      /* SymI_NeedsProto(__ashrsi3) */\
+--      SymI_NeedsProto(__ashrdi3) \
+--      /* SymI_NeedsProto(__ashrti3) */\
+--      /* These functions return the result of arithmetically shifting a right by b bits. */\
+--      /* SymI_NeedsProto(__divsi3) */\
+--      SymI_NeedsProto(__divdi3) \
+--      /* SymI_NeedsProto(__divti3) */\
+--      /* These functions return the quotient of the signed division of a and b. */\
+--      /* SymI_NeedsProto(__lshrsi3) */ \
+--      SymI_NeedsProto(__lshrdi3) \
+--      /* SymI_NeedsProto(__lshrti3) */ \
+--      /* These functions return the result of logically shifting a right by b bits. */\
+--      /* SymI_NeedsProto(__modsi3) */ \
+--      SymI_NeedsProto(__moddi3) \
+--      /* SymI_NeedsProto(__modti3) */ \
+--      /* These functions return the remainder of the signed division of a and b. */\
+--      /* SymI_NeedsProto(__mulsi3) */ \
+--      SymI_NeedsProto(__muldi3) \
+--      /* SymI_NeedsProto(__multi3) */ \
+--      /* These functions return the product of a and b. */\
+--      SymI_NeedsProto(__negdi2) \
+--      /* SymI_NeedsProto(__negti2) */ \
+--      /* These functions return the negation of a. */\
+--      /* SymI_NeedsProto(__udivsi3) */ \
+--      SymI_NeedsProto(__udivdi3) \
+--      /* SymI_NeedsProto(__udivti3) */ \
+--      /* These functions return the quotient of the unsigned division of a and b. */\
+--      SymI_NeedsProto(__udivmoddi4) \
+--      /* SymI_NeedsProto(__udivmodti4) */ \
+--      /* These functions calculate both the quotient and remainder of the unsigned division of a and b. The return value is the quotient, and the remainder is placed in variable pointed to by c. */\
+--      /* SymI_NeedsProto(__umodsi3) */ \
+--      SymI_NeedsProto(__umoddi3) \
+--      /* SymI_NeedsProto(__umodti3) */ \
+--      /* These functions return the remainder of the unsigned division of a and b. */\
+--      /* 4.1.2 Comparison functions */\
+--      /* The following functions implement integral comparisons. These functions implement a low-level compare, upon which the higher level comparison operators (such as less than and greater than or equal to) can be constructed. The returned values lie in the range zero to two, to allow the high-level operators to be implemented by testing the returned result using either signed or unsigned comparison. */\
+--      SymI_NeedsProto(__cmpdi2) \
+--      /* SymI_NeedsProto(__cmpti2) */ \
+--      /* These functions perform a signed comparison of a and b. If a is less than b, they return 0; if a is greater than b, they return 2; and if a and b are equal they return 1. */\
+--      SymI_NeedsProto(__ucmpdi2) \
+--      /* SymI_NeedsProto(__ucmpti2) */ \
+--      /* These functions perform an unsigned comparison of a and b. If a is less than b, they return 0; if a is greater than b, they return 2; and if a and b are equal they return 1. */\
+--      /* 4.1.3 Trapping arithmetic functions */\
+--      /* The following functions implement trapping arithmetic. These functions call the libc function abort upon signed arithmetic overflow. */\
+--      SymI_NeedsProto(__absvsi2) \
+--      SymI_NeedsProto(__absvdi2) \
+--      /* These functions return the absolute value of a. */\
+--      /* SymI_NeedsProto(__addvsi3) */ \
+--      SymI_NeedsProto(__addvdi3) \
+--      /* These functions return the sum of a and b; that is a + b. */\
+--      /* SymI_NeedsProto(__mulvsi3) */ \
+--      SymI_NeedsProto(__mulvdi3) \
+--      /* The functions return the product of a and b; that is a * b. */\
+--      SymI_NeedsProto(__negvsi2) \
+--      SymI_NeedsProto(__negvdi2) \
+--      /* These functions return the negation of a; that is -a. */\
+--      /* SymI_NeedsProto(__subvsi3) */ \
+--      SymI_NeedsProto(__subvdi3) \
+--      /* These functions return the difference between b and a; that is a - b. */\
+--      /* 4.1.4 Bit operations */\
+--      SymI_NeedsProto(__clzsi2) \
+--      SymI_NeedsProto(__clzdi2) \
+--      /* SymI_NeedsProto(__clzti2) */ \
+--      /* These functions return the number of leading 0-bits in a, starting at the most significant bit position. If a is zero, the result is undefined. */\
+--      SymI_NeedsProto(__ctzsi2) \
+--      SymI_NeedsProto(__ctzdi2) \
+--      /* SymI_NeedsProto(__ctzti2) */ \
+--      /* These functions return the number of trailing 0-bits in a, starting at the least significant bit position. If a is zero, the result is undefined. */\
+--      SymI_NeedsProto(__ffsdi2) \
+--      /* SymI_NeedsProto(__ffsti2) */ \
+--      /* These functions return the index of the least significant 1-bit in a, or the value zero if a is zero. The least significant bit is index one. */\
+--      SymI_NeedsProto(__paritysi2) \
+--      SymI_NeedsProto(__paritydi2) \
+--      /* SymI_NeedsProto(__parityti2) */\
+--      /* These functions return the value zero if the number of bits set in a is even, and the value one otherwise. */\
+--      SymI_NeedsProto(__popcountsi2) \
+--      SymI_NeedsProto(__popcountdi2) \
+--      /* SymI_NeedsProto(__popcountti2) */ \
+--      /* These functions return the number of bits set in a. */\
+--      SymI_NeedsProto(__bswapsi2) \
+--      SymI_NeedsProto(__bswapdi2)
+--#define RTS_LIBGCC_SYMBOLS_aarch32                     \
+--      /* armv6l                                      */\
+--      /* TODO: should check for __ARM_EABI__         */\
+--      SymI_NeedsProto(__aeabi_d2f) \
+--      SymI_NeedsProto(__aeabi_d2iz) \
+--      SymI_NeedsProto(__aeabi_d2lz) \
+--      SymI_NeedsProto(__aeabi_d2uiz) \
+--      SymI_NeedsProto(__aeabi_d2ulz) \
+--      SymI_NeedsProto(__aeabi_dadd) \
+--      SymI_NeedsProto(__aeabi_dcmpeq) \
+--      SymI_NeedsProto(__aeabi_dcmpge) \
+--      SymI_NeedsProto(__aeabi_dcmpgt) \
+--      SymI_NeedsProto(__aeabi_dcmple) \
+--      SymI_NeedsProto(__aeabi_dcmplt) \
+--      SymI_NeedsProto(__aeabi_dcmpun) \
+--      SymI_NeedsProto(__aeabi_ddiv) \
+--      SymI_NeedsProto(__aeabi_dmul) \
+--      SymI_NeedsProto(__aeabi_dneg) \
+--      SymI_NeedsProto(__aeabi_dsub) \
+--      SymI_NeedsProto(__aeabi_f2d) \
+--      SymI_NeedsProto(__aeabi_f2iz) \
+--      SymI_NeedsProto(__aeabi_f2lz) \
+--      SymI_NeedsProto(__aeabi_f2uiz) \
+--      SymI_NeedsProto(__aeabi_f2ulz) \
+--      SymI_NeedsProto(__aeabi_fadd) \
+--      SymI_NeedsProto(__aeabi_fcmpeq) \
+--      SymI_NeedsProto(__aeabi_fcmpge) \
+--      SymI_NeedsProto(__aeabi_fcmpgt) \
+--      SymI_NeedsProto(__aeabi_fcmple) \
+--      SymI_NeedsProto(__aeabi_fcmplt) \
+--      SymI_NeedsProto(__aeabi_fcmpun) \
+--      SymI_NeedsProto(__aeabi_fdiv) \
+--      SymI_NeedsProto(__aeabi_fmul) \
+--      SymI_NeedsProto(__aeabi_fneg) \
+--      SymI_NeedsProto(__aeabi_fsub) \
+--      SymI_NeedsProto(__aeabi_i2d) \
+--      SymI_NeedsProto(__aeabi_i2f) \
+--      SymI_NeedsProto(__aeabi_idiv) \
+--      SymI_NeedsProto(__aeabi_idivmod) \
+--      SymI_NeedsProto(__aeabi_l2d) \
+--      SymI_NeedsProto(__aeabi_l2f) \
+--      SymI_NeedsProto(__aeabi_lasr) \
+--      SymI_NeedsProto(__aeabi_lcmp) \
+--      SymI_NeedsProto(__aeabi_ldivmod) \
+--      SymI_NeedsProto(__aeabi_llsl) \
+--      SymI_NeedsProto(__aeabi_llsr) \
+--      SymI_NeedsProto(__aeabi_lmul) \
+--      SymI_NeedsProto(__aeabi_ui2d) \
+--      SymI_NeedsProto(__aeabi_ui2f) \
+--      SymI_NeedsProto(__aeabi_uidiv) \
+--      SymI_NeedsProto(__aeabi_uidivmod) \
+--      SymI_NeedsProto(__aeabi_ul2d) \
+--      SymI_NeedsProto(__aeabi_ul2f) \
+--      SymI_NeedsProto(__aeabi_ulcmp) \
+--      SymI_NeedsProto(__aeabi_uldivmod)
+--#define RTS_LIBGCC_SYMBOLS_64                          \
+-+#if defined(__GNUC__) && SIZEOF_VOID_P <= 4 && !defined(_ABIN32)
+-+#define RTS_LIBGCC_SYMBOLS                             \
+-+      SymI_NeedsProto(__divdi3)                        \
+-+      SymI_NeedsProto(__udivdi3)                       \
+-+      SymI_NeedsProto(__moddi3)                        \
+-+      SymI_NeedsProto(__umoddi3)                       \
+-+      SymI_NeedsProto(__muldi3)                        \
+-+      SymI_NeedsProto(__ashldi3)                       \
+-+      SymI_NeedsProto(__ashrdi3)                       \
+-+      SymI_NeedsProto(__lshrdi3)                       \
+-+      SymI_NeedsProto(__fixunsdfdi)
+-+#elif defined(__GNUC__) && SIZEOF_VOID_P == 8
+-+#define RTS_LIBGCC_SYMBOLS                             \
+-       SymI_NeedsProto(__udivti3)                       \
+-       SymI_NeedsProto(__umodti3)
+--
+--/* for aarch64                                        */
+--#define RTS_LIBGCC_SYMBOLS_aarch64                     \
+--      SymI_NeedsProto(__netf2)                         \
+--      SymI_NeedsProto(__addtf3)                        \
+--      SymI_NeedsProto(__subtf3)                        \
+--      SymI_NeedsProto(__multf3)                        \
+--      SymI_NeedsProto(__extenddftf2)                   \
+--      SymI_NeedsProto(__fixtfsi)                       \
+--      SymI_NeedsProto(__fixunstfsi)                    \
+--      SymI_NeedsProto(__floatsitf)                     \
+--      SymI_NeedsProto(__floatunsitf)
+--
+--#if defined(__GNUC__) && SIZEOF_VOID_P <= 4 && defined(arm_HOST_OS)
+--#define RTS_LIBGCC_SYMBOLS RTS_LIBGCC_SYMBOLS_32 RTS_LIBGCC_SYMBOLS_aarch32
+--#elif defined(__GNUC__) && SIZEOF_VOID_P <= 4 && !defined(_ABIN32)
+--#define RTS_LIBGCC_SYMBOLS RTS_LIBGCC_SYMBOLS_32
+--#elif defined(__GNUC__) && SIZEOF_VOID_P == 8 && defined(aarch64_HOST_OS)
+--#define RTS_LIBGCC_SYMBOLS RTS_LIBGCC_SYMBOLS_64 RTS_LIBGCC_SYMBOLS_aarch64
+--#elif defined(__GNUC__) && SIZEOF_VOID_P == 8
+--#define RTS_LIBGCC_SYMBOLS RTS_LIBGCC_SYMBOLS_64
+- #else
+- #define RTS_LIBGCC_SYMBOLS
+- #endif
+- 
+--#if !defined(mingw32_HOST_OS) && !defined(DYNAMIC) && (defined(_FORTIFY_SOURCE) || defined(__SSP__))
+--#define RTS_SSP_SYMBOLS                                \
+--      SymI_NeedsProto(__stack_chk_guard)               \
+--      SymI_NeedsProto(__stack_chk_fail)
+--#else
+--#define RTS_SSP_SYMBOLS
+--#endif
+--#if !defined(DYNAMIC) && defined(linux_HOST_OS)
+--// we need these for static musl builds. However when
+--// linking shared objects (DLLs) this will fail, hence
+--// we do not include them when building with -DDYNAMIC
+--#define RTS_LINKER_SYMBOLS                             \
+--      SymI_NeedsProto(__fini_array_start)              \
+--      SymI_NeedsProto(__fini_array_end)
+--#else
+--#define RTS_LINKER_SYMBOLS
+--#endif
+--
+--#if defined(darwin_HOST_OS) && defined(powerpc_HOST_ARCH)
+--      // Symbols that don't have a leading underscore
+--      // on Mac OS X. They have to receive special treatment,
+--      // see machoInitSymbolsWithoutUnderscore()
+--#define RTS_MACHO_NOUNDERLINE_SYMBOLS                   \
+--      SymI_NeedsProto(saveFP)                           \
+--      SymI_NeedsProto(restFP)
+--#endif
+--
+- /* entirely bogus claims about types of these symbols */
+--/* to prevent a bit of define expansion, SymI_NeedsProto is a variadic
+-- * macro.  And we'll concat vvv with the __VA_ARGS__. This prevents
+-- * vvv from getting macro expanded.
+-- */
+--#define SymI_NeedsProto(vvv,...) extern void vvv ## __VA_ARGS__ (void);
+-+#define SymI_NeedsProto(vvv)  extern void vvv(void);
+- #define SymI_NeedsDataProto(vvv)  extern StgWord vvv[];
+- #if defined(COMPILING_WINDOWS_DLL)
+- #define SymE_HasProto(vvv)    SymE_HasProto(vvv);
+-@@ -1209,8 +1026,6 @@ RTS_DARWIN_ONLY_SYMBOLS
+- RTS_OPENBSD_ONLY_SYMBOLS
+- RTS_LIBGCC_SYMBOLS
+- RTS_LIBFFI_SYMBOLS
+--RTS_SSP_SYMBOLS
+--RTS_LINKER_SYMBOLS
+- #undef SymI_NeedsProto
+- #undef SymI_NeedsDataProto
+- #undef SymI_HasProto
+-@@ -1230,7 +1045,7 @@ RTS_LINKER_SYMBOLS
+- #define SymE_HasDataProto(vvv) \
+-                     SymE_HasProto(vvv)
+- 
+--#define SymI_NeedsProto(vvv,...) SymI_HasProto(vvv ## __VA_ARGS__)
+-+#define SymI_NeedsProto(vvv) SymI_HasProto(vvv)
+- #define SymI_NeedsDataProto(vvv) SymI_HasDataProto(vvv)
+- #define SymE_NeedsProto(vvv) SymE_HasProto(vvv)
+- #define SymE_NeedsDataProto(vvv) SymE_HasDataProto(vvv)
+-@@ -1251,8 +1066,6 @@ RTS_LINKER_SYMBOLS
+- #define SymI_HasProto_deprecated(vvv)   \
+-    { #vvv, (void*)0xBAADF00D, true },
+- 
+--void *RTS_DYNAMIC = NULL;
+--
+- RtsSymbolVal rtsSyms[] = {
+-       RTS_SYMBOLS
+-       RTS_RET_SYMBOLS
+-@@ -1264,14 +1077,11 @@ RtsSymbolVal rtsSyms[] = {
+-       RTS_LIBGCC_SYMBOLS
+-       RTS_LIBFFI_SYMBOLS
+-       SymI_HasDataProto(nonmoving_write_barrier_enabled)
+--      RTS_SSP_SYMBOLS
+--      RTS_LINKER_SYMBOLS
+- #if defined(darwin_HOST_OS) && defined(i386_HOST_ARCH)
+-       // dyld stub code contains references to this,
+-       // but it should never be called because we treat
+-       // lazy pointers as nonlazy.
+-       { "dyld_stub_binding_helper", (void*)0xDEADBEEF, false },
+- #endif
+--      { "_DYNAMIC", (void*)(&RTS_DYNAMIC), false },
+-       { 0, 0, false } /* sentinel */
+- };
+--- 
+-2.25.4
 -
--, # GHC can be built with system libffi or a bundled one.
--  libffi ? null
--
--, useLLVM ? !(stdenv.targetPlatform.isx86
--              || stdenv.targetPlatform.isPower
--              || stdenv.targetPlatform.isSparc
--              || (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin))
--, # LLVM is conceptually a run-time-only depedendency, but for
--  # non-x86, we need LLVM to bootstrap later stages, so it becomes a
--  # build-time dependency too.
--  buildTargetLlvmPackages, llvmPackages
--
--, # If enabled, GHC will be built with the GPL-free but slightly slower native
--  # bignum backend instead of the faster but GPLed gmp backend.
--  enableNativeBignum ? !(lib.meta.availableOn stdenv.hostPlatform gmp)
--, gmp
--
--, # If enabled, use -fPIC when compiling static libs.
--  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
--
--  # aarch64 outputs otherwise exceed 2GB limit
--, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
--
--, # Whether to build dynamic libs for the standard library (on the target
--  # platform). Static libs are always built.
--  enableShared ? with stdenv.targetPlatform; !isWindows && !useiOSPrebuilt && !isStatic
--
--, # Whether to build terminfo.
--  enableTerminfo ? !stdenv.targetPlatform.isWindows
--
--, # What flavour to build. An empty string indicates no
--  # specific flavour and falls back to ghc default values.
--  ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
--    (if useLLVM then "perf-cross" else "perf-cross-ncg")
--
--, #  Whether to build sphinx documentation.
--  enableDocs ? (
--    # Docs disabled for musl and cross because it's a large task to keep
--    # all `sphinx` dependencies building in those environments.
--    # `sphinx` pulls in among others:
--    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
--    (stdenv.targetPlatform == stdenv.hostPlatform)
--    && !stdenv.hostPlatform.isMusl
--  )
--
--, enableHaddockProgram ?
--    # Disabled for cross; see note [HADDOCK_DOCS].
--    (stdenv.targetPlatform == stdenv.hostPlatform)
--
--, # Whether to disable the large address space allocator
--  # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
--  disableLargeAddressSpace ? stdenv.targetPlatform.isiOS
--}:
--
--assert !enableNativeBignum -> gmp != null;
--
--# Cross cannot currently build the `haddock` program for silly reasons,
--# see note [HADDOCK_DOCS].
--assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
--
--let
--  inherit (stdenv) buildPlatform hostPlatform targetPlatform;
--
--  inherit (bootPkgs) ghc;
--
--  # TODO(@Ericson2314) Make unconditional
--  targetPrefix = lib.optionalString
--    (targetPlatform != hostPlatform)
--    "${targetPlatform.config}-";
--
--  buildMK = ''
--    BuildFlavour = ${ghcFlavour}
--    ifneq \"\$(BuildFlavour)\" \"\"
--    include mk/flavours/\$(BuildFlavour).mk
--    endif
--    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
--    BUILD_SPHINX_PDF = NO
--  '' +
--  # Note [HADDOCK_DOCS]:
--  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
--  # program is built (which we generally always want to have a complete GHC install)
--  # and whether it is run on the GHC sources to generate hyperlinked source code
--  # (which is impossible for cross-compilation); see:
--  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
--  # This implies that currently a cross-compiled GHC will never have a `haddock`
--  # program, so it can never generate haddocks for any packages.
--  # If this is solved in the future, we'd like to unconditionally
--  # build the haddock program (removing the `enableHaddockProgram` option).
--  ''
--    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
--    # Build haddocks for boot packages with hyperlinking
--    EXTRA_HADDOCK_OPTS += --hyperlinked-source --quickjump
--
--    DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
--    BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
--  '' + lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
--    CrossCompilePrefix = ${targetPrefix}
--  '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
--  '' +
--  # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
--  # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
--  # This solution was described in https://www.tweag.io/blog/2020-09-30-bazel-static-haskell
--  lib.optionalString enableRelocatedStaticLibs ''
--    GhcLibHcOpts += -fPIC -fexternal-dynamic-refs
--    GhcRtsHcOpts += -fPIC -fexternal-dynamic-refs
--  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
--    EXTRA_CC_OPTS += -std=gnu99
--  '';
--
--  # Splicer will pull out correct variations
--  libDeps = platform: lib.optional enableTerminfo ncurses
--    ++ [libffi]
--    ++ lib.optional (!enableNativeBignum) gmp
--    ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
--
--  # TODO(@sternenseemann): is buildTarget LLVM unnecessary?
--  # GHC doesn't seem to have {LLC,OPT}_HOST
--  toolsForTarget = [
--    pkgsBuildTarget.targetPackages.stdenv.cc
--  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
--
--  targetCC = builtins.head toolsForTarget;
--
--  # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
--  # derivation for certain tools depending on the platform.
--  bintoolsFor = {
--    # GHC needs install_name_tool on all darwin platforms. On aarch64-darwin it is
--    # part of the bintools wrapper (due to codesigning requirements), but not on
--    # x86_64-darwin.
--    install_name_tool =
--      if stdenv.targetPlatform.isAarch64
--      then targetCC.bintools
--      else targetCC.bintools.bintools;
--    # Same goes for strip.
--    strip =
--      # TODO(@sternenseemann): also use wrapper if linker == "bfd" or "gold"
--      if stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin
--      then targetCC.bintools
--      else targetCC.bintools.bintools;
--  };
--
--  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
--  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
--  # see #84670 and #49071 for more background.
--  useLdGold = targetPlatform.linker == "gold" ||
--    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
--
--  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
--  variantSuffix = lib.concatStrings [
--    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
--    (lib.optionalString enableNativeBignum "-native-bignum")
--  ];
--
--in
--
--# C compiler, bintools and LLVM are used at build time, but will also leak into
--# the resulting GHC's settings file and used at runtime. This means that we are
--# currently only able to build GHC if hostPlatform == buildPlatform.
--assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
--assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
--assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
--
--stdenv.mkDerivation (rec {
--  version = "9.4.1";
--  pname = "${targetPrefix}ghc${variantSuffix}";
--
--  src = fetchurl {
--    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
--    sha256 = "sha256-y/7UZAvfAl4zulVDPa+M32mPTgSZrnqADd5EqC5zluM=";
--  };
--
--  enableParallelBuilding = true;
--
--  outputs = [ "out" "doc" ];
--
--
--  patches = [
--    # add missing profiling targets in make build system
--    (fetchpatch {
--      name = "ghc-9.4.1-fix-bootstrapping-with-profiling-1.patch";
--      url = "https://gitlab.haskell.org/ghc/ghc/-/commit/47b4fea08bd0ef1476b8d134c7baf06157fe5fa5.diff";
--      sha256 = "sha256-oYQWg9cK0RNL9I+kap8KER+iiKim73zG6URQs8BeAXU=";
--    })
--    ./ghc-9.4.1-fix-bootstrapping-with-profiling-2.patch
--  ];
--
--  postPatch = "patchShebangs .";
--
--  # GHC needs the locale configured during the Haddock phase.
--  LANG = "en_US.UTF-8";
--
--  # GHC is a bit confused on its cross terminology.
--  # TODO(@sternenseemann): investigate coreutils dependencies and pass absolute paths
--  preConfigure = ''
--    for env in $(env | grep '^TARGET_' | sed -E 's|\+?=.*||'); do
--      export "''${env#TARGET_}=''${!env}"
--    done
--    # GHC is a bit confused on its cross terminology, as these would normally be
--    # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
--    # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
--    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${bintoolsFor.strip}/bin/${bintoolsFor.strip.targetPrefix}strip"
--  '' + lib.optionalString (stdenv.targetPlatform.linker == "cctools") ''
--    export OTOOL="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}otool"
--    export INSTALL_NAME_TOOL="${bintoolsFor.install_name_tool}/bin/${bintoolsFor.install_name_tool.targetPrefix}install_name_tool"
--  '' + lib.optionalString useLLVM ''
--    export LLC="${lib.getBin buildTargetLlvmPackages.llvm}/bin/llc"
--    export OPT="${lib.getBin buildTargetLlvmPackages.llvm}/bin/opt"
--  '' + lib.optionalString (useLLVM && stdenv.targetPlatform.isDarwin) ''
--    # LLVM backend on Darwin needs clang: https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/codegens.html#llvm-code-generator-fllvm
--    export CLANG="${buildTargetLlvmPackages.clang}/bin/${buildTargetLlvmPackages.clang.targetPrefix}clang"
--  '' + ''
--
--    echo -n "${buildMK}" > mk/build.mk
--
--    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
--  '' + lib.optionalString (stdenv.isLinux && hostPlatform.libc == "glibc") ''
--    export LOCALE_ARCHIVE="${glibcLocales}/lib/locale/locale-archive"
--  '' + lib.optionalString (!stdenv.isDarwin) ''
--    export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export NIX_LDFLAGS+=" -no_dtrace_dof"
--
--    # GHC tries the host xattr /usr/bin/xattr by default which fails since it expects python to be 2.7
--    export XATTR=${lib.getBin xattr}/bin/xattr
--  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
--    sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
--  '' + lib.optionalString targetPlatform.isMusl ''
--      echo "patching llvm-targets for musl targets..."
--      echo "Cloning these existing '*-linux-gnu*' targets:"
--      grep linux-gnu llvm-targets | sed 's/^/  /'
--      echo "(go go gadget sed)"
--      sed -i 's,\(^.*linux-\)gnu\(.*\)$,\0\n\1musl\2,' llvm-targets
--      echo "llvm-targets now contains these '*-linux-musl*' targets:"
--      grep linux-musl llvm-targets | sed 's/^/  /'
--
--      echo "And now patching to preserve '-musleabi' as done with '-gnueabi'"
--      # (aclocal.m4 is actual source, but patch configure as well since we don't re-gen)
--      for x in configure aclocal.m4; do
--        substituteInPlace $x \
--          --replace '*-android*|*-gnueabi*)' \
--                    '*-android*|*-gnueabi*|*-musleabi*)'
--      done
--  ''
--  # HACK: allow bootstrapping with GHC 8.10 which works fine, as we don't have
--  # binary 9.0 packaged. Bootstrapping with 9.2 is broken without hadrian.
--  + ''
--    substituteInPlace configure --replace \
--      'MinBootGhcVersion="9.0"' \
--      'MinBootGhcVersion="8.10"'
--  '';
--
--  # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ lib.optional (targetPlatform != hostPlatform) "target";
--
--  # `--with` flags for libraries needed for RTS linker
--  configureFlags = [
--    "--datadir=$doc/share/doc/ghc"
--    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
--  ] ++ lib.optionals (libffi != null) [
--    "--with-system-libffi"
--    "--with-ffi-includes=${targetPackages.libffi.dev}/include"
--    "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
--  ] ++ lib.optionals (targetPlatform == hostPlatform && !enableNativeBignum) [
--    "--with-gmp-includes=${targetPackages.gmp.dev}/include"
--    "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
--  ] ++ lib.optionals (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
--    "--with-iconv-includes=${libiconv}/include"
--    "--with-iconv-libraries=${libiconv}/lib"
--  ] ++ lib.optionals (targetPlatform != hostPlatform) [
--    "--enable-bootstrap-with-devel-snapshot"
--  ] ++ lib.optionals useLdGold [
--    "CFLAGS=-fuse-ld=gold"
--    "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
--    "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
--  ] ++ lib.optionals (disableLargeAddressSpace) [
--    "--disable-large-address-space"
--  ];
--
--  # Make sure we never relax`$PATH` and hooks support for compatibility.
--  strictDeps = true;
--
--  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
--  dontAddExtraLibs = true;
--
--  nativeBuildInputs = [
--    perl autoconf automake m4 python3
--    ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
--  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
--    autoSignDarwinBinariesHook
--  ] ++ lib.optionals enableDocs [
--    sphinx
--  ];
--
--  # For building runtime libs
--  depsBuildTarget = toolsForTarget;
--
--  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
--
--  depsTargetTarget = map lib.getDev (libDeps targetPlatform);
--  depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
--
--  # required, because otherwise all symbols from HSffi.o are stripped, and
--  # that in turn causes GHCi to abort
--  stripDebugFlags = [ "-S" ] ++ lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
--
--  checkTarget = "test";
--
--  hardeningDisable =
--    [ "format" ]
--    # In nixpkgs, musl based builds currently enable `pie` hardening by default
--    # (see `defaultHardeningFlags` in `make-derivation.nix`).
--    # But GHC cannot currently produce outputs that are ready for `-pie` linking.
--    # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
--    # See:
--    # * https://github.com/NixOS/nixpkgs/issues/129247
--    # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
--    ++ lib.optional stdenv.targetPlatform.isMusl "pie";
--
--  # big-parallel allows us to build with more than 2 cores on
--  # Hydra which already warrants a significant speedup
--  requiredSystemFeatures = [ "big-parallel" ];
--
--  postInstall = ''
--    # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
--  '';
--
--  passthru = {
--    inherit bootPkgs targetPrefix;
--
--    inherit llvmPackages;
--    inherit enableShared;
--
--    # This is used by the haskell builder to query
--    # the presence of the haddock program.
--    hasHaddock = enableHaddockProgram;
--
--    # Our Cabal compiler name
--    haskellCompilerName = "ghc-${version}";
--  };
--
--  meta = {
--    homepage = "http://haskell.org/ghc";
--    description = "The Glasgow Haskell Compiler";
--    maintainers = with lib.maintainers; [
--      guibou
--    ] ++ lib.teams.haskell.members;
--    timeout = 24 * 3600;
--    inherit (ghc.meta) license platforms;
--  };
--
--} // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
--  dontStrip = true;
--  dontPatchELF = true;
--  noAuditTmpdir = true;
--})
-diff --git a/pkgs/development/compilers/ghc/9.4.2.nix b/pkgs/development/compilers/ghc/9.4.2.nix
-new file mode 100644
-index 000000000000..cd353541da90
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/9.4.2.nix
-@@ -0,0 +1,371 @@
-+# Preliminary GHC 9.4.2 expression using the make build system.
-+# TODO(@sternenseemann): port to hadrian, so we are prepared for 9.6
-+# where make support will be dropped.
-+{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
-+
-+# build-tools
-+, bootPkgs
-+, autoconf, automake, coreutils, fetchpatch, fetchurl, perl, python3, m4, sphinx
-+, xattr, autoSignDarwinBinariesHook
-+, bash
-+
-+, libiconv ? null, ncurses
-+, glibcLocales ? null
-+
-+, # GHC can be built with system libffi or a bundled one.
-+  libffi ? null
-+
-+, useLLVM ? !(stdenv.targetPlatform.isx86
-+              || stdenv.targetPlatform.isPower
-+              || stdenv.targetPlatform.isSparc
-+              || (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin))
-+, # LLVM is conceptually a run-time-only depedendency, but for
-+  # non-x86, we need LLVM to bootstrap later stages, so it becomes a
-+  # build-time dependency too.
-+  buildTargetLlvmPackages, llvmPackages
-+
-+, # If enabled, GHC will be built with the GPL-free but slightly slower native
-+  # bignum backend instead of the faster but GPLed gmp backend.
-+  enableNativeBignum ? !(lib.meta.availableOn stdenv.hostPlatform gmp)
-+, gmp
-+
-+, # If enabled, use -fPIC when compiling static libs.
-+  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
-+
-+  # aarch64 outputs otherwise exceed 2GB limit
-+, enableProfiledLibs ? !stdenv.targetPlatform.isAarch64
-+
-+, # Whether to build dynamic libs for the standard library (on the target
-+  # platform). Static libs are always built.
-+  enableShared ? with stdenv.targetPlatform; !isWindows && !useiOSPrebuilt && !isStatic
-+
-+, # Whether to build terminfo.
-+  enableTerminfo ? !stdenv.targetPlatform.isWindows
-+
-+, # What flavour to build. An empty string indicates no
-+  # specific flavour and falls back to ghc default values.
-+  ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
-+    (if useLLVM then "perf-cross" else "perf-cross-ncg")
-+
-+, #  Whether to build sphinx documentation.
-+  enableDocs ? (
-+    # Docs disabled for musl and cross because it's a large task to keep
-+    # all `sphinx` dependencies building in those environments.
-+    # `sphinx` pulls in among others:
-+    # Ruby, Python, Perl, Rust, OpenGL, Xorg, gtk, LLVM.
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+    && !stdenv.hostPlatform.isMusl
-+  )
-+
-+, enableHaddockProgram ?
-+    # Disabled for cross; see note [HADDOCK_DOCS].
-+    (stdenv.targetPlatform == stdenv.hostPlatform)
-+
-+, # Whether to disable the large address space allocator
-+  # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
-+  disableLargeAddressSpace ? stdenv.targetPlatform.isiOS
-+}:
-+
-+assert !enableNativeBignum -> gmp != null;
-+
-+# Cross cannot currently build the `haddock` program for silly reasons,
-+# see note [HADDOCK_DOCS].
-+assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
-+
-+let
-+  inherit (stdenv) buildPlatform hostPlatform targetPlatform;
-+
-+  inherit (bootPkgs) ghc;
-+
-+  # TODO(@Ericson2314) Make unconditional
-+  targetPrefix = lib.optionalString
-+    (targetPlatform != hostPlatform)
-+    "${targetPlatform.config}-";
-+
-+  buildMK = ''
-+    BuildFlavour = ${ghcFlavour}
-+    ifneq \"\$(BuildFlavour)\" \"\"
-+    include mk/flavours/\$(BuildFlavour).mk
-+    endif
-+    BUILD_SPHINX_HTML = ${if enableDocs then "YES" else "NO"}
-+    BUILD_SPHINX_PDF = NO
-+  '' +
-+  # Note [HADDOCK_DOCS]:
-+  # Unfortunately currently `HADDOCK_DOCS` controls both whether the `haddock`
-+  # program is built (which we generally always want to have a complete GHC install)
-+  # and whether it is run on the GHC sources to generate hyperlinked source code
-+  # (which is impossible for cross-compilation); see:
-+  # https://gitlab.haskell.org/ghc/ghc/-/issues/20077
-+  # This implies that currently a cross-compiled GHC will never have a `haddock`
-+  # program, so it can never generate haddocks for any packages.
-+  # If this is solved in the future, we'd like to unconditionally
-+  # build the haddock program (removing the `enableHaddockProgram` option).
-+  ''
-+    HADDOCK_DOCS = ${if enableHaddockProgram then "YES" else "NO"}
-+    # Build haddocks for boot packages with hyperlinking
-+    EXTRA_HADDOCK_OPTS += --hyperlinked-source --quickjump
-+
-+    DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-+    BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
-+  '' + lib.optionalString (targetPlatform != hostPlatform) ''
-+    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    CrossCompilePrefix = ${targetPrefix}
-+  '' + lib.optionalString (!enableProfiledLibs) ''
-+    GhcLibWays = "v dyn"
-+  '' +
-+  # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-+  # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-+  # This solution was described in https://www.tweag.io/blog/2020-09-30-bazel-static-haskell
-+  lib.optionalString enableRelocatedStaticLibs ''
-+    GhcLibHcOpts += -fPIC -fexternal-dynamic-refs
-+    GhcRtsHcOpts += -fPIC -fexternal-dynamic-refs
-+  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
-+    EXTRA_CC_OPTS += -std=gnu99
-+  '';
-+
-+  # Splicer will pull out correct variations
-+  libDeps = platform: lib.optional enableTerminfo ncurses
-+    ++ [libffi]
-+    ++ lib.optional (!enableNativeBignum) gmp
-+    ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
-+
-+  # TODO(@sternenseemann): is buildTarget LLVM unnecessary?
-+  # GHC doesn't seem to have {LLC,OPT}_HOST
-+  toolsForTarget = [
-+    pkgsBuildTarget.targetPackages.stdenv.cc
-+  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
-+
-+  targetCC = builtins.head toolsForTarget;
-+
-+  # Sometimes we have to dispatch between the bintools wrapper and the unwrapped
-+  # derivation for certain tools depending on the platform.
-+  bintoolsFor = {
-+    # GHC needs install_name_tool on all darwin platforms. On aarch64-darwin it is
-+    # part of the bintools wrapper (due to codesigning requirements), but not on
-+    # x86_64-darwin.
-+    install_name_tool =
-+      if stdenv.targetPlatform.isAarch64
-+      then targetCC.bintools
-+      else targetCC.bintools.bintools;
-+    # Same goes for strip.
-+    strip =
-+      # TODO(@sternenseemann): also use wrapper if linker == "bfd" or "gold"
-+      if stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin
-+      then targetCC.bintools
-+      else targetCC.bintools.bintools;
-+  };
-+
-+  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
-+  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-+  useLdGold = targetPlatform.linker == "gold" ||
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
-+
-+  # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
-+  variantSuffix = lib.concatStrings [
-+    (lib.optionalString stdenv.hostPlatform.isMusl "-musl")
-+    (lib.optionalString enableNativeBignum "-native-bignum")
-+  ];
-+
-+in
-+
-+# C compiler, bintools and LLVM are used at build time, but will also leak into
-+# the resulting GHC's settings file and used at runtime. This means that we are
-+# currently only able to build GHC if hostPlatform == buildPlatform.
-+assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
-+assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
-+assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
-+
-+stdenv.mkDerivation (rec {
-+  version = "9.4.2";
-+  pname = "${targetPrefix}ghc${variantSuffix}";
-+
-+  src = fetchurl {
-+    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
-+    sha256 = "7227ef3b5e15a0d70b8f1a43aec32867e2a9b2d857cc0ed556aeed172d4db3a5";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  outputs = [ "out" "doc" ];
-+
-+
-+  postPatch = "patchShebangs .";
-+
-+  # GHC needs the locale configured during the Haddock phase.
-+  LANG = "en_US.UTF-8";
-+
-+  # GHC is a bit confused on its cross terminology.
-+  # TODO(@sternenseemann): investigate coreutils dependencies and pass absolute paths
-+  preConfigure = ''
-+    for env in $(env | grep '^TARGET_' | sed -E 's|\+?=.*||'); do
-+      export "''${env#TARGET_}=''${!env}"
-+    done
-+    # GHC is a bit confused on its cross terminology, as these would normally be
-+    # the *host* tools.
-+    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
-+    export CXX="${targetCC}/bin/${targetCC.targetPrefix}c++"
-+    # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-+    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${lib.optionalString useLdGold ".gold"}"
-+    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
-+    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
-+    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
-+    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
-+    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
-+    export STRIP="${bintoolsFor.strip}/bin/${bintoolsFor.strip.targetPrefix}strip"
-+  '' + lib.optionalString (stdenv.targetPlatform.linker == "cctools") ''
-+    export OTOOL="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}otool"
-+    export INSTALL_NAME_TOOL="${bintoolsFor.install_name_tool}/bin/${bintoolsFor.install_name_tool.targetPrefix}install_name_tool"
-+  '' + lib.optionalString useLLVM ''
-+    export LLC="${lib.getBin buildTargetLlvmPackages.llvm}/bin/llc"
-+    export OPT="${lib.getBin buildTargetLlvmPackages.llvm}/bin/opt"
-+  '' + lib.optionalString (useLLVM && stdenv.targetPlatform.isDarwin) ''
-+    # LLVM backend on Darwin needs clang: https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/codegens.html#llvm-code-generator-fllvm
-+    export CLANG="${buildTargetLlvmPackages.clang}/bin/${buildTargetLlvmPackages.clang.targetPrefix}clang"
-+  '' + ''
-+
-+    echo -n "${buildMK}" > mk/build.mk
-+
-+    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
-+  '' + lib.optionalString (stdenv.isLinux && hostPlatform.libc == "glibc") ''
-+    export LOCALE_ARCHIVE="${glibcLocales}/lib/locale/locale-archive"
-+  '' + lib.optionalString (!stdenv.isDarwin) ''
-+    export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export NIX_LDFLAGS+=" -no_dtrace_dof"
-+
-+    # GHC tries the host xattr /usr/bin/xattr by default which fails since it expects python to be 2.7
-+    export XATTR=${lib.getBin xattr}/bin/xattr
-+  '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
-+    sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
-+  '' + lib.optionalString targetPlatform.isMusl ''
-+      echo "patching llvm-targets for musl targets..."
-+      echo "Cloning these existing '*-linux-gnu*' targets:"
-+      grep linux-gnu llvm-targets | sed 's/^/  /'
-+      echo "(go go gadget sed)"
-+      sed -i 's,\(^.*linux-\)gnu\(.*\)$,\0\n\1musl\2,' llvm-targets
-+      echo "llvm-targets now contains these '*-linux-musl*' targets:"
-+      grep linux-musl llvm-targets | sed 's/^/  /'
-+
-+      echo "And now patching to preserve '-musleabi' as done with '-gnueabi'"
-+      # (aclocal.m4 is actual source, but patch configure as well since we don't re-gen)
-+      for x in configure aclocal.m4; do
-+        substituteInPlace $x \
-+          --replace '*-android*|*-gnueabi*)' \
-+                    '*-android*|*-gnueabi*|*-musleabi*)'
-+      done
-+  ''
-+  # HACK: allow bootstrapping with GHC 8.10 which works fine, as we don't have
-+  # binary 9.0 packaged. Bootstrapping with 9.2 is broken without hadrian.
-+  + ''
-+    substituteInPlace configure --replace \
-+      'MinBootGhcVersion="9.0"' \
-+      'MinBootGhcVersion="8.10"'
-+  '';
-+
-+  # TODO(@Ericson2314): Always pass "--target" and always prefix.
-+  configurePlatforms = [ "build" "host" ]
-+    ++ lib.optional (targetPlatform != hostPlatform) "target";
-+
-+  # `--with` flags for libraries needed for RTS linker
-+  configureFlags = [
-+    "--datadir=$doc/share/doc/ghc"
-+    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
-+  ] ++ lib.optionals (libffi != null) [
-+    "--with-system-libffi"
-+    "--with-ffi-includes=${targetPackages.libffi.dev}/include"
-+    "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
-+  ] ++ lib.optionals (targetPlatform == hostPlatform && !enableNativeBignum) [
-+    "--with-gmp-includes=${targetPackages.gmp.dev}/include"
-+    "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-+  ] ++ lib.optionals (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-+    "--with-iconv-includes=${libiconv}/include"
-+    "--with-iconv-libraries=${libiconv}/lib"
-+  ] ++ lib.optionals (targetPlatform != hostPlatform) [
-+    "--enable-bootstrap-with-devel-snapshot"
-+  ] ++ lib.optionals useLdGold [
-+    "CFLAGS=-fuse-ld=gold"
-+    "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
-+    "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
-+  ] ++ lib.optionals (disableLargeAddressSpace) [
-+    "--disable-large-address-space"
-+  ];
-+
-+  # Make sure we never relax`$PATH` and hooks support for compatibility.
-+  strictDeps = true;
-+
-+  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
-+  dontAddExtraLibs = true;
-+
-+  nativeBuildInputs = [
-+    perl autoconf automake m4 python3
-+    ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    autoSignDarwinBinariesHook
-+  ] ++ lib.optionals enableDocs [
-+    sphinx
-+  ];
-+
-+  # For building runtime libs
-+  depsBuildTarget = toolsForTarget;
-+
-+  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
-+
-+  depsTargetTarget = map lib.getDev (libDeps targetPlatform);
-+  depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
-+
-+  # required, because otherwise all symbols from HSffi.o are stripped, and
-+  # that in turn causes GHCi to abort
-+  stripDebugFlags = [ "-S" ] ++ lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
-+
-+  checkTarget = "test";
-+
-+  hardeningDisable =
-+    [ "format" ]
-+    # In nixpkgs, musl based builds currently enable `pie` hardening by default
-+    # (see `defaultHardeningFlags` in `make-derivation.nix`).
-+    # But GHC cannot currently produce outputs that are ready for `-pie` linking.
-+    # Thus, disable `pie` hardening, otherwise `recompile with -fPIE` errors appear.
-+    # See:
-+    # * https://github.com/NixOS/nixpkgs/issues/129247
-+    # * https://gitlab.haskell.org/ghc/ghc/-/issues/19580
-+    ++ lib.optional stdenv.targetPlatform.isMusl "pie";
-+
-+  # big-parallel allows us to build with more than 2 cores on
-+  # Hydra which already warrants a significant speedup
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  postInstall = ''
-+    # Install the bash completion file.
-+    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
-+  '';
-+
-+  passthru = {
-+    inherit bootPkgs targetPrefix;
-+
-+    inherit llvmPackages;
-+    inherit enableShared;
-+
-+    # This is used by the haskell builder to query
-+    # the presence of the haddock program.
-+    hasHaddock = enableHaddockProgram;
-+
-+    # Our Cabal compiler name
-+    haskellCompilerName = "ghc-${version}";
-+  };
-+
-+  meta = {
-+    homepage = "http://haskell.org/ghc";
-+    description = "The Glasgow Haskell Compiler";
-+    maintainers = with lib.maintainers; [
-+      guibou
-+    ] ++ lib.teams.haskell.members;
-+    timeout = 24 * 3600;
-+    inherit (ghc.meta) license platforms;
-+  };
-+
-+} // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
-+  dontStrip = true;
-+  dontPatchELF = true;
-+  noAuditTmpdir = true;
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b38853008757..caa84277b0e2 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -16,14 +16,14 @@ let
-     "native-bignum"
-     "ghc902"
-     "ghc924"
--    "ghc941"
-+    "ghc942"
-     "ghcHEAD"
-   ];
- 
-   nativeBignumIncludes = [
-     "ghc902"
-     "ghc924"
--    "ghc941"
-+    "ghc942"
-     "ghcHEAD"
-   ];
- 
-@@ -155,7 +155,7 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-       llvmPackages = pkgs.llvmPackages_12;
-     };
--    ghc941 = callPackage ../development/compilers/ghc/9.4.1.nix {
-+    ghc942 = callPackage ../development/compilers/ghc/9.4.2.nix {
-       bootPkgs =
-         # Building with 9.2 is broken due to
-         # https://gitlab.haskell.org/ghc/ghc/-/issues/21914
-@@ -291,9 +291,9 @@ in {
-       ghc = bh.compiler.ghc924;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.2.x.nix { };
-     };
--    ghc941 = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc941;
--      ghc = bh.compiler.ghc941;
-+    ghc942 = callPackage ../development/haskell-modules {
-+      buildHaskellPackages = bh.packages.ghc942;
-+      ghc = bh.compiler.ghc942;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.4.x.nix { };
-     };
-     ghcHEAD = callPackage ../development/haskell-modules {
