@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.combinePackages: refactor
-Date: Sat, 20 Aug 2022 20:48:21 +0000
-Message-ID: <187118.rc950739721@nixpkgs.nixlore.dev>
-In-Reply-To: <187118.rc949700178@nixpkgs.nixlore.dev>
-References: <187118@nixpkgs.nixlore.dev> <187118.rc949700178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 0.157.0 -> 0.157.1
+Date: Sat, 20 Aug 2022 21:26:35 +0000
+Message-ID: <187279.merged.1661030795@nixpkgs.nixlore.dev>
+In-Reply-To: <187279@nixpkgs.nixlore.dev>
+References: <187279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187118#discussion_r950739721
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187279
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-> @@ -3,18 +3,29 @@ packages:
->  let cli = builtins.head packages;
-
-Comment added @IvarWithoutBones
+Merged into master as 633a508ba4047697caeea9e7a1ee8b4e0cba947b.
