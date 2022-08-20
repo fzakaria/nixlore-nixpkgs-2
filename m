@@ -1,40 +1,38 @@
-From: "Yves Fischer" <yvesf+git@xapek.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] unpaper: fix cross compilation
-Date: Sat, 20 Aug 2022 20:49:59 +0000
-Message-ID: <187639.patch.282e5b48bd0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] argocd-autopilot: 0.4.5 -> 0.4.6
+Date: Sat, 20 Aug 2022 20:50:00 +0000
+Message-ID: <187639.patch.09dc941fd69f@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/282e5b48bd0dff98ba893db2bfcc9e09729fd9bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/09dc941fd69f645e39fc3ed7e6a6d909f184fcfa
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depend on xsltproc from build system architecture
 ---
- pkgs/tools/graphics/unpaper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/argocd-autopilot/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/unpaper/default.nix b/pkgs/tools/graphics/unpaper/default.nix
-index fdd8cb80e567..9b8542a86bba 100644
---- a/pkgs/tools/graphics/unpaper/default.nix
-+++ b/pkgs/tools/graphics/unpaper/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, ffmpeg_4, libxslt }:
-+{ lib, stdenv, fetchurl, buildPackages, pkg-config, ffmpeg_4 }:
+diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+index f3315db5928b..0335350ec890 100644
+--- a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
++++ b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "unpaper";
-@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0c5rbkxbmy9k8vxjh4cv0bgnqd3wqc99yzw215vkyjslvbsq8z13";
+ buildGoModule rec {
+   pname = "argocd-autopilot";
+-  version = "0.4.5";
++  version = "0.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj-labs";
+     repo = "argocd-autopilot";
+     rev = "v${version}";
+-    sha256 = "sha256-0UQpqQ0qvBuTGI6xG+y/f9JijA4CukdqvQbr0KFir1c=";
++    sha256 = "sha256-qlxs0dafmGbJdsBgFJGpaEkcKVyOoSeiQknqzJwUs8A=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ ffmpeg_4 libxslt ];
-+  nativeBuildInputs = [ pkg-config buildPackages.libxslt.bin ];
-+  buildInputs = [ ffmpeg_4 ];
- 
-   meta = with lib; {
-     homepage = "https://www.flameeyes.eu/projects/unpaper";
+   vendorSha256 = "sha256-ujDtfDL1VWe4XjTHD+pXMmMFp0AiuZcE+CKRkMsiv9Q=";
