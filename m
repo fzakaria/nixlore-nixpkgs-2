@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sphinx-argparse: Fix tests
-Date: Sat, 20 Aug 2022 23:27:07 +0000
-Message-ID: <187400.rc950757896@nixpkgs.nixlore.dev>
-In-Reply-To: <187400.patch.d58252c4fcca@nixpkgs.nixlore.dev>
-References: <187400@nixpkgs.nixlore.dev> <187400.patch.d58252c4fcca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.datasets: 2.3.2 -> 2.4.0
+Date: Sat, 20 Aug 2022 23:29:19 +0000
+Message-ID: <187510.r1079599617@nixpkgs.nixlore.dev>
+In-Reply-To: <187510@nixpkgs.nixlore.dev>
+References: <187510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187400#discussion_r950757896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187510#pullrequestreview-1079599617
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-argparse/default.nix b/pkgs/development/python-modules/sphinx-argparse/default.nix
-> @@ -14,19 +14,27 @@ buildPythonPackage rec {
-> [...]
->  
-> -  checkInputs = [
-> -    pytest
-> -  ];
-> -
-> -  checkPhase = "py.test";
-> +  postPatch = ''
-> +    # Fix tests for python-3.10 and add 3.10 to CI matrix
+Approved.
 
-```suggestion
-    # Fix tests for python-3.10 and add 3.10 to CI matrix
-```
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
