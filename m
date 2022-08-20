@@ -1,27 +1,15 @@
-From: "360ied" <360ied@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plzip: init at 1.10
-Date: Sat, 20 Aug 2022 15:24:55 +0000
-Message-ID: <187539.rc950707676@nixpkgs.nixlore.dev>
-In-Reply-To: <187539.rc950674407@nixpkgs.nixlore.dev>
-References: <187539@nixpkgs.nixlore.dev> <187539.rc950674407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 5.4 -> 5.5
+Date: Sat, 20 Aug 2022 15:38:32 +0000
+Message-ID: <187555.merged.1661009912@nixpkgs.nixlore.dev>
+In-Reply-To: <187555@nixpkgs.nixlore.dev>
+References: <187555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187539#discussion_r950707676
-X-GitHub-Login: 360ied
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187555
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/plzip/default.nix b/pkgs/tools/compression/plzip/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://savannah/lzip/plzip/plzip-${version}.tar.lz";
-> +    sha256 = "62f16a67be0dabf0da7fd1cb7889fe5bfae3140cea6cafa1c39e7e35a5b3c661";
-> +  };
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with lib; {
-
-i added myself to maintainers
+Merged into master as 190f831e7fc0be51917ec3aad868200462b786d6.
