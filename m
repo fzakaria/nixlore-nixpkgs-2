@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.envisage: 6.0.1 -> 6.1.0
-Date: Sat, 20 Aug 2022 19:29:03 +0000
-Message-ID: <186813.merged.1661023743@nixpkgs.nixlore.dev>
-In-Reply-To: <186813@nixpkgs.nixlore.dev>
-References: <186813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zonemaster-cli: init at 4.0.1
+Date: Sat, 20 Aug 2022 20:20:08 +0000
+Message-ID: <187052.rc950737380@nixpkgs.nixlore.dev>
+In-Reply-To: <187052.rc950011367@nixpkgs.nixlore.dev>
+References: <187052@nixpkgs.nixlore.dev> <187052.rc950011367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186813
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187052#discussion_r950737380
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f0e6ae5d7bd6b40ae78900f91ceb7b2f0164060.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -26049,6 +26091,90 @@ let
+> [...]
+> +      #   Failed test 'make distcheck gives empty output'
+> +      #   at t/manifest.t line 36.
+> +      #          got: 'No such file: t/Test-dnssec.t
+> +      # '
+> +      #     expected: ""
+> +      # Looks like you failed 1 test of 2.
+> +      rm -f t/manifest.t
+> +    '';
+
+Updated :D
