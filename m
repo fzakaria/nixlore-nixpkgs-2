@@ -1,27 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib: fix darwin build
-Date: Sat, 20 Aug 2022 00:20:19 +0000
-Message-ID: <184395.rc950620378@nixpkgs.nixlore.dev>
-In-Reply-To: <184395.rc950559631@nixpkgs.nixlore.dev>
-References: <184395@nixpkgs.nixlore.dev> <184395.rc950559631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lightdm-slick-greeter: init at 1.5.9
+Date: Sat, 20 Aug 2022 01:28:52 +0000
+Message-ID: <184409.merged.1660958932@nixpkgs.nixlore.dev>
+In-Reply-To: <184409@nixpkgs.nixlore.dev>
+References: <184409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184395#discussion_r950620378
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184409
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-> @@ -236,13 +246,25 @@ let
-> [...]
-> -        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
-> -        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/org_tensorflow/third_party/systemlibs/protobuf.BUILD
->          substituteInPlace ../output/external/org_tensorflow/tensorflow/compiler/xla/python/pprof_profile_builder.cc \
->            --replace "status.message()" "std::string{status.message()}"
-> +        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
-> +          --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
-> +        substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
-> +          --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
-
-https://github.com/NixOS/nixpkgs/pull/187536
+Merged into master as 29cb1c877c4b03ec4375d64aac019e5fc35c8c77.
