@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] jackett: 0.20.1768 -> 0.20.1850
-Date: Sat, 20 Aug 2022 20:49:52 +0000
-Message-ID: <187639.patch.2edd112f17bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] bazelisk: 1.13.1 -> 1.13.2
+Date: Sat, 20 Aug 2022 20:49:53 +0000
+Message-ID: <187639.patch.13fe025eed2c@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/2edd112f17bd85e0df14150f30d8c6475d3ff709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/13fe025eed2c52b3aaa2a1f1017385835d7ff478
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jackett/default.nix | 4 ++--
+ pkgs/development/tools/bazelisk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 330120bec0bd..3b907917a7d9 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
+index cd81cd23b3ee..b3566a6ad35e 100644
+--- a/pkgs/development/tools/bazelisk/default.nix
++++ b/pkgs/development/tools/bazelisk/default.nix
+@@ -2,13 +2,13 @@
  
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.20.1768";
-+  version = "0.20.1850";
+ buildGoModule rec {
+   pname = "bazelisk";
+-  version = "1.13.1";
++  version = "1.13.2";
  
    src = fetchFromGitHub {
-     owner = pname;
+     owner = "bazelbuild";
      repo = pname;
      rev = "v${version}";
--    sha256 = "fyaAz17PSyenf8fHl9M3cFrCgKNGJ/7arzDseh4twQw=";
-+    sha256 = "lELuwSC0TKsnU5zsUsA0ihBxsJv/IiAs9tf+Yi5aL8E=";
+-    sha256 = "sha256-4Xtopf+4WtD29eCyjbQfQjxVYZIDZ4JvB8UOXDn9rwg=";
++    sha256 = "sha256-/6px3S03HJ5W03phGzJTzZ0ROcfA9eKXP+xfBrix1DM=";
    };
  
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+   vendorSha256 = "sha256-JJdFecRjPVmpYjDmz+ZBDmyT3Vj41An3BXvI2JzisIg=";
