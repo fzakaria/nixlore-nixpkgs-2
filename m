@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-image: allow building UEFI images
-Date: Sat, 20 Aug 2022 19:33:30 +0000
-Message-ID: <182759.r1079573807@nixpkgs.nixlore.dev>
-In-Reply-To: <182759@nixpkgs.nixlore.dev>
-References: <182759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 2022-01-07 -> 2022-25-07, add README
+Date: Sat, 20 Aug 2022 21:44:03 +0000
+Message-ID: <182840.merged.1661031843@nixpkgs.nixlore.dev>
+In-Reply-To: <182840@nixpkgs.nixlore.dev>
+References: <182840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#pullrequestreview-1079573807
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182840
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as ede46e4f84e7bc73bbb58b36a601d137fd85a9b6.
