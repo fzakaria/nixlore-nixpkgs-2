@@ -1,15 +1,15 @@
-From: "fleimgruber" <fleimgruber@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jabref: File open dialog results in crash due to missing GSettings schema path
-Date: Sat, 20 Aug 2022 14:12:20 +0000
-Message-ID: <184857.c1221322046@nixpkgs.nixlore.dev>
-In-Reply-To: <184857@nixpkgs.nixlore.dev>
-References: <184857@nixpkgs.nixlore.dev>
+Subject: Re: systemd warns about `unmerged-usr` on NixOS
+Date: Sat, 20 Aug 2022 14:54:45 +0000
+Message-ID: <184826.c1221329277@nixpkgs.nixlore.dev>
+In-Reply-To: <184826@nixpkgs.nixlore.dev>
+References: <184826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184857#issuecomment-1221322046
-X-GitHub-Login: fleimgruber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184826#issuecomment-1221329277
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, yes, already saw it. Will open a manual backport PR.
+There are surely ways around that. I can think of building sh with musl instead of glibc or combining the libc and sh in a libc-with-sh derivation.
