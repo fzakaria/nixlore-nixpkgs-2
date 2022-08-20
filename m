@@ -1,47 +1,34 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jadx: 1.4.3 -> 1.4.4
-Date: Sat, 20 Aug 2022 16:36:27 +0000
-Message-ID: <187617.patch.9cd09490563e@nixpkgs.nixlore.dev>
-In-Reply-To: <187617@nixpkgs.nixlore.dev>
-References: <187617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] opengl: use requiredKernelConfig
+Date: Sat, 20 Aug 2022 16:49:21 +0000
+Message-ID: <187588.rc950716060@nixpkgs.nixlore.dev>
+In-Reply-To: <187588.patch.33a470b745f1@nixpkgs.nixlore.dev>
+References: <187588@nixpkgs.nixlore.dev> <187588.patch.33a470b745f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187617/commits/9cd09490563e59f675bc8eac43d97a9434b64888
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187588#discussion_r950716060
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jadx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
+> @@ -125,14 +125,10 @@ in
+> [...]
+> -      { assertion = cfg.driSupport32Bit -> (config.boot.kernelPackages.kernel.features.ia32Emulation or false);
+> -        message = "Option driSupport32Bit requires a kernel that supports 32bit emulation";
+> -      }
+> -    ];
+> +    system.requiredKernelConfig =
+> +      if cfg.driSupport32Bit
+> +      then map config.lib.kernelConfig.isYes [ "IA32_EMULATION" ]
+> +      else null;
 
-diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
-index 903dfa090f54..b5c9d869396e 100644
---- a/pkgs/tools/security/jadx/default.nix
-+++ b/pkgs/tools/security/jadx/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "jadx";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "skylot";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5Cx5rwXUNnVSbLjkpB6qeudRHI4RVzl6T4zo7Dg9geo=";
-+    hash = "sha256-ku82SHCJhrruJEiojH6Rp7FUWvM8KtvDivL8CE5C8gc=";
-   };
- 
-   deps = stdenv.mkDerivation {
-@@ -40,7 +40,7 @@ let
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-Q7eGZQJZObLyZlp8JyodA3gEAgfh7ub+BNQh/LEm2Nk=";
-+    outputHash = "sha256-nGejkCScX45VMT2nNArqG+fqOGvDwzeH9Xob4XMtdow=";
-   };
- in stdenv.mkDerivation {
-   inherit pname version src;
+Did you test this? The option accepts a list, `null` shouldn't work.
+Anyway, I suggest
+
+```suggestion
+    system.requiredKernelConfig =
+      lib.optional cfg.driSupport32Bit 
+      (config.lib.kernelConfig.isYes "IA32_EMULATION")
+```
