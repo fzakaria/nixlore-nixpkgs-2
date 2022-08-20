@@ -1,36 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.eve: 2.0 -> 2.0.1
-Date: Sat, 20 Aug 2022 20:50:12 +0000
-Message-ID: <187639.patch.1e4047ca0a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] oh-my-zsh: 2022-08-14 -> 2022-09-07
+Date: Sat, 20 Aug 2022 20:50:13 +0000
+Message-ID: <187639.patch.7d3e307cd363@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/1e4047ca0a5a5db75b834e4989d0b50d185fd40b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/7d3e307cd363341de610963c54ab1019e891d484
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eve/default.nix b/pkgs/development/python-modules/eve/default.nix
-index ca14185738cd..2478b07d9040 100644
---- a/pkgs/development/python-modules/eve/default.nix
-+++ b/pkgs/development/python-modules/eve/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 9e91dbdd371a..07b3632d24a0 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
  
- buildPythonPackage rec {
-   pname = "Eve";
--  version = "2.0";
-+  version = "2.0.1";
+ stdenv.mkDerivation rec {
+-  version = "2022-08-14";
++  version = "2022-09-07";
+   pname = "oh-my-zsh";
+-  rev = "3668ec2a82250020ca0c285ef8b277f1385a8085";
++  rev = "875a4553204679cc1e3023a7d0e0bf2cf7d60800";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-KVKUSPGGLXOusflL4OjzXdJDGi66q+895qvtaBrSFG8=";
-+    sha256 = "sha256-34dfYd1DSMAHSB0w6T8YPSQA3GUCgcNEFOD5sM+SapQ=";
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "nWnvjqjXVUr45wIJSsfvJ/tQGYtWR0nEnNUguycDe5s=";
++    sha256 = "iPW6u4LxXFNL1n9NzhoA9uGAZvykx+sDI0syYwUf4+k=";
    };
  
-   disabled = pythonOlder "3.7";
+   strictDeps = true;
