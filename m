@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: correctly concat single line configs
-Date: Sat, 20 Aug 2022 19:12:18 +0000
-Message-ID: <187189.merged.1661022738@nixpkgs.nixlore.dev>
-In-Reply-To: <187189@nixpkgs.nixlore.dev>
-References: <187189@nixpkgs.nixlore.dev>
+Subject: Re: Generated haskell packages include incorrect dependencies
+Date: Sat, 20 Aug 2022 19:22:08 +0000
+Message-ID: <187430.c1221391249@nixpkgs.nixlore.dev>
+In-Reply-To: <187430@nixpkgs.nixlore.dev>
+References: <187430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187189
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187430#issuecomment-1221391249
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c0484acd72b45dcfbf82dc0d26d232230ac172.
+I agree. I would love to help with working on this. (although I think I'd not want to do it on my own, lol)
