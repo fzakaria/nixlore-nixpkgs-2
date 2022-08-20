@@ -1,72 +1,45 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diswall: init at 0.2.0
-Date: Sat, 20 Aug 2022 12:40:46 +0000
-Message-ID: <187596.patch.2072485ad911@nixpkgs.nixlore.dev>
-In-Reply-To: <187596@nixpkgs.nixlore.dev>
-References: <187596@nixpkgs.nixlore.dev>
+Subject: GNU Screen + Sshd Artifacts
+Date: Sat, 20 Aug 2022 12:58:29 +0000
+Message-ID: <187597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187596/commits/2072485ad911cd6e71d63cfb49f02b862823f4e9
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/diswall/default.nix            | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/networking/diswall/default.nix
+### Describe the bug
+I don't know of a word to describe the issue/glitch occurring, so I am uploading a video to demonstrate. I will refer to these misplaced and left over screen characters as "artifacts". 
 
-diff --git a/pkgs/applications/networking/diswall/default.nix b/pkgs/applications/networking/diswall/default.nix
-new file mode 100644
-index 000000000000..6b3b7f284302
---- /dev/null
-+++ b/pkgs/applications/networking/diswall/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "diswall";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dis-works";
-+    repo = "diswall-rs";
-+    rev = "v${version}";
-+    sha256 = "sha256-zT8RRg+Ver7dYtJL9htrZ8nXoD0V7IvdIqHTKDmbZ7c=";
-+  };
-+
-+  cargoSha256 = "sha256-N+w1OiCy3scahFdYI49GpL301t1qNd/X4fdLMoQE/2s=";
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Distributed firewall";
-+    longDescription = ''
-+      Diswall (distributed firewall) - a client of distributed firewall
-+      working on many servers and using NATS for the transport level.
-+      Its purpose - blocking IPs with a blink of the eye on all servers
-+      in any infrastructure when some IP checks any of the closed ports
-+      of anyone of these servers. Therefore, diswall provides good
-+      protection of whole infrastructure (as anti-shodan) preventing
-+      intruder to get any system information.
-+    '';
-+    homepage = "https://www.diswall.stream";
-+    license = with licenses; [ gpl3 ];
-+    maintainers = with maintainers; [ izorkin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc6040119657..333c0a2125a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -678,6 +678,8 @@ with pkgs;
- 
-   dispad = callPackage ../tools/X11/dispad { };
- 
-+  diswall = callPackage ../applications/networking/diswall { };
-+
-   dupeguru = callPackage ../applications/misc/dupeguru { };
- 
-   dump1090 = callPackage ../applications/radio/dump1090 { };
+Artifacts are appearing on the screen when using the combination of GNU Screen+SSH (see video below).
+
+### Steps To Reproduce
+1. Boot the 22.05 iso
+2. Set a root password. `sudo passwd root`
+3. Login to the machine from another pc/device. `ssh root@machineip`
+4. Run: screen
+5. Set minimal shell prompt. `PS1="\w "`
+6. Clear the terminal: `reset`
+7. Enter gnu screen copy mode ctrl+a [
+8. Start selecting text on the screen: spacebar
+
+### Expected behavior
+When replicating these conditions with other distros, like Debian, these screen artifacts do not appear.
+https://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/current-live/amd64/iso-hybrid/debian-live-11.4.0-amd64-standard+nonfree.iso
+
+### Screenshots
+https://user-images.githubusercontent.com/1575546/185747929-ba4ec570-5ef2-42f9-b262-ef8777b6f348.mp4
+
+### Additional context
+I also tested this this issue against zsh and nushell, and it persists. So I eliminate bash as the source of issue.
+
+I also tested this issue against Termux, Connectbot, and Mate Terminal, and it persists. So I eliminate the terminal emulator as the source of the issue.
+
+I also tested this issue by using Tmux instead of GNU Screen, and did Not experience Artifacts. So we might eliminate Sshd as the source of the issue.
+
+My suspicion is that the issue appears to be with in the NixOS build of GNU Screen, and not Sshd.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187597
