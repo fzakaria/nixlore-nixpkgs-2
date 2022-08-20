@@ -1,33 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinx-external-toc: Mark as broken
-Date: Sat, 20 Aug 2022 23:22:11 +0000
-Message-ID: <187402.c1221424885@nixpkgs.nixlore.dev>
-In-Reply-To: <187402@nixpkgs.nixlore.dev>
-References: <187402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sphinx-book-theme: Mark as broken
+Date: Sat, 20 Aug 2022 23:22:27 +0000
+Message-ID: <187401.rc950755129@nixpkgs.nixlore.dev>
+In-Reply-To: <187401.patch.34b445ad3099@nixpkgs.nixlore.dev>
+References: <187401@nixpkgs.nixlore.dev> <187401.patch.34b445ad3099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187402#issuecomment-1221424885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187401#discussion_r950755129
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about
-```diff
-diff --git a/pkgs/development/python-modules/sphinx-external-toc/default.nix b/pkgs/development/python-modules/sphinx-external-toc/default.nix
-index 009e4ef9c841..bc0ecff5603f 100644
---- a/pkgs/development/python-modules/sphinx-external-toc/default.nix
-+++ b/pkgs/development/python-modules/sphinx-external-toc/default.nix
-@@ -22,6 +22,11 @@
-     sha256 = "73198636ada4b4f72f69c7bab09f0e4ce84978056dc5afa9ee51d287bec0a8ef";
-   };
+> diff --git a/pkgs/development/python-modules/sphinx-book-theme/default.nix b/pkgs/development/python-modules/sphinx-book-theme/default.nix
+> @@ -23,6 +23,9 @@ buildPythonPackage rec {
+>      sha256 = "9685959dbbb492af005165ef1b9229fdd5d5431580ac181578beae3b4d012d91";
+>    };
+>  
+> +  postPatch = ''
+> +  '';
+> +
 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "sphinx>=3,<5" "sphinx>=3"
-+  '';
-+
-   nativeBuildInputs = [ flit-core ];
-
-   propagatedBuildInputs = [
-```
+What is this?
