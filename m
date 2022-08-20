@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml_extlib: 1.7.8 -> 1.7.9
-Date: Sat, 20 Aug 2022 23:04:40 +0000
-Message-ID: <187654.patch.0709aadb061b@nixpkgs.nixlore.dev>
-In-Reply-To: <187654@nixpkgs.nixlore.dev>
-References: <187654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: init at 0.72.1
+Date: Sat, 20 Aug 2022 23:07:27 +0000
+Message-ID: <187614.rc950752225@nixpkgs.nixlore.dev>
+In-Reply-To: <187614.patch.87f8b1d685fe@nixpkgs.nixlore.dev>
+References: <187614@nixpkgs.nixlore.dev> <187614.patch.87f8b1d685fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187654/commits/0709aadb061b82839b6773b4547028b86e97b59a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187614#discussion_r950752225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/extlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/asn/default.nix b/pkgs/applications/networking/asn/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +, grepcidr
+> +, nmap
+> +, aha
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "0.72.1";
+> +  pname = "asn";
 
-diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
-index 7baee7a6032a..9b695b6e4008 100644
---- a/pkgs/development/ocaml-modules/extlib/default.nix
-+++ b/pkgs/development/ocaml-modules/extlib/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-extlib";
--  version = "1.7.8";
-+  version = "1.7.9";
- 
-   src = fetchurl {
-     url = "https://ygrek.org/p/release/ocaml-extlib/extlib-${version}.tar.gz";
--    sha256 = "0npq4hq3zym8nmlyji7l5cqk6drx2rkcx73d60rxqh5g8dla8p4k";
-+    sha256 = "sha256-WN5N3gFt6wC08zlWq5aXKC9OYHxkUuPTj44RZAX/zcs=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib cppo ];
+```suggestion
+  pname = "asn";
+  version = "0.72.1";
+```
