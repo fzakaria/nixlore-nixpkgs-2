@@ -1,34 +1,61 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] opengl: use requiredKernelConfig
-Date: Sat, 20 Aug 2022 16:49:21 +0000
-Message-ID: <187588.rc950716060@nixpkgs.nixlore.dev>
-In-Reply-To: <187588.patch.33a470b745f1@nixpkgs.nixlore.dev>
-References: <187588@nixpkgs.nixlore.dev> <187588.patch.33a470b745f1@nixpkgs.nixlore.dev>
+Subject: buildRustCrate does not support propagated inputs
+Date: Sat, 20 Aug 2022 16:56:02 +0000
+Message-ID: <187618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187588#discussion_r950716060
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187618
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
-> @@ -125,14 +125,10 @@ in
-> [...]
-> -      { assertion = cfg.driSupport32Bit -> (config.boot.kernelPackages.kernel.features.ia32Emulation or false);
-> -        message = "Option driSupport32Bit requires a kernel that supports 32bit emulation";
-> -      }
-> -    ];
-> +    system.requiredKernelConfig =
-> +      if cfg.driSupport32Bit
-> +      then map config.lib.kernelConfig.isYes [ "IA32_EMULATION" ]
-> +      else null;
+### Describe the bug
+adding propagatedBuildInputs or propagatedNativeBuildInputs in crateOverrides does not have any effect
 
-Did you test this? The option accepts a list, `null` shouldn't work.
-Anyway, I suggest
+end goal: add `rustPlatform.bindgenHook` to propagatedBuildInputs of the bindgen crate, so that everything that use bingen magically works with crate2nix
 
-```suggestion
-    system.requiredKernelConfig =
-      lib.optional cfg.driSupport32Bit 
-      (config.lib.kernelConfig.isYes "IA32_EMULATION")
+### Steps To Reproduce
+Steps to reproduce the behavior:
+in the repository of [nix-du](https://github.com/symphorien/nix-du) (which uses crate2nix and can be built with `nix-build .`, and has bindgen as build dependency) try to apply this patch:
+```diff
+diff --git a/nix-du.nix b/nix-du.nix
+index cfad958..9da4ed7 100644
+--- a/nix-du.nix
++++ b/nix-du.nix
+@@ -3,6 +3,11 @@ let
+   cargo = import ./Cargo.nix {
+     inherit pkgs;
+     defaultCrateOverrides = defaultCrateOverrides // {
++      bindgen = attrs: {
++        propagatedBuildInputs = [
++          rustPlatform.bindgenHook
++        ];
++      };
+       nix-du = attrs: {
+         buildInputs = [
+           boost
+@@ -11,7 +16,6 @@ let
+         ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+         nativeBuildInputs = [
+           pkg-config
+-          rustPlatform.bindgenHook
+         ] ++ lib.optional stdenv.isDarwin xcbuild;
+       };
+     };
 ```
+and suddenly it does not build anymore because bindgenHook did not have any effect.
+
+
+### Expected behavior
+propagatedBuildInputs of a crate are added to the buildInputs of dependent crates. same for propagatedNativeBuildInputs. It should also respect cross (ie propagatedBuildInputs of something in nativeBuildInputs goes in nativeBuildInputs, not buildInputs).
+
+### Additional context
+it's not really a bug, just not implemented, and I had a look at the code and it does not look easy
+
+### Notify maintainers
+according to the history of the corresponding files
+@zowoq @happysalada @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187618
