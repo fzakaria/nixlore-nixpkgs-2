@@ -1,48 +1,66 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocaml-vdom: init at 0.2
-Date: Sat, 20 Aug 2022 17:45:16 +0000
-Message-ID: <187622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocaml-vdom: init at 0.2
+Date: Sat, 20 Aug 2022 17:45:17 +0000
+Message-ID: <187622.patch.12d39d0a7b72@nixpkgs.nixlore.dev>
+In-Reply-To: <187622@nixpkgs.nixlore.dev>
+References: <187622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187622/commits/12d39d0a7b72e238252803617dcb37c0c4a217bf
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Elm architecture and (V)DOM for OCaml
-
-This package contains:
-
-- OCaml bindings to DOM and other client-side Javascript APIs (using [gen_js_api](https://github.com/LexiFi/gen_js_api)).
-- An implementation of the [Elm architecture](https://guide.elm-lang.org/architecture/), where the UI is specified as a functional "view" on the current state.
-
-https://github.com/LexiFi/ocaml-vdom
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187622
-base-commit: 217325001122b7e9eacc351a3f16d8dfe60012b7
+ .../ocaml-modules/ocaml-vdom/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-vdom/default.nix b/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+new file mode 100644
+index 000000000000..ef54c570b9d2
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchurl, buildDunePackage, js_of_ocaml-compiler , gen_js_api }:
++
++buildDunePackage rec {
++  pname = "ocaml-vdom";
++  version = "0.2";
++  minimumOCamlVersion = "4.08";
++  duneVersion = "3";
++
++  src = fetchurl {
++    url = "https://github.com/LexiFi/ocaml-vdom/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "sha256-FVR0WubW9VJBGVtVaXdJ+O/ghq0w5+BuItFWXkuVYL8=";
++  };
++
++  buildInputs = [
++    js_of_ocaml-compiler
++    gen_js_api
++  ];
++
++  meta = {
++    homepage = "https://github.com/LexiFi/ocaml-vdom";
++    description = "Elm architecture and (V)DOM for OCaml";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jayesh-bhoot ];
++  };
++}
++
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 481a871a916a..9b58f765cc18 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1013,6 +1013,8 @@ let
+ 
+     ocaml-syntax-shims = callPackage ../development/ocaml-modules/ocaml-syntax-shims { };
+ 
++    ocaml-vdom = callPackage ../development/ocaml-modules/ocaml-vdom { };
++
+     syslog = callPackage ../development/ocaml-modules/syslog { };
+ 
+     syslog-message = callPackage ../development/ocaml-modules/syslog-message { };
