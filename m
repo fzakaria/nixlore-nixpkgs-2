@@ -1,41 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python310Packages.pure-cdb: 3.1.1 -> 4.0.0
-Date: Sat, 20 Aug 2022 20:50:28 +0000
-Message-ID: <187639.patch.09c5b6855967@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python310Packages.pyomo: 6.4.1 -> 6.4.2
+Date: Sat, 20 Aug 2022 20:50:29 +0000
+Message-ID: <187639.patch.b87e3d5993f9@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/09c5b68559679974c5ec3d89de519aca1c009688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b87e3d5993f966d97282aa48e383c554658ffa8a
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pure-cdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyomo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pure-cdb/default.nix b/pkgs/development/python-modules/pure-cdb/default.nix
-index 29905d72cf27..2683499dce2c 100644
---- a/pkgs/development/python-modules/pure-cdb/default.nix
-+++ b/pkgs/development/python-modules/pure-cdb/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
+index 3a9a80d57812..23283ab2f5a8 100644
+--- a/pkgs/development/python-modules/pyomo/default.nix
++++ b/pkgs/development/python-modules/pyomo/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pure-cdb";
--  version = "3.1.1";
-+  version = "4.0.0";
-   disabled = pythonOlder "3.4";
+   pname = "pyomo";
+-  version = "6.4.1";
++  version = "6.4.2";
+   format = "setuptools";
  
-   # Archive on pypi has no tests.
-   src = fetchFromGitHub {
-     owner = "bbayles";
-     repo = "python-pure-cdb";
--    rev = "v${version}";
--    hash = "sha256-/FAe4NkY5unt83BOnJ3QqBJFQCPdQnbMVl1fSZ511Fc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-7zxQO+oTZJhXfM2yijGXchLixiQRuFTOSESVlEc+T0s=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     repo = "pyomo";
+     owner = "pyomo";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-LwlUib/CeVCCmgpTHtYHcFyxk9Esx1zhZ3yGHeGpugY=";
++    hash = "sha256-YTcK5UCE6AuGk3iyhLOeqdl0rb8ccOhBRJEew40Rris=";
    };
  
-   checkInputs = [ flake8 ];
+   propagatedBuildInputs = [
