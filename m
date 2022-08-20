@@ -1,23 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.arc4: 0.2.0 -> 0.3.0
-Date: Sat, 20 Aug 2022 13:59:05 +0000
-Message-ID: <187601.c1221319961@nixpkgs.nixlore.dev>
-In-Reply-To: <187601@nixpkgs.nixlore.dev>
-References: <187601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pythia: add fixDarwinDylibNames
+Date: Sat, 20 Aug 2022 14:03:17 +0000
+Message-ID: <187603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187601#issuecomment-1221319961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187603
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #187356.
 
-  5 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- crackmapexec
-- python310Packages.aardwolf
-- python310Packages.arc4
-- python39Packages.aardwolf
-- python39Packages.arc4
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187603
+base-commit: 739a96f2461b5cd97d187e34d4d62cd8f577632d
