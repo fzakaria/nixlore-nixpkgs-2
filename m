@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pencil: crash startup sway/wayland
-Date: Sat, 20 Aug 2022 11:30:01 +0000
-Message-ID: <187298.c1221297690@nixpkgs.nixlore.dev>
-In-Reply-To: <187298@nixpkgs.nixlore.dev>
-References: <187298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.nbconvert: use mistune 2.x
+Date: Sat, 20 Aug 2022 11:30:26 +0000
+Message-ID: <187550.c1221297741@nixpkgs.nixlore.dev>
+In-Reply-To: <187550@nixpkgs.nixlore.dev>
+References: <187550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187298#issuecomment-1221297690
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187550#issuecomment-1221297741
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure. I don't know the consequences of that option.
+> > No, we cannot use multiple versions of a package in the package set.
+> 
+> Fact is that we already do so in the case of mistune since @SuperSandro2000 merged #117917.
 
-I searched a bit and it seems like a common issue in electron apps using newer glibc.
+Then that's an error. It does not make it an excuse to make the same mistake elsewhere.
