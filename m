@@ -1,43 +1,40 @@
-From: "Shane Sveller" <shane@sveller.dev>
+From: "Yves Fischer" <yvesf+git@xapek.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] nushell: 0.66.2 -> 0.67.0
-Date: Sat, 20 Aug 2022 20:49:58 +0000
-Message-ID: <187639.patch.54579d6c0b57@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] unpaper: fix cross compilation
+Date: Sat, 20 Aug 2022 20:49:59 +0000
+Message-ID: <187639.patch.282e5b48bd0d@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/54579d6c0b579ccfa2478457bd6498945519c04c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/282e5b48bd0dff98ba893db2bfcc9e09729fd9bb
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.nushell.sh/blog/2022-08-16-nushell-0_67.html
+depend on xsltproc from build system architecture
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
+ pkgs/tools/graphics/unpaper/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index f6de5f052830..0a4070d50db4 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -24,16 +24,16 @@
+diff --git a/pkgs/tools/graphics/unpaper/default.nix b/pkgs/tools/graphics/unpaper/default.nix
+index fdd8cb80e567..9b8542a86bba 100644
+--- a/pkgs/tools/graphics/unpaper/default.nix
++++ b/pkgs/tools/graphics/unpaper/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, ffmpeg_4, libxslt }:
++{ lib, stdenv, fetchurl, buildPackages, pkg-config, ffmpeg_4 }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.66.2";
-+  version = "0.67.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-PaPj2hbObY4wXubN3Mvr0TlpI13Zgkey90qAgpB0qOo=";
-+    sha256 = "sha256-O5uM27DvcpwlZStFFLYRDRtFXzAzUdG7v0phK9LJsSo=";
+ stdenv.mkDerivation rec {
+   pname = "unpaper";
+@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0c5rbkxbmy9k8vxjh4cv0bgnqd3wqc99yzw215vkyjslvbsq8z13";
    };
  
--  cargoSha256 = "sha256-KRkPVemgK7RDWJi4TqHNqZLwpwUkx+K15u52Do+pqik=";
-+  cargoSha256 = "sha256-eGUI+/Vmqv+BCIQCGoF4Egf3oNyonM3tpt1R3EjIocQ=";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ ffmpeg_4 libxslt ];
++  nativeBuildInputs = [ pkg-config buildPackages.libxslt.bin ];
++  buildInputs = [ ffmpeg_4 ];
  
-   # enable pkg-config feature of zstd
-   cargoPatches = [ ./zstd-pkg-config.patch ];
+   meta = with lib; {
+     homepage = "https://www.flameeyes.eu/projects/unpaper";
