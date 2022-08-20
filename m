@@ -1,31 +1,43 @@
-From: "marius david" <marius@mariusdavid.fr>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: show output of build.rs on failure
-Date: Sat, 20 Aug 2022 08:31:59 +0000
-Message-ID: <187563.patch.5662bc0f4a10@nixpkgs.nixlore.dev>
-In-Reply-To: <187563@nixpkgs.nixlore.dev>
-References: <187563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix(slick): disable slick greeter by default
+Date: Sat, 20 Aug 2022 08:32:44 +0000
+Message-ID: <187564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187563/commits/5662bc0f4a10ed2e3966878918da6a1c503d5945
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187564
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/build-rust-crate/configure-crate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-index 5129777c9d51..65d41062def1 100644
---- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-@@ -180,7 +180,7 @@ in ''
-          export CARGO_FEATURE_$feature=1
-        done
- 
--       target/build/${crateName}/build_script_build > target/build/${crateName}.opt
-+       target/build/${crateName}/build_script_build > target/build/${crateName}.opt || (cat target/build/${crateName}.opt && exit 1)
-      )
- 
-      set +e
+We're disabling `slick` greeter by default.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@bobby285271 @water-sucks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187564
+base-commit: 1319727ba189afe8fc66e23afaf780d52b38a543
