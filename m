@@ -1,46 +1,71 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] streamlit: add patch for CVE-2022-35918
-Date: Sat, 20 Aug 2022 01:23:14 +0000
-Message-ID: <187537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlit: add patch for CVE-2022-35918
+Date: Sat, 20 Aug 2022 01:23:15 +0000
+Message-ID: <187537.patch.8b839e576096@nixpkgs.nixlore.dev>
+In-Reply-To: <187537@nixpkgs.nixlore.dev>
+References: <187537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187537/commits/8b839e5760968a40945a90697e8b0480301c4aef
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2022-35918
-
-See  #185326 for unstable.
-
-An unconventional `patchPhase` needed here, because patching a `format="wheel"` package isn't something we normally have to do. Wrapping the regular `patchPhase` seems to work surprisingly well.
-
-Patch comes with tests covering the issue which I temporarily got working (and passing!) for my own testing, but in too ugly a way to push. If you want to try them yourself I'll point you at my branch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187537
-base-commit: 00e376e3f3c22d991052dfeaf154c42b09deeb29
+ .../machine-learning/streamlit/default.nix    | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
+index f439b113d1ab..b2fedfac17a8 100755
+--- a/pkgs/applications/science/machine-learning/streamlit/default.nix
++++ b/pkgs/applications/science/machine-learning/streamlit/default.nix
+@@ -3,6 +3,10 @@
+   lib,
+   buildPythonApplication,
+   fetchPypi,
++  fetchpatch,
++
++  unzip,
++  zip,
+ 
+   # Build inputs
+   altair,
+@@ -49,6 +53,37 @@ in buildPythonApplication rec {
+     sha256 = "1dzb68a8n8wvjppcmqdaqnh925b2dg6rywv51ac9q09zjxb6z11n";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2022-35918.patch";
++      url = "https://github.com/streamlit/streamlit/commit/80d9979d5f4a00217743d607078a1d867fad8acf.patch";
++      sha256 = "sha256-AyVF/VUKUEKz0RF9CzW2eco0lY0xVd3hPc88D7VZ5Xw=";
++      stripLen = 1;
++      # tests not included in wheel
++      excludes = [ "tests/streamlit/components_test.py" ];
++    })
++  ];
++  # extract wheel, run normal patch phase, repack wheel.
++  # effectively a "wheelPatchPhase". not a normal thing
++  # to do but needs must.
++  patchPhase = ''
++    wheelFile="$(realpath -s dist/*.whl)"
++    pushd "$(mktemp -d)"
++
++    unzip -q "$wheelFile"
++
++    patchPhase
++
++    newZip="$(mktemp -d)"/new.zip
++    zip -rq "$newZip" *
++    rm -rf "$wheelFile"
++    cp "$newZip" "$wheelFile"
++
++    popd
++  '';
++
++  nativeBuildInputs = [ unzip zip ];
++
+   propagatedBuildInputs = [
+     altair
+     astor
