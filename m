@@ -1,69 +1,41 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lightdm-slick-greeter breaks my nixosConfiguration
-Date: Sat, 20 Aug 2022 08:21:26 +0000
-Message-ID: <187561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupg: Fix regression when using YubiKey devices
+Date: Sat, 20 Aug 2022 08:31:03 +0000
+Message-ID: <187562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187561
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187562
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-```bash
-$ nix flake update ~/code/repos/mine/JohnOS && sudo nixos-rebuild switch --flake ~/code/repos/mine/JohnOS#framework-laptop
-warning: Git tree '/home/john/code/repos/mine/JohnOS' is dirty
-warning: updating lock file '/home/john/code/repos/mine/JohnOS/flake.lock':
-• Updated input 'nixpkgs':
-    'github:nixos/nixpkgs/99294df80861eddc88d4de246846aebbc444b11e' (2022-08-20)
-  → 'github:nixos/nixpkgs/29cb1c877c4b03ec4375d64aac019e5fc35c8c77' (2022-08-20)
-warning: Git tree '/home/john/code/repos/mine/JohnOS' is dirty
-warning: Git tree '/home/john/code/repos/mine/JohnOS' is dirty
-building the system configuration...
-warning: Git tree '/home/john/code/repos/mine/JohnOS' is dirty
-error: The option `services.xserver.displayManager.lightdm.greeter.package' is defined multiple times.
+as smart cards. See https://dev.gnupg.org/T6070 for details.
 
-       Definition values:
-       - In `/nix/store/wsfkx2nl2b27inghbyyq951h09q02kcg-source/nixos/modules/services/x11/display-managers/lightdm-greeters/slick.nix': <derivation /nix/store/a7179idhq1xk792cylhqld99658h99a4-lightdm-slick-greeter-xgreeters.drv>
-       - In `/nix/store/wsfkx2nl2b27inghbyyq951h09q02kcg-source/nixos/modules/services/x11/display-managers/lightdm-greeters/enso-os.nix': <derivation /nix/store/6vdhvx8yk7lwwzgm282vhz8xw38n95y7-enso-os-greeter-xgreeters.drv>
-(use '--show-trace' to show detailed location information)
-```
-### Additional context
+###### Description of changes
 
-It seems this was introduced by @bobby285271 and @water-sucks  in 29cb1c877c4b03ec4375d64aac019e5fc35c8c77 in adding `lightdm-slick-greeter`. Building from that commit's [immediate parent on `master `](https://github.com/NixOS/nixpkgs/commit/99294df80861eddc88d4de246846aebbc444b11e) succeeds.
+###### Things done
 
-### Notify maintainers
-
-@water-sucks
-
-### configuration.nix details
-```nix
-  # Configure keymap in X11
-  services.xserver = {
-    enable = true;
-    exportConfiguration = true; # https://github.com/NixOS/nixpkgs/issues/19629#issuecomment-368051434
-    displayManager = {
-      # https://www.reddit.com/r/unixporn/comments/a7rg63/oc_a_tiny_riceable_lightdm_greeter/eckzt15?utm_source=share&utm_medium=web2x&context=3
-      defaultSession = "default"; # TODO: figure out a way to use another string besides default
-      lightdm.greeters.enso.enable = true;
-      lightdm.extraConfig = ''
-        logind-check-graphical = true
-      '';
-    };
-
-    desktopManager.session = [
-      {
-        manage = "window";
-        name = "default";
-        start = ''
-          ${pkgs.runtimeShell} $HOME/.hm-xsession &
-          waitPID=$!
-        '';
-      }
-    ];
-  };
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/187561
+GitHub: https://github.com/NixOS/nixpkgs/pull/187562
+base-commit: 4cff5cf6ba205266c8df075c0f75e9635db389d6
