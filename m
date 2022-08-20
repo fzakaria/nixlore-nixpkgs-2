@@ -1,43 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] gdu: 5.15.0 -> 5.16.0
-Date: Sat, 20 Aug 2022 20:49:31 +0000
-Message-ID: <187639.patch.b6e4117cb1cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] cfripper: 1.12.0 -> 1.13.0
+Date: Sat, 20 Aug 2022 20:49:32 +0000
+Message-ID: <187639.patch.a6a03f0505da@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b6e4117cb1cd6c7f655143cada0e5b6c3bb35422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/a6a03f0505daf32dcac6d46c8b2430b4ee4ffa41
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dundee/gdu/releases/tag/v5.16.0
 ---
- pkgs/tools/system/gdu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cfripper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index cbc8c759c707..e7b7121270a2 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/security/cfripper/default.nix b/pkgs/tools/security/cfripper/default.nix
+index 7646e1e8999f..fc943d4b9cfd 100644
+--- a/pkgs/tools/security/cfripper/default.nix
++++ b/pkgs/tools/security/cfripper/default.nix
+@@ -5,13 +5,13 @@
  
- buildGoModule rec {
-   pname = "gdu";
--  version = "5.15.0";
-+  version = "5.16.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cfripper";
+-  version = "1.12.0";
++  version = "1.13.0";
  
    src = fetchFromGitHub {
-     owner = "dundee";
+     owner = "Skyscanner";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-XfBmxAuhGt5SYl4D8pf+FnB3R5Hg/G72r4pYgIrL2mg=";
-+    sha256 = "sha256-e2fZJ1HRoi2uMyCWgjPIXs6Q6neg8XEqtC8YcUev+60=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-qrZlCxNLO+q5n/FS/5b51QZVg4ZDwrgWpcKVp/JLTws=";
++    hash = "sha256-SJY3Js0nxKCVRKwU240KSLuaUy4+LlC8cwDeyxl6D2U=";
    };
  
--  vendorSha256 = "sha256-w+nOoEtEtRjXakrVV3aLj+clhyqgL5cJ6iu689cJeKs=";
-+  vendorSha256 = "sha256-42hXOF/jeOc7WXqq6nBgYv5Qjypszxp9IboxchKQbN8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   propagatedBuildInputs = with python3.pkgs; [
