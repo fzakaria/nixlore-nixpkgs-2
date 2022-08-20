@@ -1,29 +1,25 @@
-From: "cmoog" <cmoog@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: fix package layout and script patches
-Date: Sat, 20 Aug 2022 19:53:09 +0000
-Message-ID: <186325.rc950734646@nixpkgs.nixlore.dev>
-In-Reply-To: <186325.rc945643224@nixpkgs.nixlore.dev>
-References: <186325@nixpkgs.nixlore.dev> <186325.rc945643224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: patch out Exec's absolute path in .desktop file
+Date: Sat, 20 Aug 2022 20:23:33 +0000
+Message-ID: <186130.c1221402320@nixpkgs.nixlore.dev>
+In-Reply-To: <186130@nixpkgs.nixlore.dev>
+References: <186130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186325#discussion_r950734646
-X-GitHub-Login: cmoog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186130#issuecomment-1221402320
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-> @@ -224,21 +224,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sed -i '2 i cd $RUNNER_ROOT' $out/lib/env.sh
-> +    sed -i '2 i cd '$out/ $out/lib/config.sh
-> +
-> +    # Set default value for RUNNER_ROOT
-> +    sed -i '2 i export RUNNER_ROOT="$\{RUNNER_ROOT:-$HOME/.github-runner}"' $out/lib/config.sh
-> +    sed -i '3 i mkdir -p $RUNNER_ROOT' $out/lib/config.sh
-> +    sed -i '2 i export RUNNER_ROOT="$\{RUNNER_ROOT:-$HOME/.github-runner}"' $out/lib/run.sh
-> +
+Adding the following fixes the icons for me:
+```
+            for size in 48 64 128 256 512; do
+              mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps/
+              convert $out/share/icons/hicolor/0x0/apps/tidal-hifi.png \
+                -resize ''${size}x''${size} \
+                $out/share/icons/hicolor/''${size}x''${size}/apps/tidal-hifi.png
+            done 
+```
 
-Thanks for the pointers. I've refactored the change to use those helper functions. Looks much cleaner now.
-
-Given some quirks with bash quote escaping, I wasn't able to use `--set-default`, but `--run` did the trick.
+Thoughts? Adds imagemagick as a dep.
