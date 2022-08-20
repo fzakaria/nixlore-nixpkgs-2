@@ -1,129 +1,141 @@
 From: "LoveIsGrief" <loveisgrief@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] x11: Source startup files for various shells
-Date: Sat, 20 Aug 2022 17:24:11 +0000
-Message-ID: <187620.patch.a85dfbaaf116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sddm: Shell profile file tests in graphical session
+Date: Sat, 20 Aug 2022 17:24:12 +0000
+Message-ID: <187620.patch.f7a252eaf0ce@nixpkgs.nixlore.dev>
 In-Reply-To: <187620@nixpkgs.nixlore.dev>
 References: <187620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187620/commits/a85dfbaaf116f474e9d35ff49079b0a7926e9af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187620/commits/f7a252eaf0cec5cc70897272ce3786ed5647f435
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reusing https://github.com/sddm/sddm/blob/v0.19.0/data/scripts/Xsession#L8-L51 xsession-wrapper is made a little more shell inclusive.
-It now assumes that sh is present (which should always be the case) and sources the documented startup files for each shell.
+Generate tests for shell dot profile files that are supposed
+ to be loaded when a graphical session starts.
 
-Additionally, the test style was changed from `test -....` to `[ -... ]` to fit with the code from SDDM.
-
-Related to #187191
+At the moment only SDDM in conjunction with bash profile files
+ are supported. More work is needed in order to generated tests
+ for each display manager and every shell supported by
+ xsession-wrapper
 ---
- .../services/x11/display-managers/default.nix | 76 +++++++++++++++----
- 1 file changed, 60 insertions(+), 16 deletions(-)
+ nixos/lib/testing-python.nix |  1 +
+ nixos/tests/sddm.nix         | 94 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 94 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 03bf5d1cd2da..5537fe4578cd 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -30,22 +30,66 @@ let
-   # file provided by services.xserver.displayManager.sessionData.wrapper
-   xsessionWrapper = pkgs.writeScript "xsession-wrapper"
-     ''
--      #! ${pkgs.bash}/bin/bash
--
--      # Shared environment setup for graphical sessions.
--
--      . /etc/profile
--      if test -f ~/.profile; then
--          source ~/.profile
--      fi
-+      #!/bin/sh
-+      # Parts of this file are extracted from:
-+      #   - kde-workspace (kdm/kfrontend/genkdmconf.c)
-+      #     Copyright (C) 2001-2005 Oswald Buddenhagen <ossi@kde.org>
-+      #   - sddm (data/scripts/Xsession)
-+      #     Copyright (C) 2016 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 4bb1689ffd78..4d99b69a2206 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -184,6 +184,7 @@ rec {
+           then builtins.unsafeGetAttrPos "description" meta
+           else builtins.unsafeGetAttrPos "testScript" t)
+     , extraPythonPackages ? (_ : [])
++    , ...
+     } @ t:
+     let
+       mkNodes = qemu_pkg:
+diff --git a/nixos/tests/sddm.nix b/nixos/tests/sddm.nix
+index c76a9683e66d..ada081147e50 100644
+--- a/nixos/tests/sddm.nix
++++ b/nixos/tests/sddm.nix
+@@ -65,5 +65,97 @@ let
+       '';
+     };
+   };
 +
-+      # Here we source the different dot files of each shell
-+      # We try to have the same environment in the TTY and graphical session
-+      # Note that the respective logout scripts are not sourced.
-+      case $SHELL in
-+        */bash)
-+          [ -z "$BASH" ] && exec $SHELL $0 "$@"
-+          set +o posix
-+          [ -f /etc/profile ] && . /etc/profile
-+          if [ -f $HOME/.bash_profile ]; then
-+            . $HOME/.bash_profile
-+          elif [ -f $HOME/.bash_login ]; then
-+            . $HOME/.bash_login
-+          elif [ -f $HOME/.profile ]; then
-+            . $HOME/.profile
-+          fi
-+          ;;
-+      */zsh)
-+          [ -z "$ZSH_NAME" ] && exec $SHELL $0 "$@"
-+          [ -d /etc/zsh ] && zdir=/etc/zsh || zdir=/etc
-+          zhome=${ZDOTDIR:-$HOME}
-+          # zshenv is always sourced automatically.
-+          [ -f $zdir/zprofile ] && . $zdir/zprofile
-+          [ -f $zhome/.zprofile ] && . $zhome/.zprofile
-+          [ -f $zdir/zlogin ] && . $zdir/zlogin
-+          [ -f $zhome/.zlogin ] && . $zhome/.zlogin
-+          emulate -R sh
-+          ;;
-+        */csh|*/tcsh)
-+          # [t]cshrc is always sourced automatically.
-+          # Note that sourcing csh.login after .cshrc is non-standard.
-+          xsess_tmp=$(mktemp /tmp/xsess-env-XXXXXX)
-+          $SHELL -c "if (-f /etc/csh.login) source /etc/csh.login; if (-f ~/.login) source ~/.login; /bin/sh -c 'export -p' >! $xsess_tmp"
-+          . $xsess_tmp
-+          rm -f $xsess_tmp
-+          ;;
-+        */fish)
-+          xsess_tmp=$(mktemp /tmp/xsess-env-XXXXXX)
-+          $SHELL --login -c "/bin/sh -c 'export -p' > $xsess_tmp"
-+          . $xsess_tmp
-+          rm -f $xsess_tmp
-+          ;;
-+        *) # Plain sh, ksh, and anything we do not know.
-+          [ -f /etc/profile ] && . /etc/profile
-+          [ -f $HOME/.profile ] && . $HOME/.profile
-+          ;;
-+      esac
 +
-+      # X also allows initialising an environment for graphical sessions only
-+      [ -f /etc/xprofile ] && . /etc/xprofile
-+      [ -f $HOME/.xprofile ] && . $HOME/.xprofile
- 
-       cd "$HOME"
- 
--      # Allow the user to execute commands at the beginning of the X session.
--      if test -f ~/.xprofile; then
--          source ~/.xprofile
--      fi
--
-       ${optionalString cfg.displayManager.job.logToJournal ''
-         if [ -z "$_DID_SYSTEMD_CAT" ]; then
-           export _DID_SYSTEMD_CAT=1
-@@ -59,9 +103,9 @@ let
- 
-       # Load X defaults. This should probably be safe on wayland too.
-       ${xorg.xrdb}/bin/xrdb -merge ${xresourcesXft}
--      if test -e ~/.Xresources; then
-+      if [ -e ~/.Xresources ]; then
-           ${xorg.xrdb}/bin/xrdb -merge ~/.Xresources
--      elif test -e ~/.Xdefaults; then
-+      elif [ -e ~/.Xdefaults ]; then
-           ${xorg.xrdb}/bin/xrdb -merge ~/.Xdefaults
-       fi
- 
-@@ -94,7 +138,7 @@ let
-       /run/current-system/systemd/bin/systemctl --user start graphical-session.target
- 
-       # Allow the user to setup a custom session type.
--      if test -x ~/.xsession; then
-+      if [ -x ~/.xsession]; then
-           eval exec ~/.xsession "$@"
-       fi
- 
++  /*
++  Tests using different shell dot profile files
++  to initialize the graphical session
++  key = shell name
++  value = list of profile files
++          these files will be created in user's home directory
++          each will be prefixed with a "."
++  */
++  profileTestConfigs = {
++    bash = [ "bash_profile" "bash_login" "profile" ];
++    #zsh = [ "zprofile" ];
++  };
++
++  profileTestBase = {
++      name = "sddm";
++
++      nodes.machine = { ... }: {
++        # TODO add method to support setting the user's shell
++        imports = [ ./common/user-account.nix ];
++        services.xserver.enable = true;
++        services.xserver.displayManager.sddm.enable = true;
++        services.xserver.displayManager.defaultSession = "none+icewm";
++        services.xserver.windowManager.icewm.enable = true;
++      };
++
++      enableOCR = true;
++
++      topTestScript = ''
++        start_all()
++        machine.wait_for_text("(?i)select your user")
++        machine.screenshot("sddm")
++      '';
++      bottomTestScript = { nodes, profile, ... }: let
++        user = nodes.machine.config.users.users.alice;
++      in ''
++        machine.send_chars("${user.password}\n")
++        machine.wait_for_file("/tmp/hello_from_${profile}")
++        machine.succeed("cat /tmp/hello_from_${profile}")
++      '';
++  };
++
++  /*
++  Make list containing a list of profile tests per shell
++  [
++    # tests for shell A
++    []
++    # tests for shell B
++    []
++    #...
++  */
++  profileTestSets = lib.mapAttrsToList (shell: profile: makeProfileTests shell profile) profileTestConfigs;
++  profileTests = builtins.listToAttrs (lib.flatten profileTestSets);
++
++  /*
++  Makes a list of sets for the shell's profile files
++  The sets are ready to be passed to builtins.listToAttrs
++  */
++  makeProfileTests = shell: profiles:
++    map (profile: {
++      name = makeProfileTestName shell profile;
++      value = makeProfileTest shell profile;
++    }) profiles;
++
++  makeProfileTestName = shell: profile: "sddm-${shell}-${profile}";
++
++  /*
++  Generates a test configuration for `makeTest` function
++  Each one ensures that the shell's profile file has the intended effect
++   when starting the graphical session
++  */
++  makeProfileTest = shell: profile: let
++      profileContent = pkgs.writeText "${profile}" ''
++        echo "Great success!" > /tmp/hello_from_${profile}
++      '';
++      profileTest = {
++        name = makeProfileTestName shell profile;
++
++        # TODO Install shell and set default shell of user
++        testScript = {nodes, ...}: let
++          user = nodes.machine.config.users.users.alice;
++        in
++          profileTestBase.topTestScript + ''
++          # Write profile file
++          machine.copy_from_host("${profileContent}", "${user.home}/.${profile}")
++          '' + profileTestBase.bottomTestScript { inherit nodes profile; };
++      };
++  in
++    lib.recursiveUpdate profileTestBase profileTest;
++
++  allTests = tests // profileTests;
+ in
+-  lib.mapAttrs (lib.const makeTest) tests
++  lib.mapAttrs (lib.const makeTest) allTests
