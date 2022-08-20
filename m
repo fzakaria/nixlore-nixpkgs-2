@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] streamlit: add patch for CVE-2022-35918
-Date: Sat, 20 Aug 2022 10:48:06 +0000
-Message-ID: <187537.merged.1660992486@nixpkgs.nixlore.dev>
-In-Reply-To: <187537@nixpkgs.nixlore.dev>
-References: <187537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tessen: init at 2.1.2
+Date: Sat, 20 Aug 2022 10:50:19 +0000
+Message-ID: <187148.r1079511276@nixpkgs.nixlore.dev>
+In-Reply-To: <187148@nixpkgs.nixlore.dev>
+References: <187148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187537
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#pullrequestreview-1079511276
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 739a96f2461b5cd97d187e34d4d62cd8f577632d.
+Approved.
+
+As far as I can tell, it runs :)
+I'm not a user of those tools, so I leave it to the maintainer to ensure it actually does the right thing.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
