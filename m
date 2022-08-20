@@ -1,41 +1,86 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asn: init at 0.72.1
-Date: Sat, 20 Aug 2022 16:05:36 +0000
-Message-ID: <187614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asn: init at 0.72.1
+Date: Sat, 20 Aug 2022 16:05:37 +0000
+Message-ID: <187614.patch.87f8b1d685fe@nixpkgs.nixlore.dev>
+In-Reply-To: <187614@nixpkgs.nixlore.dev>
+References: <187614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187614/commits/87f8b1d685feb0ee8ea3015ec8db741fcf1d2505
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Perhaps useful for #81418.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187614
-base-commit: 11a3690d6f9d68964f57708b7a65f2efdae35d47
+ pkgs/applications/networking/asn/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/networking/asn/default.nix
+
+diff --git a/pkgs/applications/networking/asn/default.nix b/pkgs/applications/networking/asn/default.nix
+new file mode 100644
+index 000000000000..0dca92580524
+--- /dev/null
++++ b/pkgs/applications/networking/asn/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, curl
++, whois
++, bind
++, mtr
++, jq
++, ipcalc
++, grepcidr
++, nmap
++, aha
++}:
++
++stdenv.mkDerivation rec {
++  pname = "asn";
++  version = "0.72.1";
++
++  src = fetchFromGitHub {
++    owner = "nitefood";
++    repo = "asn";
++    rev = "v${version}";
++    sha256 = "sha256-2JGc1PhvmuZFT6c6UcxHKttHqWF+NsekqnYtdGKgU2U=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    install -Dv asn "$out/bin/asn"
++
++    wrapProgram $out/bin/asn \
++      --prefix PATH : "${lib.makeBinPath [ curl whois bind mtr jq ipcalc grepcidr nmap aha ]}"
++  '';
++
++  meta = {
++    description = "OSINT command line tool for investigating network data";
++    longDescription = ''
++      ASN / RPKI validity / BGP stats / IPv4v6 / Prefix / URL / ASPath / Organization /
++      IP reputation / IP geolocation / IP fingerprinting / Network recon /
++      lookup API server / Web traceroute server
++    '';
++    homepage = "https://github.com/nitefood/asn";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ devhell ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78297451107c..61f7c9f6e342 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -238,6 +238,8 @@ with pkgs;
+ 
+   aeskeyfind = callPackage ../tools/security/aeskeyfind { };
+ 
++  asn = callPackage ../applications/networking/asn { };
++
+   astrolog = callPackage ../applications/science/astronomy/astrolog { };
+ 
+   atkinson-hyperlegible = callPackage ../data/fonts/atkinson-hyperlegible { };
