@@ -1,41 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] terraform-ls: 0.28.1 -> 0.29.2
-Date: Sat, 20 Aug 2022 20:49:12 +0000
-Message-ID: <187639.patch.2cee143ba9a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nncp: 8.7.2 -> 8.8.0
+Date: Sat, 20 Aug 2022 20:49:13 +0000
+Message-ID: <187639.patch.58968b36f6c4@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/2cee143ba9a6e6684b401cf7b519ec8d0298e0b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/58968b36f6c46c6129f97f73d71405a618a06514
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/nncp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
-index 3e218523ed34..b60dfa7f4466 100644
---- a/pkgs/development/tools/misc/terraform-ls/default.nix
-+++ b/pkgs/development/tools/misc/terraform-ls/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+index a3b010b13fba..005dead66269 100644
+--- a/pkgs/tools/misc/nncp/default.nix
++++ b/pkgs/tools/misc/nncp/default.nix
+@@ -3,12 +3,12 @@
  
- buildGoModule rec {
-   pname = "terraform-ls";
--  version = "0.28.1";
-+  version = "0.29.2";
+ stdenv.mkDerivation rec {
+   pname = "nncp";
+-  version = "8.7.2";
++  version = "8.8.0";
+   outputs = [ "out" "doc" "info" ];
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6K4aOp5mjX+qhG/OS/Gs1kAOpDGUPdgRNx4zp3i/c2A=";
-+    sha256 = "sha256-oPBk5mTCq8nn4olC9Z7ROvrfAUXDxnWhm8w20sh5Wkw=";
+   src = fetchurl {
+     url = "http://www.nncpgo.org/download/${pname}-${version}.tar.xz";
+-    hash = "sha256-oO7JsPMwWd4z8TCEWZgF0PShyMN56SW6z+jclNHdwj0=";
++    sha256 = "829E2FB2F1EED8AF7ACE4554405E56F0341BE2A01C234A34D01122382AA0794C";
    };
--  vendorSha256 = "sha256-YouAdTo7huco35er84MRfI1gmq11VbFwRGSovs1XDYo=";
-+  vendorSha256 = "sha256-5Pb1mr3rYPcWFLjETAZp8rLW32n+RyCm7NbfooM4hZs=";
  
-   ldflags = [ "-s" "-w" "-X main.version=v${version}" "-X main.prerelease=" ];
- 
+   nativeBuildInputs = [ go redo-apenwarr ];
