@@ -1,17 +1,26 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pista: init at 0.1.5-unstable-2023-02-20
-Date: Fri, 19 Aug 2022 22:51:30 +0000
-Message-ID: <184768.r1079405291@nixpkgs.nixlore.dev>
-In-Reply-To: <184768@nixpkgs.nixlore.dev>
-References: <184768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-autoconfig: init module
+Date: Sat, 20 Aug 2022 11:19:50 +0000
+Message-ID: <184973.rc950684366@nixpkgs.nixlore.dev>
+In-Reply-To: <184973.r1079513535@nixpkgs.nixlore.dev>
+References: <184973@nixpkgs.nixlore.dev> <184973.r1079513535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768#pullrequestreview-1079405291
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184973#discussion_r950684366
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/go-autoconfig/add_gosum.patch b/pkgs/servers/go-autoconfig/add_gosum.patch
+> @@ -0,0 +1,76 @@
+> +diff --git a/go.mod b/go.mod
+> +index 72f479d..4fc2c09 100644
+> +--- a/go.mod
+> ++++ b/go.mod
+> +@@ -1,13 +1,23 @@
+> + module go-autoconfig
+> + 
+> ++go 1.17
 
-Reword your commit as "pista: init at unstable-2021-12-15"
+go 1.17 is EOL
