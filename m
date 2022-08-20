@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] kubespy: 0.6.0 -> 0.6.1
-Date: Sat, 20 Aug 2022 20:49:24 +0000
-Message-ID: <187639.patch.193f08a32430@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] kubeaudit: 0.19.0 -> 0.20.0
+Date: Sat, 20 Aug 2022 20:49:25 +0000
+Message-ID: <187639.patch.c179742cf959@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/193f08a3243004e8323122c0f0f8276a7ff32377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/c179742cf9599761e1fe1b1e42e98fc52ed43771
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubespy/default.nix | 6 +++---
+ pkgs/tools/security/kubeaudit/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubespy/default.nix b/pkgs/applications/networking/cluster/kubespy/default.nix
-index fa0e62c53fe8..5a9b1c463c4a 100644
---- a/pkgs/applications/networking/cluster/kubespy/default.nix
-+++ b/pkgs/applications/networking/cluster/kubespy/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/security/kubeaudit/default.nix b/pkgs/tools/security/kubeaudit/default.nix
+index 2c9d32501ce9..d9091add090a 100644
+--- a/pkgs/tools/security/kubeaudit/default.nix
++++ b/pkgs/tools/security/kubeaudit/default.nix
+@@ -5,16 +5,16 @@
  
  buildGoModule rec {
-   pname = "kubespy";
--  version = "0.6.0";
-+  version = "0.6.1";
+   pname = "kubeaudit";
+-  version = "0.19.0";
++  version = "0.20.0";
  
    src = fetchFromGitHub {
+     owner = "Shopify";
+     repo = pname;
      rev = "v${version}";
-     owner = "pulumi";
-     repo = "kubespy";
--    sha256 = "1xrwhxw2y0zpzsxp1rlm1wd0aqw6jda5ai5y1ards5djqsbsv87g";
-+    sha256 = "sha256-ChHrDAmPUjdyiF+XQONQMDN3UZQMM80BR+m+E8o3gnw=";
+-    hash = "sha256-exJGjFeqk3hM52Zgfs+2JEVdzVZf79ZRQH2krusiw8c=";
++    hash = "sha256-fdvlVORRREEwhBrOEAnspLJw7OPj3xymJEoJMdhN5n8=";
    };
  
--  vendorSha256 = "0ajhbjs9ijpxp3svvj7pjiac78ps7vkqmqrizq18mllsry0m9pcl";
-+  vendorSha256 = "sha256-HmMh5jrRGs4rtN9GLddS9IwITyvVmOrL5TShhQeyxKU=";
+-  vendorSha256 = "sha256-hi83C05eEXqQ6kMGv6n/fjsYAXveyVRqKZds5iv8Oio=";
++  vendorSha256 = "sha256-DVXevOOQQjMhZ+9HLlQpKA1mD4FkIkGtq+Ur8uKTcwU=";
  
-   doCheck = false;
- 
+   postInstall = ''
+     mv $out/bin/cmd $out/bin/$pname
