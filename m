@@ -1,41 +1,28 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mockupdb: Enable more tests
-Date: Sat, 20 Aug 2022 11:09:24 +0000
-Message-ID: <187584.patch.7132cb072286@nixpkgs.nixlore.dev>
-In-Reply-To: <187584@nixpkgs.nixlore.dev>
-References: <187584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pymongo: 4.1.1 -> 4.2.0
+Date: Sat, 20 Aug 2022 11:12:54 +0000
+Message-ID: <187584.rc950683781@nixpkgs.nixlore.dev>
+In-Reply-To: <187584.patch.f8802c23a865@nixpkgs.nixlore.dev>
+References: <187584@nixpkgs.nixlore.dev> <187584.patch.f8802c23a865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187584/commits/7132cb072286b3bc5d7348c3ba8a0e6d1dd23c84
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187584#discussion_r950683781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mockupdb/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+> @@ -6,12 +6,12 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pymongo";
+> -  version = "4.1.1";
+> +  version = "4.2.0";
+>    disabled = pythonOlder "3.6";
 
-diff --git a/pkgs/development/python-modules/mockupdb/default.nix b/pkgs/development/python-modules/mockupdb/default.nix
-index 47107f0617be..b2af899b9b19 100644
---- a/pkgs/development/python-modules/mockupdb/default.nix
-+++ b/pkgs/development/python-modules/mockupdb/default.nix
-@@ -1,5 +1,8 @@
--{ lib, buildPythonPackage, fetchPypi
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
- , pymongo
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -13,6 +16,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ pymongo ];
- 
-+  checkInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "mockupdb" ];
- 
-   meta = with lib; {
+No releases [below 3.7](https://github.com/mongodb/mongo-python-driver/blob/4.2.0/setup.py#L319) are supported.
+
+```suggestion
+  disabled = pythonOlder "3.7";
+```
