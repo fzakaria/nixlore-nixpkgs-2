@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geogebra: 5-0-706-0 -> 5-0-723-0; geogebra6: 6-0-676-0 -> 6-0-723-0
-Date: Sat, 20 Aug 2022 10:24:48 +0000
-Message-ID: <187429.r1079494447@nixpkgs.nixlore.dev>
-In-Reply-To: <187429@nixpkgs.nixlore.dev>
-References: <187429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rfcat: 1.9.5 -> 1.9.6
+Date: Sat, 20 Aug 2022 10:25:33 +0000
+Message-ID: <187529.r1079494510@nixpkgs.nixlore.dev>
+In-Reply-To: <187529@nixpkgs.nixlore.dev>
+References: <187529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187429#pullrequestreview-1079494447
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187529#pullrequestreview-1079494510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
