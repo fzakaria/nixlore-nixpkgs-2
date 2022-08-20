@@ -1,26 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.geomet: 0.3.0 -> 0.3.1
-Date: Sat, 20 Aug 2022 08:02:34 +0000
-Message-ID: <187530.c1221254298@nixpkgs.nixlore.dev>
-In-Reply-To: <187530@nixpkgs.nixlore.dev>
-References: <187530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.nbconvert: use mistune 2.x
+Date: Sat, 20 Aug 2022 08:04:14 +0000
+Message-ID: <187550.c1221254569@nixpkgs.nixlore.dev>
+In-Reply-To: <187550@nixpkgs.nixlore.dev>
+References: <187550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187530#issuecomment-1221254298
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187550#issuecomment-1221254569
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This requires `mistune_2_0` to become the package set default. In principle we don't do such upgrades.
 
-  8 packages built:
+To clarify. The package is publicly available in the package set. Changing major version *likely* changes the API causing breakage for not only our packages that depend on it (which could be fixable) but also for third-party users that use the package directly. That is, they have to deal with an unexpected change in behavior.
 
-- python310Packages.asf-search
-- python310Packages.cassandra-driver
-- python310Packages.geomet
-- python310Packages.wktutils
-- python39Packages.asf-search
-- python39Packages.cassandra-driver
-- python39Packages.geomet
-- python39Packages.wktutils
+This package probably should have been upgraded before the 22.05 release, judging from the history of releases of of the package.
+
+Now, if we deem the CVE to be so important and it has a massive impact on the package set and it is considered unlikely and acceptable that direct users of mistune 0.8.4 have their packages break because they're relying on this old version, we could do the upgrade.
