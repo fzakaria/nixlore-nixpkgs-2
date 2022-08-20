@@ -1,15 +1,24 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.87.0 -> 1.93.0
-Date: Sat, 20 Aug 2022 12:29:27 +0000
-Message-ID: <187364.merged.1660998567@nixpkgs.nixlore.dev>
-In-Reply-To: <187364@nixpkgs.nixlore.dev>
-References: <187364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.blebox-uniapi: 2.0.2 -> 2.1.0
+Date: Sat, 20 Aug 2022 12:31:34 +0000
+Message-ID: <187360.c1221306494@nixpkgs.nixlore.dev>
+In-Reply-To: <187360@nixpkgs.nixlore.dev>
+References: <187360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187360#issuecomment-1221306494
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cc1f9f1037747850e8cc3e5b893fb71fa9c9b11.
+Result of `nixpkgs-review pr 187360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- home-assistant-component-tests.blebox
+
+  2 packages built:
+
+- python310Packages.blebox-uniapi
+- python39Packages.blebox-uniapi
