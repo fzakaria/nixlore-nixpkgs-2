@@ -1,41 +1,38 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg: Fix regression when using YubiKey devices
-Date: Sat, 20 Aug 2022 08:31:03 +0000
-Message-ID: <187562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: Fix regression when using YubiKey devices
+Date: Sat, 20 Aug 2022 08:31:04 +0000
+Message-ID: <187562.patch.f2805f293dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <187562@nixpkgs.nixlore.dev>
+References: <187562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187562/commits/f2805f293dd95bbc32bd49134263f52d8212508d
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as smart cards. See https://dev.gnupg.org/T6070 for details.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+as smart cards.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187562
-base-commit: 4cff5cf6ba205266c8df075c0f75e9635db389d6
+ pkgs/tools/security/gnupg/23.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
+index b93e533e6fd8..af28b4903df2 100644
+--- a/pkgs/tools/security/gnupg/23.nix
++++ b/pkgs/tools/security/gnupg/23.nix
+@@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
+ 
+     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
+     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
++
++    # Fix regression when using YubiKey devices as smart cards.
++    # See https://dev.gnupg.org/T6070 for details.
++    # Committed upstream, remove this patch when updating to the next release.
++    (fetchpatch {
++      url = "https://dev.gnupg.org/rGf34b9147eb3070bce80d53febaa564164cd6c977?diff=1";
++      sha256 = "sha256-J/PLSz8yiEgtGv+r3BTGTHrikV70AbbHQPo9xbjaHFE=";
++    })
+   ];
+   postPatch = ''
+     sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
