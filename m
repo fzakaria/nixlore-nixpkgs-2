@@ -1,104 +1,83 @@
 From: "Shane Sveller" <shanesveller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nushell: patch Cargo to use pkgconfig for zstd
-Date: Sat, 20 Aug 2022 20:49:56 +0000
-Message-ID: <187639.patch.b91da316c9de@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nushell: Include Apple SDK for libproc.h / bindgen
+Date: Sat, 20 Aug 2022 20:49:57 +0000
+Message-ID: <187639.patch.fa6e1cea077b@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/b91da316c9dec4096c9e55525971d0875e81c9f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/fa6e1cea077b8321d5da70e3281b2225e2c33016
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts the meaningful change in 5f3b928696e7c03f03d3cf2fe970e4bca47367ee.
-
-https://github.com/NixOS/nixpkgs/pull/183712#discussion_r934027513
-
-See also: cargo-about, cargo-deny
-
-Co-authored-by: Florian Warzecha <liketechnik@disroot.org>
+https://github.com/nushell/nushell/commit/9b6b8172761cbeb9000dfef3c2db51fc22a56d8e
+https://github.com/andrewdavidmackenzie/libproc-rs/releases/tag/v0.12.0
+https://github.com/NixOS/nixpkgs/blob/fec8b61321a6597d0a9f93468970e6d2cdb896f9/pkgs/development/libraries/webkitgtk/default.nix#L161-L166
+https://github.com/NixOS/nixpkgs/blob/fec8b61321a6597d0a9f93468970e6d2cdb896f9/pkgs/tools/system/btop/default.nix#L32-L37
 ---
- pkgs/shells/nushell/default.nix           | 22 +++-------------
- pkgs/shells/nushell/zstd-pkg-config.patch | 31 +++++++++++++++++++++++
- 2 files changed, 35 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/shells/nushell/zstd-pkg-config.patch
+ pkgs/shells/nushell/default.nix | 20 +++++++++++++++++++-
+ pkgs/top-level/all-packages.nix |  3 ++-
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 1f510a65a302..7ef45040d12d 100644
+index 7ef45040d12d..f6de5f052830 100644
 --- a/pkgs/shells/nushell/default.nix
 +++ b/pkgs/shells/nushell/default.nix
-@@ -13,7 +13,6 @@
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, runCommand
+ , rustPlatform
+ , openssl
+ , zlib
+@@ -10,7 +11,10 @@
+ , xorg
+ , libiconv
+ , AppKit
++, Foundation
  , Security
++# darwin.apple_sdk.sdk
++, sdk
  , nghttp2
  , libgit2
--, cargo-edit
  , withExtraFeatures ? true
- , testers
- , nushell
-@@ -30,23 +29,10 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-PaPj2hbObY4wXubN3Mvr0TlpI13Zgkey90qAgpB0qOo=";
+@@ -40,7 +44,21 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [ openssl zstd ]
+     ++ lib.optionals stdenv.isDarwin [ zlib libiconv Security ]
+-    ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ xorg.libX11 ]
++    ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    Foundation
++    (
++      # Pull a header that contains a definition of proc_pid_rusage().
++      # (We pick just that one because using the other headers from `sdk` is not
++      # compatible with our C++ standard library. This header is already in
++      # the standard library on aarch64)
++      # See also:
++      # https://github.com/shanesveller/nixpkgs/tree/90ed23b1b23c8ee67928937bdec7ddcd1a0050f5/pkgs/development/libraries/webkitgtk/default.nix
++      # https://github.com/shanesveller/nixpkgs/blob/90ed23b1b23c8ee67928937bdec7ddcd1a0050f5/pkgs/tools/system/btop/default.nix#L32-L38
++      runCommand "${pname}_headers" { } ''
++        install -Dm444 "${lib.getDev sdk}"/include/libproc.h "$out"/include/libproc.h
++      ''
++    )
++  ] ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ xorg.libX11 ]
+     ++ lib.optionals (withExtraFeatures && stdenv.isDarwin) [ AppKit nghttp2 libgit2 ];
+ 
+   buildFeatures = lib.optional withExtraFeatures "extra";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22e7c7f33f17..9ff2d2dad3ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24487,7 +24487,8 @@ with pkgs;
+   nsh = callPackage ../shells/nsh { };
+ 
+   nushell = callPackage ../shells/nushell {
+-    inherit (darwin.apple_sdk.frameworks) AppKit Security;
++    inherit (darwin.apple_sdk.frameworks) AppKit Foundation Security;
++    inherit (darwin.apple_sdk) sdk;
    };
  
--  cargoSha256 = "sha256-4gYafGaQu+UWMQoQ9bf8Cm5rKZhO5ZbKDOitC4HXNdI=";
--  # Since 0.34, nu has an indirect dependency on `zstd-sys` (via `polars` and
--  # `parquet`, for dataframe support), which by default has an impure build
--  # (git submodule for the `zstd` C library). The `pkg-config` feature flag
--  # fixes this, but it's hard to invoke this in the right place, because of
--  # the indirect dependencies. So add a direct dependency on `zstd-sys` here
--  # at the top level, along with this feature flag, to ensure that when
--  # `zstd-sys` is transitively invoked, it triggers a pure build using the
--  # system `zstd` library provided above.
--  depsExtraArgs = { nativeBuildInputs = [ cargo-edit ]; };
--  # cargo add has been merged in to cargo so the above can be removed once 1.62.0 is available in nixpkgs
--  # https://github.com/rust-lang/cargo/pull/10472
--  cargoUpdateHook = ''
--    cargo add zstd-sys --features pkg-config --offline
--    # write the change to the lockfile
--    cargo update --package zstd-sys --offline
--  '';
-+  cargoSha256 = "sha256-KRkPVemgK7RDWJi4TqHNqZLwpwUkx+K15u52Do+pqik=";
-+
-+  # enable pkg-config feature of zstd
-+  cargoPatches = [ ./zstd-pkg-config.patch ];
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ python3 ]
-diff --git a/pkgs/shells/nushell/zstd-pkg-config.patch b/pkgs/shells/nushell/zstd-pkg-config.patch
-new file mode 100644
-index 000000000000..762f1f3f0bcb
---- /dev/null
-+++ b/pkgs/shells/nushell/zstd-pkg-config.patch
-@@ -0,0 +1,31 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index d4c2ebe3a..bc78478c3 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -2641,6 +2641,7 @@ dependencies = [
-+  "wax",
-+  "which",
-+  "windows",
-++ "zstd",
-+ ]
-+ 
-+ [[package]]
-+@@ -5604,4 +5605,5 @@ checksum = "9fd07cbbc53846d9145dbffdf6dd09a7a0aa52be46741825f5c97bdd4f73f12b"
-+ dependencies = [
-+  "cc",
-+  "libc",
-++ "pkg-config",
-+ ]
-+diff --git a/crates/nu-command/Cargo.toml b/crates/nu-command/Cargo.toml
-+index 8a9d29562..374ffa153 100644
-+--- a/crates/nu-command/Cargo.toml
-++++ b/crates/nu-command/Cargo.toml
-+@@ -89,6 +89,8 @@ wax = { version =  "0.5.0", features = ["diagnostics"] }
-+ rusqlite = { version = "0.28.0", features = ["bundled"], optional = true }
-+ sqlparser = { version = "0.16.0", features = ["serde"], optional = true }
-+ 
-++zstd = { version = "*", features = [ "pkg-config" ] }
-++
-+ [target.'cfg(unix)'.dependencies]
-+ umask = "2.0.0"
-+ users = "0.11.0"
+   nettools = if stdenv.isLinux
