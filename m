@@ -1,15 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diswall: init at 0.2.0
-Date: Sat, 20 Aug 2022 18:09:53 +0000
-Message-ID: <187596.c1221378867@nixpkgs.nixlore.dev>
-In-Reply-To: <187596@nixpkgs.nixlore.dev>
-References: <187596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] nixos/https-dns-proxy: bump version and add support for OpenDNS
+Date: Sat, 20 Aug 2022 18:14:44 +0000
+Message-ID: <187624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187596#issuecomment-1221378867
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187624
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK `diswall` uses `ipset` which is not compatible with `nftables` backend used in NixOS. There is an [issue](https://github.com/dis-works/diswall-rs/issues/2) about `nftables` support though.
+Bot-based backport to `release-22.05`, triggered by a label in #186652.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187624
+base-commit: 9a91318fffec81ad009b73fd3b640d2541d87909
