@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.rfcat: 1.9.5 -> 1.9.6
-Date: Sat, 20 Aug 2022 08:16:12 +0000
-Message-ID: <187529.c1221256398@nixpkgs.nixlore.dev>
-In-Reply-To: <187529@nixpkgs.nixlore.dev>
-References: <187529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocs-redirects: 1.0.4 -> 1.1.0
+Date: Sat, 20 Aug 2022 08:43:57 +0000
+Message-ID: <187514.rc950669773@nixpkgs.nixlore.dev>
+In-Reply-To: <187514.patch.0e0a74465bb3@nixpkgs.nixlore.dev>
+References: <187514@nixpkgs.nixlore.dev> <187514.patch.0e0a74465bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187529#issuecomment-1221256398
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187514#discussion_r950669773
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/mkdocs-redirects/default.nix b/pkgs/development/python-modules/mkdocs-redirects/default.nix
+> @@ -1,29 +1,39 @@
+> [...]
+>  
+> -  pythonImportsCheck = [ "mkdocs" ];
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "mkdocs"
 
-  2 packages built:
-
-- python310Packages.rfcat
-- python39Packages.rfcat
+it feels like this should be `"mkdocs_redirects`" because that's what this module exports.
