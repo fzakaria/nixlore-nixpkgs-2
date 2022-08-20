@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] juju: 2.9.33 -> 2.9.34
-Date: Sat, 20 Aug 2022 20:49:43 +0000
-Message-ID: <187639.patch.a06a8bf47b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] fluent-bit: 1.9.7 -> 1.9.8
+Date: Sat, 20 Aug 2022 20:49:44 +0000
+Message-ID: <187639.patch.0dce94d61138@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/a06a8bf47b94596aff14942f4fdf83db6efc76ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/0dce94d6113868fc6a55adb8bfbb0d4ee0347682
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/juju/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-index dfc5aa0ab58b..a3f00ab24744 100644
---- a/pkgs/applications/networking/juju/default.nix
-+++ b/pkgs/applications/networking/juju/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
+index b6ff99eae294..4b34c79c4482 100644
+--- a/pkgs/tools/misc/fluent-bit/default.nix
++++ b/pkgs/tools/misc/fluent-bit/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "juju";
--  version = "2.9.33";
-+  version = "2.9.34";
+ stdenv.mkDerivation rec {
+   pname = "fluent-bit";
+-  version = "1.9.7";
++  version = "1.9.8";
  
    src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "juju-${version}";
--    sha256 = "sha256-BK5fTPV4glBg4a4QI5L3ZBmWYGrfLDx6hAOzlNbMxJU=";
-+    sha256 = "sha256-oytnWzIsxLOeQvy1iSWysyMQuJ3vTnv7Ot9izOvgPHg=";
+     owner = "fluent";
+     repo = "fluent-bit";
+     rev = "v${version}";
+-    sha256 = "sha256-mEQmlKPnCcom7/WogRw9HUvaO3NaOM4mFKBRKPWnx1E=";
++    sha256 = "sha256-qHfEcLqCajGFXlEP6as7kvqFUcEAr74UZ9zSAL+OC/I=";
    };
  
--  vendorSha256 = "sha256-xBlGqHmAX08LlHmZ9Vr+j06Cf2soIPDFJKZh36ku8cw=";
-+  vendorSha256 = "sha256-1/EnIPUufPwJqH24mqok5ijMenaPUldHBx8dOydECj8=";
- 
-   # Disable tests because it attempts to use a mongodb instance
-   doCheck = false;
+   nativeBuildInputs = [ cmake flex bison ];
