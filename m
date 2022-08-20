@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: 0.3.3 -> 0.4.0
-Date: Sat, 20 Aug 2022 23:40:38 +0000
-Message-ID: <186014.merged.1661038838@nixpkgs.nixlore.dev>
-In-Reply-To: <186014@nixpkgs.nixlore.dev>
-References: <186014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2022-1.6 -> 2022-1.7
+Date: Sat, 20 Aug 2022 23:41:51 +0000
+Message-ID: <185748.merged.1661038911@nixpkgs.nixlore.dev>
+In-Reply-To: <185748@nixpkgs.nixlore.dev>
+References: <185748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185748
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d60385423344f0578baab26fa37879c45168433.
+Merged into master as 8da82988f9e9fefd442cad5efff053decd7f43f2.
