@@ -1,36 +1,40 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.nilearn: add missing lxml dep
-Date: Sat, 20 Aug 2022 20:49:09 +0000
-Message-ID: <187639.patch.37320998e60e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python310Packages.pick: 1.4.0 -> 2.0.0
+Date: Sat, 20 Aug 2022 20:49:10 +0000
+Message-ID: <187639.patch.ca569279a675@nixpkgs.nixlore.dev>
 In-Reply-To: <187639@nixpkgs.nixlore.dev>
 References: <187639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/37320998e60e5d8318ae72195324ec52d2a3e3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639/commits/ca569279a675a41b41e113bfb287334003a005c3
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nilearn/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index 121b204d5c32..85df64f20933 100644
---- a/pkgs/development/python-modules/nilearn/default.nix
-+++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, matplotlib
-+{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, lxml, matplotlib
- , nibabel, numpy, pandas, scikit-learn, scipy, joblib, requests }:
+diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
+index c173e1480459..331b1c7e91a4 100644
+--- a/pkgs/development/python-modules/pick/default.nix
++++ b/pkgs/development/python-modules/pick/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-@@ -17,6 +17,7 @@ buildPythonPackage rec {
+   pname = "pick";
+-  version = "1.4.0";
++  version = "2.0.0";
+   format = "pyproject";
  
-   propagatedBuildInputs = [
-     joblib
-+    lxml
-     matplotlib
-     nibabel
-     numpy
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "wong2";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-y4wlYYDyhwnRjz9ItiDi2iCa/0F2RTB6Rstl8lmQ/3w=";
++    sha256 = "sha256-fuhQFytJCVmNlMiqhuM6xD+BjmLMX3quPAyJNHE/cdY=";
+   };
+ 
+   nativeBuildInputs = [
