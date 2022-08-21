@@ -1,38 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] vkquake: 1.13.0 -> 1.20.3
-Date: Sun, 21 Aug 2022 17:18:52 +0000
-Message-ID: <187769.patch.d3d0224cc217@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] kpcli: 3.6 -> 3.8.1
+Date: Sun, 21 Aug 2022 17:18:53 +0000
+Message-ID: <187769.patch.e6f4a740fd90@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/d3d0224cc21752ee7cc15e536437678ed737d2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e6f4a740fd90c5e46467cd03f521eaa53db595fd
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/quakespasm/vulkan.nix | 4 ++--
+ pkgs/tools/security/kpcli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index a6aadef7a576..cba7fea7c16a 100644
---- a/pkgs/games/quakespasm/vulkan.nix
-+++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/security/kpcli/default.nix b/pkgs/tools/security/kpcli/default.nix
+index 176cc5e706bb..7c1c840363d5 100644
+--- a/pkgs/tools/security/kpcli/default.nix
++++ b/pkgs/tools/security/kpcli/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, makeWrapper, perl, perlPackages }:
  
  stdenv.mkDerivation rec {
-   pname = "vkquake";
--  version = "1.13.0";
-+  version = "1.20.3";
+-  version = "3.6";
++  version = "3.8.1";
+   pname = "kpcli";
  
-   src = fetchFromGitHub {
-     owner = "Novum";
-     repo = "vkQuake";
-     rev = version;
--    sha256 = "sha256-dRPeUsBLliBevjMOSMU+uPSAivrQ0tbuh4QeLmowrAI=";
-+    sha256 = "sha256-ocxXkayWujqAFV5N67VfmzJOUbjCPBZut9zmwNRYDeI=";
+   src = fetchurl {
+     url = "mirror://sourceforge/kpcli/${pname}-${version}.pl";
+-    sha256 = "1srd6vrqgjlf906zdyxp4bg6gihkxn62cpzyfv0zzpsqsj13iwh1";
++    sha256 = "sha256-bIT4Y5JFeZv5stXOKXxBtdTsB4n39fqeh2dVaBbqRyw=";
    };
  
-   sourceRoot = "source/Quake";
+   nativeBuildInputs = [ makeWrapper ];
