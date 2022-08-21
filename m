@@ -1,95 +1,48 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] nixos/https-dns-proxy: add OpenDNS support
-Date: Sun, 21 Aug 2022 17:19:26 +0000
-Message-ID: <187769.patch.28116cfd9b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] velero: 1.9.0 -> 1.9.1
+Date: Sun, 21 Aug 2022 17:19:27 +0000
+Message-ID: <187769.patch.2ec5ba45087c@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/28116cfd9b4101867790e245f16b193e4167aea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/2ec5ba45087c8e3b36241728870f45fe224e5a7c
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/https-dns-proxy.nix   | 36 ++++++++++++-------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ pkgs/applications/networking/cluster/velero/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/https-dns-proxy.nix b/nixos/modules/services/networking/https-dns-proxy.nix
-index 4b6e302e445f..18b07a5ca3ea 100644
---- a/nixos/modules/services/networking/https-dns-proxy.nix
-+++ b/nixos/modules/services/networking/https-dns-proxy.nix
-@@ -20,19 +20,23 @@ let
-       ips = [ "9.9.9.9" "149.112.112.112" ];
-       url = "https://dns.quad9.net/dns-query";
-     };
-+    opendns = {
-+      ips = [ "208.67.222.222" "208.67.220.220" ];
-+      url = "https://doh.opendns.com/dns-query";
-+    };
-+    custom = {
-+      inherit (cfg.provider) ips url;
-+    };
+diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
+index a25d8d504bcf..e587a671368b 100644
+--- a/pkgs/applications/networking/cluster/velero/default.nix
++++ b/pkgs/applications/networking/cluster/velero/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "velero";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+ 
+   src = fetchFromGitHub {
+     owner = "vmware-tanzu";
+     repo = "velero";
+     rev = "v${version}";
+-    sha256 = "sha256-zoHMyOhHEunJ8LirUxOT1qNY3jB28BEiQ+3GdqriTtQ=";
++    sha256 = "sha256-zGk5Bo1n2VV33wzozgYWbrwd/D3lcSWsqb+s3U3kmus=";
    };
  
-   defaultProvider = "quad9";
+   ldflags = [
+@@ -20,7 +20,7 @@ buildGoModule rec {
+     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
+   ];
  
-   providerCfg =
--    let
--      isCustom = cfg.provider.kind == "custom";
--    in
--    lib.concatStringsSep " " [
-+    concatStringsSep " " [
-       "-b"
--      (concatStringsSep "," (if isCustom then cfg.provider.ips else providers."${cfg.provider.kind}".ips))
-+      (concatStringsSep "," providers."${cfg.provider.kind}".ips)
-       "-r"
--      (if isCustom then cfg.provider.url else providers."${cfg.provider.kind}".url)
-+      providers."${cfg.provider.kind}".url
-     ];
+-  vendorSha256 = "sha256-PDXufnddHEA0qCfzJ0O+h3u50gWNkQAnWMZjSVQ0oHc=";
++  vendorSha256 = "sha256-l8srlzoCcBZFOwVs7veQ1RvqWRIqQAaZLM/2CbNHN50=";
  
- in
-@@ -62,14 +66,16 @@ in
-           The upstream provider to use or custom in case you do not trust any of
-           the predefined providers or just want to use your own.
+   excludedPackages = [ "issue-template-gen" "release-tools" "v1" "velero-restic-restore-helper" ];
  
--          The default is ${defaultProvider} and there are privacy and security trade-offs
--          when using any upstream provider. Please consider that before using any
--          of them.
-+          The default is ${defaultProvider} and there are privacy and security
-+          trade-offs when using any upstream provider. Please consider that
-+          before using any of them.
-+
-+          Supported providers: ${concatStringsSep ", " (builtins.attrNames providers)}
- 
--          If you pick a custom provider, you will need to provide the bootstrap
--          IP addresses as well as the resolver https URL.
-+          If you pick the custom provider, you will need to provide the
-+          bootstrap IP addresses as well as the resolver https URL.
-         '';
--        type = types.enum ((builtins.attrNames providers) ++ [ "custom" ]);
-+        type = types.enum (builtins.attrNames providers);
-         default = defaultProvider;
-       };
- 
-@@ -105,14 +111,18 @@ in
-   config = lib.mkIf cfg.enable {
-     systemd.services.https-dns-proxy = {
-       description = "DNS to DNS over HTTPS (DoH) proxy";
-+      requires = [ "network.target" ];
-       after = [ "network.target" ];
-+      wants = [ "nss-lookup.target" ];
-+      before = [ "nss-lookup.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = rec {
-         Type = "exec";
-         DynamicUser = true;
-+        ProtectHome = "tmpfs";
-         ExecStart = lib.concatStringsSep " " (
-           [
--            "${pkgs.https-dns-proxy}/bin/https_dns_proxy"
-+            (lib.getExe pkgs.https-dns-proxy)
-             "-a ${toString cfg.address}"
-             "-p ${toString cfg.port}"
-             "-l -"
