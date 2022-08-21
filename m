@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nut: nut-scanner can't find dynamic libraries at runtime
-Date: Wed, 17 Aug 2022 07:06:49 +0000
-Message-ID: <91730.c1217545432@nixpkgs.nixlore.dev>
-In-Reply-To: <91730@nixpkgs.nixlore.dev>
-References: <91730@nixpkgs.nixlore.dev>
+Subject: Re: NixOS power.ups module does not generate all needed config files
+Date: Sun, 21 Aug 2022 12:01:01 +0000
+Message-ID: <91681.c1221531567@nixpkgs.nixlore.dev>
+In-Reply-To: <91681@nixpkgs.nixlore.dev>
+References: <91681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91730#issuecomment-1217545432
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91681#issuecomment-1221531567
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone using this try https://github.com/networkupstools/nut/issues/805#issuecomment-1210805036 and report back?
+Not stale; still relevant
