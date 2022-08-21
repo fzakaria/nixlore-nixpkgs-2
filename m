@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyotgw: 2.0.2 -> 2.0.3
-Date: Sun, 21 Aug 2022 19:12:51 +0000
-Message-ID: <187717.merged.1661109171@nixpkgs.nixlore.dev>
-In-Reply-To: <187717@nixpkgs.nixlore.dev>
-References: <187717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
+Date: Sun, 21 Aug 2022 19:17:08 +0000
+Message-ID: <187636.rc950888666@nixpkgs.nixlore.dev>
+In-Reply-To: <187636.patch.4fc97dce3cfe@nixpkgs.nixlore.dev>
+References: <187636@nixpkgs.nixlore.dev> <187636.patch.4fc97dce3cfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#discussion_r950888666
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a920664291e5be9c050c5a5bffb2ae834c7e52a.
+> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+> @@ -11,6 +11,44 @@ if isPyPy then null else buildPythonPackage rec {
+>      sha256 = "sha256-1AC/uaN7E1ElPLQCZxzqfom97MKU6AFqcH9tHYrJNPk=";
+>    };
+>  
+> +  patches = [
+> +    #
+
+Can you try to condense this comment a bit?
