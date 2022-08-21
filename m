@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] reaverwps-t6x: 1.6.5 -> 1.6.6
-Date: Sun, 21 Aug 2022 17:19:08 +0000
-Message-ID: <187769.patch.49b497809cfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] jellyfin-web: 10.8.3 -> 10.8.4
+Date: Sun, 21 Aug 2022 17:19:09 +0000
+Message-ID: <187769.patch.3e34d40f8b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/49b497809cfa14845c85485f76d174b945570a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/3e34d40f8b8f4f9230f95b9e6a13816e9fab15dc
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/reaver-wps-t6x/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/jellyfin/node-deps.nix | 4 ++--
+ pkgs/servers/jellyfin/web.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/reaver-wps-t6x/default.nix b/pkgs/tools/networking/reaver-wps-t6x/default.nix
-index 4f2c564db597..cd3d1bfed694 100644
---- a/pkgs/tools/networking/reaver-wps-t6x/default.nix
-+++ b/pkgs/tools/networking/reaver-wps-t6x/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
+index 86c96d40941a..6801dbfbdde8 100644
+--- a/pkgs/servers/jellyfin/node-deps.nix
++++ b/pkgs/servers/jellyfin/node-deps.nix
+@@ -11817,8 +11817,8 @@ let
+   args = {
+     name = "jellyfin-web";
+     packageName = "jellyfin-web";
+-    version = "10.8.3";
+-    src = ../../../../../../../nix/store/d2926w8z62c6p0v09x8mhq0r9g1x354w-source;
++    version = "10.8.4";
++    src = ../../../../../../../nix/store/xhax6fynqk44hhwd647im3jd31dbaw4n-source;
+     dependencies = [
+       sources."@ampproject/remapping-2.1.2"
+       (sources."@apideck/better-ajv-errors-0.3.3" // {
+diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
+index 7a4a66f16032..7b82bf35221e 100644
+--- a/pkgs/servers/jellyfin/web.nix
++++ b/pkgs/servers/jellyfin/web.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "reaver-wps-t6x";
--  version = "1.6.5";
-+  version = "1.6.6";
+   pname = "jellyfin-web";
+-  version = "10.8.3";
++  version = "10.8.4";
  
    src = fetchFromGitHub {
-     owner = "t6x";
-     repo = "reaver-wps-fork-t6x";
+     owner = "jellyfin";
+     repo = "jellyfin-web";
      rev = "v${version}";
--    sha256 = "03v5jyb4if74rpg0mcd8700snb120b6w2gnsa3aqdgj5676ic5dn";
-+    sha256 = "sha256-7g4ZRkyu0TIOUw68dSPP4RyIRyeq1GgUMYFVSQB8/1I=";
+-    sha256 = "ZQXvF8Tt5xSylIpxQpkOeJR8nWXw806s7uDcSiVDQyA=";
++    sha256 = "3A2eBwO0Vg0Qgwm0Y04jheu42JpbxL6XtJRkrxSUkGo=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
