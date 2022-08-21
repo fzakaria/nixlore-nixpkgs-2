@@ -1,22 +1,27 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] torchdata-bin: init at 0.4.1
-Date: Sun, 21 Aug 2022 18:46:50 +0000
-Message-ID: <187779.rc950885492@nixpkgs.nixlore.dev>
-In-Reply-To: <187779.patch.734af39e6148@nixpkgs.nixlore.dev>
-References: <187779@nixpkgs.nixlore.dev> <187779.patch.734af39e6148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: init at 0.72.1
+Date: Sun, 21 Aug 2022 18:50:12 +0000
+Message-ID: <187614.rc950885852@nixpkgs.nixlore.dev>
+In-Reply-To: <187614.rc950880191@nixpkgs.nixlore.dev>
+References: <187614@nixpkgs.nixlore.dev> <187614.rc950880191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187779#discussion_r950885492
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187614#discussion_r950885852
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchdata/binary-hashes.nix b/pkgs/development/python-modules/torchdata/binary-hashes.nix
-> @@ -0,0 +1,66 @@
-> +# Warning: Need to update at the same time as pytorch-bin
-> +#
-> +# Precompiled wheels can be found at:
-> +# https://pypi.org/project/torchdata/#files
+> diff --git a/pkgs/applications/networking/asn/default.nix b/pkgs/applications/networking/asn/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    install -Dv asn "$out/bin/asn"
+> +
+> +    wrapProgram $out/bin/asn \
+> +      --prefix PATH : "${lib.makeBinPath [ curl whois bind mtr jq ipcalc grepcidr nmap aha ]}"
+> +  '';
+> +
+> +  meta = {
+> +    description = "OSINT command line tool for investigating network data"
 
-Normally I would try and get this from https://download.pytorch.org/ but I couldn't find it there
+Argh, sorry, completely missed that.
