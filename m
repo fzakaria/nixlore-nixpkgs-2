@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ops: init at 0.1.32
-Date: Sat, 20 Aug 2022 23:49:28 +0000
-Message-ID: <185193.c1221431407@nixpkgs.nixlore.dev>
-In-Reply-To: <185193@nixpkgs.nixlore.dev>
-References: <185193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silice: init at unstable-2022-08-05
+Date: Sun, 21 Aug 2022 02:11:26 +0000
+Message-ID: <185308.c1221451142@nixpkgs.nixlore.dev>
+In-Reply-To: <185308@nixpkgs.nixlore.dev>
+References: <185308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185193#issuecomment-1221431407
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185308#issuecomment-1221451142
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 185193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ops
+@SuperSandro2000 How do I reproduce this test failure?
