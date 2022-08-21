@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Sun, 21 Aug 2022 19:17:08 +0000
-Message-ID: <187636.rc950888666@nixpkgs.nixlore.dev>
-In-Reply-To: <187636.patch.4fc97dce3cfe@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev> <187636.patch.4fc97dce3cfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove kiyengar from maintainers
+Date: Sun, 21 Aug 2022 19:18:38 +0000
+Message-ID: <187781.r1079708376@nixpkgs.nixlore.dev>
+In-Reply-To: <187781@nixpkgs.nixlore.dev>
+References: <187781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#discussion_r950888666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187781#pullrequestreview-1079708376
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-> @@ -11,6 +11,44 @@ if isPyPy then null else buildPythonPackage rec {
->      sha256 = "sha256-1AC/uaN7E1ElPLQCZxzqfom97MKU6AFqcH9tHYrJNPk=";
->    };
->  
-> +  patches = [
-> +    #
+Changes requested.
 
-Can you try to condense this comment a bit?
+Please also delete your entry from ``maintainers/maintainer-list.nix``
