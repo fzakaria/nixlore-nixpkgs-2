@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] qtads: 3.2.0 -> 3.3.0
-Date: Sun, 21 Aug 2022 17:18:42 +0000
-Message-ID: <187769.patch.fd1690622fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] rauc: 1.6 -> 1.7
+Date: Sun, 21 Aug 2022 17:18:43 +0000
+Message-ID: <187769.patch.b4964ee4a27c@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/fd1690622fb79776376cd54d6ffcf3cac1e0c7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/b4964ee4a27c03fe6a839bc548da56795eb9e53c
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/qtads/default.nix | 4 ++--
+ pkgs/tools/misc/rauc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/qtads/default.nix b/pkgs/games/qtads/default.nix
-index 56ea9caf6415..c95d233cfbab 100644
---- a/pkgs/games/qtads/default.nix
-+++ b/pkgs/games/qtads/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/tools/misc/rauc/default.nix b/pkgs/tools/misc/rauc/default.nix
+index c99f2a460838..e51c77617369 100644
+--- a/pkgs/tools/misc/rauc/default.nix
++++ b/pkgs/tools/misc/rauc/default.nix
+@@ -13,13 +13,13 @@
  
- mkDerivation rec {
-   pname = "qtads";
--  version = "3.2.0";
-+  version = "3.3.0";
+ stdenv.mkDerivation rec {
+   pname = "rauc";
+-  version = "1.6";
++  version = "1.7";
  
    src = fetchFromGitHub {
-     owner = "realnc";
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-xMAGbOA+qtwMk5VT5yi//GDzTKtYfGku/Sm4l5smzEs=";
-+    sha256 = "sha256-CndN8l7GGIekfbz7OrTYIElL7SxRxEkiNiZP2NHuxOg=";
+-    sha256 = "sha256-HBeH9vzzfY7pG88xyoL+NJ78LMGphCAfyZiOxFSJnnc=";
++    sha256 = "sha256-Cst+hSMyuJw6b+ZA6XNVh0kVp7WUTiiXpO1TPeHA+sM=";
    };
  
-   nativeBuildInputs = [ pkg-config qmake ];
+   passthru = {
