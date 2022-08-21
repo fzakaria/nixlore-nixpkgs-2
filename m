@@ -1,13 +1,13 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] promise_jsoo: init at 0.3.1
-Date: Sun, 21 Aug 2022 19:35:27 +0000
-Message-ID: <172194.rc950890513@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 19:49:02 +0000
+Message-ID: <172194.rc950891900@nixpkgs.nixlore.dev>
 In-Reply-To: <172194.rc950789690@nixpkgs.nixlore.dev>
 References: <172194@nixpkgs.nixlore.dev> <172194.rc950789690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194#discussion_r950890513
-X-GitHub-Login: bhootd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194#discussion_r950891900
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,27 @@
 > +{ lib, fetchurl, buildDunePackage, ocaml, js_of_ocaml, ppxlib, js_of_ocaml-ppx, gen_js_api }:
 
-Can you help me understand this suggestion?
+The derivation does not use the `ocaml` parameter. So there is no need to have it as a parameter.
