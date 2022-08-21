@@ -1,12 +1,12 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gzdoom: Fix kdialog not found
-Date: Sun, 21 Aug 2022 11:54:00 +0000
-Message-ID: <187713.rc950833369@nixpkgs.nixlore.dev>
-In-Reply-To: <187713.patch.ed3b06d8b5ef@nixpkgs.nixlore.dev>
-References: <187713@nixpkgs.nixlore.dev> <187713.patch.ed3b06d8b5ef@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 11:56:40 +0000
+Message-ID: <187713.rc950833744@nixpkgs.nixlore.dev>
+In-Reply-To: <187713.rc950833369@nixpkgs.nixlore.dev>
+References: <187713@nixpkgs.nixlore.dev> <187713.rc950833369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713#discussion_r950833369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713#discussion_r950833744
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    fixupPhase = ''
 > +      wrapProgram $out/lib/gzdoom/gzdoom --prefix PATH ":" ${lib.makeBinPath [ kdialog ]}
 
-```suggestion
-      wrapProgram $out/lib/gzdoom/gzdoom --prefix PATH ":" ${lib.makeBinPath [ plasma5Packages.kdialog ]}
-```
+kdialog is an alias. which are not supported on hydra/nix-review
