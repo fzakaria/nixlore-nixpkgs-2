@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] valum: 0.3.16 -> 0.3.17
-Date: Sun, 21 Aug 2022 17:18:50 +0000
-Message-ID: <187769.patch.55097caf2d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] viddy: 0.3.5 -> 0.3.6
+Date: Sun, 21 Aug 2022 17:18:51 +0000
+Message-ID: <187769.patch.443504ce16ca@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/55097caf2d6e084c4a016a255db22ddc71f5bbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/443504ce16cabf08a9137d5e5bd14587b6fad022
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/valum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/viddy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/valum/default.nix b/pkgs/development/web/valum/default.nix
-index f62e9027af10..6301ec28c101 100644
---- a/pkgs/development/web/valum/default.nix
-+++ b/pkgs/development/web/valum/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+index dafb91b09f0d..0b48f4c6986f 100644
+--- a/pkgs/tools/misc/viddy/default.nix
++++ b/pkgs/tools/misc/viddy/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "valum";
--  version = "0.3.16";
-+  version = "0.3.17";
+ buildGoModule rec {
+   pname = "viddy";
+-  version = "0.3.5";
++  version = "0.3.6";
  
    src = fetchFromGitHub {
-     owner = "valum-framework";
-     repo = "valum";
+     owner = "sachaos";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "15lnk91gykm60rv31x3r1swp2bhzl3gwp12mf39smzi4bmf7h38f";
-+    sha256 = "sha256-GpzFtr6MueHGHA6BEc24oGSfjxyHxIlL52cq+0gmBAI=";
+-    sha256 = "sha256-+0Twa9OYIuyt1+F/sLkQSOj0u04r7y/DqYd11buquow=";
++    sha256 = "sha256-AcRfKu6P7b/HsuC6DTezbYLI9rQZwjklH/bs7mKITUk=";
    };
  
-   nativeBuildInputs = [ meson ninja pkg-config ];
+-  vendorSha256 = "sha256-LtRHnZF0ynnIp77K9anljqq42BumXohDMwlU7hzSxZk=";
++  vendorSha256 = "sha256-QxYM4N3E/BqmeNaofLR1crwFLVaF3IigDXKlKA2Bkuw=";
+ 
+   ldflags = [
+     "-s"
