@@ -1,35 +1,40 @@
-From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] maintainers: add eigengrau
-Date: Sun, 21 Aug 2022 17:19:47 +0000
-Message-ID: <187769.patch.bb2b3388df7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] ibus: remove wayland related ? null from inputs
+Date: Sun, 21 Aug 2022 17:19:48 +0000
+Message-ID: <187769.patch.77bf9d7a19e3@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/bb2b3388df7abbbd6e064609f09a46bd4c6c4e9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/77bf9d7a19e37a29925befceab2bb70a15c6ad97
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/inputmethods/ibus/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index be0cfb4930ca..f012c1b4495d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3744,6 +3744,12 @@
-     githubId = 537775;
-     name = "Emery Hemingway";
-   };
-+  eigengrau = {
-+    email = "seb@schattenkopie.de";
-+    name = "Sebastian Reuße";
-+    github = "eigengrau";
-+    githubId = 4939947;
-+  };
-   eikek = {
-     email = "eike.kettner@posteo.de";
-     github = "eikek";
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 3bcb5d01cf49..c25340e38350 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -29,15 +29,13 @@
+ , libnotify ? null
+ , enableUI ? true
+ , withWayland ? false
+-, libxkbcommon ? null
+-, wayland ? null
++, libxkbcommon
++, wayland
+ , buildPackages
+ , runtimeShell
+ , nixosTests
+ }:
+ 
+-assert withWayland -> wayland != null && libxkbcommon != null;
+-
+ with lib;
+ 
+ let
