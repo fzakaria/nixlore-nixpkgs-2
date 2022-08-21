@@ -1,15 +1,40 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #200533 from Ma27/backport-element
-Date: Sun, 21 Aug 2022 00:30:10 +0000
-Message-ID: <187665.patch.37e9b04dd221@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] linux: 4.14.298 -> 4.14.299
+Date: Sun, 21 Aug 2022 00:30:11 +0000
+Message-ID: <187665.patch.4a07f1102c29@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/37e9b04dd221eb11b6de8727e37ed55c7dbdfb6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/4a07f1102c291c99508971957a6a7cc3c230892c
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 37e9b04dd221eb11b6de8727e37ed55c7dbdfb6f is a merge and has no patch of its own.]
+(cherry picked from commit 9553d38c5ee2dc3972044daf082f8a0e86ea7219)
+---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 97fd9d525f37..7c2fc0ee9fdf 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.298";
++  version = "4.14.299";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0w8f7m3mdj6gcxdvsvxw5hqqfhwffpfl794rgianl4r6iad8w7s6";
++    sha256 = "0p5ic2mrb9vl3qkzvqxhia3kygjv8xa6s1kqkwgd6b4rmq1kc8r6";
+   };
+ } // (args.argsOverride or {}))
