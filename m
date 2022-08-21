@@ -1,25 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifeed: init at 0.2.1
-Date: Sun, 21 Aug 2022 17:54:14 +0000
-Message-ID: <187599.rc950879949@nixpkgs.nixlore.dev>
-In-Reply-To: <187599.patch.e2b04b01574d@nixpkgs.nixlore.dev>
-References: <187599@nixpkgs.nixlore.dev> <187599.patch.e2b04b01574d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: init at 0.72.1
+Date: Sun, 21 Aug 2022 17:56:17 +0000
+Message-ID: <187614.rc950880191@nixpkgs.nixlore.dev>
+In-Reply-To: <187614.patch.87f8b1d685fe@nixpkgs.nixlore.dev>
+References: <187614@nixpkgs.nixlore.dev> <187614.patch.87f8b1d685fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187599#discussion_r950879949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187614#discussion_r950880191
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11591,6 +11591,10 @@ with pkgs;
->  
->    tuir = callPackage ../applications/misc/tuir { };
->  
-> +  tuifeed = callPackage ../applications/networking/feedreaders/tuifeed {
-> +    inherit (darwin.appkle_sdk.frameworks) Security;
+> diff --git a/pkgs/applications/networking/asn/default.nix b/pkgs/applications/networking/asn/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    install -Dv asn "$out/bin/asn"
+> +
+> +    wrapProgram $out/bin/asn \
+> +      --prefix PATH : "${lib.makeBinPath [ curl whois bind mtr jq ipcalc grepcidr nmap aha ]}"
+> +  '';
+> +
+> +  meta = {
+> +    description = "OSINT command line tool for investigating network data"
 
 ```suggestion
-    inherit (darwin.apple_sdk.frameworks) Security;
+    description = "OSINT command line tool for investigating network data";
 ```
