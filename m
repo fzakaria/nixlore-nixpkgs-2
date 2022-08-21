@@ -1,33 +1,57 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] varnish71: 7.1.1 -> 7.1.2
-Date: Sun, 21 Aug 2022 00:29:26 +0000
-Message-ID: <187665.patch.fbced147ed77@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python310Packages.mpmath: fix CVE-2021-29063
+Date: Sun, 21 Aug 2022 00:29:27 +0000
+Message-ID: <187665.patch.c8ab7e5712e7@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/fbced147ed77c5406e716ace451e825bfd6b9db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/c8ab7e5712e7444e5251e7b392c9cadfeceaec67
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/varnishcache/varnish-cache/blob/7.1/doc/changes.rst#varnish-cache-712-2022-11-08
+(cherry picked from commit 7e5832d0039e51bb4b85d62b66212881abc4ccdf)
 ---
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/mpmath/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index bcea66bb39f7..c7cc46c7146b 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -53,7 +53,7 @@ in
-     hash = "sha256-UVkA2+tH/9MOs5BlyuAzFnmD7Pm9A6lDWic2B+HRKNs=";
+diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
+index 59ebfc7091e3..e3b3223966c9 100644
+--- a/pkgs/development/python-modules/mpmath/default.nix
++++ b/pkgs/development/python-modules/mpmath/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , setuptools-scm
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,12 +15,21 @@ buildPythonPackage rec {
+     sha256 = "79ffb45cf9f4b101a807595bcb3e72e0396202e0b1d25d689134b48c4216a81a";
    };
-   varnish71 = common {
--    version = "7.1.1";
--    hash = "sha256-LK++JZDn1Yp7rIrZm+kuRA/k04raaBbdiDbyL6UToZA=";
-+    version = "7.1.2";
-+    hash = "sha256-h+nezLrDgUSn1ad8o5vh8zBfg9n20qiNjYlRhxJ3k2c=";
-   };
- }
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-29063.patch";
++      url = "https://github.com/fredrik-johansson/mpmath/commit/46d44c3c8f3244017fe1eb102d564eb4ab8ef750.patch";
++      hash = "sha256-DaZ6nj9rEsjTAomu481Ujun364bL5E6lkXFvgBfHyeA=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+-  # error: invalid command 'test'
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage    = "https://mpmath.org/";
