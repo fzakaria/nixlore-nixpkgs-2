@@ -1,12 +1,12 @@
 From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sd-image: make firmware partition reproducible, sd-image, dvd-image: get rid of faketime related warnings
-Date: Fri, 19 Aug 2022 13:33:07 +0000
-Message-ID: <158967.rc950195299@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 17:30:36 +0000
+Message-ID: <158967.rc950877458@nixpkgs.nixlore.dev>
 In-Reply-To: <158967.rc950175241@nixpkgs.nixlore.dev>
 References: <158967@nixpkgs.nixlore.dev> <158967.rc950175241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967#discussion_r950195299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967#discussion_r950877458
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          mcopy -pvm -i ../firmware_part.img "$f" "::/$f"
 > +        done)
 
-Yes, it's just about the working directory.
-
-I just left it like that since that is how it was done before, but either way is fine for me.
+I committed and tested the suggested change now. Works as expected. Thanks, @SuperSandro2000.
