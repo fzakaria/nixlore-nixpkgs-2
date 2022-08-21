@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] thunderbird*-102: 102.0.3 -> 102.1.2
-Date: Sun, 21 Aug 2022 13:42:53 +0000
-Message-ID: <187740.c1221548981@nixpkgs.nixlore.dev>
-In-Reply-To: <187740@nixpkgs.nixlore.dev>
-References: <187740@nixpkgs.nixlore.dev>
+Subject: Google Lighthouse
+Date: Sun, 21 Aug 2022 13:45:09 +0000
+Message-ID: <187747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187740#issuecomment-1221548981
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187747
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both running fine for me, so far.
+**Project description**
+
+ Automated auditing, performance metrics, and best practices for the web. 
+
+**Metadata**
+
+* homepage URL: https://developer.chrome.com/docs/lighthouse/overview/
+* source URL: https://github.com/GoogleChrome/lighthouse
+* license: apache
+* platforms: unsure
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187747
