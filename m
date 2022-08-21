@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.duckdb-engine: 0.2.0 -> 0.5.0
-Date: Sun, 21 Aug 2022 17:19:57 +0000
-Message-ID: <187769.patch.17fa3e8c274b@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] anki: build with python 3.9
+Date: Sun, 21 Aug 2022 17:19:58 +0000
+Message-ID: <187769.patch.20b2f59523a5@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/17fa3e8c274b782cba92617bca2ddc5cad401fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/20b2f59523a5afaf8f8bc011e945adc754874739
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Current version is broken with Python 3.10 [0].
 
-diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-index 234f014a7af1..c896793937cc 100644
---- a/pkgs/development/python-modules/duckdb-engine/default.nix
-+++ b/pkgs/development/python-modules/duckdb-engine/default.nix
-@@ -13,7 +13,7 @@
+[0]: https://forums.ankiweb.net/t/error-closing-with-python-3-10-py-ssize-t-clean/14380/5
+---
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a864aa575a5..da418c3a5d77 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -224,7 +224,9 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "duckdb-engine";
--  version = "0.2.0";
-+  version = "0.5.0";
-   format = "pyproject";
+   anders = callPackage ../applications/science/logic/anders { };
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     repo = "duckdb_engine";
-     owner = "Mause";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UoTGFsno92iejBGvCsJ/jnhKJ41K9eTGwC7DomAp7IE=";
-+    hash = "sha256-6bR2pt7gUHZu4I7VmJgVsFT9u3/e4c9RAKHHlbX/Tyk=";
+-  ankisyncd = callPackage ../servers/ankisyncd { };
++  ankisyncd = callPackage ../servers/ankisyncd {
++    python3 = python39;
++  };
+ 
+   ani-cli = callPackage ../applications/video/ani-cli { };
+ 
+@@ -32056,7 +32058,7 @@ with pkgs;
+ 
+   angband = callPackage ../games/angband { };
+ 
+-  anki = python3Packages.callPackage ../games/anki {
++  anki = python39Packages.callPackage ../games/anki {
+     inherit (darwin.apple_sdk.frameworks) CoreAudio;
    };
- 
-   nativeBuildInputs = [ poetry-core ];
+   anki-bin = callPackage ../games/anki/bin.nix { buildFHSUserEnv = buildFHSUserEnvBubblewrap; };
