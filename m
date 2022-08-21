@@ -1,58 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.napari-npe2: adjust inputs
-Date: Sun, 21 Aug 2022 15:03:39 +0000
-Message-ID: <187755.patch.1cfd3c3a3fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.napari: adjust inputs
+Date: Sun, 21 Aug 2022 15:03:40 +0000
+Message-ID: <187755.patch.b29a6d38c0f5@nixpkgs.nixlore.dev>
 In-Reply-To: <187755@nixpkgs.nixlore.dev>
 References: <187755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187755/commits/1cfd3c3a3fb3baf6fa5a2735d38162969e9fa527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187755/commits/b29a6d38c0f54b6aa10964295170a66e30976964
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
-- add pythonImportsCheck
 ---
- .../python-modules/napari-npe2/default.nix    | 39 ++++++++++++-------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ .../python-modules/napari/default.nix         | 94 +++++++++++--------
+ 1 file changed, 57 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
-index 4ca75cf0237c..f6658ad1f6f8 100644
---- a/pkgs/development/python-modules/napari-npe2/default.nix
-+++ b/pkgs/development/python-modules/napari-npe2/default.nix
-@@ -1,25 +1,27 @@
+diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
+index a55d45bccce9..4e4fffa53063 100644
+--- a/pkgs/development/python-modules/napari/default.nix
++++ b/pkgs/development/python-modules/napari/default.nix
+@@ -1,42 +1,50 @@
  { lib
+ , mkDerivationWith
 +, appdirs
-+, build
  , buildPythonPackage
- , fetchFromGitHub
--, appdirs
--, pyyaml
--, pytomlpp
--, pydantic
- , magicgui
--, typer
+-, fetchFromGitHub
 -, setuptools-scm
- , napari # reverse dependency, for tests
-+, psygnal
-+, pydantic
+-, superqt
+-, typing-extensions
+-, tifffile
+-, napari-npe2
+-, pint
+-, pyyaml
+-, numpydoc
++, cachey
+ , dask
+-, magicgui
+ , docstring-parser
+-, appdirs
++, fetchFromGitHub
+ , imageio
+-, pyopengl
+-, cachey
++, jsonschema
++, magicgui
++, napari-console
++, napari-npe2
+ , napari-svg
++, numpydoc
++, pint
+ , psutil
+-, napari-console
+-, wrapt
+ , pydantic
+-, tqdm
+-, jsonschema
++, pyopengl
++, pillow
 +, pythonOlder
-+, pytomlpp
 +, pyyaml
-+, rich
++, scikitimage
+ , scipy
 +, setuptools-scm
-+, typer
- }:
- 
--let
-+buildPythonPackage rec {
-   pname = "napari-npe2";
-   version = "0.5.1";
--in
--buildPythonPackage {
--  inherit pname version;
++, superqt
++, tifffile
++, toolz
++, tqdm
++, typing-extensions
++, vispy
+ , wrapQtAppsHook
+-}: mkDerivationWith buildPythonPackage rec {
++, wrapt
++}:
++
++mkDerivationWith buildPythonPackage rec {
+   pname = "napari";
+   version = "0.4.16";
 -
    format = "pyproject";
  
@@ -60,35 +84,78 @@ index 4ca75cf0237c..f6658ad1f6f8 100644
 +
    src = fetchFromGitHub {
      owner = "napari";
-     repo = "npe2";
-@@ -34,19 +36,26 @@ buildPythonPackage {
-     # but then setuptools refuses to acknowledge it when building napari
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-Fx3DoTIb2ev5wMP/gmprPIoxeF2f+Cbac6pnWB/zTTw=";
++    hash = "sha256-Fx3DoTIb2ev5wMP/gmprPIoxeF2f+Cbac6pnWB/zTTw=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -45,38 +53,50 @@
      setuptools-scm
+     wrapQtAppsHook
    ];
 +
    propagatedBuildInputs = [
-     appdirs
+-    napari-npe2
++    appdirs
+     cachey
+-    napari-svg
+-    napari-console
+-    superqt
+-    magicgui
+-    typing-extensions
+-    tifffile
+-    pint
 -    pyyaml
--    pytomlpp
--    pydantic
-+    build
-     magicgui
-+    pydantic
-+    pytomlpp
+-    numpydoc
+-    dask
++    dask.optional-dependencies.array
+     docstring-parser
+-    appdirs
+     imageio
+-    pyopengl
++    jsonschema
++    magicgui
++    napari-console
++    napari-npe2
++    napari-svg
++    numpydoc
++    pint
++    pillow
+     psutil
+-    wrapt
+     pydantic
+-    tqdm
+-    jsonschema
++    pyopengl
 +    pyyaml
-+    rich
-     typer
++    scikitimage
+     scipy
++    superqt
++    tifffile
++    toolz
++    tqdm
++    typing-extensions
++    vispy
++    wrapt
    ];
  
-+  pythonImportsCheck = [
-+    "npe2"
-+  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "scikit-image>=0.19.1" "scikit-image" \
++      --replace "vispy>=0.10.0,<0.11" "vispy"
++  '';
 +
-   passthru.tests = { inherit napari; };
+   dontUseSetuptoolsCheck = true;
++
+   postFixup = ''
+     wrapQtApp $out/bin/napari
+   '';
  
    meta = with lib; {
--    description = "Yet another plugin system for napari (the image visualizer)";
-+    description = "Plugin system for napari (the image visualizer)";
-     homepage = "https://github.com/napari/npe2";
+-    description = "A fast, interactive, multi-dimensional image viewer for python";
++    description = "A fast, interactive, multi-dimensional image viewer";
+     homepage = "https://github.com/napari/napari";
      license = licenses.bsd3;
      maintainers = with maintainers; [ SomeoneSerge ];
