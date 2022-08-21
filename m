@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.9.5 -> 0.9.6
-Date: Sun, 21 Aug 2022 20:48:12 +0000
-Message-ID: <187789.patch.8546d723f3bf@nixpkgs.nixlore.dev>
-In-Reply-To: <187789@nixpkgs.nixlore.dev>
-References: <187789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifeed: init at 0.2.1
+Date: Sun, 21 Aug 2022 20:53:12 +0000
+Message-ID: <187599.c1221619024@nixpkgs.nixlore.dev>
+In-Reply-To: <187599@nixpkgs.nixlore.dev>
+References: <187599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187789/commits/8546d723f3bfb01ef23b2207d9eea4a75a529cc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187599#issuecomment-1221619024
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/shellhub-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index d1458745774f..f702eb7bfd5c 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.9.5";
-+  version = "0.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "EBtQOli8jh5Ful39tR4U/H3KH517LmoYfqVyydQQTpA=";
-+    sha256 = "Ag1rwBWeVUBKxnsIGNDwz9UmHwpklwF6UjM8IPudZTs=";
-   };
- 
-   modRoot = "./agent";
+@ofborg eval
