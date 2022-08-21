@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daemontools: add manpages from Debian
-Date: Sun, 21 Aug 2022 15:08:28 +0000
-Message-ID: <186354.c1221563799@nixpkgs.nixlore.dev>
-In-Reply-To: <186354@nixpkgs.nixlore.dev>
-References: <186354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: fix units starting with dash not being able to reload
+Date: Sun, 21 Aug 2022 15:31:53 +0000
+Message-ID: <186503.merged.1661095913@nixpkgs.nixlore.dev>
+In-Reply-To: <186503@nixpkgs.nixlore.dev>
+References: <186503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186354#issuecomment-1221563799
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186503
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- daemontools
+Merged into master as 8c4a3b279be85bd863138e69f09ee88d3f969b5b.
