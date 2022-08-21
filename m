@@ -1,44 +1,780 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.pyfakefs: 4.6.2 -> 4.6.3
-Date: Sun, 21 Aug 2022 00:30:38 +0000
-Message-ID: <187665.patch.208943d64368@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] libtiff: add patches for CVE-2022-3626, CVE-2022-3627, CVE-2022-3597, CVE-2022-3598 & CVE-2022-3570
+Date: Sun, 21 Aug 2022 00:30:39 +0000
+Message-ID: <187665.patch.d27b1b9e871b@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/208943d643684b575fd249dbde8c5dbd226c4148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/d27b1b9e871b7b06c12f50166fd3c529f89d1c20
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b226724c859759656b0befb0990e84cc3bb8df1a)
-
-The changelog since 4.5.6 doesn't sound risky to me:
-https://github.com/pytest-dev/pyfakefs/blob/v4.6.3/CHANGES.md
-and this fixes its tests which regressed probably with
-minor python update.
 ---
- pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../4.3.0-CVE-2022-3598.CVE-2022-3570.patch   | 648 ++++++++++++++++++
+ ...022-3626.CVE-2022-3627.CVE-2022-3597.patch |  80 +++
+ .../development/libraries/libtiff/default.nix |   7 +
+ 3 files changed, 735 insertions(+)
+ create mode 100644 pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3598.CVE-2022-3570.patch
+ create mode 100644 pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3626.CVE-2022-3627.CVE-2022-3597.patch
 
-diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
-index 9f9dbe7fd7bf..bac9202a2b22 100644
---- a/pkgs/development/python-modules/pyfakefs/default.nix
-+++ b/pkgs/development/python-modules/pyfakefs/default.nix
-@@ -7,13 +7,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "4.6.2";
-+  version = "4.6.3";
-   pname = "pyfakefs";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-jdnIAgvNCB8llleoadXq+cynuzZzx/A7+uiyi751mbY=";
-+    sha256 = "sha256-bfEqfPZXY3obA2vCAFlyfGQvkpkOkP7i+wA9qjzabKE=";
-   };
+diff --git a/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3598.CVE-2022-3570.patch b/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3598.CVE-2022-3570.patch
+new file mode 100644
+index 000000000000..def14ec37351
+--- /dev/null
++++ b/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3598.CVE-2022-3570.patch
+@@ -0,0 +1,648 @@
++Based on upstream cfbb883bf6ea7bedcb04177cc4e52d304522fdff, adjusted to
++apply to 4.3.0's tiffcrop
++
++diff --git a/tools/tiffcrop.c b/tools/tiffcrop.c
++index bfaa4131..1f1eeab6 100644
++--- a/tools/tiffcrop.c
+++++ b/tools/tiffcrop.c
++@@ -111,7 +111,7 @@
++   */
++ 
++ static   char tiffcrop_version_id[] = "2.4.1-nixpkgs";
++-static   char tiffcrop_rev_date[] = "26-08-2022";
+++static   char tiffcrop_rev_date[] = "27-08-2022";
++ 
++ #include "tif_config.h"
++ #include "libport.h"
++@@ -208,6 +208,10 @@ static   char tiffcrop_rev_date[] = "26-08-2022";
++ 
++ #define TIFF_DIR_MAX  65534
++ 
+++/* Some conversion subroutines require image buffers, which are at least 3 bytes
+++ * larger than the necessary size for the image itself. */
+++#define NUM_BUFF_OVERSIZE_BYTES   3
+++
++ /* Offsets into buffer for margins and fixed width and length segments */
++ struct offset {
++   uint32_t  tmargin;
++@@ -229,7 +233,7 @@ struct offset {
++  */
++ 
++ struct  buffinfo {
++-  uint32_t size;           /* size of this buffer */
+++  size_t size;           /* size of this buffer */
++   unsigned char *buffer; /* address of the allocated buffer */
++ };
++ 
++@@ -806,8 +810,8 @@ static int readContigTilesIntoBuffer (TIFF* in, uint8_t* buf,
++   uint32_t dst_rowsize, shift_width;
++   uint32_t bytes_per_sample, bytes_per_pixel;
++   uint32_t trailing_bits, prev_trailing_bits;
++-  uint32_t tile_rowsize  = TIFFTileRowSize(in);
++-  uint32_t src_offset, dst_offset;
+++  tmsize_t tile_rowsize  = TIFFTileRowSize(in);
+++  tmsize_t src_offset, dst_offset;
++   uint32_t row_offset, col_offset;
++   uint8_t *bufp = (uint8_t*) buf;
++   unsigned char *src = NULL;
++@@ -857,7 +861,7 @@ static int readContigTilesIntoBuffer (TIFF* in, uint8_t* buf,
++       TIFFError("readContigTilesIntoBuffer", "Integer overflow when calculating buffer size.");
++       exit(EXIT_FAILURE);
++   }
++-  tilebuf = limitMalloc(tile_buffsize + 3);
+++  tilebuf = limitMalloc(tile_buffsize + NUM_BUFF_OVERSIZE_BYTES);
++   if (tilebuf == 0)
++     return 0;
++   tilebuf[tile_buffsize] = 0;
++@@ -1020,7 +1024,7 @@ static int  readSeparateTilesIntoBuffer (TIFF* in, uint8_t *obuf,
++   for (sample = 0; (sample < spp) && (sample < MAX_SAMPLES); sample++)
++     {
++     srcbuffs[sample] = NULL;
++-    tbuff = (unsigned char *)limitMalloc(tilesize + 8);
+++    tbuff = (unsigned char *)limitMalloc(tilesize + NUM_BUFF_OVERSIZE_BYTES);
++     if (!tbuff)
++       {
++       TIFFError ("readSeparateTilesIntoBuffer", 
++@@ -1214,7 +1218,8 @@ writeBufferToSeparateStrips (TIFF* out, uint8_t* buf,
++   }
++   rowstripsize = rowsperstrip * bytes_per_sample * (width + 1); 
++ 
++-  obuf = limitMalloc (rowstripsize);
+++  /* Add 3 padding bytes for extractContigSamples32bits */
+++  obuf = limitMalloc (rowstripsize + NUM_BUFF_OVERSIZE_BYTES);
++   if (obuf == NULL)
++     return 1;
++   
++@@ -1227,7 +1232,7 @@ writeBufferToSeparateStrips (TIFF* out, uint8_t* buf,
++       stripsize = TIFFVStripSize(out, nrows);
++       src = buf + (row * rowsize);
++       total_bytes += stripsize;
++-      memset (obuf, '\0', rowstripsize);
+++      memset (obuf, '\0',rowstripsize + NUM_BUFF_OVERSIZE_BYTES);
++       if (extractContigSamplesToBuffer(obuf, src, nrows, width, s, spp, bps, dump))
++         {
++         _TIFFfree(obuf);
++@@ -1235,10 +1240,15 @@ writeBufferToSeparateStrips (TIFF* out, uint8_t* buf,
++ 	}
++       if ((dump->outfile != NULL) && (dump->level == 1))
++         {
++-        dump_info(dump->outfile, dump->format,"", 
+++          if (scanlinesize > 0x0ffffffffULL) {
+++              dump_info(dump->infile, dump->format, "loadImage",
+++                  "Attention: scanlinesize %"PRIu64" is larger than UINT32_MAX.\nFollowing dump might be wrong.",
+++                  scanlinesize);
+++          }
+++          dump_info(dump->outfile, dump->format,"",
++                   "Sample %2d, Strip: %2d, bytes: %4d, Row %4d, bytes: %4d, Input offset: %6d", 
++-                  s + 1, strip + 1, stripsize, row + 1, scanlinesize, src - buf);
++-        dump_buffer(dump->outfile, dump->format, nrows, scanlinesize, row, obuf);
+++                  s + 1, strip + 1, stripsize, row + 1, (uint32_t)scanlinesize, src - buf);
+++        dump_buffer(dump->outfile, dump->format, nrows, (uint32_t)scanlinesize, row, obuf);
++ 	}
++ 
++       if (TIFFWriteEncodedStrip(out, strip++, obuf, stripsize) < 0)
++@@ -1265,7 +1275,7 @@ static int writeBufferToContigTiles (TIFF* out, uint8_t* buf, uint32_t imageleng
++   uint32_t tl, tw;
++   uint32_t row, col, nrow, ncol;
++   uint32_t src_rowsize, col_offset;
++-  uint32_t tile_rowsize  = TIFFTileRowSize(out);
+++  tmsize_t tile_rowsize  = TIFFTileRowSize(out);
++   uint8_t* bufp = (uint8_t*) buf;
++   tsize_t tile_buffsize = 0;
++   tsize_t tilesize = TIFFTileSize(out);
++@@ -1308,9 +1318,11 @@ static int writeBufferToContigTiles (TIFF* out, uint8_t* buf, uint32_t imageleng
++   }
++   src_rowsize = ((imagewidth * spp * bps) + 7U) / 8;
++ 
++-  tilebuf = limitMalloc(tile_buffsize);
+++  /* Add 3 padding bytes for extractContigSamples32bits */
+++  tilebuf = limitMalloc(tile_buffsize + NUM_BUFF_OVERSIZE_BYTES);
++   if (tilebuf == 0)
++     return 1;
+++  memset(tilebuf, 0, tile_buffsize + NUM_BUFF_OVERSIZE_BYTES);
++   for (row = 0; row < imagelength; row += tl)
++     {
++     nrow = (row + tl > imagelength) ? imagelength - row : tl;
++@@ -1356,7 +1368,8 @@ static int writeBufferToSeparateTiles (TIFF* out, uint8_t* buf, uint32_t imagele
++                                        uint32_t imagewidth, tsample_t spp,
++                                        struct dump_opts * dump)
++   {
++-  tdata_t obuf = limitMalloc(TIFFTileSize(out));
+++  /* Add 3 padding bytes for extractContigSamples32bits */
+++  tdata_t obuf = limitMalloc(TIFFTileSize(out) + NUM_BUFF_OVERSIZE_BYTES);
++   uint32_t tl, tw;
++   uint32_t row, col, nrow, ncol;
++   uint32_t src_rowsize, col_offset;
++@@ -1366,6 +1379,7 @@ static int writeBufferToSeparateTiles (TIFF* out, uint8_t* buf, uint32_t imagele
++ 
++   if (obuf == NULL)
++     return 1;
+++  memset(obuf, 0, TIFFTileSize(out) + NUM_BUFF_OVERSIZE_BYTES);
++ 
++   if( !TIFFGetField(out, TIFFTAG_TILELENGTH, &tl) ||
++       !TIFFGetField(out, TIFFTAG_TILEWIDTH, &tw) ||
++@@ -1791,14 +1805,14 @@ void  process_command_opts (int argc, char *argv[], char *mp, char *mode, uint32
++                       
++                     *opt_offset = '\0';
++                     /* convert option to lowercase */
++-                    end = strlen (opt_ptr);
+++                    end = (unsigned int)strlen (opt_ptr);
++                     for (i = 0; i < end; i++)
++                       *(opt_ptr + i) = tolower((int) *(opt_ptr + i));
++                     /* Look for dump format specification */
++                     if (strncmp(opt_ptr, "for", 3) == 0)
++                       {
++ 		      /* convert value to lowercase */
++-                      end = strlen (opt_offset + 1);
+++                      end = (unsigned int)strlen (opt_offset + 1);
++                       for (i = 1; i <= end; i++)
++                         *(opt_offset + i) = tolower((int) *(opt_offset + i));
++                       /* check dump format value */
++@@ -2271,6 +2285,8 @@ main(int argc, char* argv[])
++   size_t length;
++   char   temp_filename[PATH_MAX + 16]; /* Extra space keeps the compiler from complaining */
++ 
+++  assert(NUM_BUFF_OVERSIZE_BYTES >= 3);
+++
++   little_endian = *((unsigned char *)&little_endian) & '1';
++ 
++   initImageData(&image);
++@@ -3190,13 +3206,13 @@ extractContigSamples32bits (uint8_t *in, uint8_t *out, uint32_t cols,
++       /* If we have a full buffer's worth, write it out */
++       if (ready_bits >= 32)
++         {
++-        bytebuff1 = (buff2 >> 56);
+++        bytebuff1 = (uint8_t)(buff2 >> 56);
++         *dst++ = bytebuff1;
++-        bytebuff2 = (buff2 >> 48);
+++        bytebuff2 = (uint8_t)(buff2 >> 48);
++         *dst++ = bytebuff2;
++-        bytebuff3 = (buff2 >> 40);
+++        bytebuff3 = (uint8_t)(buff2 >> 40);
++         *dst++ = bytebuff3;
++-        bytebuff4 = (buff2 >> 32);
+++        bytebuff4 = (uint8_t)(buff2 >> 32);
++         *dst++ = bytebuff4;
++         ready_bits -= 32;
++                     
++@@ -3571,13 +3587,13 @@ extractContigSamplesShifted32bits (uint8_t *in, uint8_t *out, uint32_t cols,
++         }
++       else  /* If we have a full buffer's worth, write it out */
++         {
++-        bytebuff1 = (buff2 >> 56);
+++        bytebuff1 = (uint8_t)(buff2 >> 56);
++         *dst++ = bytebuff1;
++-        bytebuff2 = (buff2 >> 48);
+++        bytebuff2 = (uint8_t)(buff2 >> 48);
++         *dst++ = bytebuff2;
++-        bytebuff3 = (buff2 >> 40);
+++        bytebuff3 = (uint8_t)(buff2 >> 40);
++         *dst++ = bytebuff3;
++-        bytebuff4 = (buff2 >> 32);
+++        bytebuff4 = (uint8_t)(buff2 >> 32);
++         *dst++ = bytebuff4;
++         ready_bits -= 32;
++                     
++@@ -3754,10 +3770,10 @@ extractContigSamplesToTileBuffer(uint8_t *out, uint8_t *in, uint32_t rows, uint3
++ static int readContigStripsIntoBuffer (TIFF* in, uint8_t* buf)
++ {
++         uint8_t* bufp = buf;
++-        int32_t  bytes_read = 0;
+++        tmsize_t  bytes_read = 0;
++         uint32_t strip, nstrips   = TIFFNumberOfStrips(in);
++-        uint32_t stripsize = TIFFStripSize(in);
++-        uint32_t rows = 0;
+++        tmsize_t stripsize = TIFFStripSize(in);
+++        tmsize_t rows = 0;
++         uint32_t rps = TIFFGetFieldDefaulted(in, TIFFTAG_ROWSPERSTRIP, &rps);
++         tsize_t scanline_size = TIFFScanlineSize(in);
++ 
++@@ -3770,11 +3786,11 @@ static int readContigStripsIntoBuffer (TIFF* in, uint8_t* buf)
++                 bytes_read = TIFFReadEncodedStrip (in, strip, bufp, -1);
++                 rows = bytes_read / scanline_size;
++                 if ((strip < (nstrips - 1)) && (bytes_read != (int32_t)stripsize))
++-                        TIFFError("", "Strip %"PRIu32": read %"PRId32" bytes, strip size %"PRIu32,
+++                        TIFFError("", "Strip %"PRIu32": read %"PRId64" bytes, strip size %"PRIu64,
++                                   strip + 1, bytes_read, stripsize);
++ 
++                 if (bytes_read < 0 && !ignore) {
++-                        TIFFError("", "Error reading strip %"PRIu32" after %"PRIu32" rows",
+++                        TIFFError("", "Error reading strip %"PRIu32" after %"PRIu64" rows",
++                                   strip, rows);
++                         return 0;
++                 }
++@@ -4239,13 +4255,13 @@ combineSeparateSamples32bits (uint8_t *in[], uint8_t *out, uint32_t cols,
++ 	/* If we have a full buffer's worth, write it out */
++ 	if (ready_bits >= 32)
++ 	  {
++-	  bytebuff1 = (buff2 >> 56);
+++	  bytebuff1 = (uint8_t)(buff2 >> 56);
++ 	  *dst++ = bytebuff1;
++-	  bytebuff2 = (buff2 >> 48);
+++	  bytebuff2 = (uint8_t)(buff2 >> 48);
++ 	  *dst++ = bytebuff2;
++-	  bytebuff3 = (buff2 >> 40);
+++	  bytebuff3 = (uint8_t)(buff2 >> 40);
++ 	  *dst++ = bytebuff3;
++-	  bytebuff4 = (buff2 >> 32);
+++	  bytebuff4 = (uint8_t)(buff2 >> 32);
++ 	  *dst++ = bytebuff4;
++ 	  ready_bits -= 32;
++                     
++@@ -4288,10 +4304,10 @@ combineSeparateSamples32bits (uint8_t *in[], uint8_t *out, uint32_t cols,
++ 	         "Row %3d, Col %3d, Src byte offset %3d  bit offset %2d  Dst offset %3d",
++ 		 row + 1, col + 1, src_byte, src_bit, dst - out);
++ 
++-      dump_long (dumpfile, format, "Match bits ", matchbits);
+++      dump_wide (dumpfile, format, "Match bits ", matchbits);
++       dump_data (dumpfile, format, "Src   bits ", src, 4);
++-      dump_long (dumpfile, format, "Buff1 bits ", buff1);
++-      dump_long (dumpfile, format, "Buff2 bits ", buff2);
+++      dump_wide (dumpfile, format, "Buff1 bits ", buff1);
+++      dump_wide (dumpfile, format, "Buff2 bits ", buff2);
++       dump_byte (dumpfile, format, "Write bits1", bytebuff1);
++       dump_byte (dumpfile, format, "Write bits2", bytebuff2);
++       dump_info (dumpfile, format, "", "Ready bits:  %2d", ready_bits); 
++@@ -4764,13 +4780,13 @@ combineSeparateTileSamples32bits (uint8_t *in[], uint8_t *out, uint32_t cols,
++ 	/* If we have a full buffer's worth, write it out */
++ 	if (ready_bits >= 32)
++ 	  {
++-	  bytebuff1 = (buff2 >> 56);
+++	  bytebuff1 = (uint8_t)(buff2 >> 56);
++ 	  *dst++ = bytebuff1;
++-	  bytebuff2 = (buff2 >> 48);
+++	  bytebuff2 = (uint8_t)(buff2 >> 48);
++ 	  *dst++ = bytebuff2;
++-	  bytebuff3 = (buff2 >> 40);
+++	  bytebuff3 = (uint8_t)(buff2 >> 40);
++ 	  *dst++ = bytebuff3;
++-	  bytebuff4 = (buff2 >> 32);
+++	  bytebuff4 = (uint8_t)(buff2 >> 32);
++ 	  *dst++ = bytebuff4;
++ 	  ready_bits -= 32;
++                     
++@@ -4813,10 +4829,10 @@ combineSeparateTileSamples32bits (uint8_t *in[], uint8_t *out, uint32_t cols,
++ 	         "Row %3d, Col %3d, Src byte offset %3d  bit offset %2d  Dst offset %3d",
++ 		 row + 1, col + 1, src_byte, src_bit, dst - out);
++ 
++-      dump_long (dumpfile, format, "Match bits ", matchbits);
+++      dump_wide (dumpfile, format, "Match bits ", matchbits);
++       dump_data (dumpfile, format, "Src   bits ", src, 4);
++-      dump_long (dumpfile, format, "Buff1 bits ", buff1);
++-      dump_long (dumpfile, format, "Buff2 bits ", buff2);
+++      dump_wide (dumpfile, format, "Buff1 bits ", buff1);
+++      dump_wide (dumpfile, format, "Buff2 bits ", buff2);
++       dump_byte (dumpfile, format, "Write bits1", bytebuff1);
++       dump_byte (dumpfile, format, "Write bits2", bytebuff2);
++       dump_info (dumpfile, format, "", "Ready bits:  %2d", ready_bits); 
++@@ -4839,7 +4855,7 @@ static int readSeparateStripsIntoBuffer (TIFF *in, uint8_t *obuf, uint32_t lengt
++   {
++   int i, bytes_per_sample, bytes_per_pixel, shift_width, result = 1;
++   uint32_t j;
++-  int32_t  bytes_read = 0;
+++  tmsize_t  bytes_read = 0;
++   uint16_t bps = 0, planar;
++   uint32_t nstrips;
++   uint32_t strips_per_sample;
++@@ -4905,7 +4921,7 @@ static int readSeparateStripsIntoBuffer (TIFF *in, uint8_t *obuf, uint32_t lengt
++   for (s = 0; (s < spp) && (s < MAX_SAMPLES); s++)
++     {
++     srcbuffs[s] = NULL;
++-    buff = limitMalloc(stripsize + 3);
+++    buff = limitMalloc(stripsize + NUM_BUFF_OVERSIZE_BYTES);
++     if (!buff)
++       {
++       TIFFError ("readSeparateStripsIntoBuffer", 
++@@ -4928,7 +4944,7 @@ static int readSeparateStripsIntoBuffer (TIFF *in, uint8_t *obuf, uint32_t lengt
++       buff = srcbuffs[s];
++       strip = (s * strips_per_sample) + j; 
++       bytes_read = TIFFReadEncodedStrip (in, strip, buff, stripsize);
++-      rows_this_strip = bytes_read / src_rowsize;
+++      rows_this_strip = (uint32_t)(bytes_read / src_rowsize);
++       if (bytes_read < 0 && !ignore)
++         {
++         TIFFError(TIFFFileName(in),
++@@ -5929,13 +5945,14 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
++   uint16_t   input_compression = 0, input_photometric = 0;
++   uint16_t   subsampling_horiz, subsampling_vert;
++   uint32_t   width = 0, length = 0;
++-  uint32_t   stsize = 0, tlsize = 0, buffsize = 0, scanlinesize = 0;
+++  tmsize_t   stsize = 0, tlsize = 0, buffsize = 0;
+++  tmsize_t   scanlinesize = 0;
++   uint32_t   tw = 0, tl = 0;       /* Tile width and length */
++-  uint32_t   tile_rowsize = 0;
+++  tmsize_t   tile_rowsize = 0;
++   unsigned char *read_buff = NULL;
++   unsigned char *new_buff  = NULL;
++   int      readunit = 0;
++-  static   uint32_t  prev_readsize = 0;
+++  static   tmsize_t  prev_readsize = 0;
++ 
++   TIFFGetFieldDefaulted(in, TIFFTAG_BITSPERSAMPLE, &bps);
++   TIFFGetFieldDefaulted(in, TIFFTAG_SAMPLESPERPIXEL, &spp);
++@@ -6192,6 +6209,8 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
++     /* The buffsize_check and the possible adaptation of buffsize 
++      * has to account also for padding of each line to a byte boundary. 
++      * This is assumed by mirrorImage() and rotateImage().
+++     * Furthermore, functions like extractContigSamplesShifted32bits()
+++     * need a buffer, which is at least 3 bytes larger than the actual image.
++      * Otherwise buffer-overflow might occur there.
++      */
++     buffsize_check = length * (uint32_t)(((width * spp * bps) + 7) / 8);
++@@ -6243,7 +6262,7 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
++         TIFFError("loadImage", "Unable to allocate/reallocate read buffer");
++         return (-1);
++     }
++-    read_buff = (unsigned char *)limitMalloc(buffsize+3);
+++    read_buff = (unsigned char *)limitMalloc(buffsize + NUM_BUFF_OVERSIZE_BYTES);
++   }
++   else
++     {
++@@ -6254,11 +6273,11 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
++           TIFFError("loadImage", "Unable to allocate/reallocate read buffer");
++           return (-1);
++       }
++-      new_buff = _TIFFrealloc(read_buff, buffsize+3);
+++      new_buff = _TIFFrealloc(read_buff, buffsize + NUM_BUFF_OVERSIZE_BYTES);
++       if (!new_buff)
++         {
++ 	free (read_buff);
++-        read_buff = (unsigned char *)limitMalloc(buffsize+3);
+++        read_buff = (unsigned char *)limitMalloc(buffsize + NUM_BUFF_OVERSIZE_BYTES);
++         }
++       else
++         read_buff = new_buff;
++@@ -6331,8 +6350,13 @@ loadImage(TIFF* in, struct image_data *image, struct dump_opts *dump, unsigned c
++     dump_info  (dump->infile, dump->format, "", 
++                 "Bits per sample %"PRIu16", Samples per pixel %"PRIu16, bps, spp);
++ 
+++    if (scanlinesize > 0x0ffffffffULL) {
+++        dump_info(dump->infile, dump->format, "loadImage",
+++            "Attention: scanlinesize %"PRIu64" is larger than UINT32_MAX.\nFollowing dump might be wrong.",
+++            scanlinesize);
+++    }
++     for (i = 0; i < length; i++)
++-      dump_buffer(dump->infile, dump->format, 1, scanlinesize, 
+++      dump_buffer(dump->infile, dump->format, 1, (uint32_t)scanlinesize, 
++                   i, read_buff + (i * scanlinesize));
++     }
++   return (0);
++@@ -7352,13 +7376,13 @@ writeSingleSection(TIFF *in, TIFF *out, struct image_data *image,
++      if (TIFFGetField(in, TIFFTAG_NUMBEROFINKS, &ninks)) {
++        TIFFSetField(out, TIFFTAG_NUMBEROFINKS, ninks);
++        if (TIFFGetField(in, TIFFTAG_INKNAMES, &inknames)) {
++-	 int inknameslen = strlen(inknames) + 1;
+++	 int inknameslen = (int)strlen(inknames) + 1;
++ 	 const char* cp = inknames;
++ 	 while (ninks > 1) {
++ 	   cp = strchr(cp, '\0');
++ 	   if (cp) {
++ 	     cp++;
++-	     inknameslen += (strlen(cp) + 1);
+++	     inknameslen += ((int)strlen(cp) + 1);
++ 	   }
++ 	   ninks--;
++          }
++@@ -7421,23 +7445,23 @@ createImageSection(uint32_t sectsize, unsigned char **sect_buff_ptr)
++ 
++   if (!sect_buff)
++     {
++-    sect_buff = (unsigned char *)limitMalloc(sectsize);
+++    sect_buff = (unsigned char *)limitMalloc(sectsize + NUM_BUFF_OVERSIZE_BYTES);
++     if (!sect_buff)
++     {
++         TIFFError("createImageSection", "Unable to allocate/reallocate section buffer");
++         return (-1);
++     }
++-    _TIFFmemset(sect_buff, 0, sectsize);
+++    _TIFFmemset(sect_buff, 0, sectsize + NUM_BUFF_OVERSIZE_BYTES);
++     }
++   else
++     {
++     if (prev_sectsize < sectsize)
++       {
++-      new_buff = _TIFFrealloc(sect_buff, sectsize);
+++      new_buff = _TIFFrealloc(sect_buff, sectsize + NUM_BUFF_OVERSIZE_BYTES);
++       if (!new_buff)
++         {
++           _TIFFfree (sect_buff);
++-        sect_buff = (unsigned char *)limitMalloc(sectsize);
+++        sect_buff = (unsigned char *)limitMalloc(sectsize + NUM_BUFF_OVERSIZE_BYTES);
++         }
++       else
++         sect_buff = new_buff;
++@@ -7447,7 +7471,7 @@ createImageSection(uint32_t sectsize, unsigned char **sect_buff_ptr)
++           TIFFError("createImageSection", "Unable to allocate/reallocate section buffer");
++           return (-1);
++       }
++-      _TIFFmemset(sect_buff, 0, sectsize);
+++      _TIFFmemset(sect_buff, 0, sectsize + NUM_BUFF_OVERSIZE_BYTES);
++       }
++     }
++ 
++@@ -7478,17 +7502,17 @@ processCropSelections(struct image_data *image, struct crop_mask *crop,
++     cropsize = crop->bufftotal;
++     crop_buff = seg_buffs[0].buffer; 
++     if (!crop_buff)
++-      crop_buff = (unsigned char *)limitMalloc(cropsize);
+++      crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++     else
++       {
++       prev_cropsize = seg_buffs[0].size;
++       if (prev_cropsize < cropsize)
++         {
++-        next_buff = _TIFFrealloc(crop_buff, cropsize);
+++        next_buff = _TIFFrealloc(crop_buff, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++         if (! next_buff)
++           {
++           _TIFFfree (crop_buff);
++-          crop_buff = (unsigned char *)limitMalloc(cropsize);
+++          crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++           }
++         else
++           crop_buff = next_buff;
++@@ -7501,7 +7525,7 @@ processCropSelections(struct image_data *image, struct crop_mask *crop,
++       return (-1);
++       }
++  
++-    _TIFFmemset(crop_buff, 0, cropsize);
+++    _TIFFmemset(crop_buff, 0, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++     seg_buffs[0].buffer = crop_buff;
++     seg_buffs[0].size = cropsize;
++ 
++@@ -7580,17 +7604,17 @@ processCropSelections(struct image_data *image, struct crop_mask *crop,
++       cropsize = crop->bufftotal;
++       crop_buff = seg_buffs[i].buffer; 
++       if (!crop_buff)
++-        crop_buff = (unsigned char *)limitMalloc(cropsize);
+++        crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++       else
++         {
++         prev_cropsize = seg_buffs[0].size;
++         if (prev_cropsize < cropsize)
++           {
++-          next_buff = _TIFFrealloc(crop_buff, cropsize);
+++          next_buff = _TIFFrealloc(crop_buff, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++           if (! next_buff)
++             {
++             _TIFFfree (crop_buff);
++-            crop_buff = (unsigned char *)limitMalloc(cropsize);
+++            crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++             }
++           else
++             crop_buff = next_buff;
++@@ -7603,7 +7627,7 @@ processCropSelections(struct image_data *image, struct crop_mask *crop,
++         return (-1);
++         }
++  
++-      _TIFFmemset(crop_buff, 0, cropsize);
+++      _TIFFmemset(crop_buff, 0, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++       seg_buffs[i].buffer = crop_buff;
++       seg_buffs[i].size = cropsize;
++ 
++@@ -7716,24 +7740,24 @@ createCroppedImage(struct image_data *image, struct crop_mask *crop,
++   crop_buff = *crop_buff_ptr;
++   if (!crop_buff)
++     {
++-    crop_buff = (unsigned char *)limitMalloc(cropsize);
+++    crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++     if (!crop_buff)
++     {
++         TIFFError("createCroppedImage", "Unable to allocate/reallocate crop buffer");
++         return (-1);
++     }
++-    _TIFFmemset(crop_buff, 0, cropsize);
+++    _TIFFmemset(crop_buff, 0, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++     prev_cropsize = cropsize;
++     }
++   else
++     {
++     if (prev_cropsize < cropsize)
++       {
++-      new_buff = _TIFFrealloc(crop_buff, cropsize);
+++      new_buff = _TIFFrealloc(crop_buff, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++       if (!new_buff)
++         {
++ 	free (crop_buff);
++-        crop_buff = (unsigned char *)limitMalloc(cropsize);
+++        crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
++         }
++       else
++         crop_buff = new_buff;
++@@ -7742,7 +7766,7 @@ createCroppedImage(struct image_data *image, struct crop_mask *crop,
++           TIFFError("createCroppedImage", "Unable to allocate/reallocate crop buffer");
++           return (-1);
++       }
++-      _TIFFmemset(crop_buff, 0, cropsize);
+++      _TIFFmemset(crop_buff, 0, cropsize + NUM_BUFF_OVERSIZE_BYTES);
++       }
++     }
++ 
++@@ -8040,13 +8064,13 @@ writeCroppedImage(TIFF *in, TIFF *out, struct image_data *image,
++      if (TIFFGetField(in, TIFFTAG_NUMBEROFINKS, &ninks)) {
++        TIFFSetField(out, TIFFTAG_NUMBEROFINKS, ninks);
++        if (TIFFGetField(in, TIFFTAG_INKNAMES, &inknames)) {
++-	 int inknameslen = strlen(inknames) + 1;
+++	 int inknameslen = (int)strlen(inknames) + 1;
++ 	 const char* cp = inknames;
++ 	 while (ninks > 1) {
++ 	   cp = strchr(cp, '\0');
++ 	   if (cp) {
++ 	     cp++;
++-	     inknameslen += (strlen(cp) + 1);
+++	     inknameslen += ((int)strlen(cp) + 1);
++ 	   }
++ 	   ninks--;
++          }
++@@ -8431,13 +8455,13 @@ rotateContigSamples32bits(uint16_t rotation, uint16_t spp, uint16_t bps, uint32_
++         }
++       else /* If we have a full buffer's worth, write it out */
++         {
++-        bytebuff1 = (buff2 >> 56);
+++        bytebuff1 = (uint8_t)(buff2 >> 56);
++         *dst++ = bytebuff1;
++-        bytebuff2 = (buff2 >> 48);
+++        bytebuff2 = (uint8_t)(buff2 >> 48);
++         *dst++ = bytebuff2;
++-        bytebuff3 = (buff2 >> 40);
+++        bytebuff3 = (uint8_t)(buff2 >> 40);
++         *dst++ = bytebuff3;
++-        bytebuff4 = (buff2 >> 32);
+++        bytebuff4 = (uint8_t)(buff2 >> 32);
++         *dst++ = bytebuff4;
++         ready_bits -= 32;
++                     
++@@ -8506,12 +8530,13 @@ rotateImage(uint16_t rotation, struct image_data *image, uint32_t *img_width,
++               return (-1);
++     }
++ 
++-  if (!(rbuff = (unsigned char *)limitMalloc(buffsize)))
+++  /* Add 3 padding bytes for extractContigSamplesShifted32bits */
+++  if (!(rbuff = (unsigned char *)limitMalloc(buffsize + NUM_BUFF_OVERSIZE_BYTES)))
++     {
++-    TIFFError("rotateImage", "Unable to allocate rotation buffer of %1u bytes", buffsize);
+++    TIFFError("rotateImage", "Unable to allocate rotation buffer of %1u bytes", buffsize + NUM_BUFF_OVERSIZE_BYTES);
++     return (-1);
++     }
++-  _TIFFmemset(rbuff, '\0', buffsize);
+++  _TIFFmemset(rbuff, '\0', buffsize + NUM_BUFF_OVERSIZE_BYTES);
++ 
++   ibuff = *ibuff_ptr;
++   switch (rotation)
++@@ -9039,13 +9064,13 @@ reverseSamples32bits (uint16_t spp, uint16_t bps, uint32_t width,
++         }
++       else /* If we have a full buffer's worth, write it out */
++         {
++-        bytebuff1 = (buff2 >> 56);
+++        bytebuff1 = (uint8_t)(buff2 >> 56);
++         *dst++ = bytebuff1;
++-        bytebuff2 = (buff2 >> 48);
+++        bytebuff2 = (uint8_t)(buff2 >> 48);
++         *dst++ = bytebuff2;
++-        bytebuff3 = (buff2 >> 40);
+++        bytebuff3 = (uint8_t)(buff2 >> 40);
++         *dst++ = bytebuff3;
++-        bytebuff4 = (buff2 >> 32);
+++        bytebuff4 = (uint8_t)(buff2 >> 32);
++         *dst++ = bytebuff4;
++         ready_bits -= 32;
++                     
++@@ -9136,12 +9161,13 @@ mirrorImage(uint16_t spp, uint16_t bps, uint16_t mirror, uint32_t width, uint32_
++     {
++     case MIRROR_BOTH:
++     case MIRROR_VERT: 
++-             line_buff = (unsigned char *)limitMalloc(rowsize);
+++             line_buff = (unsigned char *)limitMalloc(rowsize + NUM_BUFF_OVERSIZE_BYTES);
++              if (line_buff == NULL)
++                {
++-	       TIFFError ("mirrorImage", "Unable to allocate mirror line buffer of %1u bytes", rowsize);
+++	       TIFFError ("mirrorImage", "Unable to allocate mirror line buffer of %1u bytes", rowsize + NUM_BUFF_OVERSIZE_BYTES);
++                return (-1);
++                }
+++             _TIFFmemset(line_buff, '\0', rowsize + NUM_BUFF_OVERSIZE_BYTES);
++ 
++              dst = ibuff + (rowsize * (length - 1));
++              for (row = 0; row < length / 2; row++)
++@@ -9173,11 +9199,12 @@ mirrorImage(uint16_t spp, uint16_t bps, uint16_t mirror, uint32_t width, uint32_
++ 		}
++ 	      else
++                 { /* non 8 bit per sample  data */
++-                if (!(line_buff = (unsigned char *)limitMalloc(rowsize + 1)))
+++                if (!(line_buff = (unsigned char *)limitMalloc(rowsize + NUM_BUFF_OVERSIZE_BYTES)))
++                   {
++                   TIFFError("mirrorImage", "Unable to allocate mirror line buffer");
++                   return (-1);
++                   }
+++                _TIFFmemset(line_buff, '\0', rowsize + NUM_BUFF_OVERSIZE_BYTES);
++                 bytes_per_sample = (bps + 7) / 8;
++                 bytes_per_pixel  = ((bps * spp) + 7) / 8;
++                 if (bytes_per_pixel < (bytes_per_sample + 1))
++@@ -9189,7 +9216,7 @@ mirrorImage(uint16_t spp, uint16_t bps, uint16_t mirror, uint32_t width, uint32_
++                   {
++ 		  row_offset = row * rowsize;
++                   src = ibuff + row_offset;
++-                  _TIFFmemset (line_buff, '\0', rowsize);
+++                  _TIFFmemset (line_buff, '\0', rowsize + NUM_BUFF_OVERSIZE_BYTES);
++                   switch (shift_width)
++                     {
++                     case 1: if (reverseSamples16bits(spp, bps, width, src, line_buff))
+diff --git a/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3626.CVE-2022-3627.CVE-2022-3597.patch b/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3626.CVE-2022-3627.CVE-2022-3597.patch
+new file mode 100644
+index 000000000000..b6df1d8586bf
+--- /dev/null
++++ b/pkgs/development/libraries/libtiff/4.3.0-CVE-2022-3626.CVE-2022-3627.CVE-2022-3597.patch
+@@ -0,0 +1,80 @@
++Based on upstream 236b7191f04c60d09ee836ae13b50f812c841047, adjusted to
++apply to 4.3.0's tiffcrop
++
++diff --git a/tools/tiffcrop.c b/tools/tiffcrop.c
++index e14c94bc..f76f66a0 100644
++--- a/tools/tiffcrop.c
+++++ b/tools/tiffcrop.c
++@@ -103,13 +103,15 @@
++  *                selects which functions dump data, with higher numbers selecting
++  *                lower level, scanline level routines. Debug reports a limited set
++  *                of messages to monitor progress without enabling dump logs.
++- * 
++- * Note:    The (-X|-Y), -Z, -z and -S options are mutually exclusive.
+++ *
+++ * Note 1:  The (-X|-Y), -Z, -z and -S options are mutually exclusive.
++  *          In no case should the options be applied to a given selection successively.
++- */
+++ * Note 2:  Any of the -X, -Y, -Z and -z options together with other PAGE_MODE_x options
+++ *          such as -H, -V, -P, -J or -K are not supported and may cause buffer overflows.
+++  */
++ 
++-static   char tiffcrop_version_id[] = "2.4.1";
++-static   char tiffcrop_rev_date[] = "03-03-2010";
+++static   char tiffcrop_version_id[] = "2.4.1-nixpkgs";
+++static   char tiffcrop_rev_date[] = "26-08-2022";
++ 
++ #include "tif_config.h"
++ #include "libport.h"
++@@ -777,9 +779,12 @@ static const char usage_info[] =
++ "             The four debug/dump options are independent, though it makes little sense to\n"
++ "             specify a dump file without specifying a detail level.\n"
++ "\n"
++-"Note:        The (-X|-Y), -Z, -z and -S options are mutually exclusive.\n"
+++"Note 1:      The (-X|-Y), -Z, -z and -S options are mutually exclusive.\n"
++ "             In no case should the options be applied to a given selection successively.\n"
++ "\n"
+++"Note 2:      Any of the -X, -Y, -Z and -z options together with other PAGE_MODE_x options\n"
+++"             such as - H, -V, -P, -J or -K are not supported and may cause buffer overflows.\n"
+++"\n"
++ ;
++ 
++ /* This function could be modified to pass starting sample offset 
++@@ -2136,9 +2141,20 @@ void  process_command_opts (int argc, char *argv[], char *mp, char *mode, uint32
++     R = (crop_data->crop_mode & CROP_REGIONS) ? 1 : 0;
++     S = (page->mode & PAGE_MODE_ROWSCOLS) ? 1 : 0;
++     if (XY + Z + R + S > 1) {
++-        TIFFError("tiffcrop input error", "The crop options(-X|-Y), -Z, -z and -S are mutually exclusive.->Exit");
+++        TIFFError("tiffcrop input error", "The crop options(-X|-Y), -Z, -z and -S are mutually exclusive.->exit");
++         exit(EXIT_FAILURE);
++     }
+++
+++    /* Check for not allowed combination:
+++     * Any of the -X, -Y, -Z and -z options together with other PAGE_MODE_x options
+++     * such as -H, -V, -P, -J or -K are not supported and may cause buffer overflows.
+++.    */
+++    if ((XY + Z + R > 0) && page->mode != PAGE_MODE_NONE) {
+++        TIFFError("tiffcrop input error",
+++            "Any of the crop options -X, -Y, -Z and -z together with other PAGE_MODE_x options such as - H, -V, -P, -J or -K is not supported and may cause buffer overflows..->exit");
+++        exit(EXIT_FAILURE);
+++    }
+++
++   }  /* end process_command_opts */
++ 
++ /* Start a new output file if one has not been previously opened or
++@@ -2409,6 +2425,7 @@ main(int argc, char* argv[])
++         exit (EXIT_FAILURE);
++ 	}
++ 
+++      /* Crop input image and copy zones and regions from input image into seg_buffs or crop_buff. */
++       if (crop.selections > 0)
++         {
++         if (processCropSelections(&image, &crop, &read_buff, seg_buffs))
++@@ -2425,6 +2442,7 @@ main(int argc, char* argv[])
++           exit (EXIT_FAILURE);
++ 	  }
++ 	}
+++      /* Format and write selected image parts to output file(s). */
++       if (page.mode == PAGE_MODE_NONE)
++         {  /* Whole image or sections not based on output page size */
++         if (crop.selections > 0)
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index fa1eeae2ade9..e1672296fa91 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -104,6 +104,13 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-LUzcYU6Tfn+5cJBh0IMaVVCzcuEIF+HJ3ic9Ng7FrK4=";
+     })
+     ./4.3.0-CVE-2022-2953.patch
++    ./4.3.0-CVE-2022-3626.CVE-2022-3627.CVE-2022-3597.patch
++    (fetchpatch {
++      name = "4.3.0-heap-overflow-issues-273-275.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/aac006e5796437f1729b1284fbfa506b2b730aff.patch";
++      sha256 = "sha256-FNiKqeN3vl0HA6feqLcQAUch9NMrR5UDFLBiNDPkmv4=";
++    })
++    ./4.3.0-CVE-2022-3598.CVE-2022-3570.patch
+   ];
  
    postPatch = ''
