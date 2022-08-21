@@ -1,32 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Luc Perkins" <lucperkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] qmk: remove linters
-Date: Sun, 21 Aug 2022 17:19:52 +0000
-Message-ID: <187769.patch.a261ff309b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] meilisearch: mark as no longer broken on aarch64-darwin
+Date: Sun, 21 Aug 2022 17:19:53 +0000
+Message-ID: <187769.patch.cbb9732ec2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/a261ff309b5f8d2fd9cb99cf5c14a0eaebdb582f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/cbb9732ec2e72a3369b450cf937b1247d0fdc3d7
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/qmk/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/servers/search/meilisearch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
-index 510e1e457744..e7c02c6942d0 100644
---- a/pkgs/tools/misc/qmk/default.nix
-+++ b/pkgs/tools/misc/qmk/default.nix
-@@ -18,9 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
+index f87bd95c7246..d3debea7144c 100644
+--- a/pkgs/servers/search/meilisearch/default.nix
++++ b/pkgs/servers/search/meilisearch/default.nix
+@@ -30,11 +30,11 @@ rustPlatform.buildRustPackage {
+     meilisearch = nixosTests.meilisearch;
    };
- 
-   nativeBuildInputs = with python3.pkgs; [
--    flake8
-     nose2
--    pep8-naming
-     setuptools-scm
-     yapf
-   ];
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
++    broken = (stdenv.isDarwin && stdenv.isx86_64);
+     description = "Powerful, fast, and an easy to use search engine ";
+     homepage = "https://docs.meilisearch.com/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ happysalada ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "aarch64-darwin" "x86_64-linux" "x86_64-darwin" ];
+   };
+ }
