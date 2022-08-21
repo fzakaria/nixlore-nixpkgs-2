@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc12: 12.1.0 -> 12.2.0
-Date: Sun, 21 Aug 2022 12:50:57 +0000
-Message-ID: <187418.rc950841258@nixpkgs.nixlore.dev>
-In-Reply-To: <187418.patch.657075f9fa59@nixpkgs.nixlore.dev>
-References: <187418@nixpkgs.nixlore.dev> <187418.patch.657075f9fa59@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 12:54:40 +0000
+Message-ID: <187418.rc950841677@nixpkgs.nixlore.dev>
+In-Reply-To: <187418.rc950841258@nixpkgs.nixlore.dev>
+References: <187418@nixpkgs.nixlore.dev> <187418.rc950841258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187418#discussion_r950841258
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187418#discussion_r950841677
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        #   was "https://github.com/Homebrew/formula-patches/raw/76677f2b/gcc/gcc-12.1.0-arm.diff"
 > +        url = "https://github.com/tjni/gcc-12-branch/compare/releases/gcc-12.2...gcc-12-2-darwin.diff";
 
-```suggestion
-        name = "gcc-12-darwin-aarch64-support.patch";
-        url = "https://github.com/tjni/gcc-12-branch/compare/releases/gcc-12.2...gcc-12-2-darwin.diff";
-```
-
-Or some other helpful name you think is better.
+Good point! Applying.
