@@ -1,125 +1,75 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nixos/systemd-stage-1: unify initrd fstab generation logic with system fstab
-Date: Sun, 21 Aug 2022 17:19:33 +0000
-Message-ID: <187769.patch.69d79431016f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vdrPlugins.vaapidevice: Remove broken plugin
+Date: Sun, 21 Aug 2022 17:19:34 +0000
+Message-ID: <187769.patch.e99522ee4cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/69d79431016fdb8096447f5b5ab0d8e18ffb8f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e99522ee4cd44a75dabbf5529188431c2bcb9fe2
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The plugin is not compatible with ffmpeg.
 ---
- nixos/modules/system/boot/systemd/initrd.nix |  8 ----
- nixos/modules/tasks/filesystems.nix          | 48 +++++++++++++-------
- 2 files changed, 31 insertions(+), 25 deletions(-)
+ pkgs/applications/video/vdr/plugins.nix | 41 ++-----------------------
+ 1 file changed, 2 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 888653469ed7..8b3bbfdd2499 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -100,12 +100,6 @@ let
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+index e8675263720c..eaf27ec78862 100644
+--- a/pkgs/applications/video/vdr/plugins.nix
++++ b/pkgs/applications/video/vdr/plugins.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchgit, vdr, alsa-lib, fetchFromGitHub
+-, libvdpau, libxcb, xcbutilwm, graphicsmagick, libav, pcre, xorgserver, ffmpeg
++{ lib, stdenv, fetchurl, fetchgit, vdr, fetchFromGitHub
++, graphicsmagick, libav, pcre, xorgserver, ffmpeg
+ , libiconv, boost, libgcrypt, perl, util-linux, groff, libva, xorg, ncurses
+ , callPackage
+ }: let
+@@ -47,43 +47,6 @@ in {
  
-   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
+   };
  
--  fstab = pkgs.writeText "initrd-fstab" (lib.concatMapStringsSep "\n"
--    ({ fsType, mountPoint, device, options, autoFormat, autoResize, ... }@fs: let
--        opts = options ++ optional autoFormat "x-systemd.makefs" ++ optional autoResize "x-systemd.growfs";
--        finalDevice = if (lib.elem "bind" options) then "/sysroot${device}" else device;
--      in "${finalDevice} /sysroot${mountPoint} ${fsType} ${lib.concatStringsSep "," opts}") fileSystems);
+-  vaapidevice = stdenv.mkDerivation {
+-    pname = "vdr-vaapidevice";
+-    version = "20190525";
 -
-   needMakefs = lib.any (fs: fs.autoFormat) fileSystems;
-   needGrowfs = lib.any (fs: fs.autoResize) fileSystems;
- 
-@@ -354,8 +348,6 @@ in {
-           DefaultEnvironment=PATH=/bin:/sbin ${optionalString (isBool cfg.emergencyAccess && cfg.emergencyAccess) "SYSTEMD_SULOGIN_FORCE=1"}
-         '';
- 
--        "/etc/fstab".source = fstab;
+-    buildInputs = [
+-      vdr libxcb xcbutilwm ffmpeg
+-      alsa-lib
+-      libvdpau # vdpau
+-      libva # va-api
+-    ] ++ (with xorg; [ libxcb libX11 ]);
 -
-         "/lib/modules".source = "${modulesClosure}/lib/modules";
-         "/lib/firmware".source = "${modulesClosure}/lib/firmware";
- 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 318740a44f4a..a4152a1fe4df 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -153,6 +153,34 @@ let
-       specialMount "${mount.device}" "${mount.mountPoint}" "${concatStringsSep "," mount.options}" "${mount.fsType}"
-     '') mounts);
- 
-+  makeFstabEntries =
-+    let
-+      fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" "9p" "cifs" "prl_fs" "vmhgfs" ];
-+      isBindMount = fs: builtins.elem "bind" fs.options;
-+      skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
-+      # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
-+      escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] string;
-+    in fstabFileSystems: { rootPrefix ? "", excludeChecks ? false, extraOpts ? (fs: []) }: concatMapStrings (fs:
-+      (optionalString (isBindMount fs) (escape rootPrefix))
-+      + (if fs.device != null then escape fs.device
-+         else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
-+         else throw "No device specified for mount point ‘${fs.mountPoint}’.")
-+      + " " + escape (rootPrefix + fs.mountPoint)
-+      + " " + fs.fsType
-+      + " " + builtins.concatStringsSep "," (fs.options ++ (extraOpts fs))
-+      + " " + (optionalString (!excludeChecks)
-+        ("0 " + (if skipCheck fs then "0" else if fs.mountPoint == "/" then "1" else "2")))
-+      + "\n"
-+    ) fstabFileSystems;
-+
-+    initrdFstab = pkgs.writeText "initrd-fstab" (makeFstabEntries (filter utils.fsNeededForBoot fileSystems) {
-+      rootPrefix = "/sysroot";
-+      excludeChecks = true;
-+      extraOpts = fs:
-+        (optional fs.autoResize "x-systemd.growfs")
-+        ++ (optional fs.autoFormat "x-systemd.makefs");
-+    });
-+
- in
- 
- {
-@@ -279,11 +307,6 @@ in
- 
-     environment.etc.fstab.text =
-       let
--        fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" "apfs" "9p" "cifs" "prl_fs" "vmhgfs" ];
--        isBindMount = fs: builtins.elem "bind" fs.options;
--        skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck || isBindMount fs;
--        # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
--        escape = string: builtins.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] string;
-         swapOptions = sw: concatStringsSep "," (
-           sw.options
-           ++ optional (sw.priority != null) "pri=${toString sw.priority}"
-@@ -298,18 +321,7 @@ in
-         # <file system> <mount point>   <type>  <options>       <dump>  <pass>
- 
-         # Filesystems.
--        ${concatMapStrings (fs:
--            (if fs.device != null then escape fs.device
--             else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
--             else throw "No device specified for mount point ‘${fs.mountPoint}’.")
--            + " " + escape fs.mountPoint
--            + " " + fs.fsType
--            + " " + builtins.concatStringsSep "," fs.options
--            + " 0"
--            + " " + (if skipCheck fs then "0" else
--                     if fs.mountPoint == "/" then "1" else "2")
--            + "\n"
--        ) fileSystems}
-+        ${makeFstabEntries fileSystems {}}
- 
-         # Swap devices.
-         ${flip concatMapStrings config.swapDevices (sw:
-@@ -317,6 +329,8 @@ in
-         )}
-       '';
- 
-+    boot.initrd.systemd.contents."/etc/fstab".source = initrdFstab;
-+
-     # Provide a target that pulls in all filesystems.
-     systemd.targets.fs =
-       { description = "All File Systems";
+-    makeFlags = [ "DESTDIR=$(out)" ];
+-
+-    postPatch = ''
+-      substituteInPlace vaapidev.c --replace /usr/bin/X ${xorgserver}/bin/X
+-      # https://github.com/rofafor/vdr-plugin-vaapidevice/issues/5
+-      substituteInPlace Makefile --replace libva libva-x11
+-    '';
+-
+-    src = fetchFromGitHub {
+-      owner = "pesintta";
+-      repo = "vdr-plugin-vaapidevice";
+-      sha256 = "1gwjp15kjki9x5742fhaqk3yc2bbma74yp2vpn6wk6kj46nbnwp6";
+-      rev = "d19657bae399e79df107e316ca40922d21393f80";
+-    };
+-
+-    meta = with lib; {
+-      homepage = "https://github.com/pesintta/vdr-plugin-vaapidevice";
+-      description = "VDR SoftHDDevice Plug-in (with VA-API VPP additions)";
+-      maintainers = [ maintainers.ck3d ];
+-      license = licenses.gpl2;
+-      platforms = [ "i686-linux" "x86_64-linux" ];
+-    };
+-
+-  };
+-
+-
+   markad = stdenv.mkDerivation rec {
+     pname = "vdr-markad";
+     version = "unstable-2017-03-13";
