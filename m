@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] s3ql: 3.8.1 -> 4.0.0
-Date: Sun, 21 Aug 2022 17:18:48 +0000
-Message-ID: <187769.patch.882918757667@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] souffle: 2.2 -> 2.3
+Date: Sun, 21 Aug 2022 17:18:49 +0000
+Message-ID: <187769.patch.3a3ad4c7a6be@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/8829187576676233191b663ffa9f477cf0bce48f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/3a3ad4c7a6beb86e094b32bcc4aabdab614c485b
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/s3ql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/souffle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
-index 6816d37a2af8..8bd51d613dc9 100644
---- a/pkgs/tools/backup/s3ql/default.nix
-+++ b/pkgs/tools/backup/s3ql/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "s3ql";
--  version = "3.8.1";
-+  version = "4.0.0";
+diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+index 967cbbb8ae72..30c87ed99735 100644
+--- a/pkgs/development/compilers/souffle/default.nix
++++ b/pkgs/development/compilers/souffle/default.nix
+@@ -10,13 +10,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "souffle";
+-  version = "2.2";
++  version = "2.3";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "release-${version}";
--    sha256 = "0kk8jjb9zir4wfxv4zsa4ysj77322l73vddcx4y6czjq1j9jz9f2";
-+    rev = "refs/tags/release-${version}";
-+    sha256 = "sha256-7N09b7JwMPliuyv2fEy1gQYaFCMSSvajOBPhNL3DQsg=";
+     owner  = "souffle-lang";
+     repo   = "souffle";
+     rev    = version;
+-    sha256 = "sha256-whvC+DL9XbQLc4wf2kFxUKXSyJnGkYq0/0uLCLbliJU=";
++    sha256 = "sha256-wdTBSmyA2I+gaSV577NNKA2oY2fdVTGmvV7h15NY1tU=";
    };
  
-   checkInputs = [ which ] ++ (with python3Packages; [ cython pytest pytest-trio ]);
+   nativeBuildInputs = [ bison cmake flex mcpp doxygen graphviz makeWrapper perl ];
