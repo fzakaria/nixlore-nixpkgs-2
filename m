@@ -1,47 +1,86 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] jadx: 1.4.3 -> 1.4.4
-Date: Sun, 21 Aug 2022 17:20:13 +0000
-Message-ID: <187769.patch.9cd09490563e@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.dinghy: init at 0.13.2
+Date: Sun, 21 Aug 2022 17:20:14 +0000
+Message-ID: <187769.patch.cc36db72d439@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/9cd09490563e59f675bc8eac43d97a9434b64888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/cc36db72d4397cd6f991d3765f8a8c10f0a57f4e
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Vincent Haupert <mail@vincent-haupert.de>
 ---
- pkgs/tools/security/jadx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/dinghy/default.nix         | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dinghy/default.nix
 
-diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
-index 903dfa090f54..b5c9d869396e 100644
---- a/pkgs/tools/security/jadx/default.nix
-+++ b/pkgs/tools/security/jadx/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/dinghy/default.nix b/pkgs/development/python-modules/dinghy/default.nix
+new file mode 100644
+index 000000000000..95140e82d0d2
+--- /dev/null
++++ b/pkgs/development/python-modules/dinghy/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, aiofiles
++, aiohttp
++, click-log
++, emoji
++, glom
++, jinja2
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "dinghy";
++  version = "0.13.2";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "nedbat";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-uRiWcrs3xIb6zxNg0d6/+NCqnEgadHSTLpS53CoZ5so=";
++  };
++
++  propagatedBuildInputs = [
++    aiofiles
++    aiohttp
++    click-log
++    emoji
++    glom
++    jinja2
++    pyyaml
++  ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "dinghy.cli" ];
++
++  meta = with lib; {
++    description = "A GitHub activity digest tool";
++    homepage = "https://github.com/nedbat/dinghy";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ trundle veehaitch ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e07c8e0a1bd4..bb442c3a2556 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2374,6 +2374,8 @@ in {
  
- let
-   pname = "jadx";
--  version = "1.4.3";
-+  version = "1.4.4";
+   dingz = callPackage ../development/python-modules/dingz { };
  
-   src = fetchFromGitHub {
-     owner = "skylot";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5Cx5rwXUNnVSbLjkpB6qeudRHI4RVzl6T4zo7Dg9geo=";
-+    hash = "sha256-ku82SHCJhrruJEiojH6Rp7FUWvM8KtvDivL8CE5C8gc=";
-   };
++  dinghy = callPackage ../development/python-modules/dinghy { };
++
+   diofant = callPackage ../development/python-modules/diofant { };
  
-   deps = stdenv.mkDerivation {
-@@ -40,7 +40,7 @@ let
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-Q7eGZQJZObLyZlp8JyodA3gEAgfh7ub+BNQh/LEm2Nk=";
-+    outputHash = "sha256-nGejkCScX45VMT2nNArqG+fqOGvDwzeH9Xob4XMtdow=";
-   };
- in stdenv.mkDerivation {
-   inherit pname version src;
+   dipy = callPackage ../development/python-modules/dipy { };
