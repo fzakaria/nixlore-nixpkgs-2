@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] viddy: 0.3.5 -> 0.3.6
-Date: Sun, 21 Aug 2022 17:18:51 +0000
-Message-ID: <187769.patch.443504ce16ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] vkquake: 1.13.0 -> 1.20.3
+Date: Sun, 21 Aug 2022 17:18:52 +0000
+Message-ID: <187769.patch.d3d0224cc217@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/443504ce16cabf08a9137d5e5bd14587b6fad022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/d3d0224cc21752ee7cc15e536437678ed737d2f5
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/viddy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/quakespasm/vulkan.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
-index dafb91b09f0d..0b48f4c6986f 100644
---- a/pkgs/tools/misc/viddy/default.nix
-+++ b/pkgs/tools/misc/viddy/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index a6aadef7a576..cba7fea7c16a 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "viddy";
--  version = "0.3.5";
-+  version = "0.3.6";
+ stdenv.mkDerivation rec {
+   pname = "vkquake";
+-  version = "1.13.0";
++  version = "1.20.3";
  
    src = fetchFromGitHub {
-     owner = "sachaos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+0Twa9OYIuyt1+F/sLkQSOj0u04r7y/DqYd11buquow=";
-+    sha256 = "sha256-AcRfKu6P7b/HsuC6DTezbYLI9rQZwjklH/bs7mKITUk=";
+     owner = "Novum";
+     repo = "vkQuake";
+     rev = version;
+-    sha256 = "sha256-dRPeUsBLliBevjMOSMU+uPSAivrQ0tbuh4QeLmowrAI=";
++    sha256 = "sha256-ocxXkayWujqAFV5N67VfmzJOUbjCPBZut9zmwNRYDeI=";
    };
  
--  vendorSha256 = "sha256-LtRHnZF0ynnIp77K9anljqq42BumXohDMwlU7hzSxZk=";
-+  vendorSha256 = "sha256-QxYM4N3E/BqmeNaofLR1crwFLVaF3IigDXKlKA2Bkuw=";
- 
-   ldflags = [
-     "-s"
+   sourceRoot = "source/Quake";
