@@ -1,16 +1,22 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] mesa: 22.1.6 -> 22.1.7
-Date: Sun, 21 Aug 2022 17:21:46 +0000
-Message-ID: <187769.c1221587194@nixpkgs.nixlore.dev>
-In-Reply-To: <187769@nixpkgs.nixlore.dev>
-References: <187769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.napari-npe2: adjust inputs
+Date: Sun, 21 Aug 2022 17:24:24 +0000
+Message-ID: <187755.c1221587764@nixpkgs.nixlore.dev>
+In-Reply-To: <187755@nixpkgs.nixlore.dev>
+References: <187755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769#issuecomment-1221587194
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187755#issuecomment-1221587764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested opengl, vulkand and va-api using an overlay:
-![screenshot](https://user-images.githubusercontent.com/1368952/185803199-581fc382-aae8-4f72-89e6-29768f61b31a.png)
+Result of `nixpkgs-review pr 187755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- napari (python310Packages.napari)
+- python310Packages.napari-npe2
+- python39Packages.napari
+- python39Packages.napari-npe2
