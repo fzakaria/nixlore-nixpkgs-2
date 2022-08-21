@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove kiyengar from maintainers
-Date: Sun, 21 Aug 2022 21:50:03 +0000
-Message-ID: <187781.merged.1661118603@nixpkgs.nixlore.dev>
-In-Reply-To: <187781@nixpkgs.nixlore.dev>
-References: <187781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piper: 0.5.1 -> 0.7
+Date: Sun, 21 Aug 2022 21:58:42 +0000
+Message-ID: <187758.c1221628021@nixpkgs.nixlore.dev>
+In-Reply-To: <187758@nixpkgs.nixlore.dev>
+References: <187758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758#issuecomment-1221628021
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20c9a9e87ddef74a21cce000e6a20a10c7171333.
+I think it is only required due to a mistake and the `required` kwarg of `find_program` should be changed to `false` upstream as rest of the Meson build definition expects.
