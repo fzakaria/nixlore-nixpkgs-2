@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract5: fix darwin compilation
-Date: Sun, 21 Aug 2022 01:49:05 +0000
-Message-ID: <186611.rc950773311@nixpkgs.nixlore.dev>
-In-Reply-To: <186611.rc945263473@nixpkgs.nixlore.dev>
-References: <186611@nixpkgs.nixlore.dev> <186611.rc945263473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.0.4 -> 1.0.5
+Date: Sun, 21 Aug 2022 06:38:55 +0000
+Message-ID: <186610.c1221479436@nixpkgs.nixlore.dev>
+In-Reply-To: <186610@nixpkgs.nixlore.dev>
+References: <186610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186611#discussion_r950773311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186610#issuecomment-1221479436
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-> @@ -1,5 +1,7 @@
->  { lib, stdenv, fetchFromGitHub, autoreconfHook, autoconf-archive, pkg-config
-> -, leptonica, libpng, libtiff, icu, pango, opencl-headers, fetchpatch }:
-> +, leptonica, libpng, libtiff, icu, pango, opencl-headers, fetchpatch
-> +, darwin
+Result of `nixpkgs-review pr 186610` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> it's a solution that doesn't require complicated rewrite
+  1 package built:
 
-
-
-> using `...` to ignore them
-
-Adding two ... is not complicated.
+- fend
