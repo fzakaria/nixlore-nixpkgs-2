@@ -1,16 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.unittestCheckHook: init
-Date: Sun, 21 Aug 2022 08:33:13 +0000
-Message-ID: <185430.c1221498658@nixpkgs.nixlore.dev>
-In-Reply-To: <185430@nixpkgs.nixlore.dev>
-References: <185430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ops: init at 0.1.32
+Date: Sun, 21 Aug 2022 09:51:59 +0000
+Message-ID: <185193.c1221511536@nixpkgs.nixlore.dev>
+In-Reply-To: <185193@nixpkgs.nixlore.dev>
+References: <185193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185430#issuecomment-1221498658
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185193#issuecomment-1221511536
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other regressions probably won't have significant impact, but let me post them here anyway, in case someone's interested:
-- [ ] `.plac` https://hydra.nixos.org/build/187634946
+Result of `nixpkgs-review pr 185193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ops
