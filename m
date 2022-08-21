@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkactl: init at 1.23.1
-Date: Mon, 15 Aug 2022 03:11:50 +0000
-Message-ID: <148041.c1214566506@nixpkgs.nixlore.dev>
-In-Reply-To: <148041@nixpkgs.nixlore.dev>
-References: <148041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/syncoid: enable N:N dataset mappings
+Date: Sun, 21 Aug 2022 11:33:50 +0000
+Message-ID: <147559.c1221527502@nixpkgs.nixlore.dev>
+In-Reply-To: <147559@nixpkgs.nixlore.dev>
+References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148041#issuecomment-1214566506
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559#issuecomment-1221527502
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GRBurst can you update to latest version?
-
-https://github.com/deviceinsight/kafkactl/releases/tag/v2.4.0
+- [X] Rebase after 2c3f6055fbaec233ff46447cff526e4443aace02 and 2e751c0772b9d48ff6923569adfa661b030ab6a2
