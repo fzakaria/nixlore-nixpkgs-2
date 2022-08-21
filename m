@@ -1,15 +1,123 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 28 Jul 2022 22:32:09 +0000
-Message-ID: <108063.c1198693049@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: Xenia(Xbox 360 emulator)
+Date: Sun, 21 Aug 2022 11:53:11 +0000
+Message-ID: <108212.c1221530457@nixpkgs.nixlore.dev>
+In-Reply-To: <108212@nixpkgs.nixlore.dev>
+References: <108212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-1198693049
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108212#issuecomment-1221530457
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need a decision whether to go with this or https://github.com/NixOS/nixpkgs/pull/105036.
+This expression builds Xenia from master, but the canary build still fails:
+``` nix
+{ clangStdenv
+, fetchFromGitHub
+, lib
+, python3
+, pkg-config
+, gtk3
+, SDL2
+, lz4
+, libunwind
+, libiberty
+, xorg
+, vulkan-loader
+}:
+
+let
+  mkXenia =
+    { src
+    , version
+    , suffix ? ""
+    }:
+
+    clangStdenv.mkDerivation {
+      pname = "xenia${suffix}";
+      inherit src version;
+
+      nativeBuildInputs = [
+        python3
+        pkg-config
+      ];
+
+      buildInputs = [
+        gtk3
+        SDL2
+        lz4
+        libunwind
+        libiberty
+        xorg.libX11
+        xorg.libxcb
+      ];
+
+      dontConfigure = true;
+
+      NIX_CFLAGS_COMPILE = [
+        "-Wno-error=unused-result"
+        "-fno-lto"
+      ];
+
+      buildPhase = ''
+        runHook preBuild
+        python3 ./xb build --config release -j $NIX_BUILD_CORES
+        runHook postBuild
+      '';
+
+      installPhase = ''
+        runHook preInstall
+        mkdir -p $out/bin
+        cp -a ./build/bin/*/*/xenia $out/bin/
+        runHook postInstall
+      '';
+
+      postFixup = ''
+        patchelf --add-rpath ${vulkan-loader}/lib $out/bin/xenia
+      '';
+
+      meta =
+        let
+          inherit (lib) licenses platforms;
+        in
+        {
+          description = "Xenia is an experimental emulator for the Xbox 360";
+          homepage = "https://xenia.jp";
+          license = licenses.bsd3;
+          maintainers = [ ];
+          platforms = platforms.linux;
+        };
+
+    };
+
+in
+{
+
+  xenia = mkXenia {
+    version = "unstable-2022-07-27";
+    src = fetchFromGitHub {
+      owner = "xenia-project";
+      repo = "xenia";
+      fetchSubmodules = true;
+      rev = "7595cdb52bd12d448aeabe4908862f59d283ce9d";
+      hash = "sha256-W6lOZxMwNTxSPIcu2f2hrq8bxT/aqxdLTSLV9D1KY0U=";
+    };
+  };
+
+  xenia-canary = mkXenia {
+    version = "unstable-2022-08-20";
+    src = fetchFromGitHub {
+      owner = "xenia-canary";
+      repo = "xenia-canary";
+      fetchSubmodules = true;
+      rev = "010b59e81cee3459dc03ed40f814537c2f682b6c";
+      hash = "sha256-Njbp9wiyinRnC+Qw1tIEWU4UtQXmEHjAR5I+0Q2z8m8=";
+    };
+  };
+
+}
+```
+
+I'm having some issues getting anything to actually run though. Hopefully this is enough for someone sufficiently motivated to take over the effort.
