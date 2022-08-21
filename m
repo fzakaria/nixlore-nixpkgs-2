@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nilnail" <nilnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.13.0 -> 2.13.1
-Date: Sun, 21 Aug 2022 16:38:10 +0000
-Message-ID: <187743.merged.1661099890@nixpkgs.nixlore.dev>
-In-Reply-To: <187743@nixpkgs.nixlore.dev>
-References: <187743@nixpkgs.nixlore.dev>
+Subject: Webcord
+Date: Sun, 21 Aug 2022 16:43:51 +0000
+Message-ID: <187766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187766
+X-GitHub-Login: nilnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14e69e9c3e0f0e24c88ff070a44b99f83da5917.
+**Project description**
+_describe the project a little_
+A Discord and Fosscord(https://fosscord.com/) client implemented directly without [Discord API]. Made with the Electron framework.
+**Metadata**
+
+* homepage URL: https://github.com/SpacingBat3/WebCord
+* source URL: https://github.com/SpacingBat3/WebCord
+* license: mit
+* platforms: unix, linux, darwin,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187766
