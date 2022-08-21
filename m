@@ -1,43 +1,43 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "Thibault Lemaire" <thibault.lemaire@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: Fix kdialog not found
-Date: Sun, 21 Aug 2022 10:19:18 +0000
-Message-ID: <187713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: Fix kdialog not found
+Date: Sun, 21 Aug 2022 10:19:19 +0000
+Message-ID: <187713.patch.ed3b06d8b5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <187713@nixpkgs.nixlore.dev>
+References: <187713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713/commits/ed3b06d8b5ef6b10a631fffefe7843e9fa88eabe
 X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #154918
-
-###### Description of changes
-
-Wrap gzdoom to expose kdialog to it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Azat Bahawi <azat@bahawi.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187713
-base-commit: 611b0989331c2a67c031bb59bf0c761c89dd6f37
+ pkgs/games/gzdoom/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 57825e781cae..c2489e5d033e 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, makeWrapper, openal, fluidsynth
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, makeWrapper, openal, fluidsynth
+ , soundfont-fluid, libGL, SDL2, bzip2, zlib, libjpeg, libsndfile, libvpx, mpg123
+ , game-music-emu, pkg-config, copyDesktopItems, makeDesktopItem }:
+ 
+@@ -52,6 +52,13 @@ let
+       zmusic
+     ];
+ 
++    patches = [
++      (fetchpatch {  # TODO: Delete me when upgrading to 4.9
++        url = "https://github.com/ZDoom/gzdoom/commit/aae85a1b9169953d8dcc5f138a477d5c7d75addb.patch";
++        sha256 = "upuLDgVMaGaFSVaDV9Hj13DR5LUma51xv+Mfsz9m9a0=";
++      })
++    ];
++
+     NIX_CFLAGS_LINK = "-lopenal -lfluidsynth";
+ 
+     desktopItems = [
