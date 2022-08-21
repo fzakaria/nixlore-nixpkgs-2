@@ -1,28 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_18: fix eval
-Date: Sun, 21 Aug 2022 03:33:07 +0000
-Message-ID: <187678.patch.64d5ca085a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <187678@nixpkgs.nixlore.dev>
-References: <187678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperrogue: 11.3o -> 12.0u
+Date: Sun, 21 Aug 2022 03:34:16 +0000
+Message-ID: <187634.rc950781192@nixpkgs.nixlore.dev>
+In-Reply-To: <187634.rc950772148@nixpkgs.nixlore.dev>
+References: <187634@nixpkgs.nixlore.dev> <187634.rc950772148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187678/commits/64d5ca085a8cfb55b9c9780642e79a4020ec717c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187634#discussion_r950781192
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v18.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
+> @@ -1,20 +1,27 @@
+> [...]
+>    };
+>  
+> -  CPPFLAGS = "-I${lib.getDev SDL}/include/SDL";
+> +  CXXFLAGS = [
+> +    "-I${lib.getDev SDL}/include/SDL"
+> +    "-DHYPERPATH='\"${placeholder "out"}/share/hyperrogue/\"'"
+> +    "-DRESOURCEDESTDIR=HYPERPATH"
+> +    "-DHYPERFONTPATH='\"${dejavu_fonts}/share/fonts/truetype/\"'"
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index dd6028edcaa9..2bcf9aac950c 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,4 +1,4 @@
--{ callPackage, python3, fetchpatch, enableNpm ? true }:
-+{ callPackage, python3, fetchpatch, enableNpm ? true, ... }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
+These quotes are actually necessary; the macros need to expand to string literals or something else that would be valid C++ code.
