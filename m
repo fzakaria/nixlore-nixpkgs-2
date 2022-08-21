@@ -1,27 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Sat, 20 Aug 2022 19:45:32 +0000
-Message-ID: <172237.rc950734030@nixpkgs.nixlore.dev>
-In-Reply-To: <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev> <172237.patch.fc88e4cf7d4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] promise_jsoo: init at 0.3.1
+Date: Sun, 21 Aug 2022 05:34:11 +0000
+Message-ID: <172194.rc950789611@nixpkgs.nixlore.dev>
+In-Reply-To: <172194.rc879835220@nixpkgs.nixlore.dev>
+References: <172194@nixpkgs.nixlore.dev> <172194.rc879835220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r950734030
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172194#discussion_r950789611
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml b/nixos/doc/manual/from_md/configuration/bootloader-external.section.xml
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/ocaml-modules/promise_jsoo/default.nix b/pkgs/development/ocaml-modules/promise_jsoo/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    and bootable entries.
-> +  </para>
-> +  <para>
-> +    You can replace the built-in bootloader support with your own
-> +    tooling using the <quote>external</quote> bootloader option.
-> +  </para>
-> +  <para>
-> +    Imagine you have created a new packaged called FooBoot. FooBoot
+> +
+> +  buildInputs = [
+> +    js_of_ocaml
+> +    ppxlib
+> +    js_of_ocaml-ppx
+> +    gen_js_api
+> +  ];
+> +  propagatedBuildInputs = [ ojs ];
 
-package
+I think that both `ojs` and `js_of_ocaml` must be added to `propagatedBuildInputs`. Did you try to use this package?
