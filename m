@@ -1,51 +1,50 @@
-From: "Michael Hanley" <me@hanleym.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] smartmontools: fix missing sed
-Date: Sun, 21 Aug 2022 17:19:17 +0000
-Message-ID: <187769.patch.7d1867e864a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] rgp: 1.13 -> 1.13.1
+Date: Sun, 21 Aug 2022 17:19:18 +0000
+Message-ID: <187769.patch.5bc57a502c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/7d1867e864a05019e0e7699da955b58bfe98c462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/5bc57a502c3c6a29af922147fb32d90259fec7ee
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #185095.
-
-Added `gnused` to `smartmontools`.
-
-`/etc/smartd_warning.sh` requires `sed` to be in the path.
-
-Previously failing with:
-```
-Test of /nix/store/134ckj3riid6ss5iy91b6b14bqyi7qf3-smartd-notify.sh to <nomailer> produced unexpected output (118 bytes) to STDOUT/STDERR:
-/nix/store/hhfr3ih96hzgxhhmjxbns726qx6mfff1-smartmontools-7.3/etc/smartd_warning.sh: line 125: sed: command not found
-Test of /nix/store/134ckj3riid6ss5iy91b6b14bqyi7qf3-smartd-notify.sh to <nomailer>: failed (32-bit/8-bit exit status: 32512/127)
-```
 ---
- pkgs/tools/system/smartmontools/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/rgp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
-index 18dc89a86804..987ede77747f 100644
---- a/pkgs/tools/system/smartmontools/default.nix
-+++ b/pkgs/tools/system/smartmontools/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , autoreconfHook
- , enableMail ? false
-+, gnused
- , mailutils
- , inetutils
- , IOKit
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
-     cp -v ${driverdb} drivedb.h
-   '';
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+index 4df82444ecb8..ab2accb3012e 100644
+--- a/pkgs/development/tools/rgp/default.nix
++++ b/pkgs/development/tools/rgp/default.nix
+@@ -19,15 +19,15 @@
+ }:
  
--  configureFlags = lib.optional enableMail "--with-scriptpath=${lib.makeBinPath [ inetutils mailutils ]}";
-+  configureFlags = lib.optional enableMail "--with-scriptpath=${lib.makeBinPath [ gnused inetutils mailutils ]}";
+ let
+-  buildNum = "2022-04-20-920";
++  buildNum = "2022-08-01-115";
+ in
+ stdenv.mkDerivation rec {
+   pname = "rgp";
+-  version = "1.13";
++  version = "1.13.1";
  
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit ApplicationServices ];
+   src = fetchurl {
+     url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
+-    hash = "sha256-/Z7mSZVAvaTAY9RU7suK/gA0RJIeeLdN6LWiseVq9Js=";
++    hash = "sha256-e88vk+ZtDPB/1HrDKXbzkDaMESNE+qIW7ERwrqe+ZN8=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     chmod +x $out/opt/rgp/scripts/*
+     patchShebangs $out/opt/rgp/scripts
+ 
+-    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
++    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler RadeonMemoryVisualizer RadeonRaytracingAnalyzer rga rtda; do
+       # makeWrapper is needed so that executables are started from the opt
+       # directory, where qt.conf and other tools are
+       makeWrapper \
