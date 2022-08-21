@@ -1,44 +1,94 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ripe-atlas-tools: init at 2.3.0
-Date: Sun, 21 Aug 2022 10:47:51 +0000
-Message-ID: <187716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.socketio-client: init at 0.7.2
+Date: Sun, 21 Aug 2022 10:47:52 +0000
+Message-ID: <187716.patch.4093e742d7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <187716@nixpkgs.nixlore.dev>
+References: <187716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187716/commits/4093e742d7f2d7860b8b69f304d0a038cab5d251
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/155267 and https://github.com/NixOS/nixpkgs/pull/155270
-
-##### Motivation for this change
-RIPE Atlas tools are command line tooling for the RIPE Atlas measurements project: https://atlas.ripe.net/measurements/ which is very useful to measure state of services across multiple point of presence.
-
-I am unable to properly run the unit tests as it is complaining about ripe.atlas.sagan/cousteau failing imports but I am able to use the binaries nevertheless, if anyone has an idea, I'd be glad to implement it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187716
-base-commit: 5c91de512dac418bb3a13d76b160af060cef3aaf
+ .../socketio-client/default.nix               | 42 +++++++++++++++++++
+ .../python-modules/socketio-client/update.sh  |  5 +++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/socketio-client/default.nix
+ create mode 100755 pkgs/development/python-modules/socketio-client/update.sh
+
+diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
+new file mode 100644
+index 000000000000..09bdf2e7be41
+--- /dev/null
++++ b/pkgs/development/python-modules/socketio-client/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, requests
++, six
++, websocket-client
++, coverage
++, nose
++, fetchFromGitHub }:
++buildPythonPackage rec {
++  pname = "socketio-client";
++  version = "0.7.2";
++
++  src = fetchFromGitHub {
++    owner = "invisibleroads";
++    repo = "socketio-client";
++    rev = version;
++    sha256 = "sha256-71sjiGJDDYElPGUNCH1HaVdvgMt8KeD/kXVDpF615ho=";
++  };
++
++  propagatedBuildInputs = [
++    six
++    websocket-client
++    requests
++  ];
++
++  checkInputs = [
++    coverage
++    nose
++  ];
++
++  # Perform networking tests.
++  doCheck = false;
++
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    description = "A socket.io client library for protocol 1.x";
++    homepage = "https://github.com/invisibleroads/socketIO-client";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}
+diff --git a/pkgs/development/python-modules/socketio-client/update.sh b/pkgs/development/python-modules/socketio-client/update.sh
+new file mode 100755
+index 000000000000..79851c802d11
+--- /dev/null
++++ b/pkgs/development/python-modules/socketio-client/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++set -eu -o pipefail
++
++nix-update python3Packages.socketio-client
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e8075885a75..1a31c10f039f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9013,6 +9013,8 @@ in {
+     usePython = true;
+   });
+ 
++  socketio-client = callPackage ../development/python-modules/socketio-client { };
++
+   socialscan = callPackage ../development/python-modules/socialscan { };
+ 
+   socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
