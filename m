@@ -1,41 +1,39 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] cargo-public-api: 0.13.0 -> 0.14.0
-Date: Sun, 21 Aug 2022 17:19:15 +0000
-Message-ID: <187769.patch.e44311aaad93@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python310Packages.envisage: 6.0.1 -> 6.1.0
+Date: Sun, 21 Aug 2022 17:19:16 +0000
+Message-ID: <187769.patch.9a1bb9fc17d8@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e44311aaad9378f9c542a77b8a087e0f001a479e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/9a1bb9fc17d8a68250ae0817f218da71d237df26
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/envisage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index 2e058b8a204a..f2b9ec4937ca 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
+index f40ab66baabd..9f5cfc2d3e0c 100644
+--- a/pkgs/development/python-modules/envisage/default.nix
++++ b/pkgs/development/python-modules/envisage/default.nix
+@@ -12,14 +12,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.13.0";
-+  version = "0.14.0";
+ buildPythonPackage rec {
+   pname = "envisage";
+-  version = "6.0.1";
++  version = "6.1.0";
+   format = "setuptools";
  
-   src = fetchCrate {
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-e+HM4pO0bLszlcSklsiRPamr/GUVckuw7uBSgDSK7d0=";
-+    sha256 = "sha256-OFWmrwZdyvIhyKsWEfaU7wHIqeuNhjwZQkwKTccBnTI=";
+-    sha256 = "8864c29aa344f7ac26eeb94788798f2d0cc791dcf95c632da8d79ebc580e114c";
++    sha256 = "sha256-AATsUNcYLB4vtyvuooAMDZx8p5fayijb6yJoUKTCW40=";
    };
  
--  cargoSha256 = "sha256-RKO/YMVWKVtparAfDUtpQ3mbRWataNnjnFUUQozQghs=";
-+  cargoSha256 = "sha256-nubWXEG8XmX2t7WsNvbcDpub5H1x5467cSFRvs8PEpQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   # for the optional dependency ipykernel, only versions < 6 are
