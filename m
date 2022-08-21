@@ -1,41 +1,44 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "Reed Riley" <reed@riley.engineer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix randstructSeed support for 5.19
-Date: Sun, 21 Aug 2022 11:52:23 +0000
-Message-ID: <187732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix randstructSeed support for 5.19
+Date: Sun, 21 Aug 2022 11:52:24 +0000
+Message-ID: <187732.patch.2005fc2f9d11@nixpkgs.nixlore.dev>
+In-Reply-To: <187732@nixpkgs.nixlore.dev>
+References: <187732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187732/commits/2005fc2f9d115594d5768f373b931df2a7e23e6d
 X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The [commit porting randstructSeed support to 5.19](https://github.com/NixOS/nixpkgs/commit/b4d0cb44975e069e926a2c8963aded9557040541) missed a critical reference.  Without this tweak, kernels greater than 5.19 fail to build.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187732
-base-commit: cfa73b84b9520b66f2a3510333629fd9be0c2ee3
+ pkgs/os-specific/linux/kernel/manual-config.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 2fcd39bf596a..6a6d9a1092af 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -127,11 +127,16 @@ let
+         # the buildFlags, but that would require also patching the kernel's
+         # toplevel Makefile to add a variable export. This would be likely to
+         # cause future patch conflicts.
+-        if [ -f scripts/gcc-plugins/gen-random-seed.sh ]; then
+-          substituteInPlace scripts/gcc-plugins/gen-random-seed.sh \
+-            --replace NIXOS_RANDSTRUCT_SEED \
+-            $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
+-        fi
++        for file in \
++          scripts/gcc-plugins/gen-random-seed.sh \
++          scripts/gen-randstruct-seed.sh \
++        ;do
++          if [ -f "$file" ]; then
++            substituteInPlace "$file" \
++              --replace NIXOS_RANDSTRUCT_SEED \
++              $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
++          fi
++        done
+ 
+         patchShebangs scripts
+ 
