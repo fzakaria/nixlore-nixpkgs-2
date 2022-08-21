@@ -1,38 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.nats-py: exclude tests for darwin
-Date: Sun, 21 Aug 2022 11:09:57 +0000
-Message-ID: <187722.patch.2da151f56aca@nixpkgs.nixlore.dev>
-In-Reply-To: <187722@nixpkgs.nixlore.dev>
-References: <187722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bthome-ble: 0.2.2 -> 0.3.2
+Date: Sun, 21 Aug 2022 11:10:06 +0000
+Message-ID: <187721.c1221523892@nixpkgs.nixlore.dev>
+In-Reply-To: <187721@nixpkgs.nixlore.dev>
+References: <187721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187722/commits/2da151f56acae6743d85416ea7bc9a61581dc7eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187721#issuecomment-1221523892
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nats-py/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 187721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 6521d6d0719f..069cda129d1a 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , ed25519
- , fetchFromGitHub
-@@ -42,6 +43,9 @@ buildPythonPackage rec {
-     "test_pull_subscribe_limits"
-     "test_fetch_n"
-     "test_subscribe_no_echo"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "test_subscribe_iterate_next_msg"
-+    "test_buf_size_force_flush_timeout"
-   ];
- 
-   pythonImportsCheck = [
+  2 packages built:
+
+- python310Packages.bthome-ble
+- python39Packages.bthome-ble
