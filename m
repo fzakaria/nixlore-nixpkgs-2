@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pulumictl: 0.0.30 -> 0.0.32
-Date: Sun, 21 Aug 2022 17:18:39 +0000
-Message-ID: <187769.patch.6c099892f409@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] pure-maps: 3.0.0 -> 3.1.0
+Date: Sun, 21 Aug 2022 17:18:40 +0000
+Message-ID: <187769.patch.ae5575f7c188@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/6c099892f409f7f3b36e475575c2b6a5f68dd83b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/ae5575f7c1889c68d23add3a84aabc529f5c1a5f
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pulumictl/default.nix | 4 ++--
+ pkgs/applications/misc/pure-maps/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/pulumictl/default.nix b/pkgs/development/tools/pulumictl/default.nix
-index baa9734d340e..e62442c05f0d 100644
---- a/pkgs/development/tools/pulumictl/default.nix
-+++ b/pkgs/development/tools/pulumictl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index d634f2dd4af9..d7eeb95db691 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "pulumictl";
--  version = "0.0.30";
-+  version = "0.0.32";
+ mkDerivation rec {
+   pname = "pure-maps";
+-  version = "3.0.0";
++  version = "3.1.0";
  
    src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumictl";
-     rev = "v${version}";
--    sha256 = "sha256-xAlc6dYD73JZqV0QDhvqPmtGF99mqhvdBbDhWlY/4PI=";
-+    sha256 = "sha256-CZ0DnQUnyj8aoesFymc+Uhv+3vdQhdxb2YHElAyqGWE=";
+     owner = "rinigus";
+     repo = "pure-maps";
+     rev = version;
+-    hash = "sha256-r36/Vpt4ZIWV1+VhqRBuo4uT7nmEGiFGIt3QGG3ijjs=";
++    hash = "sha256-PjZ8aKF+g3mH7z6LIUxI7mbtkcFv3wznBywaX/Y+1FU=";
+     fetchSubmodules = true;
    };
  
-   vendorSha256 = "sha256-xalfnLc6bPBvm2B42+FzpgrOH541HMWmNHChveI792s=";
