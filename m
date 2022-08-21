@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.catboost: 0.24.4 -> 1.0.5
-Date: Sun, 21 Aug 2022 01:23:26 +0000
-Message-ID: <187008.rc950768318@nixpkgs.nixlore.dev>
-In-Reply-To: <187008.patch.61834938fdcc@nixpkgs.nixlore.dev>
-References: <187008@nixpkgs.nixlore.dev> <187008.patch.61834938fdcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Sun, 21 Aug 2022 01:25:46 +0000
+Message-ID: <187032.rc950768491@nixpkgs.nixlore.dev>
+In-Reply-To: <187032@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187008#discussion_r950768318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r950768491
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-> @@ -1,38 +1,38 @@
+> diff --git a/pkgs/development/python-modules/analytics-python/default.nix b/pkgs/development/python-modules/analytics-python/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> -      url = "https://github.com/catboost/catboost/pull/1528/commits/a692ba42e5c0f62e5da82b2f6fccfa77deb3419c.patch";
-> -      sha256 = "sha256-fNGucHxsSDFRLk3hFH7rm+zzTdDpY9/QjRs8K+AzVvo=";
-> -    })
->    ];
->  
-> +  postPatch = ''
-> +    # substituteInPlace is too slow for these large files
-> +    sd '\$\(YMAKE_PYTHON3-.*\)/python3' ${python}/bin/python3 make/*.makefile
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "plFBq25H2zlvW8Vwix25P/mpmILYH+gIIor9Xrtt/l8=";
+> +  };
+> +
+> +  # FIXME: use pythonRelaxDepsHook instead, likely blocked by https://github.com/NixOS/nixpkgs/issues/176695
+> +  # Relevant upstream PR: https://github.com/segmentio/analytics-python/pull/223
 
-Please use sed
+```suggestion
+```
+the hook is not for setup.py and not a requirement, only a convenience.
