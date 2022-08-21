@@ -1,39 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/44] python3Packages.google-cloud-securitycenter: 1.12.0 -> 1.13.0
-Date: Sun, 21 Aug 2022 22:35:39 +0000
-Message-ID: <187800.patch.cf673a9ef4cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/44] python3Packages.google-cloud-spanner: 3.17.0 -> 3.19.0
+Date: Sun, 21 Aug 2022 22:35:40 +0000
+Message-ID: <187800.patch.dc00c86b85e5@nixpkgs.nixlore.dev>
 In-Reply-To: <187800@nixpkgs.nixlore.dev>
 References: <187800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/cf673a9ef4ccee21db343cdf0a24b31e0269b8c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/dc00c86b85e557ecdea4d9dcfac93304b76eb335
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
+ .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index f141cc730ea8..67c60295c51f 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index 30e359f40bca..fb35e7688e68 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.12.0";
-+  version = "1.13.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
+   pname = "google-cloud-spanner";
+-  version = "3.17.0";
++  version = "3.19.0";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Tz8TFt1EwmEuQr2IPzTgz+PIkGJqJwXwfCndl/5DIbA=";
-+    hash = "sha256-Jrd1ySx6n2ilUbObPrvsLOzUIUIGHeFQZTop8xbrAdY=";
+-    sha256 = "sha256-OSMlbvkvSzp2xqwPVoe4dfpYn2leox1huqD/WXlXlZk=";
++    sha256 = "sha256-QGigxsIrIF/ey1hL5wTdo1Z6VqRQQX4vpgen1HgzaiQ=";
    };
  
    propagatedBuildInputs = [
