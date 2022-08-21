@@ -1,27 +1,27 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-cpufreq: 1.7.1 -> 1.9.6
-Date: Sun, 21 Aug 2022 16:55:45 +0000
-Message-ID: <187047.rc950873534@nixpkgs.nixlore.dev>
-In-Reply-To: <187047.rc948880791@nixpkgs.nixlore.dev>
-References: <187047@nixpkgs.nixlore.dev> <187047.rc948880791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
+Date: Sun, 21 Aug 2022 17:28:22 +0000
+Message-ID: <186975.rc950877219@nixpkgs.nixlore.dev>
+In-Reply-To: <186975.rc948961568@nixpkgs.nixlore.dev>
+References: <186975@nixpkgs.nixlore.dev> <186975.rc948961568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187047#discussion_r950873534
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r950877219
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
-> @@ -2,16 +2,21 @@
+> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+> @@ -123,6 +123,14 @@ rec {
 > [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "1r27ydv258c6pc82za0wq8q8fj0j3r50c8wxc6r7dwr6wx8q3asx";
-> +    sha256 = "sha256-+8M7PJiJvfFAKYgN93R4NML9GQR989DRnJnv+j0sjUI=";
->    };
->  
-> -  propagatedBuildInputs = with python3Packages; [ click distro psutil ];
-> +  propagatedBuildInputs = with python3Packages; [
+> +  # Same example again, but this time specify an os, an arch and a cpu variant
+> +  busyboxFromDockerHub = pkgsCross.armv7l-hf-multiplatform.pullImage {
+> +    imageName = "docker.io/library/busybox";
+> +    imageDigest = "sha256:ef320ff10026a50cf5f0213d35537ce0041ac1d96e9b7800bafd8bc9eff6c693";
+> +    sha256 = "sha256-9T6tP/xnZwaTH+qkbkVuXhCk+qZGE3WBY8T+Ug4qCmc=";
+> +    finalImageName = "docker.io/library/busybox";
+> +    finalImageTag = "stable-uclibc";
+> +  }
 
-Happy to; this was the order from the upstream requirements.txt
+After a bit of trouble configuring my remote builder, I could finally run all the tests successfully, even the cross-compilation one!
