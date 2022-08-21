@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spoofer: 1.4.8 -> 1.4.11
-Date: Sun, 21 Aug 2022 04:01:08 +0000
-Message-ID: <187682.patch.7f00e18ed527@nixpkgs.nixlore.dev>
-In-Reply-To: <187682@nixpkgs.nixlore.dev>
-References: <187682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc49: mark unsupported on aarch64-darwin
+Date: Sun, 21 Aug 2022 04:02:29 +0000
+Message-ID: <187646.rc950782917@nixpkgs.nixlore.dev>
+In-Reply-To: <187646.rc950768179@nixpkgs.nixlore.dev>
+References: <187646@nixpkgs.nixlore.dev> <187646.rc950768179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187682/commits/7f00e18ed527df904910ff63874ebec1667a7ab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187646#discussion_r950782917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/spoofer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+> @@ -329,6 +329,7 @@ stdenv.mkDerivation ({
+>      maintainers = with lib.maintainers; [ veprbl ];
+>  
+>      platforms = lib.platforms.unix;
+> +    badPlatforms = [ "aarch64-darwin" ];
 
-diff --git a/pkgs/tools/networking/spoofer/default.nix b/pkgs/tools/networking/spoofer/default.nix
-index 37a37be9062d..3bc75d831805 100644
---- a/pkgs/tools/networking/spoofer/default.nix
-+++ b/pkgs/tools/networking/spoofer/default.nix
-@@ -6,11 +6,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "spoofer";
--  version = "1.4.8";
-+  version = "1.4.11";
- 
-   src = fetchurl {
-     url = "https://www.caida.org/projects/spoofer/downloads/${pname}-${version}.tar.gz";
--    sha256 = "sha256-npSBC4uE22AF14vR2xPX9MEwflDCiCTifgYpxav9MXw=";
-+    sha256 = "sha256-FCGFOweeL4o31H/JgqeGiLm3uBjYHz6zzor2ockpA/w=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+badPlatforms is an more or less undocumented field to disable builds on hydra and not for end users. ~~With this PR merged hydra is not building gcc49 for m1 macs anymore but end users can happily try it and waste their time.~~ Apparently it now also works like meta.broken. Learning something new everyday.
+
+The syntax is incorrect though.
