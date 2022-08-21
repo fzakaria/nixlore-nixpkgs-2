@@ -1,44 +1,42 @@
 From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] perlPackages.ModuleInstallXSUtil: init at 0.45
-Date: Sun, 21 Aug 2022 17:19:21 +0000
-Message-ID: <187769.patch.4dcbe15f2a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] perlPackages.TextReflow: init at 1.17
+Date: Sun, 21 Aug 2022 17:19:22 +0000
+Message-ID: <187769.patch.4858d791fb66@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/4dcbe15f2a9b64f30d9ba379e9044d996cf0fef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/4858d791fb66c5f80c1724822ec465adc8d3a51a
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 789315b51dec..4471a37a9991 100644
+index 4471a37a9991..8892903ee317 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14602,6 +14602,21 @@ let
-     };
+@@ -23982,6 +23982,19 @@ let
+     buildInputs = [ TestException ];
    };
  
-+  ModuleInstallXSUtil = buildPerlPackage {
-+    pname = "Module-Install-XSUtil";
-+    version = "0.45";
++  TextReflow = buildPerlPackage {
++    pname = "Text-Reflow";
++    version = "1.17";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GF/GFUJI/Module-Install-XSUtil-0.45.tar.gz";
-+      sha256 = "fe71e53320bee13197749a0b17609aa263f71ff46e5e2c130e94742ea6abdf56";
++      url = "mirror://cpan/authors/id/M/MW/MWARD/Text-Reflow-1.17.tar.gz";
++      sha256 = "4bf2139ff617d6e59cc0e59cdecd7cb723ecfd28d5ac387afb553ffdc071b860";
 +    };
-+    buildInputs = [ BHooksOPAnnotation ];
-+    propagatedBuildInputs = [ ModuleInstall ];
 +    meta = {
-+      description = "Utility functions for XS modules";
++      description = "Reflow text files using Knuth's paragraphing algorithm";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   ModuleManifest = buildPerlPackage {
-     pname = "Module-Manifest";
-     version = "1.09";
+   TextReform = buildPerlModule {
+     pname = "Text-Reform";
+     version = "1.20";
