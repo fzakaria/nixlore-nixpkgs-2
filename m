@@ -1,50 +1,38 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] rgp: 1.13 -> 1.13.1
-Date: Sun, 21 Aug 2022 17:19:18 +0000
-Message-ID: <187769.patch.5bc57a502c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] mmctl: 7.1.2 -> 7.2.0
+Date: Sun, 21 Aug 2022 17:19:19 +0000
+Message-ID: <187769.patch.d79cd22ab163@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/5bc57a502c3c6a29af922147fb32d90259fec7ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/d79cd22ab163e929d3a7f408cbfd97d777f65a71
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rgp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/mmctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
-index 4df82444ecb8..ab2accb3012e 100644
---- a/pkgs/development/tools/rgp/default.nix
-+++ b/pkgs/development/tools/rgp/default.nix
-@@ -19,15 +19,15 @@
- }:
+diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
+index 4a648e23107f..d479fd71d751 100644
+--- a/pkgs/tools/misc/mmctl/default.nix
++++ b/pkgs/tools/misc/mmctl/default.nix
+@@ -5,13 +5,13 @@
  
- let
--  buildNum = "2022-04-20-920";
-+  buildNum = "2022-08-01-115";
- in
- stdenv.mkDerivation rec {
-   pname = "rgp";
--  version = "1.13";
-+  version = "1.13.1";
+ buildGoModule rec {
+   pname = "mmctl";
+-  version = "7.1.2";
++  version = "7.2.0";
  
-   src = fetchurl {
-     url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
--    hash = "sha256-/Z7mSZVAvaTAY9RU7suK/gA0RJIeeLdN6LWiseVq9Js=";
-+    hash = "sha256-e88vk+ZtDPB/1HrDKXbzkDaMESNE+qIW7ERwrqe+ZN8=";
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "mmctl";
+     rev = "v${version}";
+-    sha256 = "sha256-wqX6HVcI8PTE0gFYh03oxWRQ1Tzs/Z9V2cG9qu1MsLA=";
++    sha256 = "sha256-LPhFWZrQdusJKv0pDHWOv1gQ0EyVpT3nzkPYshh6pRw=";
    };
  
-   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     chmod +x $out/opt/rgp/scripts/*
-     patchShebangs $out/opt/rgp/scripts
- 
--    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
-+    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler RadeonMemoryVisualizer RadeonRaytracingAnalyzer rga rtda; do
-       # makeWrapper is needed so that executables are started from the opt
-       # directory, where qt.conf and other tools are
-       makeWrapper \
+   vendorSha256 = null;
