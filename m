@@ -1,56 +1,45 @@
-From: "Sam A. Horvath-Hunt" <hello@samhh.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] piper: 0.5.1 -> 0.7
-Date: Sun, 21 Aug 2022 15:16:06 +0000
-Message-ID: <187758.patch.09d4705932fb@nixpkgs.nixlore.dev>
-In-Reply-To: <187758@nixpkgs.nixlore.dev>
-References: <187758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootTools: Fix after update of uboot to 2022.07
+Date: Sun, 21 Aug 2022 15:28:38 +0000
+Message-ID: <187759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758/commits/09d4705932fb47a3e36400a6964b4d60daee345d
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187759
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/piper/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
-index 9ec4b331d82c..293425897e9d 100644
---- a/pkgs/os-specific/linux/piper/default.nix
-+++ b/pkgs/os-specific/linux/piper/default.nix
-@@ -4,7 +4,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "piper";
--  version = "0.5.1";
-+  version = "0.7";
- 
-   format = "other";
- 
-@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner  = "libratbag";
-     repo   = "piper";
-     rev    =  version;
--    sha256 = "1nfjnsiwg2rs6gkjsxzhr2708i6di149dgwq3cf6l12rxqpb8arj";
-+    sha256 = "0jsvfy0ihdcgnqljfgs41lys1nlz18qvsa0a8ndx3pyr41f8w8wf";
-   };
- 
-   nativeBuildInputs = [ meson ninja gettext pkg-config wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
-@@ -23,9 +23,14 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection # fixes https://github.com/NixOS/nixpkgs/issues/56943 for now
-   ];
- 
-+  mesonFlags = [
-+    "-Druntime-dependency-checks=false"
-+    "-Dtests=false"
-+  ];
-+
-   postPatch = ''
-     chmod +x meson_install.sh # patchShebangs requires executable file
--    patchShebangs meson_install.sh
-+    patchShebangs meson_install.sh data/generate-piper-gresource.xml.py
-   '';
- 
-   meta = with lib; {
+Fix `ubootTools` build after update of uboot to 2022.07
+
+See also https://github.com/NixOS/nixpkgs/pull/186971#issuecomment-1221563181
+
+cc @lovesegfault @minijackson
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187759
+base-commit: 8f6336081a3bb6416a698207544a99225fe5b352
