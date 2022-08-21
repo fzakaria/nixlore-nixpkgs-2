@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: 12.1 -> 12.2
-Date: Sun, 21 Aug 2022 04:44:05 +0000
-Message-ID: <187687.patch.d90207f252e5@nixpkgs.nixlore.dev>
-In-Reply-To: <187687@nixpkgs.nixlore.dev>
-References: <187687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc49: mark unsupported on aarch64-darwin
+Date: Sun, 21 Aug 2022 04:44:16 +0000
+Message-ID: <187646.rc950785946@nixpkgs.nixlore.dev>
+In-Reply-To: <187646.rc950768179@nixpkgs.nixlore.dev>
+References: <187646@nixpkgs.nixlore.dev> <187646.rc950768179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187687/commits/d90207f252e57af268238e7e74cd9e6f0d764ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187646#discussion_r950785946
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/snapraid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+> @@ -329,6 +329,7 @@ stdenv.mkDerivation ({
+>      maintainers = with lib.maintainers; [ veprbl ];
+>  
+>      platforms = lib.platforms.unix;
+> +    badPlatforms = [ "aarch64-darwin" ];
 
-diff --git a/pkgs/tools/filesystems/snapraid/default.nix b/pkgs/tools/filesystems/snapraid/default.nix
-index 30283d560f85..9ce1461ffaee 100644
---- a/pkgs/tools/filesystems/snapraid/default.nix
-+++ b/pkgs/tools/filesystems/snapraid/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snapraid";
--  version = "12.1";
-+  version = "12.2";
- 
-   src = fetchFromGitHub {
-     owner = "amadvance";
-     repo = "snapraid";
-     rev = "v${version}";
--    sha256 = "sha256-DaFL5YxKdL7swfiWAHNufkeQ7mNd/MdZ6E0yAtC58lc=";
-+    sha256 = "sha256-3wy442tv3m1CSOAj1cngTWRiqX934c/7V2YL6j30+3U=";
-   };
- 
-   VERSION = version;
+I can fix the syntax if it's incorrect. I'm not sure what it should be – I copied it from other places and it works on my M1 machine.
