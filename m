@@ -1,36 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/44] python3Packages.google-cloud-spanner: 3.17.0 -> 3.19.0
-Date: Sun, 21 Aug 2022 22:35:40 +0000
-Message-ID: <187800.patch.dc00c86b85e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/44] python3Packages.google-cloud-speech: 2.15.0 -> 2.15.1
+Date: Sun, 21 Aug 2022 22:35:41 +0000
+Message-ID: <187800.patch.34bc8b8199de@nixpkgs.nixlore.dev>
 In-Reply-To: <187800@nixpkgs.nixlore.dev>
 References: <187800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/dc00c86b85e557ecdea4d9dcfac93304b76eb335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/34bc8b8199defd541540c47b3523a3f141f0b988
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
+ .../python-modules/google-cloud-speech/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 30e359f40bca..fb35e7688e68 100644
---- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
+index 50340a8dfbfb..b45490087ebf 100644
+--- a/pkgs/development/python-modules/google-cloud-speech/default.nix
++++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "3.17.0";
-+  version = "3.19.0";
+   pname = "google-cloud-speech";
+-  version = "2.15.0";
++  version = "2.15.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-OSMlbvkvSzp2xqwPVoe4dfpYn2leox1huqD/WXlXlZk=";
-+    sha256 = "sha256-QGigxsIrIF/ey1hL5wTdo1Z6VqRQQX4vpgen1HgzaiQ=";
+-    hash = "sha256-/KQ8QM21L5aDy5NuNgrfTPTckU1d1AgdfzHY7/SPFdg=";
++    hash = "sha256-kTNDOgqSNdl2GytcrkZg8APCEFZ4ofUcEBIlvIXv/M8=";
    };
  
    propagatedBuildInputs = [
