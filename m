@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] srb2, srb2kart: refactor
-Date: Sun, 21 Aug 2022 03:10:02 +0000
-Message-ID: <187320.rc950779587@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 03:10:57 +0000
+Message-ID: <187320.rc950779713@nixpkgs.nixlore.dev>
 In-Reply-To: <187320.patch.b8542bf7beb3@nixpkgs.nixlore.dev>
 References: <187320@nixpkgs.nixlore.dev> <187320.patch.b8542bf7beb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187320#discussion_r950779587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187320#discussion_r950779713
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
 > @@ -13,29 +13,76 @@
 > [...]
-> +      sha256 = "1j29jrd0r1k2bb11wyyl6yv9b90s2i6jhrslnh77qkrhrwnwcdz4";
-> +    };
 > +  };
-> +  mazmazzAssets = stdenv.mkDerivation rec {
-> +    pname = "${mainName}-mazmazz-data";
-> +    version = mVersion;
-> +    nativeBuildInputs = [ p7zip ];
-> +    buildInputs = [ p7zip ];
+>  
+> -assets_optional = fetchurl {
+> -  url = "https://github.com/mazmazz/SRB2/releases/download/SRB2_assets_220/srb2-${assets_version}-optional-assets.7z";
+> -  sha256 = "1j29jrd0r1k2bb11wyyl6yv9b90s2i6jhrslnh77qkrhrwnwcdz4";
+> -};
+> +  # Custom assets from mazmazz
+> +  mVersion = "2.2.5";
 
 ```suggestion
+  mazmazzVersion = "2.2.5";
 ```
