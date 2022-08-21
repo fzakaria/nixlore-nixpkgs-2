@@ -1,59 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python310Packages.imapclient: 2.2.0 -> 2.3.1
-Date: Sun, 21 Aug 2022 17:19:38 +0000
-Message-ID: <187769.patch.e3ff5b9df841@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] gutenprint: fix CUPS backend
+Date: Sun, 21 Aug 2022 17:19:39 +0000
+Message-ID: <187769.patch.c413232fc804@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e3ff5b9df8415a4f3f7c98aeaa17a3cbad5034d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/c413232fc8048a0276bf0c923b7c4a264089fa10
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The CUPS backend was not built since gutenprint requires libusb1, not 0.1 (at least since ~2014).
+With this change CUPS detects printers relying on the pure gutenprint backend (like some dye sublimation printers).
 ---
- .../python-modules/imapclient/default.nix       | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/misc/drivers/gutenprint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imapclient/default.nix b/pkgs/development/python-modules/imapclient/default.nix
-index c1394a7b6b53..2ef40452516d 100644
---- a/pkgs/development/python-modules/imapclient/default.nix
-+++ b/pkgs/development/python-modules/imapclient/default.nix
-@@ -3,23 +3,32 @@
- , fetchFromGitHub
- , six
- , pytestCheckHook
--, mock
+diff --git a/pkgs/misc/drivers/gutenprint/default.nix b/pkgs/misc/drivers/gutenprint/default.nix
+index 6b1bfefd7014..f5a104fd08c3 100644
+--- a/pkgs/misc/drivers/gutenprint/default.nix
++++ b/pkgs/misc/drivers/gutenprint/default.nix
+@@ -2,7 +2,7 @@
+ { stdenv, lib, fetchurl, makeWrapper, pkg-config
+ , ijs, zlib
+ , gimp2Support ? false, gimp
+-, cupsSupport ? true, cups, libusb-compat-0_1, perl
++, cupsSupport ? true, cups, libusb1, perl
  }:
  
- buildPythonPackage rec {
-   pname = "imapclient";
--  version = "2.2.0";
-+  version = "2.3.1";
-+
-+  format = "setuptools";
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ ijs zlib ]
+     ++ lib.optionals gimp2Support [ gimp.gtk gimp ]
+-    ++ lib.optionals cupsSupport [ cups libusb-compat-0_1 perl ];
++    ++ lib.optionals cupsSupport [ cups libusb1 perl ];
  
-   src = fetchFromGitHub {
-     owner = "mjs";
-     repo = "imapclient";
-     rev = version;
--    sha256 = "sha256-q/8LFKHgrY3pQV7Coz+5pZAw696uABMTEkYoli6C2KA=";
-+    hash = "sha256-aHWRhQOEjYiLlWTiuYo/a4pOhfLF7jz+ltG+yOqgfKI=";
-   };
- 
-   propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytestCheckHook mock ];
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [
-+    "imapclient"
-+    "imapclient.response_types"
-+    "imapclient.exceptions"
-+    "imapclient.testable_imapclient"
-+    "imapclient.tls"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://imapclient.readthedocs.io";
+   configureFlags = lib.optionals cupsSupport [
+     "--disable-static-genppd" # should be harmless on NixOS
