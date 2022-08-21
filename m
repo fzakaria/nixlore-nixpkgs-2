@@ -1,103 +1,68 @@
 From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] xsser: init at 1.8.4
-Date: Sun, 21 Aug 2022 17:18:59 +0000
-Message-ID: <187769.patch.f45177116b15@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] websploit: init at 4.0.4
+Date: Sun, 21 Aug 2022 17:19:00 +0000
+Message-ID: <187769.patch.e94399696299@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/f45177116b1566118dd3a9a6f3421ef7ebdcc9d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e943996962994289694b8c31a50f9d92574ba1a8
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/xsser/default.nix | 64 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/tools/security/xsser/default.nix
+ pkgs/tools/security/websploit/default.nix | 29 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/websploit/default.nix
 
-diff --git a/pkgs/tools/security/xsser/default.nix b/pkgs/tools/security/xsser/default.nix
+diff --git a/pkgs/tools/security/websploit/default.nix b/pkgs/tools/security/websploit/default.nix
 new file mode 100644
-index 000000000000..5028b3c77217
+index 000000000000..b8db06427f86
 --- /dev/null
-+++ b/pkgs/tools/security/xsser/default.nix
-@@ -0,0 +1,64 @@
-+{ lib, buildPythonApplication, fetchFromGitHub, wrapGAppsHook, gobject-introspection, gtk3, pango
-+, pillow, pycurl, beautifulsoup4, pygeoip, pygobject3, cairocffi, selenium }:
++++ b/pkgs/tools/security/websploit/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonApplication, fetchFromGitHub
++, requests, scapy }:
 +
 +buildPythonApplication rec {
-+  pname = "xsser";
-+  version = "1.8.4";
++  pname = "websploit";
++  version = "4.0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "epsylon";
++    owner = "f4rih";
 +    repo = pname;
-+    rev = "478242e6d8e1ca921e0ba8fa59b50106fa2f7312";
-+    sha256 = "MsQu/r1C6uXawpuVTuBGhWNqCSZ9S2DIx15Lpo7L4RI=";
++    rev = version;
++    sha256 = "LpDfJmH2FbL37Fk86CAC/bxFqM035DBN6c6FPfGpaIw=";
 +  };
 +
-+  postPatch = ''
-+    # Replace relative path with absolute store path
-+    find . -type f -exec sed -i "s|core/fuzzing/user-agents.txt|$out/share/xsser/fuzzing/user-agents.txt|g" {} +
-+
-+    # Replace absolute path references with store paths
-+    substituteInPlace core/main.py --replace /usr $out
-+    substituteInPlace gtk/xsser.desktop --replace /usr $out
-+    substituteInPlace setup.py --replace /usr/share share
-+  '';
-+
-+  # Temporary fix
-+  # See https://github.com/NixOS/nixpkgs/issues/56943
-+  strictDeps = false;
-+
-+  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
-+
-+  buildInputs = [
-+    gtk3
-+    pango
-+  ];
-+
 +  propagatedBuildInputs = [
-+    pillow
-+    pycurl
-+    beautifulsoup4
-+    pygeoip
-+    pygobject3
-+    cairocffi
-+    selenium
++    requests
++    scapy
 +  ];
 +
 +  # Project has no tests
 +  doCheck = false;
 +
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  postInstall = ''
-+    install -D core/fuzzing/user-agents.txt $out/share/xsser/fuzzing/user-agents.txt
-+  '';
-+
 +  meta = with lib; {
-+    description = "Automatic framework to detect, exploit and report XSS vulnerabilities in web-based applications";
-+    homepage = "https://xsser.03c8.net/";
-+    license = licenses.gpl3Only;
++    description = "A high level MITM framework";
++    homepage = "https://github.com/f4rih/websploit";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ emilytrau ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab743a3ff934..17d793d33be1 100644
+index ab743a3ff934..6387bd624986 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -35834,6 +35834,8 @@ with pkgs;
-     sane-backends = sane-backends.override { libpng = libpng12; };
-   };
+@@ -31329,6 +31329,8 @@ with pkgs;
  
-+  xsser = python3Packages.callPackage ../tools/security/xsser { };
+   webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {};
+ 
++  websploit = python3Packages.callPackage ../tools/security/websploit {};
 +
-   xsw = callPackage ../applications/misc/xsw {
-     # Enable the next line to use this in terminal.
-     # Note that it requires sixel capable terminals such as mlterm
+   webssh = with python3Packages; toPythonApplication webssh;
+ 
+   webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop {};
