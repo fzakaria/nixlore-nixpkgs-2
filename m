@@ -1,17 +1,19 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] daemontools: add manpages from Debian
-Date: Sun, 21 Aug 2022 15:07:59 +0000
-Message-ID: <186354.r1079685833@nixpkgs.nixlore.dev>
+Date: Sun, 21 Aug 2022 15:08:28 +0000
+Message-ID: <186354.c1221563799@nixpkgs.nixlore.dev>
 In-Reply-To: <186354@nixpkgs.nixlore.dev>
 References: <186354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186354#pullrequestreview-1079685833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186354#issuecomment-1221563799
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 186354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+  1 package built:
+
+- daemontools
