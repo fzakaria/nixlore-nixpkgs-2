@@ -1,40 +1,68 @@
-From: "squalus" <squalus@squalus.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] librewolf: 106.0.1-1 -> 106.0.3-1
-Date: Sun, 21 Aug 2022 00:29:11 +0000
-Message-ID: <187665.patch.4686b37b6742@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] buildMozillaMach: add curl into crashreporter rpath
+Date: Sun, 21 Aug 2022 00:29:12 +0000
+Message-ID: <187665.patch.89af1062fe3a@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/4686b37b67424dd4315955e0f4c83870a4ffc81f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/89af1062fe3a1987f6303a12467ad2ce2effd283
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7ef72305d7527d55996c41ffc74835c0c77063f)
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Firefox has been crashy during the 106 cycle on my laptop, so I saw the
+crashreporter more often than not. In the terminal spew I found
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 7beaff12a337..6cac0b4a5ab6 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "106.0.1-1",
-+  "packageVersion": "106.0.3-1",
-   "source": {
--    "rev": "106.0.1-1",
--    "sha256": "0dg4dvpa4fqhaikqnyqvxmi84g4gw535rdxmax724d0m6ksjm5yh"
-+    "rev": "106.0.3-1",
-+    "sha256": "0f0nz7fbp9k1pz7i8lh3fq3218crwqw2fdy9ia9hi9nlnybh114f"
-   },
-   "firefox": {
--    "version": "106.0.1",
--    "sha512": "15f5a65a69e11dd0c463b358cafb5ad0f31db93619b9ec3f89e8c5e14d4d319d9423fe4dcd0dbbcbedc1ad444dcbd8e5e30e483220277f5b550bff6124b66519"
-+    "version": "106.0.3",
-+    "sha512": "226bde9082330abe134d1726cec59b473d4d6839ea55ca20faddb901f032d89eb9d2bd5d887ccd4ba515c6b1a44817420cfee2e9f4f8a79ed46a38287083d28d"
-   }
- }
+> Failed to open curl lib from binary, use libcurl.so instead
+
+and the GUI told me submitting the report had failed. Not great if you
+actually except to have your bugs fixed at some point.
+
+(cherry picked from commit 6acfc788cc93f6e79a2dee1faf4328df208835f0)
+---
+ pkgs/applications/networking/browsers/firefox/common.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index c0aba5d5810d..cb490ed89aac 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -22,6 +22,7 @@
+ , pkgs
+ , stdenv
+ , fetchpatch
++, patchelf
+ 
+ # build time
+ , autoconf
+@@ -99,7 +100,7 @@
+ # WARNING: NEVER set any of the options below to `true` by default.
+ # Set to `!privacySupport` or `false`.
+ 
+-, crashreporterSupport ? !privacySupport
++, crashreporterSupport ? !privacySupport, curl
+ , geolocationSupport ? !privacySupport
+ , googleAPISupport ? geolocationSupport
+ , mlsAPISupport ? geolocationSupport
+@@ -264,7 +265,7 @@ buildStdenv.mkDerivation ({
+     which
+     wrapGAppsHook
+   ]
+-  ++ lib.optionals crashreporterSupport [ dump_syms ]
++  ++ lib.optionals crashreporterSupport [ dump_syms patchelf ]
+   ++ lib.optionals pgoSupport [ xvfb-run ]
+   ++ extraNativeBuildInputs;
+ 
+@@ -539,6 +540,10 @@ buildStdenv.mkDerivation ({
+     }
+   '';
+ 
++  postFixup = lib.optionalString crashreporterSupport ''
++    patchelf --add-rpath "${lib.makeLibraryPath [ curl ]}" $out/lib/${binaryName}/crashreporter
++  '';
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     # Some basic testing
