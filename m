@@ -1,24 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
-Date: Sun, 21 Aug 2022 15:55:41 +0000
-Message-ID: <186963.c1221572501@nixpkgs.nixlore.dev>
-In-Reply-To: <186963@nixpkgs.nixlore.dev>
-References: <186963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-cpufreq: 1.7.1 -> 1.9.6
+Date: Sun, 21 Aug 2022 16:55:45 +0000
+Message-ID: <187047.rc950873534@nixpkgs.nixlore.dev>
+In-Reply-To: <187047.rc948880791@nixpkgs.nixlore.dev>
+References: <187047@nixpkgs.nixlore.dev> <187047.rc948880791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1221572501
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187047#discussion_r950873534
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you wanted to try out that first idea, here's a hacky way to do it without patching nixpkgs:
+> diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
+> @@ -2,16 +2,21 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "1r27ydv258c6pc82za0wq8q8fj0j3r50c8wxc6r7dwr6wx8q3asx";
+> +    sha256 = "sha256-+8M7PJiJvfFAKYgN93R4NML9GQR989DRnJnv+j0sjUI=";
+>    };
+>  
+> -  propagatedBuildInputs = with python3Packages; [ click distro psutil ];
+> +  propagatedBuildInputs = with python3Packages; [
 
-```
-boot.initrd.systemd.services = {
-  initrd-nixos-activation.serviceConfig.ExecStartPre = "/bin/mount --bind /sysroot/nix/store /nix/store";
-
-  # I thought this would be needed but it looks like it just causes the boot to fail.
-  # initrd-switch-root.serviceConfig.ExecStartPre = "/bin/umount /nix/store";
-};
-```
+Happy to; this was the order from the upstream requirements.txt
