@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samhh" <samhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miller: 6.3.0 -> 6.4.0
-Date: Sun, 21 Aug 2022 16:58:33 +0000
-Message-ID: <187768.patch.f40cda6e84ed@nixpkgs.nixlore.dev>
-In-Reply-To: <187768@nixpkgs.nixlore.dev>
-References: <187768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piper: 0.5.1 -> 0.7
+Date: Sun, 21 Aug 2022 17:09:43 +0000
+Message-ID: <187758.c1221584976@nixpkgs.nixlore.dev>
+In-Reply-To: <187758@nixpkgs.nixlore.dev>
+References: <187758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187768/commits/f40cda6e84edd7269c17f91679fda7742c248163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758#issuecomment-1221584976
+X-GitHub-Login: samhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/miller/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for your help! This diff appears to work for 0.7:
 
-diff --git a/pkgs/tools/text/miller/default.nix b/pkgs/tools/text/miller/default.nix
-index aea58ddb9364..c471bbe4d05a 100644
---- a/pkgs/tools/text/miller/default.nix
-+++ b/pkgs/tools/text/miller/default.nix
-@@ -2,16 +2,16 @@
+```diff
+diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
+index 9ec4b331d82..3dec8f14efc 100644
+--- a/pkgs/os-specific/linux/piper/default.nix
++++ b/pkgs/os-specific/linux/piper/default.nix
+@@ -4,7 +4,7 @@
  
- buildGoModule rec {
-   pname = "miller";
--  version = "6.3.0";
-+  version = "6.4.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "piper";
+-  version = "0.5.1";
++  version = "0.7";
  
-   src = fetchFromGitHub {
-     owner = "johnkerl";
-     repo = "miller";
-     rev = "v${version}";
--    sha256 = "sha256-5lDoJo5v6L4nkaCSyeViOeCN6cn4lBIwHYc0Jx70FFk=";
-+    sha256 = "sha256-nxkJfbZ5zdAKtmhZiWhTV0cU+qvqimOADC9T0r+1iS0=";
+   format = "other";
+ 
+@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner  = "libratbag";
+     repo   = "piper";
+     rev    =  version;
+-    sha256 = "1nfjnsiwg2rs6gkjsxzhr2708i6di149dgwq3cf6l12rxqpb8arj";
++    sha256 = "0jsvfy0ihdcgnqljfgs41lys1nlz18qvsa0a8ndx3pyr41f8w8wf";
    };
  
--  vendorSha256 = "sha256-MUffv6dRvtc4pC1vErGgUMh6B8bbVaP0avAKNamRErI=";
-+  vendorSha256 = "sha256-EF5hTtTGGOYg9TGIsR3UL2Sxc3FHGV2q5VNXlBNma/M=";
+   nativeBuildInputs = [ meson ninja gettext pkg-config wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
+@@ -25,9 +25,11 @@ python3.pkgs.buildPythonApplication rec {
  
-   subPackages = [ "cmd/mlr" ];
+   postPatch = ''
+     chmod +x meson_install.sh # patchShebangs requires executable file
+-    patchShebangs meson_install.sh
++    patchShebangs meson_install.sh data/generate-piper-gresource.xml.py
+   '';
  
++  mesonFlags = [ "-Druntime-dependency-checks=false" "-Dtests=false" ];
++
+   meta = with lib; {
+     description = "GTK frontend for ratbagd mouse config daemon";
+     homepage    = "https://github.com/libratbag/piper";
+
+```
+
+Thoughts?
