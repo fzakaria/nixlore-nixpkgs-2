@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.systemd breaks post-boot network because of loading driver without firmware
-Date: Sun, 21 Aug 2022 15:29:25 +0000
-Message-ID: <186963.c1221567715@nixpkgs.nixlore.dev>
-In-Reply-To: <186963@nixpkgs.nixlore.dev>
-References: <186963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine{Unstable,Staging}: 7.13 -> 7.15
+Date: Sun, 21 Aug 2022 15:34:39 +0000
+Message-ID: <186631.merged.1661096079@nixpkgs.nixlore.dev>
+In-Reply-To: <186631@nixpkgs.nixlore.dev>
+References: <186631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186963#issuecomment-1221567715
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh, I found the culprit:
-
-https://github.com/NixOS/nixpkgs/blob/9a91318fffec81ad009b73fd3b640d2541d87909/nixos/modules/system/boot/stage-2.nix#L22-L26
-
-It has nothing to do with the systemd units! Now it makes more sense.
+Merged into master as 0eed8279324f2b8e0279dbe5b5fcef64db51350f.
