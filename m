@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfram-engine: 13.0.1 -> 13.1.0
-Date: Sun, 21 Aug 2022 01:41:52 +0000
-Message-ID: <187334.rc950772875@nixpkgs.nixlore.dev>
-In-Reply-To: <187334.patch.c01bc4268aef@nixpkgs.nixlore.dev>
-References: <187334@nixpkgs.nixlore.dev> <187334.patch.c01bc4268aef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: added patch to support master_preferences
+Date: Sun, 21 Aug 2022 01:44:03 +0000
+Message-ID: <187300.rc950772964@nixpkgs.nixlore.dev>
+In-Reply-To: <187300.patch.6f1aa9b04fba@nixpkgs.nixlore.dev>
+References: <187300@nixpkgs.nixlore.dev> <187300.patch.6f1aa9b04fba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187334#discussion_r950772875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187300#discussion_r950772964
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/wolfram-engine/l10ns.nix b/pkgs/applications/science/math/wolfram-engine/l10ns.nix
-> @@ -7,6 +7,13 @@
+> diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
+> @@ -74,6 +74,25 @@ in
 > [...]
-> +      lang = "en";
-> +      language = "English";
-> +      sha256 = "1659kyp38a8xknic95pynx9fsgn96i8jn9lnk89pc8n6vydw1460";
-> +      installer = "WolframEngine_13.1.0_LINUX.sh";
-> +    }
->      {
->        version = "13.0.1";
->        lang = "en";
+>        };
+> 
+> +      initialOpts = mkOption {
+> +        type = types.attrs;
+> +        description = ''
+> +          Default preferences to be set at first startup.
+> +          <link xlink:href="https://support.google.com/chrome/a/answer/187948?hl=en">https://support.google.com/chrome/a/answer/187948?hl=en</link>
+> +        '';
 
-Can we drop the other version(s)?
+```suggestion
+        description = lib.mdDoc ''
+          Default preferences to be set at first startup.
+          <https://support.google.com/chrome/a/answer/187948>
+        '';
+```
