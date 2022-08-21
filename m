@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-facebook: fixes
-Date: Sun, 21 Aug 2022 14:23:15 +0000
-Message-ID: <185280.c1221555885@nixpkgs.nixlore.dev>
-In-Reply-To: <185280@nixpkgs.nixlore.dev>
-References: <185280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
+Date: Sun, 21 Aug 2022 17:38:29 +0000
+Message-ID: <185507.c1221590199@nixpkgs.nixlore.dev>
+In-Reply-To: <185507@nixpkgs.nixlore.dev>
+References: <185507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185280#issuecomment-1221555885
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#issuecomment-1221590199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1125
