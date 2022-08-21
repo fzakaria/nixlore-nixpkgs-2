@@ -1,38 +1,40 @@
-From: "Ian M. Jones" <ian@ianmjones.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] wails: 2.0.0-beta.43 -> 2.0.0-beta.44.2
-Date: Sun, 21 Aug 2022 17:20:09 +0000
-Message-ID: <187769.patch.a9a7c1e3d9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python310Packages.arc4: 0.2.0 -> 0.3.0
+Date: Sun, 21 Aug 2022 17:20:10 +0000
+Message-ID: <187769.patch.c32f426ab98e@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/a9a7c1e3d9e320fc41a3583516bfe34cde45c6fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/c32f426ab98ec6933f75a120e2d0c96f2258aec2
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/wails/default.nix | 4 ++--
+ pkgs/development/python-modules/arc4/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
-index 97848a72d122..ba525b7308b1 100644
---- a/pkgs/development/tools/wails/default.nix
-+++ b/pkgs/development/tools/wails/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/arc4/default.nix b/pkgs/development/python-modules/arc4/default.nix
+index 755950f3a1e0..962187700358 100644
+--- a/pkgs/development/python-modules/arc4/default.nix
++++ b/pkgs/development/python-modules/arc4/default.nix
+@@ -7,7 +7,7 @@
  
- buildGoModule rec {
-   pname = "wails";
--  version = "2.0.0-beta.43";
-+  version = "2.0.0-beta.44.2";
+ buildPythonPackage rec {
+   pname = "arc4";
+-  version = "0.2.0";
++  version = "0.3.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "wailsapp";
+   disabled = pythonOlder "3.7";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "manicmaniac";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IX60xXU1sV39EI2nC/oL+s/RfE0apSJ2nMza6Av864I=";
-+    sha256 = "sha256-RBl/RlNxowKrtLRSMK8KW9vEB58XPK455nqC6Urfdpk=";
-   } + "/v2";
+     rev = version;
+-    hash = "sha256-1VgPYLyBQkxyuUO7KZv5sqYIEieV1RkBtlLVkLUUO4w=";
++    hash = "sha256-z8zj46/xX/gXtWzlmnHuAsnK3xYCL4NM5/xpYcH+Qlo=";
+   };
  
-   vendorSha256 = "sha256-KB6fzyeeHCl164ZnDIy9auUC7Qzm8rVMo3XxXbeYCgY=";
+   checkInputs = [
