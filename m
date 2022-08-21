@@ -1,70 +1,69 @@
-From: "thesola10" <me@thesola.io>
+From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] criterion: 2.3.3 -> 2.4.1
-Date: Sun, 21 Aug 2022 17:20:05 +0000
-Message-ID: <187769.patch.bff379e9ed90@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] x-create-mouse-void: init at 0.1
+Date: Sun, 21 Aug 2022 17:20:06 +0000
+Message-ID: <187769.patch.c3a4a7a9586b@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/bff379e9ed908e737009038c24d548ba17e81ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/c3a4a7a9586b7c9b9827c34f8dcc438f39bd6339
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/criterion/default.nix           | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ .../x-create-mouse-void/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/x-create-mouse-void/default.nix
 
-diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
-index 723865ab11d3..eb2a1d6c6ec4 100644
---- a/pkgs/development/libraries/criterion/default.nix
-+++ b/pkgs/development/libraries/criterion/default.nix
-@@ -1,19 +1,20 @@
--{ lib, stdenv, fetchFromGitHub, boxfort, cmake, libcsptr, pkg-config, gettext
--, dyncall , nanomsg, python3Packages }:
-+{ lib, stdenv, fetchFromGitHub, boxfort, meson, libcsptr, pkg-config, gettext
-+, cmake, ninja, protobuf, libffi, libgit2, dyncall, nanomsg, nanopbMalloc
-+, python3Packages }:
- 
- stdenv.mkDerivation rec {
--  version = "2.3.3";
-   pname = "criterion";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Snaipe";
-     repo = "Criterion";
-     rev = "v${version}";
--    sha256 = "0y1ay8is54k3y82vagdy0jsa3nfkczpvnqfcjm5n9iarayaxaq8p";
-+    sha256 = "KT1XvhT9t07/ubsqzrVUp4iKcpVc1Z+saGF4pm2RsgQ=";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ meson ninja cmake pkg-config protobuf ];
- 
-   buildInputs = [
-     boxfort.dev
-@@ -21,13 +22,19 @@ stdenv.mkDerivation rec {
-     gettext
-     libcsptr
-     nanomsg
-+    nanopbMalloc
-+    libgit2
-+    libffi
-   ];
- 
-   checkInputs = with python3Packages; [ cram ];
- 
--  cmakeFlags = [ "-DCTESTS=ON" ];
-   doCheck = true;
--  checkTarget = "criterion_tests test";
-+  checkTarget = "test";
+diff --git a/pkgs/applications/window-managers/x-create-mouse-void/default.nix b/pkgs/applications/window-managers/x-create-mouse-void/default.nix
+new file mode 100644
+index 000000000000..d0241a296ad6
+--- /dev/null
++++ b/pkgs/applications/window-managers/x-create-mouse-void/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, xorg, fetchFromGitHub }:
 +
-+  postPatch = ''
-+    patchShebangs ci/isdir.py src/protocol/gen-pb.py
++stdenv.mkDerivation rec {
++  pname = "x-create-mouse-void";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "cas--";
++    repo = "XCreateMouseVoid";
++    rev = version;
++    sha256 = "151pv4gmzz9g6nd1xw94hmawlb5z8rgs1jb3x1zpvn3znd7f355c";
++  };
++
++  buildInputs = [ xorg.libX11 ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -pv $out/bin
++    cp -a XCreateMouseVoid $out/bin/x-create-mouse-void
++    runHook postInstall
 +  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/cas--/XCreateMouseVoid";
++    description = "Creates an undecorated black window and prevents the mouse from entering that window";
++    platforms = platforms.unix;
++    license = licenses.unfreeRedistributable;
++    maintainers = with maintainers; [ eigengrau ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0f42fc7ef6d..ea3ae0137f85 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31703,6 +31703,8 @@ with pkgs;
  
-   outputs = [ "dev" "out" ];
+   inherit (xorg) xcompmgr;
  
++  x-create-mouse-void = callPackage ../applications/window-managers/x-create-mouse-void { };
++
+   picom = callPackage ../applications/window-managers/picom {};
+ 
+   picom-next = callPackage ../applications/window-managers/picom/picom-next.nix { };
