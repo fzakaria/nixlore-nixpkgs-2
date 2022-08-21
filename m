@@ -1,110 +1,88 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.ripe-atlas-cousteau: init at 1.4.2
-Date: Sun, 21 Aug 2022 10:47:54 +0000
-Message-ID: <187716.patch.e8c7efb51d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.ripe-atlas-sagan: init at 1.3.1
+Date: Sun, 21 Aug 2022 10:47:55 +0000
+Message-ID: <187716.patch.168541eacad6@nixpkgs.nixlore.dev>
 In-Reply-To: <187716@nixpkgs.nixlore.dev>
 References: <187716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187716/commits/e8c7efb51d03c9ce539f963e092b1d726e9204a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187716/commits/168541eacad64aec7b15de33b6315c075ba49c79
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ripe-atlas-cousteau/default.nix           | 59 +++++++++++++++++++
- .../ripe-atlas-cousteau/update.sh             |  5 ++
+ .../ripe-atlas-sagan/default.nix              | 37 +++++++++++++++++++
+ .../python-modules/ripe-atlas-sagan/update.sh |  5 +++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
- create mode 100755 pkgs/development/python-modules/ripe-atlas-cousteau/update.sh
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+ create mode 100755 pkgs/development/python-modules/ripe-atlas-sagan/update.sh
 
-diff --git a/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
+diff --git a/pkgs/development/python-modules/ripe-atlas-sagan/default.nix b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
 new file mode 100644
-index 000000000000..54b8ccd7241c
+index 000000000000..c114f4e4c15c
 --- /dev/null
-+++ b/pkgs/development/python-modules/ripe-atlas-cousteau/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/ripe-atlas-sagan/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
-+, python-dateutil
-+, socketio-client
-+, requests
-+, websocket-client
-+, funcsigs
-+, setuptools
-+, nose
-+, coverage
-+, mock
-+, jsonschema
 +, buildPythonPackage
++, python-dateutil
++, pytz
++, cryptography
++, nose
 +, fetchFromGitHub }:
 +buildPythonPackage rec {
-+  pname = "ripe-atlas-cousteau";
-+  version = "1.4.2";
++  pname = "ripe-atlas-sagan";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "RIPE-NCC";
-+    repo = "ripe-atlas-cousteau";
-+    # 1.4.2 tag is not here...
-+    rev = if version == "1.4.2" then "${version}" else "v${version}";
-+    sha256 = "sha256-hEuqun39NLocFIi2lCftRvkEBbLTeST1wcnGg+l2Oc0=";
++    repo = "ripe-atlas-sagan";
++    rev = "v${version}";
++    sha256 = "sha256-xIBIKsQvDmVBa/C8/7Wr3WKeepHaGhoXlgatXSUtWLA=";
 +  };
-+
-+
-+  postPatch = ''
-+    # websocket-client is a transitive dependency of socketio-client.
-+    # <0.99 is not necessary.
-+    substituteInPlace setup.py \
-+      --replace "websocket-client<0.99" "websocket-client"
-+  '';
-+
 +
 +  propagatedBuildInputs = [
 +    python-dateutil
-+    requests
-+    websocket-client
-+    socketio-client
++    pytz
++    cryptography
 +  ];
 +
 +  checkInputs = [
-+    funcsigs # For Python 3.3, which is supposed to be EOL.
-+    setuptools
 +    nose
-+    coverage
-+    mock
-+    jsonschema
 +  ];
 +
 +  passthru.updateScript = ./update.sh;
 +
 +  meta = with lib; {
-+    description = "A Python client library for RIPE ATLAS API";
-+    homepage = "https://github.com/RIPE-NCC/ripe-atlas-cousteau";
++    description = "A parsing library for RIPE Atlas measurements results.";
++    homepage = "https://github.com/RIPE-NCC/ripe-atlas-sagan";
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/ripe-atlas-cousteau/update.sh b/pkgs/development/python-modules/ripe-atlas-cousteau/update.sh
+diff --git a/pkgs/development/python-modules/ripe-atlas-sagan/update.sh b/pkgs/development/python-modules/ripe-atlas-sagan/update.sh
 new file mode 100755
-index 000000000000..8041b2a8a9fb
+index 000000000000..dee0d3be35e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/ripe-atlas-cousteau/update.sh
++++ b/pkgs/development/python-modules/ripe-atlas-sagan/update.sh
 @@ -0,0 +1,5 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -i bash -p nix-update
 +set -eu -o pipefail
 +
-+nix-update python3Packages.ripe-atlas-cousteau
++nix-update python3Packages.ripe-atlas-sagan
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a31c10f039f..139c077a6498 100644
+index 139c077a6498..aec2aa538b67 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8476,6 +8476,8 @@ in {
+@@ -8478,6 +8478,8 @@ in {
  
-   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
+   ripe-atlas-cousteau = callPackage ../development/python-modules/ripe-atlas-cousteau { };
  
-+  ripe-atlas-cousteau = callPackage ../development/python-modules/ripe-atlas-cousteau { };
++  ripe-atlas-sagan = callPackage ../development/python-modules/ripe-atlas-sagan { };
 +
    riprova = callPackage ../development/python-modules/riprova { };
  
