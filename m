@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncspot: 0.10.1 -> 0.11.0
-Date: Sun, 21 Aug 2022 18:13:35 +0000
-Message-ID: <187776.patch.5de8b6115c0f@nixpkgs.nixlore.dev>
-In-Reply-To: <187776@nixpkgs.nixlore.dev>
-References: <187776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] [broken] cmake: fix crash on CC without libc support
+Date: Sun, 21 Aug 2022 18:17:25 +0000
+Message-ID: <187773.c1221596264@nixpkgs.nixlore.dev>
+In-Reply-To: <187773@nixpkgs.nixlore.dev>
+References: <187773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187776/commits/5de8b6115c0f0a15e9fd1398ce6268f87c71e2aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187773#issuecomment-1221596264
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ncspot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Almost the whole world rebuild:
 
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index 14042fc20550..e0d50063926f 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "0.10.1";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
-     rev = "v${version}";
--    sha256 = "sha256-KETLPBMBWGqmuczF5BG7WZ15szWqQHx7uKwDA2KyN/U=";
-+    sha256 = "sha256-mtveGRwadcct9R8CxLWCvT9FamK2PnicpeSvL4iT4oE=";
-   };
- 
--  cargoSha256 = "sha256-95IFRFZySpyyF3k3RpGeV+sDXkg38kcHyPYxuxTfJJA=";
-+  cargoSha256 = "sha256-JqHJY91q2vm0x819zUkBBAObpnXN5aPde8m5UJ2NeNY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+```
+$ ./maintainers/scripts/rebuild-amount.sh HEAD^
+Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
+      1 pkgs-lib-tests
+  31506 x86_64-darwin
+  31838 x86_64-linux
+```
+
+I'll re-target `staging`.
