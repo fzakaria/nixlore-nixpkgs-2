@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydroid-ipcam: 1.3.1 -> 2.0.0
-Date: Sun, 21 Aug 2022 21:30:53 +0000
-Message-ID: <187746.merged.1661117453@nixpkgs.nixlore.dev>
-In-Reply-To: <187746@nixpkgs.nixlore.dev>
-References: <187746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: fix hardcoded path in .desktop file
+Date: Sun, 21 Aug 2022 21:31:06 +0000
+Message-ID: <187690.c1221624528@nixpkgs.nixlore.dev>
+In-Reply-To: <187690@nixpkgs.nixlore.dev>
+References: <187690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187746
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187690#issuecomment-1221624528
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd844ce8da63409ce470121f7a09e89a217750d.
+😅 oh man, I should have looked at the list of open PRs before submitting this! Sorry for the twice-redundant one; I'll close this then.
