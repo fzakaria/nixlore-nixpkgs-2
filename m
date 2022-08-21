@@ -1,29 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add systemverilog plugin to yosys
-Date: Sun, 21 Aug 2022 00:02:52 +0000
-Message-ID: <173225.rc950763214@nixpkgs.nixlore.dev>
-In-Reply-To: <173225.patch.3db955db9188@nixpkgs.nixlore.dev>
-References: <173225@nixpkgs.nixlore.dev> <173225.patch.3db955db9188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/security/pam: fix #95798 & #128116
+Date: Sun, 21 Aug 2022 18:28:16 +0000
+Message-ID: <173495.r1079704271@nixpkgs.nixlore.dev>
+In-Reply-To: <173495@nixpkgs.nixlore.dev>
+References: <173495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225#discussion_r950763214
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173495#pullrequestreview-1079704271
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    (python3.withPackages (p: with p; [
-> +      psutil
-> +      orderedmultidict
-> +    ]))
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/lib/surelog/* $out/lib/
+Approved.
 
-there is also a pkg/ directory, which we should probably leave in lib/surelog (it is some pre-generated parsed UVM code).
+IMO this seems to be the correct solution to the problem. Unfortunately I don't have a local setup to test this, but careful reading of `man 5 pam.d` confirms that this shouldn't be an issue. @fpletz You recently merged a change for pam, can you take a look?
 
-The libflatbuffers and antlr runtime library it also creates is a little annoying, I'll try to upstream a change in which these are taken from the system instead of if available.
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
