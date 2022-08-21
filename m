@@ -1,42 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.stdpp:_1.7.0_=E2=86=92_1.8.0;_coqPackag?= =?utf-8?q?es.iris:_3.6.0_=E2=86=92_4.0.0?=
-Date: Sun, 21 Aug 2022 08:11:43 +0000
-Message-ID: <187698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.stdpp:_1.7.0_=E2=86=92_1.8.0?=
+Date: Sun, 21 Aug 2022 08:11:44 +0000
+Message-ID: <187698.patch.ec8fec8b996c@nixpkgs.nixlore.dev>
+In-Reply-To: <187698@nixpkgs.nixlore.dev>
+References: <187698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187698/commits/ec8fec8b996cfb7c1d49ade9a709b6a2f8e2c689
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.mpi-sws.org/iris/iris/-/blob/iris-4.0.0/CHANGELOG.md#iris-400-2022-08-18
-https://gitlab.mpi-sws.org/iris/stdpp/-/blob/coq-stdpp-1.8.0/CHANGELOG.md#std-180-2022-08-18
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+coqPackages.iris: 3.6.0 → 4.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187698
-base-commit: 8508d5decf519b2c7eb2674d12688eef6fe289a4
+ pkgs/development/coq-modules/iris/default.nix  | 3 ++-
+ pkgs/development/coq-modules/stdpp/default.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/iris/default.nix b/pkgs/development/coq-modules/iris/default.nix
+index 1d5fe0d8f6ad..a2a59e1ab22c 100644
+--- a/pkgs/development/coq-modules/iris/default.nix
++++ b/pkgs/development/coq-modules/iris/default.nix
+@@ -6,11 +6,12 @@ with lib; mkCoqDerivation rec {
+   owner = "iris";
+   inherit version;
+   defaultVersion = with versions; switch coq.coq-version [
+-    { case = range "8.13" "8.16"; out = "3.6.0"; }
++    { case = range "8.13" "8.16"; out = "4.0.0"; }
+     { case = range "8.12" "8.14"; out = "3.5.0"; }
+     { case = range "8.11" "8.13"; out = "3.4.0"; }
+     { case = range "8.9"  "8.10"; out = "3.3.0"; }
+   ] null;
++  release."4.0.0".sha256 = "sha256-Jc9TmgGvkiDaz9IOoExyeryU1E+Q37GN24NIM397/Gg=";
+   release."3.6.0".sha256 = "sha256:02vbq597fjxd5znzxdb54wfp36412wz2d4yash4q8yddgl1kakmj";
+   release."3.5.0".sha256 = "0hh14m0anfcv65rxm982ps2vp95vk9fwrpv4br8bxd9vz0091d70";
+   release."3.4.0".sha256 = "0vdc2mdqn5jjd6yz028c0c6blzrvpl0c7apx6xas7ll60136slrb";
+diff --git a/pkgs/development/coq-modules/stdpp/default.nix b/pkgs/development/coq-modules/stdpp/default.nix
+index 3983d80a094e..19b72c4e948c 100644
+--- a/pkgs/development/coq-modules/stdpp/default.nix
++++ b/pkgs/development/coq-modules/stdpp/default.nix
+@@ -6,11 +6,12 @@ with lib; mkCoqDerivation rec {
+   domain = "gitlab.mpi-sws.org";
+   owner = "iris";
+   defaultVersion = with versions; switch coq.coq-version [
+-    { case = range "8.13" "8.16"; out = "1.7.0"; }
++    { case = range "8.13" "8.16"; out = "1.8.0"; }
+     { case = range "8.12" "8.14"; out = "1.6.0"; }
+     { case = range "8.11" "8.13"; out = "1.5.0"; }
+     { case = range "8.8" "8.10";  out = "1.4.0"; }
+   ] null;
++  release."1.8.0".sha256 = "sha256-VkIGBPHevHeHCo/Q759Q7y9WyhSF/4SMht4cOPuAXHU=";
+   release."1.7.0".sha256 = "sha256:0447wbzm23f9rl8byqf6vglasfn6c1wy6cxrrwagqjwsh3i5lx8y";
+   release."1.6.0".sha256 = "1l1w6srzydjg0h3f4krrfgvz455h56shyy2lbcnwdbzjkahibl7v";
+   release."1.5.0".sha256 = "1ym0fy620imah89p8b6rii8clx2vmnwcrbwxl3630h24k42092nf";
