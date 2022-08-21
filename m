@@ -1,15 +1,26 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinklevel: 0.9.3 -> 0.9.4
-Date: Sun, 21 Aug 2022 15:09:39 +0000
-Message-ID: <184269.merged.1661094579@nixpkgs.nixlore.dev>
-In-Reply-To: <184269@nixpkgs.nixlore.dev>
-References: <184269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipopt: 3.14.5 -> 3.14.9
+Date: Sun, 21 Aug 2022 15:21:59 +0000
+Message-ID: <184231.c1221566483@nixpkgs.nixlore.dev>
+In-Reply-To: <184231@nixpkgs.nixlore.dev>
+References: <184231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184231#issuecomment-1221566483
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4448fc399a2a8e7e2aeb660bc79d04478f718c62.
+Result of `nixpkgs-review pr 184231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python310Packages.pygmo
+- python39Packages.pygmo
+
+  3 packages built:
+
+- bonmin
+- ipopt
+- pagmo2
