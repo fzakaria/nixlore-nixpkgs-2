@@ -1,44 +1,53 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pomerium: 0.17.1 -> 0.19.0
-Date: Sun, 21 Aug 2022 18:07:18 +0000
-Message-ID: <187775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] envoy: 1.21.4 -> 1.21.5
+Date: Sun, 21 Aug 2022 18:07:19 +0000
+Message-ID: <187775.patch.4d7f8b50d240@nixpkgs.nixlore.dev>
+In-Reply-To: <187775@nixpkgs.nixlore.dev>
+References: <187775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187775/commits/4d7f8b50d240ef85b93a64744c21f56ab3c965d7
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- fix envoy hashes / bump to 1.21.5
-- resolve pomerium UI not working in previous versions by building it first and putting output where go portion can use it
-- bump pomerium to 0.18.0; includes patch to re-introduce functionality to accept an external envoy binary that was removed upstream
-- update pomerium-cli hashes for 0.18.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187775
-base-commit: eb3d3b2e9049e2fcf812e29c6636830cac3e0733
+ pkgs/servers/http/envoy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index 1cd6e0c785ef..9bcf573d06c4 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -23,8 +23,8 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.21.4";
+-    rev = "782ba5e5ab9476770378ec9f1901803e0d38ac41";
++    version = "1.21.5";
++    rev = "0512f18b764828497febd0f6dcecc1861003d614";
+   };
+ in
+ buildBazelPackage rec {
+@@ -35,7 +35,7 @@ buildBazelPackage rec {
+     owner = "envoyproxy";
+     repo = "envoy";
+     inherit (srcVer) rev;
+-    hash = "sha256-SthKDMQs5yNU0iouAPVsDeCPKcsBXmO9ebDwu58UQRs=";
++    sha256 = "sha256-VWcfdoZ1wGkxaf0PZwfiSFg8D/QDIZs4u/iLUnsbjMo=";
+ 
+     postFetch = ''
+       chmod -R +w $out
+@@ -85,8 +85,8 @@ buildBazelPackage rec {
+ 
+   fetchAttrs = {
+     sha256 = {
+-      x86_64-linux = "sha256-/SA+WFHcMjk6iLwuEmuBIzy3pMhw7TThIEx292dv6IE=";
+-      aarch64-linux = "sha256-0XdeirdIP7+nKy8zZbr2uHN2RZ4ZFOJt9i/+Ow1s/W4=";
++      x86_64-linux = "sha256-bE28PBQjsOLkxjIoDk6HcELPP3XzvqKKVa7yUbXB1Qk=";
++      aarch64-linux = "sha256-Rf7kEBeH72vsvmzKy/7oKQf8cVNVzIcSuXMhrIhMFKM=";
+     }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+     dontUseCmakeConfigure = true;
+     dontUseGnConfigure = true;
