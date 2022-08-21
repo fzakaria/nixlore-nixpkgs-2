@@ -1,19 +1,15 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server hangs on some systems, but not on others
-Date: Wed, 03 Aug 2022 16:34:03 +0000
-Message-ID: <145791.c1204202843@nixpkgs.nixlore.dev>
-In-Reply-To: <145791@nixpkgs.nixlore.dev>
-References: <145791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tuned: init at 2.16.0
+Date: Sun, 21 Aug 2022 19:26:36 +0000
+Message-ID: <145949.c1221606467@nixpkgs.nixlore.dev>
+In-Reply-To: <145949@nixpkgs.nixlore.dev>
+References: <145949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145791#issuecomment-1204202843
-X-GitHub-Login: ParetoOptimalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145949#issuecomment-1221606467
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried building using stack(1), but it complains that no binary distribution found for my (libc, curses) version. I tried to rebuild on my hls on my box from Nix sources (substitute = false) with no avail.
-
-Have you tried with just cabal? Also you might have ABI issues, this script might help you determine if so:
-
-https://github.com/NixOS/nixpkgs/issues/175565
+Any progress? :thinking:
