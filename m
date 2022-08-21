@@ -1,37 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/44] python3Packages.google-cloud-iam: 2.8.0 -> 2.8.2
-Date: Sun, 21 Aug 2022 22:35:26 +0000
-Message-ID: <187800.patch.3fed864d8100@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/44] python3Packages.google-cloud-iam-logging: 1.0.3 -> 1.0.4
+Date: Sun, 21 Aug 2022 22:35:27 +0000
+Message-ID: <187800.patch.c7c56d6ec3d8@nixpkgs.nixlore.dev>
 In-Reply-To: <187800@nixpkgs.nixlore.dev>
 References: <187800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/3fed864d8100ec174f3e8cbf61b56a6373f4c4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800/commits/c7c56d6ec3d8ffabe25a279f96804a9ad33a468d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-iam/default.nix | 4 ++--
+ .../python-modules/google-cloud-iam-logging/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
-index bf2af25a42bd..8070d76d4148 100644
---- a/pkgs/development/python-modules/google-cloud-iam/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
+index ca0db441abcf..556e3ad32493 100644
+--- a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-iam";
--  version = "2.8.0";
-+  version = "2.8.2";
+   pname = "google-cloud-iam-logging";
+-  version = "1.0.3";
++  version = "1.0.4";
+   format = "setuptools";
+ 
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-3SBQKRr/dpNqksC7wLNCz4Oda/i90BAZLcxN9oMYOsA=";
-+    sha256 = "sha256-QrMYsuj9BremQGxociZRGIm/4aQRDHC7dRz6uo1PzOI=";
+-    hash = "sha256-JUrzCSON1oMVH0U1d4tfl1nGDc+IyIMOSL4PxEflDAU=";
++    hash = "sha256-3lcg+/ScOzWDzKdcqQaUl3wuSWR48a5F3cJoUOntWAc=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [
