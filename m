@@ -1,32 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 21 Aug 2022 14:37:51 +0000
-Message-ID: <187753.patch.287ed7eddc1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.tank-utility: init at 1.4.1
+Date: Sun, 21 Aug 2022 14:40:41 +0000
+Message-ID: <187753.c1221558820@nixpkgs.nixlore.dev>
 In-Reply-To: <187753@nixpkgs.nixlore.dev>
 References: <187753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187753/commits/287ed7eddc1afc4f154e49b2441cffc190d28979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187753#issuecomment-1221558820
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 187753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d7e2a582e03b..6f4996b03fd6 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2719,7 +2719,8 @@
-       tailscale
-     ];
-     "tank_utility" = ps: with ps; [
--    ]; # missing inputs: tank_utility
-+      tank-utility
-+    ];
-     "tankerkoenig" = ps: with ps; [
-       pytankerkoenig
-     ];
+  2 packages built:
+
+- python310Packages.tank-utility
+- python39Packages.tank-utility
