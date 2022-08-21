@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2022-08-21
-Date: Sun, 21 Aug 2022 04:21:26 +0000
-Message-ID: <187681.merged.1661055686@nixpkgs.nixlore.dev>
-In-Reply-To: <187681@nixpkgs.nixlore.dev>
-References: <187681@nixpkgs.nixlore.dev>
+Subject: [Packaging Request] gftools
+Date: Sun, 21 Aug 2022 04:32:07 +0000
+Message-ID: <187684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187681
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187684
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afeb123d844b70c5df72ccf411dc2fee5e229ded.
+**Project description**
+[gftools](https://github.com/googlefonts/gftools) is a set of tools for working with fonts.
+
+It was mentioned in #93108 for its QA tools.
+`gftools` is a build dependency of [Fira Code](https://github.com/tonsky/FiraCode), which is currently a binary package in nixpkgs. Building Fira Code from source would allow for [customization during the build process](https://github.com/tonsky/FiraCode#building-fira-code-locally), such as custom weights or style sets.
+
+**Metadata**
+
+* homepage URL: https://github.com/googlefonts/gftools
+* source URL: https://github.com/googlefonts/gftools
+* license: apache license v2
+* platforms: generic
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187684
