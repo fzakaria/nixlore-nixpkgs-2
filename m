@@ -1,45 +1,58 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootTools: Fix after update of uboot to 2022.07
-Date: Sun, 21 Aug 2022 15:28:38 +0000
-Message-ID: <187759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootTools: Fix after update of uboot to 2022.07
+Date: Sun, 21 Aug 2022 15:28:39 +0000
+Message-ID: <187759.patch.32aa10f0972b@nixpkgs.nixlore.dev>
+In-Reply-To: <187759@nixpkgs.nixlore.dev>
+References: <187759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187759/commits/32aa10f0972b9a8bc8ad6e6bc831cca4e4789885
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix `ubootTools` build after update of uboot to 2022.07
-
-See also https://github.com/NixOS/nixpkgs/pull/186971#issuecomment-1221563181
-
-cc @lovesegfault @minijackson
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187759
-base-commit: 8f6336081a3bb6416a698207544a99225fe5b352
+ pkgs/misc/uboot/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 7dd88a5b3119..579ef6a30dd5 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -1,15 +1,18 @@
+ { stdenv
+ , lib
+-, fetchurl
+-, fetchpatch
+-, fetchFromGitHub
+ , bc
+ , bison
+ , dtc
++, fetchFromGitHub
++, fetchpatch
++, fetchurl
+ , flex
++, gnutls
++, libuuid
++, meson-tools
++, ncurses
+ , openssl
+ , swig
+-, meson-tools
+ , which
+ , armTrustedFirmwareAllwinner
+ , armTrustedFirmwareAllwinnerH616
+@@ -71,6 +74,12 @@ let
+     ];
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
++    buildInputs = [
++      ncurses # tools/kwboot
++      libuuid # tools/mkeficapsule
++      gnutls # tools/mkeficapsule
++    ];
++
+     hardeningDisable = [ "all" ];
+ 
+     enableParallelBuilding = true;
