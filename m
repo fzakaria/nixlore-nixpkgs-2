@@ -1,88 +1,43 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] element-{web,desktop}: 1.11.13 -> 1.11.14
-Date: Sun, 21 Aug 2022 00:29:57 +0000
-Message-ID: <187665.patch.0b745d8350cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] chromium: 107.0.5304.87 -> 107.0.5304.110
+Date: Sun, 21 Aug 2022 00:29:58 +0000
+Message-ID: <187665.patch.67325df37d45@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/0b745d8350cc25522a5fc99d457ae98a2be332dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/67325df37d45af06698604db09f9e4fda506749a
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.14
-ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.14
+https://chromereleases.googleblog.com/2022/11/stable-channel-update-for-desktop.html
 
-Backport of 1eb380d489517996794d0852cb5a389a144b4fee (#200301).
+This update includes 10 security fixes.
+
+CVEs:
+CVE-2022-3885 CVE-2022-3886 CVE-2022-3887 CVE-2022-3888 CVE-2022-3889
+CVE-2022-3890
+
+(cherry picked from commit cc136d85d9d2d9fce2f0a1e459f2eb322d61708a)
 ---
- .../element/element-desktop-package.json           | 14 +++++---------
- .../networking/instant-messengers/element/pin.json |  8 ++++----
- 2 files changed, 9 insertions(+), 13 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 9f97e352b70d..94c31570b401 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "lib/electron-main.js",
--  "version": "1.11.13",
-+  "version": "1.11.14",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -53,6 +53,7 @@
-     "@babel/core": "^7.18.10",
-     "@babel/preset-env": "^7.18.10",
-     "@babel/preset-typescript": "^7.18.6",
-+    "@electron/notarize": "^1.2.3",
-     "@types/auto-launch": "^5.0.1",
-     "@types/counterpart": "^0.18.1",
-     "@types/detect-libc": "^1.0.0",
-@@ -70,10 +71,9 @@
-     "chokidar": "^3.5.2",
-     "detect-libc": "^1.0.3",
-     "electron": "^20",
--    "electron-builder": "22.11.4",
--    "electron-builder-squirrel-windows": "22.11.4",
-+    "electron-builder": "^23.6.0",
-+    "electron-builder-squirrel-windows": "^23.6.0",
-     "electron-devtools-installer": "^3.1.1",
--    "electron-notarize": "^1.0.0",
-     "eslint": "7.18.0",
-     "eslint-config-google": "^0.14.0",
-     "eslint-plugin-import": "^2.25.4",
-@@ -134,14 +134,10 @@
-     },
-     "win": {
-       "target": [
--        "squirrel",
--        "msi"
-+        "squirrel"
-       ],
-       "sign": "scripts/electron_winSign"
-     },
--    "msi": {
--      "perMachine": true
--    },
-     "directories": {
-       "output": "dist"
-     },
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index 3755be44643a..61a91630bd53 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index e1697cdce278..9110402da3ee 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
  {
--  "version": "1.11.13",
--  "desktopSrcHash": "E8jpv7cJf8qdR4I3n7id5hUysAiMVvwyqUqHzGnVUJE=",
--  "desktopYarnHash": "1scp9y2lmah3n20f1kpc9paspd3qgslg129diis7g11cz4h0wyi5",
--  "webHash": "1nm2vbqv8gpqzi3wsf0zzy5q13vxwdkfhxk4l6k5k47gmd2g6smp"
-+  "version": "1.11.14",
-+  "desktopSrcHash": "91WCtb+ylVz9gSqOHb5GuSC1YZjDS3M8gdFIZYVls3c=",
-+  "desktopYarnHash": "1ng9fwpwxsw91bzgd2kb2pdq927rkjv5rrrkmszvn55bj6ry7sqi",
-+  "webHash": "06bv2qbbd7zj8987a6ah3bxdnr0qcxrimlns16shk1ciawd0c81d"
- }
+   "stable": {
+-    "version": "107.0.5304.87",
+-    "sha256": "0n9wr5v7zcdmbqs7mmnyydjvzw0glh5l3skpj7i1nap2hv0h03kc",
+-    "sha256bin64": "16a6qisxkfmx60qh67rvfy3knp66hdgxan48cga6j3zd683inas2",
++    "version": "107.0.5304.110",
++    "sha256": "1k7yjsb4i7m8i5mk018v7z25r4x1ypyprz4hnyrn7vk2983lhdfk",
++    "sha256bin64": "06rlxwbvp7rpw2rdpnjzl1cn7cr1rwlb20wz8r0cndjcjyzd3rjj",
+     "deps": {
+       "gn": {
+         "version": "2022-09-14",
