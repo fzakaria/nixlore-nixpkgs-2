@@ -1,35 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.diff-cover: Disable failing tests
-Date: Sun, 21 Aug 2022 09:13:33 +0000
-Message-ID: <187706.patch.3c4b7a9db8e8@nixpkgs.nixlore.dev>
-In-Reply-To: <187706@nixpkgs.nixlore.dev>
-References: <187706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.bluetooth-auto-recovery: init at 0.1.0
+Date: Sun, 21 Aug 2022 09:24:44 +0000
+Message-ID: <187705.c1221507005@nixpkgs.nixlore.dev>
+In-Reply-To: <187705@nixpkgs.nixlore.dev>
+References: <187705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187706/commits/3c4b7a9db8e8f461ad585ceacf6c2f0f81484f34
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187705#issuecomment-1221507005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diff-cover/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 187705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
-index 2b50dc97fb1e..3cd4675fb3ae 100644
---- a/pkgs/development/python-modules/diff-cover/default.nix
-+++ b/pkgs/development/python-modules/diff-cover/default.nix
-@@ -64,6 +64,12 @@ buildPythonPackage rec {
-     "test_load_snippets_html"
-     "test_load_utf8_snippets"
-     "test_load_declared_arabic"
-+    # AssertionError: assert code == expected_status
-+    "test_fail_under_console"
-+    # AssertionError:  assert expected.strip() == report.strip().decode("utf-8")
-+    "test_fail_under_pass_console"
-+    "test_added_file_pyflakes_console"
-+    "test_added_file_pyflakes_console_two_files"
-   ];
- 
-   pythonImportsCheck = [
+  6 packages built:
+
+- python310Packages.bluetooth-auto-recovery
+- python310Packages.btsocket
+- python310Packages.pyric
+- python39Packages.bluetooth-auto-recovery
+- python39Packages.btsocket
+- python39Packages.pyric
