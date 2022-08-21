@@ -1,93 +1,59 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python310Packages.chat-downloader: init at 0.2.0
-Date: Sun, 21 Aug 2022 17:20:03 +0000
-Message-ID: <187769.patch.f772f4e1b2cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python310Packages.duckdb-engine: update description
+Date: Sun, 21 Aug 2022 17:20:04 +0000
+Message-ID: <187769.patch.092b85b9eb83@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/f772f4e1b2cca10120f0394f6fc9a34a4b65821e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/092b85b9eb83189220d4ee95462d9667c8f769a9
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../chat-downloader/default.nix               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/chat-downloader/default.nix
+ .../python-modules/duckdb-engine/default.nix  | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chat-downloader/default.nix b/pkgs/development/python-modules/chat-downloader/default.nix
-new file mode 100644
-index 000000000000..40aa56d75fac
---- /dev/null
-+++ b/pkgs/development/python-modules/chat-downloader/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, isodate
-+, docstring-parser
-+, colorlog
-+, websocket-client
-+, pytestCheckHook
-+, fetchpatch
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "chat-downloader";
-+  version = "0.2.0";
-+
-+  # PyPI tarball is missing files
-+  src = fetchFromGitHub {
-+    owner = "xenova";
-+    repo = "chat-downloader";
-+    rev = "v${version}";
-+    sha256 = "sha256-SVZyDTma6qAgmOz+QsPnudPrX1Eswtc0IKFRx1HnWLY=";
-+  };
-+
-+  patches = [
-+    # Remove argparse from dependencies. https://github.com/xenova/chat-downloader/pull/167
-+    (fetchpatch {
-+      url = "https://github.com/xenova/chat-downloader/commit/cdaca5e3a334c8db1b37bebe191d181ebdfa576c.patch";
-+      sha256 = "sha256-AgH305dJmNRZy23lAf1h40klDE67RSwEL8o2gxX0VGA=";
-+    })
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index c896793937cc..aa3610622b63 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -25,16 +25,28 @@ buildPythonPackage rec {
+     hash = "sha256-6bR2pt7gUHZu4I7VmJgVsFT9u3/e4c9RAKHHlbX/Tyk=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = [ duckdb sqlalchemy ];
+-
+-  checkInputs = [ pytestCheckHook hypothesis ipython-sql typing-extensions ];
+-
+-  pythonImportsCheck = [ "duckdb_engine" ];
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    requests
-+    isodate
-+    docstring-parser
-+    colorlog
-+    websocket-client
++    duckdb
++    sqlalchemy
 +  ];
 +
-+  # Tests try to access the network.
-+  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++    ipython-sql
++    typing-extensions
++  ];
 +
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "chat_downloader" ];
-+
-+  meta = with lib; {
-+    description = "A simple tool used to retrieve chat messages from livestreams, videos, clips and past broadcasts";
-+    homepage = "https://github.com/xenova/chat-downloader";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7cb622c1c02a..633ad15a64dd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1728,6 +1728,8 @@ in {
++  pythonImportsCheck = [
++    "duckdb_engine"
++  ];
  
-   chart-studio = callPackage ../development/python-modules/chart-studio { };
- 
-+  chat-downloader = callPackage ../development/python-modules/chat-downloader { };
-+
-   check-manifest = callPackage ../development/python-modules/check-manifest { };
- 
-   cheetah3 = callPackage ../development/python-modules/cheetah3 { };
+   meta = with lib; {
+-    description = "Very very very basic sqlalchemy driver for duckdb";
++    description = "SQLAlchemy driver for duckdb";
+     homepage = "https://github.com/Mause/duckdb_engine";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cpcloud ];
