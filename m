@@ -1,31 +1,19 @@
-From: "Rehno Lindeque" <errantkid@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] add libstdc++.so to the rpath
-Date: Sun, 21 Aug 2022 18:42:39 +0000
-Message-ID: <187779.patch.6973fee677fb@nixpkgs.nixlore.dev>
-In-Reply-To: <187779@nixpkgs.nixlore.dev>
-References: <187779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.paperwork-backend: Fix tests
+Date: Sun, 21 Aug 2022 18:45:11 +0000
+Message-ID: <187707.r1079705717@nixpkgs.nixlore.dev>
+In-Reply-To: <187707@nixpkgs.nixlore.dev>
+References: <187707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187779/commits/6973fee677fba95336336b528d87304ca7b98b3d
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187707#pullrequestreview-1079705717
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchdata/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/torchdata/bin.nix b/pkgs/development/python-modules/torchdata/bin.nix
-index 1f1746a079f1..0b9d2b37a44e 100644
---- a/pkgs/development/python-modules/torchdata/bin.nix
-+++ b/pkgs/development/python-modules/torchdata/bin.nix
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   ];
- 
-   postFixup = let
--    rpath = lib.makeLibraryPath [ zlib ];
-+    rpath = lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ];
-   in ''
-     find $out/${python.sitePackages}/torchdata -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
-       echo "setting rpath for $lib..."
+<s>paperwork-backend is not supposed to depend on gtk.</s> it already did, weird
+
+Besides, what is fixed exactly? paperwork and python310Packages.paperwork-backend build successfully for me on x86_64-linux and current master 11a3690d6f9d68964f57708b7a65f2efdae35d47 even without this fix
