@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 1.9.2 -> 1.9.3
-Date: Sun, 21 Aug 2022 12:13:57 +0000
-Message-ID: <187661.c1221533810@nixpkgs.nixlore.dev>
-In-Reply-To: <187661@nixpkgs.nixlore.dev>
-References: <187661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] berry: patch the version in the configure script
+Date: Sun, 21 Aug 2022 12:14:06 +0000
+Message-ID: <187735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187661#issuecomment-1221533810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187735
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #187734 for `release-22.05`.
+Bot-based backport to `release-22.05`, triggered by a label in #187642.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187735
+base-commit: 2cb8ab06d9768c06c2f452d13c23d49756457630
