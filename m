@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: detect libc location at runtime
-Date: Sun, 21 Aug 2022 18:06:57 +0000
-Message-ID: <181431.c1221594516@nixpkgs.nixlore.dev>
-In-Reply-To: <181431@nixpkgs.nixlore.dev>
-References: <181431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/terraria: set primary group
+Date: Sun, 21 Aug 2022 19:37:41 +0000
+Message-ID: <181082.merged.1661110661@nixpkgs.nixlore.dev>
+In-Reply-To: <181082@nixpkgs.nixlore.dev>
+References: <181082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181431#issuecomment-1221594516
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181082
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed possible fix by falling back to old mechanism if libc bits are not present in `nix-support` directory: ~https://github.com/NixOS/nixpkgs/pull/187773~ https://github.com/NixOS/nixpkgs/pull/187777
+Merged into master as f21ec1e75b58477077088bf85de2ede3308d1e5b.
