@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: add onenord-nvim, lsp-format-nvim, legendary-nvim and fix lspkind url
-Date: Sun, 21 Aug 2022 01:19:35 +0000
-Message-ID: <169622.merged.1661044775@nixpkgs.nixlore.dev>
-In-Reply-To: <169622@nixpkgs.nixlore.dev>
-References: <169622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] weblate: init at 4.13.1, add module
+Date: Sun, 21 Aug 2022 11:12:39 +0000
+Message-ID: <169797.rc950828034@nixpkgs.nixlore.dev>
+In-Reply-To: <169797.patch.58e74f16fd94@nixpkgs.nixlore.dev>
+References: <169797@nixpkgs.nixlore.dev> <169797.patch.58e74f16fd94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r950828034
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c558e5e70866700e727736623f53bf38da8afca.
+> diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
+> @@ -0,0 +1,398 @@
+> [...]
+> +    ignore-sigpipe = true;
+> +    ignore-write-errors = true;
+> +    disable-write-exception = true;
+> +  };
+> +  environment = {
+> +    PYTHONPATH = "${settings_py}";
+> +    DJANGO_SETTINGS_MODULE = "settings";
+> +    GI_TYPELIB_PATH = "${pkgs.pango.out}/lib/girepository-1.0:${pkgs.harfbuzz}/lib/girepository-1.0";
+
+`makeLibPath [ pkgs.pango pkgs.harfbuzz ]`
