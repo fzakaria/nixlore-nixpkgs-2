@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyswitchbot: 0.18.13 -> 0.18.14
-Date: Sun, 21 Aug 2022 08:10:32 +0000
-Message-ID: <187696.patch.89d19db0a018@nixpkgs.nixlore.dev>
-In-Reply-To: <187696@nixpkgs.nixlore.dev>
-References: <187696@nixpkgs.nixlore.dev>
+Subject: gzip package is missing zless
+Date: Sun, 21 Aug 2022 08:10:37 +0000
+Message-ID: <187697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187696/commits/89d19db0a018e37142d2aad2328b3399a010b4f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187697
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index b10258630c9c..677fb0ef3586 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.18.13";
-+  version = "0.18.14";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ii9ExMCTLF2eG9NWwvFLUmwMvmyCJ2PclL4Ig/79ny4=";
-+    hash = "sha256-XUdrjhV0AnKV6snb183FrlcSLAvo7U+NyvPDorykkJU=";
-   };
- 
-   propagatedBuildInputs = [
+NixOS's gzip 1.11 contained `zless`, but gzip 1.12 does not.
+
+### Steps To Reproduce
+
+```
+# zless
+The program 'zless' is not in your PATH. You can make it available in an ephemeral shell by typing:
+  nix-shell -p gzip
+
+# nix-shell -p gzip
+[nix-shell:~/code/system/nixpkgs]$ zless
+The program 'zless' is not in your PATH. You can make it available in an
+ephemeral shell by typing:
+  nix-shell -p gzip
+
+$ cat /etc/lsb-release
+DISTRIB_CODENAME=quokka
+DISTRIB_DESCRIPTION="NixOS 22.05 (Quokka)"
+DISTRIB_ID=nixos
+DISTRIB_RELEASE="22.05"
+LSB_VERSION="22.05 (Quokka)"
+```
+
+### Additional context
+
+This was probably caused by https://git.savannah.gnu.org/cgit/gzip.git/commit/?id=2fa0edbe051634f33687572c68fefc150ca3d499
+
+### Notify maintainers
+
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.18-zen, NixOS, 22.05 (Quokka), 22.05.git.107710c2526`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187697
