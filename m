@@ -1,108 +1,31 @@
 From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] torchdata-bin: init at 0.3.0
-Date: Sun, 21 Aug 2022 18:42:34 +0000
-Message-ID: <187779.patch.0d6f6f0f04e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] torchdata-bin: 0.3.0 -> 0.4.1
+Date: Sun, 21 Aug 2022 18:42:35 +0000
+Message-ID: <187779.patch.46fb58dc9eae@nixpkgs.nixlore.dev>
 In-Reply-To: <187779@nixpkgs.nixlore.dev>
 References: <187779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187779/commits/0d6f6f0f04e5eb05f0253580c78289bbb4a4c690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187779/commits/46fb58dc9eae5e73d4a42b9784bbdd507d44fa8b
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchdata/bin.nix          | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchdata/bin.nix
+ pkgs/development/python-modules/torchdata/bin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/torchdata/bin.nix b/pkgs/development/python-modules/torchdata/bin.nix
-new file mode 100644
-index 000000000000..1070be97e80d
---- /dev/null
+index 1070be97e80d..9e573ff95690 100644
+--- a/pkgs/development/python-modules/torchdata/bin.nix
 +++ b/pkgs/development/python-modules/torchdata/bin.nix
-@@ -0,0 +1,69 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, python
-+, stdenv
-+
-+# Propagated build inputs
-+, pytorch
-+, requests
-+
-+# Python version
-+, pythonOlder
-+, pythonAtLeast
-+}:
-+
-+let
-+  srcs = {
-+    "0.4.0" = {
-+      "x86_64-linux-310" = {
-+        platform = "manylinux2014_x86_64.whl";
-+        sha256 = "sha256-6zBYHZ/06t0/m4MMKfzMMqnhse1zJ3aRWXL7SM37VHE=";
-+      };
-+    };
-+    "0.4.1" = {
-+      "x86_64-linux-310" = {
-+        platform = "manylinux_2_17_x86_64.manylinux2014_x86_64";
-+        sha256 = "sha256-HclqlVhvmab8cki6LqEIqfbKVVqoDMWDC8NKcgHpLyY=";
-+      };
-+    };
-+  };
-+  pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-+  unsupported = throw "Unsupported system";
-+in
-+buildPythonPackage rec {
-+  pname = "torchdata";
-+  version = "0.3.0";
-+  format = "wheel";
-+
-+  src =
-+    if version == "0.3.0" then
-+      fetchPypi {
-+        inherit pname version format;
-+        python = "py3";
-+        dist = "py3";
-+        sha256 = "sha256-vRb+N82aPcGWBQNVe11VYlHh8yuQeO2Ron3OUY6zKNY=";
-+      }
-+    else fetchPypi ({
-+      inherit pname version format;
-+      python = "cp${pyVerNoDot}";
-+      abi = if pyVerNoDot == "37" then "cp${pyVerNoDot}m" else "cp${pyVerNoDot}";
-+      dist = "cp${pyVerNoDot}";
-+    } // srcs.${version}."${stdenv.system}-${pyVerNoDot}" or unsupported);
-+
-+  disabled = pythonOlder "3.7" || pythonAtLeast "3.11";
-+
-+  propagatedBuildInputs = [
-+    pytorch
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [ "torchdata" ];
-+
-+  meta = with lib; {
-+    description = "A PyTorch repo for data loading and utilities to be shared by the PyTorch domain libraries.";
-+    homepage = "github.com/pytorch/data";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [  ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec657aca004e..f561c7b64623 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10826,6 +10826,8 @@ in {
+@@ -33,7 +33,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "torchdata";
+-  version = "0.3.0";
++  version = "0.4.1";
+   format = "wheel";
  
-   torchaudio-bin = callPackage ../development/python-modules/torchaudio/bin.nix { };
- 
-+  torchdata-bin = callPackage ../development/python-modules/torchdata/bin.nix { };
-+
-   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
- 
-   torchmetrics = callPackage ../development/python-modules/torchmetrics { };
+   src =
