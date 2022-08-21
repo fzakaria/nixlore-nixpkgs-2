@@ -1,161 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.napari: adjust inputs
-Date: Sun, 21 Aug 2022 15:03:40 +0000
-Message-ID: <187755.patch.b29a6d38c0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <187755@nixpkgs.nixlore.dev>
-References: <187755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svdtools: 0.2.5 -> 0.2.6
+Date: Sun, 21 Aug 2022 15:08:43 +0000
+Message-ID: <187756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187755/commits/b29a6d38c0f54b6aa10964295170a66e30976964
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187756
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/napari/default.nix         | 94 +++++++++++--------
- 1 file changed, 57 insertions(+), 37 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
-index a55d45bccce9..4e4fffa53063 100644
---- a/pkgs/development/python-modules/napari/default.nix
-+++ b/pkgs/development/python-modules/napari/default.nix
-@@ -1,42 +1,50 @@
- { lib
- , mkDerivationWith
-+, appdirs
- , buildPythonPackage
--, fetchFromGitHub
--, setuptools-scm
--, superqt
--, typing-extensions
--, tifffile
--, napari-npe2
--, pint
--, pyyaml
--, numpydoc
-+, cachey
- , dask
--, magicgui
- , docstring-parser
--, appdirs
-+, fetchFromGitHub
- , imageio
--, pyopengl
--, cachey
-+, jsonschema
-+, magicgui
-+, napari-console
-+, napari-npe2
- , napari-svg
-+, numpydoc
-+, pint
- , psutil
--, napari-console
--, wrapt
- , pydantic
--, tqdm
--, jsonschema
-+, pyopengl
-+, pillow
-+, pythonOlder
-+, pyyaml
-+, scikitimage
- , scipy
-+, setuptools-scm
-+, superqt
-+, tifffile
-+, toolz
-+, tqdm
-+, typing-extensions
-+, vispy
- , wrapQtAppsHook
--}: mkDerivationWith buildPythonPackage rec {
-+, wrapt
-+}:
-+
-+mkDerivationWith buildPythonPackage rec {
-   pname = "napari";
-   version = "0.4.16";
--
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "napari";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-Fx3DoTIb2ev5wMP/gmprPIoxeF2f+Cbac6pnWB/zTTw=";
-+    hash = "sha256-Fx3DoTIb2ev5wMP/gmprPIoxeF2f+Cbac6pnWB/zTTw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -45,38 +53,50 @@
-     setuptools-scm
-     wrapQtAppsHook
-   ];
-+
-   propagatedBuildInputs = [
--    napari-npe2
-+    appdirs
-     cachey
--    napari-svg
--    napari-console
--    superqt
--    magicgui
--    typing-extensions
--    tifffile
--    pint
--    pyyaml
--    numpydoc
--    dask
-+    dask.optional-dependencies.array
-     docstring-parser
--    appdirs
-     imageio
--    pyopengl
-+    jsonschema
-+    magicgui
-+    napari-console
-+    napari-npe2
-+    napari-svg
-+    numpydoc
-+    pint
-+    pillow
-     psutil
--    wrapt
-     pydantic
--    tqdm
--    jsonschema
-+    pyopengl
-+    pyyaml
-+    scikitimage
-     scipy
-+    superqt
-+    tifffile
-+    toolz
-+    tqdm
-+    typing-extensions
-+    vispy
-+    wrapt
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "scikit-image>=0.19.1" "scikit-image" \
-+      --replace "vispy>=0.10.0,<0.11" "vispy"
-+  '';
-+
-   dontUseSetuptoolsCheck = true;
-+
-   postFixup = ''
-     wrapQtApp $out/bin/napari
-   '';
- 
-   meta = with lib; {
--    description = "A fast, interactive, multi-dimensional image viewer for python";
-+    description = "A fast, interactive, multi-dimensional image viewer";
-     homepage = "https://github.com/napari/napari";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ SomeoneSerge ];
+Release notes: https://github.com/stm32-rs/svdtools/releases/tag/v0.2.6
+Diff: https://github.com/stm32-rs/svdtools/compare/v0.2.5...v0.2.6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187756
+base-commit: df37078020762219dc8a8f5d0e6e3d39077120d4
