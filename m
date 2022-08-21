@@ -1,29 +1,23 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootTools: Fix after update of uboot to 2022.07
-Date: Sun, 21 Aug 2022 15:37:13 +0000
-Message-ID: <187759.r1079689117@nixpkgs.nixlore.dev>
-In-Reply-To: <187759@nixpkgs.nixlore.dev>
-References: <187759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piper: 0.5.1 -> 0.7
+Date: Sun, 21 Aug 2022 15:44:13 +0000
+Message-ID: <187758.c1221570325@nixpkgs.nixlore.dev>
+In-Reply-To: <187758@nixpkgs.nixlore.dev>
+References: <187758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187759#pullrequestreview-1079689117
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758#issuecomment-1221570325
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+What is the error about new dependencies?
 
-Works great now, thanks a lot :heart:
+By the way `flake8` should not be needed, it is just for linting the code but the project is missing `required: false` kwarg here:
 
----
+https://github.com/libratbag/piper/blob/dcec480417c601fcf9c684b2af4552e889eed8dd/meson.build#L122
 
-Result of `nixpkgs-review pr 187759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+They probably though `required` defaults to `false` since they are checking if it is found but it defaults to `true`:
 
-  3 packages built:
-
-- diffoscope
-- ubootQemuX86
-- ubootTools
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+https://mesonbuild.com/Reference-manual_functions.html#find_program
