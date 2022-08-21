@@ -1,22 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc49: mark unsupported on aarch64-darwin
-Date: Sun, 21 Aug 2022 15:51:16 +0000
-Message-ID: <187646.rc950865803@nixpkgs.nixlore.dev>
-In-Reply-To: <187646.rc950768179@nixpkgs.nixlore.dev>
-References: <187646@nixpkgs.nixlore.dev> <187646.rc950768179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] bpftrace/bpftool: libelf -> elfutils dependency update
+Date: Sun, 21 Aug 2022 15:52:51 +0000
+Message-ID: <187761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187646#discussion_r950865803
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187761
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-> @@ -329,6 +329,7 @@ stdenv.mkDerivation ({
->      maintainers = with lib.maintainers; [ veprbl ];
->  
->      platforms = lib.platforms.unix;
-> +    badPlatforms = [ "aarch64-darwin" ];
+Bot-based backport to `release-22.05`, triggered by a label in #181349.
 
-`badPlatforms` is perfectly fine here. `broken` in its meaning is more like "it should work (intended to), but, for some reason, it doesn't", which is not the case here
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187761
+base-commit: 23534df34c1c499a6c82ce690df06d8c6e4e759d
