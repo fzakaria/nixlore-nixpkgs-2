@@ -1,27 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
-Date: Sun, 21 Aug 2022 18:57:57 +0000
-Message-ID: <185507.rc950886796@nixpkgs.nixlore.dev>
-In-Reply-To: <185507.rc950886324@nixpkgs.nixlore.dev>
-References: <185507@nixpkgs.nixlore.dev> <185507.rc950886324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudcompare: 2.12.1 -> 2.12.4
+Date: Sun, 21 Aug 2022 18:58:54 +0000
+Message-ID: <185461.c1221602039@nixpkgs.nixlore.dev>
+In-Reply-To: <185461@nixpkgs.nixlore.dev>
+References: <185461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#discussion_r950886796
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185461#issuecomment-1221602039
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-> @@ -109,98 +114,118 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # Grep'd string changed with gdb 12
-> +  + ''
->      substituteInPlace druntime/test/exceptions/Makefile \
->        --replace 'in D main (' 'in _Dmain ('
->    ''
->  
-> +  # We're using gnused on all platforms
-> +  + ''
+Result of `nixpkgs-review pr 185461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-See #163989.
+  1 package built:
+
+- cloudcompare
