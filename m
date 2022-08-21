@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightspark: 0.8.5 -> 0.8.6
-Date: Sun, 21 Aug 2022 16:44:56 +0000
-Message-ID: <187767.patch.8dac0eefc1df@nixpkgs.nixlore.dev>
-In-Reply-To: <187767@nixpkgs.nixlore.dev>
-References: <187767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piper: 0.5.1 -> 0.7
+Date: Sun, 21 Aug 2022 16:48:23 +0000
+Message-ID: <187758.c1221581514@nixpkgs.nixlore.dev>
+In-Reply-To: <187758@nixpkgs.nixlore.dev>
+References: <187758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187767/commits/8dac0eefc1df108bb39e916624731b4fdc700d66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758#issuecomment-1221581514
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lightspark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The 0.6 diff above fails without ratbagd with:
+> 
+> ```
+> Program ratbagd found: NO
+> 
+> meson.build:20:4: ERROR: Program 'ratbagd' not found or not executable
+> ```
 
-diff --git a/pkgs/misc/lightspark/default.nix b/pkgs/misc/lightspark/default.nix
-index a00e784df09e..e7c95b233f80 100644
---- a/pkgs/misc/lightspark/default.nix
-+++ b/pkgs/misc/lightspark/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightspark";
--  version = "0.8.5";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "lightspark";
-     repo = "lightspark";
-     rev = version;
--    sha256 = "sha256-F+zCwKTPWkp+VWYvYN5+VbBJeQAwspKy7+Uv+ZstowA=";
-+    sha256 = "sha256-/Nd69YFctLDJ8SM9WvYp6okyPQd6+ob2mBN3sPg+7Ww=";
-   };
- 
-   postPatch = ''
+Hmm, looks like https://github.com/libratbag/piper/commit/ceaf4f8a878b0fdb11191eb70a60cc619727c68c switched the `required` kwarg to `true` in `find_program('ratbagd')`, which makes no sense when they are later checking `ratbagd.found()`.
+
+
+> ```
+> Configuring piper.gresource.xml with command
+> 
+> data/meson.build:60:0: ERROR: Could not execute command "/build/source/data/generate-piper-gresource.xml.py /build/source/data/piper.gresource.xml.in /build/source/build/data/piper.gresource.xml /build/source/data/svgs".
+> ```
+
+That means you need to add
+
+```
+postPatch = ''
+  patchShebangs /data/generate-piper-gresource.xml.py
+'';
+```
+
+and `python3` to `nativeBuildInputs` since the build sandbox does not have `/usr/bin/env`:
+
+https://github.com/libratbag/piper/blob/dcec480417c601fcf9c684b2af4552e889eed8dd/data/generate-piper-gresource.xml.py#L1
+
+> Do we want to disable `enable_runtime_dependency_checks` and possibly `enable_tests` in [meson.build](https://github.com/libratbag/piper/blob/7f9834cc5901f790a596bae61e3eb81e63d7c2bd/meson.build)?
+
+Yeah, probably.
