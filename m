@@ -1,38 +1,42 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] irpf: 2022-1.6 -> 2022-1.7
-Date: Sun, 21 Aug 2022 17:19:02 +0000
-Message-ID: <187769.patch.e6768d39050a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] soft-serve: 0.3.3 -> 0.4.0
+Date: Sun, 21 Aug 2022 17:19:03 +0000
+Message-ID: <187769.patch.bbdaab12e6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/e6768d39050a27808fd7ab24dfb0b25ce99559a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/bbdaab12e6ca7a9f3bd20323252c67b747beb041
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/finance/irpf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/soft-serve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-index d855586c4381..dc8cdb8ac312 100644
---- a/pkgs/applications/finance/irpf/default.nix
-+++ b/pkgs/applications/finance/irpf/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
+index f5d743bde645..3981f29e1751 100644
+--- a/pkgs/servers/soft-serve/default.nix
++++ b/pkgs/servers/soft-serve/default.nix
+@@ -2,16 +2,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "irpf";
--  version = "2022-1.6";
-+  version = "2022-1.7";
+ buildGoModule rec {
+   pname = "soft-serve";
+-  version = "0.3.3";
++  version = "0.4.0";
  
-   src = let
-     year = lib.head (lib.splitVersion version);
-   in fetchzip {
-     url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${version}.zip";
--    sha256 = "sha256-/4dND4CMl4xnGGIb+FWqgL0wbt7fqUE78m737U0kAdw=";
-+    sha256 = "sha256-EHuka0HzWoqjvT/DcuJ9LWSrWl0PW5FyS+7/PdCgrNQ=";
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "soft-serve";
+     rev = "v${version}";
+-    sha256 = "sha256-LxtVum/yM+G3lyGSsOv3bICQrQC6kZKIMoAA7AnQ8VY=";
++    sha256 = "sha256-X9Dym2AV2By7huPI1Ns0UWue3qRZcauroIv/UAePf/U=";
    };
  
-   nativeBuildInputs = [ unzip makeWrapper copyDesktopItems ];
+-  vendorSha256 = "sha256-KUB6w03Dw57baRYhRK1wWVWFvjMLx3KOJnS/YLbE7GE=";
++  vendorSha256 = "sha256-FCTJJ5T2UCtpctd+ubL7ey24xtbdiw7Q2kRBdAVPtCI=";
+ 
+   doCheck = false;
+ 
