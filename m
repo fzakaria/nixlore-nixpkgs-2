@@ -1,123 +1,136 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] nixos/network-interfaces: convert option descriptions to MD
-Date: Sun, 21 Aug 2022 13:34:07 +0000
-Message-ID: <187745.patch.aba5bb473eb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nixos/thinkfan: convert descriptions to MD
+Date: Sun, 21 Aug 2022 13:34:08 +0000
+Message-ID: <187745.patch.aa8b5c951690@nixpkgs.nixlore.dev>
 In-Reply-To: <187745@nixpkgs.nixlore.dev>
 References: <187745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187745/commits/aba5bb473eb8864ca5e6ad14a068d99669d3e192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187745/commits/aa8b5c9516907ac9314b2f5652185c62aa999f5f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+also convert multi-line literals to code blocks to make them render in a
+legible manner.
 ---
- nixos/modules/tasks/network-interfaces.nix | 53 ++++++++++------------
- 1 file changed, 24 insertions(+), 29 deletions(-)
+ nixos/modules/services/hardware/thinkfan.nix | 62 +++++++++++---------
+ 1 file changed, 34 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index eb4818756bb1..e2a17c246bd9 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -172,13 +172,13 @@ let
-         type = types.enum (lib.attrNames tempaddrValues);
-         default = cfg.tempAddresses;
-         defaultText = literalExpression ''config.networking.tempAddresses'';
+diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
+index 86dabe71a4fa..8fa7b456f20e 100644
+--- a/nixos/modules/services/hardware/thinkfan.nix
++++ b/nixos/modules/services/hardware/thinkfan.nix
+@@ -43,24 +43,26 @@ let
+       };
+       query = mkOption {
+         type = types.str;
 -        description = ''
 +        description = lib.mdDoc ''
-           When IPv6 is enabled with SLAAC, this option controls the use of
-           temporary address (aka privacy extensions) on this
-           interface. This is used to reduce tracking.
+           The query string used to match one or more ${name}s: can be
+           a fullpath to the temperature file (single ${name}) or a fullpath
+           to a driver directory (multiple ${name}s).
  
-           See also the global option
--          <xref linkend="opt-networking.tempAddresses"/>, which
-+          [](#opt-networking.tempAddresses), which
-           applies to all interfaces where this is not set.
- 
-           Possible values are:
-@@ -227,15 +227,19 @@ let
-           { address = "192.168.2.0"; prefixLength = 24; via = "192.168.1.1"; }
-         ];
-         type = with types; listOf (submodule (routeOpts 4));
--        description = ''
-+        description = lib.mdDoc ''
-           List of extra IPv4 static routes that will be assigned to the interface.
--          <warning><para>If the route type is the default <literal>unicast</literal>, then the scope
--          is set differently depending on the value of <option>networking.useNetworkd</option>:
--          the script-based backend sets it to <literal>link</literal>, while networkd sets
--          it to <literal>global</literal>.</para></warning>
-+
-+          ::: {.warning}
-+          If the route type is the default `unicast`, then the scope
-+          is set differently depending on the value of {option}`networking.useNetworkd`:
-+          the script-based backend sets it to `link`, while networkd sets
-+          it to `global`.
+-          <note><para>
+-            When multiple ${name}s match, the query can be restricted using the
+-            <option>name</option> or <option>indices</option> options.
+-          </para></note>
++          ::: {.note}
++          When multiple ${name}s match, the query can be restricted using the
++          {option}`name` or {option}`indices` options.
 +          :::
-+
-           If you want consistency between the two implementations,
-           set the scope of the route manually with
--          <literal>networking.interfaces.eth0.ipv4.routes = [{ options.scope = "global"; }]</literal>
-+          `networking.interfaces.eth0.ipv4.routes = [{ options.scope = "global"; }]`
-           for example.
          '';
        };
-@@ -407,17 +411,10 @@ let
-       description = "generate IPv6 temporary addresses and use these as source addresses in routing";
-     };
-   };
--  tempaddrDoc = ''
--    <itemizedlist>
--     ${concatStringsSep "\n" (mapAttrsToList (name: { description, ... }: ''
--       <listitem>
--         <para>
--           <literal>"${name}"</literal> to ${description};
--         </para>
--       </listitem>
--     '') tempaddrValues)}
--    </itemizedlist>
--  '';
-+  tempaddrDoc = concatStringsSep "\n"
-+    (mapAttrsToList
-+      (name: { description, ... }: ''- `"${name}"` to ${description};'')
-+      tempaddrValues);
+       indices = mkOption {
+         type = with types; nullOr (listOf ints.unsigned);
+         default = null;
+-        description = ''
++        description = lib.mdDoc ''
+           A list of ${name}s to pick in case multiple ${name}s match the query.
  
-   hostidFile = pkgs.runCommand "gen-hostid" { preferLocalBuild = true; } ''
-       hi="${cfg.hostId}"
-@@ -1241,17 +1238,15 @@ in
-             type = types.nullOr types.str;
-             default = null;
-             example = "02:00:00:00:00:01";
--            description = ''
--              MAC address to use for the device. If <literal>null</literal>, then the MAC of the
-+            description = lib.mdDoc ''
-+              MAC address to use for the device. If `null`, then the MAC of the
-               underlying hardware WLAN device is used.
+-          <note><para>Indices start from 0.</para></note>
++          ::: {.note}
++          Indices start from 0.
++          :::
+         '';
+       };
+     } // optionalAttrs (name == "sensor") {
+@@ -81,18 +83,18 @@ let
+     // { "${type}" = query; };
  
-               INFO: Locally administered MAC addresses are of the form:
--              <itemizedlist>
--              <listitem><para>x2:xx:xx:xx:xx:xx</para></listitem>
--              <listitem><para>x6:xx:xx:xx:xx:xx</para></listitem>
--              <listitem><para>xA:xx:xx:xx:xx:xx</para></listitem>
--              <listitem><para>xE:xx:xx:xx:xx:xx</para></listitem>
--              </itemizedlist>
-+              - x2:xx:xx:xx:xx:xx
-+              - x6:xx:xx:xx:xx:xx
-+              - xA:xx:xx:xx:xx:xx
-+              - xE:xx:xx:xx:xx:xx
-             '';
-           };
+   syntaxNote = name: ''
+-    <note><para>
+-      This section slightly departs from the thinkfan.conf syntax.
+-      The type and path must be specified like this:
+-      <literal>
+-        type = "tpacpi";
+-        query = "/proc/acpi/ibm/${name}";
+-      </literal>
+-      instead of a single declaration like:
+-      <literal>
+-        - tpacpi: /proc/acpi/ibm/${name}
+-      </literal>
+-    </para></note>
++    ::: {.note}
++    This section slightly departs from the thinkfan.conf syntax.
++    The type and path must be specified like this:
++    ```
++      type = "tpacpi";
++      query = "/proc/acpi/ibm/${name}";
++    ```
++    instead of a single declaration like:
++    ```
++      - tpacpi: /proc/acpi/ibm/${name}
++    ```
++    :::
+   '';
  
-@@ -1287,10 +1282,10 @@ in
-         if ''${config.${opt.enableIPv6}} then "default" else "disabled"
-       '';
-       type = types.enum (lib.attrNames tempaddrValues);
--      description = ''
-+      description = lib.mdDoc ''
-         Whether to enable IPv6 Privacy Extensions for interfaces not
-         configured explicitly in
--        <xref linkend="opt-networking.interfaces._name_.tempAddress"/>.
-+        [](#opt-networking.interfaces._name_.tempAddress).
+ in {
+@@ -104,13 +106,13 @@ in {
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = ''
++        description = lib.mdDoc ''
+           Whether to enable thinkfan, a fan control program.
  
-         This sets the ipv6.conf.*.use_tempaddr sysctl for all
-         interfaces. Possible values are:
+-          <note><para>
+-            This module targets IBM/Lenovo thinkpads by default, for
+-            other hardware you will have configure it more carefully.
+-          </para></note>
++          ::: {.note}
++          This module targets IBM/Lenovo thinkpads by default, for
++          other hardware you will have configure it more carefully.
++          :::
+         '';
+         relatedPackages = [ "thinkfan" ];
+       };
+@@ -131,9 +133,11 @@ in {
+             query = "/proc/acpi/ibm/thermal";
+           }
+         ];
+-        description = ''
++        description = lib.mdDoc ''
+           List of temperature sensors thinkfan will monitor.
+-        '' + syntaxNote "thermal";
++
++          ${syntaxNote "thermal"}
++        '';
+       };
+ 
+       fans = mkOption {
+@@ -143,9 +147,11 @@ in {
+             query = "/proc/acpi/ibm/fan";
+           }
+         ];
+-        description = ''
++        description = lib.mdDoc ''
+           List of fans thinkfan will control.
+-        '' + syntaxNote "fan";
++
++          ${syntaxNote "fan"}
++        '';
+       };
+ 
+       levels = mkOption {
