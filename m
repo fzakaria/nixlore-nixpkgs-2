@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.9.0 -> 1.9.1
-Date: Sun, 21 Aug 2022 06:35:54 +0000
-Message-ID: <187187.merged.1661063754@nixpkgs.nixlore.dev>
-In-Reply-To: <187187@nixpkgs.nixlore.dev>
-References: <187187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: assorted build cleanups
+Date: Sun, 21 Aug 2022 07:59:34 +0000
+Message-ID: <187252.c1221493504@nixpkgs.nixlore.dev>
+In-Reply-To: <187252@nixpkgs.nixlore.dev>
+References: <187252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187187
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187252#issuecomment-1221493504
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5784c9731fa7a9058e8bc2dd17aca0851977296e.
+This broke build of some kernels, so I'd suggest prompt fix or reverting for now.  Example: https://hydra.nixos.org/build/188038089
