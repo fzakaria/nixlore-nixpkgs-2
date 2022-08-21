@@ -1,53 +1,15 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] tzdata: fix build on darwin
-Date: Sun, 21 Aug 2022 00:29:29 +0000
-Message-ID: <187665.patch.0515dbd07ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] Merge #198698: tzdata: 2022e -> 2022f
+Date: Sun, 21 Aug 2022 00:29:30 +0000
+Message-ID: <187665.patch.75753c9d3d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/0515dbd07dddc05322e15558b75bad09dc49c5d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/75753c9d3d3c836c3606e5553e43366eac66d2d0
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2022f doesn't build on Darwin because its detection of whether
-getrandom is available doesn't work. This has been fixed upstream, and
-we can pull in the patches.
-
-(cherry picked from commit dd3624849e79c8b9d2d63d5e6251a71092ab3390)
----
- pkgs/data/misc/tzdata/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index c2a22884e560..f70371e19a75 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, buildPackages }:
-+{ lib, stdenv, fetchurl, fetchpatch, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "tzdata";
-@@ -17,6 +17,19 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = ".";
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-get-random-on-osx-1.patch";
-+      url = "https://github.com/eggert/tz/commit/5db8b3ba4816ccb8f4ffeb84f05b99e87d3b1be6.patch";
-+      hash = "sha256-FevGjiSahYwEjRUTvRY0Y6/jUO4YHiTlAAPixzEy5hw=";
-+    })
-+    (fetchpatch {
-+      name = "fix-get-random-on-osx-2.patch";
-+      url = "https://github.com/eggert/tz/commit/841183210311b1d4ffb4084bfde8fa8bdf3e6757.patch";
-+      hash = "sha256-1tUTZBMT7V463P7eygpFS6/k5gTeeXumk5+V4gdKpEI=";
-+    })
-+  ];
-+
-   outputs = [ "out" "bin" "man" "dev" ];
-   propagatedBuildOutputs = [];
- 
+[nixlore: commit 75753c9d3d3c836c3606e5553e43366eac66d2d0 is a merge and has no patch of its own.]
