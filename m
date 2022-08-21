@@ -1,53 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Various cross compilation fixes
-Date: Sun, 21 Aug 2022 23:16:02 +0000
-Message-ID: <187797.rc950913432@nixpkgs.nixlore.dev>
-In-Reply-To: <187797@nixpkgs.nixlore.dev>
-References: <187797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Various Python package fixes after the migration to unittestCheckHook
+Date: Sun, 21 Aug 2022 23:16:08 +0000
+Message-ID: <187778.c1221640549@nixpkgs.nixlore.dev>
+In-Reply-To: <187778@nixpkgs.nixlore.dev>
+References: <187778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187797#discussion_r950913432
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187778#issuecomment-1221640549
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -64,7 +64,8 @@ in
->    };
->  
->    luarocks = callPackage ../development/tools/misc/luarocks/default.nix {
-> -    inherit lua lib;
-> +    inherit lib;
-> +    inherit (pkgs.buildPackages) lua;
+I tried bumping to the latest version, to no avail.
 
-This will be a wrong lua when using g a different lua version
+Looks like these were probably broken the entire time, it's just that they were never ran until this hook was added ([Hydra build](https://hydra.nixos.org/build/187460082), it ran 0 tests).
 
-```
-  ### LUA interpreters
-  luaInterpreters = callPackage ./../development/interpreters/lua-5 {};
-  inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0;
-
-  lua5 = lua5_2_compat;
-  lua = lua5;
-
-  lua51Packages = recurseIntoAttrs lua5_1.pkgs;
-  lua52Packages = recurseIntoAttrs lua5_2.pkgs;
-  lua53Packages = recurseIntoAttrs lua5_3.pkgs;
-  luajitPackages = recurseIntoAttrs luajit.pkgs;
-
-  luaPackages = lua52Packages;
-
-  luajit = luajit_2_1;
-
-  luarocks = luaPackages.luarocks;
-  luarocks-nix = luaPackages.luarocks-nix;
-
-  toluapp = callPackage ../development/tools/toluapp {
-    lua = lua5_1; # doesn't work with any other :(
-  };
-
-  ### END OF LUA
-```
-
-The fix would be to use makeScopeWithSplicing
+No clue what's going on here, considering it passes in upstream CI, and we run [the same command](https://github.com/explosion/cymem/blob/1ec862e8f8369b17e114fb1cb026b087f8cf7f93/azure-pipelines.yml#L92).
