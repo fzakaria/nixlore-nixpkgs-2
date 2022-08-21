@@ -1,38 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] yt-dlp: 2022.10.4 -> 2022.11.11
-Date: Sun, 21 Aug 2022 00:30:29 +0000
-Message-ID: <187665.patch.3ea15be37ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] trezor-suite: fix build
+Date: Sun, 21 Aug 2022 00:30:30 +0000
+Message-ID: <187665.patch.011eadcdfa58@nixpkgs.nixlore.dev>
 In-Reply-To: <187665@nixpkgs.nixlore.dev>
 References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/3ea15be37ff8984013c5e7b60e35b45c982db16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665/commits/011eadcdfa58307ab81811ff8f199393a32279e2
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2022.11.11
-(cherry picked from commit c74255c7bf0fbd306f2c47188b0299aa77a86c69)
+(cherry picked from commit 4035b2a9ac742916cfd4fb84e46d67d140e37332)
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/trezor-suite/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 28902ecd2700..1b01cca1a3f9 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -20,11 +20,11 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2022.10.4";
-+  version = "2022.11.11";
+diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
+index 941b1e1f6d0f..311f14bb1fa2 100644
+--- a/pkgs/applications/blockchains/trezor-suite/default.nix
++++ b/pkgs/applications/blockchains/trezor-suite/default.nix
+@@ -42,8 +42,7 @@ appimageTools.wrapType2 rec {
+     cp -a ${appimageContents}/resources/images/ $out/share/${pname}/resources
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-F3Ki5vMrlxtNAm3q4wRPV2uAUgNSVco0DzRc/pDTjTg=";
-+    sha256 = "sha256-9rliAjwXp3FRR28Pbtcb6H0Bdim6XZmUUovFSFIRkbY=";
-   };
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+-    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    install -m 444 -D ${appimageContents}/resources/images/icons/512x512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++    install -m 444 -D ${appimageContents}/resources/images/desktop/512x512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
  
-   propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
