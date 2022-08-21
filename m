@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzdoom: Fix kdialog not found
-Date: Sun, 21 Aug 2022 15:33:39 +0000
-Message-ID: <187713.c1221568458@nixpkgs.nixlore.dev>
-In-Reply-To: <187713@nixpkgs.nixlore.dev>
-References: <187713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy2swagger: 0.6.1 -> 0.7.0
+Date: Sun, 21 Aug 2022 15:33:45 +0000
+Message-ID: <187727.r1079688755@nixpkgs.nixlore.dev>
+In-Reply-To: <187727@nixpkgs.nixlore.dev>
+References: <187727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713#issuecomment-1221568458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187727#pullrequestreview-1079688755
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the contributing guide when naming your commits. Semantic versioned commits are not compatible with our CI.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
