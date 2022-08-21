@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thesola10" <me@thesola.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] netbox: 3.2.8 -> 3.3.0
-Date: Sun, 21 Aug 2022 17:19:44 +0000
-Message-ID: <187769.patch.404c5494242f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nanopb: added option for malloc build
+Date: Sun, 21 Aug 2022 17:19:45 +0000
+Message-ID: <187769.patch.893145f73eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <187769@nixpkgs.nixlore.dev>
 References: <187769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/404c5494242f9f31392fc2d08834b0b277b50fc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187769/commits/893145f73eb9b93783eb051c9387c73d4c36b916
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is required by the criterion package, while preserving previous behavior for all others.
 ---
- pkgs/servers/web-apps/netbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nanopb/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix               | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 355503d38347..90b82659ff9f 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -17,13 +17,13 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-     pname = "netbox";
--    version = "3.2.8";
-+    version = "3.3.0";
+diff --git a/pkgs/development/libraries/nanopb/default.nix b/pkgs/development/libraries/nanopb/default.nix
+index 748b02a2ecab..5353bac3e1a3 100644
+--- a/pkgs/development/libraries/nanopb/default.nix
++++ b/pkgs/development/libraries/nanopb/default.nix
+@@ -6,6 +6,7 @@
+ , python3
+ , stdenv
+ , buildPackages
++, mallocBuild ? false
+ }:
  
-     src = fetchFromGitHub {
-       owner = "netbox-community";
-       repo = pname;
-       rev = "refs/tags/v${version}";
--      sha256 = "sha256-fMTla+WVojoStwguHvsciyr0YNI09AvotuGB2o0hBUQ=";
-+      sha256 = "sha256-tdl3A5l8CDNdVpNMKHg31QJoQSdr1v0COTcX33Sh7nc=";
-     };
+ stdenv.mkDerivation rec {
+@@ -27,7 +28,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_SHARED_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.so{.0,}
+     "-DBUILD_STATIC_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.a
+     "-Dnanopb_PROTOC_PATH=${buildPackages.protobuf}/bin/protoc"
+-  ];
++  ] ++ lib.optional mallocBuild "-DCMAKE_C_FLAGS=-DPB_ENABLE_MALLOC 1";
  
-     format = "other";
+   postInstall = ''
+     mkdir -p $out/share/nanopb/generator/proto
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97690ce0b1f3..6108586d8e1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20818,6 +20818,7 @@ with pkgs;
+   flatbuffers = callPackage ../development/libraries/flatbuffers { };
+ 
+   nanopb = callPackage ../development/libraries/nanopb { };
++  nanopbMalloc = callPackage ../development/libraries/nanopb { mallocBuild = true; };
+ 
+   gnupth = callPackage ../development/libraries/pth { };
+   pth = if stdenv.hostPlatform.isMusl then npth else gnupth;
