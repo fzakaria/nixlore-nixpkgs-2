@@ -1,18 +1,23 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging Request] nextcloud-client-nautilus
-Date: Sun, 21 Aug 2022 20:56:35 +0000
-Message-ID: <187774.c1221619503@nixpkgs.nixlore.dev>
-In-Reply-To: <187774@nixpkgs.nixlore.dev>
-References: <187774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
+Date: Sun, 21 Aug 2022 20:58:20 +0000
+Message-ID: <187636.rc950899315@nixpkgs.nixlore.dev>
+In-Reply-To: <187636.rc950888666@nixpkgs.nixlore.dev>
+References: <187636@nixpkgs.nixlore.dev> <187636.rc950888666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187774#issuecomment-1221619503
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#discussion_r950899315
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the goal you want to have are the green check-marks, ... for nextcloud?
-When using gnome this works automatically.
-I am using sway with this config and it works as well: https://github.com/Stunkymonkey/nixos/blob/master/nixos/modules/nautilus.nix
-Please report if this config solves your issue.
+> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+> @@ -11,6 +11,44 @@ if isPyPy then null else buildPythonPackage rec {
+>      sha256 = "sha256-1AC/uaN7E1ElPLQCZxzqfom97MKU6AFqcH9tHYrJNPk=";
+>    };
+>  
+> +  patches = [
+> +    #
+
+Moved most of the information contained in the comment into the commit message.
