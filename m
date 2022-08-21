@@ -1,21 +1,27 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: fix package layout and script patches
-Date: Sun, 21 Aug 2022 14:17:05 +0000
-Message-ID: <186325.r1079679645@nixpkgs.nixlore.dev>
-In-Reply-To: <186325@nixpkgs.nixlore.dev>
-References: <186325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dexed: init at unstable-2022-07-09
+Date: Sun, 21 Aug 2022 14:22:57 +0000
+Message-ID: <186137.rc950854388@nixpkgs.nixlore.dev>
+In-Reply-To: <186137.rc950780541@nixpkgs.nixlore.dev>
+References: <186137@nixpkgs.nixlore.dev> <186137.rc950780541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186325#pullrequestreview-1079679645
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186137#discussion_r950854388
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/dexed/default.nix b/pkgs/applications/audio/dexed/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
 
-> @veehaitch Like I mentioned [here](https://github.com/NixOS/nixpkgs/pull/186325#discussion_r950734646), all of those proposed changes would cause breakage due to their escape/quote handling. Making those proposed changes would break this PR.
-
-Sorry, I missed that!
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+I prefer being explicit about it.
