@@ -1,106 +1,83 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samhh" <samhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ipyparallel: adjust input and build system
-Date: Sun, 21 Aug 2022 15:15:01 +0000
-Message-ID: <187757.patch.1a23c871f3df@nixpkgs.nixlore.dev>
-In-Reply-To: <187757@nixpkgs.nixlore.dev>
-References: <187757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] piper: 0.5.1 -> 0.7
+Date: Sun, 21 Aug 2022 15:16:04 +0000
+Message-ID: <187758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187757/commits/1a23c871f3dfb37623519f34a09427abfe088104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187758
+X-GitHub-Login: samhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ipyparallel/default.nix    | 55 +++++++++++++------
- 1 file changed, 38 insertions(+), 17 deletions(-)
+Closes #187508.
 
-diff --git a/pkgs/development/python-modules/ipyparallel/default.nix b/pkgs/development/python-modules/ipyparallel/default.nix
-index b4d5ab074533..721f4c513df2 100644
---- a/pkgs/development/python-modules/ipyparallel/default.nix
-+++ b/pkgs/development/python-modules/ipyparallel/default.nix
-@@ -1,45 +1,66 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, nose
--, python-dateutil
--, ipython_genutils
- , decorator
--, pyzmq
-+, entrypoints
-+, fetchPypi
-+, hatchling
-+, ipykernel
- , ipython
-+, ipython_genutils
- , jupyter-client
--, ipykernel
- , packaging
- , psutil
-+, python-dateutil
-+, pythonOlder
-+, pyzmq
- , tornado
- , tqdm
--, isPy3k
--, futures ? null
-+, traitlets
- }:
+###### Description of changes
+
+Adds a missing dependency to `buildInputs`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Additionally, for another PR, the following diff upgrades to 0.6, but I wasn't sure about the two new dependencies:
+```diff
+diff --git a/pkgs/os-specific/linux/piper/default.nix b/pkgs/os-specific/linux/piper/default.nix
+index 9ec4b331d82..3a8133b3c4e 100644
+--- a/pkgs/os-specific/linux/piper/default.nix
++++ b/pkgs/os-specific/linux/piper/default.nix
+@@ -1,10 +1,10 @@
+ { lib, meson, ninja, pkg-config, gettext, fetchFromGitHub, python3
+ , wrapGAppsHook, gtk3, glib, desktop-file-utils, appstream-glib, gnome
+-, gobject-introspection, librsvg }:
++, gobject-introspection, librsvg, libratbag }:
  
- buildPythonPackage rec {
-   pname = "ipyparallel";
-   version = "8.4.1";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "piper";
+-  version = "0.5.1";
++  version = "0.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Zwu+BXVTgXQuHqARd9xCj/jz6Urx8NVkLJ0Z83yoKJs=";
-+    hash = "sha256-Zwu+BXVTgXQuHqARd9xCj/jz6Urx8NVkLJ0Z83yoKJs=";
+   format = "other";
+ 
+@@ -12,10 +12,12 @@ python3.pkgs.buildPythonApplication rec {
+     owner  = "libratbag";
+     repo   = "piper";
+     rev    =  version;
+-    sha256 = "1nfjnsiwg2rs6gkjsxzhr2708i6di149dgwq3cf6l12rxqpb8arj";
++    sha256 = "02x4d4n0078slj2pl0rvgayrrxvna6y6vj8fxfamvazsh5xyfzwk";
    };
  
--  buildInputs = [ nose ];
+-  nativeBuildInputs = [ meson ninja gettext pkg-config wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection ];
 +  nativeBuildInputs = [
-+    hatchling
++    meson ninja gettext pkg-config wrapGAppsHook desktop-file-utils appstream-glib gobject-introspection libratbag python3.pkgs.flake8
 +  ];
- 
--  propagatedBuildInputs = [ python-dateutil ipython_genutils decorator pyzmq ipython jupyter-client ipykernel packaging psutil tornado tqdm
--  ] ++ lib.optionals (!isPy3k) [ futures ];
-+  propagatedBuildInputs = [
-+    decorator
-+    entrypoints
-+    ipykernel
-+    ipython
-+    ipython_genutils
-+    jupyter-client
-+    packaging
-+    psutil
-+    python-dateutil
-+    pyzmq
-+    tornado
-+    tqdm
-+    traitlets
-+  ];
- 
-   # Requires access to cluster
-   doCheck = false;
- 
--  disabled = !isPy3k;
-+  pythonImportsCheck = [
-+    "ipyparallel"
-+  ];
- 
--  meta = {
-+  meta = with lib;{
-     description = "Interactive Parallel Computing with IPython";
--    homepage = "http://ipython.org/";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ fridh ];
-+    homepage = "https://ipyparallel.readthedocs.io/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fridh ];
-   };
- }
+   buildInputs = [
+     gtk3 glib gnome.adwaita-icon-theme python3 librsvg
+   ];
+
+```
+I was unable to get 0.7 to run as there are further dependency changes I don't understand.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187758
+base-commit: 4448fc399a2a8e7e2aeb660bc79d04478f718c62
