@@ -1,41 +1,101 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jd-cli: init at 1.2.1
-Date: Mon, 22 Aug 2022 22:19:41 +0000
-Message-ID: <187927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jd-cli: init at 1.2.1
+Date: Mon, 22 Aug 2022 22:19:42 +0000
+Message-ID: <187927.patch.437ae8dfd5f2@nixpkgs.nixlore.dev>
+In-Reply-To: <187927@nixpkgs.nixlore.dev>
+References: <187927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927/commits/437ae8dfd5f21294df966dfd885238cfba5c3c3e
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [**jd-cli**](https://github.com/intoolswetrust/jd-cli), a CLI around the `jd-core` Java decompiler which also powers the [`jd-gui`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/jd-gui/default.nix) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187927
-base-commit: 83733b5537f348d5b0d86271a08a2662d965b220
+ pkgs/tools/security/jd-cli/default.nix | 62 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/tools/security/jd-cli/default.nix
+
+diff --git a/pkgs/tools/security/jd-cli/default.nix b/pkgs/tools/security/jd-cli/default.nix
+new file mode 100644
+index 000000000000..c57230bbd5a4
+--- /dev/null
++++ b/pkgs/tools/security/jd-cli/default.nix
+@@ -0,0 +1,62 @@
++{ lib, stdenv, fetchFromGitHub, jre, makeWrapper, maven }:
++
++let
++  pname = "jd-cli";
++  version = "1.2.1";
++
++  src = fetchFromGitHub {
++    owner = "intoolswetrust";
++    repo = pname;
++    rev = "${pname}-${version}";
++    hash = "sha256-rRttA5H0A0c44loBzbKH7Waoted3IsOgxGCD2VM0U/Q=";
++  };
++
++  deps = stdenv.mkDerivation {
++    name = "${pname}-${version}-deps";
++    inherit src;
++
++    nativeBuildInputs = [ maven ];
++    buildPhase = ''
++      mvn package -Dmaven.repo.local=$out
++    '';
++
++    # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
++    installPhase = ''
++      find $out -type f \
++        -name \*.lastUpdated -or \
++        -name resolver-status.properties -or \
++        -name _remote.repositories \
++        -delete
++    '';
++
++    dontFixup = true;
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "sha256-5d3ZLuzoEkPjh01uL/BuhJ6kevLdsm1P4PMLkEWaVUM=";
++  };
++
++in stdenv.mkDerivation rec {
++  inherit pname version src;
++
++  nativeBuildInputs = [ maven makeWrapper ];
++
++  buildPhase = ''
++    mvn --offline -Dmaven.repo.local=${deps} package;
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/jd-cli
++    install -Dm644 jd-cli/target/jd-cli.jar $out/share/jd-cli
++
++    makeWrapper ${jre}/bin/java $out/bin/jd-cli \
++      --add-flags "-jar $out/share/jd-cli/jd-cli.jar"
++  '';
++
++  meta = with lib; {
++    description = "Simple command line wrapper around JD Core Java Decompiler project";
++    homepage = "https://github.com/intoolswetrust/jd-cli";
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ majiir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6905d570759e..2bd1cb2f5c62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8101,6 +8101,8 @@ with pkgs;
+ 
+   jc = with python3Packages; toPythonApplication jc;
+ 
++  jd-cli = callPackage ../tools/security/jd-cli { };
++
+   jd-diff-patch = callPackage ../development/tools/jd-diff-patch { };
+ 
+   jd-gui = callPackage ../tools/security/jd-gui { };
