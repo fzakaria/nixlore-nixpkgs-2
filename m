@@ -1,62 +1,59 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libmicrohttpd: bump default version to 0.9.72
-Date: Mon, 22 Aug 2022 00:04:55 +0000
-Message-ID: <187811.patch.6951de921865@nixpkgs.nixlore.dev>
-In-Reply-To: <187811@nixpkgs.nixlore.dev>
-References: <187811@nixpkgs.nixlore.dev>
+Subject: `python39Packages.flax` build failure on x86_64-linux as of `3ed15c29`
+Date: Mon, 22 Aug 2022 00:16:38 +0000
+Message-ID: <187812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187811/commits/6951de921865f747e1fa0e5cb81914c6f2803656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187812
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/taler/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 6 ++----
- 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/taler/default.nix b/pkgs/applications/networking/taler/default.nix
-index 7dd8978dc216..0ba7c5f89bb4 100644
---- a/pkgs/applications/networking/taler/default.nix
-+++ b/pkgs/applications/networking/taler/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, curl, gnunet, jansson, libgcrypt, libmicrohttpd_0_9_72
-+{ lib, stdenv, fetchgit, curl, gnunet, jansson, libgcrypt, libmicrohttpd
- , qrencode, libsodium, libtool, libunistring, pkg-config, postgresql
- , autoreconfHook, python39, recutils, wget, jq, gettext, texinfo
- }:
-@@ -29,7 +29,7 @@ in rec {
-     ];
-     buildInputs = [
-       libgcrypt
--      libmicrohttpd_0_9_72
-+      libmicrohttpd
-       jansson
-       libsodium
-       postgresql
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b04fd5cad1f..07acb98b5cd9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20633,9 +20633,7 @@ with pkgs;
- 
-   libjreen = callPackage ../development/libraries/libjreen { };
- 
--  libjson-rpc-cpp = callPackage ../development/libraries/libjson-rpc-cpp {
--    libmicrohttpd = libmicrohttpd_0_9_72;
--  };
-+  libjson-rpc-cpp = callPackage ../development/libraries/libjson-rpc-cpp { };
- 
-   libjwt = callPackage ../development/libraries/libjwt { };
- 
-@@ -20680,7 +20678,7 @@ with pkgs;
- 
-   libmicrohttpd_0_9_69 = callPackage ../development/libraries/libmicrohttpd/0.9.69.nix { };
-   libmicrohttpd_0_9_72 = callPackage ../development/libraries/libmicrohttpd/0.9.72.nix { };
--  libmicrohttpd = libmicrohttpd_0_9_71;
-+  libmicrohttpd = libmicrohttpd_0_9_72;
- 
-   libmikmod = callPackage ../development/libraries/libmikmod {
-     inherit (darwin.apple_sdk.frameworks) CoreAudio;
+## Issue description
+Build of `python39Packages.flax` failed on x86_64-linux as of 3ed15c29ce0fd1c3fcfbbeebcf1607057200d83c. This is currently breaking `python39Packages.flax`.
+
+```
+error: builder for '/nix/store/qcrk8czsc6lhifhcrgf9nsla26d9wfkr-python3.9-flax-0.5.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > Executing pipInstallPhase
+       > /build/source/dist /build/source
+       > Processing ./flax-0.5.2-py3-none-any.whl
+       > Requirement already satisfied: matplotlib in /nix/store/58h80xdq0ixjnw1hycxzscn64ywj80gm-python3.9-matplotlib-3.5.2/lib/python3.9/site-packages (from flax==0.5.2) (3.5.2)
+       > Requirement already satisfied: PyYAML>=5.4.1 in /nix/store/bxkvp0p64x6fv513bf7wc4m5ff19gm8i-python3.9-pyyaml-6.0/lib/python3.9/site-packages (from flax==0.5.2) (6.0)
+       > Requirement already satisfied: typing-extensions>=4.1.1 in /nix/store/24lcz74gkv09rdv7i07cp9n260bs52s8-python3.9-typing-extensions-4.3.0/lib/python3.9/site-packages (from flax==0.5.2) (4.3.0)
+       > Requirement already satisfied: numpy>=1.12 in /nix/store/iwc6325ypybyfhsbvy8gpwr7ibisj9kb-python3.9-numpy-1.23.1/lib/python3.9/site-packages (from flax==0.5.2) (1.23.1)
+       > ERROR: Could not find a version that satisfies the requirement rich~=11.1 (from flax) (from versions: none)
+       > ERROR: No matching distribution found for rich~=11.1
+       > 
+       For full logs, run 'nix log /nix/store/qcrk8czsc6lhifhcrgf9nsla26d9wfkr-python3.9-flax-0.5.2.drv'.
+```
+
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2900446521)
+
+python39Packages.flax maintainers cc: @ndl
+python39Packages.flax maintainers cc: @ndl
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 3ed15c29ce0fd1c3fcfbbeebcf1607057200d83c
+2. Run `nix-build -A python39Packages.flax`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1017-azure, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/nix/store/lw7412vv3n4yzr697gjplc98f45j93cl-source`
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/2900446521) that created this issue.
+- Internal tags: 6263694834638301017 -3760279724680010633
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187812
