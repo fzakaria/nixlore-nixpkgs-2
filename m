@@ -1,24 +1,31 @@
-From: "invokes-su" <invokes-su@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] javacc: 7.0.10 -> 7.0.12
-Date: Mon, 22 Aug 2022 14:44:12 +0000
-Message-ID: <187867.rc951530159@nixpkgs.nixlore.dev>
-In-Reply-To: <187867.rc951520590@nixpkgs.nixlore.dev>
-References: <187867@nixpkgs.nixlore.dev> <187867.rc951520590@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] `command-not-found` flake support
+Date: Mon, 22 Aug 2022 14:48:28 +0000
+Message-ID: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187867#discussion_r951530159
-X-GitHub-Login: invokes-su
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/javacc/default.nix b/pkgs/development/tools/parsing/javacc/default.nix
-> @@ -21,8 +21,16 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/target
->      mv scripts $out/bin
->      mv target/javacc.jar $out/target/
-> +    find -L "$out/bin" -type f -executable -print0 \
-> +      | while IFS= read -r -d ''' file; do
-> +      echo "Wrapping program $file"
+###### Description of changes
 
-Amended and force-pushed.
+Fixes https://github.com/NixOS/nixpkgs/issues/185692.
+
+Add support for `nix shell` to `command-not-found` to benefit from flake's nix expression evaluation caching [0], and to benefit NixOS systems by using the system's version of nixpkgs (if flake's nixpkgs has been pinned to nixos's with `nix.registry.nixpkgs.flake = nixpkgs`[1]) 
+
+To enable, set the environment variable `NIX_AUTO_RUN_FLAKE`.
+
+[0] https://www.tweag.io/blog/2020-06-25-eval-cache/
+[1] https://www.tweag.io/blog/2020-07-31-nixos-flakes#pinning-nixpkgs
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187892
+base-commit: 47c6a9bf34ef3e55440f4daba1b13110e63d81e4
