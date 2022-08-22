@@ -1,27 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: expose EFI prefixes and refactor qemu-vm with it
-Date: Mon, 22 Aug 2022 20:36:36 +0000
-Message-ID: <187887.rc951888552@nixpkgs.nixlore.dev>
-In-Reply-To: <187887.rc951569949@nixpkgs.nixlore.dev>
-References: <187887@nixpkgs.nixlore.dev> <187887.rc951569949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtdbusextended: init at 0.0.3
+Date: Mon, 22 Aug 2022 20:38:54 +0000
+Message-ID: <187818.c1222977859@nixpkgs.nixlore.dev>
+In-Reply-To: <187818@nixpkgs.nixlore.dev>
+References: <187818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#discussion_r951888552
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187818#issuecomment-1222977859
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -98,12 +98,9 @@ let
-> [...]
-> -    if pkgs.stdenv.hostPlatform.isx86 then "${pkgs.OVMF.fd}/FV/OVMF"
-> -    else if pkgs.stdenv.isAarch64 then "${pkgs.OVMF.fd}/FV/AAVMF"
-> -    else throw "No EFI firmware available for platform";
-> -  efiFirmware = "${efiPrefix}_CODE.fd";
-> -  efiVarsDefault = "${efiPrefix}_VARS.fd";
-> +  efiPrefix = pkgs.OVMF.getEfiPrefix pkgs.stdenv.hostPlatform;
-> +  efiFirmware = efiPrefix.firmware;
-> +  efiVarsDefault = efiPrefix.variables;
+Result of `nixpkgs-review pr 187818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  3 packages built:
+
+- libsForQt5.qtdbusextended (libsForQt515.qtdbusextended ,plasma5Packages.qtdbusextended)
+- libsForQt512.qtdbusextended
+- libsForQt514.qtdbusextended
