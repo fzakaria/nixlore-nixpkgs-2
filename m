@@ -1,38 +1,38 @@
 From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_rocm-smi:_5.2.0_=E2=86=92_5.2.3?=
-Date: Mon, 22 Aug 2022 11:20:57 +0000
-Message-ID: <187851.patch.ed5dbbc71894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_rocclr:_5.2.1_=E2=86=92_5.2.3?=
+Date: Mon, 22 Aug 2022 11:20:58 +0000
+Message-ID: <187851.patch.a83a4594adf1@nixpkgs.nixlore.dev>
 In-Reply-To: <187851@nixpkgs.nixlore.dev>
 References: <187851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187851/commits/ed5dbbc7189494a0b249fdc5f277da8ca74ab5a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187851/commits/a83a4594adf1157fb00def283298733ee34ed240
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/rocm-smi/default.nix | 4 ++--
+ pkgs/development/libraries/rocclr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
-index 7ee123152686..fbdd275fce79 100644
---- a/pkgs/tools/system/rocm-smi/default.nix
-+++ b/pkgs/tools/system/rocm-smi/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+index 57c4970d5fd7..4de1f3909e26 100644
+--- a/pkgs/development/libraries/rocclr/default.nix
++++ b/pkgs/development/libraries/rocclr/default.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "rocm-smi";
--  version = "5.2.0";
+   pname = "rocclr";
+-  version = "5.2.1";
 +  version = "5.2.3";
  
    src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
-     repo = "rocm_smi_lib";
+     owner = "ROCm-Developer-Tools";
+     repo = "ROCclr";
      rev = "rocm-${version}";
--    hash = "sha256-7e8nCCyFhecfC4TJrpqMI5buVZstynYgDWaa+LF85GA=";
-+    hash = "sha256-D3ZH6xJe2C9rUCsJPOf9QlStecU90/iYi4wrXVvPff0=";
+-    hash = "sha256-bNIc1JF8f88xC18BheKZCZYjWb4gUZOMWlt/5198iGE=";
++    hash = "sha256-DER6PBYXmZRgwFNVU5rpn87HrXMR+HnQf8cwHioUals=";
    };
  
-   nativeBuildInputs = [ cmake wrapPython ];
+   patches = [
