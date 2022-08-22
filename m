@@ -1,42 +1,56 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pep8-naming: 0.13.1 -> 0.13.2
-Date: Mon, 22 Aug 2022 23:32:25 +0000
-Message-ID: <187933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pep8-naming: 0.13.1 -> 0.13.2
+Date: Mon, 22 Aug 2022 23:32:26 +0000
+Message-ID: <187933.patch.1bba5a357c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <187933@nixpkgs.nixlore.dev>
+References: <187933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187933/commits/1bba5a357c3a59d1ad95237a7e110a36590cfeb3
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-changelog: https://github.com/PyCQA/pep8-naming/blob/0.13.2/CHANGELOG.rst#0132---2022-08-19
-diff: https://github.com/PyCQA/pep8-naming/compare/0.13.1...0.13.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187933
-base-commit: bc6be68099f16b41df175cbe958b28db13631ac5
+ .../python-modules/pep8-naming/default.nix         | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
+index 7e9642a2bc28..ee32751b7b1c 100644
+--- a/pkgs/development/python-modules/pep8-naming/default.nix
++++ b/pkgs/development/python-modules/pep8-naming/default.nix
+@@ -1,31 +1,21 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , flake8
+ , python
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pep8-naming";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-NG4hLZcOMKprUyMnzkHRmUCFGyYgvT6ydBQNpgWE9h0=";
++    sha256 = "sha256-Pr8c4E2momUKv+mwwX4rLZoSJb7H8HAZUaszPR2HK9c=";
+   };
+ 
+-  patches = [
+-    # Fixes tests for flake8 => 5
+-    # Remove on next release
+-    (fetchpatch {
+-      url = "https://github.com/PyCQA/pep8-naming/commit/c8808a0907f64b5d081cff8d3f9443e5ced1474e.patch";
+-      sha256 = "sha256-4c+a0viS0rXuxj+TuIfgrKZjnrjiJjDoYBbNp3+6Ed0=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     flake8
+   ];
