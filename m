@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findomain: 8.2.0 -> 8.2.1
-Date: Mon, 22 Aug 2022 11:26:20 +0000
-Message-ID: <187852.patch.74704d8ca25f@nixpkgs.nixlore.dev>
-In-Reply-To: <187852@nixpkgs.nixlore.dev>
-References: <187852@nixpkgs.nixlore.dev>
+Subject: `androidenv.emulateApp` does not install required package
+Date: Mon, 22 Aug 2022 11:34:40 +0000
+Message-ID: <187853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187852/commits/74704d8ca25f5fabdec730a2cd343ae2a8eb3355
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187853
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/findomain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
-index 105dce78c0ac..d711bc2726d4 100644
---- a/pkgs/tools/networking/findomain/default.nix
-+++ b/pkgs/tools/networking/findomain/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "findomain";
--  version = "8.2.0";
-+  version = "8.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Edu4rdSHL";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-VT4iPm6CbuKw9D53eSvunRC4Yvn94D5J95JJyq1Za9M=";
-+    sha256 = "sha256-NlaQhQtGQzOaTD18NMiicQOrovRuTCUq54vxu34JqIU=";
-   };
- 
--  cargoSha256 = "sha256-gwBsIFhMHTISlKXCBqhzYhq0p5yX0OE0/zcU1yTOADQ=";
-+  cargoSha256 = "sha256-I9OyH02JNdNgGK3918XwS5wt+11VppCTqzo50LuhnvI=";
- 
-   nativeBuildInputs = [ installShellFiles perl ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+When trying to emulate an app the resulting configuration does not include the requisite "package"[^1]. This results in the following error message:
+
+> Error: Package path is not valid. Valid system image paths are:
+> null
+
+(Or a list of "packages" if any have been manually installed.)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start from a fresh NixOS installation
+2. Create [`default.nix`](https://github.com/NixOS/nixpkgs/files/9393834/default.nix.txt)
+3. Run `nix-build && ./result/bin/run-test-emulator` in the `default.nix` directory
+
+### Expected behavior
+
+It should run an emulator with the app.
+
+### Additional context
+
+Workaround:
+
+1. `cp result/bin/run-test-emulator .`
+2. Add an `x` to the end of the first line of the script
+3. Run the script, and note the last string in the `avdmanager create avd` command, which should be something like `'system-images;android-31;default;arm64-v8a'`
+4. Run `sudo /nix/store/[…]-androidsdk/libexec/android-sdk/tools/bin/sdkmanager --install PACKAGE`, where `PACKAGE` is the string above (*with* the quotes)
+
+### Notify maintainers
+
+@svanderburg @lucafavatella @erikarvstedt
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.2485.3d47bbaa26e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - channels(victor): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+[^1]: That's what the Android help seems to call it, at least. Aka. "SDK-style path", aka. combination of image type, platform version, ABI version, and other guff, for example `system-images;android-31;default;arm64-v8a`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187853
