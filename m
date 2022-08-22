@@ -1,37 +1,35 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/tests: assert a machine cannot boot
-Date: Mon, 22 Aug 2022 21:33:39 +0000
-Message-ID: <187920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/../rust.section.md: prominently mention `buildRustXX` names
+Date: Mon, 22 Aug 2022 21:34:34 +0000
+Message-ID: <187921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187920
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187921
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the feature
+###### Description of changes
 
-I would like to perform all kind of low-level UEFI/BIOS testing and to this end, I would like to write trivial tests like enabling SecureBoot and not signing my boot keys, rebooting and seeing that EFI firmware do not boot me in NixOS.
+This was a source of massive confusion for me when I first learned my way around nixpkgs' rust machinery:
 
-There are multiple approaches to this:
+* `buildRustPackage` should have been named `buildRustCrateUsingCargo`
 
-- I do not think there is a structured way to read the current state of the boot process without reading the guest memory and scanning for patterns, plus, it is most likely firmware-dependant, therefore, I suggest a timeout-based approach, which can be fragile under load.
-- It would be great to interact/play/read the EFI vars state, I do not know how much they are supposed to be implementation-details but I assume we can mount it and replay the `efibootmgr` behavior on them, which would help doing `machine.set_efi_var("xxx"); machine.reboot();`, etc.
+* `buildRustCrate` should have been named `buildRustCrateUsingNix` (or maybe `buildRustCrateUsingRustC`)
 
+I seek to save others from the confusion I experienced.  It is, unfortunately, too late to change these names.  Let's do the next best thing and make the names `buildRustPackage` and `buildRustCrate` very prominent in the documentation, so readers see immediately that they need to memorize the following jargon:
 
-### Expected minimal API
+* `buildRustPackage` means "build this Rust crate by calling `cargo` in one (or two) monolithic derivations"
 
-- `machine.assert_cannot_boot(timeout=N)`: asserts NixOS has not booted for the N last seconds, can try to lookup errors on the console text (e.g. "cannot boot", "not found", etc.)
-- `machine.set_efi_variable("key", "value")`: sets the currently-loaded EFI variable of the system — writes in $EFIVARS (VM state) *or* write in the guest memory (a QEMU monitor primitive to use here?), see https://rwmj.wordpress.com/2015/03/25/edit-uefi-varstores/ (boot in OVMF & use `setvar` is another solution at poweroff time)
+* `buildRustCrate` means "build this Rust crate by calling `rustc` in one derivation for each crate"
 
-### Additional context
+See also: #187919, #187922
 
-This is in the context of SecureBoot automatic tests.
+###### Things done
 
-### Notify maintainers
-
-@Synthetica9 (from the issues activity)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/187920
+GitHub: https://github.com/NixOS/nixpkgs/pull/187921
+base-commit: 3297274b6d6fd40df8b551a6c9f965b44560712b
