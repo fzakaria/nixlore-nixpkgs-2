@@ -1,19 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt_9: init at 9.0.0
-Date: Mon, 22 Aug 2022 16:51:11 +0000
-Message-ID: <187482.c1222630295@nixpkgs.nixlore.dev>
-In-Reply-To: <187482@nixpkgs.nixlore.dev>
-References: <187482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvirt: 8.5.0 -> 8.6.0, bugfixes
+Date: Mon, 22 Aug 2022 17:28:19 +0000
+Message-ID: <187211.r1080898932@nixpkgs.nixlore.dev>
+In-Reply-To: <187211@nixpkgs.nixlore.dev>
+References: <187211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187482#issuecomment-1222630295
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187211#pullrequestreview-1080898932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, creating seperate attribute paths for all new releases doesn't seem the greatest. It was originally done for version 8 as many packages broke with the update, but (AFAIK?) that shouldn't be the case with this update.
+Approved.
 
-The packages still using version 7 should get updated to the latest, so that we can remove it.
-
-For now I suppose this is fine, maybe we should also introduce a temporary `fmt_latest` attribute which we can switch other packages to?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
