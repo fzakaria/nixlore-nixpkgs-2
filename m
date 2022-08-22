@@ -1,15 +1,31 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RicArch97" <RicArch97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.osmnx:_1.2.0_=E2=86=92_1.2.2?=
-Date: Mon, 22 Aug 2022 21:14:54 +0000
-Message-ID: <185667.c1223063763@nixpkgs.nixlore.dev>
-In-Reply-To: <185667@nixpkgs.nixlore.dev>
-References: <185667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtklock: init at 2.0.1
+Date: Mon, 22 Aug 2022 21:55:49 +0000
+Message-ID: <186055.c1223162054@nixpkgs.nixlore.dev>
+In-Reply-To: <186055@nixpkgs.nixlore.dev>
+References: <186055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185667#issuecomment-1223063763
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186055#issuecomment-1223162054
+X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Package builds just fine;
+
+Result of `nixpkgs-review pr 186055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gtklock
+
+I specifically checked the `/etc/pam.d/gtklock` file on Void linux, which has the contents `auth include login`, so I assume on NixOS you would then specfically set
+```nix
+security.pam.services.gtklock = {
+  text = ''
+    auth include login
+  '';
+};
+```
+Anyways running gtklock from the terminal works fine after setting the PAM permission.
