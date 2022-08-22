@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "skogsbrus" <skogsbrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling gnome keyring blocks login via sssd
-Date: Sun, 21 Aug 2022 18:57:35 +0000
-Message-ID: <95798.closed.1661108255@nixpkgs.nixlore.dev>
-In-Reply-To: <95798@nixpkgs.nixlore.dev>
-References: <95798@nixpkgs.nixlore.dev>
+Subject: Re: Package Photoprism
+Date: Mon, 22 Aug 2022 08:31:39 +0000
+Message-ID: <96043.c1222027870@nixpkgs.nixlore.dev>
+In-Reply-To: <96043@nixpkgs.nixlore.dev>
+References: <96043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95798
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96043#issuecomment-1222027870
+X-GitHub-Login: skogsbrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Following this with great interest, let me know if I can help!
