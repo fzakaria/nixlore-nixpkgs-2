@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python310Packages.jupyter-book: init at 0.13.0
-Date: Sun, 21 Aug 2022 04:19:26 +0000
-Message-ID: <179773.rc950784416@nixpkgs.nixlore.dev>
-In-Reply-To: <179773.rc950759175@nixpkgs.nixlore.dev>
-References: <179773@nixpkgs.nixlore.dev> <179773.rc950759175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackneyed: init at 0.8.2
+Date: Mon, 22 Aug 2022 15:49:03 +0000
+Message-ID: <179664.c1222545566@nixpkgs.nixlore.dev>
+In-Reply-To: <179664@nixpkgs.nixlore.dev>
+References: <179664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179773#discussion_r950784416
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179664#issuecomment-1222545566
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +, packaging
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pydata-sphinx-theme";
-> +  version = "0.8.1";
-> +
-> +  format = "wheel";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-yeah, webpack things are a bit complicated but this makes patching a bit harder.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1130
