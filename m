@@ -1,17 +1,23 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "nxg" <nxg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Sun, 21 Aug 2022 23:49:47 +0000
-Message-ID: <93327.c1221646703@nixpkgs.nixlore.dev>
+Date: Mon, 22 Aug 2022 08:18:58 +0000
+Message-ID: <93327.c1222012414@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-1221646703
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-1222012414
+X-GitHub-Login: nxg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Say I have a collection of nix-installed software that works for my project, now, and I want to be able to reproduce that in future _or tell someone else how to_. How do I do that? That ‘tell someone else’ could be me writing in a publication ‘download this published data from `<URL>`, then (install NixPkgs and) install tools A, B and C using `nix-shell my-magic-software-set.nix`, and you will see what I'm seeing and can reproduce my research’. I want those instructions to be good for at least ten years.
+> What about statically compiling the program and storing the executable?
 
-What about statically compiling the program and storing the executable?  I imagine that could be cheaper in both effort and storage space than directly solving this ticket's posited problem *and* needing to keep all the (transitive!) dependencies around *somewhere* (at least all the source code, which counts as dependencies in Nix).  I think (or am I wrong?) that currently the NixOS Foundation is bearing all the costs of storing built nixpkgs packages indefinitely, but I don't suppose that can continue for ever.
+Static compiles might indeed be a possibility in some cases, though in the case of macOS, which relies heavily on dynamic libraries, I suspect building a ‘static’ executable could be a project in itself (though this isn't something I've investigated in depth).
+
+The problem is that that wouldn't deal with the case of publishing a recipe (and that's literally publishing, in a journal article): ‘do X and you will be able to reproduce these results yourself.’
+
+Re storage: I wouldn't expect to be able to download _packages_ of historical derivations, merely the link to the location of the source (third-party location), the patches and build recipe (in NixPkgs), and the transitive links to the dependencies (also NixPkgs).  My understanding is that those patches and build recipe are what are hosted by NixPkgs, not the source.  (But I'm commenting in some ignorance here, since I'm aware that Nix would be a lovely rabbit-hole to explore, so I'm being cautious about how far I stray behind the front desk.)
+
+Obviously, this depends on a third-party source location not changing, and that can't be guaranteed.  There's a different research-reproducibility rabbit-hole we could run down here, but if a build broke because the source had disappeared, then boo-hoo, but it's not NixPkgs fault.
