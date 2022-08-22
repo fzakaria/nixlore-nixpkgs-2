@@ -1,49 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Cinnamon updates 2022-08-22
-Date: Mon, 22 Aug 2022 11:54:04 +0000
-Message-ID: <187856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cinnamon.cinnamon-common: 5.4.10 -> 5.4.11
+Date: Mon, 22 Aug 2022 11:54:05 +0000
+Message-ID: <187856.patch.942765e3cdaf@nixpkgs.nixlore.dev>
+In-Reply-To: <187856@nixpkgs.nixlore.dev>
+References: <187856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187856/commits/942765e3cdafaaa3fc060783ec9b6c7906882aab
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previous one: #186742
-
-Closes https://github.com/bobby285271/what-changed/issues/5
-
-- cinnamon.cinnamon-common: 5.4.10 -> 5.4.11
-- cinnamon.cinnamon-screensaver: 5.4.2 -> 5.4.4
-- cinnamon.mint-themes: 2.0.4 -> 2.0.5
-- cinnamon.muffin: 5.4.5 -> 5.4.6
-- cinnamon.xreader: 3.4.4 -> 3.4.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187856
-base-commit: 629ec1b38a27b08628cff24724fcf806ccda14e2
+ .../cinnamon/cinnamon-common/default.nix       | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 5b0deb32032f..49ef0dee205e 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -9,7 +9,6 @@
+ , cjs
+ , clutter
+ , fetchFromGitHub
+-, fetchpatch
+ , gdk-pixbuf
+ , gettext
+ , libgnomekbd
+@@ -55,31 +54,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-common";
+-  version = "5.4.10";
++  version = "5.4.11";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "cinnamon";
+     rev = version;
+-    hash = "sha256-yNjFP32+0LXqHfJUxm1A+CTuwny5/IxxT08689f7VlE=";
++    hash = "sha256-3uQ4t+WXauCM3jV44pSz1yqLxXwLBWv7xMvP7ug3AY0=";
+   };
+ 
+   patches = [
+     ./use-sane-install-dir.patch
+     ./libdir.patch
+-    # Re-add libsoup 2.4 as dependency - needed by some applets.
+-    # Can be removed on next update.
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/cinnamon/commit/76224fe409d074f8a44c70e4fd5e1289f92800b9.patch";
+-      sha256 = "sha256-nDt4kkK1kVstxbij63XxTJ2L/TM9Q1P6feok3xlPQOM=";
+-    })
+-    # keybindings.js: Use bindings.get().
+-    # Can be removed on next update.
+-    # https://github.com/linuxmint/cinnamon/issues/11055
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/cinnamon/commit/7724e4146baf8431bc1fb55dce60984e77adef5a.patch";
+-      sha256 = "sha256-idGtkBa13nmoEprtmAr6OssO16wJwBd16r2ZbbhrYDQ=";
+-    })
+   ];
+ 
+   buildInputs = [
