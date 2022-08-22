@@ -1,15 +1,41 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] Merge pull request #182859 from mayflower/qemu-backport-CVE-2022-35414
-Date: Mon, 22 Aug 2022 14:48:46 +0000
-Message-ID: <187892.patch.975b388b4330@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] signal-desktop: 5.50.0 -> 5.52.0
+Date: Mon, 22 Aug 2022 14:48:47 +0000
+Message-ID: <187892.patch.8b37a0da388f@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/975b388b433039a556ee99ad7239a63e0c1fa9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/8b37a0da388f50b0b1100727f6bccfeeda238da9
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 975b388b433039a556ee99ad7239a63e0c1fa9d6 is a merge and has no patch of its own.]
+(cherry picked from commit e91ae12d88f4820778defcf7fa94ac2b1dd81b12)
+---
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 2c3f2c1532ce..666beca160d1 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.50.0"; # Please backport all updates to the stable channel.
++  version = "5.52.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-3/a0+FTRSI7MdI/4mAhKl/KEBoEM1rqTUUWTpNFJTSA=";
++    sha256 = "sha256-KFldVpKICRX2n/ccvqxpt1Dz6QwH2g+wqXRHAXI/iyY=";
+   };
+ 
+   nativeBuildInputs = [
