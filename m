@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4c: 1.2.2.1 -> 1.2.3.0
-Date: Mon, 22 Aug 2022 06:31:47 +0000
-Message-ID: <187609.merged.1661149907@nixpkgs.nixlore.dev>
-In-Reply-To: <187609@nixpkgs.nixlore.dev>
-References: <187609@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.flax` build failure on x86_64-linux as of `3ed15c29`
+Date: Mon, 22 Aug 2022 06:43:09 +0000
+Message-ID: <187812.c1221918415@nixpkgs.nixlore.dev>
+In-Reply-To: <187812@nixpkgs.nixlore.dev>
+References: <187812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187609
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187812#issuecomment-1221918415
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a4a5ba35ce8b0f26074011fdbe2f3d26a1961bb.
+dup of https://github.com/NixOS/nixpkgs/issues/187044
