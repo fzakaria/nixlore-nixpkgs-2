@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-support/rust: add cargoPurityFlag parameter
-Date: Mon, 22 Aug 2022 18:39:30 +0000
-Message-ID: <187838.c1222768288@nixpkgs.nixlore.dev>
-In-Reply-To: <187838@nixpkgs.nixlore.dev>
-References: <187838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2-cli: 2.2.1 -> 2.4.0
+Date: Mon, 22 Aug 2022 18:43:38 +0000
+Message-ID: <187593.r1080985157@nixpkgs.nixlore.dev>
+In-Reply-To: <187593@nixpkgs.nixlore.dev>
+References: <187593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#issuecomment-1222768288
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187593#pullrequestreview-1080985157
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/rust-development-on-nixos/20866/5
+Reviewed-by: danderson <danderson@users.noreply.github.com>
