@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] `command-not-found` flake support
-Date: Mon, 22 Aug 2022 14:50:52 +0000
-Message-ID: <187892.closed.1661179852@nixpkgs.nixlore.dev>
-In-Reply-To: <187892@nixpkgs.nixlore.dev>
-References: <187892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: add support for Auth RPC CLI flags
+Date: Mon, 22 Aug 2022 14:50:53 +0000
+Message-ID: <187876.rc951538687@nixpkgs.nixlore.dev>
+In-Reply-To: <187876.rc951472791@nixpkgs.nixlore.dev>
+References: <187876@nixpkgs.nixlore.dev> <187876.rc951472791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187876#discussion_r951538687
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+> @@ -61,6 +61,35 @@ let
+> [...]
+> +        vhosts = mkOption {
+> +          type = types.nullOr (types.listOf types.str);
+> +          default = ["localhost"];
+> +          description = lib.mdDoc "List of virtual hostnames from which to accept requests.";
+> +          example = ["localhost" "geth.example.org"];
+> +        };
+> +
+> +        jwtsecret = mkOption {
+
+Wait, but other names don't use camel case, like `gcmode`, `syncmode`, or `maxpeers`...
