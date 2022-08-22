@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-cloud-sdk: add support for components
-Date: Mon, 22 Aug 2022 10:49:20 +0000
-Message-ID: <187793.r1080256133@nixpkgs.nixlore.dev>
-In-Reply-To: <187793@nixpkgs.nixlore.dev>
-References: <187793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbctl: init at 0.9
+Date: Mon, 22 Aug 2022 10:54:58 +0000
+Message-ID: <187771.rc951295056@nixpkgs.nixlore.dev>
+In-Reply-To: <187771.rc951287058@nixpkgs.nixlore.dev>
+References: <187771@nixpkgs.nixlore.dev> <187771.rc951287058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187793#pullrequestreview-1080256133
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187771#discussion_r951295056
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/sbctl/default.nix b/pkgs/tools/security/sbctl/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, asciidoc
+> +, databasePath ? "/etc/secureboot"
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "sbctl";
+> +  version = "0.9";
+> +
 
-LGTM
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Fixed.
