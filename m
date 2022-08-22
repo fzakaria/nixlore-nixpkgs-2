@@ -1,17 +1,20 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/proxmox-image: qemu 6.2.0 -> 7.0.0 and fix failing build
-Date: Mon, 22 Aug 2022 18:38:20 +0000
-Message-ID: <187693.r1080978461@nixpkgs.nixlore.dev>
-In-Reply-To: <187693@nixpkgs.nixlore.dev>
-References: <187693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] github-runner: fix package layout and script patches
+Date: Mon, 22 Aug 2022 18:38:52 +0000
+Message-ID: <187909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187693#pullrequestreview-1080978461
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187909
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #186325.
 
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187909
+base-commit: 52527082ea267fe486f0648582d57c85486b2031
