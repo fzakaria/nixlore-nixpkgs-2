@@ -1,78 +1,37 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] openmsx: 17.0 -> 18.0
-Date: Mon, 22 Aug 2022 14:49:09 +0000
-Message-ID: <187892.patch.5d324bb27309@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] poke: 2.3 -> 2.4
+Date: Mon, 22 Aug 2022 14:49:10 +0000
+Message-ID: <187892.patch.78aa8bdf18ab@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/5d324bb27309b7040409f3bbc71185516827f024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/78aa8bdf18ab9dada06d5e6007a93553c5a64053
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3cd154051017bd0f795f534fbd21a2458aa44838)
+(cherry picked from commit 6810e93f132ad45a3e3501c8eec0f5978bcad82e)
 ---
- pkgs/applications/emulators/openmsx/default.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix                 |  4 +---
- 2 files changed, 8 insertions(+), 10 deletions(-)
+ pkgs/applications/editors/poke/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/openmsx/default.nix b/pkgs/applications/emulators/openmsx/default.nix
-index f054b954b59b..4dfa3b864430 100644
---- a/pkgs/applications/emulators/openmsx/default.nix
-+++ b/pkgs/applications/emulators/openmsx/default.nix
-@@ -13,26 +13,26 @@
- , libpng
- , libtheora
- , libvorbis
--, python
-+, python3
- , tcl
- , zlib
- }:
+diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+index 77466cfdbea8..9e3f5f415029 100644
+--- a/pkgs/applications/editors/poke/default.nix
++++ b/pkgs/applications/editors/poke/default.nix
+@@ -22,11 +22,11 @@ let
+   isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+ in stdenv.mkDerivation rec {
+   pname = "poke";
+-  version = "2.3";
++  version = "2.4";
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "openmsx";
--  version = "17.0";
-+  version = "18.0";
- 
-   src = fetchFromGitHub {
-     owner = "openMSX";
-     repo = "openMSX";
--    rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-9PdUNahJZ2O6ASkzLW/uudP3hiIzTDpxzFy6Pjb8JiU=";
-+    rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] finalAttrs.version}";
-+    sha256 = "sha256-4V2B+OQbPVRmkRuqfeqyd+7pz9Z1YISjI79WqZS0Qhc=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-NpDPERbafLOp7GtPcAPiU+JotRAhKiiP04qv7Q68x2Y=";
++    sha256 = "sha256-hB4oWRfGc4zpgqaTDjDr6t7PsGVaedkYTxb4dqn+bkc=";
    };
  
-   nativeBuildInputs = [
-     pkg-config
--    python
-+    python3
-   ];
- 
-   buildInputs = [
-@@ -72,4 +72,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e73b55b492b8..74d8b7426d19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1357,9 +1357,7 @@ with pkgs;
- 
-   oberon-risc-emu = callPackage ../applications/emulators/oberon-risc-emu { };
- 
--  openmsx = callPackage ../applications/emulators/openmsx {
--    python = python3;
--  };
-+  openmsx = callPackage ../applications/emulators/openmsx { };
- 
-   pcem = callPackage ../applications/emulators/pcem { };
- 
+   outputs = [ "out" "dev" "info" "lib" "man" ];
