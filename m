@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instaloader: 4.9.2 -> 4.9.3
-Date: Mon, 22 Aug 2022 06:33:31 +0000
-Message-ID: <187452.merged.1661150011@nixpkgs.nixlore.dev>
-In-Reply-To: <187452@nixpkgs.nixlore.dev>
-References: <187452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreboot-toolchain: partially unbreak by making Ada support optional
+Date: Mon, 22 Aug 2022 06:49:26 +0000
+Message-ID: <187068.rc951070065@nixpkgs.nixlore.dev>
+In-Reply-To: <187068.rc950771376@nixpkgs.nixlore.dev>
+References: <187068@nixpkgs.nixlore.dev> <187068.rc950771376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187452
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187068#discussion_r951070065
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6907ff6a40927a0a11b1a2ec6a9d51e6db2ce4f7.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+> @@ -8,11 +8,13 @@ let
+> [...]
+> -    , gnat11
+> +    , gnat12
+> +    , gcc
+>      , lib
+>      , perl
+>      , stdenvNoCC
+>      , zlib
+> +    , enableAda ? false
+
+Fixed. Thanks!
