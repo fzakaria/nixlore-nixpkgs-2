@@ -1,69 +1,41 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_ivm: init at 1.2
-Date: Mon, 22 Aug 2022 14:15:00 +0000
-Message-ID: <187882.patch.a895a0b3ada4@nixpkgs.nixlore.dev>
-In-Reply-To: <187882@nixpkgs.nixlore.dev>
-References: <187882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {libqalculate, qalculate-gtk}: 4.2.0 -> 4.3.0
+Date: Mon, 22 Aug 2022 14:15:32 +0000
+Message-ID: <187883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187882/commits/a895a0b3ada453f3e7d3ecc422edc2e172efb5fe
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187883
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 30 ++++++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix   |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_ivm.nix
+###### Description of changes
+https://github.com/Qalculate/qalculate-gtk/releases/tag/v4.3.0
+https://github.com/Qalculate/libqalculate/releases/tag/v4.3.0
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-new file mode 100644
-index 000000000000..7e19ce2956a1
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchFromGitHub, postgresql }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pg_ivm";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "sraoss";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-q/iAMrT9npmtIKFKi/vSeYGvFSE+SgsKTP08YfBOpik=";
-+  };
-+
-+  buildInputs = [ postgresql ];
-+
-+  installPhase = ''
-+    install -D -t $out/lib *.so
-+    install -D -t $out/share/postgresql/extension *.sql
-+    install -D -t $out/share/postgresql/extension *.control
-+  '';
-+
-+  meta = with lib; {
-+    description = "Materialized views with IVM (Incremental View Maintenance) for PostgreSQL";
-+    homepage = "https://github.com/sraoss/pg_ivm";
-+    maintainers = with maintainers; [ ivan ];
-+    platforms = postgresql.meta.platforms;
-+    license = licenses.postgresql;
-+    broken = versionOlder postgresql.version "13";
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 5bbede9ddfc4..59a06ac11d48 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -16,6 +16,8 @@ self: super: {
- 
-     pg_hint_plan = super.callPackage ./ext/pg_hint_plan.nix { };
- 
-+    pg_ivm = super.callPackage ./ext/pg_ivm.nix { };
-+
-     pg_rational = super.callPackage ./ext/pg_rational.nix { };
- 
-     pg_repack = super.callPackage ./ext/pg_repack.nix { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187883
+base-commit: f6d05e354912e438c6e203946c12a690f55b326b
