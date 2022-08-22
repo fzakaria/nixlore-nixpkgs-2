@@ -1,41 +1,54 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] vim: 9.0.0115 -> 9.0.0244
-Date: Mon, 22 Aug 2022 14:50:29 +0000
-Message-ID: <187893.patch.0c3020f7f94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] sqlite: patch CVE-2022-35737
+Date: Mon, 22 Aug 2022 14:50:30 +0000
+Message-ID: <187893.patch.ac2a4e4d204a@nixpkgs.nixlore.dev>
 In-Reply-To: <187893@nixpkgs.nixlore.dev>
 References: <187893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893/commits/0c3020f7f94aa1f481f7103c5c0f3b2c7406f4e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893/commits/ac2a4e4d204a2f915d7ec69cf976dc685c3457cf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-2816, CVE-2022-2817, CVE-2022-2819, CVE-2022-2845,
-CVE-2022-2849, CVE-2022-2862, CVE-2022-2874, CVE-2022-2889.
-
-(cherry picked from commit 18b4b87e0fb9032feca86ccfc8caceb094121157)
 ---
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/sqlite/CVE-2022-35737.patch         | 15 +++++++++++++++
+ pkgs/development/libraries/sqlite/default.nix     |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/sqlite/CVE-2022-35737.patch
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 70993d2ccb96..b47ecfe9b2e1 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.0.0115";
-+  version = "9.0.0244";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "sha256-McotjgjN+ze1jdaAxkdJGTqIIIuOlHENriHdMrYSf5w=";
-+    sha256 = "sha256-l6fLM6+tc1Wy1mjNPa/s73GKhhGBLz3OXUJgJN1wuxY=";
+diff --git a/pkgs/development/libraries/sqlite/CVE-2022-35737.patch b/pkgs/development/libraries/sqlite/CVE-2022-35737.patch
+new file mode 100644
+index 000000000000..3837353260a0
+--- /dev/null
++++ b/pkgs/development/libraries/sqlite/CVE-2022-35737.patch
+@@ -0,0 +1,15 @@
++diff --git a/sqlite3.c b/sqlite3.c
++index eb8d7d5..3918a09 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -30231,8 +30231,8 @@ SQLITE_API void sqlite3_str_vappendf(
++       case etSQLESCAPE:           /* %q: Escape ' characters */
++       case etSQLESCAPE2:          /* %Q: Escape ' and enclose in '...' */
++       case etSQLESCAPE3: {        /* %w: Escape " characters */
++-        int i, j, k, n, isnull;
++-        int needQuote;
+++        i64 i, j, k, n;
+++        int needQuote, isnull;
++         char ch;
++         char q = ((xtype==etSQLESCAPE3)?'"':'\'');   /* Quote character */
++         char *escarg;
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 7677406874a5..70b8c777e978 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-WvB96YK6ZY/ZGgMXDJRfmclx9pVbx53zJmVENz45hpw=";
    };
  
-   enableParallelBuilding = true;
++  patches = [ ./CVE-2022-35737.patch ];
++
+   outputs = [ "bin" "dev" "out" ];
+   separateDebugInfo = stdenv.isLinux;
+ 
