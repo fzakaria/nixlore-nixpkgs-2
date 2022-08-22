@@ -1,40 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] ppsspp: 1.12.3 -> 1.13.1
-Date: Mon, 22 Aug 2022 14:49:08 +0000
-Message-ID: <187892.patch.ce2a7ffee3cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] openmsx: 17.0 -> 18.0
+Date: Mon, 22 Aug 2022 14:49:09 +0000
+Message-ID: <187892.patch.5d324bb27309@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/ce2a7ffee3cc10cd84f88080efa32eb6937d8df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/5d324bb27309b7040409f3bbc71185516827f024
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d98b8a4942c55baa3299f2fd75c74272aeadbd85)
+(cherry picked from commit 3cd154051017bd0f795f534fbd21a2458aa44838)
 ---
- pkgs/applications/emulators/ppsspp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/openmsx/default.nix | 14 +++++++-------
+ pkgs/top-level/all-packages.nix                 |  4 +---
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/emulators/ppsspp/default.nix b/pkgs/applications/emulators/ppsspp/default.nix
-index b84d18a4e7a0..14121a49bde5 100644
---- a/pkgs/applications/emulators/ppsspp/default.nix
-+++ b/pkgs/applications/emulators/ppsspp/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/applications/emulators/openmsx/default.nix b/pkgs/applications/emulators/openmsx/default.nix
+index f054b954b59b..4dfa3b864430 100644
+--- a/pkgs/applications/emulators/openmsx/default.nix
++++ b/pkgs/applications/emulators/openmsx/default.nix
+@@ -13,26 +13,26 @@
+ , libpng
+ , libtheora
+ , libvorbis
+-, python
++, python3
+ , tcl
+ , zlib
+ }:
  
- mkDerivation rec {
-   pname = "ppsspp";
--  version = "1.12.3";
-+  version = "1.13.1";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "openmsx";
+-  version = "17.0";
++  version = "18.0";
  
    src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = pname;
-     rev = "v${version}";
+     owner = "openMSX";
+     repo = "openMSX";
+-    rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] version}";
+-    sha256 = "sha256-9PdUNahJZ2O6ASkzLW/uudP3hiIzTDpxzFy6Pjb8JiU=";
++    rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] finalAttrs.version}";
++    sha256 = "sha256-4V2B+OQbPVRmkRuqfeqyd+7pz9Z1YISjI79WqZS0Qhc=";
      fetchSubmodules = true;
--    sha256 = "sha256-S16rTB0svksW5MwrPV/+qpTK4uKZ7mFcmbOyEmMmzhY=";
-+    sha256 = "sha256-WsFy2aSOmkII2Lte5et4W6qj0AXUKWWkYe88T0OQP08=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+     pkg-config
+-    python
++    python3
+   ];
+ 
+   buildInputs = [
+@@ -72,4 +72,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e73b55b492b8..74d8b7426d19 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1357,9 +1357,7 @@ with pkgs;
+ 
+   oberon-risc-emu = callPackage ../applications/emulators/oberon-risc-emu { };
+ 
+-  openmsx = callPackage ../applications/emulators/openmsx {
+-    python = python3;
+-  };
++  openmsx = callPackage ../applications/emulators/openmsx { };
+ 
+   pcem = callPackage ../applications/emulators/pcem { };
+ 
