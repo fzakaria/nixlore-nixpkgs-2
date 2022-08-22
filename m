@@ -1,39 +1,314 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] lua-packages.nix: use makeScopeWithSplicing
-Date: Mon, 22 Aug 2022 23:32:32 +0000
-Message-ID: <187934@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] lua-packages.nix: run nixpkgs-fmt
+Date: Mon, 22 Aug 2022 23:32:33 +0000
+Message-ID: <187934.patch.b1f80738f157@nixpkgs.nixlore.dev>
+In-Reply-To: <187934@nixpkgs.nixlore.dev>
+References: <187934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187934/commits/b1f80738f157c37fe8d150b7ee19bdd9abd5d5dc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187934
-base-commit: 882732454c87679eb63426e0781fb70b0a3ff35c
+ pkgs/top-level/lua-packages.nix | 284 +++++++++++++++++---------------
+ 1 file changed, 150 insertions(+), 134 deletions(-)
+
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 012a4d1e0c77..2598fd314fee 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -1,141 +1,157 @@
+ /* This file defines the composition for Lua packages.  It has
+-   been factored out of all-packages.nix because there are many of
+-   them.  Also, because most Nix expressions for Lua packages are
+-   trivial, most are actually defined here.  I.e. there's no function
+-   for each package in a separate file: the call to the function would
+-   be almost as must code as the function itself. */
+-
+-{ fetchurl, stdenv, lua, unzip, pkg-config
+-, pcre, oniguruma, gnulib, tre, glibc, sqlite, openssl, expat
+-, autoreconfHook, gnum4
+-, postgresql, cyrus_sasl
+-, fetchFromGitHub, which, writeText
++  been factored out of all-packages.nix because there are many of
++  them.  Also, because most Nix expressions for Lua packages are
++  trivial, most are actually defined here.  I.e. there's no function
++  for each package in a separate file: the call to the function would
++  be almost as must code as the function itself. */
++
++{ fetchurl
++, stdenv
++, lua
++, unzip
++, pkg-config
++, pcre
++, oniguruma
++, gnulib
++, tre
++, glibc
++, sqlite
++, openssl
++, expat
++, autoreconfHook
++, gnum4
++, postgresql
++, cyrus_sasl
++, fetchFromGitHub
++, which
++, writeText
+ , pkgs
+ , lib
+ }@args:
+ 
+ let
+-  packages = ( self:
+-
+-let
+-  callPackage = pkgs.newScope self;
+-
+-  buildLuaApplication = args: buildLuarocksPackage ({namePrefix="";} // args );
+-
+-  buildLuarocksPackage = lib.makeOverridable(callPackage ../development/interpreters/lua-5/build-lua-package.nix {
+-    inherit lua;
+-    inherit (pkgs) lib;
+-    inherit (luaLib) toLuaModule;
+-  });
+-
+-  luaLib = import ../development/lua-modules/lib.nix {
+-    inherit (pkgs) lib;
+-    inherit pkgs lua;
+-  };
+-
+-  #define build lua package function
+-  buildLuaPackage = callPackage ../development/lua-modules/generic {
+-    inherit writeText;
+-  };
+-
+-  getPath = drv: pathListForVersion:
+-    lib.concatMapStringsSep ";" (path: "${drv}/${path}") pathListForVersion;
+-
++  packages = (self:
++
++    let
++      callPackage = pkgs.newScope self;
++
++      buildLuaApplication = args: buildLuarocksPackage ({ namePrefix = ""; } // args);
++
++      buildLuarocksPackage = lib.makeOverridable (callPackage ../development/interpreters/lua-5/build-lua-package.nix {
++        inherit lua;
++        inherit (pkgs) lib;
++        inherit (luaLib) toLuaModule;
++      });
++
++      luaLib = import ../development/lua-modules/lib.nix {
++        inherit (pkgs) lib;
++        inherit pkgs lua;
++      };
++
++      #define build lua package function
++      buildLuaPackage = callPackage ../development/lua-modules/generic {
++        inherit writeText;
++      };
++
++      getPath = drv: pathListForVersion:
++        lib.concatMapStringsSep ";" (path: "${drv}/${path}") pathListForVersion;
++
++    in
++    {
++      # helper functions for dealing with LUA_PATH and LUA_CPATH
++      lib = luaLib;
++
++      getLuaPath = drv: getPath drv luaLib.luaPathList;
++      getLuaCPath = drv: getPath drv luaLib.luaCPathList;
++
++      inherit (callPackage ../development/interpreters/lua-5/hooks { inherit (args) lib; })
++        luarocksMoveDataFolder luarocksCheckHook lua-setup-hook;
++
++      inherit lua callPackage;
++      inherit buildLuaPackage buildLuarocksPackage buildLuaApplication;
++      inherit (luaLib) luaOlder luaAtLeast isLua51 isLua52 isLua53 isLuaJIT
++        requiredLuaModules toLuaModule hasLuaModule;
++
++      # wraps programs in $out/bin with valid LUA_PATH/LUA_CPATH
++      wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {
++        inherit lua lib;
++        inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
++      };
++
++      luarocks = callPackage ../development/tools/misc/luarocks/default.nix {
++        inherit lua lib;
++      };
++
++      # a fork of luarocks used to generate nix lua derivations from rockspecs
++      luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
++
++      luxio = buildLuaPackage {
++        pname = "luxio";
++        version = "13";
++
++        src = fetchurl {
++          url = "https://git.gitano.org.uk/luxio.git/snapshot/luxio-luxio-13.tar.bz2";
++          sha256 = "1hvwslc25q7k82rxk461zr1a2041nxg7sn3sw3w0y5jxf0giz2pz";
++        };
++
++        nativeBuildInputs = [ which pkg-config ];
++
++        postPatch = ''
++          patchShebangs .
++        '';
++
++        preBuild = ''
++          makeFlagsArray=(
++            INST_LIBDIR="$out/lib/lua/${lua.luaversion}"
++            INST_LUADIR="$out/share/lua/${lua.luaversion}"
++            LUA_BINDIR="$out/bin"
++            INSTALL=install
++            );
++        '';
++
++        meta = with lib; {
++          broken = stdenv.isDarwin;
++          description = "Lightweight UNIX I/O and POSIX binding for Lua";
++          homepage = "https://www.gitano.org.uk/luxio/";
++          license = licenses.mit;
++          maintainers = with maintainers; [ richardipsum ];
++          platforms = platforms.unix;
++        };
++      };
++
++      nfd = callPackage ../development/lua-modules/nfd {
++        inherit (lib) maintainers;
++        inherit (pkgs.gnome) zenity;
++      };
++
++      vicious = luaLib.toLuaModule (stdenv.mkDerivation rec {
++        pname = "vicious";
++        version = "2.5.1";
++
++        src = fetchFromGitHub {
++          owner = "vicious-widgets";
++          repo = "vicious";
++          rev = "v${version}";
++          sha256 = "sha256-geu/g/dFAVxtY1BuJYpZoVtFS/oL66NFnqiLAnJELtI=";
++        };
++
++        buildInputs = [ lua ];
++
++        installPhase = ''
++          mkdir -p $out/lib/lua/${lua.luaversion}/
++          cp -r . $out/lib/lua/${lua.luaversion}/vicious/
++          printf "package.path = '$out/lib/lua/${lua.luaversion}/?/init.lua;' ..  package.path\nreturn require((...) .. '.init')\n" > $out/lib/lua/${lua.luaversion}/vicious.lua
++        '';
++
++        meta = with lib; {
++          description = "A modular widget library for the awesome window manager";
++          homepage = "https://vicious.rtfd.io";
++          license = licenses.gpl2Plus;
++          maintainers = with maintainers; [ makefu mic92 McSinyx ];
++          platforms = platforms.linux;
++        };
++      });
++
++    });
+ in
+-{
+-  # helper functions for dealing with LUA_PATH and LUA_CPATH
+-  lib = luaLib;
+-
+-  getLuaPath = drv: getPath drv luaLib.luaPathList;
+-  getLuaCPath = drv: getPath drv luaLib.luaCPathList;
+-
+-  inherit (callPackage ../development/interpreters/lua-5/hooks { inherit (args) lib;})
+-    luarocksMoveDataFolder luarocksCheckHook lua-setup-hook;
+-
+-  inherit lua callPackage;
+-  inherit buildLuaPackage buildLuarocksPackage buildLuaApplication;
+-  inherit (luaLib) luaOlder luaAtLeast isLua51 isLua52 isLua53 isLuaJIT
+-    requiredLuaModules toLuaModule hasLuaModule;
+-
+-  # wraps programs in $out/bin with valid LUA_PATH/LUA_CPATH
+-  wrapLua = callPackage ../development/interpreters/lua-5/wrap-lua.nix {
+-    inherit lua lib;
+-    inherit (pkgs.buildPackages) makeSetupHook makeWrapper;
+-  };
+-
+-  luarocks = callPackage ../development/tools/misc/luarocks/default.nix {
+-    inherit lua lib;
+-  };
+-
+-  # a fork of luarocks used to generate nix lua derivations from rockspecs
+-  luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
+-
+-  luxio = buildLuaPackage {
+-    pname = "luxio";
+-    version = "13";
+-
+-    src = fetchurl {
+-      url = "https://git.gitano.org.uk/luxio.git/snapshot/luxio-luxio-13.tar.bz2";
+-      sha256 = "1hvwslc25q7k82rxk461zr1a2041nxg7sn3sw3w0y5jxf0giz2pz";
+-    };
+-
+-    nativeBuildInputs = [ which pkg-config ];
+-
+-    postPatch = ''
+-      patchShebangs .
+-    '';
+-
+-    preBuild = ''
+-      makeFlagsArray=(
+-        INST_LIBDIR="$out/lib/lua/${lua.luaversion}"
+-        INST_LUADIR="$out/share/lua/${lua.luaversion}"
+-        LUA_BINDIR="$out/bin"
+-        INSTALL=install
+-        );
+-    '';
+-
+-    meta = with lib; {
+-      broken = stdenv.isDarwin;
+-      description = "Lightweight UNIX I/O and POSIX binding for Lua";
+-      homepage = "https://www.gitano.org.uk/luxio/";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ richardipsum ];
+-      platforms = platforms.unix;
+-    };
+-  };
+-
+-  nfd = callPackage ../development/lua-modules/nfd {
+-    inherit (lib) maintainers;
+-    inherit (pkgs.gnome) zenity;
+-  };
+-
+-  vicious = luaLib.toLuaModule( stdenv.mkDerivation rec {
+-    pname = "vicious";
+-    version = "2.5.1";
+-
+-    src = fetchFromGitHub {
+-      owner = "vicious-widgets";
+-      repo = "vicious";
+-      rev = "v${version}";
+-      sha256 = "sha256-geu/g/dFAVxtY1BuJYpZoVtFS/oL66NFnqiLAnJELtI=";
+-    };
+-
+-    buildInputs = [ lua ];
+-
+-    installPhase = ''
+-      mkdir -p $out/lib/lua/${lua.luaversion}/
+-      cp -r . $out/lib/lua/${lua.luaversion}/vicious/
+-      printf "package.path = '$out/lib/lua/${lua.luaversion}/?/init.lua;' ..  package.path\nreturn require((...) .. '.init')\n" > $out/lib/lua/${lua.luaversion}/vicious.lua
+-    '';
+-
+-    meta = with lib; {
+-      description = "A modular widget library for the awesome window manager";
+-      homepage    = "https://vicious.rtfd.io";
+-      license     = licenses.gpl2Plus;
+-      maintainers = with maintainers; [ makefu mic92 McSinyx ];
+-      platforms   = platforms.linux;
+-    };
+-  });
+-
+-});
+-in packages
++packages
