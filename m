@@ -1,15 +1,43 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Merge pull request #183957 from NixOS/backport-183951-to-release-22.05
-Date: Mon, 22 Aug 2022 14:49:20 +0000
-Message-ID: <187892.patch.e0607132c759@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] oauth2-proxy: 7.2.1 -> 7.3.0
+Date: Mon, 22 Aug 2022 14:49:21 +0000
+Message-ID: <187892.patch.dcf5d9fed9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/e0607132c759264adf95e89d02cba9fd694bfe2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/dcf5d9fed9b1ccf64e712dfed839550830606948
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e0607132c759264adf95e89d02cba9fd694bfe2b is a merge and has no patch of its own.]
+(cherry picked from commit 3bc35e7dafdbed8e7d4cdceaa0e953b544868c24)
+---
+ pkgs/servers/oauth2-proxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/oauth2-proxy/default.nix b/pkgs/servers/oauth2-proxy/default.nix
+index 7f9ce7d5b568..6e7672e39f7d 100644
+--- a/pkgs/servers/oauth2-proxy/default.nix
++++ b/pkgs/servers/oauth2-proxy/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+-  version = "7.2.1";
++  version = "7.3.0";
+ 
+   src = fetchFromGitHub {
+     repo = pname;
+     owner = "oauth2-proxy";
+-    sha256 = "sha256-8hYsyHq0iyWzY/HHE4JWBtlaRcSTyM6BdAPcByThme8=";
++    sha256 = "sha256-GeJRB57CR719Vo1SWk1HYmTR1WEqokMZsUqGO2r0j0Q=";
+     rev = "v${version}";
+   };
+ 
+-  vendorSha256 = "sha256-+5/j2lZJpyo67uRRSn4Fd8S2K0gfAGMe69OoEEdWijc=";
++  vendorSha256 = "sha256-sFb3hrjG/Msa29LVicaaAS7LYjDfBsq2DhUwyFQRrSs=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
+   ldflags = [ "-X main.VERSION=${version}" ];
