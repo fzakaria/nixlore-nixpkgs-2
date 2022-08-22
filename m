@@ -1,41 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] obsidian: 0.14.15 -> 0.15.9
-Date: Mon, 22 Aug 2022 14:49:45 +0000
-Message-ID: <187892.patch.a2d9eda6832f@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] seafile-server: 8.0.8 -> 9.0.6
+Date: Mon, 22 Aug 2022 14:49:46 +0000
+Message-ID: <187892.patch.f5aa239f22cf@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/a2d9eda6832f117ac82e22d44bbb4a0c699b4e77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/f5aa239f22cf75859661d86de1b8342ea948b502
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d49fe72888413ed73c9e2973c549ceba50821451)
+(cherry picked from commit bc9ec95b3609e6655c38ff09cfa340b671b1c634)
 ---
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/seafile-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 8e7acbe8223d..daa1441ffc53 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -12,7 +12,7 @@
- let
-   inherit (stdenv.hostPlatform) system;
-   pname = "obsidian";
--  version = "0.14.15";
-+  version = "0.15.9";
-   appname = "Obsidian";
-   meta = with lib; {
-     description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
-@@ -25,7 +25,7 @@ let
-   filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
-   src = fetchurl {
-     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
--    sha256 = if stdenv.isDarwin then "10c5255nbgqiigcwq6kmhzcgafq91k25wnxj3jxabzc0hs7pn4m5" else "sha256-bSLt4EnlCtxZeKIahr618qMuK9ogUhxn+NKO2GPkjOQ=";
-+    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-Qz1Ic5FtxXIk8J/2spNZaqpPIgx3yNyXiAQllbVrGjw=";
+diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
+index 526bc456acc5..af3e8c4ea8c2 100644
+--- a/pkgs/servers/seafile-server/default.nix
++++ b/pkgs/servers/seafile-server/default.nix
+@@ -10,13 +10,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "seafile-server";
+-  version = "8.0.8";
++  version = "9.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile-server";
+-    rev = "807867afb7a86f526a6584278914ce9f3f51d1da";
+-    sha256 = "1nq6dw4xzifbyhxn7yn5398q2sip1p1xwqz6xbis4nzgx4jldd4g";
++    rev = "881c270aa8d99ca6648e7aa1458fc283f38e6f31"; # using a fixed revision because upstream may re-tag releases :/
++    sha256 = "sha256-M1jIysirtl1KKyEvScOIshLvSa5vjxTdFEARgy8bLTc=";
    };
  
-   icon = fetchurl {
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
