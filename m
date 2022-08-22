@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] oauth2-proxy: 7.2.1 -> 7.3.0
-Date: Mon, 22 Aug 2022 14:49:21 +0000
-Message-ID: <187892.patch.dcf5d9fed9b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] ipfs: use passthru for repoVersion
+Date: Mon, 22 Aug 2022 14:49:22 +0000
+Message-ID: <187892.patch.bf089d447f75@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/dcf5d9fed9b1ccf64e712dfed839550830606948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/bf089d447f750622e1eea0de7764a0a8daad9e67
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bc35e7dafdbed8e7d4cdceaa0e953b544868c24)
----
- pkgs/servers/oauth2-proxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The `repoVersion` is only used outside the derivation and not for the build of IPFS itsef. This is exactly the use-case `passthru` was meant for.
+It allows updating the `repoVersion` without rebuilding IPFS. This may come in handy if someone forgets to update it and it needs to be updated later.
 
-diff --git a/pkgs/servers/oauth2-proxy/default.nix b/pkgs/servers/oauth2-proxy/default.nix
-index 7f9ce7d5b568..6e7672e39f7d 100644
---- a/pkgs/servers/oauth2-proxy/default.nix
-+++ b/pkgs/servers/oauth2-proxy/default.nix
-@@ -2,16 +2,16 @@
+(cherry picked from commit 7ff7f6664328a8ce9f4c5f68f21d63d48247516d)
+---
+ pkgs/applications/networking/ipfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index e501137fa838..50d30b0392d9 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
+@@ -5,7 +5,7 @@ buildGoModule rec {
+   version = "0.12.2"; # When updating, also check if the repo version changed and adjust repoVersion below
+   rev = "v${version}";
  
- buildGoModule rec {
-   pname = "oauth2-proxy";
--  version = "7.2.1";
-+  version = "7.3.0";
+-  repoVersion = "12"; # Also update ipfs-migrator when changing the repo version
++  passthru.repoVersion = "12"; # Also update ipfs-migrator when changing the repo version
  
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "oauth2-proxy";
--    sha256 = "sha256-8hYsyHq0iyWzY/HHE4JWBtlaRcSTyM6BdAPcByThme8=";
-+    sha256 = "sha256-GeJRB57CR719Vo1SWk1HYmTR1WEqokMZsUqGO2r0j0Q=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "sha256-+5/j2lZJpyo67uRRSn4Fd8S2K0gfAGMe69OoEEdWijc=";
-+  vendorSha256 = "sha256-sFb3hrjG/Msa29LVicaaAS7LYjDfBsq2DhUwyFQRrSs=";
- 
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   ldflags = [ "-X main.VERSION=${version}" ];
+   # go-ipfs makes changes to it's source tarball that don't match the git source.
+   src = fetchurl {
