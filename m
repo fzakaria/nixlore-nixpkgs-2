@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] `command-not-found` flake support
-Date: Mon, 22 Aug 2022 14:51:04 +0000
-Message-ID: <187892.c1222470828@nixpkgs.nixlore.dev>
-In-Reply-To: <187892@nixpkgs.nixlore.dev>
-References: <187892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubepug: 1.3.4 -> 1.4.0
+Date: Mon, 22 Aug 2022 14:51:20 +0000
+Message-ID: <187872.c1222471182@nixpkgs.nixlore.dev>
+In-Reply-To: <187872@nixpkgs.nixlore.dev>
+References: <187872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892#issuecomment-1222470828
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187872#issuecomment-1222471182
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a new PR to avoid even more notifications to everyone.
+Tested, LGTM
