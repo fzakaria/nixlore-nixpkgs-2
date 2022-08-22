@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] free42: 3.0.9 -> 3.0.13
-Date: Mon, 22 Aug 2022 14:49:33 +0000
-Message-ID: <187892.patch.fc813058f60a@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Merge pull request #184029 from NixOS/backport-184001-to-release-22.05
+Date: Mon, 22 Aug 2022 14:49:34 +0000
+Message-ID: <187892.patch.00168681946f@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/fc813058f60a71fc3303221060297d4577b5c0c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/00168681946f3fb7fc2089a65abca06bbe348bd3
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc8cefb0a8e467a5b2233220358b5d841b91b22c)
----
- pkgs/applications/misc/free42/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
-index e793618f9d2d..08af45be5d48 100644
---- a/pkgs/applications/misc/free42/default.nix
-+++ b/pkgs/applications/misc/free42/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "free42";
--  version = "3.0.9";
-+  version = "3.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "thomasokken";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ZSwqgHsfe9apyYZ1fkvDMnQxdNb9E8U1l9jvC9t693w=";
-+    hash = "sha256-0CFDkGUV9dihshYbjc0JL0axBcW499mt13xxdfO31vg=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 00168681946f3fb7fc2089a65abca06bbe348bd3 is a merge and has no patch of its own.]
