@@ -1,51 +1,49 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/rust: toTargetArch: strip off endianness
-Date: Mon, 22 Aug 2022 09:25:52 +0000
-Message-ID: <187841.patch.8682bd0a8179@nixpkgs.nixlore.dev>
-In-Reply-To: <187841@nixpkgs.nixlore.dev>
-References: <187841@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] perlPackages: Redo all metadata
+Date: Mon, 22 Aug 2022 09:37:49 +0000
+Message-ID: <187842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187841/commits/8682bd0a81797f64a825c8941272df2a6342bb5c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187842
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`toTargetArch` in `pkgs/build-support/rust/lib/default.nix` is used to
-set `CARGO_CFG_TARGET_ARCH`.  This environment variable is supposed to
-be the `<arch>` portion of an LLVM-style platform name:
+###### Description of changes
 
-```
-<arch><sub>-<kernel>-<libc><abi>
-```
+![image](https://user-images.githubusercontent.com/4971975/185889905-b7dc618f-2296-4869-be28-d3f26d220afb.png)
 
-Note that the pointer-width (the "64" in "x86_64" and "mips64") is
-part of `<arch>`, but the endianness (the `_be` in `aarch64_be`) is
-*not*.
+- Gives some packages a homepage, fetched from metacpan
+- Normalizes all descriptions
+- Uses https for the homepage where possible
+- Gives all packages a description
+- Gives all packages a license
+- Replaces depcreated/unclear licenses
+- Fixes meta indentation and ordering
 
-Unfortunately at the moment nixpkgs' parsed `cpuType` has no way to
-query for the three subparts (name, pointer-width, and
-subarch/endianness), nor any way to ask for just the first two parts.
+###### Things done
 
-For now, this commit simply fixes the problem in the two cases that
-matter: `mips64el` and `powerpc64le`, which I believe are the only two
-platforms supported by both rust and nixpkgs which have a
-"subarchitecture".
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/rust/lib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index 34aaa8c516a9..2be0c2567879 100644
---- a/pkgs/build-support/rust/lib/default.nix
-+++ b/pkgs/build-support/rust/lib/default.nix
-@@ -5,6 +5,8 @@ rec {
-   toTargetArch = platform:
-     /**/ if platform ? rustc.platform then platform.rustc.platform.arch
-     else if platform.isAarch32 then "arm"
-+    else if platform.isMips64  then "mips64"     # never add "el" suffix
-+    else if platform.isPower64 then "powerpc64"  # never add "le" suffix
-     else platform.parsed.cpu.name;
- 
-   # https://doc.rust-lang.org/reference/conditional-compilation.html#target_os
+GitHub: https://github.com/NixOS/nixpkgs/pull/187842
+base-commit: 4cd8b7633a30cf4db616beede18844278d021a65
