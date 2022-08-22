@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.39 -> 8.2.41
-Date: Mon, 22 Aug 2022 14:51:45 +0000
-Message-ID: <184228.merged.1661179905@nixpkgs.nixlore.dev>
-In-Reply-To: <184228@nixpkgs.nixlore.dev>
-References: <184228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.bamboo: 0.7.7 -> 0.7.8
+Date: Mon, 22 Aug 2022 14:52:36 +0000
+Message-ID: <184235.c1222472711@nixpkgs.nixlore.dev>
+In-Reply-To: <184235@nixpkgs.nixlore.dev>
+References: <184235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184235#issuecomment-1222472711
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85882b23a09bd75f8bd1e9b47954648b99cfa22.
+Result of `nixpkgs-review pr 184235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ibus-engines.bamboo
