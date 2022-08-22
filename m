@@ -1,27 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Various Python package fixes after the migration to unittestCheckHook
-Date: Mon, 22 Aug 2022 13:23:57 +0000
-Message-ID: <187778.rc951436313@nixpkgs.nixlore.dev>
-In-Reply-To: <187778.rc951398886@nixpkgs.nixlore.dev>
-References: <187778@nixpkgs.nixlore.dev> <187778.rc951398886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.0180 -> 9.0.0244
+Date: Mon, 22 Aug 2022 13:28:26 +0000
+Message-ID: <187868.r1080494027@nixpkgs.nixlore.dev>
+In-Reply-To: <187868@nixpkgs.nixlore.dev>
+References: <187868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187778#discussion_r951436313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187868#pullrequestreview-1080494027
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cymem/default.nix b/pkgs/development/python-modules/cymem/default.nix
-> @@ -2,32 +2,30 @@
-> [...]
->      cython
->    ];
-> 
-> -  prePatch = ''
-> -    substituteInPlace setup.py \
-> -      --replace "wheel>=0.32.0,<0.33.0" "wheel>=0.31.0"
-> -  '';
-> +  # ModuleNotFoundError: No module named 'cymem.cymem'
+Approved.
 
-I'm not sure if we can afford to assume `/build`.  At least without sandboxing it won't work, I think.
+Code looks good
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
