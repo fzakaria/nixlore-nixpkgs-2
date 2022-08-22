@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jira: 3.3.0 -> 3.4.0
-Date: Mon, 22 Aug 2022 04:39:22 +0000
-Message-ID: <187802.r1079855216@nixpkgs.nixlore.dev>
-In-Reply-To: <187802@nixpkgs.nixlore.dev>
-References: <187802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.8.10 -> 2022.8.11
+Date: Mon, 22 Aug 2022 04:39:38 +0000
+Message-ID: <187798.r1079855327@nixpkgs.nixlore.dev>
+In-Reply-To: <187798@nixpkgs.nixlore.dev>
+References: <187798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187802#pullrequestreview-1079855216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187798#pullrequestreview-1079855327
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 187802 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+Result of nixpkgs-review pr 187798 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- jira-cli    4 packages built:
-
-- python310Packages.bugwarrior
-- python310Packages.jira
-- python39Packages.bugwarrior
-- python39Packages.jira
+- python310Packages.hahomematic
+- python39Packages.hahomematic
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
