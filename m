@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm-slick-greeter breaks my nixosConfiguration
-Date: Mon, 22 Aug 2022 11:34:44 +0000
-Message-ID: <187561.closed.1661168084@nixpkgs.nixlore.dev>
-In-Reply-To: <187561@nixpkgs.nixlore.dev>
-References: <187561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/proxmox-image: qemu 6.2.0 -> 7.0.0 and fix failing build
+Date: Mon, 22 Aug 2022 11:35:08 +0000
+Message-ID: <187693.c1222230038@nixpkgs.nixlore.dev>
+In-Reply-To: <187693@nixpkgs.nixlore.dev>
+References: <187693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187561
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187693#issuecomment-1222230038
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+sorry, bad rebase
