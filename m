@@ -1,21 +1,22 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: enable AMD touchpads with kernel 5.18.18+
-Date: Mon, 22 Aug 2022 16:56:45 +0000
-Message-ID: <185890.c1222637498@nixpkgs.nixlore.dev>
-In-Reply-To: <185890@nixpkgs.nixlore.dev>
-References: <185890@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.osmnx:_1.2.0_=E2=86=92_1.2.2?=
+Date: Mon, 22 Aug 2022 21:14:41 +0000
+Message-ID: <185667.c1223063226@nixpkgs.nixlore.dev>
+In-Reply-To: <185667@nixpkgs.nixlore.dev>
+References: <185667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185890#issuecomment-1222637498
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185667#issuecomment-1223063226
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also experiencing this on 5.18.18.
+Result of `nixpkgs-review pr 185667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-AMD laptop touchpad stopped working on update, and:
-`CONFIG_PINCTRL=y`
-`#CONFIG_PINCTRL_AMD is not set`
+  4 packages built:
 
-Setting the config option fixes the touchpad, and it doesn't happen on Linux 5.18.16.
+- python310Packages.folium
+- python310Packages.osmnx
+- python39Packages.folium
+- python39Packages.osmnx
