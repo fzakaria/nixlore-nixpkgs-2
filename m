@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knot-dns: 3.1.9 -> 3.2.0
-Date: Mon, 22 Aug 2022 07:42:03 +0000
-Message-ID: <187832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knot-dns: 3.1.9 -> 3.2.0
+Date: Mon, 22 Aug 2022 07:42:04 +0000
+Message-ID: <187832.patch.4d9bdff82587@nixpkgs.nixlore.dev>
+In-Reply-To: <187832@nixpkgs.nixlore.dev>
+References: <187832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187832/commits/4d9bdff8258755c98e9187f02c4bdffc31a0e3f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,25 @@ Content-Transfer-Encoding: 8bit
 This version brings various XDP-related features and improvements
 (namely QUIC and TCP) and many more:
 https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187832
-base-commit: 8076608205f68d99ccaa5a2f9d3956fdb60607c7
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 23fefe80e764..eeb3e51188b9 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.1.9";
++  version = "3.2.0";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "sha256-s8pPHUROlf8n0gltPMWkfBDB1poeSIWuipcngfYnnYI=";
++    sha256 = "426d120994daf93af348aa6c48428e583dd286656415de4daf7a59106fd98631";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
