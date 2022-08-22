@@ -1,15 +1,27 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Merge pull request #183872 from NixOS/backport-183739-to-release-22.05
-Date: Mon, 22 Aug 2022 14:49:25 +0000
-Message-ID: <187892.patch.e65fe777d952@nixpkgs.nixlore.dev>
-In-Reply-To: <187892@nixpkgs.nixlore.dev>
-References: <187892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: add support for Auth RPC CLI flags
+Date: Mon, 22 Aug 2022 14:49:26 +0000
+Message-ID: <187876.rc951536946@nixpkgs.nixlore.dev>
+In-Reply-To: <187876.rc951472791@nixpkgs.nixlore.dev>
+References: <187876@nixpkgs.nixlore.dev> <187876.rc951472791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/e65fe777d9528c2a0698df2630b584e37323887f
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187876#discussion_r951536946
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e65fe777d9528c2a0698df2630b584e37323887f is a merge and has no patch of its own.]
+> diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+> @@ -61,6 +61,35 @@ let
+> [...]
+> +        vhosts = mkOption {
+> +          type = types.nullOr (types.listOf types.str);
+> +          default = ["localhost"];
+> +          description = lib.mdDoc "List of virtual hostnames from which to accept requests.";
+> +          example = ["localhost" "geth.example.org"];
+> +        };
+> +
+> +        jwtsecret = mkOption {
+
+Sure.
