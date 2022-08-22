@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.8.10 -> 2022.8.11
-Date: Mon, 22 Aug 2022 04:39:38 +0000
-Message-ID: <187798.r1079855327@nixpkgs.nixlore.dev>
-In-Reply-To: <187798@nixpkgs.nixlore.dev>
-References: <187798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.holidays: 0.14.2 -> 0.15
+Date: Mon, 22 Aug 2022 04:39:46 +0000
+Message-ID: <187799.r1079855394@nixpkgs.nixlore.dev>
+In-Reply-To: <187799@nixpkgs.nixlore.dev>
+References: <187799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187798#pullrequestreview-1079855327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187799#pullrequestreview-1079855394
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 187798 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 187799 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+- home-assistant-component-tests.pvpc_hourly_pricing
+- home-assistant-component-tests.workday
+- python310Packages.aiopvpc
+- python310Packages.holidays
+- python39Packages.aiopvpc
+- python39Packages.holidays
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
