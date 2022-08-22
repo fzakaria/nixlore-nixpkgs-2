@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 21.10.6 -> 22.04.5
-Date: Mon, 22 Aug 2022 12:32:36 +0000
-Message-ID: <183569.merged.1661171556@nixpkgs.nixlore.dev>
-In-Reply-To: <183569@nixpkgs.nixlore.dev>
-References: <183569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmrpflash: 0.9.16 -> 0.9.18.2
+Date: Mon, 22 Aug 2022 12:34:36 +0000
+Message-ID: <183574.c1222296859@nixpkgs.nixlore.dev>
+In-Reply-To: <183574@nixpkgs.nixlore.dev>
+References: <183574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183574#issuecomment-1222296859
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd4a9ee8a6bc2ecb42e7f15e1044b28280f49642.
+Result of `nixpkgs-review pr 183574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nmrpflash
