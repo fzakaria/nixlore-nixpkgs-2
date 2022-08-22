@@ -1,19 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [22.05] python3Packages.nbconvert: use mistune 2.x
-Date: Mon, 22 Aug 2022 10:24:55 +0000
-Message-ID: <187839.r1080227560@nixpkgs.nixlore.dev>
-In-Reply-To: <187839@nixpkgs.nixlore.dev>
-References: <187839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlfluff: 1.2.1 -> 1.3.0
+Date: Mon, 22 Aug 2022 10:25:32 +0000
+Message-ID: <187844.c1222158054@nixpkgs.nixlore.dev>
+In-Reply-To: <187844@nixpkgs.nixlore.dev>
+References: <187844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187839#pullrequestreview-1080227560
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187844#issuecomment-1222158054
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 187844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This will result in different versions of mistune used within the python packages set. That's not acceptable.
+  2 packages marked as broken and skipped:
 
-https://github.com/NixOS/nixpkgs/pull/187550#issuecomment-1221254569
+- python310Packages.diff_cover
+- python39Packages.diff_cover
+
+  3 packages built:
+
+- python310Packages.diff-cover
+- python39Packages.diff-cover
+- sqlfluff
