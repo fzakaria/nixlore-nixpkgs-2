@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbctl: init at 0.9
-Date: Mon, 22 Aug 2022 10:46:48 +0000
-Message-ID: <187771.rc951287815@nixpkgs.nixlore.dev>
-In-Reply-To: <187771.patch.578ce5fd0b50@nixpkgs.nixlore.dev>
-References: <187771@nixpkgs.nixlore.dev> <187771.patch.578ce5fd0b50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: add support for components
+Date: Mon, 22 Aug 2022 10:49:20 +0000
+Message-ID: <187793.r1080256133@nixpkgs.nixlore.dev>
+In-Reply-To: <187793@nixpkgs.nixlore.dev>
+References: <187793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187771#discussion_r951287815
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187793#pullrequestreview-1080256133
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sbctl/default.nix b/pkgs/tools/security/sbctl/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  postBuild = ''
-> +    make docs/sbctl.8
-> +  '';
-> +
-> +  postInstall = ''
-> +    # Install manpages
-> +    installManPage docs/sbctl.8
+Approved.
 
-We don't really need those comments in postInstall because they just repeat the command run.
+LGTM
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
