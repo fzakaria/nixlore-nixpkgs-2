@@ -1,40 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cinnamon.mint-themes: 2.0.4 -> 2.0.5
-Date: Mon, 22 Aug 2022 11:54:07 +0000
-Message-ID: <187856.patch.201a4065a6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] cinnamon.muffin: 5.4.5 -> 5.4.6
+Date: Mon, 22 Aug 2022 11:54:08 +0000
+Message-ID: <187856.patch.605c59d38da8@nixpkgs.nixlore.dev>
 In-Reply-To: <187856@nixpkgs.nixlore.dev>
 References: <187856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187856/commits/201a4065a6a0693e40679ec35db5107847c006bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187856/commits/605c59d38da8e994cb398f4cf96aa592c6dd859a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/mint-themes/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-themes/default.nix b/pkgs/desktops/cinnamon/mint-themes/default.nix
-index bfb2d74e8ea9..809ffac849b8 100644
---- a/pkgs/desktops/cinnamon/mint-themes/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-themes/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index bf385a8186d8..c4f4b5ce0d51 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -35,7 +35,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "mint-themes";
--  version = "2.0.4";
-+  version = "2.0.5";
+   pname = "muffin";
+-  version = "5.4.5";
++  version = "5.4.6";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "dev" "man" ];
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
      repo = pname;
-     # they don't exactly do tags, it's just a named commit
--    rev = "73d6cfea807ea84a645f43424c60916cb6214693";
--    hash = "sha256-WyEabE3K7xuBzXuLqJO0N4nxrc67bKT5YD9yn/bELl0=";
-+    rev = "3a202e401abca98623cd1dbc412221682081244c";
-+    hash = "sha256-OgyLNc6gwMn7dG5/T67Toiqsij1rJYV6k6Un2cgr2oQ=";
+     rev = version;
+-    hash = "sha256-gtki0MTIMI1JggtVn0dAhkq364hkTuH7Zf7CF32Lc8E=";
++    hash = "sha256-xTpL+o7gFvu8VNbCb8c0Y0Z8ncqb9y2qTiXP3rHAz+M=";
    };
  
    nativeBuildInputs = [
