@@ -1,41 +1,41 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] signal-desktop: 5.50.0 -> 5.52.0
-Date: Mon, 22 Aug 2022 14:48:47 +0000
-Message-ID: <187892.patch.8b37a0da388f@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nextcloud-client: 3.5.2 -> 3.5.3
+Date: Mon, 22 Aug 2022 14:48:48 +0000
+Message-ID: <187892.patch.86b53cbfaebb@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/8b37a0da388f50b0b1100727f6bccfeeda238da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/86b53cbfaebb16f5a48424810efe6ed32fbb5069
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e91ae12d88f4820778defcf7fa94ac2b1dd81b12)
+(cherry picked from commit acd0c51b1cc6c2fa68037dec815c6f6a436ff779)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 2c3f2c1532ce..666beca160d1 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 94519ad761e4..090c17718eea 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -26,7 +26,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.50.0"; # Please backport all updates to the stable channel.
-+  version = "5.52.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "3.5.2";
++  version = "3.5.3";
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-3/a0+FTRSI7MdI/4mAhKl/KEBoEM1rqTUUWTpNFJTSA=";
-+    sha256 = "sha256-KFldVpKICRX2n/ccvqxpt1Dz6QwH2g+wqXRHAXI/iyY=";
+   outputs = [ "out" "dev" ];
+ 
+@@ -34,7 +34,7 @@ mkDerivation rec {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "sha256-lNsAdYErd3m1bNhvSDVJ5Rfqt8lutNJ1+2DCmntL6pM=";
++    sha256 = "sha256-J6ukQ29DpCgmX9MF+evWXAy3usl0xB/xv4inBPS8nQI=";
    };
  
-   nativeBuildInputs = [
+   patches = [
