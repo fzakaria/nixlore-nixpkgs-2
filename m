@@ -1,24 +1,15 @@
-From: "netthier" <netthier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kluctl
-Date: Mon, 22 Aug 2022 14:32:24 +0000
-Message-ID: <187888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.0180 -> 9.0.0244
+Date: Mon, 22 Aug 2022 14:33:37 +0000
+Message-ID: <187868.c1222448170@nixpkgs.nixlore.dev>
+In-Reply-To: <187868@nixpkgs.nixlore.dev>
+References: <187868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187888
-X-GitHub-Login: netthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187868#issuecomment-1222448170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Kluctl is a tool to declare and manage Kubernetes deployments (comparable to Helm, but a lot lighter).
-
-**Metadata**
-
-* homepage URL: https://kluctl.io/
-* source URL: https://github.com/kluctl/kluctl
-* license: Apache-2.0
-* platforms: Linux, Darwin, Windows (arm64+amd64 except for Windows which is only amd64)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/187888
+The rebuild count is mostly inflated by vimPlugins.* which are very fast to build. How about we send this directly to master?
