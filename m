@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: ghc941 -> ghc942
-Date: Mon, 22 Aug 2022 20:27:22 +0000
-Message-ID: <187912.merged.1661200042@nixpkgs.nixlore.dev>
-In-Reply-To: <187912@nixpkgs.nixlore.dev>
-References: <187912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.26 -> 1.5.27
+Date: Mon, 22 Aug 2022 20:29:41 +0000
+Message-ID: <187913.c1222955610@nixpkgs.nixlore.dev>
+In-Reply-To: <187913@nixpkgs.nixlore.dev>
+References: <187913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187912
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187913#issuecomment-1222955610
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 970a97f97368dea975713e8979d0c472d9d17e15.
+Seems like the `ibus-compose-locales` test is failing, but it's [already](https://hydra.nixos.org/build/188126867/log) failing on 1.5.26.
