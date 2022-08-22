@@ -1,66 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstemmer: unstable-2017-03-02 -> 2.2.0
-Date: Mon, 22 Aug 2022 01:20:46 +0000
-Message-ID: <187815.patch.0a32d87be64f@nixpkgs.nixlore.dev>
-In-Reply-To: <187815@nixpkgs.nixlore.dev>
-References: <187815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rubber: 1.5.1 -> 1.6.0
+Date: Mon, 22 Aug 2022 01:23:51 +0000
+Message-ID: <187738.merged.1661131431@nixpkgs.nixlore.dev>
+In-Reply-To: <187738@nixpkgs.nixlore.dev>
+References: <187738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187815/commits/0a32d87be64f16f14108ca81f481683691698912
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187738
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libstemmer/default.nix          | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/libraries/libstemmer/default.nix b/pkgs/development/libraries/libstemmer/default.nix
-index 835d13d51b4f..b0beafbcee26 100644
---- a/pkgs/development/libraries/libstemmer/default.nix
-+++ b/pkgs/development/libraries/libstemmer/default.nix
-@@ -1,21 +1,34 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib, stdenv, fetchFromGitHub, perl }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "libstemmer";
--  version = "unstable-2017-03-02";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
--    owner = "zvelo";
--    repo = "libstemmer";
--    rev = "78c149a3a6f262a35c7f7351d3f77b725fc646cf";
--    sha256 = "06md6n6h1f2zvnjrpfrq7ng46l1x12c14cacbrzmh5n0j98crpq7";
-+    owner = "snowballstem";
-+    repo = "snowball";
-+    rev = "v${version}";
-+    sha256 = "sha256-qXrypwv/I+5npvGHGsHveijoui0ZnoGYhskCfLkewVE=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ perl ];
-+
-+  prePatch = ''
-+    patchShebangs .
-+  '';
-+
-+  makeTarget = "libstemmer.a";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dt $out/lib libstemmer.a
-+    install -Dt $out/include include/libstemmer.h
-+    runHook postInstall
-+  '';
- 
-   meta = with lib; {
-     description = "Snowball Stemming Algorithms";
--    homepage = "http://snowball.tartarus.org/";
-+    homepage = "https://snowballstem.org/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fpletz ];
-     platforms = platforms.all;
+Merged into master as 7a501e1f874826db855d4562bfec0550816a0cc2.
