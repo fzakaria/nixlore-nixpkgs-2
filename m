@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-basicauth: init at 0.2.0
-Date: Mon, 22 Aug 2022 11:54:55 +0000
-Message-ID: <185090.merged.1661169295@nixpkgs.nixlore.dev>
-In-Reply-To: <185090@nixpkgs.nixlore.dev>
-References: <185090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: init at 0.4.13
+Date: Mon, 22 Aug 2022 19:37:55 +0000
+Message-ID: <185183.r1081044397@nixpkgs.nixlore.dev>
+In-Reply-To: <185183@nixpkgs.nixlore.dev>
+References: <185183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185090
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185183#pullrequestreview-1081044397
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484c2078cd8803e2fb193d860b655f5fa15bae83.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
