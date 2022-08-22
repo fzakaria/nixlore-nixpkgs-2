@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 1.1.0 -> 1.1.1
-Date: Mon, 22 Aug 2022 13:20:38 +0000
-Message-ID: <187874.patch.701380ae2df3@nixpkgs.nixlore.dev>
-In-Reply-To: <187874@nixpkgs.nixlore.dev>
-References: <187874@nixpkgs.nixlore.dev>
+Subject: collision when creating an env with liblapack and openblas
+Date: Mon, 22 Aug 2022 13:23:21 +0000
+Message-ID: <187875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187874/commits/701380ae2df363387e6e6acc114b71f12cbcef02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187875
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/lefthook/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-index 18668b532a89..0359ed7ac609 100644
---- a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lefthook";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "evilmartians";
-     repo = "lefthook";
--    sha256 = "sha256-SIXenrdIprAFOvz68Kn9qwmxLtDNkMUHxkXYFIyKo0Y=";
-+    sha256 = "sha256-Ic2AsPFdRk3XdTVGbPBByxcHRAGGQfYoQm9GlgmSvA4=";
-   };
- 
-   vendorSha256 = "sha256-NTZz0EDIjGdh8dD9jxbNVdWb7NFJsdtnMp7H6Ni0EbQ=";
+I am trying to create a docker image with both openblas and liblapack but they collide.
+Shouldn't openblas refer to liblapack libraries directly ? I dont know these 2 libraries much so looking for the maintainer's feedback.
+
+I've dropped this file "test.nix" in my nixpkgs checkout (a fork of unstable a7855f2235a1876f97473a76151fec2afa02b287)
+```
+with import ./. {};
+
+buildEnv {
+  name = "test";
+  paths = [
+    openblas
+    liblapack
+  ];
+}
+```
+then build it
+```
+$ nix-build test.nix   
+this derivation will be built:
+  /nix/store/v91bpfdirz41pk5iawn97m4vss0ksjf2-test.drv
+this path will be fetched (2.61 MiB download, 11.49 MiB unpacked):
+  /nix/store/dpb9w4hjaqnnladvfmpxbxdr17szxpz9-liblapack-3.10.1
+copying path '/nix/store/dpb9w4hjaqnnladvfmpxbxdr17szxpz9-liblapack-3.10.1' from 'https://cache.nixos.org'...
+building '/nix/store/v91bpfdirz41pk5iawn97m4vss0ksjf2-test.drv'...
+error: collision between `/nix/store/dpb9w4hjaqnnladvfmpxbxdr17szxpz9-liblapack-3.10.1/lib/liblapack.so.3' and `/nix/store/x1k3di4axjkq4jiy32k16s57867254rq-openblas-0.3.20/lib/liblapack.so.3'
+note: keeping build directory '/tmp/nix-build-test.drv-0'
+error: builder for '/nix/store/v91bpfdirz41pk5iawn97m4vss0ksjf2-test.drv' failed with exit code 25;
+       last 1 log lines:
+       > error: collision between `/nix/store/dpb9w4hjaqnnladvfmpxbxdr17szxpz9-liblapack-3.10.1/lib/liblapack.so.3' and `/nix/store/x1k3di4axjkq4jiy32k16s57867254rq-openblas-0.3.20/lib/liblapack.so.3'
+       For full logs, run 'nix log /nix/store/v91bpfdirz41pk5iawn97m4vss0ksjf2-test.drv'.
+```
+### Notify maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187875
