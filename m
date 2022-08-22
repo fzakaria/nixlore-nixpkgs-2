@@ -1,40 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlfluff: 1.2.1 -> 1.3.0
-Date: Mon, 22 Aug 2022 09:47:37 +0000
-Message-ID: <187844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.diff-cover: update check section
+Date: Mon, 22 Aug 2022 09:47:38 +0000
+Message-ID: <187844.patch.ba6cf1cc5dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <187844@nixpkgs.nixlore.dev>
+References: <187844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187844/commits/ba6cf1cc5dfc0e76ea95a2e46fd4a62e8ee9dc28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/sqlfluff/sqlfluff/releases/tag/1.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187844
-base-commit: f090e17f3bf257939c1e1158b9429c5b3929b2b6
+ .../python-modules/diff-cover/default.nix        | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
+index 2b50dc97fb1e..2b3cab9952b0 100644
+--- a/pkgs/development/python-modules/diff-cover/default.nix
++++ b/pkgs/development/python-modules/diff-cover/default.nix
+@@ -50,20 +50,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Tests check for flake8
+     "file_does_not_exist"
+-    # AssertionError: assert '.c { color:...
+-    "test_style_defs"
+-    # uses pytest.approx in a boolean context, which is unsupported since pytest7
+-    "test_percent_covered"
+-    # assert '<!DOCTYPE ht...ody>\n</html>' == '<!DOCTYPE ht...ody>\n</html>'
+-    "test_html_with_external_css"
+-    # assert '<table class...</tr></table>' == '<div class=".../table></div>'
+-    "test_format"
+-    "test_format_with_invalid_violation_lines"
+-    "test_no_filename_ext"
+-    "test_unicode"
+-    "test_load_snippets_html"
+-    "test_load_utf8_snippets"
+-    "test_load_declared_arabic"
++    # Comparing console output doesn't work reliable
++    "console"
+   ];
+ 
+   pythonImportsCheck = [
