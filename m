@@ -1,33 +1,20 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writeShellApplication: don't prefix empty PATH
-Date: Mon, 22 Aug 2022 18:54:31 +0000
-Message-ID: <187910.patch.64f2f0afc938@nixpkgs.nixlore.dev>
-In-Reply-To: <187910@nixpkgs.nixlore.dev>
-References: <187910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] wiki-js: 2.5.285 -> 2.5.286
+Date: Mon, 22 Aug 2022 18:55:15 +0000
+Message-ID: <187911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187910/commits/64f2f0afc9380d62ffb6b460df979b277495bb09
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187911
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-22.05`, triggered by a label in #187500.
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index c889b3865f65..e73cb9c5decb 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -286,8 +286,10 @@ rec {
-         set -o errexit
-         set -o nounset
-         set -o pipefail
-+      '' + lib.optionalString (runtimeInputs != [ ]) ''
- 
-         export PATH="${lib.makeBinPath runtimeInputs}:$PATH"
-+      '' + ''
- 
-         ${text}
-       '';
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187911
+base-commit: 52527082ea267fe486f0648582d57c85486b2031
