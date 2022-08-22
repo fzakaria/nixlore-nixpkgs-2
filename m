@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [22.05] Miscellaneous security patches/backports
-Date: Mon, 22 Aug 2022 19:40:51 +0000
-Message-ID: <187893.c1222839119@nixpkgs.nixlore.dev>
-In-Reply-To: <187893@nixpkgs.nixlore.dev>
-References: <187893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tessen: init at unstable-2022-08-04
+Date: Mon, 22 Aug 2022 19:45:06 +0000
+Message-ID: <187900.c1222848402@nixpkgs.nixlore.dev>
+In-Reply-To: <187900@nixpkgs.nixlore.dev>
+References: <187900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893#issuecomment-1222839119
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187900#issuecomment-1222848402
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~libtiff patch hasn't made it to unstable yet, looks like jumped past me on the nvd rss feed.~
-
-False alarm. Fix is included in 4.4.0, just a late CVE publication.
+@fufexan rofi-pass, which is similar to this project except it's for Xorg, is also in this directory; though under the `pass` directory. Do you know of a better place for this?
