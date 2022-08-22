@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgpool: remove broken libmemcached, update download URL
-Date: Mon, 22 Aug 2022 12:15:37 +0000
-Message-ID: <187860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgpool: remove broken libmemcached, update download URL
+Date: Mon, 22 Aug 2022 12:15:38 +0000
+Message-ID: <187860.patch.ba0632d2480d@nixpkgs.nixlore.dev>
+In-Reply-To: <187860@nixpkgs.nixlore.dev>
+References: <187860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187860/commits/ba0632d2480d83245afbc258d0d7a484730567e9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,74 @@ Content-Transfer-Encoding: 8bit
 libmemcache support is broken since 2015
 
 https://github.com/NixOS/nixpkgs/commit/9308b8e1216186053e1a5a94ee1b462f39de4a6b
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187860
-base-commit: 58088cb7978176f3cff387ebb4e3bc2716e7ce4d
+ pkgs/servers/sql/pgpool/default.nix | 22 ++++++++++++++++------
+ pkgs/top-level/all-packages.nix     |  5 +----
+ 2 files changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/sql/pgpool/default.nix b/pkgs/servers/sql/pgpool/default.nix
+index 16502571375a..436217f2e63e 100644
+--- a/pkgs/servers/sql/pgpool/default.nix
++++ b/pkgs/servers/sql/pgpool/default.nix
+@@ -1,23 +1,32 @@
+-{ lib, stdenv, fetchurl, postgresql, openssl, pam ? null, libmemcached ? null }:
++{ lib
++, stdenv
++, fetchurl
++, postgresql
++, openssl
++, withPam ? stdenv.isLinux
++, pam
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pgpool-II";
+   version = "4.3.3";
+ 
+   src = fetchurl {
+-    name = "${pname}-${version}.tar.gz";
+-    url = "http://www.pgpool.net/download.php?f=${pname}-${version}.tar.gz";
++    url = "https://www.pgpool.net/mediawiki/download.php?f=pgpool-II-${version}.tar.gz";
++    name = "pgpool-II-${version}.tar.gz";
+     sha256 = "sha256-bHNDS67lgThqlVX+WWKL9GeCD31b2+M0F2g5mgOCyXk=";
+   };
+ 
+-  buildInputs = [ postgresql openssl pam libmemcached ];
++  buildInputs = [
++    postgresql
++    openssl
++  ] ++ lib.optional withPam pam;
+ 
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-openssl"
+-  ] ++ lib.optional (pam != null) "--with-pam"
+-    ++ lib.optional (libmemcached != null) "--with-memcached=${libmemcached}";
++  ] ++ lib.optional withPam "--with-pam";
+ 
+   installFlags = [
+     "sysconfdir=\${out}/etc"
+@@ -30,5 +39,6 @@ stdenv.mkDerivation rec {
+     description = "A middleware that works between postgresql servers and postgresql clients";
+     license = licenses.free;
+     platforms = platforms.unix;
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99ca3ec35085..c6ce626d14ca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23160,10 +23160,7 @@ with pkgs;
+ 
+   pgbouncer = callPackage ../servers/sql/pgbouncer { };
+ 
+-  pgpool = callPackage ../servers/sql/pgpool {
+-    pam = if stdenv.isLinux then pam else null;
+-    libmemcached = null; # Detection is broken upstream
+-  };
++  pgpool = callPackage ../servers/sql/pgpool { };
+ 
+   tang = callPackage ../servers/tang {
+     asciidoc = asciidoc-full;
