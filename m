@@ -1,53 +1,58 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] wasmtime: 0.38.0 -> 0.39.1
-Date: Mon, 22 Aug 2022 16:40:03 +0000
-Message-ID: <187902.patch.7bfb89a4902d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] wasmtime: disable tests on x86_64-darwin
+Date: Mon, 22 Aug 2022 16:40:04 +0000
+Message-ID: <187902.patch.fbbd4e310b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <187902@nixpkgs.nixlore.dev>
 References: <187902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187902/commits/7bfb89a4902d4a0dffd378b126d2cd145c4297d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187902/commits/fbbd4e310b1df84597e3ddb1a8759244b142bc2d
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bytecodealliance/wasmtime/blob/v0.39.1/RELEASES.md
+Remove tests on x86_64-darwin to avoid specific false errors due to
+the way Hydra runners are set up for this architecture.
 
-Fixes CVE-2022-31146 and CVE-2022-31169.
+On this platform, on Hydra runners we see: `SIMD support requires
+SSE3, SSSE3, SSE4.1, and SSE4.2 on x86_64.` present in all failing
+tests.
 
-(cherry picked from commit 03119abf6b7de3bb5c36efdeaa18c0fc296dbc87)
+Thus, do not run tests on this platform to avoid false reports of this
+derivation being broken, because Hydra runners are set up in a way
+that this CPU features are not available.
+
+An example of automation marking this derivation as broken because the
+Hydra runs were reporting failures: 03bc5717445bbccda21d10eeecb6ded4c12d08fe.
+
+(cherry picked from commit 9c59fd919f7eb9ee1756d4773fc5bc4d36c03064)
 ---
- pkgs/development/interpreters/wasmtime/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/wasmtime/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 508dc2be60b9..9851da2a3cef 100644
+index 9851da2a3cef..db113b2a4816 100644
 --- a/pkgs/development/interpreters/wasmtime/default.nix
 +++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,21 +2,22 @@
+@@ -1,4 +1,4 @@
+-{ rustPlatform, fetchFromGitHub, lib }:
++{ rustPlatform, fetchFromGitHub, lib, stdenv }:
  
  rustPlatform.buildRustPackage rec {
    pname = "wasmtime";
--  version = "0.38.0";
-+  version = "0.39.1";
+@@ -14,7 +14,13 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-q+6w22MbI3HRpmkybZXXWbkK7jbd6lyxodC3EpSovRI=";
-+    sha256 = "sha256-cU03wm1+V++mV7j7VyMtjAYrPldzTysNzpJ8m0q4Rx8=";
-     fetchSubmodules = true;
-   };
+   cargoSha256 = "sha256-DnThste0SbBdpGAUYhmwbdQFNEB3LozyDf0X8r2A90Q=";
  
--  cargoSha256 = "sha256-uuhGb0/RDz1/3O8WYiyGIUQFh0WZWJgujqtvH+hgbdA=";
-+  cargoSha256 = "sha256-DnThste0SbBdpGAUYhmwbdQFNEB3LozyDf0X8r2A90Q=";
- 
-   doCheck = true;
+-  doCheck = true;
++  # We disable tests on x86_64-darwin because Hydra runners do not
++  # support SSE3, SSSE3, SSE4.1 and SSE4.2 at this time. This is
++  # required by wasmtime. Given this is very specific to Hydra
++  # runners, just disable tests on this platform, so we don't get
++  # false positives of this package being broken due to failed runs on
++  # Hydra (e.g. https://hydra.nixos.org/build/187667794/)
++  doCheck = (stdenv.system != "x86_64-darwin");
    checkFlags = [
      "--skip=cli_tests::run_cwasm"
-+    "--skip=commands::compile::test::test_unsupported_flags_compile"
-     "--skip=commands::compile::test::test_aarch64_flags_compile"
-     "--skip=commands::compile::test::test_successful_compile"
-     "--skip=commands::compile::test::test_x64_flags_compile"
+     "--skip=commands::compile::test::test_unsupported_flags_compile"
