@@ -1,39 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] tutanota-desktop: 3.95.4 -> 3.98.15
-Date: Mon, 22 Aug 2022 14:48:41 +0000
-Message-ID: <187892.patch.740841137767@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge pull request #183704 from NixOS/backport-183075-to-release-22.05
+Date: Mon, 22 Aug 2022 14:48:42 +0000
+Message-ID: <187892.patch.b3dc49bbceb7@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/740841137767041abd8d0eadba9770a65f8abb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/b3dc49bbceb72d74ab587f9c9d22abece5d2e6f2
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-3.98.15
-(cherry picked from commit 28cc677b26155960acc85c1a5240f36e4f8ce1f5)
----
- .../networking/mailreaders/tutanota-desktop/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-index 92a8563633c2..3873740ef6a4 100644
---- a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-+++ b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-@@ -3,12 +3,12 @@ electron, libsecret }:
- 
- stdenv.mkDerivation rec {
-   pname = "tutanota-desktop";
--  version = "3.95.4";
-+  version = "3.98.15";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/${pname}-${version}-unpacked-linux.tar.gz";
-     name = "tutanota-desktop-${version}.tar.gz";
--    sha256 = "0kkkp0nw4fby4663w7g0k2y1sg89pm336slzii1s3n70h8cak3dx";
-+    sha256 = "sha256-yuSFDLQ7ckuZYuXREbW0VvMapzO2VhVIH1Ccr1uQHmo=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit b3dc49bbceb72d74ab587f9c9d22abece5d2e6f2 is a merge and has no patch of its own.]
