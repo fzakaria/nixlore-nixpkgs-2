@@ -1,15 +1,21 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifiedpush-common-proxies: 1.3.0 -> 1.5.0
-Date: Mon, 22 Aug 2022 14:16:02 +0000
-Message-ID: <184109.c1222424704@nixpkgs.nixlore.dev>
-In-Reply-To: <184109@nixpkgs.nixlore.dev>
-References: <184109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxsqlite3: 4.7.6 -> 4.8.2
+Date: Mon, 22 Aug 2022 14:37:56 +0000
+Message-ID: <184145.c1222453611@nixpkgs.nixlore.dev>
+In-Reply-To: <184145@nixpkgs.nixlore.dev>
+References: <184145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184109#issuecomment-1222424704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184145#issuecomment-1222453611
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to get rebased
+Result of `nixpkgs-review pr 184145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- lenmus
+- wxsqlite3
+- wxsqliteplus
