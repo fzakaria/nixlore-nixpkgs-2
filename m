@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Komga package & module
-Date: Mon, 22 Aug 2022 07:24:55 +0000
-Message-ID: <177164.closed.1661153095@nixpkgs.nixlore.dev>
-In-Reply-To: <177164@nixpkgs.nixlore.dev>
-References: <177164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memray: init at 1.1.0
+Date: Mon, 22 Aug 2022 09:49:50 +0000
+Message-ID: <177234.c1222117926@nixpkgs.nixlore.dev>
+In-Reply-To: <177234@nixpkgs.nixlore.dev>
+References: <177234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177164
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177234#issuecomment-1222117926
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #186184
