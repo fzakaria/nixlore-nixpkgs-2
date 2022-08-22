@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "deifactor" <deifactor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] multimc: init
-Date: Sun, 21 Aug 2022 08:55:41 +0000
-Message-ID: <160960.c1221501934@nixpkgs.nixlore.dev>
-In-Reply-To: <160960@nixpkgs.nixlore.dev>
-References: <160960@nixpkgs.nixlore.dev>
+Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
+Date: Mon, 22 Aug 2022 07:04:18 +0000
+Message-ID: <160923.c1221936236@nixpkgs.nixlore.dev>
+In-Reply-To: <160923@nixpkgs.nixlore.dev>
+References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#issuecomment-1221501934
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1221936236
+X-GitHub-Login: deifactor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case this is going anywhere, the aliases multimc to polymc should be removed https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L908
+Looks like it works (that is, `exec {foo}< /etc/passwd; echo $foo` echoes 10, so I assume this means the syntax is compatible). Thanks!
