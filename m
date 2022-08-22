@@ -1,35 +1,42 @@
-From: "Ivan Shapovalov" <intelfx@intelfx.name>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-system-tarball: use `pixz -t`
-Date: Mon, 22 Aug 2022 02:38:50 +0000
-Message-ID: <187817.patch.ac18c55b5698@nixpkgs.nixlore.dev>
-In-Reply-To: <187817@nixpkgs.nixlore.dev>
-References: <187817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: add commandLineArgs
+Date: Mon, 22 Aug 2022 02:40:51 +0000
+Message-ID: <187764.c1221726359@nixpkgs.nixlore.dev>
+In-Reply-To: <187764@nixpkgs.nixlore.dev>
+References: <187764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187817/commits/ac18c55b5698abac81164d66d5a7eabd1ae66c90
-X-GitHub-Login: intelfx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187764#issuecomment-1221726359
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass `-t` to pixz to prevent it from appending an index to the end of
-the uncompressed stream, confusing tools such as `machinectl import-tar`.
+It seems that setting custom commandLineArgs breaks VSCode's ability to open specified files/directory. A workaround is also adding the `-w` flag in commandLineArgs, e.g. `vscode.override { commandLineArgs = "--touch-events -w"; }`.
 
-Fixes: #187816
----
- nixos/lib/make-system-tarball.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+So strange :confused: 
 
-diff --git a/nixos/lib/make-system-tarball.nix b/nixos/lib/make-system-tarball.nix
-index dab168f4a481..325792f97e8f 100644
---- a/nixos/lib/make-system-tarball.nix
-+++ b/nixos/lib/make-system-tarball.nix
-@@ -22,7 +22,7 @@
-   # Extra tar arguments
- , extraArgs ? ""
-   # Command used for compression
--, compressCommand ? "pixz"
-+, compressCommand ? "pixz -t"
-   # Extension for the compressed tarball
- , compressionExtension ? ".xz"
-   # extra inputs, like the compressor to use
+### Update
+The issue only seems to exist when commandLineArgs is set to "--touch-events" and `NIXOS_OZONE_WAYLAND` is not set. Some extra argument passed after `--touch-events` would be a workaround. 
+
+Testing without setting commandLineArgs:
+
+```command
+$ code --touch-events some/random/dir
+(opens the previous directory)
+
+$ code -w --touch-events some/random/dir
+(opens the previous directory)
+
+$ code --touch-events -- some/random/dir
+(opens the specified directory, as expected)
+
+$ code --touch-events -w some/random/dir
+(opens the specified directory, as expected)
+
+$ code --touch-events --disable-gpu some/random/dir
+(opens the specified directory, as expected)
+
+$ env NIXOS_OZONE_WL=1 code --touch-events some/random/dir
+(opens the previous directory)
+```
