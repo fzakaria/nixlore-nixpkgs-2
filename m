@@ -1,46 +1,41 @@
-From: "vielmetti" <vielmetti@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tea: dependencies include unlicensed code
-Date: Mon, 22 Aug 2022 14:38:17 +0000
-Message-ID: <187890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.carto: init at 1.2.0
+Date: Mon, 22 Aug 2022 14:41:02 +0000
+Message-ID: <187891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187890
-X-GitHub-Login: vielmetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187891
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Adds [CartoCSS](https://github.com/mapbox/carto).
+I use this program for OpenStreetMap to compile the openstreetmap-carto sources into a Mapnik compatible XML file.
 
-The "tea" package, a CLI for "gitea", included code in a dependency
-which does not have a proper license. Subsequent versions of that
-dependency update the license (MIT).
+###### Things done
 
-Once all the dust settles, "tea" should be updated.
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Review https://artemis.sh/2022/08/21/this-program-is-illegally-packaged-in-14-distributions.html
-2. Review https://github.com/seletskiy/godiff/issues/4
-3. Review https://gitea.com/gitea/tea/pulls/4934.
-4. Review https://gitlab.alpinelinux.org/alpine/aports/-/issues/141295.
-
-Observe that the deficiency was mostly an oversight and that the
-license was promptly updated once it was brought to the author's attention.
-
-### Expected behavior
-
-All code in nixpkgs has a proper license which reflects the intent of the authors.
-
-### Additional context
-
-This was presented with a lot of drama, but looks relatively easy to fix.
-
-### Notify maintainers
-
-attn @j4m3s-s
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/187890
+GitHub: https://github.com/NixOS/nixpkgs/pull/187891
+base-commit: 3e99d90a41ba06946b0ef704d9f8b413a4bfd3a9
