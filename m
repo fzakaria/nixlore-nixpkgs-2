@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: Set inherit_errexit after bash version check
-Date: Mon, 22 Aug 2022 03:01:56 +0000
-Message-ID: <187163.merged.1661137316@nixpkgs.nixlore.dev>
-In-Reply-To: <187163@nixpkgs.nixlore.dev>
-References: <187163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvirt: 8.5.0 -> 8.6.0, bugfixes
+Date: Mon, 22 Aug 2022 03:19:32 +0000
+Message-ID: <187211.rc950981288@nixpkgs.nixlore.dev>
+In-Reply-To: <187211.rc949048465@nixpkgs.nixlore.dev>
+References: <187211@nixpkgs.nixlore.dev> <187211.rc949048465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187163
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187211#discussion_r950981288
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ec4019f6dcecbacb1c07882d8bb1fac021e8873b.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -282,7 +282,7 @@ in
+>        setuid = true;
+>        owner = "root";
+>        group = "root";
+> -      source = "/run/${dirName}/nix-helpers/qemu-bridge-helper";
+> +      source = "${cfg.qemu.package}/libexec/qemu-bridge-helper";
+
+Added a test. Not needed anymore. :smile_cat:
