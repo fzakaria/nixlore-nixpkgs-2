@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gigalixir: 1.2.6 -> 1.3.0
-Date: Mon, 22 Aug 2022 21:21:42 +0000
-Message-ID: <186738.merged.1661203302@nixpkgs.nixlore.dev>
-In-Reply-To: <186738@nixpkgs.nixlore.dev>
-References: <186738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: update
+Date: Mon, 22 Aug 2022 22:44:25 +0000
+Message-ID: <186976.c1223279174@nixpkgs.nixlore.dev>
+In-Reply-To: <186976@nixpkgs.nixlore.dev>
+References: <186976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186738
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186976#issuecomment-1223279174
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3297274b6d6fd40df8b551a6c9f965b44560712b.
+Closes #187881
