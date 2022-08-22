@@ -1,92 +1,43 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] rsync: 3.2.4 -> 3.2.5
-Date: Mon, 22 Aug 2022 14:50:26 +0000
-Message-ID: <187893.patch.9f54f1d09e21@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] minio: patch CVE-2022-35919
+Date: Mon, 22 Aug 2022 14:50:27 +0000
+Message-ID: <187893.patch.33388dc5112c@nixpkgs.nixlore.dev>
 In-Reply-To: <187893@nixpkgs.nixlore.dev>
 References: <187893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893/commits/9f54f1d09e21a46c719801ff780fc70e006b3913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893/commits/33388dc5112c40dbfc192ad356cf8f655726ef76
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes CVE-2022-29154:
-https://download.samba.org/pub/rsync/NEWS#3.2.5
-
-Remove enableCopyDevicesPatch because --copy-devices was included in rsync 3.2.4:
-https://download.samba.org/pub/rsync/NEWS#3.2.4:~:text=Added%20the%20%2D%2Dcopy%2Ddevices%20option
-
-(cherry picked from commit 457e2672066c8dc0df2df1a3193139c659581639)
 ---
- .../networking/sync/rsync/default.nix         | 22 +++++--------------
- .../networking/sync/rsync/rrsync.nix          |  2 +-
- 2 files changed, 7 insertions(+), 17 deletions(-)
+ pkgs/servers/minio/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-index f47c9c75367d..d7ddd4cd0d3a 100644
---- a/pkgs/applications/networking/sync/rsync/default.nix
-+++ b/pkgs/applications/networking/sync/rsync/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , perl
- , libiconv
- , zlib
-@@ -16,27 +15,18 @@
- , xxHash
- , enableZstd ? true
- , zstd
--, enableCopyDevicesPatch ? false
- , nixosTests
- }:
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index b4f876b30578..e07cc6c83088 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch }:
  
- stdenv.mkDerivation rec {
-   pname = "rsync";
--  version = "3.2.4";
-+  version = "3.2.5";
+ let
+   # The web client verifies, that the server version is a valid datetime string:
+@@ -26,6 +26,14 @@ buildGoModule rec {
  
--  srcs = [
--    (fetchurl {
--      # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
--      url = "mirror://samba/rsync/src/rsync-${version}.tar.gz";
--      sha256 = "sha256-b3YYONCAUrC2V5z39nN9k+R/AfTaBMXSTTRHt/Kl+tE=";
--    })
--  ] ++ lib.optional enableCopyDevicesPatch (fetchurl {
-+  src = fetchurl {
-     # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
--    url = "mirror://samba/rsync/rsync-patches-${version}.tar.gz";
--    sha256 = "1wj21v57v135n6fnm2m2dxmb9lhrrg62jgkggldp1gb7d6s4arny";
--  });
--
--  patches = lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
-+    url = "mirror://samba/rsync/src/rsync-${version}.tar.gz";
-+    sha256 = "sha256-KsTSFjXN95GGe8N3w1ym3af1DZGaWL5FBX/VFgDGmro=";
-+  };
+   vendorSha256 = "sha256-u36oHqIxMD3HRio9A3tUt6FO1DtAcQDiC/O54ByeNyg=";
  
-   nativeBuildInputs = [ perl ];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/minio/minio/commit/bc72e4226e669d98c8e0f3eccc9297be9251c692.patch";
++      name = "CVE-2022-35919.patch";
++      sha256 = "sha256-420jff2B1eZArUs8NncWX6dQMMTGAfF1nNjzbwo6AUI=";
++    })
++  ];
++
+   doCheck = false;
  
-@@ -69,6 +59,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://rsync.samba.org/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
--    maintainers = with lib.maintainers; [ ehmry kampfschlaefer ];
-+    maintainers = with lib.maintainers; [ ehmry kampfschlaefer ivan ];
-   };
- }
-diff --git a/pkgs/applications/networking/sync/rsync/rrsync.nix b/pkgs/applications/networking/sync/rsync/rrsync.nix
-index d1e6b6ad96eb..a85df8fa4682 100644
---- a/pkgs/applications/networking/sync/rsync/rrsync.nix
-+++ b/pkgs/applications/networking/sync/rsync/rrsync.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation {
-   pname = "rrsync";
--  inherit (rsync) version srcs;
-+  inherit (rsync) version src;
- 
-   buildInputs = [ rsync perl ];
- 
+   subPackages = [ "." ];
