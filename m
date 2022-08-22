@@ -1,38 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gurjeet" <gurjeet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlfluff: 1.2.1 -> 1.3.0
-Date: Mon, 22 Aug 2022 09:47:39 +0000
-Message-ID: <187844.patch.1dc6b668734b@nixpkgs.nixlore.dev>
-In-Reply-To: <187844@nixpkgs.nixlore.dev>
-References: <187844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql_xx: Minor version upgrades
+Date: Mon, 22 Aug 2022 09:47:47 +0000
+Message-ID: <187845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187844/commits/1dc6b668734b0ebb2a4518157694daca8a4e5214
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187845
+X-GitHub-Login: gurjeet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upgrade all supported versions of Postgres to their latest minor
+versions.
 
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index 6b05b8f83c0d..9a91278608fc 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-BTb01EKPBBTZR8g3RkW0llj169wk6Y7Ui4UoCR+YWsc=";
-+    hash = "sha256-IPBq1jFUCJXG/XW1M1AoD3pfj2/jnGR1NLgbO5zcqFg=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+10.21 -> 10.22
+https://www.postgresql.org/docs/release/10.22/
+
+11.16 -> 11.17
+https://www.postgresql.org/docs/release/11.17/
+
+12.11 -> 12.12
+https://www.postgresql.org/docs/release/12.12/
+
+13.7 -> 13.8
+https://www.postgresql.org/docs/release/13.8/
+
+14.4 -> 14.5
+https://www.postgresql.org/docs/release/14.5/
+
+The checksums used here were calculated from the sha256 checksums of
+each minor version published in correspoinding .tar.bz2.sha256 files on
+the official FTP site [1], using the following command:
+
+    echo "<sha256 in hexadecimal>" | xxd -r -p | base64
+
+[1]: https://www.postgresql.org/ftp/source/
+
+/cc @thoughtpolice @danbst @globin @marsam @ivan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/187845
+base-commit: 4cd8b7633a30cf4db616beede18844278d021a65
