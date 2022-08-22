@@ -1,40 +1,48 @@
 From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] seafile-server: 8.0.8 -> 9.0.6
-Date: Mon, 22 Aug 2022 14:49:46 +0000
-Message-ID: <187892.patch.f5aa239f22cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] seahub: 8.0.8 -> 9.0.6
+Date: Mon, 22 Aug 2022 14:49:47 +0000
+Message-ID: <187892.patch.cbc319287a03@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/f5aa239f22cf75859661d86de1b8342ea948b502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/cbc319287a0399e7f5373c7a1da2a7bdb09d0132
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc9ec95b3609e6655c38ff09cfa340b671b1c634)
+(cherry picked from commit 8d6df4d03279ae49b09001abfe86bd5fbbad4a60)
 ---
- pkgs/servers/seafile-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/seahub/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-index 526bc456acc5..af3e8c4ea8c2 100644
---- a/pkgs/servers/seafile-server/default.nix
-+++ b/pkgs/servers/seafile-server/default.nix
-@@ -10,13 +10,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "seafile-server";
+diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
+index 1338f3e56f8e..239494a2d4a1 100644
+--- a/pkgs/applications/networking/seahub/default.nix
++++ b/pkgs/applications/networking/seahub/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "seahub";
 -  version = "8.0.8";
 +  version = "9.0.6";
  
    src = fetchFromGitHub {
      owner = "haiwen";
-     repo = "seafile-server";
--    rev = "807867afb7a86f526a6584278914ce9f3f51d1da";
--    sha256 = "1nq6dw4xzifbyhxn7yn5398q2sip1p1xwqz6xbis4nzgx4jldd4g";
-+    rev = "881c270aa8d99ca6648e7aa1458fc283f38e6f31"; # using a fixed revision because upstream may re-tag releases :/
-+    sha256 = "sha256-M1jIysirtl1KKyEvScOIshLvSa5vjxTdFEARgy8bLTc=";
+     repo = "seahub";
+-    rev = "c51346155b2f31e038c3a2a12e69dcc6665502e2"; # using a fixed revision because upstream may re-tag releases :/
+-    sha256 = "0dagiifxllfk73xdzfw2g378jccpzplhdrmkwbaakbhgbvvkg92k";
++    rev = "876b7ba9b680fc668e89706aff535593772ae921"; # using a fixed revision because upstream may re-tag releases :/
++    sha256 = "sha256-GHvJlm5DVt3IVJnqJu8YobNNqbjdPd08s4DCdQQRQds=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   dontBuild = true;
+@@ -52,6 +52,7 @@ python.pkgs.buildPythonApplication rec {
+     openpyxl
+     requests
+     requests-oauthlib
++    chardet
+     pyjwt
+     pycryptodome
+     qrcode
