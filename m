@@ -1,42 +1,53 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] vault: 1.10.3 -> 1.10.5
-Date: Mon, 22 Aug 2022 14:49:56 +0000
-Message-ID: <187892.patch.4b754b24d07f@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] fava: 1.21 -> 1.22.1
+Date: Mon, 22 Aug 2022 14:49:57 +0000
+Message-ID: <187892.patch.6631511775c4@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/4b754b24d07fdbedea2b63829d65149faf19833a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/6631511775c4270f65c4333ba22c50ae2a331b64
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a1bf8ce827fdd1996cc75f7971fcdb0f61336cad)
 ---
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/office/fava/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 3d6c34d5bfa4..a682b9cbb5bb 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index c702c02c147a..e339b2a0c4bf 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -1,26 +1,15 @@
+-{ lib, python3, fetchpatch }:
++{ lib, python3 }:
  
- buildGoModule rec {
-   pname = "vault";
--  version = "1.10.3";
-+  version = "1.10.5";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.21";
++  version = "1.22.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "sha256-12LOYp2ffTC/IOyNyT2PMnkP4FOKT8HROZNRWyTHxhA=";
-+    sha256 = "sha256-c9E+5WviguvZFPryWuXjcocgZdZsithZPmZ1iIC3Gck=";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-0aFCKEjmXn6yddgNMi9t4rzqHcN7VBLoz3LEg9apmNY=";
++    sha256 = "sha256-gte1N43b9AokmEqONdvEcaGXDPIeGflsk+wuxDtTeR4=";
    };
  
--  vendorSha256 = "sha256-w5nUkCNo9xfalbc/U7uYaHZsUdyMV3tKDypQM9MnwE4=";
-+  vendorSha256 = "sha256-AKh7MICGhzZsyeJ8uj/F2lx/G1nh8e3Q6ZXzHtZ+P38=";
+-  patches = [
+-    (fetchpatch {
+-      # Update werkzeug compatibility
+-      url = "https://github.com/beancount/fava/commit/5a99417a42e1d739b1e57fae2d01ff1d146dcbc2.patch";
+-      hash = "sha256-Y6IcxZAcFJEYgT8/xBIABdkP+pUdQX1EgSS5uNdSJUE=";
+-      excludes = [
+-        ".pre-commit-config.yaml"
+-      ];
+-    })
+-  ];
+-
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
  
-   subPackages = [ "." ];
- 
+   propagatedBuildInputs = with python3.pkgs; [
