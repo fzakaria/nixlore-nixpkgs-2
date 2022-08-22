@@ -1,43 +1,80 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: create missing static gzip and brotli files
-Date: Mon, 22 Aug 2022 23:36:05 +0000
-Message-ID: <187936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: create missing static gzip and brotli files
+Date: Mon, 22 Aug 2022 23:36:06 +0000
+Message-ID: <187936.patch.609dd8759739@nixpkgs.nixlore.dev>
+In-Reply-To: <187936@nixpkgs.nixlore.dev>
+References: <187936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936/commits/609dd87597395c6619c2e5f536e8e63d2e2df417
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Static gzip files are generated during build of mastodon package, but not for all files. This PR adds creation of missing static files.
-Also added support for brotli compression, PR in mastodon - https://github.com/mastodon/mastodon/pull/19025
-
-сс @happy-river @erictapen
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187936
-base-commit: 24037e18185448b0563db1b89558d8d793ec27f2
+ pkgs/servers/mastodon/default.nix | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 50050acf40cc..d0bb07c73880 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv, nixosTests
+ , yarn, callPackage, imagemagick, ffmpeg, file, ruby_3_0, writeShellScript
+ , fetchYarnDeps, fixup_yarn_lock
++, brotli
+ 
+   # Allow building a fork or custom version of Mastodon:
+ , pname ? "mastodon"
+@@ -45,7 +46,7 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-fuU92fydoazSXBHwA+DG//gRgWVYQ1M3m2oNS2iwv4I=";
+     };
+ 
+-    nativeBuildInputs = [ fixup_yarn_lock nodejs-slim yarn mastodonGems mastodonGems.wrappedRuby ];
++    nativeBuildInputs = [ fixup_yarn_lock nodejs-slim yarn mastodonGems mastodonGems.wrappedRuby brotli ];
+ 
+     RAILS_ENV = "production";
+     NODE_ENV = "production";
+@@ -69,6 +70,17 @@ stdenv.mkDerivation rec {
+         rails assets:precompile
+       yarn cache clean --offline
+       rm -rf ~/node_modules/.cache
++
++      # Create missing static gzip and brotli files
++      gzip -9 -n -c ~/public/assets/500.html > ~/public/assets/500.html.gz
++      gzip -9 -n -c ~/public/packs/report.html > ~/public/packs/report.html.gz
++      find ~/public/assets -maxdepth 1 -type f -name ".*.json" | while read file; do
++        gzip -9 -n -c $file > $file.gz
++      done
++      brotli --best -f ~/public/packs/report.html -o ~/public/packs/report.html.br
++      find ~/public/assets -type f -regextype posix-extended -iregex '.*\.(css|js|json|html)' | while read file; do
++        brotli --best -f $file -o $file.br
++      done
+     '';
+ 
+     installPhase = ''
+@@ -95,6 +107,22 @@ stdenv.mkDerivation rec {
+       fi
+     done
+ 
++    # Create missing static gzip and brotli files
++    find public -maxdepth 1 -type f -regextype posix-extended -iregex '.*\.(css|js|svg|txt|xml)' | while read file; do
++      gzip -9 -n -c $file > $file.gz
++      brotli --best -f $file -o $file.br
++    done
++    find public/emoji -type f -name "*.svg" | while read file; do
++      gzip -9 -n -c $file > $file.gz
++      brotli --best -f $file -o $file.br
++    done
++    ln -s assets/500.html.gz public/500.html.gz
++    ln -s assets/500.html.br public/500.html.br
++    ln -s packs/sw.js.gz public/sw.js.gz
++    ln -s packs/sw.js.br public/sw.js.br
++    ln -s packs/sw.js.map.gz public/sw.js.map.gz
++    ln -s packs/sw.js.map.br public/sw.js.map.br
++
+     rm -rf log
+     ln -s /var/log/mastodon log
+     ln -s /tmp tmp
