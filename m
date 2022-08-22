@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sickgear: 0.25.40 -> 0.25.44
-Date: Mon, 22 Aug 2022 06:18:45 +0000
-Message-ID: <183847.c1221893857@nixpkgs.nixlore.dev>
+Date: Mon, 22 Aug 2022 06:21:13 +0000
+Message-ID: <183847.c1221896175@nixpkgs.nixlore.dev>
 In-Reply-To: <183847@nixpkgs.nixlore.dev>
 References: <183847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183847#issuecomment-1221893857
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183847#issuecomment-1221896175
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what the right solution is to this. Maybe to pin it to a known good python version? Otherwise i think we'll keep running into this every time python is updated in nixpkgs
+I would just add a simple postPatch and add our Python version to the supported versions array :)
