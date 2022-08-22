@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
-Date: Tue, 31 May 2022 19:53:51 +0000
-Message-ID: <133771.merged.1654026831@nixpkgs.nixlore.dev>
-In-Reply-To: <133771@nixpkgs.nixlore.dev>
-References: <133771@nixpkgs.nixlore.dev>
+Subject: Re: Prosody lacks ACME integration, requiring manual reload to avoid expired certificates
+Date: Mon, 22 Aug 2022 19:27:45 +0000
+Message-ID: <133904.c1222818375@nixpkgs.nixlore.dev>
+In-Reply-To: <133904@nixpkgs.nixlore.dev>
+References: <133904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133904#issuecomment-1222818375
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d8e031d258f0273f5624f7fc07c825c6c11d613.
+I don't know what the right path is but I'm interested in some sort of resolution for this. (Just commenting for the benefit of stale-bot.)
