@@ -1,41 +1,40 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nextcloud-client: 3.5.2 -> 3.5.3
-Date: Mon, 22 Aug 2022 14:48:48 +0000
-Message-ID: <187892.patch.86b53cbfaebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linux: 4.14.289 -> 4.14.290
+Date: Mon, 22 Aug 2022 14:48:49 +0000
+Message-ID: <187892.patch.f69257a580ee@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/86b53cbfaebb16f5a48424810efe6ed32fbb5069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/f69257a580ee8ac0955ea63591904288155e1312
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acd0c51b1cc6c2fa68037dec815c6f6a436ff779)
+(cherry picked from commit be408ef5bb8be9a35478f838e1f80fa1b0c29c1f)
 ---
- pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 94519ad761e4..090c17718eea 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 6de2a35fd473..018ec0e8a927 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "3.5.2";
-+  version = "3.5.3";
+ buildLinux (args // rec {
+-  version = "4.14.289";
++  version = "4.14.290";
  
-   outputs = [ "out" "dev" ];
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-@@ -34,7 +34,7 @@ mkDerivation rec {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    sha256 = "sha256-lNsAdYErd3m1bNhvSDVJ5Rfqt8lutNJ1+2DCmntL6pM=";
-+    sha256 = "sha256-J6ukQ29DpCgmX9MF+evWXAy3usl0xB/xv4inBPS8nQI=";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1v24mv49skgijcbafgai0glrzwiv2j1hndkz7v6ygc18jxh5fqg6";
++    sha256 = "0zyxb99a7fa2l85vnzmvg2nry99clj20d4j38piqm921iqxak2j4";
    };
- 
-   patches = [
+ } // (args.argsOverride or {}))
