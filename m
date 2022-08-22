@@ -1,39 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] jwasm: 2.14 -> 2.15
-Date: Mon, 22 Aug 2022 14:49:04 +0000
-Message-ID: <187892.patch.bf8b69565320@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] _4th: 3.64.0 -> 3.64.1
+Date: Mon, 22 Aug 2022 14:49:05 +0000
+Message-ID: <187892.patch.658d69d2ea6b@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/bf8b69565320a88db99ab9cbe169cdda56f32da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/658d69d2ea6bfb0b1bf824f9115f5281886312a9
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5960a2d1b4c64dd792133885ffff1dd842c37d8f)
+(cherry picked from commit 9a1aa7d8ae0010de80f0581eda2856b9d00b2e44)
 ---
- pkgs/development/compilers/jwasm/default.nix | 4 ++--
+ pkgs/development/compilers/4th/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
-index b2e298fa65bc..ebc5cad5f933 100644
---- a/pkgs/development/compilers/jwasm/default.nix
-+++ b/pkgs/development/compilers/jwasm/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/compilers/4th/default.nix b/pkgs/development/compilers/4th/default.nix
+index d76a5cc733c9..e2fd7567f11e 100644
+--- a/pkgs/development/compilers/4th/default.nix
++++ b/pkgs/development/compilers/4th/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "jwasm";
--  version = "2.14";
-+  version = "2.15";
+   pname = "4th";
+-  version = "3.64.0";
++  version = "3.64.1";
  
-   src = fetchFromGitHub {
-     owner = "Baron-von-Riedesel";
-     repo  = "JWasm";
-     rev = "v${version}";
--    hash = "sha256-BUSsF73Q2vq6tF/YHMUyAmmFE/WWVQLRFJZkOD8T7f8=";
-+    hash = "sha256-ef4uEtEpnqYGhFmxuefJ40zyOuHsiPOLpH/52i7a7KI=";
+   src = fetchurl {
+     url = "https://sourceforge.net/projects/forth-4th/files/${pname}-${version}/${pname}-${version}-unix.tar.gz";
+-    hash = "sha256-wJBekjFsFRIkhY/P/yHBQ8he+k+fGyrePGTP2Yjgpqg=";
++    hash = "sha256-+W6nTNsqrf3Dvr+NbSz3uJdrXVbBI3OHR5v/rs7en+M=";
    };
  
-   outputs = [ "out" "doc" ];
+   patches = [
