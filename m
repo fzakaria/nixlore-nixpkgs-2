@@ -1,92 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.readme_renderer: 36.0 -> 37.0
-Date: Mon, 22 Aug 2022 11:41:30 +0000
-Message-ID: <187847.c1222237069@nixpkgs.nixlore.dev>
-In-Reply-To: <187847@nixpkgs.nixlore.dev>
-References: <187847@nixpkgs.nixlore.dev>
+Subject: `androidenv.emulateApp` `emulator` command fails with "No such file or directory"
+Date: Mon, 22 Aug 2022 11:41:55 +0000
+Message-ID: <187854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187847#issuecomment-1222237069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187854
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  3 packages marked as broken and skipped:
+When emulating an app using nixpkgs 22.05, the `${sdk}/libexec/android-sdk/emulator/emulator -avd device -no-boot-anim -port $port $NIX_ANDROID_EMULATOR_FLAGS &` command in the `result/bin/run-test-emulator` script fails:
 
-- apache-airflow
-- python310Packages.apache-airflow
-- python39Packages.apache-airflow
+> /nix/store/0cg28sn9a5mkd4f5gcbm45sxvb8xk7l2-androidsdk/libexec/android-sdk/emulator/emulator: No such file or directory
 
-  9 packages failed to build:
+Since this command runs in the background, the following `adb -s emulator-5554 wait-for-device` command waits forever.
 
-- home-assistant-component-tests.google_translate
-- python310Packages.restview
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.textacy
-- python39Packages.restview
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
+The `emulator` executable does exist, so the error message is from running that executable, presumably a missing `/nix/store` conversion of a library path.
 
-  56 packages built:
+It looks like the most likely area is this: https://github.com/NixOS/nixpkgs/blob/4c8a3de137f9e1aa65fd7dba3778cd16003d75f2/pkgs/development/mobile/androidenv/emulator.nix#L43-L49
 
-- check_systemd
-- dialect
-- dtrx
-- evdevremapkeys
-- keepkey_agent (python310Packages.keepkey_agent)
-- ledger_agent (python310Packages.ledger_agent)
-- luigi
-- mailman-web
-- mnemosyne
-- onlykey-agent
-- pypiserver (python310Packages.pypiserver)
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.gtts
-- python310Packages.invocations
-- python310Packages.langcodes
-- python310Packages.language-data
-- python310Packages.libagent
-- python310Packages.marisa-trie
-- python310Packages.nagiosplugin
-- python310Packages.ndjson
-- python310Packages.python-daemon
-- python310Packages.readme
-- python310Packages.readme_renderer
-- python310Packages.salmon-mail
-- python310Packages.textx
-- python310Packages.toggl-cli
-- trezor_agent (python310Packages.trezor_agent)
-- twine (python310Packages.twine)
-- python310Packages.wheel-inspect
-- python310Packages.wordfreq
-- python39Packages.ansible-kernel
-- python39Packages.ansible-runner
-- python39Packages.gtts
-- python39Packages.invocations
-- python39Packages.keepkey_agent
-- python39Packages.langcodes
-- python39Packages.language-data
-- python39Packages.ledger_agent
-- python39Packages.libagent
-- python39Packages.marisa-trie
-- python39Packages.nagiosplugin
-- python39Packages.ndjson
-- python39Packages.pypiserver
-- python39Packages.python-daemon
-- python39Packages.readme
-- python39Packages.readme_renderer
-- python39Packages.salmon-mail
-- python39Packages.textx
-- python39Packages.toggl-cli
-- python39Packages.trezor_agent
-- python39Packages.twine
-- python39Packages.wheel-inspect
-- python39Packages.wordfreq
-- strictdoc
-- wlc
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Follow the reproduction and workaround steps in #187853
+
+### Expected behavior
+
+The emulator should run.
+
+### Notify maintainers
+
+@Artturin @svanderburg @turion @lucafavatella @erikarvstedt
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.2485.3d47bbaa26e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - channels(victor): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/187854
