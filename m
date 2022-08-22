@@ -1,23 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc865Binary: add powerpc64le bootstrap
-Date: Sun, 21 Aug 2022 22:31:19 +0000
-Message-ID: <168213.c1221633099@nixpkgs.nixlore.dev>
+Date: Mon, 22 Aug 2022 09:52:32 +0000
+Message-ID: <168213.c1222120864@nixpkgs.nixlore.dev>
 In-Reply-To: <168213@nixpkgs.nixlore.dev>
 References: <168213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1221633099
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168213#issuecomment-1222120864
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After using this for the past few months I continue to encounter intermittent segfaults from the `downloads.haskell.org`-supplied GHC binaries for 8.6.5.  The segfaults are extremely nondeterministic.  I've always been able to proceed by simply retrying (never more than 10 attempts).
+Using binaries from other distributions for bootstrapping purposes is acceptable and has precedent in nixpkgs (in the case of GNAT).
 
-Once that compiler builds a ghc-8.10.7 from source, everything is completely reliable.
+Usually we try to avoid bootstrapping *chains* to minimize the time we need to spend on bootstrapping a compiler on a stdenv rebuild, since their builds are bottlenecks by nature. However, in this case, I'd say it's up to you – we don't build powerpc64le on Hydra and don't have many support requirements for the platform. Packaging 8.6.* would allow us to build any GHC in nixpkgs after a long chain, whereas packaging 8.10.* would mean that it's much quicker to build the default GHC.
 
-Unfortunately that 8.6.5 binary is the *only* powerpc64le binary I can find on `downloads.haskell.org`.
-
-@sternenseemann, would it be acceptable for me update this expression to `patchelf` a binary from Debian?  If so, are there any constraints I should observe while attempting to make this work, like "must be older/newer than version X"?  My instinct would be to start with the oldest binary I can find which nixpkgs is able to use, in order to maximize the number of GHC versions which can be built from it.
-
-I haven't tried this yet, but wanted to check if there would be any policy obstacles before I sink a bunch of time into this.
+As a side note, you may want to consider making a separate GHC derivation for the debian ones, if there is not much code to be shared with the regular bindists from GHC HQ. I guess in the case of a debian binary, you wouldn't have a configure script etc.
