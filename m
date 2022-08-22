@@ -1,42 +1,100 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: add support for Auth RPC CLI flags
-Date: Mon, 22 Aug 2022 13:35:42 +0000
-Message-ID: <187876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: add support for Auth RPC CLI flags
+Date: Mon, 22 Aug 2022 13:35:43 +0000
+Message-ID: <187876.patch.54b76185d828@nixpkgs.nixlore.dev>
+In-Reply-To: <187876@nixpkgs.nixlore.dev>
+References: <187876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187876/commits/54b76185d8281a4b770979d06c84decd688108b0
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The split of Ethereum into Execution Layer and Consensus Layer adds a requirement for communication between execution client and consensus client using secur JWT tokens. In Geth this is configurable using the `--authrpc.*` CLI flags which are currently not exposed by this service.
+The split of Ethereum into Execution Layer and Consensus Layer adds a
+requirement for communication between execution client and consensus
+client using secur JWT tokens. In Geth this is configurable using the
+`--authrpc.*` CLI flags which are currently not exposed by this service.
 
-For more details read the following article: https://geth.ethereum.org/docs/interface/consensus-clients
+For more details read the following article:
+https://geth.ethereum.org/docs/interface/consensus-clients
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jakub Sokołowski <jakub@status.im>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187876
-base-commit: 6654c6aae112967b1ec4dcf6165a1754f4ddd98f
+ .../services/blockchain/ethereum/geth.nix     | 40 +++++++++++++++++--
+ 1 file changed, 37 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+index 4f045acd9568..1d443d91d199 100644
+--- a/nixos/modules/services/blockchain/ethereum/geth.nix
++++ b/nixos/modules/services/blockchain/ethereum/geth.nix
+@@ -61,6 +61,35 @@ let
+         };
+       };
+ 
++      authrpc = {
++        enable = lib.mkEnableOption "Go Ethereum Auth RPC API";
++        address = mkOption {
++          type = types.str;
++          default = "127.0.0.1";
++          description = lib.mdDoc "Listen address of Go Ethereum Auth RPC API.";
++        };
++
++        port = mkOption {
++          type = types.port;
++          default = 8551;
++          description = lib.mdDoc "Port number of Go Ethereum Auth RPC API.";
++        };
++
++        vhosts = mkOption {
++          type = types.nullOr (types.listOf types.str);
++          default = ["localhost"];
++          description = lib.mdDoc "List of virtual hostnames from which to accept requests.";
++          example = ["localhost" "geth.example.org"];
++        };
++
++        jwtsecret = mkOption {
++          type = types.str;
++          default = "";
++          description = lib.mdDoc "Path to a JWT secret for authenticated RPC endpoint.";
++          example = "/var/run/geth/jwtsecret";
++        };
++      };
++
+       metrics = {
+         enable = lib.mkEnableOption "Go Ethereum prometheus metrics";
+         address = mkOption {
+@@ -136,7 +165,10 @@ in
+       cfg.package
+     ]) eachGeth);
+ 
+-    systemd.services = mapAttrs' (gethName: cfg: (
++    systemd.services = mapAttrs' (gethName: cfg: let
++      stateDir = "goethereum/${gethName}/${if (cfg.network == null) then "mainnet" else cfg.network}";
++      dataDir = "/var/lib/${stateDir}";
++    in (
+       nameValuePair "geth-${gethName}" (mkIf cfg.enable {
+       description = "Go Ethereum node (${gethName})";
+       wantedBy = [ "multi-user.target" ];
+@@ -145,7 +177,7 @@ in
+       serviceConfig = {
+         DynamicUser = true;
+         Restart = "always";
+-        StateDirectory = "goethereum/${gethName}/${if (cfg.network == null) then "mainnet" else cfg.network}";
++        StateDirectory = stateDir;
+ 
+         # Hardening measures
+         PrivateTmp = "true";
+@@ -169,8 +201,10 @@ in
+           ${if cfg.websocket.enable then ''--ws --ws.addr ${cfg.websocket.address} --ws.port ${toString cfg.websocket.port}'' else ""} \
+           ${optionalString (cfg.websocket.apis != null) ''--ws.api ${lib.concatStringsSep "," cfg.websocket.apis}''} \
+           ${optionalString cfg.metrics.enable ''--metrics --metrics.addr ${cfg.metrics.address} --metrics.port ${toString cfg.metrics.port}''} \
++          --authrpc.addr ${cfg.authrpc.address} --authrpc.port ${toString cfg.authrpc.port} --authrpc.vhosts ${lib.concatStringsSep "," cfg.authrpc.vhosts} \
++          ${if (cfg.authrpc.jwtsecret != "") then ''--authrpc.jwtsecret ${cfg.authrpc.jwtsecret}'' else ''--authrpc.jwtsecret ${dataDir}/geth/jwtsecret''} \
+           ${lib.escapeShellArgs cfg.extraArgs} \
+-          --datadir /var/lib/goethereum/${gethName}/${if (cfg.network == null) then "mainnet" else cfg.network}
++          --datadir ${dataDir}
+       '';
+     }))) eachGeth;
+ 
