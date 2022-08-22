@@ -1,33 +1,15 @@
-From: "greizgh" <greizgh@ephax.org>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] seahub: build python path from overridden python
-Date: Mon, 22 Aug 2022 14:49:50 +0000
-Message-ID: <187892.patch.cd32e3cd88de@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] Merge pull request #184202 from NixOS/backport-178873-to-release-22.05
+Date: Mon, 22 Aug 2022 14:49:51 +0000
+Message-ID: <187892.patch.14f1cb285d66@nixpkgs.nixlore.dev>
 In-Reply-To: <187892@nixpkgs.nixlore.dev>
 References: <187892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/cd32e3cd88de94af3083fc9bea8e2e9a66bc4f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187892/commits/14f1cb285d66266bc41d2c4171ddfd8b5c94ceb1
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
-(cherry picked from commit 070ce98ddaa40c86aa0d72f868b155a62bc2d360)
----
- pkgs/applications/networking/seahub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
-index 35e9d1d087ba..235b3026a6d2 100644
---- a/pkgs/applications/networking/seahub/default.nix
-+++ b/pkgs/applications/networking/seahub/default.nix
-@@ -70,7 +70,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   passthru = {
-     inherit python;
--    pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+    pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
-     tests = {
-       inherit (nixosTests) seafile;
-     };
+[nixlore: commit 14f1cb285d66266bc41d2c4171ddfd8b5c94ceb1 is a merge and has no patch of its own.]
