@@ -1,17 +1,32 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.python310Packages.ifcopenshell: Out-of-date 210410 -> Latest Version.
-Date: Tue, 23 Aug 2022 16:22:50 +0000
-Message-ID: <188049.c1224304154@nixpkgs.nixlore.dev>
-In-Reply-To: <188049@nixpkgs.nixlore.dev>
-References: <188049@nixpkgs.nixlore.dev>
+Subject: Packaging Request: VibrantLinux
+Date: Tue, 23 Aug 2022 16:27:10 +0000
+Message-ID: <188051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188049#issuecomment-1224304154
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188051
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/IfcOpenShell/IfcOpenShell/issues/2347
+**Project description**
 
-import error log.
+vibrantLinux is a GUI tool to serves the same purpose as [VibranceGUI](https://vibrancegui.com/) for Windows, which to modify the saturation of any given screen whenever certain programs are launched/are in focus.
+
+**Metadata**
+
+* homepage URL: https://github.com/libvibrant/vibrantLinux
+* source URL: https://github.com/libvibrant/vibrantLinux
+* license: MIT
+* platforms: Linux
+
+**Required Dependencies**
+* [x] git
+* [x] qt
+* [x] libxcb
+* [ ] libxcb-ewmh
+* [ ] [libvibrant](https://github.com/libvibrant/libvibrant/)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188051
