@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.sphinxHook: Add support for multiple builders
-Date: Tue, 23 Aug 2022 18:30:29 +0000
-Message-ID: <188032.rc952982037@nixpkgs.nixlore.dev>
-In-Reply-To: <188032.rc952904230@nixpkgs.nixlore.dev>
-References: <188032@nixpkgs.nixlore.dev> <188032.rc952904230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.21 -> 0.6.22
+Date: Tue, 23 Aug 2022 18:38:35 +0000
+Message-ID: <187572.r1082666630@nixpkgs.nixlore.dev>
+In-Reply-To: <187572@nixpkgs.nixlore.dev>
+References: <187572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188032#discussion_r952982037
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187572#pullrequestreview-1082666630
+X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-> @@ -35,20 +29,41 @@ buildSphinxPhase() {
-> [...]
-> -    mkdir -p "$docdir"
-> +    for __builder in "${__sphinxBuilders[@]}"; do
-> +        # shellcheck disable=2154
-> +        docdir="${doc:-$out}/share/doc/${pname}"
-> +
-> +        # divert output for man builder
-> +        if [ "$__builder" == "man" ]; then
-> +            docdir="${man:-$out}/share/man/man1/"
+Approved.
 
-That's a good point, but I believe I'm at the mercy of what sphinx provides here. Upstream needs to define what sections they document.
+Reviewed-by: zoedsoupe <zoedsoupe@users.noreply.github.com>
