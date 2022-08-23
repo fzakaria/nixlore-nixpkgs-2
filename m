@@ -1,27 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
-Date: Tue, 23 Aug 2022 23:04:27 +0000
-Message-ID: <187960.rc953176983@nixpkgs.nixlore.dev>
-In-Reply-To: <187960.rc953173781@nixpkgs.nixlore.dev>
-References: <187960@nixpkgs.nixlore.dev> <187960.rc953173781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
+Date: Tue, 23 Aug 2022 23:07:24 +0000
+Message-ID: <187884.r1082935111@nixpkgs.nixlore.dev>
+In-Reply-To: <187884@nixpkgs.nixlore.dev>
+References: <187884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r953176983
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#pullrequestreview-1082935111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-> @@ -1,39 +1,69 @@
-> [...]
-> +
-> +, autoPatchelfHook
-> +, stdenv
-> +, zlib
-> +}:
-> +
-> +mkYarnPackage rec {
-> +  pname = "heroic-original";
+Approved.
 
-I did notice that inconsistency with Lutris, and it would not surprise me if a change to the naming of the unwrapped Lutris package comes out of this review.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
