@@ -1,42 +1,48 @@
-From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbfmt: 0.1.1 -> 0.1.4
-Date: Tue, 23 Aug 2022 14:32:18 +0000
-Message-ID: <188034.patch.57f8ec53c8ea@nixpkgs.nixlore.dev>
-In-Reply-To: <188034@nixpkgs.nixlore.dev>
-References: <188034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] gomod2nix: init at 1.3.0
+Date: Tue, 23 Aug 2022 14:32:41 +0000
+Message-ID: <188035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188034/commits/57f8ec53c8eae1dda3ec95c5be52269c76e360f8
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cbfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/cbfmt/default.nix b/pkgs/development/tools/cbfmt/default.nix
-index 2a11ab5ca41b..b171152a36ed 100644
---- a/pkgs/development/tools/cbfmt/default.nix
-+++ b/pkgs/development/tools/cbfmt/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cbfmt";
--  version = "0.1.1";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "lukas-reineke";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cTX7eBcEZiTJm3b1d2Mwu7NdbtHjeF+dkc3YMede0cQ=";
-+    sha256 = "sha256-MOvTsyfKsBSog/0SpHJO9xiIc6/hmQVN4dqqytiiCgs=";
-   };
- 
--  cargoSha256 = "sha256-vEInZplfgrM4gD5wPATl7j5iTo9pSstElfd0Lq9giJw=";
-+  cargoSha256 = "sha256-Vu4bcw5WSwS2MB0sPumoQDhSdjnZyzrYF8eMPeVallA=";
- 
-   passthru.tests.version = testers.testVersion {
-     package = cbfmt;
+This adds gomod2nix, a generator for Nix expressions using Go modules (and the associated build infrastructure).
+It has quite some differences to `buildGoModule` which are laid out in https://www.tweag.io/blog/2021-03-04-gomod2nix/.
+
+I don't feel quite ready yet to promote `buildGoApplication` and `mkGoEnv` to first-class top-level attributes so in nixpkgs these will be accessed by `gomod2nix.buildGoApplication` & `gomod2nix.mkGoEnv` respectively.
+
+This is developed external over at https://github.com/tweag/gomod2nix/.
+
+This work has been sponsored by both the NLNet Foundation under the NGI Zero program and by Tweag.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188035
+base-commit: 857efbb889de332e0c42d7c3e712a4b508a96166
