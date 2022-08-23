@@ -1,15 +1,19 @@
-From: "kurumushi" <kurumushi@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm is writing config files to /
-Date: Tue, 23 Aug 2022 09:48:03 +0000
-Message-ID: <187963.c1223829508@nixpkgs.nixlore.dev>
-In-Reply-To: <187963@nixpkgs.nixlore.dev>
-References: <187963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: create missing static gzip and brotli files
+Date: Tue, 23 Aug 2022 10:00:42 +0000
+Message-ID: <187936.c1223843883@nixpkgs.nixlore.dev>
+In-Reply-To: <187936@nixpkgs.nixlore.dev>
+References: <187936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187963#issuecomment-1223829508
-X-GitHub-Login: kurumushi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936#issuecomment-1223843883
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the files in my / are exactly the files being generated in [desktop-managers/plasma5.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/plasma5.nix)
+Thanks.
+
+Do I understand it right that upstream https://github.com/mastodon/mastodon/pull/19025 and this PR are mutually exclusive? If yes I'd rather wait for wether upstream's PR gets merged or not before reviewing this one.
+
+Also I think if either of the two would get merged, we'd need the appropriate nginx config. Could you add that to the module?
