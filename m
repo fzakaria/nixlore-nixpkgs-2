@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fetchurl: disallow specifying both `sha256` and `hash`
-Date: Tue, 23 Aug 2022 15:07:46 +0000
-Message-ID: <182953.rc952751073@nixpkgs.nixlore.dev>
-In-Reply-To: <182953.patch.97afcab28478@nixpkgs.nixlore.dev>
-References: <182953@nixpkgs.nixlore.dev> <182953.patch.97afcab28478@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 15:11:33 +0000
+Message-ID: <182953.rc952755773@nixpkgs.nixlore.dev>
+In-Reply-To: <182953.rc952751073@nixpkgs.nixlore.dev>
+References: <182953@nixpkgs.nixlore.dev> <182953.rc952751073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953#discussion_r952751073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182953#discussion_r952755773
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >            sha256 = "b85d0567b8666149a93172712e68920734333c0ce7e89b78b3e987f71e5ed4f9";
 > +          hash = "";
 
-This is not ansible.
+Thanks, now I moved this hunk to the correct commit.
