@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kha84" <kha84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 2.5.3 -> 2.6.0
-Date: Tue, 23 Aug 2022 21:42:41 +0000
-Message-ID: <188092.patch.ad70d5e0baf0@nixpkgs.nixlore.dev>
-In-Reply-To: <188092@nixpkgs.nixlore.dev>
-References: <188092@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.retroarchFull on aarch64 install/build failure
+Date: Tue, 23 Aug 2022 21:43:54 +0000
+Message-ID: <188091.c1224917733@nixpkgs.nixlore.dev>
+In-Reply-To: <188091@nixpkgs.nixlore.dev>
+References: <188091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188092/commits/ad70d5e0baf07bd5e3f5da1130429d75f39d3f23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188091#issuecomment-1224917733
+X-GitHub-Login: kha84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/okteto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/okteto/default.nix b/pkgs/development/tools/okteto/default.nix
-index 47de8a0f534a..093282517117 100644
---- a/pkgs/development/tools/okteto/default.nix
-+++ b/pkgs/development/tools/okteto/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "okteto";
--  version = "2.5.3";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     rev = version;
--    sha256 = "sha256-6Iqgj5KPE6oy2mSdTdnlAgVuFafh/INbDsNs+Y4XAcs=";
-+    sha256 = "sha256-leJvrbtKTtHins46YbPm7kTpcFTC5l2idOXEz+oPeZE=";
-   };
- 
--  vendorSha256 = "sha256-W1/QBMnMdZWokWSFmHhPqmOu827bpGXS8+GFp5Iu9Ig=";
-+  vendorSha256 = "sha256-Na0t9uxmA7lIRTRp6I+eDHjUbo7YQzbMQfqDZd6T62k=";
- 
-   postPatch = ''
-     # Disable some tests that need file system & network access.
+Sure. I never built anything more complex than my Arduino projects, but I'm guessing it's time to start looking into that. For me it might take a while. A long while :)
