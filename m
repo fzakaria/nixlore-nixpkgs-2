@@ -1,18 +1,26 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocaml-vdom: init at 0.2
-Date: Tue, 23 Aug 2022 17:12:15 +0000
-Message-ID: <187622.c1224373846@nixpkgs.nixlore.dev>
-In-Reply-To: <187622@nixpkgs.nixlore.dev>
-References: <187622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sphinxHook: Add support for multiple builders
+Date: Tue, 23 Aug 2022 17:15:22 +0000
+Message-ID: <188032.rc952913381@nixpkgs.nixlore.dev>
+In-Reply-To: <188032.rc952901250@nixpkgs.nixlore.dev>
+References: <188032@nixpkgs.nixlore.dev> <188032.rc952901250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187622#issuecomment-1224373846
-X-GitHub-Login: bhootd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188032#discussion_r952913381
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to do the same. But
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1261,15 +1306,16 @@ are used in `buildPythonPackage`.
+>  - `pythonCatchConflictsHook` to check whether a Python package is not already existing.
+>  - `pythonImportsCheckHook` to check whether importing the listed modules works.
+>  - `pythonRemoveBinBytecode` to remove bytecode from the `/bin` folder.
+> +- `pythonRelaxDepsHook` will relax Python dependencies restrictions for the package.
+> +  See [example usage](#using-pythonrelaxdepshook).
+>  - `setuptoolsBuildHook` to build a wheel using `setuptools`.
+>  - `setuptoolsCheckHook` to run tests with `python setup.py test`.
+> +- `sphinxHook` to build coumentation and manages using Sphinx.
 
-1. The library's opam listing (https://opam.ocaml.org/packages/ocaml-vdom/) uses the `ocaml-vdom`. Better to be consistent.
-2. While testing the derivation, dune could find the library only with `ocaml-vdom` (https://github.com/jayesh-bhoot/ocaml-vdom-nix-derivation-demo/blob/main/dune). Interestingly, the examples in their own github repo (https://github.com/LexiFi/ocaml-vdom/blob/master/examples/demo/dune) uses just `vdom`. I couldn't figure out why, except that the `dune` files for those examples may be outdated?
+I meant to write manpages there.
