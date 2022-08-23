@@ -1,74 +1,79 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] linux: don't try to mass clean paths
-Date: Tue, 23 Aug 2022 12:43:46 +0000
-Message-ID: <188019.patch.846d001fb81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] nixos/hardware/device-tree: use symbols from the exact kernel package
+Date: Tue, 23 Aug 2022 12:43:47 +0000
+Message-ID: <188019.patch.907b497d7e76@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/846d001fb81e19703e826ee0820ee0a6b183ff7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/907b497d7e7669f3c2794ab313f8c42f80929bd6
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This whole thing is utterly broken, but let's start here.
-Should fix intermittent build failures with patchShebangs.
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ nixos/modules/hardware/device-tree.nix        | 23 ++++---------------
+ .../linux/kernel/manual-config.nix            |  2 +-
+ 2 files changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 7e734a4f13ab..36f033419a1d 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -60,7 +60,7 @@ let
-     ++ optional (lib.versionAtLeast version "5.13") zstd;
+diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+index 55852776220d..4ce3a3e6c6af 100644
+--- a/nixos/modules/hardware/device-tree.nix
++++ b/nixos/modules/hardware/device-tree.nix
+@@ -56,23 +56,6 @@ let
+     };
+   };
  
- 
--  installkernel = buildPackages.writeShellScript "installkernel" ''
-+  installkernel = buildPackages.writeShellScriptBin "installkernel" ''
-     set -e
-     mkdir -p $4
-     cp -av $2 $4
-@@ -114,10 +114,6 @@ let
-         ++ optional (lib.versionAtLeast version "5.2" && lib.versionOlder version "5.4") ./gen-kheaders-metadata.patch;
- 
-       prePatch = ''
--        for mf in $(find -name Makefile -o -name Makefile.include -o -name install.sh); do
--            echo "stripping FHS paths in \`$mf'..."
--            sed -i "$mf" -e 's|/usr/bin/||g ; s|/bin/||g ; s|/sbin/||g'
--        done
-         sed -i Makefile -e 's|= depmod|= ${buildPackages.kmod}/bin/depmod|'
- 
-         # Don't include a (random) NT_GNU_BUILD_ID, to make the build more deterministic.
-@@ -146,6 +142,11 @@ let
-         fi
- 
-         patchShebangs scripts
-+
-+        # also patch arch-specific install scripts
-+        for i in $(find arch -name install.sh); do
-+            patchShebangs "$i"
-+        done
+-  # this requires kernel package
+-  dtbsWithSymbols = pkgs.stdenv.mkDerivation {
+-    name = "dtbs-with-symbols";
+-    inherit (cfg.kernelPackage) src nativeBuildInputs depsBuildBuild;
+-    patches = map (patch: patch.patch) cfg.kernelPackage.kernelPatches;
+-    buildPhase = ''
+-      patchShebangs scripts/*
+-      substituteInPlace scripts/Makefile.lib \
+-        --replace 'DTC_FLAGS += $(DTC_FLAGS_$(basetarget))' 'DTC_FLAGS += $(DTC_FLAGS_$(basetarget)) -@'
+-      make ${pkgs.stdenv.hostPlatform.linux-kernel.baseConfig} ARCH="${pkgs.stdenv.hostPlatform.linuxArch}"
+-      make dtbs ARCH="${pkgs.stdenv.hostPlatform.linuxArch}"
+-    '';
+-    installPhase = ''
+-      make dtbs_install INSTALL_DTBS_PATH=$out/dtbs  ARCH="${pkgs.stdenv.hostPlatform.linuxArch}"
+-    '';
+-  };
+-
+   filterDTBs = src: if isNull cfg.filter
+     then "${src}/dtbs"
+     else
+@@ -83,6 +66,8 @@ let
+           | xargs -0 cp -v --no-preserve=mode --target-directory $out --parents
        '';
  
-       configurePhase = ''
-@@ -189,7 +190,6 @@ let
++  filteredDTBs = filterDTBs cfg.kernelPackage;
++
+   # Compile single Device Tree overlay source
+   # file (.dts) into its compiled variant (.dtbo)
+   compileDTS = name: f: pkgs.callPackage({ stdenv, dtc }: stdenv.mkDerivation {
+@@ -197,7 +182,7 @@ in
+     };
+ 
+     hardware.deviceTree.package = if (cfg.overlays != [])
+-      then pkgs.deviceTree.applyOverlays (filterDTBs dtbsWithSymbols) (withDTBOs cfg.overlays)
+-      else (filterDTBs cfg.kernelPackage);
++      then pkgs.deviceTree.applyOverlays filteredDTBs (withDTBOs cfg.overlays)
++      else filteredDTBs;
+   };
+ }
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 36f033419a1d..a7d31de6eb75 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -186,7 +186,7 @@ let
+         kernelConf.target
+         "vmlinux"  # for "perf" and things like that
+       ] ++ optional isModular "modules"
+-        ++ optional buildDTBs "dtbs"
++        ++ optionals buildDTBs ["dtbs" "DTC_FLAGS=-@"]
        ++ extraMakeFlags;
  
        installFlags = [
--        "INSTALLKERNEL=${installkernel}"
-         "INSTALL_PATH=$(out)"
-       ] ++ (optional isModular "INSTALL_MOD_PATH=$(out)")
-       ++ optional installsFirmware "INSTALL_FW_PATH=$(out)/lib/firmware"
-@@ -197,6 +197,9 @@ let
- 
-       preInstall = ''
-         installFlagsArray+=("-j$NIX_BUILD_CORES")
-+
-+        # the install scripts expect to find installkernel in ~/bin/installkernel
-+        export HOME=${installkernel}
-       '';
- 
-       # Some image types need special install targets (e.g. uImage is installed with make uinstall)
