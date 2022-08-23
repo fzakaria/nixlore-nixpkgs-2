@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
-Date: Tue, 23 Aug 2022 09:18:06 +0000
-Message-ID: <187960.rc952366525@nixpkgs.nixlore.dev>
-In-Reply-To: <187960@nixpkgs.nixlore.dev>
-References: <187960@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 09:18:49 +0000
+Message-ID: <187960.rc952367287@nixpkgs.nixlore.dev>
+In-Reply-To: <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
+References: <187960@nixpkgs.nixlore.dev> <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r952366525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r952367287
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -164,6 +164,8 @@ Use `configure.packages` instead.
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -1,39 +1,75 @@
+> [...]
+>    };
+> -  appimageContents = appimageTools.extractType2 { inherit name src; };
 >  
->  - The `pass-secret-service` package now includes systemd units from upstream, so adding it to the NixOS `services.dbus.packages` option will make it start automatically as a systemd user service when an application tries to talk to the libsecret D-Bus API.
->  
-> +- The `heroic` package is now wrapped in a FHS environment so that [third-party Wine builds](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Wine-and-Proton) (such as Wine-GE) will work.  The bare `heroic` package is named `heroic-unwrapped`.
-> +
+> -in
+> -appimageTools.wrapType2 {
+> -  inherit name src;
+> +  packageJSON = "${src}/package.json";
+> +  yarnLock = "${src}/yarn.lock";
 
-Is that so note worthy? I wouldn't have created a changelog entry here.
+Thats IFD and not allowed. You would need to use the FOD variant or vendor the file.
