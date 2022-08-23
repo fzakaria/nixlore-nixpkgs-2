@@ -1,13 +1,13 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ndi: 4 -> 5.5.1
-Date: Tue, 23 Aug 2022 18:37:33 +0000
-Message-ID: <181614.rc952987697@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 19:02:28 +0000
+Message-ID: <181614.rc953007931@nixpkgs.nixlore.dev>
 In-Reply-To: <181614.rc922708611@nixpkgs.nixlore.dev>
 References: <181614@nixpkgs.nixlore.dev> <181614.rc922708611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181614#discussion_r952987697
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181614#discussion_r953007931
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    name    = "${installerName}.tar.gz";
 > +    sha256  = "1ypkk2861m21v3ysjmwfwqz2pghc3bbmh4v80nkv983wb7yqmjlv";
 
-Sorry, I wrote this review back in July but forgot to submit it. Thanks for bumping the version! 😓
+Hah, no worries :+1: Hopefully the update script will help...
