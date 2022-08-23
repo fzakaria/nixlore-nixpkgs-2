@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] qnotero: 2.3.0 -> 2.3.1
-Date: Tue, 23 Aug 2022 12:43:03 +0000
-Message-ID: <188019.patch.4f95e2453ef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] reaverwps-t6x: 1.6.5 -> 1.6.6
+Date: Tue, 23 Aug 2022 12:43:04 +0000
+Message-ID: <188019.patch.49b497809cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/4f95e2453ef2385d1bb9d81007a51d3fdbf002af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/49b497809cfa14845c85485f76d174b945570a15
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/qnotero/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/reaver-wps-t6x/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/qnotero/default.nix b/pkgs/applications/office/qnotero/default.nix
-index 92d2bba77705..e13cdc9c71c0 100644
---- a/pkgs/applications/office/qnotero/default.nix
-+++ b/pkgs/applications/office/qnotero/default.nix
-@@ -3,13 +3,13 @@
- python3Packages.buildPythonPackage rec {
-   pname = "qnotero";
+diff --git a/pkgs/tools/networking/reaver-wps-t6x/default.nix b/pkgs/tools/networking/reaver-wps-t6x/default.nix
+index 4f2c564db597..cd3d1bfed694 100644
+--- a/pkgs/tools/networking/reaver-wps-t6x/default.nix
++++ b/pkgs/tools/networking/reaver-wps-t6x/default.nix
+@@ -2,13 +2,13 @@
  
--  version = "2.3.0";
-+  version = "2.3.1";
+ stdenv.mkDerivation rec {
+   pname = "reaver-wps-t6x";
+-  version = "1.6.5";
++  version = "1.6.6";
  
    src = fetchFromGitHub {
-     owner = "ealbiter";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0y2xph4ha07slni039s034cn1wsk3q2d86hihy97h4ch47ignv20";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-Rym7neluRbYCpuezRQyLc6gSl3xbVR9fvhOxxW5+Nzo=";
+     owner = "t6x";
+     repo = "reaver-wps-fork-t6x";
+     rev = "v${version}";
+-    sha256 = "03v5jyb4if74rpg0mcd8700snb120b6w2gnsa3aqdgj5676ic5dn";
++    sha256 = "sha256-7g4ZRkyu0TIOUw68dSPP4RyIRyeq1GgUMYFVSQB8/1I=";
    };
  
-   propagatedBuildInputs = [ python3Packages.pyqt5 wrapQtAppsHook ];
+   nativeBuildInputs = [ makeWrapper ];
