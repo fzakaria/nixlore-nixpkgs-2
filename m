@@ -1,15 +1,31 @@
-From: "b-zee" <b-zee@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-08-01 -> 2022-08-22
-Date: Tue, 23 Aug 2022 22:39:36 +0000
-Message-ID: <187989.c1224960895@nixpkgs.nixlore.dev>
-In-Reply-To: <187989@nixpkgs.nixlore.dev>
-References: <187989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
+Date: Tue, 23 Aug 2022 22:54:29 +0000
+Message-ID: <187960.rc953172677@nixpkgs.nixlore.dev>
+In-Reply-To: <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
+References: <187960@nixpkgs.nixlore.dev> <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187989#issuecomment-1224960895
-X-GitHub-Login: b-zee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r953172677
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica I have implemented your suggestions. Let me know if they're not what you expected or there is more to do.
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -1,39 +1,69 @@
+> [...]
+>  
+>    meta = with lib; {
+> -    description = "A Native GUI Epic Games Launcher for Linux, Windows and Mac";
+> +    description = "A Native GOG and Epic Games Launcher for Linux, Windows and Mac";
+>      homepage = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher";
+>      license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ wolfangaukang ];
+> +    maintainers = with maintainers; [ wolfangaukang aidalgol ];
+
+```suggestion
+    maintainers = with maintainers; [ aidalgol ];
+```
+
+As the whole package is being restructured, I'd rather have myself removed from the maintainers list.
