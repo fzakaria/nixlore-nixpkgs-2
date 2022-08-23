@@ -1,39 +1,85 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zint: 2.11.0 -> 2.11.1
-Date: Tue, 23 Aug 2022 08:49:29 +0000
-Message-ID: <187991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zint: 2.11.0 -> 2.11.1
+Date: Tue, 23 Aug 2022 08:49:30 +0000
+Message-ID: <187991.patch.c9a8985bdb48@nixpkgs.nixlore.dev>
+In-Reply-To: <187991@nixpkgs.nixlore.dev>
+References: <187991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187991/commits/c9a8985bdb489605af97055cc3441bfc72f002ba
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187991
-base-commit: cd1e6af2c552c97582889d22c2536c9e10ab86f7
+ pkgs/development/libraries/zint/default.nix | 30 ++++++++++++---------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/zint/default.nix b/pkgs/development/libraries/zint/default.nix
+index e7663009c59d..ae5582f4d3be 100644
+--- a/pkgs/development/libraries/zint/default.nix
++++ b/pkgs/development/libraries/zint/default.nix
+@@ -4,35 +4,41 @@
+ , wrapQtAppsHook
+ , cmake
+ , qtbase
++, qtsvg
+ , qttools
+-, nix-update-script
++, testers
++, zint
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "zint";
+-  version = "2.11.0";
++  version = "2.11.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "woo-j";
++    owner = "zint";
+     repo = "zint";
+     rev = version;
+-    sha256 = "sha256-DtfyXBBEDcltGUAutHl/ksRTTYmS7Ll9kjfgD7NmBbA=";
++    sha256 = "sha256-ozhXy7ftmGz1XvmF8AS1ifWJ3Q5hLSsysB8qLUP60n8=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+ 
+-  buildInputs = [ qtbase qttools ];
++  buildInputs = [ qtbase qtsvg qttools ];
++
++  cmakeFlags = [ "-DZINT_QT6:BOOL=ON" ];
+ 
+   postInstall = ''
+-    install -Dm644 $src/zint-qt.desktop $out/share/applications/zint-qt.desktop
+-    install -Dm644 $src/zint-qt.png $out/share/pixmaps/zint-qt.png
+-    install -Dm644 $src/frontend_qt/images/scalable/zint-qt.svg $out/share/icons/hicolor/scalable/apps/zint-qt.svg
++    install -Dm644 -t $out/share/applications $src/zint-qt.desktop
++    install -Dm644 -t $out/share/pixmaps $src/zint-qt.png
++    install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    attrPath = pname;
++  passthru.tests.version = testers.testVersion {
++    package = zint;
++    command = "zint --version";
++    inherit version;
+   };
+ 
+   meta = with lib; {
+@@ -43,8 +49,8 @@ stdenv.mkDerivation rec {
+       GUI, a CLI command line executable and a library with an API to allow
+       developers access to the capabilities of Zint.
+     '';
+-    homepage = "http://www.zint.org.uk";
+-    changelog = "https://github.com/woo-j/zint/blob/${version}/ChangeLog";
++    homepage = "https://www.zint.org.uk";
++    changelog = "https://github.com/zint/zint/blob/${version}/ChangeLog";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ azahi ];
+   };
