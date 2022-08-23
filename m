@@ -1,17 +1,27 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "unhammer" <unhammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocaml-vdom: init at 0.2
-Date: Tue, 23 Aug 2022 17:18:36 +0000
-Message-ID: <187622.c1224385117@nixpkgs.nixlore.dev>
-In-Reply-To: <187622@nixpkgs.nixlore.dev>
-References: <187622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cg3: init at version 1.3.7
+Date: Tue, 23 Aug 2022 17:20:34 +0000
+Message-ID: <188011.rc952920381@nixpkgs.nixlore.dev>
+In-Reply-To: <188011.rc952610900@nixpkgs.nixlore.dev>
+References: <188011@nixpkgs.nixlore.dev> <188011.rc952610900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187622#issuecomment-1224385117
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011#discussion_r952920381
+X-GitHub-Login: unhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2\. While testing the derivation, dune could find the library only with `ocaml-vdom` (https://github.com/jayesh-bhoot/ocaml-vdom-nix-derivation-demo/blob/main/dune). Interestingly, the examples in their own github repo (https://github.com/LexiFi/ocaml-vdom/blob/master/examples/demo/dune) uses just `vdom`. I couldn't figure out why, except that the `dune` files for those examples may be outdated?
+> diff --git a/pkgs/development/interpreters/cg3/default.nix b/pkgs/development/interpreters/cg3/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  # TODO: tcmalloc unless darwin?
+> +  # option(ENABLE_PYTHON_BINDINGS "Set to ON to build the Python wrapper" OFF)
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/GrammarSoft/cg3";
+> +    description = "Constraint Grammar interpreter, compiler and applicator vislcg3";
+> +    maintainers = [ lib.maintainers ];
 
-yes, it looks like they changed the library name https://github.com/LexiFi/ocaml-vdom/commit/948bcae4ac922e3260f1aee956063f1727dc441d
+Oh I wasn't sure about that one. Should I add myself to maintainers/maintainers-list.nix?
