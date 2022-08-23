@@ -1,45 +1,66 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "Ian McFarlane" <i.mcfarlane2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromium: added patch for declarative extension installation
-Date: Tue, 23 Aug 2022 20:37:32 +0000
-Message-ID: <188086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: added patch for declarative extension installation
+Date: Tue, 23 Aug 2022 20:37:33 +0000
+Message-ID: <188086.patch.5ad829df59d5@nixpkgs.nixlore.dev>
+In-Reply-To: <188086@nixpkgs.nixlore.dev>
+References: <188086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086/commits/5ad829df59d58f520d3289c1a8e3d8eeb2b32b79
 X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a patch to chromium and ungoogled-chromium that makes the browser search for extension definitions using an environment variable ``CHROMIUM_EXTENSION_DIRECTORY`` instead of ``/usr/share/chromium/extensions`` This would also allow for fixes to the following home-manager issues: [#2216](https://github.com/nix-community/home-manager/issues/2216) [#2585](https://github.com/nix-community/home-manager/issues/2585)
-
-Not checking the "Fits CONTRIBUTING.md" yet, as this is my first PR. Let me know if anything is formatted incorrectly.
-
-Linked issue [here](https://github.com/NixOS/nixpkgs/issues/187899)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188086
-base-commit: fa066dd74ef4228f71388be45fb98cb6cc8a1729
+ .../networking/browsers/chromium/common.nix   |  4 +++
+ .../patches/extension-search-path.patch       | 25 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/extension-search-path.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 1cfc90dd4f14..7583950f060e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -160,6 +160,10 @@ let
+       ./patches/no-build-timestamps.patch
+       # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
+       ./patches/widevine-79.patch
++      # for declarative extension installation
++      # (search for extensions at CHROMIUM_EXTENSION_DIRECTORY instead of 
++      # /usr/share/chromium/extensions)
++      ./patches/extension-search-path.patch
+     ];
+ 
+     postPatch = ''
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/extension-search-path.patch b/pkgs/applications/networking/browsers/chromium/patches/extension-search-path.patch
+new file mode 100644
+index 000000000000..e092b039eb85
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/extension-search-path.patch
+@@ -0,0 +1,25 @@
++--- a/chrome/common/chrome_paths.cc
+++++ b/chrome/common/chrome_paths.cc
++@@ -4,6 +4,7 @@
++ 
++ #include "chrome/common/chrome_paths.h"
++ 
+++#include "base/environment.h"
++ #include "base/files/file_util.h"
++ #include "base/logging.h"
++ #include "base/native_library.h"
++@@ -511,7 +512,13 @@
++ #endif
++ #if defined(OS_LINUX) || defined(OS_CHROMEOS)
++     case chrome::DIR_STANDALONE_EXTERNAL_EXTENSIONS: {
++-      cur = base::FilePath(kFilepathSinglePrefExtensions);
+++      std::unique_ptr<base::Environment> environment(base::Environment::Create());
+++      std::string extension_dir;
+++      if (environment->GetVar("CHROMIUM_EXTENSION_DIRECTORY", &extension_dir)) {
+++        cur = base::FilePath(extension_dir);
+++      } else {
+++        cur = base::FilePath(kFilepathSinglePrefExtensions);
+++      }
++       break;
++     }
++ #endif
