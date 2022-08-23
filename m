@@ -1,45 +1,22 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kf.solid.backends.fstab: "Couldn't find executable mount in /sbin:/bin:/usr/sbin:/usr/bin"
-Date: Tue, 23 Aug 2022 22:26:00 +0000
-Message-ID: <188098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.omegaconf: 2.2.2 -> 2.2.3
+Date: Tue, 23 Aug 2022 22:29:22 +0000
+Message-ID: <188097.c1224954275@nixpkgs.nixlore.dev>
+In-Reply-To: <188097@nixpkgs.nixlore.dev>
+References: <188097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188098
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188097#issuecomment-1224954275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There are hard-coded paths in `src/solid/devices/backends/fstab/fstabhandling.cpp`.
+Result of `nixpkgs-review pr 188097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/KDE/solid/blob/4c4e130a3d49aae025a04ed0a15c71fb9a218138/src/solid/devices/backends/fstab/fstabhandling.cpp#L276
+  4 packages built:
 
-This should map to the `plasma5Packages.solid` package.
-
-### Steps To Reproduce
-Noticed after starting `dolphin` in a terminal and attempting to navigate into a NFS mount.
-
-### Expected behavior
-No warning emitted.
-
-### Notify maintainers
-@NixOS/qt-kde
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.2, NixOS, 22.11 (Raccoon), 22.11pre402057.13711c9ab9f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(sna): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188098
+- python310Packages.hydra
+- python310Packages.omegaconf
+- python39Packages.hydra
+- python39Packages.omegaconf
