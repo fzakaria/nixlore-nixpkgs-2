@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.robotsuite: fix failing build
-Date: Tue, 23 Aug 2022 13:11:52 +0000
-Message-ID: <187786.merged.1661260312@nixpkgs.nixlore.dev>
-In-Reply-To: <187786@nixpkgs.nixlore.dev>
-References: <187786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cg3: init at version 1.3.7
+Date: Tue, 23 Aug 2022 13:12:14 +0000
+Message-ID: <188011.rc952609918@nixpkgs.nixlore.dev>
+In-Reply-To: <188011.patch.44cf3379a246@nixpkgs.nixlore.dev>
+References: <188011@nixpkgs.nixlore.dev> <188011.patch.44cf3379a246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187786
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011#discussion_r952609918
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34fcb7ec2860bd50c5c445a381d4afe6a2dfb7f5.
+> diff --git a/pkgs/development/interpreters/cg3/default.nix b/pkgs/development/interpreters/cg3/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "cg3";
+> +  version = "1.3.7";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/GrammarSoft/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+
+Is there a reason not to use the `fetchFromGitHub` here like other packages normally do?
