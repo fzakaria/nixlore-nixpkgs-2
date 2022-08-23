@@ -1,15 +1,17 @@
-From: "3nprob" <3nprob@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DNS responses are cached
-Date: Tue, 16 Aug 2022 05:15:45 +0000
-Message-ID: <135888.c1216157001@nixpkgs.nixlore.dev>
-In-Reply-To: <135888@nixpkgs.nixlore.dev>
-References: <135888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbear: expose optional scp support
+Date: Tue, 23 Aug 2022 13:45:29 +0000
+Message-ID: <136006.r1082206063@nixpkgs.nixlore.dev>
+In-Reply-To: <136006@nixpkgs.nixlore.dev>
+References: <136006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-1216157001
-X-GitHub-Login: 3nprob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136006#pullrequestreview-1082206063
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stale not stale
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
