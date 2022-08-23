@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
-Date: Tue, 23 Aug 2022 20:40:55 +0000
-Message-ID: <187204.c1224855923@nixpkgs.nixlore.dev>
-In-Reply-To: <187204@nixpkgs.nixlore.dev>
-References: <187204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 3.6.0 -> 3.6.1
+Date: Tue, 23 Aug 2022 21:14:03 +0000
+Message-ID: <187479.merged.1661289243@nixpkgs.nixlore.dev>
+In-Reply-To: <187479@nixpkgs.nixlore.dev>
+References: <187479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187204#issuecomment-1224855923
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187479
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm discussing stable.
+Merged into master as fe568f415d03d230e69985c72c995943915bc6a7.
