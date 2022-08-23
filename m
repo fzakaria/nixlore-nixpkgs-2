@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.omegaconf: 2.2.2 -> 2.2.3
-Date: Tue, 23 Aug 2022 22:29:22 +0000
-Message-ID: <188097.c1224954275@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 22:30:06 +0000
+Message-ID: <188097.c1224954783@nixpkgs.nixlore.dev>
 In-Reply-To: <188097@nixpkgs.nixlore.dev>
 References: <188097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188097#issuecomment-1224954275
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188097#issuecomment-1224954783
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
