@@ -1,19 +1,20 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: add udev rules
-Date: Tue, 23 Aug 2022 14:34:42 +0000
-Message-ID: <188025.r1082296321@nixpkgs.nixlore.dev>
-In-Reply-To: <188025@nixpkgs.nixlore.dev>
-References: <188025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gcc12: 12.1.0 -> 12.2.0
+Date: Tue, 23 Aug 2022 14:35:15 +0000
+Message-ID: <188036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188025#pullrequestreview-1082296321
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188036
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #187418.
 
-lgtm, provided ofborg succeeds. I can confirm upstream's DS4 rules work, and I can't see why their DS3/dualsense wouldn't.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188036
+base-commit: b9fd420fa535fd254c6f1f26df770b32a9dc98b4
