@@ -1,54 +1,39 @@
-From: "badcold" <badcold@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Transmission: transmission-remote --move gives "Read-only file system" error
-Date: Tue, 23 Aug 2022 17:38:30 +0000
-Message-ID: <188059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redwax-tool: init at 0.9.1
+Date: Tue, 23 Aug 2022 18:11:38 +0000
+Message-ID: <188060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188059
-X-GitHub-Login: badcold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188060
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-transmission-daemon is not allowed to move files in any directory outside of the ones that are explicitly set in the configuration:
-services.transmission.settings.incomplete-dir
-services.transmission.settings.download-dir
-(I suspect also watch-dir but I haven't tried)
+###### Description of changes
 
-Example, even though the transmission user is allowed to write in "/mnt/nas/transmission/arm", "transmission-remote -t 19 --move /mnt/nas/transmission/arm/" respond "success" but nothing happens and the following can be found in journalctl:
-```
-Aug 23 14:51:35 nixos transmission-daemon[96395]: [2022-08-23 14:51:35.972] Couldn't create "/mnt/nas/transmission/arm/": Read-only file system (/build/source/libtransmission/file-posix.c:243)
-Aug 23 14:51:35 nixos transmission-daemon[96395]: [2022-08-23 14:51:35.972] 2022-04-04-raspios-bullseye-armhf-lite.img.xz moving "/mnt/nas/transmission/incomplete//2022-04-04-raspios-bullseye-armhf-lite.img.xz" to "/mnt/nas/transmission/arm//2022-04-04-raspios-bullseye-armhf-lite.img.xz" (/build/source/libtransmission/torrent.c:3294)
-Aug 23 14:51:35 nixos transmission-daemon[96395]: [2022-08-23 14:51:35.972] Couldn't create "/mnt/nas/transmission/arm": Read-only file system (/build/source/libtransmission/file-posix.c:243)
-Aug 23 14:51:35 nixos transmission-daemon[96395]: [2022-08-23 14:51:35.972] 2022-04-04-raspios-bullseye-armhf-lite.img.xz error moving "/mnt/nas/transmission/incomplete//2022-04-04-raspios-bullseye-armhf-lite.img.xz" to "/mnt/nas/transmission/arm//2022-04-04-raspios-bullseye-armhf-lite.img.xz": Unable to create directory for new file: Read-only file system (/build/source/libtransmission/torrent.c:3299)
-```
+###### Things done
 
-
-### Additional context
-Since moving back and forth between incomplete-dir and download-dir does works I tried a few things :
-- moving to subdirectories of download-dir
-- moving to services.transmission.home
-- setting services.transmission.downloadDirPermissions to 777
-- removing services.transmission.downloadDirPermissions and adding a system.activationScripts.transmission-daemon configuration that mimicks what I found in transmission.nix, adding extra folders
-
-None of the above changed the outcome.
-
-### Notify maintainers
-@ju1m 
-
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.2351.e4c9d950a3c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(nuc): `"home-manager-22.05.tar.gz, nixos-22.05"`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/188059
+GitHub: https://github.com/NixOS/nixpkgs/pull/188060
+base-commit: 1ded9c47d54c1fcd3a9e6a4ed4e2bb65984ca691
