@@ -1,37 +1,15 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbootxyz-efi: 2.0.53 -> 2.0.60
-Date: Tue, 23 Aug 2022 19:49:04 +0000
-Message-ID: <188080.patch.05cd68959255@nixpkgs.nixlore.dev>
-In-Reply-To: <188080@nixpkgs.nixlore.dev>
-References: <188080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-benedict: 0.25.2 -> 0.25.3
+Date: Tue, 23 Aug 2022 20:15:49 +0000
+Message-ID: <188067.merged.1661285749@nixpkgs.nixlore.dev>
+In-Reply-To: <188067@nixpkgs.nixlore.dev>
+References: <188067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188080/commits/05cd689592554540328ac08588c548a891ac6b96
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/netbootxyz-efi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/netbootxyz-efi/default.nix b/pkgs/tools/misc/netbootxyz-efi/default.nix
-index 1394a8e745cb..55588f46ac9f 100644
---- a/pkgs/tools/misc/netbootxyz-efi/default.nix
-+++ b/pkgs/tools/misc/netbootxyz-efi/default.nix
-@@ -4,12 +4,12 @@
- 
- let
-   pname = "netboot.xyz-efi";
--  version = "2.0.53";
-+  version = "2.0.60";
- in fetchurl {
-   name = "${pname}-${version}";
- 
-   url = "https://github.com/netbootxyz/netboot.xyz/releases/download/${version}/netboot.xyz.efi";
--  sha256 = "sha256-v7XqrhG94BLTpDHDazTiowQUXu/ITEcgVMmhlqgmSQE=";
-+  sha256 = "sha256-E4NiziF1W1U0FcV2KWj3YVCGtbrKI48RDBpSw2NAMc0=";
- 
-   meta = with lib; {
-     homepage = "https://netboot.xyz/";
+Merged into master as 1d6f3e9a1c2a84b1d1bd48cb8915711cc7eb88bf.
