@@ -1,16 +1,23 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tessen: init at unstable-2022-08-04
-Date: Tue, 23 Aug 2022 11:32:14 +0000
-Message-ID: <187900.c1223938372@nixpkgs.nixlore.dev>
-In-Reply-To: <187900@nixpkgs.nixlore.dev>
-References: <187900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightspark: 0.8.5 -> 0.8.6
+Date: Tue, 23 Aug 2022 11:34:55 +0000
+Message-ID: <187767.r1081983928@nixpkgs.nixlore.dev>
+In-Reply-To: <187767@nixpkgs.nixlore.dev>
+References: <187767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187900#issuecomment-1223938372
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187767#pullrequestreview-1081983928
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @legendofmiracles @artturi
-I'd appreciate a review :)
+Approved.
+
+Result of `nixpkgs-review pr 187767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lightspark
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
