@@ -1,41 +1,55 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.domain-name:_0.3.0_=E2=86=92_0.4.0?=
-Date: Tue, 23 Aug 2022 12:23:55 +0000
-Message-ID: <188014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.domain-name:_0.3.0_=E2=86=92_0.4.0?=
+Date: Tue, 23 Aug 2022 12:23:56 +0000
+Message-ID: <188014.patch.f930cab9a1fa@nixpkgs.nixlore.dev>
+In-Reply-To: <188014@nixpkgs.nixlore.dev>
+References: <188014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188014/commits/f930cab9a1faead46522907d6f51a62d6a722f5c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Drop dependency on `fmt`: https://github.com/hannesm/domain-name/blob/v0.4.0/CHANGES.md#v040-2022-01-07
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188014
-base-commit: 2c166749c9ef9440defccf94f50cc8f1a9852b3c
+ .../ocaml-modules/domain-name/default.nix       | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
+index a34c06aa8ee1..57a1d67ac2eb 100644
+--- a/pkgs/development/ocaml-modules/domain-name/default.nix
++++ b/pkgs/development/ocaml-modules/domain-name/default.nix
+@@ -1,26 +1,21 @@
+-{ lib, buildDunePackage, fetchurl
++{ lib, buildDunePackage, ocaml, fetchurl
+ , alcotest
+-, astring, fmt
+ }:
+ 
+ buildDunePackage rec {
+   pname = "domain-name";
+-  version = "0.3.0";
+-
+-  useDune2 = true;
++  version = "0.4.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-v${version}.tbz";
+-    sha256 = "12kc9p2a2fi1ipc2hyhbzivxpph3npglxwdgvhd6v20rqqdyvnad";
++    url = "https://github.com/hannesm/domain-name/releases/download/v${version}/domain-name-${version}.tbz";
++    sha256 = "sha256-pcBuIoRYlSAZc+gS/jAZJ00duBwKeHPabIAHxK0hCMU=";
+   };
+ 
+-  minimumOCamlVersion = "4.03";
++  minimalOCamlVersion = "4.04";
+ 
+   checkInputs = [ alcotest ];
+ 
+-  propagatedBuildInputs = [ astring fmt ];
+-
+-  doCheck = true;
++  doCheck = lib.versionAtLeast ocaml.version "4.05";
+ 
+   meta = {
+     homepage = "https://github.com/hannesm/domain-name";
