@@ -1,41 +1,76 @@
-From: "martiert" <martiert@users.noreply.github.com>
+From: =?utf-8?q?Martin_Erts=C3=A5s?= <martiert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/luksroot: Support adding a list of credentials to fido2luks
-Date: Tue, 23 Aug 2022 12:00:54 +0000
-Message-ID: <188009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/luksroot: Support adding a list of credentials to fido2luks
+Date: Tue, 23 Aug 2022 12:00:55 +0000
+Message-ID: <188009.patch.5e4921013b19@nixpkgs.nixlore.dev>
+In-Reply-To: <188009@nixpkgs.nixlore.dev>
+References: <188009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009/commits/5e4921013b1999196bc07ec9992a72ebade8ae01
 X-GitHub-Login: martiert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This adds support for using multiple fido2 keys for luks decryption
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188009
-base-commit: d168bd6447a13e24f36b03071d5207458c066224
+ nixos/modules/system/boot/luksroot.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 78301a57bd97..d8f273a43425 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -148,6 +148,7 @@ let
+            + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
+            + optionalString (dev.header != null) " --header=${dev.header}";
+     cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
++    fido2luksCredentials = dev.fido2.credentials ++ optional (dev.fido2.credential != null) dev.fido2.credential;
+   in ''
+     # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+     # if on a USB drive.
+@@ -417,7 +418,7 @@ let
+     }
+     ''}
+ 
+-    ${optionalString (luks.fido2Support && (dev.fido2.credential != null)) ''
++    ${optionalString (luks.fido2Support && fido2luksCredentials != []) ''
+ 
+     open_with_hardware() {
+       local passsphrase
+@@ -433,7 +434,7 @@ let
+           echo "Please move your mouse to create needed randomness."
+         ''}
+           echo "Waiting for your FIDO2 device..."
+-          fido2luks open${optionalString dev.allowDiscards " --allow-discards"} ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
++          fido2luks open${optionalString dev.allowDiscards " --allow-discards"} ${dev.device} ${dev.name} "${builtins.concatStringsSep "," fido2luksCredentials}" --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
+         if [ $? -ne 0 ]; then
+           echo "No FIDO2 key found, falling back to normal open procedure"
+           open_normally
+@@ -444,7 +445,7 @@ let
+     # commands to run right before we mount our device
+     ${dev.preOpenCommands}
+ 
+-    ${if (luks.yubikeySupport && (dev.yubikey != null)) || (luks.gpgSupport && (dev.gpgCard != null)) || (luks.fido2Support && (dev.fido2.credential != null)) then ''
++    ${if (luks.yubikeySupport && (dev.yubikey != null)) || (luks.gpgSupport && (dev.gpgCard != null)) || (luks.fido2Support && fido2luksCredentials != []) then ''
+     open_with_hardware
+     '' else ''
+     open_normally
+@@ -695,6 +696,17 @@ in
+               description = lib.mdDoc "The FIDO2 credential ID.";
+             };
+ 
++            credentials = mkOption {
++              default = [];
++              example = [ "f1d00200d8dc783f7fb1e10ace8da27f8312d72692abfca2f7e4960a73f48e82e1f7571f6ebfcee9fb434f9886ccc8fcc52a6614d8d2" ];
++              type = types.listOf types.str;
++              description = lib.mdDoc ''
++                List of FIDO2 credential IDs.
++
++                Use this if you have multiple FIDO2 keys you want to use for the same luks device.
++              '';
++            };
++
+             gracePeriod = mkOption {
+               default = 10;
+               type = types.int;
