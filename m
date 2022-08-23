@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-wipe: 0.3.2 -> 0.3.3
-Date: Tue, 23 Aug 2022 11:42:47 +0000
-Message-ID: <187988.merged.1661254967@nixpkgs.nixlore.dev>
-In-Reply-To: <187988@nixpkgs.nixlore.dev>
-References: <187988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfeed: 1.5 -> 1.6
+Date: Tue, 23 Aug 2022 11:45:33 +0000
+Message-ID: <187680.c1223952386@nixpkgs.nixlore.dev>
+In-Reply-To: <187680@nixpkgs.nixlore.dev>
+References: <187680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187988
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187680#issuecomment-1223952386
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c166749c9ef9440defccf94f50cc8f1a9852b3c.
+@matthiasbeyer Have you got a commandline example that works for you? I'm testing on linux intel and get only blank screen from every formatter, whatever feed I try.
