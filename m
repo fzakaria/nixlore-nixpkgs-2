@@ -1,62 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-benedict: 0.25.2 -> 0.25.3
-Date: Tue, 23 Aug 2022 18:42:30 +0000
-Message-ID: <188067.patch.a4a167f5b7e0@nixpkgs.nixlore.dev>
-In-Reply-To: <188067@nixpkgs.nixlore.dev>
-References: <188067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.peaqevcore: 5.10.5 -> 5.12.0
+Date: Tue, 23 Aug 2022 18:43:04 +0000
+Message-ID: <188066.c1224592568@nixpkgs.nixlore.dev>
+In-Reply-To: <188066@nixpkgs.nixlore.dev>
+References: <188066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188067/commits/a4a167f5b7e099f60b6acd0fe91abf6dce95ba38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188066#issuecomment-1224592568
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-benedict/default.nix        | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 188066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-benedict/default.nix b/pkgs/development/python-modules/python-benedict/default.nix
-index 96601c6750ac..542b04f15bdf 100644
---- a/pkgs/development/python-modules/python-benedict/default.nix
-+++ b/pkgs/development/python-modules/python-benedict/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-benedict";
--  version = "0.25.2";
-+  version = "0.25.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,14 +29,9 @@ buildPythonPackage rec {
-     owner = "fabiocaccamo";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-WSsT+p23VctVt9A+WFKNHcgUHFijfT775eMF3RzaXDA=";
-+    hash = "sha256-hvXcww2h83azvC9MnJHje3tnHpcvup709LoKoegdG4I=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "mailchecker >= 4.1.0, < 5.0.0" "mailchecker >= 4.1.0"
--  '';
--
-   propagatedBuildInputs = [
-     mailchecker
-     phonenumbers
-@@ -47,13 +42,13 @@ buildPythonPackage rec {
-     ftfy
-     orjson
-     requests
--    six
-     toml
-     xmltodict
-   ];
- 
-   checkInputs = [
-     pytestCheckHook
-+    six
-   ];
- 
-   disabledTests = [
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
