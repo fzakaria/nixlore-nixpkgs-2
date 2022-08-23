@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_19: 5.19.2 -> 5.19.3
-Date: Tue, 23 Aug 2022 13:24:04 +0000
-Message-ID: <188022.c1224072720@nixpkgs.nixlore.dev>
-In-Reply-To: <188022@nixpkgs.nixlore.dev>
-References: <188022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernel updates 2022-08-23
+Date: Tue, 23 Aug 2022 13:24:58 +0000
+Message-ID: <188027.r1082169760@nixpkgs.nixlore.dev>
+In-Reply-To: <188027@nixpkgs.nixlore.dev>
+References: <188027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188022#issuecomment-1224072720
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188027#pullrequestreview-1082169760
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--> #188027
+Approved.
+
+Diff LGTM, don't have a big computer to test right now.
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
