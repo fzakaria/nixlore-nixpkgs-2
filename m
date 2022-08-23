@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm is writing config files to /
-Date: Tue, 23 Aug 2022 09:10:00 +0000
-Message-ID: <187963.c1223783408@nixpkgs.nixlore.dev>
-In-Reply-To: <187963@nixpkgs.nixlore.dev>
-References: <187963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
+Date: Tue, 23 Aug 2022 09:18:06 +0000
+Message-ID: <187960.rc952366525@nixpkgs.nixlore.dev>
+In-Reply-To: <187960@nixpkgs.nixlore.dev>
+References: <187960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187963#issuecomment-1223783408
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r952366525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I can reproduce. For my case, in `/.cache` I saw one single file with `ksycoca5_` prefix, after some search it is likely cache for kbuildsycoca5 (`libsForQt5.kservice`). I have no idea what that package does so far though.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -164,6 +164,8 @@ Use `configure.packages` instead.
+>  
+>  - The `pass-secret-service` package now includes systemd units from upstream, so adding it to the NixOS `services.dbus.packages` option will make it start automatically as a systemd user service when an application tries to talk to the libsecret D-Bus API.
+>  
+> +- The `heroic` package is now wrapped in a FHS environment so that [third-party Wine builds](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Wine-and-Proton) (such as Wine-GE) will work.  The bare `heroic` package is named `heroic-unwrapped`.
+> +
+
+Is that so note worthy? I wouldn't have created a changelog entry here.
