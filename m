@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: install shell completions via helper script
-Date: Tue, 23 Aug 2022 20:24:39 +0000
-Message-ID: <188055.merged.1661286279@nixpkgs.nixlore.dev>
-In-Reply-To: <188055@nixpkgs.nixlore.dev>
-References: <188055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sounddevice: 0.4.4 -> 0.4.5
+Date: Tue, 23 Aug 2022 20:26:05 +0000
+Message-ID: <187821.merged.1661286365@nixpkgs.nixlore.dev>
+In-Reply-To: <187821@nixpkgs.nixlore.dev>
+References: <187821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188055
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187821
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9602ee9a8b71a7d7927da4aee5c89303782e2d.
+Merged into master as 70ddb59877eb0221f39e1005009534a9a57a0d33.
