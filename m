@@ -1,19 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zint: 2.11.0 -> 2.11.1
-Date: Tue, 23 Aug 2022 08:55:26 +0000
-Message-ID: <187991.c1223765949@nixpkgs.nixlore.dev>
-In-Reply-To: <187991@nixpkgs.nixlore.dev>
-References: <187991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: Fix regression when using YubiKey devices
+Date: Tue, 23 Aug 2022 08:59:33 +0000
+Message-ID: <187562.r1081747551@nixpkgs.nixlore.dev>
+In-Reply-To: <187562@nixpkgs.nixlore.dev>
+References: <187562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187991#issuecomment-1223765949
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187562#pullrequestreview-1081747551
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Fixes the issue for me. LGTM!
 
-- zint
+Reviewed-by: FlorianFranzen <FlorianFranzen@users.noreply.github.com>
