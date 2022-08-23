@@ -1,43 +1,40 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] pythonPackages.rtslib: Add patch to fix import check
-Date: Tue, 23 Aug 2022 12:43:52 +0000
-Message-ID: <188019.patch.12c2a9824a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python310Packages.duckdb-engine: 0.2.0 -> 0.5.0
+Date: Tue, 23 Aug 2022 12:43:53 +0000
+Message-ID: <188019.patch.17fa3e8c274b@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/12c2a9824a845bb6d1c47b7ba6c82074b6b6459e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/17fa3e8c274b782cba92617bca2ddc5cad401fcd
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rtslib/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rtslib/default.nix b/pkgs/development/python-modules/rtslib/default.nix
-index ac0c0fb692ba..ff0b7d1435f7 100644
---- a/pkgs/development/python-modules/rtslib/default.nix
-+++ b/pkgs/development/python-modules/rtslib/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonPackage, six, pyudev, pygobject3 }:
-+{ lib, fetchFromGitHub, fetchpatch, buildPythonPackage, six, pyudev, pygobject3 }:
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index 234f014a7af1..c896793937cc 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "rtslib";
-@@ -11,6 +11,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-qBlr4K+LeJIC6Hwy6dN9n/VjHIUYCy8pLlRtPvooWyE=";
+   pname = "duckdb-engine";
+-  version = "0.2.0";
++  version = "0.5.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     repo = "duckdb_engine";
+     owner = "Mause";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-UoTGFsno92iejBGvCsJ/jnhKJ41K9eTGwC7DomAp7IE=";
++    hash = "sha256-6bR2pt7gUHZu4I7VmJgVsFT9u3/e4c9RAKHHlbX/Tyk=";
    };
  
-+  patches = [
-+    # <https://github.com/open-iscsi/rtslib-fb/pull/187>
-+    (fetchpatch {
-+      url = "https://github.com/zhaofengli/rtslib-fb/commit/1c3c8257940a88e65676f4333363ddf259a06723.patch";
-+      sha256 = "sha256-nDzL8pUKwKIej+6rOg7Om5AkwkClKk6qKlImbpoufz4=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ six pyudev pygobject3 ];
- 
-   meta = with lib; {
+   nativeBuildInputs = [ poetry-core ];
