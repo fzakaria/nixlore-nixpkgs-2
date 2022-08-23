@@ -1,19 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg libinput configuration is ignored
-Date: Tue, 23 Aug 2022 16:32:00 +0000
-Message-ID: <188046.c1224315428@nixpkgs.nixlore.dev>
-In-Reply-To: <188046@nixpkgs.nixlore.dev>
-References: <188046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-application: 3.0.3 -> 3.0.4
+Date: Tue, 23 Aug 2022 16:33:39 +0000
+Message-ID: <187995.rc952861657@nixpkgs.nixlore.dev>
+In-Reply-To: <187995.rc952618167@nixpkgs.nixlore.dev>
+References: <187995@nixpkgs.nixlore.dev> <187995.rc952618167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1224315428
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187995#discussion_r952861657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now, how this works actually I also have no idea.
+> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+> @@ -1,27 +1,18 @@
+> -{ stdenv, lib, isPy3k, buildPythonPackage, fetchFromGitHub, fetchpatch, zope_interface, twisted }:
+> +{ stdenv, lib, isPy3k, buildPythonPackage, fetchFromGitHub, zope_interface, twisted }:
+>  
+>  buildPythonPackage rec {
+>    pname = "python3-application";
+> -  version = "3.0.3";
+> +  version = "3.0.4";
 
-Actually, I just remembered. It is this part: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/hardware/libinput.nix#L276-L279
-
-That writes in the `/etc/X11/xorg.conf` instead: https://github.com/NixOS/nixpkgs/blob/50f9b3107a09ed35bbf3f9ab36ad2683619debd2/nixos/modules/services/x11/xserver.nix#L779-L784
+https://github.com/AGProjects/python3-application/issues/4
