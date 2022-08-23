@@ -1,41 +1,63 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayws: init at unstable-2022-03-10
-Date: Tue, 23 Aug 2022 19:33:03 +0000
-Message-ID: <188078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayws: init at unstable-2022-03-10
+Date: Tue, 23 Aug 2022 19:33:04 +0000
+Message-ID: <188078.patch.caf4a8ba2281@nixpkgs.nixlore.dev>
+In-Reply-To: <188078@nixpkgs.nixlore.dev>
+References: <188078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188078/commits/caf4a8ba22813fd1fc0022703f83817290175a0e
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a sway workspace tool which allows easy moving of workspaces to and from outputs.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188078
-base-commit: baff3fdd7411311998e7854239559bba268527ea
+ pkgs/applications/window-managers/sway/ws.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/sway/ws.nix
+
+diff --git a/pkgs/applications/window-managers/sway/ws.nix b/pkgs/applications/window-managers/sway/ws.nix
+new file mode 100644
+index 000000000000..babb252d7452
+--- /dev/null
++++ b/pkgs/applications/window-managers/sway/ws.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitLab, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "swayws";
++  version = "unstable-2022-03-10";
++
++  src = fetchFromGitLab {
++    owner = "w0lff";
++    repo = pname;
++    rev = "514f3c664439cf2c11bb9096c7e1d3b8c0b898a2";
++    sha256 = "sha256-vUnbn79v08riYLMBI8BxeBPpe/pHOWlraG7QAaohw3s=";
++  };
++
++  cargoSha256 = "sha256-PvKpcTewajvbzUHPssBahWVcAQB3V/aMmOJ/wA0Nrv4=";
++
++  # swayws does not have any tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A sway workspace tool which allows easy moving of workspaces to and from outputs";
++    homepage = "https://gitlab.com/w0lff/swayws";
++    license = licenses.mit;
++    maintainers = [ maintainers.atila ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 341b397f1b45..f3000afcf50b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28167,6 +28167,7 @@ with pkgs;
+   swaybg = callPackage ../applications/window-managers/sway/bg.nix { };
+   swayidle = callPackage ../applications/window-managers/sway/idle.nix { };
+   swaylock = callPackage ../applications/window-managers/sway/lock.nix { };
++  swayws = callPackage ../applications/window-managers/sway/ws.nix { };
+   swaywsr = callPackage ../applications/window-managers/sway/wsr.nix { };
+   sway-contrib = recurseIntoAttrs (callPackages ../applications/window-managers/sway/contrib.nix { });
+ 
