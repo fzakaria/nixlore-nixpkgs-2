@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] dnsmonster: 0.9.4 -> 0.9.5
-Date: Tue, 23 Aug 2022 12:43:09 +0000
-Message-ID: <188019.patch.e381ce6fcf97@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] postsrsd: 1.11 -> 1.12
+Date: Tue, 23 Aug 2022 12:43:10 +0000
+Message-ID: <188019.patch.442538f8f0a0@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/e381ce6fcf97cda135170592c14d4fc48e4c6ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/442538f8f0a0a95dd16c992ac48fa6f12341d46a
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dnsmonster/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/mail/postsrsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dnsmonster/default.nix b/pkgs/tools/networking/dnsmonster/default.nix
-index 22365b5cfad6..201e31f9845b 100644
---- a/pkgs/tools/networking/dnsmonster/default.nix
-+++ b/pkgs/tools/networking/dnsmonster/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/servers/mail/postsrsd/default.nix b/pkgs/servers/mail/postsrsd/default.nix
+index 67dbea9c470d..99e3dbfdc435 100644
+--- a/pkgs/servers/mail/postsrsd/default.nix
++++ b/pkgs/servers/mail/postsrsd/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "dnsmonster";
--  version = "0.9.4";
-+  version = "0.9.5";
+ stdenv.mkDerivation rec {
+   pname = "postsrsd";
+-  version = "1.11";
++  version = "1.12";
  
    src = fetchFromGitHub {
-     owner = "mosajjal";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5+ivBnpE4odmm7N1FVJcKw5VlEkPiGOadsFy4Vq6gVo=";
-+    hash = "sha256-csYJ8jdk84Uf0Sti5wGK27NH9FFHzUHFJXV8r4FWO68=";
+     owner = "roehling";
+     repo = "postsrsd";
+     rev = version;
+-    sha256 = "sha256-M1VtH+AToLh9J4zwIznInfFJzqmKElTvqAgI+qqL+Lw=";
++    sha256 = "sha256-aSI9TR1wSyMA0SKkbavk+IugRfW4ZEgpzrNiXn0F5ak=";
    };
  
--  vendorSha256 = "sha256-WCgaf34l+4dq79STBtUp1wX02ldKuTYvB+op/UTAtNQ=";
-+  vendorSha256 = "sha256-+Wpn9VhFDx5NPk7lbp/iP3kdn3bvR+AL5nfivu8944I=";
- 
-   buildInputs = [
-     libpcap
+   cmakeFlags = [ "-DGENERATE_SRS_SECRET=OFF" "-DINIT_FLAVOR=systemd" ];
