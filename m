@@ -1,17 +1,15 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "b-zee" <b-zee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apache module can't do ip-based VirtualHosts
-Date: Tue, 23 Aug 2022 22:29:01 +0000
-Message-ID: <187645.c1224954047@nixpkgs.nixlore.dev>
-In-Reply-To: <187645@nixpkgs.nixlore.dev>
-References: <187645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-08-01 -> 2022-08-22
+Date: Tue, 23 Aug 2022 22:39:36 +0000
+Message-ID: <187989.c1224960895@nixpkgs.nixlore.dev>
+In-Reply-To: <187989@nixpkgs.nixlore.dev>
+References: <187989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187645#issuecomment-1224954047
-X-GitHub-Login: JasonWoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187989#issuecomment-1224960895
+X-GitHub-Login: b-zee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, Thanks for circling back.
-
-Maybe I'll write something up in the coming months. I think I know what the logic should be.
+@oxalica I have implemented your suggestions. Let me know if they're not what you expected or there is more to do.
