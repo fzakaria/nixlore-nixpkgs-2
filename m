@@ -1,27 +1,19 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.pre+date=2022-01-18 -> unstable-2022-08-22
-Date: Tue, 23 Aug 2022 21:21:26 +0000
-Message-ID: <188024.rc953119964@nixpkgs.nixlore.dev>
-In-Reply-To: <188024.patch.87947c98363f@nixpkgs.nixlore.dev>
-References: <188024@nixpkgs.nixlore.dev> <188024.patch.87947c98363f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trashy: init at 1.0.3
+Date: Tue, 23 Aug 2022 21:25:59 +0000
+Message-ID: <188033.c1224903378@nixpkgs.nixlore.dev>
+In-Reply-To: <188033@nixpkgs.nixlore.dev>
+References: <188033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188024#discussion_r953119964
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188033#issuecomment-1224903378
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-> @@ -42,12 +44,11 @@ mkDerivation rec {
-> [...]
->      curl
-> -    gtk3
-> -    libevdev
->      libpulseaudio
-> +    libXrandr
->      mesa
->      qtbase
-> -    sndio
+Result of `nixpkgs-review pr 188033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-sndio is technically used by Cubeb (tier 2 support (out of 4)), I don't know how important it is, though.
+  1 package built:
+
+- trashy
