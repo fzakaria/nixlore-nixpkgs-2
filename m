@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmark: 2.2.25 -> 2.2.26
-Date: Tue, 23 Aug 2022 19:23:05 +0000
-Message-ID: <188076.patch.78e13916d782@nixpkgs.nixlore.dev>
-In-Reply-To: <188076@nixpkgs.nixlore.dev>
-References: <188076@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.freon fails to build successfully
+Date: Tue, 23 Aug 2022 19:25:09 +0000
+Message-ID: <188077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188076/commits/78e13916d782c0ddc4cf7f4fced0ab9ff059c74e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188077
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/mmark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build *X*
 
-diff --git a/pkgs/tools/typesetting/mmark/default.nix b/pkgs/tools/typesetting/mmark/default.nix
-index 85f4bfad1187..594757b2c5a6 100644
---- a/pkgs/tools/typesetting/mmark/default.nix
-+++ b/pkgs/tools/typesetting/mmark/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mmark";
--  version = "2.2.25";
-+  version = "2.2.26";
- 
-   src = fetchFromGitHub {
-     owner = "mmarkdown";
-     repo = "mmark";
-     rev = "v${version}";
--    sha256 = "sha256-9XjNTbsB4kh7YpjUnTzSXypw9r4ZyR7GALTrYebRKAg=";
-+    sha256 = "sha256-DiT2MkVM2DWp8dVr8I3Qt6iymHJPW3VEIaX+ACrDVo8=";
-   };
- 
--  vendorSha256 = "sha256-uHphMy9OVnLD6IBqfMTyRlDyyTabzZC4Vn0628P+0F4=";
-+  vendorSha256 = "sha256-vhSrHh1wmIK3H5p5Q5QznSVainkZByrW+Nz81J9Va88=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+### Build log
+```
+error: builder for '/nix/store/x4nqrz2zl51sxmgvdds7v5frw56zx150-gnome-shell-extension-freon-48.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/6mpsjbp6jgxv9qlfk629m4sglannppb2-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ibn0484j5n1dx0rjr13jci2pfhjqdqyj-nixos-system-nixos-22.05.2609.52527082ea2.drv' failed to build
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@piegamesde
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.17, NixOS, 22.05 (Quokka), 22.05.2609.52527082ea2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188077
