@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.paranoid-crypto: init at unstable-20220819
-Date: Tue, 23 Aug 2022 13:08:13 +0000
-Message-ID: <188020.c1224051650@nixpkgs.nixlore.dev>
-In-Reply-To: <188020@nixpkgs.nixlore.dev>
-References: <188020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] btcpayserver: 1.6.6 -> 1.6.9
+Date: Tue, 23 Aug 2022 13:09:10 +0000
+Message-ID: <188017.merged.1661260150@nixpkgs.nixlore.dev>
+In-Reply-To: <188017@nixpkgs.nixlore.dev>
+References: <188017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188020#issuecomment-1224051650
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188017
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.paranoid-crypto
-- python39Packages.paranoid-crypto
+Merged into release-22.05 as 3525df95cd6b7b16ff9ad9654c0285af29b242ea.
