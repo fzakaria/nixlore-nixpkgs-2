@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.sphinxHook: Add support for multiple builders
-Date: Tue, 23 Aug 2022 21:59:42 +0000
-Message-ID: <188032.rc953143719@nixpkgs.nixlore.dev>
-In-Reply-To: <188032.rc952904230@nixpkgs.nixlore.dev>
-References: <188032@nixpkgs.nixlore.dev> <188032.rc952904230@nixpkgs.nixlore.dev>
+Subject: Re: [Packaging Request] nextcloud-client-nautilus
+Date: Tue, 23 Aug 2022 22:00:00 +0000
+Message-ID: <187774.reopened.1661292000@nixpkgs.nixlore.dev>
+In-Reply-To: <187774@nixpkgs.nixlore.dev>
+References: <187774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188032#discussion_r953143719
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187774
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
-> @@ -35,20 +29,41 @@ buildSphinxPhase() {
-> [...]
-> -    mkdir -p "$docdir"
-> +    for __builder in "${__sphinxBuilders[@]}"; do
-> +        # shellcheck disable=2154
-> +        docdir="${doc:-$out}/share/doc/${pname}"
-> +
-> +        # divert output for man builder
-> +        if [ "$__builder" == "man" ]; then
-> +            docdir="${man:-$out}/share/man/man1/"
-
-Do the man pages have a .[1-9] suffix? If so we could use installManPage.
+Reopened.
