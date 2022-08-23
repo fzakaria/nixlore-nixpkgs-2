@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "the-argus" <the-argus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
-Date: Tue, 23 Aug 2022 19:46:44 +0000
-Message-ID: <188035.rc953049236@nixpkgs.nixlore.dev>
-In-Reply-To: <188035.r1082745331@nixpkgs.nixlore.dev>
-References: <188035@nixpkgs.nixlore.dev> <188035.r1082745331@nixpkgs.nixlore.dev>
+Subject: Re: Patch chromium to search for extensions from $CHROMIUM_EXTENSION_DIRECTORY instead of /usr/share/chromium/extensions
+Date: Tue, 23 Aug 2022 19:48:03 +0000
+Message-ID: <187899.c1224741609@nixpkgs.nixlore.dev>
+In-Reply-To: <187899@nixpkgs.nixlore.dev>
+References: <187899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#discussion_r953049236
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187899#issuecomment-1224741609
+X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gomod2nix/builder/default.nix b/pkgs/development/tools/gomod2nix/builder/default.nix
-> @@ -0,0 +1,387 @@
-> [...]
-> +    { modules ? pwd + "/gomod2nix.toml"
-> +    , src ? pwd
-> +    , pwd ? null
-> +    , nativeBuildInputs ? [ ]
-> +    , allowGoReference ? false
-> +    , meta ? { }
-> +    , passthru ? { }
-> +    , tags ? [ ]
-
-Has `tags` but not `ldflags`?
+Okay great, everything works.  I spent a lot of time typing ``CHROMIUM_EXTENSIONS_DIRECTORY`` instead of the _correct_ ``CHROMIUM_EXTENSION_DIRECTORY`` but eventually realized everything was good. Plus it only took 6h50m22s to build!
