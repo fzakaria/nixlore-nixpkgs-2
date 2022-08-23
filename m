@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime: 22.32.23937 -> 22.34.24023
-Date: Tue, 23 Aug 2022 16:45:22 +0000
-Message-ID: <188053.patch.b71bb7d806c2@nixpkgs.nixlore.dev>
-In-Reply-To: <188053@nixpkgs.nixlore.dev>
-References: <188053@nixpkgs.nixlore.dev>
+Subject: Re: Xorg libinput configuration is ignored
+Date: Tue, 23 Aug 2022 16:50:01 +0000
+Message-ID: <188046.c1224336832@nixpkgs.nixlore.dev>
+In-Reply-To: <188046@nixpkgs.nixlore.dev>
+References: <188046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188053/commits/b71bb7d806c24eff704ae376c7a7b54c565f7d48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1224336832
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/intel-compute-runtime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thank you for the pointer.
+> 
+> In my case:
+> 
+> ```
+> ls: cannot access '/etc/X11/xorg.conf': No such file or directory
+> ```
+> 
+> `egrep -ir 'click|natural' /etc/X11/*` returns nothing (and looking in `/etc/*` they don't appear anywhere except my configuration.nix).
+> 
+> I have no `/var/log/Xorg.0.log`, so I guess it only goes to the systemd journal. I don't see those options appearing in the `journalctl` output, which I assume it would be.
+> 
+> It's hard to tell if the options are somehow present somewhere anyway, as I'm using gdm+gnome until I can get the touchpad properly configured without it, and gnome has it's own settings for these iirc.
 
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-index 5c38e05fbfe4..3908d0056b9c 100644
---- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "22.32.23937";
-+  version = "22.34.24023";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    sha256 = "sha256-W+0EbrbF+jPtsf9QCMmSEX7HFDlfiRtD/kjeMJVqCoY=";
-+    sha256 = "sha256-stiFH1eNi+SlgL/Y2p5p+zLN8XeES/77yaG5fFpJges=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+I think that is the issue then, because I definitively have a `/etc/X11/xorg.conf` file.
+
+Maybe the issue is your display manager? I don't use one.
