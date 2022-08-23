@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.betterproto: init at 2.0.0b5
-Date: Tue, 23 Aug 2022 09:26:36 +0000
-Message-ID: <187533.rc952375641@nixpkgs.nixlore.dev>
-In-Reply-To: <187533.rc950774182@nixpkgs.nixlore.dev>
-References: <187533@nixpkgs.nixlore.dev> <187533.rc950774182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: fix build failure due to failing tests
+Date: Tue, 23 Aug 2022 09:31:43 +0000
+Message-ID: <187315.merged.1661247103@nixpkgs.nixlore.dev>
+In-Reply-To: <187315@nixpkgs.nixlore.dev>
+References: <187315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187533#discussion_r952375641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187315
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  ] ++ lib.optional (pythonOlder "3.7") [
-> +    dataclasses
-> +  ];
-> +
-> +  passthru.optional-dependencies.compiler = [
-> +    black
-> +    jinja2
-> +    isort
-
-Sigh, I hope that black updates to no break it.
+Merged into master as 99cc27a7af47d26ccfe7b4b8e2befffb5c10d9c2.
