@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.10.3 -> 0.10.4
-Date: Tue, 23 Aug 2022 14:48:46 +0000
-Message-ID: <187935.r1082321346@nixpkgs.nixlore.dev>
-In-Reply-To: <187935@nixpkgs.nixlore.dev>
-References: <187935@nixpkgs.nixlore.dev>
+Subject: Re: Sioyek build fails with mupdf 1.20.x
+Date: Tue, 23 Aug 2022 14:50:34 +0000
+Message-ID: <187823.c1224185528@nixpkgs.nixlore.dev>
+In-Reply-To: <187823@nixpkgs.nixlore.dev>
+References: <187823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187935#pullrequestreview-1082321346
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187823#issuecomment-1224185528
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Ah, so that's why it didn't work when I just tried with `fetchSubmodules` to see if it would. I'll look closer at Sioyek's build scripts and see if I can get it working, thanks!
