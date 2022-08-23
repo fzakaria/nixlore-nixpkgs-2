@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asdf-transform-schemas: 0.2.2 -> 0.3.0
-Date: Tue, 23 Aug 2022 12:17:18 +0000
-Message-ID: <188012.patch.9f9a3ec8b3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <188012@nixpkgs.nixlore.dev>
-References: <188012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821au: unstable-2022-03-08 -> unstable-2022-08-22
+Date: Tue, 23 Aug 2022 12:19:43 +0000
+Message-ID: <188010.c1223990792@nixpkgs.nixlore.dev>
+In-Reply-To: <188010@nixpkgs.nixlore.dev>
+References: <188010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188012/commits/9f9a3ec8b3efe37d40eb246420e271068413640a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188010#issuecomment-1223990792
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asdf-transform-schemas/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```console
+…ew/pr-188010/results/linuxKernel.packages.linux_lqx.rtl8821au/lib/modules/5.19.2-lqx1/kernel/net/wireless
+╰─λ sudo insmod 8821au.ko
+…ew/pr-188010/results/linuxKernel.packages.linux_lqx.rtl8821au/lib/modules/5.19.2-lqx1/kernel/net/wireless
+╰─λ lsmod | grep 8821
+8821au               2412544  0
+cfg80211             1077248  5 iwlmvm,iwlmei,8821au,iwlwifi,mac80211
+usbcore               331776  10 xhci_hcd,snd_usb_audio,usbhid,snd_usbmidi_lib,usb_storage,uvcvideo,8821au,btusb,xhci_pci,uas
+```
 
-diff --git a/pkgs/development/python-modules/asdf-transform-schemas/default.nix b/pkgs/development/python-modules/asdf-transform-schemas/default.nix
-index 8333e25f01aa..545062e0dd5a 100644
---- a/pkgs/development/python-modules/asdf-transform-schemas/default.nix
-+++ b/pkgs/development/python-modules/asdf-transform-schemas/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "asdf-transform-schemas";
--  version = "0.2.2";
-+  version = "0.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "asdf_transform_schemas";
-     inherit version;
--    hash = "sha256-9xqTCe0+vQmxk3roV8lM7JKIeHBEDrPphou77XJlaxU=";
-+    hash = "sha256-DPL/eyLMtAj+WN3ZskQaWbpz/jI+QW1ZueCkcop9LdY=";
-   };
- 
-   nativeBuildInputs = [
+Loads correctly in my 5.19 custom kernel.
