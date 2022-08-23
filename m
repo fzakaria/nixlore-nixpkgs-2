@@ -1,15 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: init at 0.8.9
-Date: Tue, 23 Aug 2022 10:02:49 +0000
-Message-ID: <186669.merged.1661248969@nixpkgs.nixlore.dev>
-In-Reply-To: <186669@nixpkgs.nixlore.dev>
-References: <186669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsasl: 1.10.0 -> 2.0.1
+Date: Tue, 23 Aug 2022 10:20:19 +0000
+Message-ID: <186893.rc952429085@nixpkgs.nixlore.dev>
+In-Reply-To: <186893.patch.00ed8857e201@nixpkgs.nixlore.dev>
+References: <186893@nixpkgs.nixlore.dev> <186893.patch.00ed8857e201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186669
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186893#discussion_r952429085
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8594cd431042409e7c8c090eca2453be858be43.
+> diff --git a/pkgs/development/libraries/vmime/default.nix b/pkgs/development/libraries/vmime/default.nix
+> @@ -6,12 +6,14 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "vmime";
+> -  version = "0.9.2";
+> +  # XXX: using unstable rev for now to comply with the removal of
+> +  # deprecated symbols in the latest release of gsasl
+> +  version = "0.9.2.unstable-2022-03-26";
+
+```suggestion
+  version = "unstable-2022-03-26";
+```
