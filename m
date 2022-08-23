@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.xsdata: 22.7 -> 22.8
-Date: Tue, 23 Aug 2022 06:44:36 +0000
-Message-ID: <187917.r1081552696@nixpkgs.nixlore.dev>
-In-Reply-To: <187917@nixpkgs.nixlore.dev>
-References: <187917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.2.2 -> 15.3.1
+Date: Tue, 23 Aug 2022 06:47:58 +0000
+Message-ID: <187946.c1223625953@nixpkgs.nixlore.dev>
+In-Reply-To: <187946@nixpkgs.nixlore.dev>
+References: <187946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187917#pullrequestreview-1081552696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187946#issuecomment-1223625953
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the quick reaction! Currently deploying the update for manual testing.
 
-Change looks good to me.
+> The tests are failing because ActiveRecord can't connect to the database
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Encoutered the same issue while packaging 15.3.0 yesterday. I'm glad you figured it out! :+1:
