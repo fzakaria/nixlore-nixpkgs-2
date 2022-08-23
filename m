@@ -1,54 +1,48 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clvm-tools: 0.4.4 -> 0.4.5
-Date: Tue, 23 Aug 2022 18:45:25 +0000
-Message-ID: <188069.patch.9cf8fac30f9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] chia: 1.5.0 -> 1.5.1
+Date: Tue, 23 Aug 2022 18:45:26 +0000
+Message-ID: <188069.patch.794da8102610@nixpkgs.nixlore.dev>
 In-Reply-To: <188069@nixpkgs.nixlore.dev>
 References: <188069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188069/commits/9cf8fac30f9eea7fa086b4cca89849a971a9462d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188069/commits/794da8102610e2409152d2bde6c5600421ddb123
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clvm-tools/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/chia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clvm-tools/default.nix b/pkgs/development/python-modules/clvm-tools/default.nix
-index 188330998734..7de885cc7384 100644
---- a/pkgs/development/python-modules/clvm-tools/default.nix
-+++ b/pkgs/development/python-modules/clvm-tools/default.nix
-@@ -3,20 +3,21 @@
- , fetchFromGitHub
- , pythonOlder
- , clvm
-+, clvm-tools-rs
- , setuptools-scm
- , pytestCheckHook
- }:
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
+index d10287f3e3ae..38262e7cd0cb 100644
+--- a/pkgs/applications/blockchains/chia/default.nix
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "clvm_tools";
--  version = "0.4.4";
-+  version = "0.4.5";
-   disabled = pythonOlder "3.7";
+ let chia = python3Packages.buildPythonApplication rec {
+   pname = "chia";
+-  version = "1.5.0";
++  version = "1.5.1";
  
    src = fetchFromGitHub {
      owner = "Chia-Network";
-     repo = "clvm_tools";
+     repo = "chia-blockchain";
      rev = version;
--    sha256 = "sha256-Fv7NTUEjbEDALyc+WLDQ7yJOdODZCwLobN+vUvaBWMY=";
-+    sha256 = "sha256-7FUZh9w6AM+7l7Br9V/ovS/1H62BLoas5gCrbeMvBAc=";
+     fetchSubmodules = true;
+-    hash = "sha256-OlaAnUy16QBff81XMoYQaZA0wKnsr+/3XEQLBP8IMug=";
++    hash = "sha256-FzKdb6Z/ykKYjpjCr7QR5fxXPNnQbW3bBY97t7DxS90=";
    };
  
-   nativeBuildInputs = [
-@@ -25,6 +26,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     clvm
-+    clvm-tools-rs
-   ];
- 
-   checkInputs = [
+   patches = [
+@@ -55,7 +55,7 @@ let chia = python3Packages.buildPythonApplication rec {
+     concurrent-log-handler
+     cryptography
+     dnslib
+-    dnspythonchia
++    dnspython
+     fasteners
+     filelock
+     keyrings-cryptfile
