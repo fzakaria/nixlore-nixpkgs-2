@@ -1,17 +1,32 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create binutils 2.38 holdback set of releases
-Date: Tue, 23 Aug 2022 20:19:26 +0000
-Message-ID: <187972.c1224808694@nixpkgs.nixlore.dev>
-In-Reply-To: <187972@nixpkgs.nixlore.dev>
-References: <187972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
+Date: Tue, 23 Aug 2022 20:20:35 +0000
+Message-ID: <188035.rc953074772@nixpkgs.nixlore.dev>
+In-Reply-To: <188035.r1082791186@nixpkgs.nixlore.dev>
+References: <188035@nixpkgs.nixlore.dev> <188035.r1082791186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187972#issuecomment-1224808694
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#discussion_r953074772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this change on `binutils-2.39` branch by pinning `linuxPackages.perf` and `bpftools` to old binutils libraries. Both built successfully.
+> diff --git a/pkgs/development/tools/gomod2nix/generic.nix b/pkgs/development/tools/gomod2nix/generic.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  passthru = builder;
+> +
+> +  postInstall = lib.optionalString (stdenv.buildPlatform == stdenv.targetPlatform) ''
+> +    $out/bin/gomod2nix completion bash > gomod2nix.bash
+> +    $out/bin/gomod2nix completion fish > gomod2nix.fish
+> +    $out/bin/gomod2nix completion zsh > _gomod2nix
+> +    installShellCompletion gomod2nix.{bash,fish} _gomod2nix
 
-Ready for review.
+```suggestion
+    installShellCompletion --cmd gomod2nix \
+      --bash <($out/bin/gomod2nix completion bash)
+      --fish <($out/bin/gomod2nix completion fish)
+      --zsh <($out/bin/gomod2nix completion zsh)
+```
