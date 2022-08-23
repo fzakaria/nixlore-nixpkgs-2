@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-toolchain: partially unbreak by making Ada support optional
-Date: Tue, 23 Aug 2022 04:58:56 +0000
-Message-ID: <187068.r1081470587@nixpkgs.nixlore.dev>
-In-Reply-To: <187068@nixpkgs.nixlore.dev>
-References: <187068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: CRAN and BioC update
+Date: Tue, 23 Aug 2022 05:37:46 +0000
+Message-ID: <187170.merged.1661233066@nixpkgs.nixlore.dev>
+In-Reply-To: <187170@nixpkgs.nixlore.dev>
+References: <187170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187068#pullrequestreview-1081470587
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187170
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 15fe59e33aed0ae1d1c29d55ca3c43da31064d40.
