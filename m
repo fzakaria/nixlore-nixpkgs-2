@@ -1,20 +1,25 @@
 From: "Yureien" <Yureien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-msrplib: init at 0.20.1
-Date: Tue, 23 Aug 2022 13:39:55 +0000
-Message-ID: <188018.rc952642764@nixpkgs.nixlore.dev>
-In-Reply-To: <188018.rc952592143@nixpkgs.nixlore.dev>
-References: <188018@nixpkgs.nixlore.dev> <188018.rc952592143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-application: 3.0.3 -> 3.0.4
+Date: Tue, 23 Aug 2022 13:43:18 +0000
+Message-ID: <187995.rc952646924@nixpkgs.nixlore.dev>
+In-Reply-To: <187995.rc952618167@nixpkgs.nixlore.dev>
+References: <187995@nixpkgs.nixlore.dev> <187995.rc952618167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188018#discussion_r952642764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187995#discussion_r952646924
 X-GitHub-Login: Yureien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-msrplib/default.nix b/pkgs/development/python-modules/python3-msrplib/default.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv
-> +, lib
+> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+> @@ -1,27 +1,18 @@
+> -{ stdenv, lib, isPy3k, buildPythonPackage, fetchFromGitHub, fetchpatch, zope_interface, twisted }:
+> +{ stdenv, lib, isPy3k, buildPythonPackage, fetchFromGitHub, zope_interface, twisted }:
+>  
+>  buildPythonPackage rec {
+>    pname = "python3-application";
+> -  version = "3.0.3";
+> +  version = "3.0.4";
 
-Resolved.
+https://github.com/AGProjects/python3-application/blob/master/debian/changelog for reference
