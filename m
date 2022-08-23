@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.requests-cache: remove attrs version constraint
-Date: Tue, 23 Aug 2022 07:30:07 +0000
-Message-ID: <187185.c1223666439@nixpkgs.nixlore.dev>
-In-Reply-To: <187185@nixpkgs.nixlore.dev>
-References: <187185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dvc-objects: 0.19.3 -> 0.20.0
+Date: Tue, 23 Aug 2022 08:36:48 +0000
+Message-ID: <187518.r1081712003@nixpkgs.nixlore.dev>
+In-Reply-To: <187518@nixpkgs.nixlore.dev>
+References: <187518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187185#issuecomment-1223666439
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187518#pullrequestreview-1081712003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking to #186941.
+Duplicate of #185965
