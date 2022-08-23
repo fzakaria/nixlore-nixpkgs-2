@@ -1,17 +1,19 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cataclysm-dda-git: 2021-07-03 -> 2022-08-20
-Date: Tue, 23 Aug 2022 15:56:48 +0000
-Message-ID: <187209.c1224271142@nixpkgs.nixlore.dev>
-In-Reply-To: <187209@nixpkgs.nixlore.dev>
-References: <187209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecs-agent: 1.62.1 -> 1.62.2
+Date: Tue, 23 Aug 2022 17:43:14 +0000
+Message-ID: <187250.c1224443099@nixpkgs.nixlore.dev>
+In-Reply-To: <187250@nixpkgs.nixlore.dev>
+References: <187250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187209#issuecomment-1224271142
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187250#issuecomment-1224443099
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce any issues with cataclysm-dda-git on NixOS at this PR. Maybe make sure input mode is set to symbol in the Interface tab of the Options menu?
+Result of `nixpkgs-review pr 187250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also, this PR is probably not the best place for continued discussion
+  1 package built:
+
+- ecs-agent
