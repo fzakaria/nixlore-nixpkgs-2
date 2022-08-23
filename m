@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.6 -> 0.3.16
-Date: Tue, 23 Aug 2022 17:25:24 +0000
-Message-ID: <183051.rc952926349@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 17:28:08 +0000
+Message-ID: <183051.rc952928872@nixpkgs.nixlore.dev>
 In-Reply-To: <183051.rc952904491@nixpkgs.nixlore.dev>
 References: <183051@nixpkgs.nixlore.dev> <183051.rc952904491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r952926349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183051#discussion_r952928872
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +jax
 
-Edit: I'm guessing that this is necessary for `passthru.tests`... I would still much prefer to break the dependency cycle at the etils level since that package is much, much smaller than JAX.
+Also passthru.tests does not get run as reliably as the standard test suite in most tooling
