@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: 4.17.0 -> 4.17.1
-Date: Tue, 23 Aug 2022 10:52:16 +0000
-Message-ID: <187939.c1223897015@nixpkgs.nixlore.dev>
-In-Reply-To: <187939@nixpkgs.nixlore.dev>
-References: <187939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripe-atlas-tools: init at 3.0.2
+Date: Tue, 23 Aug 2022 10:53:11 +0000
+Message-ID: <187997.rc952458402@nixpkgs.nixlore.dev>
+In-Reply-To: <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
+References: <187997@nixpkgs.nixlore.dev> <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187939#issuecomment-1223897015
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187997#discussion_r952458402
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #188000 for `release-22.05`.
+> diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    ripe-atlas-cousteau
+> +    ripe-atlas-sagan
+> +    ujson
+> +    sphinx
+> +    sphinx_rtd_theme
+
+Those are build time deps, to create the documentation. They should not be propagated.
