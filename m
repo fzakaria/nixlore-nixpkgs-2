@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] xarchiver: 0.5.4.17 -> 0.5.4.18
-Date: Tue, 23 Aug 2022 12:42:52 +0000
-Message-ID: <188019.patch.5f439dcf5152@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] yoshimi: 2.1.2.2 -> 2.2.1
+Date: Tue, 23 Aug 2022 12:42:53 +0000
+Message-ID: <188019.patch.eb2c58cde327@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/5f439dcf51522331f21076df00b8ef38fba06ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/eb2c58cde327ab8f8bbb60a486508176f6407a9e
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/xarchiver/default.nix | 4 ++--
+ pkgs/applications/audio/yoshimi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
-index 5bd20055ce83..12d112de54a6 100644
---- a/pkgs/tools/archivers/xarchiver/default.nix
-+++ b/pkgs/tools/archivers/xarchiver/default.nix
-@@ -2,14 +2,14 @@
-   coreutils, zip, unzip, p7zip, unar, gnutar, bzip2, gzip, lhasa, wrapGAppsHook }:
+diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
+index 1f47a456c949..beeb2fe3f1cd 100644
+--- a/pkgs/applications/audio/yoshimi/default.nix
++++ b/pkgs/applications/audio/yoshimi/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
--  version = "0.5.4.17";
-+  version = "0.5.4.18";
-   pname = "xarchiver";
+   pname = "yoshimi";
+-  version = "2.1.2.2";
++  version = "2.2.1";
  
    src = fetchFromGitHub {
-     owner = "ib";
-     repo = "xarchiver";
+     owner = "Yoshimi";
+     repo = pname;
      rev = version;
--    sha256 = "00adrjpxqlaccrwjf65w3vhxfswdj0as8aj263c6f9b85llypc5v";
-+    sha256 = "sha256-WBHsUMI4xl1P17aBTuxxyGOhQzOnd8ZhS/ped8nXMLA=";
+-    hash = "sha256-6YsA6tC94yJuuWp5rXXqHzqRy28tvmJzjOR92YwQYO0=";
++    hash = "sha256-Uo403vxzmDntmdoQZQqncuLpDXVJ2FdGi4pQ9jE9b/k=";
    };
  
-   nativeBuildInputs = [ intltool pkg-config makeWrapper wrapGAppsHook ];
+   sourceRoot = "source/src";
