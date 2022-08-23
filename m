@@ -1,66 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] borgbackup: install shell completions via helper script
-Date: Tue, 23 Aug 2022 16:52:36 +0000
-Message-ID: <188055.patch.47cfbde6a9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <188055@nixpkgs.nixlore.dev>
-References: <188055@nixpkgs.nixlore.dev>
+Subject: Re: Xorg libinput configuration is ignored
+Date: Tue, 23 Aug 2022 16:55:49 +0000
+Message-ID: <188046.c1224345131@nixpkgs.nixlore.dev>
+In-Reply-To: <188046@nixpkgs.nixlore.dev>
+References: <188046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188055/commits/47cfbde6a9f5aa3a8a762768fe295bd76f2d80c9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1224345131
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces the amount of custom scripting in postInstall in favor of
-well-tested helper function that provides a concise abstraction.
----
- pkgs/tools/backup/borgbackup/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/50f9b3107a09ed35bbf3f9ab36ad2683619debd2/nixos/modules/services/x11/xserver.nix#L637-L642
 
-diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
-index bce54c747d71..785252a762e9 100644
---- a/pkgs/tools/backup/borgbackup/default.nix
-+++ b/pkgs/tools/backup/borgbackup/default.nix
-@@ -8,6 +8,7 @@
- , openssl
- , python3
- , zstd
-+, installShellFiles
- , nixosTests
- }:
- 
-@@ -30,9 +31,13 @@ python3.pkgs.buildPythonApplication rec {
-   nativeBuildInputs = with python3.pkgs; [
-     cython
-     setuptools-scm
--    # For building documentation:
-+
-+    # docs
-     sphinx
-     guzzle_sphinx_theme
-+
-+    # shell completions
-+    installShellFiles
-   ];
- 
-   buildInputs = [
-@@ -70,14 +75,10 @@ python3.pkgs.buildPythonApplication rec {
-     mkdir -p $out/share/man
-     cp -R docs/_build/man $out/share/man/man1
- 
--    mkdir -p $out/share/bash-completion/completions
--    cp scripts/shell_completions/bash/borg $out/share/bash-completion/completions/
--
--    mkdir -p $out/share/fish/vendor_completions.d
--    cp scripts/shell_completions/fish/borg.fish $out/share/fish/vendor_completions.d/
--
--    mkdir -p $out/share/zsh/site-functions
--    cp scripts/shell_completions/zsh/_borg $out/share/zsh/site-functions/
-+    installShellCompletion --cmd borg \
-+      --bash scripts/shell_completions/bash/borg \
-+      --fish scripts/shell_completions/fish/borg.fish \
-+      --zsh scripts/shell_completions/zsh/_borg
-   '';
- 
-   checkInputs = with python3.pkgs; [
+This seems to be the culprit of your issue. It is defined here:
+
+https://github.com/NixOS/nixpkgs/blame/50f9b3107a09ed35bbf3f9ab36ad2683619debd2/nixos/modules/services/x11/xserver.nix#L188-L195
+
+So setting `services.xserver.exportConfiguration = true;` should solve the issue.
+
+The strange thing is that this is not set on mine config and it still works. It is probably set indirect in some other place, and GDM itself doesn't 🤔 ?
+
+Edit: yeah, exactly. I use `sx` and `sx` itself sets it: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/display-managers/sx.nix#L28
