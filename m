@@ -1,17 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovmf: expose EFI prefixes and refactor qemu-vm with it
-Date: Tue, 23 Aug 2022 10:55:36 +0000
-Message-ID: <187887.c1223900170@nixpkgs.nixlore.dev>
-In-Reply-To: <187887@nixpkgs.nixlore.dev>
-References: <187887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripe-atlas-tools: init at 3.0.2
+Date: Tue, 23 Aug 2022 10:55:49 +0000
+Message-ID: <187997.rc952460700@nixpkgs.nixlore.dev>
+In-Reply-To: <187997.rc952458402@nixpkgs.nixlore.dev>
+References: <187997@nixpkgs.nixlore.dev> <187997.rc952458402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#issuecomment-1223900170
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187997#discussion_r952460700
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg doesn't seem to pick up on the lowercase commit message prefix.
+> diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    ripe-atlas-cousteau
+> +    ripe-atlas-sagan
+> +    ujson
+> +    sphinx
+> +    sphinx_rtd_theme
 
-@ofborg build OVMF OVMF.passthru.tests
+Fixed.
