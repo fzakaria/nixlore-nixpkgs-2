@@ -1,25 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can't download luaunbound archive
-Date: Tue, 23 Aug 2022 21:00:47 +0000
-Message-ID: <188090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayws: init at unstable-2022-03-10
+Date: Tue, 23 Aug 2022 21:19:19 +0000
+Message-ID: <188078.rc953118537@nixpkgs.nixlore.dev>
+In-Reply-To: <188078.patch.caf4a8ba2281@nixpkgs.nixlore.dev>
+References: <188078@nixpkgs.nixlore.dev> <188078.patch.caf4a8ba2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188090
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188078#discussion_r953118537
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/applications/window-managers/sway/ws.nix b/pkgs/applications/window-managers/sway/ws.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "514f3c664439cf2c11bb9096c7e1d3b8c0b898a2";
+> +    sha256 = "sha256-vUnbn79v08riYLMBI8BxeBPpe/pHOWlraG7QAaohw3s=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-PvKpcTewajvbzUHPssBahWVcAQB3V/aMmOJ/wA0Nrv4=";
+> +
+> +  nativeBuildInputs = [];
+> +  buildInputs = [ ];
 
-I am trying to update the lua package set but luaunbound is blocking the update: 
-error: unable to download 'https://code.zash.se/dl/luaunbound/luaunbound-1.0.0.tar.gz': Timeout was reached (28);
-Seems like the website hosting the archive is down
-https://luarocks.org/modules/zash/luaunbound
-https://github.com/Zash/lua-unbound
-
-Not sure what to do here, I could probably add some code to the updater to that it considers this derivation as broken ?
-Otherwise contact their maintainer ? luaunbound seems only used by prosody: @globin what do you think ? could you contact the maintainer so that he fixes his hosting ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188090
+You can remove these empty arrays, they're the default.
