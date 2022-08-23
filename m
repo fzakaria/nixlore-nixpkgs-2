@@ -1,76 +1,40 @@
-From: "kurumushi" <kurumushi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lightdm is writing config files to /
-Date: Tue, 23 Aug 2022 06:23:57 +0000
-Message-ID: <187963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aioswitcher: 2.0.9 -> 2.0.10
+Date: Tue, 23 Aug 2022 06:25:34 +0000
+Message-ID: <187964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187963
-X-GitHub-Login: kurumushi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On a fresh install, lightdm is writing several files to / 
-These should probably be either in /root or in some other runtime directory.config .cache and .gtkrc-2.0
+###### Description of changes
+https://github.com/TomerFi/aioswitcher/releases/tag/2.0.10
 
-```console
-[kris@kris:~]$ ls -la /
-total 4
-drwxr-xr-x   1 root root  144 Aug 23 14:59 .
-drwxr-xr-x   1 root root  144 Aug 23 14:59 ..
-drwxr-xr-x   1 root root    4 Aug 23 14:58 bin
-drwxr-xr-x   1 root root   78 Aug 23 14:51 boot
-drwxr-xr-x   1 root root   80 Aug 23 14:59 .cache
-drwxr-xr-x   1 root root   44 Aug 23 14:59 .config
-drwxr-xr-x  20 root root 4100 Aug 23 14:58 dev
-drwxr-xr-x   1 root root 1162 Aug 23 14:58 etc
--rw-r--r--   1 root root  438 Aug 23 14:59 .gtkrc-2.0
-drwxr-xr-x   1 root root    8 Aug 23 14:51 home
-drwxr-xr-x   1 root root   94 Aug 19 13:41 mnt
-drwxr-xr-x   1 root root   16 Aug 23 14:37 nix
-dr-xr-xr-x 359 root root    0 Aug 23 14:58 proc
-drwx------   1 root root  106 Aug 23 15:00 root
-drwxr-xr-x  23 root root  640 Aug 23 15:03 run
-drwxr-xr-x   1 root root    0 Aug 23 14:51 srv
-dr-xr-xr-x  13 root root    0 Aug 23 14:58 sys
-drwxrwxrwt   1 root root 1414 Aug 23 15:01 tmp
-drwxr-xr-x   1 root root    6 Aug 23 14:51 usr
-drwxr-xr-x   1 root root   82 Aug 23 14:58 var
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install NixOS with X enabled, using the default lightdm display manager.
-2. As soon as the display manager starts, files are written to /
-
-### Expected behavior
-That my / will stay clean.
-
-### Additional context
-If I stop display-manager.service, delete the files, then restart it, the files return.
-
-Looking in my /etc/passwd, shows that lightdm does have a home directory set at /var/lib/lightdm. But for some reason these files are not being written there as they should be.
-
-### Notify maintainers
-@davidak 
-@bobby285271 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[kris@kris:~]$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/qz0niwvp5q62zf8mrqg277ajmc66haa2-bash-interactive-5.1-p8-dev
-copying path '/nix/store/qz0niwvp5q62zf8mrqg277ajmc66haa2-bash-interactive-5.1-p8-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.110, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/187963
+GitHub: https://github.com/NixOS/nixpkgs/pull/187964
+base-commit: fb570e907482f7fefca8309e94844679715a8604
