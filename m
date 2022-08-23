@@ -1,40 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.autarco: 0.1.0 -> 0.2.0
-Date: Tue, 23 Aug 2022 15:57:59 +0000
-Message-ID: <188045.patch.520c69418360@nixpkgs.nixlore.dev>
-In-Reply-To: <188045@nixpkgs.nixlore.dev>
-References: <188045@nixpkgs.nixlore.dev>
+Subject: Xorg libinput configuration is ignored
+Date: Tue, 23 Aug 2022 16:01:10 +0000
+Message-ID: <188046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188045/commits/520c6941836092327d77973232169102127b4454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/autarco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+At least some options set for services.xserver.libinput are ignored. I have the following in `/etc/nixos/configuration.nix`:
+```
+  services.xserver.libinput = {
+    enable = true;
+    touchpad = {
+      clickMethod = "clickfinger";
+      naturalScrolling = true;
+    };
+  };
+```
 
-diff --git a/pkgs/development/python-modules/autarco/default.nix b/pkgs/development/python-modules/autarco/default.nix
-index 7ff630376c06..82e69fc2104d 100644
---- a/pkgs/development/python-modules/autarco/default.nix
-+++ b/pkgs/development/python-modules/autarco/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "autarco";
--  version = "0.1.0";
-+  version = "0.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "klaasnicolaas";
-     repo = "python-autarco";
-     rev = "v${version}";
--    hash = "sha256-ID1lCGfF6XHVv8Azd34a30hcsX17uMXo22stAhYH1Uo=";
-+    hash = "sha256-3f6N4b6WZPAUUQTuGeb20q0f7ZqDR+O24QRze5RpRlw=";
-   };
- 
-   nativeBuildInputs = [
+but neither of these options appear in `/etc/X11/xorg.conf.d/40-libinput.conf` (`egrep -i 'click|natural' /etc/X11/xorg.conf.d/40-libinput.conf`
+ returns nothing).
+
+`man configuration.nix` says that `services.xserver.libinput.touchpad.clickMethod` and `services.xserver.libinput.touchpad.naturalScrolling` are valid options (with the later being a boolean, and the type of the former being 'null or one of "none", "buttonareas", "clickfinger"')
+
+My whole `/etc/X11/xorg.conf.d/40-libinput.conf` file is here: http://ix.io/1TMa
+
+Several people reported the same issue here: https://discourse.nixos.org/t/xorg-libinput-configuration-seems-to-be-ignored/15504 , someone saying it started when upgrading from 21.11 to 22.05
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add configuration for `services.xserver.libinput.touchpad` to `/etc/nixos/configuration.nix`
+2. Run `nixos-rebuild switch`
+
+### Expected behavior
+The configured options should appear in `/etc/X11/xorg.conf.d/40-libinput.conf`.
+
+### Additional context
+Everything in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/hardware/libinput.nix looks okay to me.
+
+### Notify maintainers
+There's no meta.maintainers in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/hardware/libinput.nix but @thiagokokada and @dsg22 have touched this recently-ish. Sorry if you're the wrong people to @ 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.60, NixOS, 22.05 (Quokka), 22.05.2609.52527082ea2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - channels(djm): `"home-manager-22.05.tar.gz, nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188046
