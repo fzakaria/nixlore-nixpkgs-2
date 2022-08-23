@@ -1,46 +1,127 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ryujinx: 1.1.223 -> 1.1.248
-Date: Tue, 23 Aug 2022 02:14:14 +0000
-Message-ID: <187942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ryujinx: 1.1.223 -> 1.1.248
+Date: Tue, 23 Aug 2022 02:14:15 +0000
+Message-ID: <187942.patch.e3e703844d22@nixpkgs.nixlore.dev>
+In-Reply-To: <187942@nixpkgs.nixlore.dev>
+References: <187942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187942/commits/e3e703844d22801decd958ef5598a8a66d4505b7
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Its now running unit tests, and the headless frontend is packaged as well. The latter is a bit inconsistent, on the OpenGL backend it will always fail to create an SDL+OpenGL instance, causing a crash.
+Its now running unit tests, and the headless frontend is packaged as
+well. The latter is a bit inconsistent, on the OpenGL backend it will
+always fail to create an SDL+OpenGL instance, causing a crash.
 
-The Vulkan backend mostly works fine, although it might need a few restarts before it decides to show graphics. Better than nothing though.
-
-Did also look into if we use `testVersion` with the headless executable since it has a `--version` flag, but for some reason that needs access to an X11 socket.
-
-cc @06kellyjac
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and “core” functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Vulkan backend mostly works fine, although it might need a few
+restarts before it decides to show graphics. Better than nothing though.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/187942
-base-commit: e1bd0ab0b81e32aeba21bd7ce1782346543c2605
+ .../emulators/ryujinx/default.nix             | 44 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
+index b21bc5e5fa26..12d6d0a40515 100644
+--- a/pkgs/applications/emulators/ryujinx/default.nix
++++ b/pkgs/applications/emulators/ryujinx/default.nix
+@@ -1,18 +1,16 @@
+ { lib
+ , buildDotnetModule
+ , fetchFromGitHub
+-, dotnetCorePackages
++, wrapGAppsHook
+ , libX11
+ , libgdiplus
+ , ffmpeg
+-, SDL2_mixer
+ , openal
+ , libsoundio
+ , sndio
+ , pulseaudio
+ , gtk3
+ , gdk-pixbuf
+-, wrapGAppsHook
+ , vulkan-loader
+ , libICE
+ , libSM
+@@ -22,28 +20,24 @@
+ , libXrandr
+ , fontconfig
+ , glew
++, libGL
++, SDL2
++, SDL2_mixer
+ }:
+ 
+ buildDotnetModule rec {
+   pname = "ryujinx";
+-  version = "1.1.223"; # Based off of the official github actions builds: https://github.com/Ryujinx/Ryujinx/actions/workflows/release.yml
++  version = "1.1.248"; # Based off of the official github actions builds: https://github.com/Ryujinx/Ryujinx/actions/workflows/release.yml
+ 
+   src = fetchFromGitHub {
+     owner = "Ryujinx";
+     repo = "Ryujinx";
+-    rev = "951700fdd8f54fb34ffe8a3fb328a68b5bf37abe";
+-    sha256 = "0kzchsxir8wh74rxvp582mci855hbd0vma6yhcc9vpz0zmhi2cpf";
++    rev = "5ff5fe47bad947a95545390865c597bec6c62070";
++    sha256 = "0nfzf7q58mhdyszwv3mbz3wqf4w0m1p3fmf3cpga1pf9mfq65nqz";
+   };
+ 
+-  projectFile = "Ryujinx.sln";
+   nugetDeps = ./deps.nix;
+ 
+-  dotnetFlags = [ "/p:ExtraDefineConstants=DISABLE_UPDATER" ];
+-
+-  # TODO: Add the headless frontend. Currently errors on the following:
+-  # System.Exception: SDL2 initlaization failed with error "No available video device"
+-  executables = [ "Ryujinx" "Ryujinx.Ava" ];
+-
+   nativeBuildInputs = [
+     wrapGAppsHook
+   ];
+@@ -74,12 +68,30 @@ buildDotnetModule rec {
+     libXrandr
+     fontconfig
+     glew
++
++    # Headless executable
++    libGL
++    SDL2
+   ];
+ 
+   patches = [
+     ./appdir.patch # Ryujinx attempts to write to the nix store. This patch redirects it to "~/.config/Ryujinx" on Linux.
+   ];
+ 
++  projectFile = "Ryujinx.sln";
++  testProjectFile = "Ryujinx.Tests/Ryujinx.Tests.csproj";
++  doCheck = true;
++
++  dotnetFlags = [
++    "/p:ExtraDefineConstants=DISABLE_UPDATER"
++  ];
++
++  executables = [
++    "Ryujinx.Headless.SDL2"
++    "Ryujinx.Ava"
++    "Ryujinx"
++  ];
++
+   makeWrapperArgs = [
+     # Without this Ryujinx fails to start on wayland. See https://github.com/Ryujinx/Ryujinx/issues/2714
+     "--set GDK_BACKEND x11"
+@@ -100,8 +112,10 @@ buildDotnetModule rec {
+     install -D ./ryujinx-mime.xml $out/share/mime/packages/ryujinx-mime.xml
+     install -D ./ryujinx-logo.svg $out/share/icons/hicolor/scalable/apps/ryujinx.svg
+ 
+-    substituteInPlace $out/share/applications/ryujinx.desktop --replace \
+-      "Exec=Ryujinx" "Exec=$out/bin/Ryujinx"
++    substituteInPlace $out/share/applications/ryujinx.desktop \
++      --replace "Exec=Ryujinx" "Exec=$out/bin/Ryujinx"
++
++    ln -s $out/bin/Ryujinx $out/bin/ryujinx
+ 
+     popd
+   '';
