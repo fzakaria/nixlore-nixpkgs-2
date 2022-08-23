@@ -1,15 +1,23 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zprint: 1.2.3 -> 1.2.4
-Date: Tue, 23 Aug 2022 16:34:44 +0000
-Message-ID: <184928.merged.1661272484@nixpkgs.nixlore.dev>
-In-Reply-To: <184928@nixpkgs.nixlore.dev>
-References: <184928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yquake2: 8.01 -> 8.10
+Date: Tue, 23 Aug 2022 17:01:58 +0000
+Message-ID: <184762.c1224352908@nixpkgs.nixlore.dev>
+In-Reply-To: <184762@nixpkgs.nixlore.dev>
+References: <184762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184762#issuecomment-1224352908
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe4b50a606a69b75bb967435bddaf23c2f7ace99.
+Result of `nixpkgs-review pr 184762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- yquake2
+- yquake2-all-games
+- yquake2-ctf
+- yquake2-ground-zero
+- yquake2-the-reckoning
