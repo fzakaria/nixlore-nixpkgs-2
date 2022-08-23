@@ -1,47 +1,67 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tfsec: 1.27.4 -> 1.27.5
-Date: Tue, 23 Aug 2022 07:43:50 +0000
-Message-ID: <187982.patch.11a293f30030@nixpkgs.nixlore.dev>
-In-Reply-To: <187982@nixpkgs.nixlore.dev>
-References: <187982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bitarray: 2.5.1 -> 2.6.0
+Date: Tue, 23 Aug 2022 07:44:02 +0000
+Message-ID: <187966.c1223681696@nixpkgs.nixlore.dev>
+In-Reply-To: <187966@nixpkgs.nixlore.dev>
+References: <187966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187982/commits/11a293f30030634825eadb418497f760b4bba32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187966#issuecomment-1223681696
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 187966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index cb27aa0b17a2..e22bdf2b9ca0 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tfsec";
--  version = "1.27.4";
-+  version = "1.27.5";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-0sW5I/oCPIXxc0F76P0iQwHkKbiNKPdyt0+luyHVAE0=";
-+    hash = "sha256-uywh5wYA1MD/7VJWfXvDaV8pYoj4i7Ais2fSAiljX7Q=";
-   };
- 
-   ldflags = [
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     # "-extldflags '-fno-PIC -static'"
-   ];
- 
--  vendorSha256 = "sha256-DDYM0UGw/1hLtsSjZL4ALnd1FHxcGtfX27m8vlZBQrA=";
-+  vendorSha256 = "sha256-VL1kR8iL/mvtdRZPyp4lG2hClwdNOjQPpaOBsOxATds=";
- 
-   subPackages = [
-     "cmd/tfsec"
+  2 packages marked as broken and skipped:
+
+- paperless
+- paperless-ng
+
+  15 packages failed to build:
+
+- baserow
+- buildbot (python310Packages.buildbot)
+- buildbot-full (python310Packages.buildbot-full)
+- buildbot-ui (python310Packages.buildbot-ui)
+- gnome-keysign
+- home-assistant-component-tests.apple_tv
+- magic-wormhole (python310Packages.magic-wormhole)
+- paperless-ngx
+- python310Packages.magic-wormhole-transit-relay
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
+- python39Packages.magic-wormhole
+- python39Packages.magic-wormhole-transit-relay
+- tahoe-lafs
+
+  26 packages built:
+
+- buildbot-worker (python310Packages.buildbot-worker)
+- glasgow (python310Packages.glasgow)
+- grab-site
+- python310Packages.autobahn
+- python310Packages.bitarray
+- python310Packages.channels
+- python310Packages.channels-redis
+- python310Packages.daphne
+- python310Packages.eth-account
+- python310Packages.labgrid
+- python310Packages.magic-wormhole-mailbox-server
+- python310Packages.pyatv
+- python310Packages.scancode-toolkit
+- python39Packages.autobahn
+- python39Packages.bitarray
+- python39Packages.buildbot-worker
+- python39Packages.channels
+- python39Packages.channels-redis
+- python39Packages.daphne
+- python39Packages.eth-account
+- python39Packages.glasgow
+- python39Packages.labgrid
+- python39Packages.magic-wormhole-mailbox-server
+- python39Packages.pyatv
+- python39Packages.scancode-toolkit
+- sacad
