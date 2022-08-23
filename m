@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] soft-serve: 0.3.3 -> 0.4.0
-Date: Tue, 23 Aug 2022 12:42:59 +0000
-Message-ID: <188019.patch.bbdaab12e6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] setzer: 0.4.7 -> 0.4.8
+Date: Tue, 23 Aug 2022 12:43:00 +0000
+Message-ID: <188019.patch.b6c54aab2492@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/bbdaab12e6ca7a9f3bd20323252c67b747beb041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/b6c54aab2492a39316b1ce3f3761edd1465c8cee
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/soft-serve/default.nix | 6 +++---
+ pkgs/applications/editors/setzer/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
-index f5d743bde645..3981f29e1751 100644
---- a/pkgs/servers/soft-serve/default.nix
-+++ b/pkgs/servers/soft-serve/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/editors/setzer/default.nix b/pkgs/applications/editors/setzer/default.nix
+index 10fb4e0a97e6..193d7a0416d0 100644
+--- a/pkgs/applications/editors/setzer/default.nix
++++ b/pkgs/applications/editors/setzer/default.nix
+@@ -18,13 +18,13 @@
  
- buildGoModule rec {
-   pname = "soft-serve";
--  version = "0.3.3";
-+  version = "0.4.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "setzer";
+-  version = "0.4.7";
++  version = "0.4.8";
  
    src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "soft-serve";
+     owner = "cvfosammmm";
+     repo = "Setzer";
      rev = "v${version}";
--    sha256 = "sha256-LxtVum/yM+G3lyGSsOv3bICQrQC6kZKIMoAA7AnQ8VY=";
-+    sha256 = "sha256-X9Dym2AV2By7huPI1Ns0UWue3qRZcauroIv/UAePf/U=";
+-    hash = "sha256-IP56jOiiIK9EW4D5yEdLc49rUzcvegAX3Yyk2ERK/pE=";
++    hash = "sha256-7NPyvAof0xObYZws3KFAbdue/GpIRthzdX00jc9GhYs=";
    };
  
--  vendorSha256 = "sha256-KUB6w03Dw57baRYhRK1wWVWFvjMLx3KOJnS/YLbE7GE=";
-+  vendorSha256 = "sha256-FCTJJ5T2UCtpctd+ubL7ey24xtbdiw7Q2kRBdAVPtCI=";
+   format = "other";
+@@ -37,10 +37,10 @@ python3.pkgs.buildPythonApplication rec {
+     appstream-glib
+     wrapGAppsHook
+     desktop-file-utils
++    gobject-introspection
+   ];
  
-   doCheck = false;
- 
+   buildInputs = [
+-    gobject-introspection
+     gtksourceview4
+     gspell
+     poppler_gi
