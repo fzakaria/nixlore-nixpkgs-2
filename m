@@ -1,15 +1,23 @@
-From: "dduan" <dduan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift: 5.5.3 -> 5.6.2
-Date: Tue, 23 Aug 2022 19:42:23 +0000
-Message-ID: <186476.c1224729011@nixpkgs.nixlore.dev>
-In-Reply-To: <186476@nixpkgs.nixlore.dev>
-References: <186476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scapy: build with libpcap
+Date: Tue, 23 Aug 2022 21:39:57 +0000
+Message-ID: <186349.rc953131736@nixpkgs.nixlore.dev>
+In-Reply-To: <186349.rc944907482@nixpkgs.nixlore.dev>
+References: <186349@nixpkgs.nixlore.dev> <186349.rc944907482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186476#issuecomment-1224729011
-X-GitHub-Login: dduan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186349#discussion_r953131736
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We never had Darwin support here. It would be a separate, none trivial effort to enable it.
+> diff --git a/pkgs/development/python-modules/scapy/default.nix b/pkgs/development/python-modules/scapy/default.nix
+> @@ -24,8 +25,20 @@ buildPythonPackage rec {
+>      sha256 = "0nxci1v32h5517gl9ic6zjq8gc8drwr0n5pz04c91yl97xznnw94";
+>    };
+>  
+> +  patches = [
+> +    ./find-library.patch
+
+@jonringer : OK for merge?
