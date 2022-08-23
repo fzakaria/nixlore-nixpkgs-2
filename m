@@ -1,33 +1,84 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala-cli: fix completions
-Date: Tue, 23 Aug 2022 22:48:00 +0000
-Message-ID: <188101.patch.c68dc2bf2797@nixpkgs.nixlore.dev>
-In-Reply-To: <188101@nixpkgs.nixlore.dev>
-References: <188101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vid-stab: 1.1.0 -> unstable-2022-05-30, fix linking against it with clang
+Date: Tue, 23 Aug 2022 22:49:11 +0000
+Message-ID: <188087.c1224966434@nixpkgs.nixlore.dev>
+In-Reply-To: <188087@nixpkgs.nixlore.dev>
+References: <188087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188101/commits/c68dc2bf279745b44a712be4caa0939c6ddf08f7
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188087#issuecomment-1224966434
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/scala-cli/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 188087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-index a9ec8b88df07..92ea26b83375 100644
---- a/pkgs/development/tools/build-managers/scala-cli/default.nix
-+++ b/pkgs/development/tools/build-managers/scala-cli/default.nix
-@@ -53,7 +53,9 @@ stdenv.mkDerivation {
-   '' + ''
-     # hack to ensure the completion function looks right
-     # as $0 is used to generate the compdef directive
--    PATH="$out/bin:$PATH"
-+    mkdir temp
-+    cp $out/bin/.scala-cli-wrapped temp/scala-cli
-+    PATH="./temp:$PATH"
- 
-     installShellCompletion --cmd scala-cli \
-       --bash <(scala-cli completions bash) \
+  4 packages marked as broken and skipped:
+
+- libsForQt512.kdenlive
+- libsForQt512.soundkonverter
+- libsForQt514.kdenlive
+- libsForQt514.soundkonverter
+
+  7 packages failed to build:
+
+- corrscope
+- obs-studio-plugins.obs-ndi
+- pixinsight
+- python310Packages.dm-sonnet
+- python310Packages.tensorflow-datasets
+- python39Packages.dm-sonnet
+- python39Packages.tensorflow-datasets
+
+  49 packages built:
+
+- MIDIVisualizer
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.durden-wrapped
+- ffmpeg-full (arcanPackages.ffmpeg)
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- ffmpeg_5-full
+- handbrake
+- haruna
+- imagination
+- jellyfin
+- jellyfin-ffmpeg
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.mlt (libsForQt515.mlt ,plasma5Packages.mlt)
+- soundkonverter (libsForQt5.soundkonverter)
+- libsForQt512.mlt
+- libsForQt514.mlt
+- liquidsoap
+- manim
+- media-downloader
+- megasync
+- obs-studio
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.wlrobs
+- olive-editor
+- printrun
+- python310Packages.moderngl-window
+- python310Packages.pydub
+- python310Packages.pyglet
+- python310Packages.pytmx
+- python39Packages.moderngl-window
+- python39Packages.pydub
+- python39Packages.pyglet
+- python39Packages.pytmx
+- restream
+- shotcut
+- vid-stab
+- webcamoid
