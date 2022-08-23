@@ -1,37 +1,26 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yash 2.52 -> 2.53
-Date: Tue, 23 Aug 2022 16:37:04 +0000
-Message-ID: <188052.patch.f50f603f5632@nixpkgs.nixlore.dev>
-In-Reply-To: <188052@nixpkgs.nixlore.dev>
-References: <188052@nixpkgs.nixlore.dev>
+Subject: Re: Xorg libinput configuration is ignored
+Date: Tue, 23 Aug 2022 16:42:38 +0000
+Message-ID: <188046.c1224327699@nixpkgs.nixlore.dev>
+In-Reply-To: <188046@nixpkgs.nixlore.dev>
+References: <188046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188052/commits/f50f603f56321119d0d1171d65fd3b7e2fbee5e8
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1224327699
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changes: https://github.com/magicant/yash/blob/trunk/NEWS
----
- pkgs/shells/yash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you for the pointer.
 
-diff --git a/pkgs/shells/yash/default.nix b/pkgs/shells/yash/default.nix
-index 773801eca17e..fb9f8e17b855 100644
---- a/pkgs/shells/yash/default.nix
-+++ b/pkgs/shells/yash/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yash";
--  version = "2.52";
-+  version = "2.53";
- 
-   src = fetchurl {
-     url = "https://osdn.net/dl/yash/yash-${version}.tar.xz";
--    hash = "sha256-VRN77/2DhIgFuM75DAxq9UB0SvzBA+Gw973z7xmRtck=";
-+    hash = "sha256-5DDuhF39dxHE+GTVGN+H3Xi0BWAyfElPWczEcxWFMF0=";
-   };
- 
-   strictDeps = true;
+In my case:
+```$ ls /etc/X11/xorg.conf  
+ls: cannot access '/etc/X11/xorg.conf': No such file or directory
+```
+`egrep -ir 'click|natural' /etc/X11/*` returns nothing (and looking in `/etc/*` they don't appear anywhere except my configuration.nix). 
+
+
+I have no `/var/log/Xorg.0.log`, so I guess it only goes to the systemd journal. I don't see those options appearing in the `journalctl` output, which I assume it would be.
+
+It's hard to tell if the options are somehow present somewhere anyway, as I'm using gdm+gnome until I can get the touchpad properly configured without it, and gnome has it's own settings for these iirc.
