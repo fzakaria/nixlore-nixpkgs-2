@@ -1,42 +1,43 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Tue, 23 Aug 2022 11:09:41 +0000
-Message-ID: <188002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nginxModules.brotli: unstable-2020-04-23 -> unstable-2022-04-29
+Date: Tue, 23 Aug 2022 11:09:42 +0000
+Message-ID: <188002.patch.f3e20dbfb08a@nixpkgs.nixlore.dev>
+In-Reply-To: <188002@nixpkgs.nixlore.dev>
+References: <188002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002/commits/f3e20dbfb08a29a55960f13c9d6f17e5492fda39
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable brotli module by default and add recommended brotli settings.
-
-cc @ajs124 @trofi @aidalgol @erictapen
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188002
-base-commit: 403c65ab006ec1326cb8ed9ef6b1542c24cc8d71
+ pkgs/servers/http/nginx/modules.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 64be47874a40..7c3e6255c403 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -102,15 +102,15 @@ let self = {
+ 
+   brotli = {
+     name = "brotli";
+-    src = let gitsrc = fetchFromGitHub {
++    src = let src' = fetchFromGitHub {
+       name = "brotli";
+       owner = "google";
+       repo = "ngx_brotli";
+-      rev = "25f86f0bac1101b6512135eac5f93c49c63609e3";
+-      sha256 = "02hfvfa6milj40qc2ikpb9f95sxqvxk4hly3x74kqhysbdi06hhv";
++      rev = "6e975bcb015f62e1f303054897783355e2a877dc";
++      sha256 = "sha256-G0IDYlvaQzzJ6cNTSGbfuOuSXFp3RsEwIJLGapTbDgo=";
+     }; in
+-      runCommand "ngx_brotli-src" { } ''
+-        cp -a ${gitsrc} $out
++      runCommand "brotli" { } ''
++        cp -a ${src'} $out
+         substituteInPlace $out/filter/config \
+           --replace '$ngx_addon_dir/deps/brotli/c' ${lib.getDev brotli}
+       '';
