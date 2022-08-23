@@ -1,41 +1,38 @@
-From: "unhammer" <unhammer@users.noreply.github.com>
+From: "Kevin Brubeck Unhammer" <unhammer@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cg3: init at version 1.3.7
-Date: Tue, 23 Aug 2022 12:16:52 +0000
-Message-ID: <188011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add unhammer
+Date: Tue, 23 Aug 2022 12:16:53 +0000
+Message-ID: <188011.patch.76cab430e4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <188011@nixpkgs.nixlore.dev>
+References: <188011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011/commits/76cab430e4d797582168fa93c347cb3c5d1e16b9
 X-GitHub-Login: unhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The VISL CG-3 Constraint Grammar parser/compiler/runner. CG is a method for rule-based disambiguation and parsing of natural language. See https://visl.sdu.dk/constraint_grammar.html and https://visl.sdu.dk/cg3.html .
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] (nothing depends on it yet) Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188011
-base-commit: 9400fdf67b056e8f7833670b08c352b958dbd02e
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8eac070f26c1..bd7a3b2a2fa7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13349,6 +13349,15 @@
+       fingerprint = "EE59 5E29 BB5B F2B3 5ED2  3F1C D276 FF74 6700 7335";
+     }];
+   };
++  unhammer = {
++    email = "unhammer@fsfe.org";
++    github = "unhammer";
++    githubId = 56868;
++    name = "Kevin Brubeck Unhammer";
++    keys = [{
++      fingerprint = "50D4 8796 0B86 3F05 4B6A  12F9 7426 06DE 766A C60C";
++    }];
++  };
+   uniquepointer = {
+     email = "uniquepointer@mailbox.org";
+     matrix = "@uniquepointer:matrix.org";
