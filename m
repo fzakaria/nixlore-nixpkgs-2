@@ -1,32 +1,19 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: VibrantLinux
-Date: Tue, 23 Aug 2022 16:27:10 +0000
-Message-ID: <188051@nixpkgs.nixlore.dev>
+Subject: Re: Xorg libinput configuration is ignored
+Date: Tue, 23 Aug 2022 16:29:04 +0000
+Message-ID: <188046.c1224311928@nixpkgs.nixlore.dev>
+In-Reply-To: <188046@nixpkgs.nixlore.dev>
+References: <188046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188051
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1224311928
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+It definitively works for me. And we also have tests that should prove it (assuming the tests for NixOS are being run): https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/libinput.nix
 
-vibrantLinux is a GUI tool to serves the same purpose as [VibranceGUI](https://vibrancegui.com/) for Windows, which to modify the saturation of any given screen whenever certain programs are launched/are in focus.
+As can be seen in the tests, you shouldn't look at the `/etc/X11/xorg.conf.d/40-libinput.conf` (those config were never add there), but in the logs to see if the configs are being loaded. And it definitively is being loaded in my config.
 
-**Metadata**
-
-* homepage URL: https://github.com/libvibrant/vibrantLinux
-* source URL: https://github.com/libvibrant/vibrantLinux
-* license: MIT
-* platforms: Linux
-
-**Required Dependencies**
-* [x] git
-* [x] qt
-* [x] libxcb
-* [ ] libxcb-ewmh
-* [ ] [libvibrant](https://github.com/libvibrant/libvibrant/)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188051
+Now, how this works actually I also have no idea.
