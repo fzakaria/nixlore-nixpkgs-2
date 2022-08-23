@@ -1,47 +1,40 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] flow: 0.183.1 -> 0.185.1
-Date: Tue, 23 Aug 2022 12:43:57 +0000
-Message-ID: <188019.patch.0a8e2d1cf238@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] _1password: 2.6.1 -> 2.6.2
+Date: Tue, 23 Aug 2022 12:43:58 +0000
+Message-ID: <188019.patch.0a0411f90eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/0a8e2d1cf2385e9a3156860e20b22682238b3839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/0a0411f90eaa87b9376b931dcd28ff72851b36a1
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/flow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/1password/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 2a59d95ab636..9dc5a063634f 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+index de28815e9d02..26eed13ea0f1 100644
+--- a/pkgs/applications/misc/1password/default.nix
++++ b/pkgs/applications/misc/1password/default.nix
+@@ -12,12 +12,12 @@ let
+     if extension == "zip" then fetchzip args else fetchurl args;
  
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.183.1";
-+  version = "0.185.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-RaME+vbmF/hDjwB/ZdvL+/ZgLtWeETMpi/xBlK1EvA0=";
-+    sha256 = "sha256-GZ1DzMlhwIyQtkNYXU6sLoqRNinOXN+A7ImkaNSGuJY=";
+   pname = "1password-cli";
+-  version = "2.6.1";
++  version = "2.6.2";
+   sources = rec {
+-    aarch64-linux = fetch "linux_arm64" "sha256-udKcojp7CUz5mXIFeLiXKJ7X1A/fejoeLUc+2zlnlKo=" "zip";
+-    i686-linux = fetch "linux_386" "sha256-gJpwZrtgzC+fD8dqc2hgfsAiYmVkAY3xSmIQnsC5naw=" "zip";
+-    x86_64-linux = fetch "linux_amd64" "sha256-X+VyoXg7HRq70b9qRhk2N/UvBlhIkvCWM6kadaGDhsU=" "zip";
+-    aarch64-darwin = fetch "apple_universal" "sha256-Z8MKp9fQBsvg1nQ0QSrnMV0Bxy6LmnwHb5WIrhGjxv8=" "pkg";
++    aarch64-linux = fetch "linux_arm64" "sha256-3R2afGRSrwffhZNNJAszzmrwfHJ0/wy4/6j2cpvMosA=" "zip";
++    i686-linux = fetch "linux_386" "sha256-QhUIm+RAmPIS7HBUE/AxPvlx2s3Pk8KeIV9tEJ22+8c=" "zip";
++    x86_64-linux = fetch "linux_amd64" "sha256-/8iuQAyCA4srH/mUlbo7W5VdlR4At7TlFCVPaqH45og=" "zip";
++    aarch64-darwin = fetch "apple_universal" "sha256-HMGR2oBTzB7TwresCN0SYHqM7fcMSiMEu8aw7BN6wyI=" "pkg";
+     x86_64-darwin = aarch64-darwin;
    };
- 
-   makeFlags = [ "FLOW_RELEASE=1" ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     install -Dm644 resources/shell/bash-completion $out/share/bash-completion/completions/flow
-   '';
- 
--  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml-migrate-parsetree-2 dtoa core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec visitors wtf8 ])
-+  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml-migrate-parsetree-2 dtoa fileutils core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec visitors wtf8 ])
-     ++ lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-   meta = with lib; {
+   platforms = builtins.attrNames sources;
