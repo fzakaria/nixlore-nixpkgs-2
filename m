@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: Do not compile binaries if all the requiredFeatures aren't enabled.
-Date: Tue, 23 Aug 2022 11:21:37 +0000
-Message-ID: <187975.c1223927400@nixpkgs.nixlore.dev>
-In-Reply-To: <187975@nixpkgs.nixlore.dev>
-References: <187975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: expose EFI prefixes and refactor qemu-vm with it
+Date: Tue, 23 Aug 2022 11:23:33 +0000
+Message-ID: <187887.c1223929351@nixpkgs.nixlore.dev>
+In-Reply-To: <187887@nixpkgs.nixlore.dev>
+References: <187887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187975#issuecomment-1223927400
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#issuecomment-1223929351
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here. I’ll make the PR to add the ``lib`` change once this one is merged.
+> @roberth unclear if https://logs.nix.ci/?key=nixos/nixpkgs.187887&attempt_id=a3efc083-4804-4b47-b326-aef7d9d3c51b is a failure or not to me.
+
+It's a clean refactor producing the exact same derivation, so the problem isn't caused by this PR.
