@@ -1,13 +1,13 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
-Date: Tue, 23 Aug 2022 23:01:50 +0000
-Message-ID: <187960.rc953175763@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 23:04:27 +0000
+Message-ID: <187960.rc953176983@nixpkgs.nixlore.dev>
 In-Reply-To: <187960.rc953173781@nixpkgs.nixlore.dev>
 References: <187960@nixpkgs.nixlore.dev> <187960.rc953173781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r953175763
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r953176983
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +mkYarnPackage rec {
 > +  pname = "heroic-original";
 
-I threw this review because the name on the `all-packages.nix` is `heroic-unwrapped`, so it is more to keep it with the same name. You can change it to `heroic-original` though, as Lutris does the same, but it is mostly to keep the same name between the `default.nix` and the `all-packages.nix` files.
+I did notice that inconsistency with Lutris, and it would not surprise me if a change to the naming of the unwrapped Lutris package comes out of this review.
