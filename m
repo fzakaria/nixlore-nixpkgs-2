@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutdown: Protect system from make-initrd-ng
-Date: Tue, 23 Aug 2022 17:15:26 +0000
-Message-ID: <185085.c1224381349@nixpkgs.nixlore.dev>
-In-Reply-To: <185085@nixpkgs.nixlore.dev>
-References: <185085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ymuse: init at 0.20
+Date: Tue, 23 Aug 2022 17:29:15 +0000
+Message-ID: <185362.c1224409248@nixpkgs.nixlore.dev>
+In-Reply-To: <185362@nixpkgs.nixlore.dev>
+References: <185362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085#issuecomment-1224381349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185362#issuecomment-1224409248
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 185362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1132
+  1 package built:
+
+- ymuse
