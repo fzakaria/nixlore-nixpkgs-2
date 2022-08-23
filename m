@@ -1,15 +1,15 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: 5.2.0 -> 5.3.0
-Date: Tue, 23 Aug 2022 09:28:31 +0000
-Message-ID: <187943.c1223806660@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 09:28:40 +0000
+Message-ID: <187943.c1223806806@nixpkgs.nixlore.dev>
 In-Reply-To: <187943@nixpkgs.nixlore.dev>
 References: <187943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187943#issuecomment-1223806660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187943#issuecomment-1223806806
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.jaxlib
+@ofborg build bazel-watcher
