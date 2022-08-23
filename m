@@ -1,86 +1,44 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] zonemaster-cli: init at 4.0.1
-Date: Tue, 23 Aug 2022 12:44:25 +0000
-Message-ID: <188019.patch.213d35b0dd18@nixpkgs.nixlore.dev>
-In-Reply-To: <188019@nixpkgs.nixlore.dev>
-References: <188019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.paranoid-crypto: init at unstable-20220819
+Date: Tue, 23 Aug 2022 12:46:58 +0000
+Message-ID: <188020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/213d35b0dd183bc16c568526691a27613db09969
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix  |  2 ++
- pkgs/top-level/perl-packages.nix | 35 +++++++++++++++++++++++++++++---
- 2 files changed, 34 insertions(+), 3 deletions(-)
+###### Description of changes
+Library contains checks for well known weaknesses on cryptographic artifacts
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70bfbece2ca8..a6ed08749ee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5902,6 +5902,8 @@ with pkgs;
- 
-   zoekt = callPackage ../tools/text/zoekt { };
- 
-+  zonemaster-cli = perlPackages.ZonemasterCLI;
-+
-   zoxide = callPackage ../tools/misc/zoxide { };
- 
-   zzuf = callPackage ../tools/security/zzuf { };
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7b3a8fae6799..833cc8de2778 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -26091,6 +26091,33 @@ let
-     };
-   };
- 
-+  ZonemasterCLI = buildPerlPackage {
-+    pname = "Zonemaster-CLI";
-+    version = "4.0.1";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-CLI-v4.0.1.tar.gz";
-+      sha256 = "edd34f7b8137e492e6ce8474c45a550572dca5056abdefc45c076df9d6965ca0";
-+    };
-+    propagatedBuildInputs = [
-+      JSONXS
-+      MooseXGetopt
-+      TextReflow
-+      ZonemasterEngine
-+      ZonemasterLDNS
-+      libintl-perl
-+    ];
-+
-+    preConfigure = ''
-+      patchShebangs script/
-+    '';
-+
-+    meta = {
-+      description = "Run Zonemaster tests from the command line";
-+      license = lib.licenses.bsd3;
-+      maintainers = with lib.maintainers; [ qbit ];
-+    };
-+  };
-+
-   ZonemasterEngine = buildPerlPackage {
-     pname = "Zonemaster-Engine";
-     version = "4.5.1";
-@@ -26099,10 +26126,12 @@ let
-       sha256 = "45d204c6dad7cd90176084bf2427baa8ce503684a5699ebeb236e4d33bc0ba86";
-     };
-     buildInputs = [ PodCoverage TestDifferences TestException TestFatal TestNoWarnings TestPod ];
--    propagatedBuildInputs = [ ClassAccessor Clone EmailValid FileShareDir FileSlurp IOSocketInet6 ListMoreUtils ModuleFind Moose MooseXSingleton NetIP Readonly TextCSV ZonemasterLDNS libintlperl ];
-+    propagatedBuildInputs = [ ClassAccessor Clone EmailValid FileShareDir FileSlurp IOSocketInet6 ListMoreUtils ModuleFind Moose MooseXSingleton NetIP Readonly TextCSV ZonemasterLDNS libintl-perl ];
- 
--    # > t/Test-dnssec.t         (Wstat: 768 (exited 3) Tests: 763 Failed: 3)
--    doCheck = false;
-+    preCheck = ''
-+      # disable dnssec test as it fails
-+      rm -f t/Test-dnssec.t t/manifest.t
-+    '';
- 
-     meta = {
-       description = "A tool to check the quality of a DNS zone";
+https://github.com/google/paranoid_crypto
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188020
+base-commit: 8bcbdc9fea8130d1fca2bdc961f6c5b472c4d35d
