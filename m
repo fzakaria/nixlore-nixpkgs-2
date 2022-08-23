@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ovmf: expose EFI prefixes and refactor qemu-vm with it
-Date: Tue, 23 Aug 2022 10:13:42 +0000
-Message-ID: <187887.rc952423029@nixpkgs.nixlore.dev>
-In-Reply-To: <187887.rc951949402@nixpkgs.nixlore.dev>
-References: <187887@nixpkgs.nixlore.dev> <187887.rc951949402@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 10:14:03 +0000
+Message-ID: <187887.rc952423317@nixpkgs.nixlore.dev>
+In-Reply-To: <187887.rc951950262@nixpkgs.nixlore.dev>
+References: <187887@nixpkgs.nixlore.dev> <187887.rc951950262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#discussion_r952423029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#discussion_r952423317
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
 > @@ -98,12 +98,10 @@ let
 > [...]
->  
 > -  efiPrefix =
 > -    if pkgs.stdenv.hostPlatform.isx86 then "${pkgs.OVMF.fd}/FV/OVMF"
 > -    else if pkgs.stdenv.isAarch64 then "${pkgs.OVMF.fd}/FV/AAVMF"
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > -  efiFirmware = "${efiPrefix}_CODE.fd";
 > -  efiVarsDefault = "${efiPrefix}_VARS.fd";
 > +  # TODO: support alternatives to OVMF implementations
+> +  efiPrefix = {
 
-Yes, I do plan to tackle it for RISC-V64. I created the new two options.
+(no need anymore as moved to options)
