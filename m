@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pacmc: init at 0.5.2
-Date: Tue, 23 Aug 2022 02:27:06 +0000
-Message-ID: <177032.r1081383810@nixpkgs.nixlore.dev>
-In-Reply-To: <177032@nixpkgs.nixlore.dev>
-References: <177032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amuled: add option to only build web, add top-level amule-web
+Date: Tue, 23 Aug 2022 07:39:07 +0000
+Message-ID: <176775.c1223675934@nixpkgs.nixlore.dev>
+In-Reply-To: <176775@nixpkgs.nixlore.dev>
+References: <176775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177032#pullrequestreview-1081383810
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176775#issuecomment-1223675934
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+@SuperSandro2000 would you like me to ammend the commits before merge?
