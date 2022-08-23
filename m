@@ -1,44 +1,38 @@
-From: "astrobeastie" <astrobeastie@users.noreply.github.com>
+From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cargo-hf2: init at 0.3.3
-Date: Tue, 23 Aug 2022 11:36:38 +0000
-Message-ID: <188005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add new maintainer astrobeastie
+Date: Tue, 23 Aug 2022 11:36:39 +0000
+Message-ID: <188005.patch.e9a5942610d0@nixpkgs.nixlore.dev>
+In-Reply-To: <188005@nixpkgs.nixlore.dev>
+References: <188005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188005/commits/e9a5942610d09b77e355ba6327a261a60ed96bcf
 X-GitHub-Login: astrobeastie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cargo-hf2 provides the hf2 subcommand for cargo for flashing uf2 devices connected via usb.
-Homepage: https://lib.rs/crates/cargo-hf2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I don't think automatic testing is feasible as it requires external hardware.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188005
-base-commit: 34fcb7ec2860bd50c5c445a381d4afe6a2dfb7f5
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6e677fe04b7d..1bd92495f8d3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1186,6 +1186,15 @@
+     githubId = 12923;
+     name = "Astro";
+   };
++  astrobeastie = {
++    email = "fischervincent98@gmail.com";
++    github = "astrobeastie";
++    githubId = 26362368;
++    name = "Vincent Fischer";
++    keys = [{
++      fingerprint = "BF47 81E1 F304 1ADF 18CE  C401 DE16 C7D1 536D A72F";
++    }];
++  };
+   astsmtl = {
+     email = "astsmtl@yandex.ru";
+     github = "astsmtl";
