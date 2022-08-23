@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redwax-tool: init at 0.9.1
-Date: Tue, 23 Aug 2022 23:13:59 +0000
-Message-ID: <188060.merged.1661296439@nixpkgs.nixlore.dev>
-In-Reply-To: <188060@nixpkgs.nixlore.dev>
-References: <188060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.combinePackages: fix bug introduced in #187118
+Date: Tue, 23 Aug 2022 23:17:32 +0000
+Message-ID: <188102.c1224983241@nixpkgs.nixlore.dev>
+In-Reply-To: <188102@nixpkgs.nixlore.dev>
+References: <188102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188060
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188102#issuecomment-1224983241
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f63a28b7cf8ecb7205fadc8bbae22e20d0aefe9.
+> Sorry small mistake earlier, probably should be `> 0` and not `> 1`, since it previously did allow only one package as well.
+
+Nice catch, fixed it as well, thank you!
