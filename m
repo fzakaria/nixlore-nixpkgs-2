@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-22.05] sigrok: multiple updates and minor refactoring
-Date: Tue, 23 Aug 2022 20:12:28 +0000
-Message-ID: <187608.merged.1661285548@nixpkgs.nixlore.dev>
-In-Reply-To: <187608@nixpkgs.nixlore.dev>
-References: <187608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.59.0 -> 0.59.1
+Date: Tue, 23 Aug 2022 20:18:53 +0000
+Message-ID: <187916.c1224807491@nixpkgs.nixlore.dev>
+In-Reply-To: <187916@nixpkgs.nixlore.dev>
+References: <187916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187608
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187916#issuecomment-1224807491
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 9452bd50850a342d19ad3fb910ec43cac0098c3b.
+Thanks for catching the issue. I added `glib-networking` as a `buildInput` and the new widget does work with `https://google.com` now.
