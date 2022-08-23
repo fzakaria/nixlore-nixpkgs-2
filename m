@@ -1,16 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
-Date: Tue, 23 Aug 2022 11:25:24 +0000
-Message-ID: <187884.c1223931294@nixpkgs.nixlore.dev>
-In-Reply-To: <187884@nixpkgs.nixlore.dev>
-References: <187884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ovmf: expose EFI prefixes and refactor qemu-vm with it
+Date: Tue, 23 Aug 2022 11:25:32 +0000
+Message-ID: <187887.r1081962179@nixpkgs.nixlore.dev>
+In-Reply-To: <187887@nixpkgs.nixlore.dev>
+References: <187887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#issuecomment-1223931294
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187887#pullrequestreview-1081962179
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also cc @edolstra and @globin because of the fetchurl change. It seems reasonable but is it a good idea?
-I verified that corepkgs fetchurl has a `hash` attribute from version 2.3 onwards
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
