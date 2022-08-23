@@ -1,15 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: add udev rules
-Date: Tue, 23 Aug 2022 15:49:42 +0000
-Message-ID: <188025.c1224262467@nixpkgs.nixlore.dev>
-In-Reply-To: <188025@nixpkgs.nixlore.dev>
-References: <188025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] firefox{,-bin}-unwrapped: 103.0.2 -> 104.0; firefox-esr-102-unwrapped: 102.1.0esr -> 102.2.0esr; firefox-91-esr-unwrapped: 91.12.0esr -> 91.13.0esr; firefox-beta-bin-unwrapped: 104.0b7 -> 104.b09; firefox-devedition-bin-unwrapped: 104.0b7 -> 104.b10
+Date: Tue, 23 Aug 2022 15:52:00 +0000
+Message-ID: <187906.c1224265467@nixpkgs.nixlore.dev>
+In-Reply-To: <187906@nixpkgs.nixlore.dev>
+References: <187906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188025#issuecomment-1224262467
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187906#issuecomment-1224265467
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rpcs3
+Added CVE identifiers. This is good to go.
