@@ -1,12 +1,12 @@
 From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] perlPackages.ZonemasterEngine: init at 4.5.1
-Date: Tue, 23 Aug 2022 12:43:19 +0000
-Message-ID: <188019.patch.d7dd625b8d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] perlPackages.Zonemaster-LDNS: init at 2.2.2
+Date: Tue, 23 Aug 2022 12:43:20 +0000
+Message-ID: <188019.patch.fff7d96adef0@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/d7dd625b8d011565e34918ac808b5e3d3c358c67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/fff7d96adef040f89c03e4a6686e47cc618ee2de
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8892903ee317..089ba7709431 100644
+index 089ba7709431..7b3a8fae6799 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -26091,6 +26091,25 @@ let
+@@ -26110,6 +26110,25 @@ let
      };
    };
  
-+  ZonemasterEngine = buildPerlPackage {
-+    pname = "Zonemaster-Engine";
-+    version = "4.5.1";
++  ZonemasterLDNS = buildPerlPackage {
++    pname = "Zonemaster-LDNS";
++    version = "2.2.2";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-Engine-v4.5.1.tar.gz";
-+      sha256 = "45d204c6dad7cd90176084bf2427baa8ce503684a5699ebeb236e4d33bc0ba86";
++      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-LDNS-2.2.2.tar.gz";
++      sha256 = "e0a71c3e35aa761909be323d4101823d7fc1f2f4541b0f75794520c611e4efcf";
 +    };
-+    buildInputs = [ PodCoverage TestDifferences TestException TestFatal TestNoWarnings TestPod ];
-+    propagatedBuildInputs = [ ClassAccessor Clone EmailValid FileShareDir FileSlurp IOSocketInet6 ListMoreUtils ModuleFind Moose MooseXSingleton NetIP Readonly TextCSV ZonemasterLDNS libintlperl ];
++    NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include -I${pkgs.libidn2}.dev}/include";
++    NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.libidn2}/lib -lcrypto -lidn2";
 +
-+    # > t/Test-dnssec.t         (Wstat: 768 (exited 3) Tests: 763 Failed: 3)
-+    doCheck = false;
++    makeMakerFlags = "--prefix-openssl=${pkgs.openssl.dev}";
 +
++    buildInputs = [ DevelChecklib ModuleInstall ModuleInstallXSUtil TestFatal pkgs.ldns pkgs.libidn2 pkgs.openssl pkgs.pkg-config ];
 +    meta = {
-+      description = "A tool to check the quality of a DNS zone";
++      description = "Perl wrapper for the ldns DNS library";
 +      license = lib.licenses.bsd3;
 +    };
 +  };
