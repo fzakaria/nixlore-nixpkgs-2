@@ -1,66 +1,38 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.superqt: 0.3.3 -> 0.3.5
-Date: Tue, 23 Aug 2022 12:44:04 +0000
-Message-ID: <188019.patch.c813975ef519@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] wails: 2.0.0-beta.43 -> 2.0.0-beta.44.2
+Date: Tue, 23 Aug 2022 12:44:05 +0000
+Message-ID: <188019.patch.a9a7c1e3d9e3@nixpkgs.nixlore.dev>
 In-Reply-To: <188019@nixpkgs.nixlore.dev>
 References: <188019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/c813975ef5193c44ab3c4fb80ec874f4821d81c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188019/commits/a9a7c1e3d9e320fc41a3583516bfe34cde45c6fb
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/superqt/default.nix        | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/development/tools/wails/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index 4b5995104884..b8e1e9a202f3 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -5,25 +5,37 @@
- , pyqt5
- , qtpy
- , typing-extensions
--, pytest
- , pytestCheckHook
-+, pygments
- }:
+diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+index 97848a72d122..ba525b7308b1 100644
+--- a/pkgs/development/tools/wails/default.nix
++++ b/pkgs/development/tools/wails/default.nix
+@@ -14,13 +14,13 @@
  
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.3.3";
-+  version = "0.3.5";
-+  format = "pyproject";
+ buildGoModule rec {
+   pname = "wails";
+-  version = "2.0.0-beta.43";
++  version = "2.0.0-beta.44.2";
  
    src = fetchFromGitHub {
-     owner = "napari";
+     owner = "wailsapp";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-Ns3AFUL0BReIwTHfrlfXr/2GLtLvT7hfSjjh+r7btcY=";
-+    sha256 = "sha256-nKNFV/mzdugQ+UJ/qB0SkCSm5vEpvI/tgHYKJr6NEyg=";
-   };
--  format = "pyproject";
-+
-   nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ pyqt5 qtpy typing-extensions ];
--  checkInputs = [ pytestCheckHook pytest ];
-+
-+  propagatedBuildInputs = [
-+    pyqt5
-+    qtpy
-+    typing-extensions
-+    pygments
-+  ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-   doCheck = false; # Segfaults...
-+
-+  pythonImportsCheck = [ "superqt" ];
-+
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+     rev = "v${version}";
+-    sha256 = "sha256-IX60xXU1sV39EI2nC/oL+s/RfE0apSJ2nMza6Av864I=";
++    sha256 = "sha256-RBl/RlNxowKrtLRSMK8KW9vEB58XPK455nqC6Urfdpk=";
+   } + "/v2";
  
-   meta = with lib; {
+   vendorSha256 = "sha256-KB6fzyeeHCl164ZnDIy9auUC7Qzm8rVMo3XxXbeYCgY=";
