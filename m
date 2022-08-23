@@ -1,27 +1,19 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coreboot-toolchain: partially unbreak by making Ada support optional
-Date: Tue, 23 Aug 2022 10:35:26 +0000
-Message-ID: <187068.rc952442669@nixpkgs.nixlore.dev>
-In-Reply-To: <187068.rc952152573@nixpkgs.nixlore.dev>
-References: <187068@nixpkgs.nixlore.dev> <187068.rc952152573@nixpkgs.nixlore.dev>
+Date: Tue, 23 Aug 2022 10:35:55 +0000
+Message-ID: <187068.c1223881399@nixpkgs.nixlore.dev>
+In-Reply-To: <187068@nixpkgs.nixlore.dev>
+References: <187068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187068#discussion_r952442669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187068#issuecomment-1223881399
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -9,10 +9,12 @@ let
-> [...]
->      , git
->      , gnat11
-> +    , gcc
->      , lib
->      , perl
->      , stdenvNoCC
->      , zlib
-> +    , withAda ? false
+> > I can flip the default of the `withAda` flag to true to not create surprises for existing users. What do you say?
+> 
+> Yes, please do that.
 
-Done.
+I flipped the default.
