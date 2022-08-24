@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.37.0 -> 2.38.0
-Date: Wed, 24 Aug 2022 15:35:26 +0000
-Message-ID: <188144.r1084043107@nixpkgs.nixlore.dev>
-In-Reply-To: <188144@nixpkgs.nixlore.dev>
-References: <188144@nixpkgs.nixlore.dev>
+Subject: Package Request: CEMU
+Date: Wed, 24 Aug 2022 15:39:28 +0000
+Message-ID: <188187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188144#pullrequestreview-1084043107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A WiiU emulator for Windows and now Linux
 
-Change looks good to me.
+**Metadata**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+* homepage URL: https://cemu.info
+* source URL: https://github.com/cemu-project/Cemu
+* license: Mozilla Public License 2.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188187
