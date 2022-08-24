@@ -1,40 +1,136 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: 4.8.15 -> 4.11.0
-Date: Wed, 24 Aug 2022 15:42:09 +0000
-Message-ID: <188188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: 4.8.15 -> 4.11.0
+Date: Wed, 24 Aug 2022 15:42:10 +0000
+Message-ID: <188188.patch.8a0c9d735a63@nixpkgs.nixlore.dev>
+In-Reply-To: <188188@nixpkgs.nixlore.dev>
+References: <188188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188188/commits/8a0c9d735a6340aace7bb9ec130a0f09d475c539
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/Z3Prover/z3/releases/tag/z3-4.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188188
-base-commit: 248cf8aca4560be0ec4399244cde4f0490f3d220
+ .../applications/science/logic/z3/default.nix | 49 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               | 10 ++--
+ 2 files changed, 46 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+index 985df6a8f5f0..64b1fed22de5 100644
+--- a/pkgs/applications/science/logic/z3/default.nix
++++ b/pkgs/applications/science/logic/z3/default.nix
+@@ -22,6 +22,7 @@ let common = { version, sha256, patches ? [ ] }:
+   stdenv.mkDerivation rec {
+     pname = "z3";
+     inherit version sha256 patches;
++
+     src = fetchFromGitHub {
+       owner = "Z3Prover";
+       repo = pname;
+@@ -29,12 +30,24 @@ let common = { version, sha256, patches ? [ ] }:
+       sha256 = sha256;
+     };
+ 
+-    nativeBuildInputs = optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+-    buildInputs = [ python ]
+-      ++ optional javaBindings jdk
+-      ++ optionals ocamlBindings [ ocaml findlib zarith ]
+-    ;
+-    propagatedBuildInputs = [ python.pkgs.setuptools ];
++    nativeBuildInputs = optional stdenv.hostPlatform.isDarwin [
++      fixDarwinDylibNames
++    ];
++
++    buildInputs = [
++      python
++    ] ++ optional javaBindings [
++      jdk
++    ] ++ optionals ocamlBindings [
++      ocaml
++      findlib
++      zarith
++    ];
++
++    propagatedBuildInputs = [
++      python.pkgs.setuptools
++    ];
++
+     enableParallelBuilding = true;
+ 
+     postPatch = optionalString ocamlBindings ''
+@@ -51,9 +64,12 @@ let common = { version, sha256, patches ? [ ] }:
+       ) + "\n" + "cd build";
+ 
+     doCheck = true;
++
+     checkPhase = ''
++      runHook preCheck
+       make test
+       ./test-z3 -a
++      runHook postCheck
+     '';
+ 
+     postInstall = ''
+@@ -70,9 +86,16 @@ let common = { version, sha256, patches ? [ ] }:
+       moveToOutput "lib/libz3java.${stdenv.hostPlatform.extensions.sharedLibrary}" "$java"
+     '';
+ 
+-    outputs = [ "out" "lib" "dev" "python" ]
+-      ++ optional javaBindings "java"
+-      ++ optional ocamlBindings "ocaml";
++    outputs = [
++      "out"
++      "lib"
++      "dev"
++      "python"
++    ] ++ optional javaBindings [
++      "java"
++    ] ++ optional ocamlBindings [
++      "ocaml"
++    ];
+ 
+     meta = with lib; {
+       description = "A high-performance theorem prover and SMT solver";
+@@ -84,6 +107,14 @@ let common = { version, sha256, patches ? [ ] }:
+   };
+ in
+ {
++  z3_4_11 = common {
++    version = "4.11.0";
++    sha256 = "sha256-ItmtZHDhCeLAVtN7K80dqyAh20o7TM4xk2sTb9QgHvk=";
++  };
++  z3_4_10 = common {
++    version = "4.10.2";
++    sha256 = "sha256-xCDQ2PrpyU7/LzOWRgCAGI1k/HO1gAkE5iYejyeNUqw=";
++  };
+   z3_4_8 = common {
+     version = "4.8.15";
+     sha256 = "0xkwqz0y5d1lfb6kfqy8wn8n2dqalzf4c8ghmjsajc1bpdl70yc5";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index acacd86c458d..9a1df8a51d21 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34584,15 +34584,17 @@ with pkgs;
+     gmp-static = gmp.override { withStatic = true; };
+   };
+ 
+-
+-  inherit (callPackages ../applications/science/logic/z3 { python = python2; })
++  inherit (callPackages ../applications/science/logic/z3 { python = python3; })
++    z3_4_7
+     z3_4_8
+-    z3_4_7;
+-  z3 = z3_4_8;
++    z3_4_10
++    z3_4_11;
++  z3 = z3_4_11;
+   z3_4_4_0 = callPackage ../applications/science/logic/z3/4.4.0.nix {
+     python = python2;
+     stdenv = if stdenv.isDarwin then stdenv else gcc49Stdenv;
+   };
++
+   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
+ 
+   zchaff = callPackage ../applications/science/logic/zchaff { };
