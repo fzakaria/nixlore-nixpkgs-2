@@ -1,27 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 24 Aug 2022 06:35:39 +0000
-Message-ID: <158486.rc953402077@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc853461998@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc853461998@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 06:36:45 +0000
+Message-ID: <158486.c1225263946@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r953402077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1225263946
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/template.nix b/pkgs/applications/virtualization/singularity/template.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +      if [ -f "$subPath" ]; then
-> +        echo "Patching [Dd]efaultPath in \"$subPath\""
-> +        sed -i 's|^\([ \t]*[Dd]efaultPath[ \t]*[:]\?=[ \t]*\)"[^"]*"|\1"${lib.makeBinPath propagatedBuildInputs}"|' "$subPath"
-> +      fi
-> +    done
-> +
-> +    # Try to make use of the existing configureFlags and configureFlagsArray
-> +    # Code borrowed from pkgs/stdenv/generic/setup.sh configurePhase()
-
-Resolved per https://github.com/NixOS/nixpkgs/pull/158486#discussion_r901013477
+Rebased onto the master branch.
