@@ -1,32 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pavucontrol: enable parallel building
-Date: Wed, 24 Aug 2022 20:30:37 +0000
-Message-ID: <188219.patch.ce603c2d3081@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] ccache: 4.6.1 -> 4.6.2
+Date: Wed, 24 Aug 2022 20:30:38 +0000
+Message-ID: <188219.patch.fa066dd74ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/ce603c2d308109ee7f79e397250b7fdb59f5cef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/fa066dd74ef4228f71388be45fb98cb6cc8a1729
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j48.
 ---
- pkgs/applications/audio/pavucontrol/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/misc/ccache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/pavucontrol/default.nix b/pkgs/applications/audio/pavucontrol/default.nix
-index 41e5eeb8229a..f9e54bbbd566 100644
---- a/pkgs/applications/audio/pavucontrol/default.nix
-+++ b/pkgs/applications/audio/pavucontrol/default.nix
-@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+index 98ae2d42ba40..2831a11db444 100644
+--- a/pkgs/development/tools/misc/ccache/default.nix
++++ b/pkgs/development/tools/misc/ccache/default.nix
+@@ -15,13 +15,13 @@
  
-   configureFlags = [ "--disable-lynx" ];
+ let ccache = stdenv.mkDerivation rec {
+   pname = "ccache";
+-  version = "4.6.1";
++  version = "4.6.2";
  
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     description = "PulseAudio Volume Control";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XcelGBb5bRLZKSbtC2J40d6CsSF/ZF3eJW0UXe1Y40A=";
++    sha256 = "sha256-vffJsFMSN0ARjn8QgLiKaaLiLnfyhcHOuQ1N3AkvVbA=";
+   };
  
+   outputs = [ "out" "man" ];
