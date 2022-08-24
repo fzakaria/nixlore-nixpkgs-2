@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: migrate buildDotnetModule update scripts to use fetch-deps
-Date: Wed, 24 Aug 2022 21:41:13 +0000
-Message-ID: <187359.rc954323923@nixpkgs.nixlore.dev>
-In-Reply-To: <187359.rc954216151@nixpkgs.nixlore.dev>
-References: <187359@nixpkgs.nixlore.dev> <187359.rc954216151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.betterproto: init at 2.0.0b5
+Date: Wed, 24 Aug 2022 21:43:08 +0000
+Message-ID: <187533.c1226426804@nixpkgs.nixlore.dev>
+In-Reply-To: <187533@nixpkgs.nixlore.dev>
+References: <187533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#discussion_r954323923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187533#issuecomment-1226426804
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-> @@ -23,7 +23,10 @@ buildDotnetModule rec {
->  
->    dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
->  
-> -  nugetDeps = if stdenvNoCC.isAarch64 then ./deps-aarch64-linux.nix else ./deps-x86_64-linux.nix;
-> +  nugetDeps = ./deps.nix;
-> +
-> +  # Without this dotnet attempts to restore for Windows targets, which it cannot find the dependencies for
-> +  dotnetRestoreFlags = [ "--runtime linux-${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" ];
-
-That also sounds like a good idea to reduce code repetition.
+@ofborg build python310Packages.betterproto
