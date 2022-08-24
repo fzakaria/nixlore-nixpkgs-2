@@ -1,23 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Harden systemd serivce
-Date: Wed, 24 Aug 2022 21:57:25 +0000
-Message-ID: <188174.rc954333828@nixpkgs.nixlore.dev>
-In-Reply-To: <188174.patch.0c5fbf9c08bd@nixpkgs.nixlore.dev>
-References: <188174@nixpkgs.nixlore.dev> <188174.patch.0c5fbf9c08bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] w3m: 0.5.3+git20190105 -> 0.5.3+git20220429
+Date: Wed, 24 Aug 2022 21:58:27 +0000
+Message-ID: <188227.r1084558542@nixpkgs.nixlore.dev>
+In-Reply-To: <188227@nixpkgs.nixlore.dev>
+References: <188227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188174#discussion_r954333828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188227#pullrequestreview-1084558542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -160,7 +160,7 @@ Use `configure.packages` instead.
->  
->  - Neo4j was updated from version 3 to version 4. See this [migration guide](https://neo4j.com/docs/upgrade-migration-guide/current/) on how to migrate your Neo4j instance.
->  
-> -- Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
-> +- The `services.matrix-synapse` systemd unit has been hardened. Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
-
-Ideally this should be two bullet points, because they are not related at all.
+Some other things which should be cleaned up:
+- ``? null`` in the inputs is not required when enabling features with booleans.
+- ``with lib`` should be removed and functions from lib should be prefixed with ``lib.``.
