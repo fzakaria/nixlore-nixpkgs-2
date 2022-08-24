@@ -1,39 +1,17 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-91: 91.12.0 -> 91.13.0
-Date: Wed, 24 Aug 2022 07:41:52 +0000
-Message-ID: <188134.patch.95bc085056fe@nixpkgs.nixlore.dev>
-In-Reply-To: <188134@nixpkgs.nixlore.dev>
-References: <188134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "keycloak: 18.0.0 -> 19.0.1"
+Date: Wed, 24 Aug 2022 07:43:28 +0000
+Message-ID: <188135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188134/commits/95bc085056fef8e644e79b8956c3adec38d843f8
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188135
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/91.13.0/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#183434 which breaks **Keycloak** on master.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 2de6abf11c8f..adf2c5718829 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -4,13 +4,13 @@ rec {
-   thunderbird = thunderbird-102;
-   thunderbird-91 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "91.12.0";
-+    version = "91.13.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "1c0200a84ccc4124127d472713d72c4ff7ece8d61ad120d5c45c732a3ab4f86a2edfea23a8bf26e4739d24956654aec30e7bc59a28af17fbbf10f3d67466649a";
-+      sha512 = "e73d3db4333ad659ec1ab249bd261e8c28301c125d0c39b473c83f8fccace6d4916a2bfef14fc20c065055ff6bbd3ca618b5aab178241b53509543640dcd541a";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188135
+base-commit: b9f400f2989c97cb4016c7035b4dc0b4fe118060
