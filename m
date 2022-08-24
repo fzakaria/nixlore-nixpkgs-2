@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "patrickaldis" <patrickaldis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/syncoid: enable N:N dataset mappings
-Date: Sun, 21 Aug 2022 11:33:50 +0000
-Message-ID: <147559.c1221527502@nixpkgs.nixlore.dev>
-In-Reply-To: <147559@nixpkgs.nixlore.dev>
-References: <147559@nixpkgs.nixlore.dev>
+Subject: Re: VBoxClient --vmsvga fails
+Date: Wed, 24 Aug 2022 07:38:32 +0000
+Message-ID: <147971.c1225318039@nixpkgs.nixlore.dev>
+In-Reply-To: <147971@nixpkgs.nixlore.dev>
+References: <147971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559#issuecomment-1221527502
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147971#issuecomment-1225318039
+X-GitHub-Login: patrickaldis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Rebase after 2c3f6055fbaec233ff46447cff526e4443aace02 and 2e751c0772b9d48ff6923569adfa661b030ab6a2
+I also have this issue on current NixOS unstable
