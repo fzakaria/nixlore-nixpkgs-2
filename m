@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] sabnzbd: 3.6.0 -> 3.6.1
-Date: Wed, 24 Aug 2022 20:30:45 +0000
-Message-ID: <188219.patch.fe568f415d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] libliftoff: 0.2.0 -> 0.3.0
+Date: Wed, 24 Aug 2022 20:30:46 +0000
+Message-ID: <188219.patch.adeb76bc57ec@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/fe568f415d03d230e69985c72c995943915bc6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/adeb76bc57ec8eccd2e713815e865d3fc9e1c9b9
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sabnzbd/default.nix | 4 ++--
+ pkgs/development/libraries/libliftoff/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
-index e299931f9e77..4f320ff2c3a0 100644
---- a/pkgs/servers/sabnzbd/default.nix
-+++ b/pkgs/servers/sabnzbd/default.nix
-@@ -24,14 +24,14 @@ let
-   ]);
-   path = lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
- in stdenv.mkDerivation rec {
--  version = "3.6.0";
-+  version = "3.6.1";
-   pname = "sabnzbd";
+diff --git a/pkgs/development/libraries/libliftoff/default.nix b/pkgs/development/libraries/libliftoff/default.nix
+index 88588a9fee75..fa0bc6d3d999 100644
+--- a/pkgs/development/libraries/libliftoff/default.nix
++++ b/pkgs/development/libraries/libliftoff/default.nix
+@@ -5,14 +5,14 @@
  
-   src = fetchFromGitHub {
-     owner = pname;
+ stdenv.mkDerivation rec {
+   pname = "libliftoff";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "emersion";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-X5O3TxNjQ+8kOd3OakKV0+KncxQr+oQn0mXeBXDV/Xs=";
-+    sha256 = "sha256-xaryCwIJ3705T7znnJKQOfC87ceh8D4e00JCY6e/CI0=";
+     rev = "v${version}";
+-    sha256 = "1ysxm7kg1gwrsn29lw8kngvkxp46g4m2pvbwcvscgvr54ikirn4q";
++    sha256 = "sha256-MbXDUkAA9gY6Qb6Ok33MNuqIfb4bPIEHd1IVH/UmH10=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ meson pkg-config ninja ];
