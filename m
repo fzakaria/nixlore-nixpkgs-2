@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pygments: 2.12.0 -> 2.13.0
-Date: Wed, 24 Aug 2022 18:54:52 +0000
-Message-ID: <186945.merged.1661367292@nixpkgs.nixlore.dev>
-In-Reply-To: <186945@nixpkgs.nixlore.dev>
-References: <186945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-hardened: use default python3 version in update script
+Date: Wed, 24 Aug 2022 18:55:09 +0000
+Message-ID: <187022.merged.1661367309@nixpkgs.nixlore.dev>
+In-Reply-To: <187022@nixpkgs.nixlore.dev>
+References: <187022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187022
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f3d30b608a528b566b80af2ab7ea190427b97289.
+Merged into master as d941f93a536d0a4d2f20bdf48e58dcfcc67ce8ff.
