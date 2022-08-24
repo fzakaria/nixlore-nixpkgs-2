@@ -1,33 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stratis-cli: init at 3.2.0
-Date: Wed, 24 Aug 2022 06:12:14 +0000
-Message-ID: <186940.rc953386714@nixpkgs.nixlore.dev>
-In-Reply-To: <186940.rc952976424@nixpkgs.nixlore.dev>
-References: <186940@nixpkgs.nixlore.dev> <186940.rc952976424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: build builtins on darwin
+Date: Wed, 24 Aug 2022 10:54:50 +0000
+Message-ID: <186575.rc953648357@nixpkgs.nixlore.dev>
+In-Reply-To: <186575.rc946781918@nixpkgs.nixlore.dev>
+References: <186575@nixpkgs.nixlore.dev> <186575.rc946781918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940#discussion_r953386714
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186575#discussion_r953648357
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+> @@ -72,8 +73,12 @@ stdenv.mkDerivation {
 > [...]
-> +    hash = "sha256-nSzxT65WHBVct5pGHmIAHJXftd0tKZeK/argN+V9xcs=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    into-dbus-python
-> +    dbus-python
-> +  ];
-> +
+> -  ] # Prevent a compilation error on darwin
+> -    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin-targetconditionals.patch
+> +  ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
+> +      # Prevent a compilation error on darwin
+> +      ./darwin-targetconditionals.patch
+> +    ]
 
-to add on this 
-
-Would you please use `pytestCheckHook` instead? This is a bit more nix friendly, and also ensures that tests are run as part of a build.
-
-More information can be found on the [pytestCheckHook](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pytestcheckhook) section of the manual.
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+I rebased and made the patches non-optional. Verified v11, v12, v13, v14 on `aarch64-darwin` (with stdenv rebuild), and verified git at least evaluates. Also did a build of v11 on `x86_64-linux`.
