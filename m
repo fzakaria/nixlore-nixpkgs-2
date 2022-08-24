@@ -1,17 +1,25 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "dsyer" <dsyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.11.2 -> 2.11.3
-Date: Wed, 24 Aug 2022 11:26:37 +0000
-Message-ID: <188160.r1083616417@nixpkgs.nixlore.dev>
-In-Reply-To: <188160@nixpkgs.nixlore.dev>
-References: <188160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryen: use patch from upstream to fix issue with nodejs
+Date: Wed, 24 Aug 2022 11:29:07 +0000
+Message-ID: <188162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188160#pullrequestreview-1083616417
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188162
+X-GitHub-Login: dsyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Newer versions of nodejs break the build of binaryen.
 
-Reviewed-by: happyalu <happyalu@users.noreply.github.com>
+Tested with
+
+```
+$ nix-shell -E "with import ${PWD} {}; mkShell { buildInputs =[ binaryen ] ;}"
+```
+
+Fixes #188143
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188162
+base-commit: f3dbcef6cea78e22cc5ab19faef0eac01e80d87b
