@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tessen: init at unstable-2022-08-04
-Date: Wed, 24 Aug 2022 17:52:38 +0000
-Message-ID: <187900.rc954110779@nixpkgs.nixlore.dev>
-In-Reply-To: <187900.patch.ffd99e79b3c0@nixpkgs.nixlore.dev>
-References: <187900@nixpkgs.nixlore.dev> <187900.patch.ffd99e79b3c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyisbn: init at 1.3.1
+Date: Wed, 24 Aug 2022 17:54:23 +0000
+Message-ID: <187566.c1226051983@nixpkgs.nixlore.dev>
+In-Reply-To: <187566@nixpkgs.nixlore.dev>
+References: <187566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187900#discussion_r954110779
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187566#issuecomment-1226051983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/tessen/default.nix b/pkgs/tools/security/tessen/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  propagatedUserEnvPkgs = [ passBackend picker wtype wl-clipboard ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D tessen $out/bin/tessen
-> +    install -Dm644 man/* -t $out/share/man/tessen
-> +    install -Dm644 config $out/etc/xdg/tessen/config
+Result of `nixpkgs-review pr 187566` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thats a really unusual directory. How is that to be used?
+  2 packages built:
+
+- python310Packages.pyisbn
+- python39Packages.pyisbn
