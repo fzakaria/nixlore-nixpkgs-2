@@ -1,13 +1,13 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
-Date: Wed, 24 Aug 2022 19:21:48 +0000
-Message-ID: <188191.rc954211767@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 19:24:02 +0000
+Message-ID: <188191.rc954214102@nixpkgs.nixlore.dev>
 In-Reply-To: <188191.rc954211129@nixpkgs.nixlore.dev>
 References: <188191@nixpkgs.nixlore.dev> <188191.rc954211129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#discussion_r954211767
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#discussion_r954214102
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    broken = kernelModVersion == "5.4" && kernel.isHardened;
 
-Sorry, wrong rebase.
+nevermind looks like you addressed this
