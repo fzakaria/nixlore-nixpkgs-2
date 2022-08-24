@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] werf: 1.2.163 -> 1.2.164
-Date: Wed, 24 Aug 2022 20:31:06 +0000
-Message-ID: <188219.patch.fb77ffef67e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] xml2rfc: 3.14.0 -> 3.14.1
+Date: Wed, 24 Aug 2022 20:31:07 +0000
+Message-ID: <188219.patch.a280a2b3ccd4@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/fb77ffef67e9035273461f29a29b4e7f2849bdfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/a280a2b3ccd42f288dcb2841bb168b0882120d40
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 747d06cdd7a3..4f94cc253a83 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index 06c494d76d45..794cda0d509c 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -26,7 +26,7 @@
  
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.163";
-+  version = "1.2.164";
+ buildPythonPackage rec {
+   pname = "xml2rfc";
+-  version = "3.14.0";
++  version = "3.14.1";
  
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    sha256 = "sha256-TgXJ5l/vWHIlAEMmPWM50AOMHU9crsmjtxJdmGzPM+w=";
-+    sha256 = "sha256-qRw3cH0UNg1PyNZfiVSAX0WJsPw17KNsJ1TnBlySI94=";
+   disabled = pythonOlder "3.6";
+ 
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "ietf-tools";
+     repo = "xml2rfc";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-BuOHQ6LnfjdlE9+wdJbl6wdD/oddKIklabVBx1IJJBA=";
++    sha256 = "sha256-v8wvmAV5t2dEWFWtbM68Npe+QzwXksRUl0H+tP0RgFc=";
    };
  
--  vendorSha256 = "sha256-XpSAFiweD2oUKleD6ztDp1+3PpfUWXfGaaE/9mzRrUQ=";
-+  vendorSha256 = "sha256-E5yDk48O7zze8QTeLQ999QmB8XLkpKNZ8JQ2wVRMGCU=";
- 
-   proxyVendor = true;
- 
+   postPatch = ''
