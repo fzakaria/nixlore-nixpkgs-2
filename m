@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.163 -> 1.2.164
-Date: Wed, 24 Aug 2022 09:20:59 +0000
-Message-ID: <188113.merged.1661332859@nixpkgs.nixlore.dev>
-In-Reply-To: <188113@nixpkgs.nixlore.dev>
-References: <188113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ropgadget: 6.8 -> 6.9
+Date: Wed, 24 Aug 2022 09:21:39 +0000
+Message-ID: <188128.c1225460052@nixpkgs.nixlore.dev>
+In-Reply-To: <188128@nixpkgs.nixlore.dev>
+References: <188128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188113
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188128#issuecomment-1225460052
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768baba417cb108eed01a8f5c7c695d56d39ff40.
+Result of `nixpkgs-review pr 188128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- adenum
+- pwndbg
+- pwntools (python310Packages.pwntools)
+- ropgadget (python310Packages.ropgadget)
+- python39Packages.pwntools
+- python39Packages.ropgadget
