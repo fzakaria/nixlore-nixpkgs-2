@@ -1,36 +1,38 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump trash-cli
-Date: Wed, 24 Aug 2022 09:58:26 +0000
-Message-ID: <188152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trash-cli: 0.22.4.16 -> 0.22.8.21
+Date: Wed, 24 Aug 2022 09:58:27 +0000
+Message-ID: <188152.patch.6f068f158093@nixpkgs.nixlore.dev>
+In-Reply-To: <188152@nixpkgs.nixlore.dev>
+References: <188152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188152/commits/6f068f158093d08ce11ae45b18dfda3b165b80d7
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump trash-cli and update license.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188152
-base-commit: 9906af2497f5d2e034df28678af9c004b80113af
+ pkgs/tools/misc/trash-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index 6535590e8649..926df8d7aa16 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "trash-cli";
+-  version = "0.22.4.16";
++  version = "0.22.8.21";
+ 
+   src = fetchFromGitHub {
+     owner = "andreafrancia";
+     repo = "trash-cli";
+     rev = version;
+-    sha256 = "0j8iwr6cdc24gp5raxrq5483d7sfsyi8sy947w4hr2sc4j738dg5";
++    hash = "sha256-jNjM84xl+gS3l11XgYidLKZskQxx55kw051FIsJQExs=";
+   };
+ 
+   propagatedBuildInputs = [ python3Packages.psutil ];
