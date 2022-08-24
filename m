@@ -1,84 +1,97 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.localstack-client: init at 1.36
-Date: Wed, 24 Aug 2022 05:06:02 +0000
-Message-ID: <188118.patch.941c8b0032aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.localstack-ext: init at 1.0.4
+Date: Wed, 24 Aug 2022 05:06:03 +0000
+Message-ID: <188118.patch.c9c440fac549@nixpkgs.nixlore.dev>
 In-Reply-To: <188118@nixpkgs.nixlore.dev>
 References: <188118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188118/commits/941c8b0032aab1f779899db1bbb3229b69e0e461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188118/commits/c9c440fac5495f3e7e66c5fe18e5b24e1863c02a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../localstack-client/default.nix             | 46 +++++++++++++++++++
+ .../python-modules/localstack-ext/default.nix | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/localstack-client/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/localstack-ext/default.nix
 
-diff --git a/pkgs/development/python-modules/localstack-client/default.nix b/pkgs/development/python-modules/localstack-client/default.nix
+diff --git a/pkgs/development/python-modules/localstack-ext/default.nix b/pkgs/development/python-modules/localstack-ext/default.nix
 new file mode 100644
-index 000000000000..05e6c00e2268
+index 000000000000..6ccef341fadf
 --- /dev/null
-+++ b/pkgs/development/python-modules/localstack-client/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/localstack-ext/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, boto3
-+, pytestCheckHook
++, fetchPypi
++, dill
++, dnslib
++, dnspython
++, plux
++, pyaes
++, python-jose
++, requests
++, tabulate
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "localstack-client";
-+  version = "1.36";
++  pname = "localstack-ext";
++  version = "1.0.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "localstack";
-+    repo = "localstack-python-client";
-+    # Request for proper tags: https://github.com/localstack/localstack-python-client/issues/38
-+    rev = "92229c02c5b3cd0cef006e99c3d47db15aefcb4f";
-+    sha256 = "sha256-pbDpe/5o4YU/2UIi8YbhzhIlXigOb/M2vjW9DKcIxoI=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-YNj4V/mv8gn+TEPBejgyMIuSXYmIXNjk5xruyVbf1qA=";
 +  };
 +
++  postPatch = ''
++    # Avoid circular dependency
++    sed -i '/localstack>=/d' setup.cfg
++
++    # Pip is unable to resolve attr logic, so it will emit version as 0.0.0
++    substituteInPlace setup.cfg \
++      --replace "version = attr: localstack_ext.__version__" "version = ${version}"
++    cat setup.cfg
++
++    substituteInPlace setup.cfg \
++      --replace "dill==0.3.2" "dill~=0.3.0" \
++      --replace "requests>=2.20.0,<2.26" "requests~=2.20"
++  '';
++
 +  propagatedBuildInputs = [
-+    boto3
++    dill
++    dnslib
++    dnspython
++    plux
++    pyaes
++    python-jose
++    requests
++    tabulate
 +  ];
 +
-+  pythonImportsCheck = [
-+    "localstack_client"
-+  ];
++  pythonImportsCheck = [ "localstack_ext" ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Has trouble creating a socket
-+    "test_session"
-+  ];
-+
-+  # For tests
-+  __darwinAllowLocalNetworking = true;
++  # No tests in repo
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "A lightweight Python client for LocalStack";
-+    homepage = "https://github.com/localstack/localstack-python-client";
++    description = "Extensions for LocalStack";
++    homepage = "https://github.com/localstack/localstack";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b8c171eef81..8734ce09c501 100644
+index 8734ce09c501..5faf88c02e2e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5282,6 +5282,8 @@ in {
+@@ -5284,6 +5284,8 @@ in {
  
-   localimport = callPackage ../development/python-modules/localimport { };
+   localstack-client = callPackage ../development/python-modules/localstack-client { };
  
-+  localstack-client = callPackage ../development/python-modules/localstack-client { };
++  localstack-ext = callPackage ../development/python-modules/localstack-ext { };
 +
    localzone = callPackage ../development/python-modules/localzone { };
  
