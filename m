@@ -1,40 +1,36 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-progs: 5.18.1 -> 5.19
-Date: Wed, 24 Aug 2022 12:55:04 +0000
-Message-ID: <188169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-progs: 5.18.1 -> 5.19
+Date: Wed, 24 Aug 2022 12:55:05 +0000
+Message-ID: <188169.patch.2c300d691882@nixpkgs.nixlore.dev>
+In-Reply-To: <188169@nixpkgs.nixlore.dev>
+References: <188169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188169/commits/2c300d6918825be6954346b02bea208ccd983c2d
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changelog: https://github.com/kdave/btrfs-progs/blob/master/CHANGES
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188169
-base-commit: f7124f257e586ee12106c61cc6d3bc6a220948b9
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index dfe42f7666bf..09c1f4475420 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "btrfs-progs";
+-  version = "5.18.1";
++  version = "5.19";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "sha256-bpinXM/1LpNU2qGtKExhTEkPhEJzovpSTLrJ64QcclU=";
++    sha256 = "sha256-H7zwbksvgOehJ/1oftRiWlt0+mdP4hLINv9w4O38zPk=";
+   };
+ 
+   nativeBuildInputs = [
