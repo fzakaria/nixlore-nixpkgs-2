@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create binutils 2.38 holdback set of releases
-Date: Wed, 24 Aug 2022 06:16:39 +0000
-Message-ID: <187972.merged.1661321799@nixpkgs.nixlore.dev>
-In-Reply-To: <187972@nixpkgs.nixlore.dev>
-References: <187972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
+Date: Wed, 24 Aug 2022 06:21:39 +0000
+Message-ID: <188035.c1225251609@nixpkgs.nixlore.dev>
+In-Reply-To: <188035@nixpkgs.nixlore.dev>
+References: <188035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187972
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#issuecomment-1225251609
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8329438e9d03fa06abcc9ce18232579561a6907c.
+Is `buildGoApplication` also expected to work with packages that don't need to fetch modules, similar to `vendorSha256 = null`?
