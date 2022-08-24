@@ -1,43 +1,34 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lilypond-unstable: 2.23.11 -> 2.23.12
-Date: Wed, 24 Aug 2022 11:25:56 +0000
-Message-ID: <188161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lilypond-unstable: 2.23.11 -> 2.23.12
+Date: Wed, 24 Aug 2022 11:25:57 +0000
+Message-ID: <188161.patch.b3f68591e1a8@nixpkgs.nixlore.dev>
+In-Reply-To: <188161@nixpkgs.nixlore.dev>
+References: <188161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188161/commits/b3f68591e1a80130f1619cfd74d98422d579559c
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changes for version 2.23.12 since 2.22 [here](https://lilypond.org/doc/v2.23/Documentation/changes).
-
-All issues and pull requests included in 2.13.12 are documented [here](https://gitlab.com/lilypond/lilypond/-/milestones/344).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188161
-base-commit: 24a37c90ce1dc20effe3c50c7ab2584994d9943f
+ pkgs/misc/lilypond/unstable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
+index dc137ccd7e9e..a8472b66f1fa 100644
+--- a/pkgs/misc/lilypond/unstable.nix
++++ b/pkgs/misc/lilypond/unstable.nix
+@@ -3,9 +3,9 @@
+ (lilypond.override {
+   inherit guile;
+ }).overrideAttrs (oldAttrs: rec {
+-  version = "2.23.11";
++  version = "2.23.12";
+   src = fetchurl {
+     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
+-    sha256 = "sha256-4VjcuZvRmpPmiZ42zyk9xYPlsSN6kEsBSRe30P+raQ8=";
++    sha256 = "sha256-SLZ9/Jybltd8+1HANk8pTGHRb7MuZSJJDDY/S4Kwz/k=";
+   };
+ })
