@@ -1,31 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripe-atlas-tools: init at 3.0.2
-Date: Wed, 24 Aug 2022 00:17:47 +0000
-Message-ID: <187997.rc953206392@nixpkgs.nixlore.dev>
-In-Reply-To: <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
-References: <187997@nixpkgs.nixlore.dev> <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
+Date: Wed, 24 Aug 2022 00:18:24 +0000
+Message-ID: <188035.rc953206595@nixpkgs.nixlore.dev>
+In-Reply-To: <188035.rc953075136@nixpkgs.nixlore.dev>
+References: <188035@nixpkgs.nixlore.dev> <188035.rc953075136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187997#discussion_r953206392
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#discussion_r953206595
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/development/tools/gomod2nix/generic.nix b/pkgs/development/tools/gomod2nix/generic.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    # This mapping triggers network access on docs generation: https://github.com/RIPE-NCC/ripe-atlas-tools/issues/235
-> +    sed -i '/^intersphinx_mapping/d' docs/conf.py
-> +    # Ensure user-agent is picked up during build
-> +    echo "include ripe/atlas/tools/user-agent" >> MANIFEST.in
-> +  '';
 > +
-> +  nativeBuildInputs = with python3.pkgs; [
-> +    sphinx_rtd_theme
+> +  allowGoReference = true;
+> +
+> +  subPackages = [ "." ];
+> +
+> +  nativeBuildInputs = [ makeWrapper installShellFiles ];
+> +
+> +  passthru = builder;
 
-```suggestion
-    sphinx-rtd-theme
-```
-
-The other one is an alias.
+This is just aliasing the `builder` attrset as passthru, it's totally intended.
