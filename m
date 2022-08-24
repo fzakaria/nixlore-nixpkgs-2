@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.fmt: 0.8.9 -> 0.9.0
-Date: Wed, 24 Aug 2022 09:34:56 +0000
-Message-ID: <184406.r1083475814@nixpkgs.nixlore.dev>
-In-Reply-To: <184406@nixpkgs.nixlore.dev>
-References: <184406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] neovim: pass packpath via --cmd
+Date: Wed, 24 Aug 2022 21:31:35 +0000
+Message-ID: <184364.rc954317914@nixpkgs.nixlore.dev>
+In-Reply-To: <184364.patch.cc0ff183c6af@nixpkgs.nixlore.dev>
+References: <184364@nixpkgs.nixlore.dev> <184364.patch.cc0ff183c6af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184406#pullrequestreview-1083475814
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184364#discussion_r954317914
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -162,22 +154,25 @@ let
+> [...]
+>    }:
+>      let
+> -      /* for compatibility with passing extraPythonPackages as a list; added 2018-07-11 */
+> -      compatFun = funOrList: (if builtins.isList funOrList then
+> -        (_: lib.warn "passing a list as extraPythonPackages to the neovim wrapper is deprecated, pass a function as to python.withPackages instead" funOrList)
+> -      else funOrList);
+> +
+> +      # we convert from the old configure.format to
 
-This PR is SPAM.
+the old configure.format to what?
