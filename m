@@ -1,43 +1,45 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.screeninfo: fix on X11
-Date: Wed, 24 Aug 2022 16:36:43 +0000
-Message-ID: <188197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.screeninfo: fix on X11
+Date: Wed, 24 Aug 2022 16:36:44 +0000
+Message-ID: <188197.patch.cad61be25ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <188197@nixpkgs.nixlore.dev>
+References: <188197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188197/commits/cad61be25ef50805176641ad8d702864ad308ef2
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-These substituteInPlace invocations were originally removed in e9120ab7773, but are required in order to find libX11 etc.
-
-Fixes #186978
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These substituteInPlace invocations were originally removed in
+e9120ab7773 (python3Packages.screeninfo: fix build, 2021-09-01), but are
+required in order to find libX11 etc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188197
-base-commit: 1316702c923e8a77d9478a829ceb18c31c07d6b9
+ .../python-modules/screeninfo/default.nix           | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+index 886854d1f2af..dc794513fc4c 100644
+--- a/pkgs/development/python-modules/screeninfo/default.nix
++++ b/pkgs/development/python-modules/screeninfo/default.nix
+@@ -25,11 +25,14 @@ buildPythonApplication rec {
+     dataclasses
+   ];
+ 
+-  buildInputs = [
+-    libX11
+-    libXinerama
+-    libXrandr
+-  ];
++  postPatch = ''
++    substituteInPlace screeninfo/enumerators/xinerama.py \
++      --replace 'load_library("X11")' 'ctypes.cdll.LoadLibrary("${libX11}/lib/libX11.so")' \
++      --replace 'load_library("Xinerama")' 'ctypes.cdll.LoadLibrary("${libXinerama}/lib/libXinerama.so")'
++    substituteInPlace screeninfo/enumerators/xrandr.py \
++      --replace 'load_library("X11")' 'ctypes.cdll.LoadLibrary("${libX11}/lib/libX11.so")' \
++      --replace 'load_library("Xrandr")' 'ctypes.cdll.LoadLibrary("${libXrandr}/lib/libXrandr.so")'
++  '';
+ 
+   checkInputs = [
+     pytestCheckHook
