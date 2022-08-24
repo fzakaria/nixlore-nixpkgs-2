@@ -1,42 +1,21 @@
-From: "dsyer" <dsyer@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emscripten/binaryen failing to build (so caches are also invalid)
-Date: Wed, 24 Aug 2022 11:18:39 +0000
-Message-ID: <188143.c1225582253@nixpkgs.nixlore.dev>
-In-Reply-To: <188143@nixpkgs.nixlore.dev>
-References: <188143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: 4.3.0 -> 4.4.3
+Date: Wed, 24 Aug 2022 11:25:05 +0000
+Message-ID: <188089.r1083614536@nixpkgs.nixlore.dev>
+In-Reply-To: <188089@nixpkgs.nixlore.dev>
+References: <188089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188143#issuecomment-1225582253
-X-GitHub-Login: dsyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188089#pullrequestreview-1083614536
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to work locally (as `shell.nix`):
-```
-with import <nixpkgs> { };
-mkShell {
+Approved.
 
-  name = "env";
-  buildInputs = [
-    (emscripten.override { binaryen = (binaryen.override { nodejs = nodejs-14_x; }); })
-  ];
+No worries, I've just got an automated builder running that posts the results, so it builds PR every once in a while where it might not be necessary. 
 
-  shellHook = ''
-    echo ":emscripten:"
-  '';
+LGTM code-wise, but could you perhaps add the link to the changelog/release page into the commit? That way the project history is not trapped in Github.
 
-}
-```
-```
-$ nix-shell
-...
-
-------------------------------------------------------------------
-
-emcc: supported targets: llvm bitcode, WebAssembly, NOT elf
-(autoconf likes to see elf above to enable shared object support)
-
-
-[nix-shell:]$
-```
+Reviewed-by: b12f <b12f@users.noreply.github.com>
