@@ -1,26 +1,23 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: migrate buildDotnetModule update scripts to use fetch-deps
-Date: Wed, 24 Aug 2022 19:50:55 +0000
-Message-ID: <187359.rc954242119@nixpkgs.nixlore.dev>
-In-Reply-To: <187359.rc954216151@nixpkgs.nixlore.dev>
-References: <187359@nixpkgs.nixlore.dev> <187359.rc954216151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.colord: enable the daemon
+Date: Wed, 24 Aug 2022 19:53:00 +0000
+Message-ID: <187121.rc954243581@nixpkgs.nixlore.dev>
+In-Reply-To: <187121.rc950776291@nixpkgs.nixlore.dev>
+References: <187121@nixpkgs.nixlore.dev> <187121.rc950776291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#discussion_r954242119
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187121#discussion_r954243581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-> @@ -23,7 +23,10 @@ buildDotnetModule rec {
->  
->    dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
->  
-> -  nugetDeps = if stdenvNoCC.isAarch64 then ./deps-aarch64-linux.nix else ./deps-x86_64-linux.nix;
-> +  nugetDeps = ./deps.nix;
-> +
-> +  # Without this dotnet attempts to restore for Windows targets, which it cannot find the dependencies for
-> +  dotnetRestoreFlags = [ "--runtime linux-${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" ];
+> diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+> @@ -26,7 +26,7 @@
+>  , docbook_xml_dtd_412
+>  , gtk-doc
+>  , libxslt
+> -, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
+> +, enableDaemon ? true
 
-We should probably have something reusable similar to `toRustTarget` in our Rust infra to translate a platform name to the .Net Runtime ID.
+I am just a bit worried about it bit rotting
