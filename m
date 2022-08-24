@@ -1,52 +1,39 @@
-From: "Mechtecs" <Mechtecs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: #188084 breaks nixos profiles using NVIDIA video driver
-Date: Wed, 24 Aug 2022 18:07:55 +0000
-Message-ID: <188206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 2.10.0 -> 2.10.1
+Date: Wed, 24 Aug 2022 18:16:50 +0000
+Message-ID: <188207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188206
-X-GitHub-Login: Mechtecs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-NVIDIA driver still sets _useGlamor_ option, which prohibits a nixos build using the master branch.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build nixos system using master branch & nvidia video driver
+###### Things done
 
-### Expected behavior
-Profile validates and builds.
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.3, NixOS, 22.11 (Raccoon), 22.11.20220824.f7124f2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-```console
-$ nixos-rebuild dry-build
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-error:
-       Failed assertions:
-       - The option definition `services.xserver.useGlamor' in `/nix/store/rw3blmd5ar6jmwsg8z6x6zd2jlp9ddd2-source/nixos/modules/hardware/video/nvidia.nix' no longer has any effect; please remove it.
-       Option services.xserver.useGlamor was removed because it is unnecessary. Drivers that uses Glamor will use it automatically.
-(use '--show-trace' to show detailed location information)
-FAIL
-```
-
-### Notes
-Introduced by #188084.
-I guess removing [this line](https://github.com/NixOS/nixpkgs/blob/0b4b412714e798056424b5e01e04a8bf462a9859/nixos/modules/hardware/video/nvidia.nix#L263) would solve the problem. Currently testing this hotfix, but as I am no export on the matter, this is probably not the solution.
-Fix can be found [here](https://github.com/Mechtecs/nixpkgs/tree/fix/nvidia). Currently rebuilding 3000+ packages. If everything works, I would create a PR.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/188206
+GitHub: https://github.com/NixOS/nixpkgs/pull/188207
+base-commit: 0b4b412714e798056424b5e01e04a8bf462a9859
