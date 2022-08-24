@@ -1,10 +1,12 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Crypt{Blowfish,DES,IDEA}: Use correct license
-Date: Wed, 24 Aug 2022 13:26:29 +0000
-Message-ID: <188173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Crypt{Blowfish,DES,IDEA}: Use correct license
+Date: Wed, 24 Aug 2022 13:26:30 +0000
+Message-ID: <188173.patch.c1b2e4a9b17b@nixpkgs.nixlore.dev>
+In-Reply-To: <188173@nixpkgs.nixlore.dev>
+References: <188173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188173/commits/c1b2e4a9b17beab8d543b5f8e88c07e0e85641a3
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,36 +19,60 @@ license was missing. The above mentioned packages got assigned
 packages depending on them unbuildable without `NIXPKGS_ALLOW_UNFREE`.
 
 The packages actually have a license which SPDX calls
-[BSD-4-Clause-Shortened](https://spdx.org/licenses/BSD-4-Clause-Shortened.html).
+BSD-4-Clause-Shortened (https://spdx.org/licenses/BSD-4-Clause-Shortened.html).
 In this commit, we add this license to the list of allowed licenses
 and change the license field of the mentioned packages.
 
 Closes #188103
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188173
-base-commit: f7124f257e586ee12106c61cc6d3bc6a220948b9
+ lib/licenses.nix                 | 5 +++++
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index a376a681d58e..a4dc15c1a79c 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -148,6 +148,11 @@ in mkLicense lset) ({
+     fullName = ''BSD 4-clause "Original" or "Old" License'';
+   };
+ 
++  bsdOriginalShortened = {
++    spdxId = "BSD-4-Clause-Shortened";
++    fullName = "BSD 4 Clause Shortened";
++  };
++
+   bsdOriginalUC = {
+     spdxId = "BSD-4-Clause-UC";
+     fullName = "BSD 4-Clause University of California-Specific";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index a1fad8ad3371..44f1ae9be2e6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -4619,7 +4619,7 @@ let
+     };
+     meta = {
+       description = "Perl Blowfish encryption module";
+-      license = with lib.licenses; [ unfreeRedistributable ];
++      license = with lib.licenses; [ bsdOriginalShortened ];
+     };
+   };
+ 
+@@ -4679,7 +4679,7 @@ let
+     };
+     meta = {
+       description = "Perl DES encryption module";
+-      license = with lib.licenses; [ unfreeRedistributable ];
++      license = with lib.licenses; [ bsdOriginalShortened ];
+     };
+   };
+ 
+@@ -4795,7 +4795,7 @@ let
+     };
+     meta = {
+       description = "Perl interface to IDEA block cipher";
+-      license = with lib.licenses; [ unfreeRedistributable ];
++      license = with lib.licenses; [ bsdOriginalShortened ];
+     };
+   };
+ 
