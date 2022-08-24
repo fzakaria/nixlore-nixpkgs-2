@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] binutils: 2.38 -> 2.39
-Date: Tue, 23 Aug 2022 21:49:44 +0000
-Message-ID: <185297.rc953138020@nixpkgs.nixlore.dev>
-In-Reply-To: <185297.patch.6a378e9c4406@nixpkgs.nixlore.dev>
-References: <185297@nixpkgs.nixlore.dev> <185297.patch.6a378e9c4406@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 03:59:30 +0000
+Message-ID: <185297.rc953318116@nixpkgs.nixlore.dev>
+In-Reply-To: <185297.rc953138020@nixpkgs.nixlore.dev>
+References: <185297@nixpkgs.nixlore.dev> <185297.rc953138020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185297#discussion_r953138020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185297#discussion_r953318116
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cd bfd
 > +  '';
 
-Should we use sourceRoot instead?
+`sourceRoot` would require us knowing the extracted path (which probably isn't a good idea to rely on), and will break patches.
