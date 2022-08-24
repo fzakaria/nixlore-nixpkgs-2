@@ -1,19 +1,19 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] python310Packages.google-*: mass update
-Date: Wed, 24 Aug 2022 06:39:42 +0000
-Message-ID: <187800.r1083236820@nixpkgs.nixlore.dev>
-In-Reply-To: <187800@nixpkgs.nixlore.dev>
-References: <187800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.14.5 -> 0.14.6
+Date: Wed, 24 Aug 2022 06:49:05 +0000
+Message-ID: <187976.c1225273011@nixpkgs.nixlore.dev>
+In-Reply-To: <187976@nixpkgs.nixlore.dev>
+References: <187976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800#pullrequestreview-1083236820
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187976#issuecomment-1225273011
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 187976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I haven’t tried to build it or checked any changelogs, but the diff looks good to me, just version bumps and a few small changes to make the tests work.
+  1 package built:
 
-Reviewed-by: ruuda <ruuda@users.noreply.github.com>
+- faas-cli
