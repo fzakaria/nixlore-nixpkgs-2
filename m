@@ -1,41 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird-91: 91.12.0 -> 91.13.0
-Date: Wed, 24 Aug 2022 07:41:51 +0000
-Message-ID: <188134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-91: 91.12.0 -> 91.13.0
+Date: Wed, 24 Aug 2022 07:41:52 +0000
+Message-ID: <188134.patch.95bc085056fe@nixpkgs.nixlore.dev>
+In-Reply-To: <188134@nixpkgs.nixlore.dev>
+References: <188134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188134/commits/95bc085056fef8e644e79b8956c3adec38d843f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.thunderbird.net/en-US/thunderbird/91.13.0/releasenotes/
-
-They say it's the last one for 91.  I don't expect people using 91 on nixpkgs master anymore, but I guess why not take this update.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188134
-base-commit: b9f400f2989c97cb4016c7035b4dc0b4fe118060
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 2de6abf11c8f..adf2c5718829 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -4,13 +4,13 @@ rec {
+   thunderbird = thunderbird-102;
+   thunderbird-91 = (buildMozillaMach rec {
+     pname = "thunderbird";
+-    version = "91.12.0";
++    version = "91.13.0";
+     application = "comm/mail";
+     applicationName = "Mozilla Thunderbird";
+     binaryName = pname;
+     src = fetchurl {
+       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-      sha512 = "1c0200a84ccc4124127d472713d72c4ff7ece8d61ad120d5c45c732a3ab4f86a2edfea23a8bf26e4739d24956654aec30e7bc59a28af17fbbf10f3d67466649a";
++      sha512 = "e73d3db4333ad659ec1ab249bd261e8c28301c125d0c39b473c83f8fccace6d4916a2bfef14fc20c065055ff6bbd3ca618b5aab178241b53509543640dcd541a";
+     };
+     extraPatches = [
+       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
