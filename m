@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripe-atlas-tools: init at 3.0.2
-Date: Wed, 24 Aug 2022 00:18:25 +0000
-Message-ID: <187997.rc953206601@nixpkgs.nixlore.dev>
-In-Reply-To: <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
-References: <187997@nixpkgs.nixlore.dev> <187997.patch.89ac27ffeb15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
+Date: Wed, 24 Aug 2022 00:19:57 +0000
+Message-ID: <188035.c1225017290@nixpkgs.nixlore.dev>
+In-Reply-To: <188035@nixpkgs.nixlore.dev>
+References: <188035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187997#discussion_r953206601
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#issuecomment-1225017290
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    sha256 = "sha256-5AMqBXxJZOtI0/2NrEjrUfNXWKc7sn6kZX26766LBUM=";
-> +  };
-> +
-> +  postPatch = ''
-> +    # This mapping triggers network access on docs generation: https://github.com/RIPE-NCC/ripe-atlas-tools/issues/235
-> +    sed -i '/^intersphinx_mapping/d' docs/conf.py
-> +    # Ensure user-agent is picked up during build
-> +    echo "include ripe/atlas/tools/user-agent" >> MANIFEST.in
+> With this type of tool people end up checking in an update script wrapping the tool for each package that uses it, can we try to avoid this and make it easier to use for people and bots with some form of generic update method for nix-update, nixpkgs-update, etc?
 
-Should be PR'ed upstream.
+Yes, that is something that we could add quite easily, though I don't want to block this particular PR on an auto-updater feature.
