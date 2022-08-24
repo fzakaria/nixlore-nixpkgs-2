@@ -1,12 +1,12 @@
 From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apr: fix cross compile
-Date: Wed, 24 Aug 2022 22:35:23 +0000
-Message-ID: <188116.rc954353441@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 22:38:11 +0000
+Message-ID: <188116.rc954354737@nixpkgs.nixlore.dev>
 In-Reply-To: <188116.rc954336925@nixpkgs.nixlore.dev>
 References: <188116@nixpkgs.nixlore.dev> <188116.rc954336925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954353441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954354737
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 >    ] ++ lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
 
-Oh sorry, you're talking about `is-this-a-compiler-bug.patch`. I can look into that.
+Added in a600443bb30e4895bf9d05ba309578be6f8ab951
