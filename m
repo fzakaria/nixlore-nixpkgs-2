@@ -1,38 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/13]_gnome.sushi:_41.2_=E2=86=92_42.0?=
-Date: Wed, 24 Aug 2022 16:29:14 +0000
-Message-ID: <188195.patch.8d0d962d5ebc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/13]_orca:_42.1_=E2=86=92_42.2?=
+Date: Wed, 24 Aug 2022 16:29:15 +0000
+Message-ID: <188195.patch.0af95e15ba3c@nixpkgs.nixlore.dev>
 In-Reply-To: <188195@nixpkgs.nixlore.dev>
 References: <188195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/8d0d962d5ebccd61e6d9cdfeb7249f198525d501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/0af95e15ba3ce9cb0fad919b638d79c38fc12a71
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sushi/-/compare/41.2...42.0
-(cherry picked from commit ac47a22add424a0f35dda0949862e702e94e3d4a)
+https://gitlab.gnome.org/GNOME/orca/-/compare/ORCA_42_1...ORCA_42_2
+(cherry picked from commit dbb3c8d6a716809dfcb1bb159d2576c53bb461d6)
 ---
- pkgs/desktops/gnome/core/sushi/default.nix | 4 ++--
+ pkgs/applications/misc/orca/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
-index af6a81b34787..d927fff95594 100644
---- a/pkgs/desktops/gnome/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome/core/sushi/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+index b2c34a883510..09dae9a7ab93 100644
+--- a/pkgs/applications/misc/orca/default.nix
++++ b/pkgs/applications/misc/orca/default.nix
+@@ -34,13 +34,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "sushi";
--  version = "41.2";
-+  version = "42.0";
+ buildPythonApplication rec {
+   pname = "orca";
+-  version = "42.1";
++  version = "42.2";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/sushi/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "tZ+0LJllxzYfdilt0qNARatlUGXqQUPeWsiyygyq6l4=";
-+    sha256 = "RdjbevRaeXhOejRYjRSeqVXIvkS7gqNuiWgpQFt8iCA=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "6p6dLehwg4ewUqe+FqXmnOqfZ2jfrrRee9meRmNxYt4=";
++    sha256 = "mXHp/aGqK9ZKdrMxcxNcZBWaSQssS8/757lUj+38eCw=";
    };
  
-   nativeBuildInputs = [
+   patches = [
