@@ -1,46 +1,39 @@
 From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.perf: use binutils-2.38 for linux before 5.19
-Date: Wed, 24 Aug 2022 09:53:13 +0000
-Message-ID: <188121.c1225493921@nixpkgs.nixlore.dev>
-In-Reply-To: <188121@nixpkgs.nixlore.dev>
-References: <188121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-gnupg: 0.4.9 -> 0.5.0
+Date: Wed, 24 Aug 2022 09:57:09 +0000
+Message-ID: <188120.c1225497518@nixpkgs.nixlore.dev>
+In-Reply-To: <188120@nixpkgs.nixlore.dev>
+References: <188120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188121#issuecomment-1225493921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188120#issuecomment-1225497518
 X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 188120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages marked as broken and skipped:
+  1 package failed to build:
 
-- linuxKernel.packages.hardkernel_4_14.perf
-- linuxKernel.packages.linux_4_14.perf
-- linuxKernel.packages.linux_4_14_hardened.perf
-- linuxKernel.packages.linux_4_19.perf
-- linuxKernel.packages.linux_4_19_hardened.perf
-- linuxKernel.packages.linux_4_9.perf
-- linuxPackages_4_14_hardened.perf
-- linuxPackages_4_19_hardened.perf
-- linuxPackages_hardkernel_latest.perf
+- privacyidea
 
-  16 packages built:
+  17 packages built:
 
-- cargo-flamegraph
-- linuxPackages_5_10_hardened.perf (linuxKernel.packages.linux_5_10.perf)
-- linuxPackages.perf (linuxKernel.packages.linux_5_15.perf ,linuxPackages_5_15_hardened.perf ,linuxPackages_hardened.perf)
-- linuxPackages_5_18_hardened.perf (linuxKernel.packages.linux_5_18.perf)
-- linuxPackages_latest.perf (linuxKernel.packages.linux_5_19.perf)
-- linuxKernel.packages.linux_5_4.perf
-- linuxPackages_5_4_hardened.perf (linuxKernel.packages.linux_5_4_hardened.perf)
-- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
-- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
-- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
-- linuxPackages_testing_bcachefs.perf (linuxKernel.packages.linux_testing_bcachefs.perf)
-- linuxPackages_xanmod.perf (linuxKernel.packages.linux_xanmod.perf)
-- linuxPackages_xanmod_latest.perf (linuxKernel.packages.linux_xanmod_latest.perf)
-- linuxPackages_xanmod_tt.perf (linuxKernel.packages.linux_xanmod_tt.perf)
-- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
-- qtcreator
+- blocksat-cli (python310Packages.blocksat-cli)
+- gajim
+- hash-slinger
+- iceshelf
+- paperless-ngx
+- pass2csv
+- protonvpn-cli
+- protonvpn-gui
+- python310Packages.limnoria
+- python310Packages.proton-client
+- python310Packages.protonvpn-nm-lib
+- python310Packages.python-gnupg
+- python39Packages.blocksat-cli
+- python39Packages.limnoria
+- python39Packages.proton-client
+- python39Packages.protonvpn-nm-lib
+- python39Packages.python-gnupg
