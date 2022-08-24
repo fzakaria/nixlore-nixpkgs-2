@@ -1,59 +1,37 @@
-From: "cid-chan" <cid-chan@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs#cemu fails building
-Date: Wed, 24 Aug 2022 15:57:09 +0000
-Message-ID: <188193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
+Date: Wed, 24 Aug 2022 16:00:44 +0000
+Message-ID: <188191.c1225922762@nixpkgs.nixlore.dev>
+In-Reply-To: <188191@nixpkgs.nixlore.dev>
+References: <188191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188193
-X-GitHub-Login: cid-chan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#issuecomment-1225922762
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-See title
+Up @Kiskae - I can't mark you for review :sweat_smile: 
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```nix
-{
-  inputs.nixpkgs.url = "github:nixpkgs/nixos/b9fd420fa535fd254c6f1f26df770b32a9dc98b4";
+Notes:
+- You won't be able to use the following extensions until #187918 [hits unstable](https://nixpk.gs/pr-tracker.html?pr=187918):
 
-  outputs =
-    { self, nixpkgs }:
-    {
-      packages.x86_64-linux.default = nixpkgs.legacyPackages.x86_64-linux.cemu;
-    };
-}
-```
+    VK_EXT_non_seamless_cube_map
+    VK_EXT_metal_objects
+    VK_EXT_shader_module_identifier
+    VK_EXT_multisampled_render_to_single_sampled
+    VK_EXT_pipeline_robustness
+    VK_QCOM_tile_properties
+    VK_QCOM_image_processing
+    VK_SEC_amigo_profiling
+    VK_EXT_attachment_feedback_loop_layout
 
-Fails compilation on x86_64-linux with
-```
-CEmu> /nix/store/zgvxnf9047rdd8g8kq2zxxm9k6kfqf8b-binutils-2.38/bin/ld: /nix/store/rqfa4jigjlb3s59g9i5554sjqdr53w8z-qtbase-5.15.3/lib/libQt5Core.so: undefined reference to `std::__exception_ptr::exception_ptr::_M_release()@CXXABI_1.3.13'
-CEmu> /nix/store/zgvxnf9047rdd8g8kq2zxxm9k6kfqf8b-binutils-2.38/bin/ld: /nix/store/rqfa4jigjlb3s59g9i5554sjqdr53w8z-qtbase-5.15.3/lib/libQt5Widgets.so: undefined reference to `std::__throw_bad_array_new_length()@GLIBCXX_3.4.29'
-CEmu> /nix/store/zgvxnf9047rdd8g8kq2zxxm9k6kfqf8b-binutils-2.38/bin/ld: /nix/store/rqfa4jigjlb3s59g9i5554sjqdr53w8z-qtbase-5.15.3/lib/libQt5Core.so: undefined reference to `std::__exception_ptr::exception_ptr::_M_addref()@CXXABI_1.3.13'
-CEmu> collect2: error: ld returned 1 exit status
-CEmu> make: *** [Makefile:507: CEmu] Error 
-```
+- You won't be able to use the following **older** extensions until #185671 [hits unstable](http://nixpk.gs/pr-tracker.html?pr=185671):
 
-### Expected behavior
-It should build. Or it should be marked as broken.
-
-
-### Notify maintainers
-@luc65r 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.16, NixOS, 22.11 (Raccoon), 22.11.20220816.762b003`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - nixpkgs: `/run/current-system/sw/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188193
+    VK_KHR_fragment_shader_barycentric
+    VK_AMD_shader_early_and_late_fragment_tests
+    VK_EXT_image_compression_control
+    VK_EXT_pipeline_properties
+    VK_EXT_subpass_merge_feedback
+    VK_KHR_ray_tracing_maintenance1
