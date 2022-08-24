@@ -1,50 +1,26 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `obconf` missing GSettings
-Date: Wed, 24 Aug 2022 22:45:39 +0000
-Message-ID: <188232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apr: fix cross compile
+Date: Wed, 24 Aug 2022 22:48:11 +0000
+Message-ID: <188116.rc954359502@nixpkgs.nixlore.dev>
+In-Reply-To: <188116.rc954336925@nixpkgs.nixlore.dev>
+References: <188116@nixpkgs.nixlore.dev> <188116.rc954336925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188232
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954359502
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Trying to run `obconf` and interacting with the GUI in any meaningful matter results in this error:
-```
-(obconf:23699): GLib-GIO-ERROR **: 00:37:55.569: No GSettings schemas are installed on the system
-fish: Job 1, 'obconf' terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `environment.systemPackages = [ pkgs.obconf ]`
-2. Start `obconf` from the terminal
-3. Either press `Install theme` or `Create theme archive`.
+> diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
+> @@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/apache/apr/commit/866e1df66be6704a584feaf5c3d241e3d631d03a.patch";
+>        sha256 = "0hhm5v5wx985c28dq6d9ngnyqihpsphq4mw7rwylk39k2p90ppcm";
+>      })
+> +    (fetchpatch {
+> +      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
+> +      sha256 = "sha256-rsouJp1o7p0d+AJ5KvyhUU79vAJOcVHEuwSEKaCEGa8=";
+> +    })
+>    ] ++ lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
 
-### Expected behavior
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-@sfrijters
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.60, NixOS, 22.05 (Quokka), 22.05.20220821.23534df`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(me): `"nixos-21.05.4470.3b422991781, nixos-unstable-21.11pre323695.9aeeb7574fb"`
- - channels(root): `"nixos-21.11.334587.e6377ff3554, nixos-unstable-22.05pre338911.03ec468b140"`
- - nixpkgs: `/nix/store/mrf1rcmvfwsgdcrcvgg06mfz12im6inf-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188232
+It's 7 years old, and there's no explanation about why it was required. I tested it out on darwin and the build works fine without the patch.
