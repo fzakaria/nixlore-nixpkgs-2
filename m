@@ -1,98 +1,108 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/13]_rhythmbox:_3.4.5_=E2=86=92_3.4.6?=
-Date: Wed, 24 Aug 2022 16:29:16 +0000
-Message-ID: <188195.patch.ccd9a18f7f16@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/13]_pitivi:_2021.05_=E2=86=92_2022.06?=
+Date: Wed, 24 Aug 2022 16:29:17 +0000
+Message-ID: <188195.patch.2c8115cdc222@nixpkgs.nixlore.dev>
 In-Reply-To: <188195@nixpkgs.nixlore.dev>
 References: <188195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/ccd9a18f7f16ff0505b3d2f3435c50b74af6b7fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/2c8115cdc2221be3e95a53e1802345d741ae1901
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/rhythmbox/-/compare/v3.4.5...v3.4.6
+https://gitlab.gnome.org/GNOME/pitivi/-/compare/2021.05.0...2022.06.0
 
-- Build script now compiles schemas automatically.
-- Add some initial test dependencies.
+- Add librosa for beat detection
+- Also remove some dependencies that have long been unneeded.
 
-(cherry picked from commit c6217958d040ffd004c6d553a6481ca9d92d0357)
+(cherry picked from commit e13726c80ea86cb356293cd7d2d2ab44995ee4f9)
 ---
- pkgs/applications/audio/rhythmbox/default.nix | 31 +++++++++----------
- 1 file changed, 15 insertions(+), 16 deletions(-)
+ pkgs/applications/video/pitivi/default.nix | 23 +++++-----------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/audio/rhythmbox/default.nix b/pkgs/applications/audio/rhythmbox/default.nix
-index 0ba86567c7c8..853613c9a5f5 100644
---- a/pkgs/applications/audio/rhythmbox/default.nix
-+++ b/pkgs/applications/audio/rhythmbox/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
+diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
+index 1b97fa9b7c66..5406b7dfa8a8 100644
+--- a/pkgs/applications/video/pitivi/default.nix
++++ b/pkgs/applications/video/pitivi/default.nix
+@@ -1,19 +1,16 @@
+ { lib
  , fetchurl
 -, fetchpatch
  , pkg-config
- , meson
- , ninja
-@@ -29,29 +28,21 @@
- , json-glib
+ , gettext
  , itstool
+ , python3
  , wrapGAppsHook
-+, desktop-file-utils
+-, python3Packages
  , gst_all_1
- , gst_plugins ? with gst_all_1; [ gst-plugins-good gst-plugins-ugly ]
-+, check
+ , gtk3
+ , gobject-introspection
+ , libpeas
+ , librsvg
+ , gnome
+-, gnome-desktop
+ , libnotify
+ , gsound
+ , meson
+@@ -21,15 +18,15 @@
+ , gsettings-desktop-schemas
  }:
  
- stdenv.mkDerivation rec {
-   pname = "rhythmbox";
--  version = "3.4.5";
-+  version = "3.4.6";
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "pitivi";
+-  version = "2021.05";
++  version = "2022.06";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "l+u8YPN4sibaRbtEbYmQL26hgx4j8Q76ujZVk7HnTyo=";
-+    sha256 = "+VaCEM5V5BHpKcj7leERohHb0ZzEf1ePKRxdMZtesDQ=";
+     url = "mirror://gnome/sources/pitivi/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "z1aTxGxCqw2hSi5Zv89LyIBgS0HpzTqo0uvcYIJ7dcc=";
++    sha256 = "Uz0448bSEcK9DpXiuWsPCDO98NXUd6zgffYRWDUGyDg=";
    };
  
--  patches = [
--    # Fix stuff linking against rhythmdb not finding libxml headers
--    # included by rhythmdb.h header.
--    # https://gitlab.gnome.org/GNOME/rhythmbox/-/merge_requests/147
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/rhythmbox/-/commit/7e8c7b803a45b7badf350132f8e78e3d75b99a21.patch";
--      sha256 = "5CE/NVlmx7FItNJCVQxx+x0DCYhUkAi/UuksfAiyWBg=";
--    })
--  ];
+   patches = [
+@@ -37,13 +34,6 @@ python3Packages.buildPythonApplication rec {
+     # and saves them to the generated binary. This would make the build-time
+     # dependencies part of the closure so we remove it.
+     ./prevent-closure-contamination.patch
 -
-   nativeBuildInputs = [
-     pkg-config
-     meson
-@@ -60,6 +51,7 @@ stdenv.mkDerivation rec {
-     glib
-     itstool
-     wrapGAppsHook
-+    desktop-file-utils
+-    # Fix build with meson 0.61
+-    # https://gitlab.gnome.org/GNOME/pitivi/-/merge_requests/414
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/pitivi/-/commit/ddf2369d1fc6fddd63f676cc905a8b8e96291a4c.patch";
+-      sha256 = "MC4naGnqhrYlFBFHZaSzbOzrqaNK5/Xv5jBmCu0fLQE=";
+-    })
    ];
  
-   buildInputs = [
-@@ -95,9 +87,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+@@ -61,9 +51,7 @@ python3Packages.buildPythonApplication rec {
+     gtk3
+     libpeas
+     librsvg
+-    gnome-desktop
+     gsound
+-    gnome.adwaita-icon-theme
+     gsettings-desktop-schemas
      libnotify
-   ] ++ gst_plugins;
+   ] ++ (with gst_all_1; [
+@@ -77,14 +65,13 @@ python3Packages.buildPythonApplication rec {
+     gst-devtools
+   ]);
  
--  postInstall = ''
--    glib-compile-schemas "$out/share/glib-2.0/schemas"
--  '';
-+  checkInputs = [
-+    check
-+  ];
-+
-+  mesonFlags = [
-+    "-Dtests=disabled"
-+  ];
-+
-+  # Requires DISPLAY
-+  doCheck = false;
+-  pythonPath = with python3Packages; [
++  pythonPath = with python3.pkgs; [
+     pygobject3
+     gst-python
+-    pyxdg
+     numpy
+     pycairo
+     matplotlib
+-    dbus-python
++    librosa
+   ];
  
-   preFixup = ''
-     gappsWrapperArgs+=(
+   postPatch = ''
