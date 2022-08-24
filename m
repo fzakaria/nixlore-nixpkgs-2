@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "meck" <meck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.cairo-lang: init at 0.9.1
-Date: Wed, 24 Aug 2022 19:12:21 +0000
-Message-ID: <187319.merged.1661368341@nixpkgs.nixlore.dev>
-In-Reply-To: <187319@nixpkgs.nixlore.dev>
-References: <187319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: use buildFHSUserEnvBubblewrap
+Date: Wed, 24 Aug 2022 19:25:42 +0000
+Message-ID: <187344.c1226148610@nixpkgs.nixlore.dev>
+In-Reply-To: <187344@nixpkgs.nixlore.dev>
+References: <187344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187344#issuecomment-1226148610
+X-GitHub-Login: meck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5f58f2cef672e620d7082062c044f8e723aa3ad.
+For info the diagnose seems correct Plex seems to leave a file called `plexmediaserver.pid` in its data directory and this contains a `2` when this happens, Deleting it fixes the problem. We could delete it after exiting plex in the FHSenv script. But sharing the PID namespace seems more correct :thumbsup:
