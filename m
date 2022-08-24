@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python310Packages.pycm: 3.5 -> 3.6
-Date: Wed, 24 Aug 2022 20:30:30 +0000
-Message-ID: <188219.patch.f9d093592be0@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] borgbackup: install shell completions via helper script
+Date: Wed, 24 Aug 2022 20:30:31 +0000
+Message-ID: <188219.patch.4f9602ee9a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/f9d093592be073fdc53798f0930b5d0580c1e168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/4f9602ee9a8b71a7d7927da4aee5c89303782e2d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Reduces the amount of custom scripting in postInstall in favor of
+well-tested helper function that provides a concise abstraction.
 ---
- pkgs/development/python-modules/pycm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/borgbackup/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
-index 549cc8a96ad2..f3817a16d996 100644
---- a/pkgs/development/python-modules/pycm/default.nix
-+++ b/pkgs/development/python-modules/pycm/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+index bce54c747d71..785252a762e9 100644
+--- a/pkgs/tools/backup/borgbackup/default.nix
++++ b/pkgs/tools/backup/borgbackup/default.nix
+@@ -8,6 +8,7 @@
+ , openssl
+ , python3
+ , zstd
++, installShellFiles
+ , nixosTests
+ }:
  
- buildPythonPackage rec {
-   pname = "pycm";
--  version = "3.5";
-+  version = "3.6";
-   format = "setuptools";
+@@ -30,9 +31,13 @@ python3.pkgs.buildPythonApplication rec {
+   nativeBuildInputs = with python3.pkgs; [
+     cython
+     setuptools-scm
+-    # For building documentation:
++
++    # docs
+     sphinx
+     guzzle_sphinx_theme
++
++    # shell completions
++    installShellFiles
+   ];
  
-   disabled = pythonOlder "3.5";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sepandhaghighi";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-iDt1voNcn59bZN/AyKrWFBIymTT618o91kz2AV42hWs=";
-+    sha256 = "sha256-96M/QKt4AdiZoZ7L9AHocSyZPkwEb2iuRJKW3rVP3hc=";
-   };
+   buildInputs = [
+@@ -70,14 +75,10 @@ python3.pkgs.buildPythonApplication rec {
+     mkdir -p $out/share/man
+     cp -R docs/_build/man $out/share/man/man1
  
-   propagatedBuildInputs = [
+-    mkdir -p $out/share/bash-completion/completions
+-    cp scripts/shell_completions/bash/borg $out/share/bash-completion/completions/
+-
+-    mkdir -p $out/share/fish/vendor_completions.d
+-    cp scripts/shell_completions/fish/borg.fish $out/share/fish/vendor_completions.d/
+-
+-    mkdir -p $out/share/zsh/site-functions
+-    cp scripts/shell_completions/zsh/_borg $out/share/zsh/site-functions/
++    installShellCompletion --cmd borg \
++      --bash scripts/shell_completions/bash/borg \
++      --fish scripts/shell_completions/fish/borg.fish \
++      --zsh scripts/shell_completions/zsh/_borg
+   '';
+ 
+   checkInputs = with python3.pkgs; [
