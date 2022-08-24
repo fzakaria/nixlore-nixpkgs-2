@@ -1,42 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-vm-tools: 12.0.5 -> 12.1.0
-Date: Wed, 24 Aug 2022 00:28:41 +0000
-Message-ID: <188109.patch.59d86c1e1b60@nixpkgs.nixlore.dev>
-In-Reply-To: <188109@nixpkgs.nixlore.dev>
-References: <188109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: add required argv0 to wrapper.
+Date: Wed, 24 Aug 2022 00:46:55 +0000
+Message-ID: <188108.rc953216772@nixpkgs.nixlore.dev>
+In-Reply-To: <188108.patch.5d5481fc5604@nixpkgs.nixlore.dev>
+References: <188108@nixpkgs.nixlore.dev> <188108.patch.5d5481fc5604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188109/commits/59d86c1e1b60938b87a947e15aa3c1fa3f35d883
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188108#discussion_r953216772
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.vmware.com/security/advisories/VMSA-2022-0024.html
-https://www.openwall.com/lists/oss-security/2022/08/23/3
+> diff --git a/pkgs/applications/virtualization/podman/wrapper.nix b/pkgs/applications/virtualization/podman/wrapper.nix
+> @@ -74,6 +74,7 @@ in runCommand podman.name {
+>    ln -s ${podman-unwrapped}/lib $out/lib
+>    ln -s ${podman-unwrapped}/share $out/share
+>    makeWrapper ${podman-unwrapped}/bin/podman $out/bin/podman \
+> +    --argv0 $out/bin/podman \
 
-Fixes: CVE-2022-31676
----
- pkgs/applications/virtualization/open-vm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Does this work?
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 02c25dd86bd4..d62964d10959 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "open-vm-tools";
--  version = "12.0.5";
-+  version = "12.1.0";
- 
-   src = fetchFromGitHub {
-     owner  = "vmware";
-     repo   = "open-vm-tools";
-     rev    = "stable-${version}";
--    sha256 = "sha256-rjYYRh4ZWAd9iELW2/4PZvMOfQfgwtGcrI2icaed2Eg=";
-+    hash = "sha256-PgrLu0Bm9Vom5WNl43312QFWKojdXDAGn3Nvj4hzPrQ=";
-   };
- 
-   sourceRoot = "${src.name}/open-vm-tools";
+```suggestion
+    --inherit-argv0 \
+```
