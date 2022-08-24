@@ -1,64 +1,37 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] glib: move test substitutions into postPatch
-Date: Wed, 24 Aug 2022 17:19:20 +0000
-Message-ID: <188202.patch.aa2517bcd30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] glib: skip g-file-info test if atime unsupported
+Date: Wed, 24 Aug 2022 17:19:21 +0000
+Message-ID: <188202.patch.27ba4413a2c0@nixpkgs.nixlore.dev>
 In-Reply-To: <188202@nixpkgs.nixlore.dev>
 References: <188202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188202/commits/aa2517bcd30ba56710d17560144317bd0691e687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188202/commits/27ba4413a2c0e17e3d7b43953cbd58e3428696be
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing this in preCheck means that the tests will already have been
-built before the substitutions are made, so they'll have to be rebuilt
-after the substitutions.  Move the substitution earlier in the build,
-to avoid this unnecessary extra work.
-
-I've made the substitutions run even if tests aren't being run, to
-avoid a repeat of the situation where a glib update breaks the tests
-due to paths changing.
+atime=off is probably not uncommon among Nix users using ZFS.
 ---
- pkgs/development/libraries/glib/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 973f7d724bc8..e045c26f1e6c 100644
+index e045c26f1e6c..0af6f7dd3b46 100644
 --- a/pkgs/development/libraries/glib/default.nix
 +++ b/pkgs/development/libraries/glib/default.nix
-@@ -154,6 +154,16 @@ stdenv.mkDerivation rec {
-     patchShebangs glib/gen-unicode-tables.pl
-     patchShebangs glib/tests/gen-casefold-txt.py
-     patchShebangs glib/tests/gen-casemap-txt.py
+@@ -90,6 +90,13 @@ stdenv.mkDerivation rec {
+     # 3. Tools for desktop environment that cannot go to $bin due to $out depending on them ($out)
+     #    * gio-launch-desktop
+     ./split-dev-programs.patch
 +
-+    # Needs machine-id, comment the test
-+    sed -e '/\/gdbus\/codegen-peer-to-peer/ s/^\/*/\/\//' -i gio/tests/gdbus-peer.c
-+    sed -e '/g_test_add_func/ s/^\/*/\/\//' -i gio/tests/gdbus-address-get-session.c
-+    # All gschemas fail to pass the test, upstream bug?
-+    sed -e '/g_test_add_data_func/ s/^\/*/\/\//' -i gio/tests/gschema-compile.c
-+    # Cannot reproduce the failing test_associations on hydra
-+    sed -e '/\/appinfo\/associations/d' -i gio/tests/appinfo.c
-+    # Needed because of libtool wrappers
-+    sed -e '/g_subprocess_launcher_set_environ (launcher, envp);/a g_subprocess_launcher_setenv (launcher, "PATH", g_getenv("PATH"), TRUE);' -i gio/tests/gsubprocess.c
-   '' + lib.optionalString stdenv.hostPlatform.isWindows ''
-     substituteInPlace gio/win32/meson.build \
-       --replace "libintl, " ""
-@@ -204,16 +214,6 @@ stdenv.mkDerivation rec {
-     export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
-     export PATH="$PATH:$(pwd)/gobject"
-     echo "PATH=$PATH"
--
--    # Needs machine-id, comment the test
--    sed -e '/\/gdbus\/codegen-peer-to-peer/ s/^\/*/\/\//' -i ../gio/tests/gdbus-peer.c
--    sed -e '/g_test_add_func/ s/^\/*/\/\//' -i ../gio/tests/gdbus-address-get-session.c
--    # All gschemas fail to pass the test, upstream bug?
--    sed -e '/g_test_add_data_func/ s/^\/*/\/\//' -i ../gio/tests/gschema-compile.c
--    # Cannot reproduce the failing test_associations on hydra
--    sed -e '/\/appinfo\/associations/d' -i ../gio/tests/appinfo.c
--    # Needed because of libtool wrappers
--    sed -e '/g_subprocess_launcher_set_environ (launcher, envp);/a g_subprocess_launcher_setenv (launcher, "PATH", g_getenv("PATH"), TRUE);' -i ../gio/tests/gsubprocess.c
-   '';
++    # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/2866
++    (fetchpatch {
++      name = "tests-skip-g-file-info-test-if-atime-unsupported.patch";
++      url = "https://gitlab.gnome.org/qyliss/glib/-/commit/339a06d66685107280ca6bdca5da5d96b8222fb5.patch";
++      sha256 = "sha256-/NdFkuiJvyass3jTDEJPeciA2Lwe53IUd3kAnKAvTaw=";
++    })
+   ] ++ optional doCheck ./skip-timer-test.patch;
  
-   inherit doCheck;
+   outputs = [ "bin" "out" "dev" "devdoc" ];
