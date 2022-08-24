@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtasn1: 4.18.0 -> 4.19.0
-Date: Wed, 24 Aug 2022 14:41:40 +0000
-Message-ID: <188184.patch.1acad4d826e4@nixpkgs.nixlore.dev>
-In-Reply-To: <188184@nixpkgs.nixlore.dev>
-References: <188184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 50 -> 53
+Date: Wed, 24 Aug 2022 14:53:30 +0000
+Message-ID: <188176.c1225837305@nixpkgs.nixlore.dev>
+In-Reply-To: <188176@nixpkgs.nixlore.dev>
+References: <188176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188184/commits/1acad4d826e4011c168edb89be3b2fac400f8332
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188176#issuecomment-1225837305
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtasn1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
-index d7eb36b97a79..2f0b1cdaad4a 100644
---- a/pkgs/development/libraries/libtasn1/default.nix
-+++ b/pkgs/development/libraries/libtasn1/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libtasn1";
--  version = "4.18.0";
-+  version = "4.19.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libtasn1/libtasn1-${version}.tar.gz";
--    sha256 = "sha256-Q2XBVJU1Y9ZMZ6AktgfR7nXG23bg0PZXCeqAozTNGJg=";
-+    sha256 = "sha256-FhPwrBz0hNbsDOO4wG1WJjzHJC8cI7MNgtI940WmP3o=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+The versioning scheme is messed up now. This is for old version of GNOME Shell.
