@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic: 2022-04-16 -> 1.8.2
-Date: Wed, 24 Aug 2022 10:43:08 +0000
-Message-ID: <187998.merged.1661337788@nixpkgs.nixlore.dev>
-In-Reply-To: <187998@nixpkgs.nixlore.dev>
-References: <187998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-analysis:_0.3.13_=E2=86=92?= =?utf-8?q?_0.5.3?=
+Date: Wed, 24 Aug 2022 11:05:41 +0000
+Message-ID: <187700.c1225570309@nixpkgs.nixlore.dev>
+In-Reply-To: <187700@nixpkgs.nixlore.dev>
+References: <187700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187998
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187700#issuecomment-1225570309
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae79e84e427e4cd0a32029fb61a72e7e197ad92.
+Lgtm bur we should ipen a test on coq-nix-toolbox
