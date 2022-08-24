@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KenMacD" <KenMacD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ropgadget: 6.8 -> 6.9
-Date: Wed, 24 Aug 2022 00:08:09 +0000
-Message-ID: <188107.patch.5d8e43d3dbc6@nixpkgs.nixlore.dev>
-In-Reply-To: <188107@nixpkgs.nixlore.dev>
-References: <188107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: add required argv0 to wrapper.
+Date: Wed, 24 Aug 2022 00:09:18 +0000
+Message-ID: <188108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188107/commits/5d8e43d3dbc6d4504328ad48c3cd36936197dfc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188108
+X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ropgadget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ropgadget/default.nix b/pkgs/development/python-modules/ropgadget/default.nix
-index 65a80e399d1e..3c255e7e8cb8 100644
---- a/pkgs/development/python-modules/ropgadget/default.nix
-+++ b/pkgs/development/python-modules/ropgadget/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "ropgadget";
--  version = "6.8";
-+  version = "6.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "JonathanSalwan";
-     repo = "ROPgadget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hnqjyZC3RJNQf8JdtaQ5L3PU+96p4cxdd+P4YlW9jjI=";
-+    hash = "sha256-qq38NJR27f6lBq5WeR6j6CQrMu4iA7i7zWJ9gWsqbDI=";
-   };
- 
-   propagatedBuildInputs = [
+In cases where podman uses conmon it passes its own path
+as a command line argument in `--exit-command`. This exit
+command is used for container cleanup. For it to work the path
+must be the wrapper instead of the unwrapped executable.
+
+Without this change rootless podman runs can hang for 20 seconds
+before killing the container itself. The debug logs will show:
+
+    Exceeded conmon timeout waiting for container ___ to exit
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188108
+base-commit: 2f63a28b7cf8ecb7205fadc8bbae22e20d0aefe9
