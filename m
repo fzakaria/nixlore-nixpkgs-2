@@ -1,50 +1,74 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eztrace: use binutils-2.38 until upstream is ported
-Date: Wed, 24 Aug 2022 21:31:16 +0000
-Message-ID: <188224.patch.a12305070f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <188224@nixpkgs.nixlore.dev>
-References: <188224@nixpkgs.nixlore.dev>
+Subject: python39Packages.pybind11 fails to cross-compile
+Date: Wed, 24 Aug 2022 21:34:08 +0000
+Message-ID: <188225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188224/commits/a12305070f7e66b872cd1b9a9eb00cb621eb1e78
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188225
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change eztrace build fails on binutils-2.39 due to API change:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. In current "master" (c7186043a03336a249945fea67d41932bb648541)
+2. `nix build .#pkgsCross.aarch64-multiplatform.python39Packages.pybind11`
 
-    ../pptrace/arch/x86_64/hijack.c: In function 'check_instructions':
-    ../pptrace/arch/x86_64/hijack.c:62:3: error: too few arguments to function 'init_disassemble_info'
-       62 |   init_disassemble_info ( &i, NULL, dummy_print );
-          |   ^~~~~~~~~~~~~~~~~~~~~
+### Build log
+```
+$ nix build  .#pkgsCross.aarch64-multiplatform.python39Packages.pybind11
+error: assertion '(enablePython -> ((stdenv).hostPlatform == (stdenv).buildPlatform))' failed
+
+       at /nix/store/7fq48sakdk0zj14pabfqaxlrpr6wcawm-source/pkgs/development/libraries/boost/generic.nix:32:1:
+
+           31| # Python isn't supported when cross-compiling
+           32| assert enablePython -> stdenv.hostPlatform == stdenv.buildPlatform;
+             | ^
+           33| assert enableNumpy -> enablePython;
+(use '--show-trace' to show detailed location information)
+```
+When removing the check in boost (which seems invalid, it does build fine):
+```
+$ nix build  .#pkgsCross.aarch64-multiplatform.python39Packages.pybind11
+warning: Git tree '/home/yvesf/vcs/nixpkgs' is dirty
+error: builder for '/nix/store/vi22rql82c61cqjn4byd80ryckgaabjz-python3.9-pybind11-2.10.0-aarch64-unknown-linux-gnu.drv' failed with exit code 1;
+       last 10 log lines:
+       >   line 2: syntax error: unexpected word (expecting ")")
+       >
+       > Call Stack (most recent call first):
+       >   tools/pybind11Tools.cmake:50 (find_package)
+       >   tools/pybind11Common.cmake:180 (include)
+       >   CMakeLists.txt:200 (include)
+       >
+       >
+       > -- Configuring incomplete, errors occurred!
+       > See also "/build/source/CMakeFiles/CMakeOutput.log".
+       For full logs, run 'nix log /nix/store/vi22rql82c61cqjn4byd80ryckgaabjz-python3.9-pybind11-2.10.0-aarch64-unknown-linux-gnu.drv'.
+```
+actual reason is:
+```
+-- Found PythonInterp: /nix/store/kvflziwsfisrfqpjmwx7z0z15ykg77fj-python3-aarch64-unknown-linux-gnu-3.9.13/bin/python>
+CMake Error at tools/FindPythonLibsNew.cmake:147 (message):
+  Python config failure:
+
+
+  /nix/store/kvflziwsfisrfqpjmwx7z0z15ykg77fj-python3-aarch64-unknown-linux-gnu-3.9.13/bin/python3:
+  line 1: ^?ELF^B^A^A^B<B7>^A: not found
+```
+It tries to use the aarch64 python3.9 executable on the host system (x84_64).
+
+### Metadata
+```
+nix run sys#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.132, NixOS, 22.05 (Quokka), 22.05.20220728.9370544`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(yvesf): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/tools/profiling/EZTrace/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/profiling/EZTrace/default.nix b/pkgs/development/tools/profiling/EZTrace/default.nix
-index 41b343cdf1c5..e05e61f60339 100644
---- a/pkgs/development/tools/profiling/EZTrace/default.nix
-+++ b/pkgs/development/tools/profiling/EZTrace/default.nix
-@@ -5,8 +5,10 @@
-   libelf,
-   libiberty,
-   zlib,
--  libbfd,
--  libopcodes,
-+  # Once https://gitlab.com/eztrace/eztrace/-/issues/41
-+  # is released we can switch to latest binutils.
-+  libbfd_2_38,
-+  libopcodes_2_38,
-   buildPackages,
-   autoreconfHook
- }:
-@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ gfortran autoreconfHook ];
--  buildInputs = [ libelf libiberty zlib libbfd libopcodes ];
-+  buildInputs = [ libelf libiberty zlib libbfd_2_38 libopcodes_2_38 ];
- 
-   meta = with lib; {
-     description = "Tool that aims at generating automatically execution trace from HPC programs";
+GitHub: https://github.com/NixOS/nixpkgs/issues/188225
