@@ -1,15 +1,15 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kdepim-runtime: use XOAUTH2 SASL plugin from libkgapi
-Date: Tue, 23 Aug 2022 15:09:53 +0000
-Message-ID: <177410.c1224211466@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 19:33:41 +0000
+Message-ID: <177410.merged.1661369621@nixpkgs.nixlore.dev>
 In-Reply-To: <177410@nixpkgs.nixlore.dev>
 References: <177410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410#issuecomment-1224211466
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Double checked with new commit: fix still work, both from `kdepim-sasl-path` branch and `kdepim-sasl-path-22.05` rebased on `nixos-22.05`.
+Merged into master as 44c79a01aeb7d3dc5a181e53028c81a0ce6cef02.
