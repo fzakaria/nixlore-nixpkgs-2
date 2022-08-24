@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python310Packages.phone-modem: 0.1.1 -> 0.1.2
-Date: Wed, 24 Aug 2022 20:30:35 +0000
-Message-ID: <188219.patch.eedfe6b7ffa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python310Packages.jsbeautifier: 1.14.5 -> 1.14.6
+Date: Wed, 24 Aug 2022 20:30:36 +0000
+Message-ID: <188219.patch.8492b34bcb29@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/eedfe6b7ffa88324938d0260e1230d77c570626d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/8492b34bcb291e96af9504deda35c18b8429f879
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phone-modem/default.nix | 4 ++--
+ pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phone-modem/default.nix b/pkgs/development/python-modules/phone-modem/default.nix
-index 969978b4884e..3d5a9d783727 100644
---- a/pkgs/development/python-modules/phone-modem/default.nix
-+++ b/pkgs/development/python-modules/phone-modem/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
+index e03268fb9893..242b282d4dd2 100644
+--- a/pkgs/development/python-modules/jsbeautifier/default.nix
++++ b/pkgs/development/python-modules/jsbeautifier/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "phone-modem";
--  version = "0.1.1";
-+  version = "0.1.2";
+ buildPythonApplication rec {
+   pname = "jsbeautifier";
+-  version = "1.14.5";
++  version = "1.14.6";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "phone_modem";
-     inherit version;
--    sha256 = "0kqa1ky5hjs9zdp3dnd8s9mz5p6z0al3hxxlgqdq9vnnpnv0lafy";
-+    sha256 = "sha256-7NahK9l67MdT/dDVXsq+y0Z4cZxZ/WUW2kPpE4Wz6j0=";
+     inherit pname version;
+-    hash = "sha256-ziqW7PYmkvpPor1WIH9+qKs3p0qx1QJSVLgPtTFpqYs=";
++    hash = "sha256-DVJEhRFE3Ec7HRBEvj3WxW9h/Wnr3B+TuBPYIkJy8G8=";
    };
  
    propagatedBuildInputs = [
