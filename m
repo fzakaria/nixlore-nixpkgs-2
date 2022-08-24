@@ -1,19 +1,27 @@
-From: "unhammer" <unhammer@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cg3: init at version 1.3.7
-Date: Wed, 24 Aug 2022 07:55:38 +0000
-Message-ID: <188011.c1225335429@nixpkgs.nixlore.dev>
-In-Reply-To: <188011@nixpkgs.nixlore.dev>
-References: <188011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
+Date: Wed, 24 Aug 2022 07:56:13 +0000
+Message-ID: <187884.rc953473345@nixpkgs.nixlore.dev>
+In-Reply-To: <187884.rc953377839@nixpkgs.nixlore.dev>
+References: <187884@nixpkgs.nixlore.dev> <187884.rc953377839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011#issuecomment-1225335429
-X-GitHub-Login: unhammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#discussion_r953473345
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a standard way to deal with checkPhase tests that write to files in the test directory?
-> 
-> Try to make them write to a temp directory if possible. If not shrug we'll have to skip it.
+> diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
+> @@ -4,12 +4,16 @@ let mirrors = import ./mirrors.nix; in
+> [...]
+> -, sha256
+> +, sha256 ? ""
+> +, hash ? ""
+>  , name ? baseNameOf (toString url)
+>  }:
+>  
+> +# assert only one hash is set
+> +assert hash != "" -> sha256 == "";
 
-Doesn't seem possible without patching the test runners – they also exit 0 no matter how many failures. I'll see if we can do something upstream. But now there's a minimal passthru sanity check at least (and it runs `make check` which also seems to test something).
+Looks like I was too tired yesterday and forgot how boolean logic works :/ Pushed the change
