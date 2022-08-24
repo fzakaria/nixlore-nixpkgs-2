@@ -1,26 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apr: fix cross compile
-Date: Wed, 24 Aug 2022 21:53:52 +0000
-Message-ID: <188116.rc954331620@nixpkgs.nixlore.dev>
-In-Reply-To: <188116.patch.16db6bc7e4e4@nixpkgs.nixlore.dev>
-References: <188116@nixpkgs.nixlore.dev> <188116.patch.16db6bc7e4e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] w3m: 0.5.3+git20190105 -> 0.5.3+git20220429
+Date: Wed, 24 Aug 2022 21:55:51 +0000
+Message-ID: <188227.c1226452115@nixpkgs.nixlore.dev>
+In-Reply-To: <188227@nixpkgs.nixlore.dev>
+References: <188227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954331620
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188227#issuecomment-1226452115
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-> @@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/apache/apr/commit/866e1df66be6704a584feaf5c3d241e3d631d03a.patch";
->        sha256 = "0hhm5v5wx985c28dq6d9ngnyqihpsphq4mw7rwylk39k2p90ppcm";
->      })
-> +    (fetchpatch {
-> +      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
+This PR supersedes my failure with the previous one: https://github.com/NixOS/nixpkgs/pull/188219
 
-```suggestion
-      name = "cross-assume-dev-zero-mmappable.patch";
-      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
-```
+(My apologies again for all these notifications this previous PR may have sent, I switched the base branch to `staging` branch without rebasing my work on it :scream:)
+
+Switched to the `staging` base branch because of the mass rebuilds.
