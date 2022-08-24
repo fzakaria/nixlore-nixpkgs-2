@@ -1,25 +1,43 @@
-From: "avieth" <avieth@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.lib.makePackageSet: all-cabal-hashes can be a directory
-Date: Wed, 24 Aug 2022 18:29:34 +0000
-Message-ID: <188203.rc954150972@nixpkgs.nixlore.dev>
-In-Reply-To: <188203.rc954117309@nixpkgs.nixlore.dev>
-References: <188203@nixpkgs.nixlore.dev> <188203.rc954117309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openai: 0.22.1 -> 0.23.0
+Date: Wed, 24 Aug 2022 18:31:50 +0000
+Message-ID: <188209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188203#discussion_r954150972
-X-GitHub-Login: avieth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188209
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -137,9 +137,15 @@ let
->      '';
->  
->    all-cabal-hashes-component = name: version: buildPackages.runCommand "all-cabal-hashes-component-${name}-${version}" {} ''
+###### Description of changes
 
-Sure, will add some comments.
+Update to latest version.
 
-> Also, just curious, but how are you making use of this?
+No changes that would affect the package definition (https://github.com/openai/openai-python/compare/v0.22.1...v0.23.0).
 
-We read a `flake.lock` to get the details about the `all-cabal-hackage` revision we're using (the `commercialhaskell` owned repository), and then we use that to `fetchTarball` and pass it as an `all-cabal-hashes` override. The goal is to use the flake input locking as a mechanism for updating the hackage revision that we use. But that gives us a directory, not a tarball, so it won't work without this patch.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188209
+base-commit: 0b4b412714e798056424b5e01e04a8bf462a9859
