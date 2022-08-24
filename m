@@ -1,27 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
-Date: Wed, 24 Aug 2022 19:17:28 +0000
-Message-ID: <188191.rc954206994@nixpkgs.nixlore.dev>
-In-Reply-To: <188191.rc954157218@nixpkgs.nixlore.dev>
-References: <188191@nixpkgs.nixlore.dev> <188191.rc954157218@nixpkgs.nixlore.dev>
+Subject: Re: #188084 breaks nixos profiles using NVIDIA video driver
+Date: Wed, 24 Aug 2022 19:17:32 +0000
+Message-ID: <188206.c1226139169@nixpkgs.nixlore.dev>
+In-Reply-To: <188206@nixpkgs.nixlore.dev>
+References: <188206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#discussion_r954206994
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188206#issuecomment-1226139169
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -83,20 +83,11 @@ rec {
-> [...]
-> -        ++ (patch390 {
-> +      (patch390 {
->            version = "5.18";
->            sha256 = "sha256-A6itoozgDWmXKQAU0D8bT2vUaZqh5G5Tg3d3E+CLOTs=";
-> -        })
-> -      ;
-> +      });
->    };
+> I guess removing [this line](https://github.com/NixOS/nixpkgs/blob/0b4b412714e798056424b5e01e04a8bf462a9859/nixos/modules/hardware/video/nvidia.nix#L263) would solve the problem. Currently testing this hotfix, but as I am no export on the matter, this is probably not the solution.
 
-Done, I'll pick 2bb6c5b24e0eb6ff3e778204de380d98e8395909 in a future PR.
+It probably is the solution. Setting `glamor` only ever made sense for when `intel` was in `services.xserver.videoDrivers`. [NVIDIA PRIME render offload requires `modesetting`](https://download.nvidia.com/XFree86/Linux-x86_64/515.65.01/README/primerenderoffload.html) and that should automatically enable glamor. From what I can tell the mechanism that specifies the driver for the device still specifies modesetting.
