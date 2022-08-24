@@ -1,27 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gomod2nix: init at 1.3.0
-Date: Wed, 24 Aug 2022 01:33:40 +0000
-Message-ID: <188035.rc953242402@nixpkgs.nixlore.dev>
-In-Reply-To: <188035.rc953053451@nixpkgs.nixlore.dev>
-References: <188035@nixpkgs.nixlore.dev> <188035.rc953053451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sphinxHook: Add support for multiple builders
+Date: Wed, 24 Aug 2022 01:34:31 +0000
+Message-ID: <188032.rc953242708@nixpkgs.nixlore.dev>
+In-Reply-To: <188032.rc953143087@nixpkgs.nixlore.dev>
+References: <188032@nixpkgs.nixlore.dev> <188032.rc953143087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188035#discussion_r953242402
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188032#discussion_r953242708
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gomod2nix/builder/default.nix b/pkgs/development/tools/gomod2nix/builder/default.nix
-> @@ -0,0 +1,387 @@
+> diff --git a/pkgs/development/interpreters/python/hooks/sphinx-hook.sh b/pkgs/development/interpreters/python/hooks/sphinx-hook.sh
+> @@ -1,20 +1,14 @@
 > [...]
-> +        nativeBuildInputs = [ removeReferencesTo go ] ++ nativeBuildInputs;
 > +
-> +        inherit (go) GOOS GOARCH;
-> +
-> +        GO_NO_VENDOR_CHECKS = "1";
-> +
-> +        GO111MODULE = "on";
-> +        GOFLAGS = "-mod=vendor";
+> +declare -a __sphinxBuilders
+>  
+>  buildSphinxPhase() {
+> -    local __sphinxRoot="" o
+> +    echo "Executing buildSphinxPhase"
+>  
+> +    local __sphinxRoot="" o
 
-`CGO_ENABLED` was never broken with gomod2nix, we concat all the attrs passed by users with the generated ones.
+Refactored.
