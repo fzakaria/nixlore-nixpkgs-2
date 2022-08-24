@@ -1,31 +1,15 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] w3m: add anthonyroussel to maintainers
-Date: Wed, 24 Aug 2022 21:47:24 +0000
-Message-ID: <188227.patch.545e00fab7ca@nixpkgs.nixlore.dev>
-In-Reply-To: <188227@nixpkgs.nixlore.dev>
-References: <188227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eztrace: use binutils-2.38 until upstream is ported
+Date: Wed, 24 Aug 2022 21:52:46 +0000
+Message-ID: <188224.merged.1661377966@nixpkgs.nixlore.dev>
+In-Reply-To: <188224@nixpkgs.nixlore.dev>
+References: <188224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188227/commits/545e00fab7cae14b1269482388802fbf9912efb6
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188224
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/w3m/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index 6f628f0d8d51..898c3febc170 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -87,7 +87,7 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "http://w3m.sourceforge.net/";
-     description = "A text-mode web browser";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ cstrahan anthonyroussel ];
-     platforms = platforms.unix;
-     license = licenses.mit;
-   };
+Merged into master as 235b897ea3fdef1e6e186517856bae36cd108e1c.
