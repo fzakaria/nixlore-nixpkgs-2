@@ -1,27 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
-Date: Wed, 24 Aug 2022 07:47:47 +0000
-Message-ID: <187884.rc953465242@nixpkgs.nixlore.dev>
-In-Reply-To: <187884.rc953377839@nixpkgs.nixlore.dev>
-References: <187884@nixpkgs.nixlore.dev> <187884.rc953377839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cg3: init at version 1.3.7
+Date: Wed, 24 Aug 2022 07:52:04 +0000
+Message-ID: <188011.rc953469353@nixpkgs.nixlore.dev>
+In-Reply-To: <188011.patch.44cf3379a246@nixpkgs.nixlore.dev>
+References: <188011@nixpkgs.nixlore.dev> <188011.patch.44cf3379a246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#discussion_r953465242
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011#discussion_r953469353
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
-> @@ -4,12 +4,16 @@ let mirrors = import ./mirrors.nix; in
+> diff --git a/pkgs/development/interpreters/cg3/default.nix b/pkgs/development/interpreters/cg3/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> -, sha256
-> +, sha256 ? ""
-> +, hash ? ""
->  , name ? baseNameOf (toString url)
->  }:
->  
-> +# assert only one hash is set
-> +assert hash != "" -> sha256 == "";
+> +    maintainers = [ lib.maintainers.unhammer ];
+> +    license = licenses.gpl3Plus;
+> +    platforms = platforms.all;
+> +  };
+> +};
+> +
+> +in
+> +  cg3
 
-Last time I tried ofborg failed evaluation because of this, although I'm not able to reproduce this locally.
+This is the same as not using `let ... in`, so you can drop both sides.
