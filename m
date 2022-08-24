@@ -1,17 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_plymouth:_unstable-2021-10-18_=E2=86=92_22.02.1?= =?utf-8?q?22?=
-Date: Wed, 24 Aug 2022 12:30:49 +0000
-Message-ID: <183024.c1225658140@nixpkgs.nixlore.dev>
-In-Reply-To: <183024@nixpkgs.nixlore.dev>
-References: <183024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: include dev output as header path hint
+Date: Wed, 24 Aug 2022 14:50:59 +0000
+Message-ID: <182918.rc953903567@nixpkgs.nixlore.dev>
+In-Reply-To: <182918.rc945388612@nixpkgs.nixlore.dev>
+References: <182918@nixpkgs.nixlore.dev> <182918.rc945388612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183024#issuecomment-1225658140
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182918#discussion_r953903567
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to nixos-unstable, rebuilt my laptop with `boot.plymouth.enable` enabled, tested reboot cycle with lightdm enabled and then gdm enabled, seem to work.
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+> @@ -65,6 +65,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '' + ''
+> +    # Append the $dev output to path hints in finding Aws.h to avoid
+> +    # having to pass `AWS_CORE_HEADER_FILE` explicitly to cmake configure
+> +    # when using find_package(AWSSDK CONFIG)
+> +    substituteInPlace cmake/AWSSDKConfig.cmake \
+> +      --replace 'C:/AWSSDK/''${AWSSDK_INSTALL_INCLUDEDIR}/aws/core' \
+> +        'C:/AWSSDK/''${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
+> +        "${placeholder "dev"}/include/aws/core'
 
-Looks like [`share/plymouth/themes/spinfinity/header-image.png`](https://github.com/NixOS/nixpkgs/blob/a52f0b86391f12fa3c919662e21bbab6e04f168e/pkgs/os-specific/linux/plymouth/default.nix#L92) is now expected to be a symlink to `/etc/plymouth/logo.png` because of [spinfinity: use logo file passed to configure](https://gitlab.freedesktop.org/plymouth/plymouth/-/commit/729869f5c0cf1cfbc34c92456f70c649a6420daf), maybe we can address that in postInstall (at least in the comment there) :thinking:
+I dropped it because I thought it added more noise. I really dislike when I see ``'"`, as now it's already a mixture nix + bash single quote + bash double quote escaping concerns.
+
+But I will agree that with the double quotes it's more obvious that I'm replace a single string.
