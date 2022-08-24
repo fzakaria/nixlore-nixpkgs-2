@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: fetch-deps - run for all supported platforms
-Date: Tue, 23 Aug 2022 04:53:47 +0000
-Message-ID: <179630.closed.1661230427@nixpkgs.nixlore.dev>
-In-Reply-To: <179630@nixpkgs.nixlore.dev>
-References: <179630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackneyed: init at 0.8.2
+Date: Wed, 24 Aug 2022 19:14:43 +0000
+Message-ID: <179664.merged.1661368483@nixpkgs.nixlore.dev>
+In-Reply-To: <179664@nixpkgs.nixlore.dev>
+References: <179664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179630
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8461bf68b5c109d065a51b5e73b2dcb0eeb36965.
