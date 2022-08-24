@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] circleci-cli: 0.1.20500 -> 0.1.20688
-Date: Wed, 24 Aug 2022 20:30:32 +0000
-Message-ID: <188219.patch.62f71008da03@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] minizinc: 2.6.2 -> 2.6.4
+Date: Wed, 24 Aug 2022 20:30:33 +0000
+Message-ID: <188219.patch.cbaf7297049c@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/62f71008da03576fa3185e0f59a72218ccdeba3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/cbaf7297049cb202355d6373fe6ddc3210a34dce
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/circleci-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/minizinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index 6fa81576a4c0..8f784b919bfd 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
+index b74add360be7..88b802b9aab8 100644
+--- a/pkgs/development/tools/minizinc/default.nix
++++ b/pkgs/development/tools/minizinc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, cmake, flex, bison }:
+ stdenv.mkDerivation rec {
+   pname = "minizinc";
+-  version = "2.6.2";
++  version = "2.6.4";
  
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.20500";
-+  version = "0.1.20688";
+   nativeBuildInputs = [ cmake flex bison ];
  
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zFiQSyuIRzkkNuJib8D8/8FRlYXzqR+sz6ch52KZnMY=";
-+    sha256 = "sha256-LamLFMlmXCQa/Ob+VnHrAZjVtVTBjbpEaqA3EjRSnCU=";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     owner = "MiniZinc";
+     repo = "libminizinc";
+     rev = version;
+-    sha256 = "sha256-0yOZZJMDMmIBCJ2ZU3AfGvFSANqHNFN+UHYMI0nogOQ=";
++    sha256 = "sha256-rl+d21JcaUl4k4xuAw2zv8KHtaE96U+GENzDt2cgvH8=";
    };
  
--  vendorSha256 = "sha256-8TPJrFDGShEXt+L+6btMEXXMVRHHWDh2fHxy63biLxU=";
-+  vendorSha256 = "sha256-jrAd1G/NCjXfaJmzOhMjMZfJoGHsQ1bi3HudBM0e8rE=";
- 
-   doCheck = false;
- 
+   meta = with lib; {
