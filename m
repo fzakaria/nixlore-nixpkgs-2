@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.nbconvert: use mistune 2.x
-Date: Wed, 24 Aug 2022 14:52:01 +0000
-Message-ID: <187550.closed.1661352721@nixpkgs.nixlore.dev>
-In-Reply-To: <187550@nixpkgs.nixlore.dev>
-References: <187550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.requests-cache: remove attrs version constraint
+Date: Wed, 24 Aug 2022 15:11:08 +0000
+Message-ID: <187185.merged.1661353868@nixpkgs.nixlore.dev>
+In-Reply-To: <187185@nixpkgs.nixlore.dev>
+References: <187185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187550
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187185
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-next as 2e602c5a7561f834f30aef4ab18d2c8f9a6a93c0.
