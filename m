@@ -1,24 +1,26 @@
 From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apr: fix cross compile
-Date: Wed, 24 Aug 2022 22:34:22 +0000
-Message-ID: <188116.rc954352979@nixpkgs.nixlore.dev>
-In-Reply-To: <188116.rc954337145@nixpkgs.nixlore.dev>
-References: <188116@nixpkgs.nixlore.dev> <188116.rc954337145@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 22:35:23 +0000
+Message-ID: <188116.rc954353441@nixpkgs.nixlore.dev>
+In-Reply-To: <188116.rc954336925@nixpkgs.nixlore.dev>
+References: <188116@nixpkgs.nixlore.dev> <188116.rc954336925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954352979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954353441
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-> @@ -44,8 +48,24 @@ stdenv.mkDerivation rec {
->  
->    configureFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
->      "ac_cv_file__dev_zero=yes"
-> -    "ac_cv_func_setpgrp_void=0"
-> -    "apr_cv_tcp_nodelay_with_cork=1"
-> +    "ac_cv_func_setpgrp_void=yes"
+> @@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/apache/apr/commit/866e1df66be6704a584feaf5c3d241e3d631d03a.patch";
+>        sha256 = "0hhm5v5wx985c28dq6d9ngnyqihpsphq4mw7rwylk39k2p90ppcm";
+>      })
+> +    (fetchpatch {
+> +      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
+> +      sha256 = "sha256-rsouJp1o7p0d+AJ5KvyhUU79vAJOcVHEuwSEKaCEGa8=";
+> +    })
+>    ] ++ lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
 
-Added an extra comment about the configure test answers.
+Oh sorry, you're talking about `is-this-a-compiler-bug.patch`. I can look into that.
