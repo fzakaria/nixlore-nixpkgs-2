@@ -1,13 +1,13 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] portableService: tooling to create portable service images
-Date: Wed, 24 Aug 2022 16:43:27 +0000
-Message-ID: <161278.rc954035315@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 19:38:29 +0000
+Message-ID: <161278.rc954230663@nixpkgs.nixlore.dev>
 In-Reply-To: <161278.patch.499aebcf340f@nixpkgs.nixlore.dev>
 References: <161278@nixpkgs.nixlore.dev> <161278.patch.499aebcf340f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161278#discussion_r954035315
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161278#discussion_r954230663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,17 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/portable-service/default.nix b/pkgs/build-support/portable-service/default.nix
 > @@ -0,0 +1,118 @@
 > [...]
-> +      '';
-> +    };
+> +/*
+> +  Create a systemd portable service image
+> +  https://systemd.io/PORTABLE_SERVICES/
 > +
-> +  # the '.raw' suffix is mandatory by the portable service spec
-> +  imageFileName = "${name}_${version}.raw";
-> +  imageDrvName = "${name}-img";
-> +
-> +in
+> +  Example:
+> +  pkgs.portableService {
+> +      name = "demo";
+> +      units = [ demo-service demo-socket ];
 
 ```suggestion
-in
-
-assert assertUnitNames;
+    name = "demo";
+    units = [ demo-service demo-socket ];
 ```
