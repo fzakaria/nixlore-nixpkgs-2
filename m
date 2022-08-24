@@ -1,37 +1,60 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knot-resolver: patch library loading for darwin
-Date: Wed, 24 Aug 2022 16:24:13 +0000
-Message-ID: <188194.patch.6d2168c73cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knot-resolver: run more tests also on *-darwin
+Date: Wed, 24 Aug 2022 16:24:14 +0000
+Message-ID: <188194.patch.6ffee2b5d0e1@nixpkgs.nixlore.dev>
 In-Reply-To: <188194@nixpkgs.nixlore.dev>
 References: <188194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188194/commits/6d2168c73cf506d5f9e0bac3aed6e2762b6f9d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188194/commits/6ffee2b5d0e1b617385521cd1ad0388d7a423ce7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently until now it could never start up on x86_64-darwin :-/
+The tests need patching a bit, until the next release.
+These tests would e.g. discover that kresd didn't work at all
+until the patch in the parent commit.
 ---
- pkgs/servers/dns/knot-resolver/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/dns/knot-resolver/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 61f105a62bd4..833be5b53429 100644
+index 833be5b53429..dc14049b9dbb 100644
 --- a/pkgs/servers/dns/knot-resolver/default.nix
 +++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -39,6 +39,13 @@ unwrapped = stdenv.mkDerivation rec {
-     # ExecStart can't be overwritten in overrides.
-     # We need that to use wrapped executable and correct config file.
-     sed '/^ExecStart=/d' -i systemd/kresd@.service.in
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchurl
++, fetchpatch
+ # native deps.
+ , runCommand, pkg-config, meson, ninja, makeWrapper
+ # build+runtime deps.
+@@ -26,6 +27,19 @@ unwrapped = stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-config-tests-on-darwin.patch";
++      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/48ad9d436cf80f58c107774c313a561d852148a0.diff";
++      sha256 = "CEX1XkeYLUSe31xUhNdMRMl1VUXtKFCs5noNJaqL5x0=";
++    })
++    (fetchpatch {
++      name = "fix-config-tests-on-aarch64-darwin.patch";
++      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/adaac913c50a5db2f226a081ddc419b0d56d1757.diff";
++      sha256 = "1LrL74luzPTyJ7VBi7fskDga4lYAh7cSUmDcd1BNO78=";
++    })
++  ];
 +
-+    # On x86_64-darwin loading by soname fails to find the libs, surprisingly.
-+    # Even though they should already be loaded and they're in RPATH, too.
-+    for f in daemon/lua/{kres,zonefile}.lua; do
-+      substituteInPlace "$f" \
-+        --replace "ffi.load(" "ffi.load('${lib.getLib knot-dns}/lib/' .. "
-+    done
-   ''
-     # some tests have issues with network sandboxing, apparently
-   + optionalString doInstallCheck ''
+   # Path fixups for the NixOS service.
+   postPatch = ''
+     patch meson.build <<EOF
+@@ -74,7 +88,7 @@ unwrapped = stdenv.mkDerivation rec {
+     "--default-library=static" # not used by anyone
+   ]
+   ++ optional doInstallCheck "-Dunit_tests=enabled"
+-  ++ optional (doInstallCheck && !stdenv.isDarwin) "-Dconfig_tests=enabled"
++  ++ optional doInstallCheck "-Dconfig_tests=enabled"
+   ++ optional stdenv.isLinux "-Dsystemd_files=enabled" # used by NixOS service
+     #"-Dextra_tests=enabled" # not suitable as in-distro tests; many deps, too.
+   ;
