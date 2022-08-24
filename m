@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: 5.0.0 -> 5.0.1
-Date: Wed, 24 Aug 2022 13:27:34 +0000
-Message-ID: <188175.patch.10c1827eab02@nixpkgs.nixlore.dev>
-In-Reply-To: <188175@nixpkgs.nixlore.dev>
-References: <188175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Crypt{Blowfish,DES,IDEA}: Use correct license
+Date: Wed, 24 Aug 2022 13:28:02 +0000
+Message-ID: <188173.r1083814094@nixpkgs.nixlore.dev>
+In-Reply-To: <188173@nixpkgs.nixlore.dev>
+References: <188173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188175/commits/10c1827eab020e6c4c3a88b2c9d8fb04b92a3174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188173#pullrequestreview-1083814094
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 96a7ffb2ed49..2915474735fe 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "graphviz";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitLab {
-     owner = "graphviz";
-     repo = "graphviz";
-     rev = version;
--    sha256 = "sha256-vDqVJJg2ezYGZPp7UtpvWfCypLBqRrr0aPMSyEN+IQo=";
-+    sha256 = "sha256-lcU6Pb45kg7AxXQ9lmqwAazT2JpGjBz4PzK+S5lpYa0=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
