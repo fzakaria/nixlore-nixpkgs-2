@@ -1,12 +1,12 @@
 From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apr: fix cross compile
-Date: Wed, 24 Aug 2022 22:27:40 +0000
-Message-ID: <188116.rc954349763@nixpkgs.nixlore.dev>
-In-Reply-To: <188116.rc954336925@nixpkgs.nixlore.dev>
-References: <188116@nixpkgs.nixlore.dev> <188116.rc954336925@nixpkgs.nixlore.dev>
+Date: Wed, 24 Aug 2022 22:33:59 +0000
+Message-ID: <188116.rc954352785@nixpkgs.nixlore.dev>
+In-Reply-To: <188116.rc954331620@nixpkgs.nixlore.dev>
+References: <188116@nixpkgs.nixlore.dev> <188116.rc954331620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954349763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188116#discussion_r954352785
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,10 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      })
 > +    (fetchpatch {
 > +      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
-> +      sha256 = "sha256-rsouJp1o7p0d+AJ5KvyhUU79vAJOcVHEuwSEKaCEGa8=";
-> +    })
->    ] ++ lib.optionals stdenv.isDarwin [ ./is-this-a-compiler-bug.patch ];
 
-Yes, it is required, for the reasons discussed here: https://bugs.gentoo.org/show_bug.cgi?id=830833. The cross build will fail without it.
-
-It is currently unconditional, as in, it's always applied.
+Added the suggested name.
