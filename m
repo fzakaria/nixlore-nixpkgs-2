@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stratis-cli: init at 3.2.0
-Date: Wed, 24 Aug 2022 12:09:40 +0000
-Message-ID: <186940.c1225635395@nixpkgs.nixlore.dev>
-In-Reply-To: <186940@nixpkgs.nixlore.dev>
-References: <186940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
+Date: Wed, 24 Aug 2022 13:09:26 +0000
+Message-ID: <186917.c1225704627@nixpkgs.nixlore.dev>
+In-Reply-To: <186917@nixpkgs.nixlore.dev>
+References: <186917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940#issuecomment-1225635395
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#issuecomment-1225704627
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests for stratis-cli itself depends on stratisd, thus left out for now.
+@cleeyv The high memory usage is definitely something that should be noted, maybe in the description of the `model` option. As an alternative for people with less memory, we could also additionally package the small models for languages for which Vosk provides high-quality (but large in size and memory consumption) models. I currently only packaged the large models for those languages. The NixOS integration test currently uses a small model for (among others) that reason, because I could not get it to work with less than 8 GiB of memory, which is more than any other currently existing test in nixpkgs uses.
