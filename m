@@ -1,17 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ec2: pass -F backing image format as it is now necessary
-Date: Wed, 24 Aug 2022 21:23:50 +0000
-Message-ID: <187855.c1226384602@nixpkgs.nixlore.dev>
-In-Reply-To: <187855@nixpkgs.nixlore.dev>
-References: <187855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sphinxHook: Add support for multiple builders
+Date: Wed, 24 Aug 2022 21:27:39 +0000
+Message-ID: <188032.rc954315480@nixpkgs.nixlore.dev>
+In-Reply-To: <188032.patch.986c31401e06@nixpkgs.nixlore.dev>
+References: <188032@nixpkgs.nixlore.dev> <188032.patch.986c31401e06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187855#issuecomment-1226384602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188032#discussion_r954315480
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, this is bad... https://hydra.nixos.org/job/nixos/release-22.05/nixos.tests.image-contents.x86_64-linux I wish hydra notified me of the failure.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -744,6 +744,53 @@ with the exception of `other` (see `format` in
+> [...]
+> +  # Use multiple builders
+> +  sphinxBuilders = [
+> +    "singlehtml"
+> +    "man"
+> +  ];
+> +```
+> +
+> +Overwrite `sphinxRoot` when the hook is unable to find your
 
-Sorry for that, I don't know how Hydra works, maybe we can page a Hydra connoisseur to understand whether this is expected?
+Can we actually document how the heuristic works, e.g. `it tries: doc, docs, doc/source, docs/source and that's it!`.
