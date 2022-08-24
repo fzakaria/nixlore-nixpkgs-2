@@ -1,66 +1,41 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] murex: init at 2.10.2400
-Date: Wed, 24 Aug 2022 13:43:30 +0000
-Message-ID: <188177.patch.709c27676cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <188177@nixpkgs.nixlore.dev>
-References: <188177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-panel: 4.16.4 -> 4.16.5
+Date: Wed, 24 Aug 2022 13:48:34 +0000
+Message-ID: <188178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188177/commits/709c27676cc468e22b12eb501b2fbd4e0e0c7128
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188178
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/murex/default.nix   | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/shells/murex/default.nix
+###### Description of changes
 
-diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
-new file mode 100644
-index 000000000000..bbeb5d9b9837
---- /dev/null
-+++ b/pkgs/shells/murex/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "murex";
-+  version = "2.10.2400";
-+
-+  src = fetchFromGitHub {
-+    owner = "lmorg";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0bqd91m7m4i4lfvz4p1lbrfs01kyh73p0g236q13bv4x1n1lkqr3";
-+  };
-+
-+  vendorSha256 = "sha256-hLz36ESf6To6sT/ha/yXyhG0U1gGw8HDfnrPJnws25g=";
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    description = "Bash-like shell and scripting environment with advanced features designed for safety and productivity";
-+    homepage = "https://murex.rocks";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97690ce0b1f3..851b0069044d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12631,6 +12631,8 @@ with pkgs;
- 
-   mksh = callPackage ../shells/mksh { };
- 
-+  murex = callPackage ../shells/murex { };
-+
-   oh = callPackage ../shells/oh { };
- 
-   oil = callPackage ../shells/oil { };
+Update to version [4.16.5](https://gitlab.xfce.org/xfce/xfce4-panel/-/tags/xfce4-panel-4.16.5)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188178
+base-commit: f7124f257e586ee12106c61cc6d3bc6a220948b9
