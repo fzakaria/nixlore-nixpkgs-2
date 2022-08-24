@@ -1,15 +1,25 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-91: 91.12.0 -> 91.13.0
-Date: Wed, 24 Aug 2022 10:33:45 +0000
-Message-ID: <188134.merged.1661337225@nixpkgs.nixlore.dev>
-In-Reply-To: <188134@nixpkgs.nixlore.dev>
-References: <188134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: added patch for declarative extension installation
+Date: Wed, 24 Aug 2022 10:38:06 +0000
+Message-ID: <188086.rc953634542@nixpkgs.nixlore.dev>
+In-Reply-To: <188086.patch.835b707d8324@nixpkgs.nixlore.dev>
+References: <188086@nixpkgs.nixlore.dev> <188086.patch.835b707d8324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#discussion_r953634542
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1500e00ae677fb92e0dd1405606d1414a34d9431.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -160,6 +160,10 @@ let
+>        ./patches/no-build-timestamps.patch
+>        # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
+>        ./patches/widevine-79.patch
+> +      # for declarative extension installation
+> +      # (search for extensions at CHROMIUM_EXTENSION_DIRECTORY instead of 
+> +      # /usr/share/chromium/extensions)
+> +      ./patches/extension-search-path.patch
+
+Has this patch been sent upstream?
