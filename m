@@ -1,33 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] borgbackup: move manpages into man output
-Date: Wed, 24 Aug 2022 20:30:44 +0000
-Message-ID: <188219.patch.744963c24aa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] sabnzbd: 3.6.0 -> 3.6.1
+Date: Wed, 24 Aug 2022 20:30:45 +0000
+Message-ID: <188219.patch.fe568f415d03@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/744963c24aa1121e461aa6f0a64184905916ae0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/fe568f415d03d230e69985c72c995943915bc6a7
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By creating the man output the multiple-outputs hook will automatically
-move manpages in the correct path into it.
 ---
- pkgs/tools/backup/borgbackup/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sabnzbd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
-index 3b3bbd04d542..7ffca4203bbc 100644
---- a/pkgs/tools/backup/borgbackup/default.nix
-+++ b/pkgs/tools/backup/borgbackup/default.nix
-@@ -120,7 +120,7 @@ python3.pkgs.buildPythonApplication rec {
-     inherit (nixosTests) borgbackup;
+diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
+index e299931f9e77..4f320ff2c3a0 100644
+--- a/pkgs/servers/sabnzbd/default.nix
++++ b/pkgs/servers/sabnzbd/default.nix
+@@ -24,14 +24,14 @@ let
+   ]);
+   path = lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
+ in stdenv.mkDerivation rec {
+-  version = "3.6.0";
++  version = "3.6.1";
+   pname = "sabnzbd";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-X5O3TxNjQ+8kOd3OakKV0+KncxQr+oQn0mXeBXDV/Xs=";
++    sha256 = "sha256-xaryCwIJ3705T7znnJKQOfC87ceh8D4e00JCY6e/CI0=";
    };
  
--  outputs = [ "out" "doc" ];
-+  outputs = [ "out" "doc" "man" ];
- 
-   meta = with lib; {
-     description = "Deduplicating archiver with compression and encryption";
+   nativeBuildInputs = [ makeWrapper ];
