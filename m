@@ -1,108 +1,144 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/13]_pitivi:_2021.05_=E2=86=92_2022.06?=
-Date: Wed, 24 Aug 2022 16:29:17 +0000
-Message-ID: <188195.patch.2c8115cdc222@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/13]_geocode-glib:_3.26.2_=E2=86=92_3.26.3?=
+Date: Wed, 24 Aug 2022 16:29:18 +0000
+Message-ID: <188195.patch.87b3bdcbdb4b@nixpkgs.nixlore.dev>
 In-Reply-To: <188195@nixpkgs.nixlore.dev>
 References: <188195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/2c8115cdc2221be3e95a53e1802345d741ae1901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188195/commits/87b3bdcbdb4b6b069fb4b1d2210a21d1c2835cf9
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pitivi/-/compare/2021.05.0...2022.06.0
+https://gitlab.gnome.org/GNOME/geocode-glib/-/compare/3.26.2...3.26.3
 
-- Add librosa for beat detection
-- Also remove some dependencies that have long been unneeded.
+- Add support for linking against libsoup 3 (incompatible ABI).
+- Format the expression.
+- Register installed tests (currently broken).
 
-(cherry picked from commit e13726c80ea86cb356293cd7d2d2ab44995ee4f9)
+(cherry picked from commit fb2877c36f3e2a6de74dce7310160d9673a4a48f)
 ---
- pkgs/applications/video/pitivi/default.nix | 23 +++++-----------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+ nixos/tests/installed-tests/default.nix       |  1 +
+ .../libraries/geocode-glib/default.nix        | 52 +++++++++++++++----
+ .../geocode-glib/installed-tests-path.patch   | 16 +++++-
+ 3 files changed, 57 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
-index 1b97fa9b7c66..5406b7dfa8a8 100644
---- a/pkgs/applications/video/pitivi/default.nix
-+++ b/pkgs/applications/video/pitivi/default.nix
-@@ -1,19 +1,16 @@
- { lib
- , fetchurl
--, fetchpatch
- , pkg-config
- , gettext
- , itstool
- , python3
- , wrapGAppsHook
--, python3Packages
- , gst_all_1
- , gtk3
- , gobject-introspection
- , libpeas
- , librsvg
- , gnome
--, gnome-desktop
- , libnotify
- , gsound
- , meson
-@@ -21,15 +18,15 @@
- , gsettings-desktop-schemas
- }:
+diff --git a/nixos/tests/installed-tests/default.nix b/nixos/tests/installed-tests/default.nix
+index c6fb37cfe584..b81384aa8c0b 100644
+--- a/nixos/tests/installed-tests/default.nix
++++ b/nixos/tests/installed-tests/default.nix
+@@ -92,6 +92,7 @@ in
+   fwupd = callInstalledTest ./fwupd.nix {};
+   gcab = callInstalledTest ./gcab.nix {};
+   gdk-pixbuf = callInstalledTest ./gdk-pixbuf.nix {};
++  geocode-glib = callInstalledTest ./geocode-glib.nix {};
+   gjs = callInstalledTest ./gjs.nix {};
+   glib-networking = callInstalledTest ./glib-networking.nix {};
+   gnome-photos = callInstalledTest ./gnome-photos.nix {};
+diff --git a/pkgs/development/libraries/geocode-glib/default.nix b/pkgs/development/libraries/geocode-glib/default.nix
+index 458e0d59a0d5..090dbcc70169 100644
+--- a/pkgs/development/libraries/geocode-glib/default.nix
++++ b/pkgs/development/libraries/geocode-glib/default.nix
+@@ -1,31 +1,63 @@
+-{ fetchurl, lib, stdenv, meson, ninja, pkg-config, gettext, gtk-doc, docbook_xsl, gobject-introspection, gnome, libsoup, json-glib, glib }:
++{ fetchurl
++, lib
++, stdenv
++, meson
++, ninja
++, pkg-config
++, gettext
++, gtk-doc
++, docbook-xsl-nons
++, gobject-introspection
++, gnome
++, libsoup
++, json-glib
++, glib
++, nixosTests
++}:
  
--python3Packages.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "pitivi";
--  version = "2021.05";
-+  version = "2022.06";
+ stdenv.mkDerivation rec {
+   pname = "geocode-glib";
+-  version = "3.26.2";
++  version = "3.26.3";
  
-   format = "other";
+   outputs = [ "out" "dev" "devdoc" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/pitivi/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "z1aTxGxCqw2hSi5Zv89LyIBgS0HpzTqo0uvcYIJ7dcc=";
-+    sha256 = "Uz0448bSEcK9DpXiuWsPCDO98NXUd6zgffYRWDUGyDg=";
+-    url = "mirror://gnome/sources/geocode-glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1l8g0f13xgkrk335afr9w8k46mziwb2jnyhl07jccl5yl37q9zh1";
++    url = "mirror://gnome/sources/geocode-glib/${lib.versions.majorMinor version}/geocode-glib-${version}.tar.xz";
++    sha256 = "Hf6ug7kOzMobbPfc98XjsxeCjPC1YgXERx7w+RGZl2Y=";
    };
  
-   patches = [
-@@ -37,13 +34,6 @@ python3Packages.buildPythonApplication rec {
-     # and saves them to the generated binary. This would make the build-time
-     # dependencies part of the closure so we remove it.
-     ./prevent-closure-contamination.patch
+-  nativeBuildInputs = [ meson ninja pkg-config gettext gtk-doc docbook_xsl gobject-introspection ];
+-  buildInputs = [ glib libsoup json-glib ];
 -
--    # Fix build with meson 0.61
--    # https://gitlab.gnome.org/GNOME/pitivi/-/merge_requests/414
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/pitivi/-/commit/ddf2369d1fc6fddd63f676cc905a8b8e96291a4c.patch";
--      sha256 = "MC4naGnqhrYlFBFHZaSzbOzrqaNK5/Xv5jBmCu0fLQE=";
--    })
+   patches = [
+     ./installed-tests-path.patch
    ];
  
-   nativeBuildInputs = [
-@@ -61,9 +51,7 @@ python3Packages.buildPythonApplication rec {
-     gtk3
-     libpeas
-     librsvg
--    gnome-desktop
-     gsound
--    gnome.adwaita-icon-theme
-     gsettings-desktop-schemas
-     libnotify
-   ] ++ (with gst_all_1; [
-@@ -77,14 +65,13 @@ python3Packages.buildPythonApplication rec {
-     gst-devtools
-   ]);
+-  postPatch = ''
+-    substituteInPlace geocode-glib/tests/meson.build --subst-var-by "installedTests" "$installedTests"
+-  '';
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gettext
++    gtk-doc
++    docbook-xsl-nons
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    libsoup
++    json-glib
++  ];
++
++  mesonFlags = [
++    "-Dsoup2=${lib.boolToString (lib.versionOlder libsoup.version "2.99")}"
++    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
++  ];
  
--  pythonPath = with python3Packages; [
-+  pythonPath = with python3.pkgs; [
-     pygobject3
-     gst-python
--    pyxdg
-     numpy
-     pycairo
-     matplotlib
--    dbus-python
-+    librosa
-   ];
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
+     };
++    tests = {
++      installed-tests = nixosTests.installed-tests.geocode-glib;
++    };
+   };
  
-   postPatch = ''
+   meta = with lib; {
+diff --git a/pkgs/development/libraries/geocode-glib/installed-tests-path.patch b/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
+index 499c68008088..c68b7a3a75c3 100644
+--- a/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
++++ b/pkgs/development/libraries/geocode-glib/installed-tests-path.patch
+@@ -1,8 +1,20 @@
+ --- a/geocode-glib/tests/meson.build
+ +++ b/geocode-glib/tests/meson.build
+ @@ -1,4 +1,4 @@
+--install_dir = get_option('libexecdir') + '/installed-tests/geocode-glib'
+-+install_dir = '@installedTests@/libexec/installed-tests/geocode-glib'
++-install_dir = get_option('prefix') / get_option('datadir') / 'installed-tests' / library_name
+++install_dir = get_option('installed_test_prefix') / 'share' / 'installed-tests' / library_name
+  
+  e = executable('geo-uri',
+                 'geo-uri.c',
++--- a/meson_options.txt
+++++ b/meson_options.txt
++@@ -1,6 +1,9 @@
++ option('enable-installed-tests',
++        type: 'boolean', value: true,
++        description: 'Build & install test programs')
+++option('installed_test_prefix',
+++       type: 'string', value: '',
+++       description: 'Prefix for installed tests')
++ option('enable-introspection',
++         type: 'boolean', value: true,
++         description: 'Whether to enable the introspection generation')
