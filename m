@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python310Packages.preshed: 3.0.6 -> 3.0.7
-Date: Wed, 24 Aug 2022 20:30:27 +0000
-Message-ID: <188219.patch.db99daa790fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] wcslib: 7.9 -> 7.11
+Date: Wed, 24 Aug 2022 20:30:28 +0000
+Message-ID: <188219.patch.8ccab1a56d30@nixpkgs.nixlore.dev>
 In-Reply-To: <188219@nixpkgs.nixlore.dev>
 References: <188219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/db99daa790fd6299db0d055d4558f0d390dd88fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188219/commits/8ccab1a56d305a5c3bbc90654f51622d4409de2a
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/preshed/default.nix | 4 ++--
+ .../libraries/science/astronomy/wcslib/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/preshed/default.nix b/pkgs/development/python-modules/preshed/default.nix
-index e0188ff1a676..f56e0b7a4ff1 100644
---- a/pkgs/development/python-modules/preshed/default.nix
-+++ b/pkgs/development/python-modules/preshed/default.nix
-@@ -9,11 +9,11 @@
- }:
- buildPythonPackage rec {
-   pname = "preshed";
--  version = "3.0.6";
-+  version = "3.0.7";
+diff --git a/pkgs/development/libraries/science/astronomy/wcslib/default.nix b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
+index 2b2cade6fbba..32b3d5b5624a 100644
+--- a/pkgs/development/libraries/science/astronomy/wcslib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
+@@ -2,11 +2,11 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fb3b7588a3a0f2f2f1bf3fe403361b2b031212b73a37025aea1df7215af3772a";
-+    sha256 = "sha256-Oc0qCrGtsRRSxheDHqDM6n0XEvKBLRdEc4c1mHUTETo=";
+ stdenv.mkDerivation rec {
+   pname = "wcslib";
+-  version = "7.9";
++  version = "7.11";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.atnf.csiro.au/pub/software/wcslib/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-vv+MHw6GAAeIE8Ay0a/NnLMFwx9WdWdDSCQjPVgqulg=";
++    sha256 = "sha256-Rr77/fUM1JU4lmdqfVcAlNx2YeKulnewkuf7E87j2l8=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ flex ];
