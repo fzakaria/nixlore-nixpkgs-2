@@ -1,43 +1,31 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux_5_4: no REFCOUNT_FULL
-Date: Wed, 24 Aug 2022 19:33:04 +0000
-Message-ID: <188216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux_5_4: no REFCOUNT_FULL
+Date: Wed, 24 Aug 2022 19:33:05 +0000
+Message-ID: <188216.patch.99c5d7edbf49@nixpkgs.nixlore.dev>
+In-Reply-To: <188216@nixpkgs.nixlore.dev>
+References: <188216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188216/commits/99c5d7edbf4976a2045296399f9b069af09a2a18
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes ``error: unused option: REFCOUNT_FULL`` when building `linux_5_4_hardened`.
-
-###### Things done
-
-I'll remove from draft once it builds
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188216
-base-commit: 7a474313c1a28f10dc803815955429085830ef1f
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index 3e3cd149c4d9..c8cae32187b0 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -45,7 +45,7 @@ assert (versionAtLeast version "4.9");
+   DEBUG_SG              = yes;
+   SCHED_STACK_END_CHECK = yes;
+ 
+-  REFCOUNT_FULL = whenBetween "4.13" "5.5" yes;
++  REFCOUNT_FULL = whenBetween "4.13" "5.4" yes;
+ 
+   # Randomize page allocator when page_alloc.shuffle=1
+   SHUFFLE_PAGE_ALLOCATOR = whenAtLeast "5.2" yes;
