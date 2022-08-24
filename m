@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] python310Packages.google-*: mass update
-Date: Wed, 24 Aug 2022 18:39:11 +0000
-Message-ID: <187800.c1226094613@nixpkgs.nixlore.dev>
-In-Reply-To: <187800@nixpkgs.nixlore.dev>
-References: <187800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sanoid: fix aliased options
+Date: Wed, 24 Aug 2022 18:40:41 +0000
+Message-ID: <187905.merged.1661366441@nixpkgs.nixlore.dev>
+In-Reply-To: <187905@nixpkgs.nixlore.dev>
+References: <187905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187800#issuecomment-1226094613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187905
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela Do you have time to check for regressions in the AI/ML packages that where not there before?
+Merged into master as 658f66299c40022bf982186728f4d9b39073f368.
