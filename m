@@ -1,23 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: Build emacs packages on Hydra
-Date: Wed, 24 Aug 2022 12:47:24 +0000
-Message-ID: <188110.c1225676506@nixpkgs.nixlore.dev>
-In-Reply-To: <188110@nixpkgs.nixlore.dev>
-References: <188110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-progs: 5.18.1 -> 5.19
+Date: Wed, 24 Aug 2022 12:55:04 +0000
+Message-ID: <188169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188110#issuecomment-1225676506
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188169
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > These types of comments are not helpful at all and only serve to add noise.
-> 
-> I'm sorry I'm running automated builds on PRs on my rig but the portion of PRs where this appears to be annoying is higher than I thought so I'll quit doing it for now.
+###### Description of changes
+Changelog: https://github.com/kdave/btrfs-progs/blob/master/CHANGES
 
-It's OK, I understand you're just trying to help out :)
+###### Things done
 
-In this particular case we've been running builds for _years_ over at https://hydra.nix-community.org/project/emacs-overlay so we're well aware of roughly what's broken and why.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This PR is mostly a policy change and less about figuring out which Emacs packages are broken.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188169
+base-commit: f7124f257e586ee12106c61cc6d3bc6a220948b9
