@@ -1,43 +1,23 @@
-From: "Leon Schoorl" <leon@qbaylogic.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quartus-prime: fix wrappers: avoid splitting args with spaces
-Date: Wed, 24 Aug 2022 12:46:48 +0000
-Message-ID: <188168.patch.e22fc5e403bb@nixpkgs.nixlore.dev>
-In-Reply-To: <188168@nixpkgs.nixlore.dev>
-References: <188168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: Build emacs packages on Hydra
+Date: Wed, 24 Aug 2022 12:47:24 +0000
+Message-ID: <188110.c1225676506@nixpkgs.nixlore.dev>
+In-Reply-To: <188110@nixpkgs.nixlore.dev>
+References: <188110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188168/commits/e22fc5e403bb3759c84c052118641200db5df282
-X-GitHub-Login: leonschoorl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188110#issuecomment-1225676506
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated wrappers where splitting arguments containing spaces.
+> > These types of comments are not helpful at all and only serve to add noise.
+> 
+> I'm sorry I'm running automated builds on PRs on my rig but the portion of PRs where this appears to be annoying is higher than I thought so I'll quit doing it for now.
 
-Because they were using $@ without surrounding quotes.
-see also: https://www.shellcheck.net/wiki/SC2068
----
- pkgs/applications/editors/quartus-prime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's OK, I understand you're just trying to help out :)
 
-diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index 5a790e78090d..0de6a256a7e1 100644
---- a/pkgs/applications/editors/quartus-prime/default.nix
-+++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -71,7 +71,7 @@ in buildFHSUserEnv rec {
-     EXECUTABLES="${lib.concatStringsSep " " (quartusExecutables ++ qsysExecutables ++ modelsimExecutables)}"
-     for executable in $EXECUTABLES; do
-         echo "#!${stdenv.shell}" >> $out/$executable
--        echo "$WRAPPER ${unwrapped}/$executable \$@" >> $out/$executable
-+        echo "$WRAPPER ${unwrapped}/$executable \"\$@\"" >> $out/$executable
-     done
- 
-     cd $out
-@@ -81,6 +81,6 @@ in buildFHSUserEnv rec {
-   '';
- 
-   runScript = writeScript "${name}-wrapper" ''
--    exec $@
-+    exec "$@"
-   '';
- }
+In this particular case we've been running builds for _years_ over at https://hydra.nix-community.org/project/emacs-overlay so we're well aware of roughly what's broken and why.
+
+This PR is mostly a policy change and less about figuring out which Emacs packages are broken.
