@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackneyed: init at 0.8.2
-Date: Wed, 24 Aug 2022 19:14:43 +0000
-Message-ID: <179664.merged.1661368483@nixpkgs.nixlore.dev>
-In-Reply-To: <179664@nixpkgs.nixlore.dev>
-References: <179664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb{,-client}: fix cross compilation and build on riscv
+Date: Wed, 24 Aug 2022 20:51:49 +0000
+Message-ID: <179790.c1226316945@nixpkgs.nixlore.dev>
+In-Reply-To: <179790@nixpkgs.nixlore.dev>
+References: <179790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179790#issuecomment-1226316945
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8461bf68b5c109d065a51b5e73b2dcb0eeb36965.
+tested cross aarch64 and native x86_64
