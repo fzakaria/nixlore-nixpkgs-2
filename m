@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libamplsolver: add darwin support
-Date: Wed, 24 Aug 2022 19:13:48 +0000
-Message-ID: <186878.merged.1661368428@nixpkgs.nixlore.dev>
-In-Reply-To: <186878@nixpkgs.nixlore.dev>
-References: <186878@nixpkgs.nixlore.dev>
+Subject: Re: cargo-generate broken on darwin
+Date: Wed, 24 Aug 2022 20:21:11 +0000
+Message-ID: <186766.c1226253455@nixpkgs.nixlore.dev>
+In-Reply-To: <186766@nixpkgs.nixlore.dev>
+References: <186766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186766#issuecomment-1226253455
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71df9f98fc6981c2d269f48c1310c5656ba709ad.
+@nosewings will you be able to confirm that https://github.com/NixOS/nixpkgs/pull/188218 fixes this issue for you?
