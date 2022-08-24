@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dagger: 0.2.30 -> 0.2.31
-Date: Wed, 24 Aug 2022 09:57:32 +0000
-Message-ID: <188150.patch.b38d3eefbaab@nixpkgs.nixlore.dev>
-In-Reply-To: <188150@nixpkgs.nixlore.dev>
-References: <188150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] localstack: init at 1.0.4
+Date: Wed, 24 Aug 2022 09:57:34 +0000
+Message-ID: <188118.c1225497919@nixpkgs.nixlore.dev>
+In-Reply-To: <188118@nixpkgs.nixlore.dev>
+References: <188118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188150/commits/b38d3eefbaabf59c8ba79a493f6133553b0dd226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188118#issuecomment-1225497919
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/dagger/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 188118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/continuous-integration/dagger/default.nix b/pkgs/development/tools/continuous-integration/dagger/default.nix
-index ea103f9fc28d..427f116f7558 100644
---- a/pkgs/development/tools/continuous-integration/dagger/default.nix
-+++ b/pkgs/development/tools/continuous-integration/dagger/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dagger";
--  version = "0.2.30";
-+  version = "0.2.31";
- 
-   src = fetchFromGitHub {
-     owner = "dagger";
-     repo = "dagger";
-     rev = "v${version}";
--    sha256 = "sha256-D/BamTjhAopoiQoEa9rqk25sGU7ZTTkze/tIKICTx5o=";
-+    sha256 = "sha256-G4SittUyh0vqpDWi9vRxTB2Be+gwluYaLCSHDoV8uMg=";
-   };
- 
--  vendorSha256 = "sha256-IOLZ15Mr+IGWIE4nvMOyjbtYBYOhDMXFYFbOp8beD5w=";
-+  vendorSha256 = "sha256-kQ40tydh3CpXupqDE5DRpnj4Xb36jpHAeTRvZf5ZNus=";
- 
-   subPackages = [
-     "cmd/dagger"
+  8 packages built:
+
+- localstack (python310Packages.localstack)
+- python310Packages.localstack-client
+- python310Packages.localstack-ext
+- python310Packages.plux
+- python39Packages.localstack
+- python39Packages.localstack-client
+- python39Packages.localstack-ext
+- python39Packages.plux
