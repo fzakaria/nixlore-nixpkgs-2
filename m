@@ -1,15 +1,759 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Wed, 24 Aug 2022 13:09:26 +0000
-Message-ID: <186917.c1225704627@nixpkgs.nixlore.dev>
-In-Reply-To: <186917@nixpkgs.nixlore.dev>
-References: <186917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't set phases
+Date: Wed, 24 Aug 2022 14:25:19 +0000
+Message-ID: <186899.c1225799652@nixpkgs.nixlore.dev>
+In-Reply-To: <186899@nixpkgs.nixlore.dev>
+References: <186899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#issuecomment-1225704627
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186899#issuecomment-1225799652
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cleeyv The high memory usage is definitely something that should be noted, maybe in the description of the `model` option. As an alternative for people with less memory, we could also additionally package the small models for languages for which Vosk provides high-quality (but large in size and memory consumption) models. I currently only packaged the large models for those languages. The NixOS integration test currently uses a small model for (among others) that reason, because I could not get it to work with less than 8 GiB of memory, which is more than any other currently existing test in nixpkgs uses.
+Result of `nixpkgs-review pr 186899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  147 packages marked as broken and skipped:
+
+- apache-airflow
+- kexi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.angelfish
+- libsForQt512.bismuth
+- libsForQt512.calendarsupport
+- libsForQt512.eventviews
+- libsForQt512.falkon
+- libsForQt512.incidenceeditor
+- libsForQt512.kaccounts-providers
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kalendar
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kdev-php
+- libsForQt512.kdev-python
+- libsForQt512.kdevelop
+- libsForQt512.kdevelop-unwrapped
+- libsForQt512.kgpg
+- libsForQt512.khotkeys
+- libsForQt512.kinfocenter
+- libsForQt512.kio-gdrive
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.kmenuedit
+- libsForQt512.knotes
+- libsForQt512.konqueror
+- libsForQt512.kontact
+- libsForQt512.korganizer
+- libsForQt512.kreport
+- libsForQt512.krohnkite
+- libsForQt512.ksystemstats
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.libgravatar
+- libsForQt512.libkdepim
+- libsForQt512.libkgapi
+- libsForQt512.libksieve
+- libsForQt512.libksysguard
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.marble
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.parachute
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-mobile
+- libsForQt512.plasma-systemmonitor
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt512.zanshin
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-calendar-tools
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.angelfish
+- libsForQt514.bismuth
+- libsForQt514.calendarsupport
+- libsForQt514.eventviews
+- libsForQt514.falkon
+- libsForQt514.incidenceeditor
+- libsForQt514.kaccounts-providers
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kalendar
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kdev-php
+- libsForQt514.kdev-python
+- libsForQt514.kdevelop
+- libsForQt514.kdevelop-unwrapped
+- libsForQt514.kgpg
+- libsForQt514.khotkeys
+- libsForQt514.kinfocenter
+- libsForQt514.kio-gdrive
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.kmenuedit
+- libsForQt514.knotes
+- libsForQt514.konqueror
+- libsForQt514.kontact
+- libsForQt514.korganizer
+- libsForQt514.kreport
+- libsForQt514.krohnkite
+- libsForQt514.ksystemstats
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.libgravatar
+- libsForQt514.libkdepim
+- libsForQt514.libkgapi
+- libsForQt514.libksieve
+- libsForQt514.libksysguard
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.marble
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.parachute
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-mobile
+- libsForQt514.plasma-systemmonitor
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- libsForQt514.zanshin
+- linuxKernel.packages.hardkernel_4_14.evdi
+- linuxKernel.packages.linux_4_14.evdi
+- linuxKernel.packages.linux_4_14_hardened.evdi
+- linuxKernel.packages.linux_4_9.evdi
+- linuxKernel.packages.linux_testing_bcachefs.evdi
+- linuxPackages_4_14_hardened.evdi
+- linuxPackages_hardkernel_latest.evdi
+- linuxPackages_testing_bcachefs.evdi
+- python310Packages.apache-airflow
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python39Packages.apache-airflow
+- python39Packages.optuna
+- python39Packages.rl-coach
+- yuzu-ea
+
+  3 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+- tests.writers
+
+  83 packages failed to build:
+
+- adl
+- anime-downloader
+- binaryen
+- bs-platform
+- cjdns
+- csound-qt
+- cwltool
+- displaylink
+- emscripten
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustPhysicalModeling
+- faustStk
+- faustlive
+- grafana-image-renderer
+- hqplayer-desktop
+- ib-controller
+- ib-tws
+- insync-v3
+- kapitonov-plugins-pack
+- lbdb
+- qt514.full (libsForQt514.full)
+- qt514.qtwebengine (libsForQt514.qtwebengine)
+- qt514.qtwebview (libsForQt514.qtwebview)
+- linuxPackages_5_4_hardened.evdi (linuxKernel.packages.linux_5_4_hardened.evdi)
+- liquibase
+- liquibase_redshift_extension
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- minizincide
+- mirakurun
+- moneyplex
+- mooSpace
+- oni2
+- open-music-kontrollers.mephisto
+- polaris
+- polaris-web
+- postgresql_jdbc
+- python-qt
+- python310Packages.arviz
+- python310Packages.dalle-mini
+- python310Packages.pymc
+- python310Packages.spacy
+- python310Packages.spacy-transformers
+- spyder (python310Packages.spyder)
+- python310Packages.textacy
+- python310Packages.timetagger
+- python310Packages.tumpa
+- python39Packages.arviz
+- python39Packages.dalle-mini
+- python39Packages.pymc
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.spyder
+- python39Packages.textacy
+- python39Packages.timetagger
+- python39Packages.tumpa
+- redshift_jdbc
+- rr-unstable
+- sonic-lineup
+- sqlite-jdbc
+- squirrel-sql
+- tambura
+- timetagger
+- tinygo
+- vessel
+- worldofgoo
+
+  499 packages built:
+
+- CuboCore.corepdf
+- PageEdit
+- acgtk
+- adoptopenjdk-icedtea-web
+- airfield
+- alt-ergo
+- amarok (amarok-kf5)
+- anders
+- anki
+- ankisyncd
+- beauty-line-icon-theme
+- beluga
+- bibtex2html
+- blackshades
+- brise
+- bukubrow
+- calamares
+- calamares-nixos
+- calibre
+- calligra
+- capnproto
+- capnproto-java
+- cargo-rr
+- cargo-wasi
+- certbot-full
+- chromium
+- cjdns-tools
+- clickhouse
+- clipbuzz
+- clipgrab
+- cloudflare-dyndns (python310Packages.cloudflare-dyndns)
+- coccinelle
+- colemak-dh
+- comby
+- compcert (coqPackages.compcert)
+- coq2html
+- coqPackages.VST
+- coqPackages.coq-elpi
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.mathcomp-analysis
+- coqPackages.serapi
+- coqPackages.trakt
+- cryptoverif
+- csslint
+- csvtool
+- cudaPackages.nsight_compute
+- cura
+- cutter
+- cvehound
+- cz-cli
+- darkplaces
+- dcw-gmt
+- dendrite
+- dgraph
+- dictu
+- diffoscope
+- digikam
+- discourse
+- discourseAllPlugins
+- docker-machine
+- dot-merlin-reader
+- duckscript
+- dune-release
+- dune_2
+- dune_3
+- eagle
+- easycrypt
+- ecs-agent
+- eff
+- elasticmq-server-bin
+- element-desktop
+- element-desktop-wayland
+- element-web
+- epgstation
+- fast-cli
+- fcitx-engines.libpinyin
+- fcitx-engines.rime
+- fcitx5-chinese-addons
+- fcitx5-rime
+- firefox-esr-102-unwrapped (firefoxPackages.firefox-esr-102)
+- firefox-esr-unwrapped (firefox-esr-91-unwrapped ,firefoxPackages.firefox-esr-91)
+- xulrunner (firefox-unwrapped)
+- fixup_yarn_lock
+- flitter
+- flow
+- flyway
+- foxdot (python310Packages.foxdot)
+- framac
+- freecad
+- freedv
+- frescobaldi
+- fstar
+- fx_cast_bridge
+- ghostwriter
+- github-runner
+- gitlab
+- gitlab-ee
+- gitqlient
+- glitter
+- globalprotect-openconnect
+- glooctl
+- glsurf
+- gmt
+- golden-cheetah
+- google-chrome-beta
+- google-chrome-dev
+- google-drive-ocamlfuse
+- gotify-server
+- gpsbabel-gui
+- haste-server
+- haxe (haxe_4_2)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- hedgedoc
+- heroku
+- hevea
+- hydrus
+- hysteria
+- ibus-engines.rime
+- ic-keysmith
+- ikos
+- image-roll
+- imgbrd-grabber
+- instaloader
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-fixed
+- iprover
+- jackline
+- jasmin-compiler
+- jellyfin
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-web
+- jiten
+- kbibtex
+- kchmviewer
+- kdeltachat
+- kibana (kibana7)
+- kiwix
+- ladybird
+- laminar
+- lemmy-ui
+- libbap
+- libguestfs
+- librewolf-unwrapped
+- librime
+- libsForQt5.akonadi-calendar (libsForQt515.akonadi-calendar ,plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-contacts (libsForQt515.akonadi-contacts ,plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-import-wizard (libsForQt515.akonadi-import-wizard ,plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadiconsole (libsForQt515.akonadiconsole ,plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (libsForQt515.akregator ,plasma5Packages.akregator)
+- libsForQt5.angelfish (libsForQt515.angelfish ,plasma5Packages.angelfish)
+- libsForQt5.bismuth (libsForQt515.bismuth ,plasma5Packages.bismuth)
+- libsForQt5.calendarsupport (libsForQt515.calendarsupport ,plasma5Packages.calendarsupport)
+- libsForQt5.eventviews (libsForQt515.eventviews ,plasma5Packages.eventviews)
+- libsForQt5.falkon (libsForQt515.falkon ,plasma5Packages.falkon)
+- qt5Full (qt5.full)
+- libsForQt5.incidenceeditor (libsForQt515.incidenceeditor ,plasma5Packages.incidenceeditor)
+- libsForQt5.kaccounts-providers (libsForQt515.kaccounts-providers ,plasma5Packages.kaccounts-providers)
+- libsForQt5.kaddressbook (libsForQt515.kaddressbook ,plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (libsForQt515.kalarm ,plasma5Packages.kalarm)
+- libsForQt5.kalendar (libsForQt515.kalendar ,plasma5Packages.kalendar)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.kdepim-addons (libsForQt515.kdepim-addons ,plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (libsForQt515.kdepim-runtime ,plasma5Packages.kdepim-runtime)
+- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (libsForQt515.kdev-php ,plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (libsForQt515.kdev-python ,plasma5Packages.kdev-python)
+- libsForQt5.kdevelop (libsForQt515.kdevelop ,plasma5Packages.kdevelop)
+- libsForQt5.kdevelop-unwrapped (libsForQt515.kdevelop-unwrapped ,plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.kgpg (libsForQt515.kgpg ,plasma5Packages.kgpg)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
+- libsForQt5.kio-gdrive (libsForQt515.kio-gdrive ,plasma5Packages.kio-gdrive)
+- libsForQt5.kmail (libsForQt515.kmail ,plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (libsForQt515.kmail-account-wizard ,plasma5Packages.kmail-account-wizard)
+- libsForQt5.kmailtransport (libsForQt515.kmailtransport ,plasma5Packages.kmailtransport)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.knotes (libsForQt515.knotes ,plasma5Packages.knotes)
+- libsForQt5.konqueror (libsForQt515.konqueror ,plasma5Packages.konqueror)
+- libsForQt5.kontact (libsForQt515.kontact ,plasma5Packages.kontact)
+- libsForQt5.korganizer (libsForQt515.korganizer ,plasma5Packages.korganizer)
+- libsForQt5.kreport (libsForQt515.kreport ,plasma5Packages.kreport)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.ksystemstats (libsForQt515.ksystemstats ,plasma5Packages.ksystemstats)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.libgravatar (libsForQt515.libgravatar ,plasma5Packages.libgravatar)
+- libsForQt5.libkdepim (libsForQt515.libkdepim ,plasma5Packages.libkdepim)
+- libsForQt5.libkgapi (libsForQt515.libkgapi ,plasma5Packages.libkgapi)
+- libsForQt5.libksieve (libsForQt515.libksieve ,plasma5Packages.libksieve)
+- libsForQt5.libksysguard (libsForQt515.libksysguard ,plasma5Packages.libksysguard)
+- libsForQt5.mailcommon (libsForQt515.mailcommon ,plasma5Packages.mailcommon)
+- libsForQt5.mailimporter (libsForQt515.mailimporter ,plasma5Packages.mailimporter)
+- libsForQt5.marble (libsForQt515.marble ,plasma5Packages.marble)
+- libsForQt5.mbox-importer (libsForQt515.mbox-importer ,plasma5Packages.mbox-importer)
+- libsForQt5.messagelib (libsForQt515.messagelib ,plasma5Packages.messagelib)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.pim-data-exporter (libsForQt515.pim-data-exporter ,plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (libsForQt515.pim-sieve-editor ,plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (libsForQt515.pimcommon ,plasma5Packages.pimcommon)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-mobile (libsForQt515.plasma-mobile ,plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-systemmonitor (libsForQt515.plasma-systemmonitor ,plasma5Packages.plasma-systemmonitor)
+- libsForQt5.plasma-vault (libsForQt515.plasma-vault ,plasma5Packages.plasma-vault)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
+- qt5.qtwebengine (libsForQt5.qtwebengine ,qt515.qtwebengine)
+- qt5.qtwebview (libsForQt5.qtwebview ,qt515.qtwebview)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- libsForQt5.zanshin (libsForQt515.zanshin ,plasma5Packages.zanshin)
+- qt512.full (libsForQt512.full)
+- qt512.qtwebengine (libsForQt512.qtwebengine)
+- qt512.qtwebview (libsForQt512.qtwebview)
+- lightly-qt
+- ligo
+- linux-firmware
+- linuxKernel.packages.linux_4_19.evdi
+- linuxPackages_4_19_hardened.evdi (linuxKernel.packages.linux_4_19_hardened.evdi)
+- linuxKernel.packages.linux_5_10.evdi
+- linuxPackages_5_10_hardened.evdi (linuxKernel.packages.linux_5_10_hardened.evdi)
+- linuxPackages.evdi (linuxKernel.packages.linux_5_15.evdi)
+- linuxPackages_hardened.evdi (linuxPackages_5_15_hardened.evdi)
+- linuxKernel.packages.linux_5_18.evdi
+- linuxPackages_5_18_hardened.evdi (linuxKernel.packages.linux_5_18_hardened.evdi)
+- linuxPackages_latest.evdi (linuxKernel.packages.linux_5_19.evdi)
+- linuxKernel.packages.linux_5_4.evdi
+- linuxPackages_latest-libre.evdi (linuxKernel.packages.linux_latest_libre.evdi)
+- linuxPackages-libre.evdi (linuxKernel.packages.linux_libre.evdi)
+- linuxPackages_lqx.evdi (linuxKernel.packages.linux_lqx.evdi)
+- linuxPackages_xanmod.evdi (linuxKernel.packages.linux_xanmod.evdi)
+- linuxPackages_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_latest.evdi)
+- linuxPackages_xanmod_tt.evdi (linuxKernel.packages.linux_xanmod_tt.evdi)
+- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
+- liquidsoap
+- listmonk
+- luminanceHDR
+- malt
+- mar1d
+- mastodon
+- material-kwin-decoration
+- matrix-alertmanager
+- matrix-appservice-discord
+- matrix-appservice-irc
+- matrix-appservice-slack
+- mbqn
+- mellowplayer
+- mendeley
+- mepo
+- mepo-x11
+- merkaartor
+- meshcentral
+- microcodeAmd
+- micropad
+- mindforger
+- mjolnir
+- mkchromecast
+- mnemosyne
+- mu
+- musescore
+- n8n
+- napari (python310Packages.napari)
+- navidrome
+- ncdu
+- netbox
+- newman
+- nextcloud-client
+- nix-generate-from-cpan
+- nmapsi4
+- nodejs
+- nodejs-16_x
+- nodejs-slim
+- nodejs-slim-16_x
+- obelisk
+- obuild
+- ocaml
+- ocaml-crunch
+- ocaml-top
+- ocamlformat (ocamlformat_0_24_0)
+- ocamlformat_0_19_0
+- ocamlformat_0_20_0
+- ocamlformat_0_20_1
+- ocamlformat_0_21_0
+- ocamlformat_0_22_4
+- ocamlformat_0_23_0
+- ocsigen-i18n
+- octoprint
+- omake
+- onionshare-gui
+- opa
+- opaline
+- opam
+- opam-installer
+- opam2json
+- open-stage-control
+- openai (python310Packages.openai)
+- openmoji-black
+- openmoji-color
+- ott
+- p2pool
+- p4v
+- patdiff
+- patray
+- pax-utils
+- pdfsandwich
+- pdns
+- peertube
+- pentobi
+- pgadmin4
+- plausible
+- plex-media-player
+- polychromatic
+- powerdns-admin
+- pre-commit
+- prefetch-yarn-deps
+- proverif
+- psi
+- puppeteer-cli
+- python310Packages.aggdraw
+- python310Packages.bap
+- python310Packages.bokeh
+- python310Packages.certbot-dns-cloudflare
+- python310Packages.cloudflare
+- python310Packages.datashader
+- python310Packages.devito
+- python310Packages.gehomesdk
+- python310Packages.guestfs
+- python310Packages.holoviews
+- python310Packages.hvplot
+- python310Packages.livelossplot
+- python310Packages.magicgui
+- python310Packages.napari-npe2
+- python310Packages.nbsmoke
+- python310Packages.panel
+- python310Packages.pscript
+- python310Packages.psd-tools
+- python310Packages.pycapnp
+- python310Packages.pygmt
+- python310Packages.pyqtwebengine
+- python310Packages.pyside2
+- python310Packages.pyside2-tools
+- python310Packages.pywebview
+- sequoia (python310Packages.sequoia)
+- python310Packages.spacy-loggers
+- python310Packages.torpy
+- python310Packages.wandb
+- python39Packages.aggdraw
+- python39Packages.bap
+- python39Packages.bokeh
+- python39Packages.certbot-dns-cloudflare
+- python39Packages.cloudflare
+- python39Packages.cloudflare-dyndns
+- python39Packages.datashader
+- python39Packages.devito
+- python39Packages.foxdot
+- python39Packages.gehomesdk
+- python39Packages.guestfs
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.livelossplot
+- python39Packages.magicgui
+- python39Packages.napari
+- python39Packages.napari-npe2
+- python39Packages.nbsmoke
+- python39Packages.openai
+- python39Packages.panel
+- python39Packages.pscript
+- python39Packages.psd-tools
+- python39Packages.pycapnp
+- python39Packages.pygmt
+- python39Packages.pyqtwebengine
+- python39Packages.pyside2
+- python39Packages.pyside2-tools
+- python39Packages.pywebview
+- python39Packages.sequoia
+- python39Packages.spacy-loggers
+- python39Packages.torpy
+- python39Packages.wandb
+- qmapshack
+- qolibri
+- qownnotes
+- qsyncthingtray
+- qt6.qtwebengine (qt6Packages.qtwebengine)
+- qt6.qtwebview (qt6Packages.qtwebview)
+- qutebrowser
+- ratman
+- reason
+- replay-node-cli
+- reveal-md
+- rime-data
+- river
+- rivercarro
+- rr
+- rssguard
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- rustypaste
+- satysfi
+- sawjap
+- schildichat-desktop
+- schildichat-desktop-wayland
+- schildichat-web
+- seafile-client
+- semantik
+- sgx-psw
+- sgx-sdk
+- sgx-ssl
+- sharedown
+- sigil
+- skrooge
+- sl1-to-photon
+- slimerjs
+- sonic-pi
+- sonic-visualiser
+- soupault
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- spacegun
+- stog
+- streamdeck-ui
+- stremio
+- supercollider
+- supercollider-with-plugins
+- supercollider-with-sc3-plugins
+- supercolliderPlugins.sc3-plugins
+- supercollider_scel
+- synapse-admin
+- syncplay
+- syncthingtray
+- tageditor
+- teamspeak_client
+- teamviewer
+- tellico
+- terragrunt
+- texmaker
+- thunderbird-91-unwrapped (thunderbirdPackages.thunderbird-91)
+- thunderbird-unwrapped (thunderbirdPackages.thunderbird ,thunderbirdPackages.thunderbird-102)
+- trojita
+- tuptime
+- uivonim
+- ungoogled-chromium
+- unison
+- unityhub
+- usync
+- vagrant
+- vassal
+- vieb
+- vimPlugins.cmp-npm
+- vimPlugins.markdown-preview-nvim
+- virt-top
+- virtscreen
+- vivisect
+- vnote
+- vscode-extensions.chenglou92.rescript-vscode
+- vscode-extensions.vadimcn.vscode-lldb
+- wacomtablet
+- wails
+- wasm
+- wayland-proxy-virtwl
+- webmacs
+- why3
+- woodpecker-server
+- x11vnc
+- yacas-gui
+- yarn
+- yarn2nix
+- yuzu-mainline
+- zammad
+- zeal
+- zig
+- zls
+- zombietrackergps
