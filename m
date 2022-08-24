@@ -1,98 +1,123 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.localstack-ext: init at 1.0.4
-Date: Wed, 24 Aug 2022 05:06:03 +0000
-Message-ID: <188118.patch.c9c440fac549@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] localstack: init at 1.0.4
+Date: Wed, 24 Aug 2022 05:06:04 +0000
+Message-ID: <188118.patch.a6a9209e0616@nixpkgs.nixlore.dev>
 In-Reply-To: <188118@nixpkgs.nixlore.dev>
 References: <188118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188118/commits/c9c440fac5495f3e7e66c5fe18e5b24e1863c02a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188118/commits/a6a9209e0616b8ea846feea9bafbcd3cdb2e8a7f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+closes #50445
 ---
- .../python-modules/localstack-ext/default.nix | 59 +++++++++++++++++++
+ .../python-modules/localstack/default.nix     | 69 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/localstack-ext/default.nix
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/localstack/default.nix
 
-diff --git a/pkgs/development/python-modules/localstack-ext/default.nix b/pkgs/development/python-modules/localstack-ext/default.nix
+diff --git a/pkgs/development/python-modules/localstack/default.nix b/pkgs/development/python-modules/localstack/default.nix
 new file mode 100644
-index 000000000000..6ccef341fadf
+index 000000000000..e72f12ef3bb2
 --- /dev/null
-+++ b/pkgs/development/python-modules/localstack-ext/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/localstack/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, dill
-+, dnslib
-+, dnspython
++, fetchFromGitHub
++, apispec
++, boto3
++, cachetools
++, click
++, localstack-client
++, localstack-ext
 +, plux
-+, pyaes
-+, python-jose
++, psutil
++, python-dotenv
++, pyyaml
 +, requests
-+, tabulate
++, rich
++, semver
++, tailer
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "localstack-ext";
++  pname = "localstack";
 +  version = "1.0.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-YNj4V/mv8gn+TEPBejgyMIuSXYmIXNjk5xruyVbf1qA=";
++  src = fetchFromGitHub {
++    owner = "localstack";
++    repo = "localstack";
++    rev = "v${version}";
++    sha256 = "sha256-JDF3wM5AVhfkAFlxmy1f3aMxs4J5LWd0JOY8MzRAzT4=";
 +  };
 +
 +  postPatch = ''
-+    # Avoid circular dependency
-+    sed -i '/localstack>=/d' setup.cfg
-+
-+    # Pip is unable to resolve attr logic, so it will emit version as 0.0.0
 +    substituteInPlace setup.cfg \
-+      --replace "version = attr: localstack_ext.__version__" "version = ${version}"
-+    cat setup.cfg
-+
-+    substituteInPlace setup.cfg \
-+      --replace "dill==0.3.2" "dill~=0.3.0" \
-+      --replace "requests>=2.20.0,<2.26" "requests~=2.20"
++      --replace "requests>=2.20.0,<2.26" "requests~=2.20" \
++      --replace "cachetools~=5.0.0" "cachetools~=5.0"
 +  '';
 +
 +  propagatedBuildInputs = [
-+    dill
-+    dnslib
-+    dnspython
++    apispec
++    boto3
++    cachetools
++    click
++    localstack-client
++    localstack-ext
 +    plux
-+    pyaes
-+    python-jose
++    psutil
++    python-dotenv
++    pyyaml
 +    requests
-+    tabulate
++    rich
++    semver
++    tailer
 +  ];
 +
-+  pythonImportsCheck = [ "localstack_ext" ];
++  pythonImportsCheck = [ "localstack" ];
 +
-+  # No tests in repo
-+  doCheck = false;
++  # Test suite requires boto, which has been removed from nixpkgs
++  # Just do minimal test, buildPythonPackage maps checkPhase
++  # to installCheckPhase, so we can test that entrypoint point works.
++  checkPhase = ''
++    $out/bin/localstack --version
++  '';
 +
 +  meta = with lib; {
-+    description = "Extensions for LocalStack";
++    description = "A fully functional local Cloud stack";
 +    homepage = "https://github.com/localstack/localstack";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e9df668d10d..9d79fbc2614c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8540,6 +8540,8 @@ with pkgs;
+ 
+   lmp = callPackage ../tools/security/lmp { };
+ 
++  localstack = with python3Packages; toPythonApplication localstack;
++
+   localtime = callPackage ../tools/system/localtime { };
+ 
+   log4j-detect = callPackage ../tools/security/log4j-detect { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8734ce09c501..5faf88c02e2e 100644
+index 5faf88c02e2e..c58fbf4272d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5284,6 +5284,8 @@ in {
+@@ -5282,6 +5282,8 @@ in {
  
+   localimport = callPackage ../development/python-modules/localimport { };
+ 
++  localstack = callPackage ../development/python-modules/localstack { };
++
    localstack-client = callPackage ../development/python-modules/localstack-client { };
  
-+  localstack-ext = callPackage ../development/python-modules/localstack-ext { };
-+
-   localzone = callPackage ../development/python-modules/localzone { };
- 
-   locationsharinglib = callPackage ../development/python-modules/locationsharinglib { };
+   localstack-ext = callPackage ../development/python-modules/localstack-ext { };
