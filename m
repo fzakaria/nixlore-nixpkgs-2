@@ -1,23 +1,33 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
-Date: Wed, 24 Aug 2022 00:20:20 +0000
-Message-ID: <186894.r1082963026@nixpkgs.nixlore.dev>
-In-Reply-To: <186894@nixpkgs.nixlore.dev>
-References: <186894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stratis-cli: init at 3.2.0
+Date: Wed, 24 Aug 2022 06:12:14 +0000
+Message-ID: <186940.rc953386714@nixpkgs.nixlore.dev>
+In-Reply-To: <186940.rc952976424@nixpkgs.nixlore.dev>
+References: <186940@nixpkgs.nixlore.dev> <186940.rc952976424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#pullrequestreview-1082963026
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186940#discussion_r953386714
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hash = "sha256-nSzxT65WHBVct5pGHmIAHJXftd0tKZeK/argN+V9xcs=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    into-dbus-python
+> +    dbus-python
+> +  ];
+> +
 
-Thanks for packaging this. Other than the changes mentioned looks good.
+to add on this 
 
-Result of `nixpkgs-review pr 186894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Would you please use `pytestCheckHook` instead? This is a bit more nix friendly, and also ensures that tests are run as part of a build.
 
-  1 package built:
+More information can be found on the [pytestCheckHook](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pytestcheckhook) section of the manual.
 
-- doggo
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
