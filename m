@@ -1,26 +1,23 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 0.39.1 -> 0.40.0
-Date: Wed, 24 Aug 2022 21:56:35 +0000
-Message-ID: <188095.rc954333352@nixpkgs.nixlore.dev>
-In-Reply-To: <188095.rc954309777@nixpkgs.nixlore.dev>
-References: <188095@nixpkgs.nixlore.dev> <188095.rc954309777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Harden systemd serivce
+Date: Wed, 24 Aug 2022 21:57:25 +0000
+Message-ID: <188174.rc954333828@nixpkgs.nixlore.dev>
+In-Reply-To: <188174.patch.0c5fbf9c08bd@nixpkgs.nixlore.dev>
+References: <188174@nixpkgs.nixlore.dev> <188174.patch.0c5fbf9c08bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188095#discussion_r954333352
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188174#discussion_r954333828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-> @@ -31,6 +36,18 @@ rustPlatform.buildRustPackage rec {
->      "--skip=traps::parse_dwarf_info"
->    ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -160,7 +160,7 @@ Use `configure.packages` instead.
 >  
-> +  postInstall = ''
-> +    # move libs from out to dev
-> +    install -d -m 0755 $dev/lib
-> +    install -m 0755 $out/lib/* $dev/lib
-> +    rm -r $out/lib
+>  - Neo4j was updated from version 3 to version 4. See this [migration guide](https://neo4j.com/docs/upgrade-migration-guide/current/) on how to migrate your Neo4j instance.
+>  
+> -- Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
+> +- The `services.matrix-synapse` systemd unit has been hardened. Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
 
-I **think** it's fine now
+Ideally this should be two bullet points, because they are not related at all.
