@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.mcstatus: 9.3.0 -> 9.3.1
-Date: Wed, 24 Aug 2022 06:16:19 +0000
-Message-ID: <187980.r1083214797@nixpkgs.nixlore.dev>
-In-Reply-To: <187980@nixpkgs.nixlore.dev>
-References: <187980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create binutils 2.38 holdback set of releases
+Date: Wed, 24 Aug 2022 06:16:39 +0000
+Message-ID: <187972.merged.1661321799@nixpkgs.nixlore.dev>
+In-Reply-To: <187972@nixpkgs.nixlore.dev>
+References: <187972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187980#pullrequestreview-1083214797
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187972
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-causes regression
-
-```
-https://github.com/NixOS/nixpkgs/pull/187980
-
-1 package failed to build:
-home-assistant-component-tests.minecraft_server
-
-2 packages built:
-mcstatus python39Packages.mcstatus
-```
+Merged into master as 8329438e9d03fa06abcc9ce18232579561a6907c.
