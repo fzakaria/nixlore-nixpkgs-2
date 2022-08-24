@@ -1,27 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "unhammer" <unhammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
-Date: Wed, 24 Aug 2022 07:56:13 +0000
-Message-ID: <187884.rc953473345@nixpkgs.nixlore.dev>
-In-Reply-To: <187884.rc953377839@nixpkgs.nixlore.dev>
-References: <187884@nixpkgs.nixlore.dev> <187884.rc953377839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cg3: init at version 1.3.7
+Date: Wed, 24 Aug 2022 07:56:47 +0000
+Message-ID: <188011.rc953473911@nixpkgs.nixlore.dev>
+In-Reply-To: <188011.rc953469353@nixpkgs.nixlore.dev>
+References: <188011@nixpkgs.nixlore.dev> <188011.rc953469353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#discussion_r953473345
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188011#discussion_r953473911
+X-GitHub-Login: unhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
-> @@ -4,12 +4,16 @@ let mirrors = import ./mirrors.nix; in
+> diff --git a/pkgs/development/interpreters/cg3/default.nix b/pkgs/development/interpreters/cg3/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> -, sha256
-> +, sha256 ? ""
-> +, hash ? ""
->  , name ? baseNameOf (toString url)
->  }:
->  
-> +# assert only one hash is set
-> +assert hash != "" -> sha256 == "";
+> +    maintainers = [ lib.maintainers.unhammer ];
+> +    license = licenses.gpl3Plus;
+> +    platforms = platforms.all;
+> +  };
+> +};
+> +
+> +in
+> +  cg3
 
-Looks like I was too tired yesterday and forgot how boolean logic works :/ Pushed the change
+but I refer to cg3 in buildInputs to tests (got an error without that) – is there a better way to get cg3 into test dependencies?
