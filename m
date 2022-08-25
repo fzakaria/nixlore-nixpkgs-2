@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryzenadj: 0.10.0 -> 0.11.1
-Date: Thu, 25 Aug 2022 03:48:02 +0000
-Message-ID: <185267.merged.1661399282@nixpkgs.nixlore.dev>
-In-Reply-To: <185267@nixpkgs.nixlore.dev>
-References: <185267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lighthouse: init at 2.5.1
+Date: Thu, 25 Aug 2022 05:09:28 +0000
+Message-ID: <185503.c1226781971@nixpkgs.nixlore.dev>
+In-Reply-To: <185503@nixpkgs.nixlore.dev>
+References: <185503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185267
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185503#issuecomment-1226781971
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd0716caad3e7ce7b2ddebfb92ccecde4f509368.
+Can anyone speak to what's holding up this PR from getting merged?
