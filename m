@@ -1,46 +1,27 @@
-From: "chasecaleb" <chasecaleb@users.noreply.github.com>
+From: "Caleb Chase" <caleb@chasecaleb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mermaid-filter: init at 1.4.6
-Date: Thu, 25 Aug 2022 01:58:00 +0000
-Message-ID: <188240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mermaid-filter: init at 1.4.6
+Date: Thu, 25 Aug 2022 01:58:01 +0000
+Message-ID: <188240.patch.a4a377030f51@nixpkgs.nixlore.dev>
+In-Reply-To: <188240@nixpkgs.nixlore.dev>
+References: <188240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188240/commits/a4a377030f5185710e468b045ca4fb10a6338ed8
 X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-> mermaid-filter is a pandoc filter that adds support for [mermaid](http://knsv.github.io/mermaid/) syntax diagrams in markdown.
-
-https://github.com/raghur/mermaid-filter
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 6193 +++++++++--------
+ pkgs/development/node-packages/overrides.nix  |   11 +
+ 3 files changed, 3288 insertions(+), 2917 deletions(-)
 
-FYI @nyarly I see that you requested this in #173666... here you go!
+[nixlore: this patch is 566201 bytes, so its hunks are left out. The file headers below are complete.]
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/188240
-base-commit: c72f22fd77c9c6b69b3bce0378c29d365a46862d
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a4a377030f5185710e468b045ca4fb10a6338ed8.patch
