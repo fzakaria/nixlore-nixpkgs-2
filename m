@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.0 -> 3.24.1
-Date: Thu, 25 Aug 2022 11:38:36 +0000
-Message-ID: <187582.c1227143356@nixpkgs.nixlore.dev>
-In-Reply-To: <187582@nixpkgs.nixlore.dev>
-References: <187582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libbpf: 0.8.1 -> 1.0.0
+Date: Thu, 25 Aug 2022 11:39:35 +0000
+Message-ID: <187978.c1227144274@nixpkgs.nixlore.dev>
+In-Reply-To: <187978@nixpkgs.nixlore.dev>
+References: <187978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187582#issuecomment-1227143356
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187978#issuecomment-1227144274
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tried `x86_64-darwin`, at least partially.  I don't have access to a sufficiently powerful machine to fully rebuild its stdenv (it would take at least 24h, I think).  It's just a minor bump and first cmake build and several dependents were fine, so I'll hope it's OK and we'll deal with it during `staging-next` stabilization otherwise.
+pahole 1.24 got released last week and builds fine with libbpf 1.0.0 -- on the other hand it does not build with libbpf 0.8.0 (btf.h too old) so we need to upgrade both together.
+
+@saschagrunert can you pick https://github.com/NixOS/nixpkgs/compare/master...martinetd:nixpkgs:libbpf_1.0 up ?
