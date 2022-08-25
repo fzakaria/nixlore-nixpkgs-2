@@ -1,60 +1,41 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinegrow: 6.6 -> 6.8
-Date: Thu, 25 Aug 2022 12:33:42 +0000
-Message-ID: <188288.patch.02e4902da0d5@nixpkgs.nixlore.dev>
-In-Reply-To: <188288@nixpkgs.nixlore.dev>
-References: <188288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.modules: support strings with absolute paths in `disabledModules`
+Date: Thu, 25 Aug 2022 12:34:32 +0000
+Message-ID: <188289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188288/commits/02e4902da0d530ef40cb1338c78e5138e3bab344
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188289
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also make executable lowercase
+#### Copy of commit message
+This is particularly useful for disabling modules defined in a flake.
+Example:
+```nix
+disabledModules = [ "${flake}/modules/mymodule.nix" ];
+```
+Previously, absolute string paths were internally prepended with `modulesPath`, which caused the module filtering to fail.
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+
+#### Discussion
+
+A workaround for disabling a flake module is to convert the string to a path, which
+requires discarding the string context:
+```nix
+disabledModules = [ (/. + (builtins.unsafeDiscardStringContext "${flake}/modules/mymodule.nix")) ];
+```
+
+Here is [a flake](https://github.com/erikarvstedt/flake-disable-modules/) which demos this fix:
+```bash
+nix eval --no-write-lock-file github:erikarvstedt/flake-disable-modules#before
+# error: module2.nix was included
+nix eval --no-write-lock-file github:erikarvstedt/flake-disable-modules#after
+# Success
+```
+Note: `--no-write-lock-file` is required due to https://github.com/NixOS/nix/issues/6352
+
 ---
- pkgs/applications/editors/pinegrow/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/editors/pinegrow/default.nix b/pkgs/applications/editors/pinegrow/default.nix
-index eca556fa86a8..e94fb02fcd99 100644
---- a/pkgs/applications/editors/pinegrow/default.nix
-+++ b/pkgs/applications/editors/pinegrow/default.nix
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-   pname = "pinegrow";
-   # deactivate auto update, because an old 6.21 version is getting mixed up
-   # see e.g. https://github.com/NixOS/nixpkgs/pull/184460
--  version = "6.6"; # nixpkgs-update: no auto update
-+  version = "6.8"; # nixpkgs-update: no auto update
- 
-   src = fetchurl {
-     url = "https://download.pinegrow.com/PinegrowLinux64.${version}.zip";
--    sha256 = "sha256-a3SwUNcMXl42+Gy3wjcx/KvVprgFAO0D0lFPohPV3Tk=";
-+    sha256 = "sha256-gqRmu0VR8Aj57UwYYLKICd4FnYZMhM6pTTSGIY5MLMk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,16 +58,16 @@ stdenv.mkDerivation rec {
-     # folder and symlinked.
-     unzip -q $src -d $out/opt/pinegrow
-     substituteInPlace $out/opt/pinegrow/Pinegrow.desktop \
--      --replace 'Exec=sh -c "$(dirname %k)/PinegrowLibrary"' 'Exec=sh -c "$out/bin/Pinegrow"'
--    mv $out/opt/pinegrow/Pinegrow.desktop $out/share/applications/Pinegrow.desktop
--    ln -s $out/opt/pinegrow/PinegrowLibrary $out/bin/Pinegrow
-+      --replace 'Exec=sh -c "$(dirname %k)/PinegrowLibrary"' 'Exec=sh -c "$out/bin/pinegrow"'
-+    mv $out/opt/pinegrow/Pinegrow.desktop $out/share/applications/pinegrow.desktop
-+    ln -s $out/opt/pinegrow/PinegrowLibrary $out/bin/pinegrow
- 
-     runHook postInstall
-   '';
- 
-   # GSETTINGS_SCHEMAS_PATH is not set in installPhase
-   preFixup = ''
--    wrapProgram $out/bin/Pinegrow \
-+    wrapProgram $out/bin/pinegrow \
-       ''${makeWrapperArgs[@]} \
-       ''${gappsWrapperArgs[@]}
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/188289
+base-commit: 98ef945bc34fd083f49e6633ecda01365b8a5001
