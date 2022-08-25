@@ -1,35 +1,32 @@
-From: "firefly-cpp" <iztok@iztok-jr-fister.eu>
+From: "Iztok Fister Jr" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] maintainers: add firefly-cpp
-Date: Thu, 25 Aug 2022 09:03:31 +0000
-Message-ID: <188274.patch.cf43b6b5ca34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Update pkgs/applications/science/machine-learning/uarmsolver/default.nix
+Date: Thu, 25 Aug 2022 09:03:32 +0000
+Message-ID: <188274.patch.a85d078118df@nixpkgs.nixlore.dev>
 In-Reply-To: <188274@nixpkgs.nixlore.dev>
 References: <188274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274/commits/cf43b6b5ca34444d3dbd414d63b9f7e7df5da2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274/commits/a85d078118dfd9fdc2684500e90aea40e4e18682
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../science/machine-learning/uarmsolver/default.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5bca2dca9f77..55ea3da4a374 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4328,6 +4328,12 @@
-     githubId = 415760;
-     name = "Jonas Höglund";
+diff --git a/pkgs/applications/science/machine-learning/uarmsolver/default.nix b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
+index 45ce35e6d829..aeccc8a5e6e7 100644
+--- a/pkgs/applications/science/machine-learning/uarmsolver/default.nix
++++ b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+    owner = "firefly-cpp";
+    repo = "uARMSolver";
+-   rev = "${version}";
++   rev = version;
+    sha256 = "17px69z0kw0z6cip41c45i6srbw56b0md92i9vbqyzinx8b75mzw";
    };
-+  firefly-cpp = {
-+    email = "iztok@iztok-jr-fister.eu";
-+    github = "firefly-cpp";
-+    githubId = 1633361;
-+    name = "Iztok Fister Jr.";
-+  };
-   fishi0x01 = {
-     email = "fishi0x01@gmail.com";
-     github = "fishi0x01";
+ 
