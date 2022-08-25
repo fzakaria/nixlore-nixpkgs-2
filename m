@@ -1,10 +1,12 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "Dominic Delabruere" <ddelabru@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcv-rack: 2.0.6 -> 2.1.2
-Date: Thu, 25 Aug 2022 20:36:36 +0000
-Message-ID: <188321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcv-rack: 2.0.6 -> 2.1.2
+Date: Thu, 25 Aug 2022 20:36:37 +0000
+Message-ID: <188321.patch.3ea942905fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <188321@nixpkgs.nixlore.dev>
+References: <188321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188321/commits/3ea942905fc2c5331ddce5d8e4c778977fd43d5c
 X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,31 +21,93 @@ It is possible that the VCV team will eventually make new releases
 of Rack that can again be built against the latest official release
 of RtAudio; if that ever happens we can stop packaging VCV Rack
 wit its own version of the library.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188321
-base-commit: f6c433d5a61bb05c675562a1988d0a8177f3f9a1
+ pkgs/applications/audio/vcv-rack/default.nix | 36 +++++++++++++++-----
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+index 71174d599976..e7d101546d3a 100644
+--- a/pkgs/applications/audio/vcv-rack/default.nix
++++ b/pkgs/applications/audio/vcv-rack/default.nix
+@@ -1,4 +1,5 @@
+ { alsa-lib
++, cmake
+ , copyDesktopItems
+ , curl
+ , fetchFromBitbucket
+@@ -23,7 +24,6 @@
+ , makeDesktopItem
+ , makeWrapper
+ , pkg-config
+-, rtaudio
+ , rtmidi
+ , speex
+ , stdenv
+@@ -75,13 +75,35 @@ let
+   fundamental-source = fetchFromGitHub {
+     owner = "VCVRack";
+     repo = "Fundamental";
+-    rev = "533397cdcad5c6401ebd3937d6c1663de2473627"; # tip of branch v2
+-    sha256 = "QnwOgrYxiCa/7t/u6F63Ks8C9E8k6T+hia4JZFhp1LI=";
++    rev = "03bd00b96ad19e0575939bb7a0b8b08eff22f076"; # tip of branch v2
++    sha256 = "1rd5yvdr6k03mc3r2y7wxhmiqd69jfvqmpqagxb83y1mn0zfv0pr";
++  };
++  vcv-rtaudio = stdenv.mkDerivation rec {
++    pname = "vcv-rtaudio";
++    version = "unstable-2020-01-30";
++
++    src = fetchFromGitHub {
++      owner = "VCVRack";
++      repo = "rtaudio";
++      rev = "ece277bd839603648c80c8a5f145678e13bc23f3"; # tip of master branch
++      sha256 = "11gpl0ak757ilrq4fi0brj0chmlcr1hihc32yd7qza4fxjw2yx2v";
++    };
++
++    nativeBuildInputs = [ cmake pkg-config ];
++
++    buildInputs = [ alsa-lib libjack2 libpulseaudio ];
++
++    cmakeFlags = [
++      "-DRTAUDIO_API_ALSA=ON"
++      "-DRTAUDIO_API_PULSE=ON"
++      "-DRTAUDIO_API_JACK=ON"
++      "-DRTAUDIO_API_CORE=OFF"
++    ];
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "VCV-Rack";
+-  version = "2.0.6";
++  version = "2.1.2";
+ 
+   desktopItems = [
+     (makeDesktopItem {
+@@ -101,7 +123,7 @@ stdenv.mkDerivation rec {
+     owner = "VCVRack";
+     repo = "Rack";
+     rev = "v${version}";
+-    sha256 = "vvGx8tnE7gMiboVUTywIzBB1q/IfiJ8TPnSHvmfHUQg=";
++    sha256 = "0583izk3j36mg7wm30ss2387j9dqsbbxkxrdh3993azb4q5naf02";
+   };
+ 
+   patches = [
+@@ -137,8 +159,6 @@ stdenv.mkDerivation rec {
+       --replace 'zenityBin[] = "zenity"' 'zenityBin[] = "${gnome.zenity}/bin/zenity"'
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+   nativeBuildInputs = [
+     copyDesktopItems
+     imagemagick
+@@ -161,9 +181,9 @@ stdenv.mkDerivation rec {
+     libjack2
+     libpulseaudio
+     libsamplerate
+-    rtaudio
+     rtmidi
+     speex
++    vcv-rtaudio
+     zstd
+   ];
+ 
