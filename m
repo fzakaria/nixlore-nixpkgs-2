@@ -1,36 +1,63 @@
-From: "Zenithal" <i@zenithal.me>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: 0.10.6 -> 0.10.7
-Date: Thu, 25 Aug 2022 12:17:31 +0000
-Message-ID: <188286.patch.1e0e5ad4390d@nixpkgs.nixlore.dev>
-In-Reply-To: <188286@nixpkgs.nixlore.dev>
-References: <188286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
+Date: Thu, 25 Aug 2022 12:25:33 +0000
+Message-ID: <188191.c1227188696@nixpkgs.nixlore.dev>
+In-Reply-To: <188191@nixpkgs.nixlore.dev>
+References: <188191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188286/commits/1e0e5ad4390d2548d83628a734f4ffaee37d7d93
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#issuecomment-1227188696
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 188191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index faeafa6e9528..e654c32bd56f 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mill";
--  version = "0.10.6";
-+  version = "0.10.7";
- 
-   src = fetchurl {
-     url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
--    hash = "sha256-4lbW755RLgWyihjeb/KB5CwQsBwXBzDT4PUSyBQiSpE=";
-+    hash = "sha256-pRyuTxQWRnGBTasdskIZ0F1LGgwE+Y5ksHsE1Rmp1Bg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  2 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta_open
+
+  40 packages built:
+
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_4_9.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_9.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_5_18.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_18.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_18_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_18_hardened.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_19.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_19.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod_tt.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod_tt.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
