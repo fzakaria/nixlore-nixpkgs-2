@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.sphinxcontrib-openapi: unbreak, switch to cilium fork
-Date: Thu, 25 Aug 2022 19:11:40 +0000
-Message-ID: <188280.rc955327252@nixpkgs.nixlore.dev>
-In-Reply-To: <188280.rc955295556@nixpkgs.nixlore.dev>
-References: <188280@nixpkgs.nixlore.dev> <188280.rc955295556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio: remove compat for 15.0
+Date: Thu, 25 Aug 2022 19:17:47 +0000
+Message-ID: <188275.rc955334583@nixpkgs.nixlore.dev>
+In-Reply-To: <188275.patch.238003a0094e@nixpkgs.nixlore.dev>
+References: <188275@nixpkgs.nixlore.dev> <188275.patch.238003a0094e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280#discussion_r955327252
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188275#discussion_r955334583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-> @@ -1,26 +1,55 @@
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -154,11 +154,7 @@ stdenv.mkDerivation rec {
 > [...]
-> +    rev = "a1d4fca2e7c3ae3cca69593baade1ebc297a12ff";
-> +    hash = "sha256-4xW4Qgr7IR055B74M/zn9cdnTmC4Pg7QZB3mH4YjDk4=";
->    };
 >  
-> +  patches = [
-> +    (
-> +      fetchpatch {
-> +        url = "https://github.com/cilium/openapi/pull/1/commits/184a41c90129397c07b1f69bd1a51ea3b94422d3.patch";
+>    passthru = {
+> -    pulseDir =
+> -      if (lib.versionAtLeast version "16.0") then
+> -        "lib/pulseaudio"
+> -      else
+> -        "lib/pulse-" + lib.versions.majorMinor version;
+> +    pulseDir = "lib/pulseaudio";
 
-I don't understand the question. What would I try/catch here?
+Thats only used in two places where we can now hardcode the path and remove this.
