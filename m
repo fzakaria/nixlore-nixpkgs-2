@@ -1,20 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: pull upstream fix for binutils-2.39
-Date: Thu, 25 Aug 2022 10:36:15 +0000
-Message-ID: <188261.r1085207476@nixpkgs.nixlore.dev>
-In-Reply-To: <188261@nixpkgs.nixlore.dev>
-References: <188261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: Harden systemd serivce
+Date: Thu, 25 Aug 2022 10:50:19 +0000
+Message-ID: <188174.rc954811657@nixpkgs.nixlore.dev>
+In-Reply-To: <188174.rc954337415@nixpkgs.nixlore.dev>
+References: <188174@nixpkgs.nixlore.dev> <188174.rc954337415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188261#pullrequestreview-1085207476
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188174#discussion_r954811657
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -759,6 +759,37 @@ in {
+> [...]
+> +        RestrictRealtime = true;
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "~@clock" "~@cpu-emulation" "~@debug"
+> +          "~@mount" "~@obsolete" "~@reboot"
+> +          "~@swap" "~@privileged" "~@resources"
+> +        ];
 
-right -- I saw this one pass on alpine as well; thanks!
-(note bpftrace won't build with bcc 0.25.0 for other bpf-things maintainers -- and no fix proposed yet for it. I'll try to send them a PR when time allows but best not to upgrade bcc 0.25 yet until then)
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Alright!
