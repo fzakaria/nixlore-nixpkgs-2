@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
-Date: Thu, 25 Aug 2022 12:43:01 +0000
-Message-ID: <188191.merged.1661431381@nixpkgs.nixlore.dev>
-In-Reply-To: <188191@nixpkgs.nixlore.dev>
-References: <188191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_5_4: no REFCOUNT_FULL
+Date: Thu, 25 Aug 2022 12:44:42 +0000
+Message-ID: <188216.c1227208728@nixpkgs.nixlore.dev>
+In-Reply-To: <188216@nixpkgs.nixlore.dev>
+References: <188216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188216#issuecomment-1227208728
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42f9bbc6da862e413808274122c6d9848157c81a.
+Well, I'm closing this since https://github.com/NixOS/nixpkgs/pull/187409 got merged and gets rid of this package...
