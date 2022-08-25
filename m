@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge pull request #186639 from trofi/update-xz
-Date: Thu, 25 Aug 2022 11:52:44 +0000
-Message-ID: <188284.patch.318846ae3b80@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge staging-next into staging
+Date: Thu, 25 Aug 2022 11:52:45 +0000
+Message-ID: <188284.patch.3346909badca@nixpkgs.nixlore.dev>
 In-Reply-To: <188284@nixpkgs.nixlore.dev>
 References: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/318846ae3b80faffb5091c37f0bbc2d5ca0b483f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/3346909badca499ac5066cef16e5a620101bc339
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 318846ae3b80faffb5091c37f0bbc2d5ca0b483f is a merge and has no patch of its own.]
+[nixlore: commit 3346909badca499ac5066cef16e5a620101bc339 is a merge and has no patch of its own.]
