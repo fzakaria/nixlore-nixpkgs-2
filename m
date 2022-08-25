@@ -1,13 +1,13 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] Add systemverilog plugin to yosys
-Date: Tue, 23 Aug 2022 20:19:03 +0000
-Message-ID: <173225.rc953073657@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 18:25:56 +0000
+Message-ID: <173225.rc955289228@nixpkgs.nixlore.dev>
 In-Reply-To: <173225.rc950957498@nixpkgs.nixlore.dev>
 References: <173225@nixpkgs.nixlore.dev> <173225.rc950957498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225#discussion_r953073657
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173225#discussion_r955289228
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "Surelog";
 > +  version = "2022.05.15";
 
-I don't have time today to do a more thorough review but, yes: if there are already some built-in tags that get advanced every now and then, let's use that, and try to encourage upstream to update more frequently as needed, rather than using random dates. In particular it makes the support/QA process much simpler to have aligned version numbers.
+I now got upstream to create a tag so the following should now work:
 
-If we need to switch version schemes I don't think it's that terrible (it kind of messes with `nix-env`'s `compareVerions` path, but that's normally OK) but it would be nice to get it right the first time.
+```
+  pname = "surelog";
+  version = "v1.36";
+
+  src = fetchFromGitHub {
+    owner = "chipsalliance";
+    repo = "Surelog";
+    rev = version;
+    hash = "sha256-gMxpnSsJTXmg2VU7mQcw1J40OuqW6oo9/sGplLgV0ho=";
+    fetchSubmodules = true;
+  };
+```
