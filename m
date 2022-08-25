@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Create services.mlflow
-Date: Thu, 25 Aug 2022 13:12:39 +0000
-Message-ID: <181484.rc954951020@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 13:13:50 +0000
+Message-ID: <181484.rc954952277@nixpkgs.nixlore.dev>
 In-Reply-To: <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
 References: <181484@nixpkgs.nixlore.dev> <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#discussion_r954951020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#discussion_r954952277
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mlflow.nix b/nixos/tests/mlflow.nix
-> @@ -0,0 +1,16 @@
+> diff --git a/nixos/modules/services/development/mlflow/default.nix b/nixos/modules/services/development/mlflow/default.nix
+> @@ -0,0 +1,132 @@
 > [...]
-> +  };
+> +          default = "sqlite:////var/lib/mlflow/mlruns.db";
+> +          description = ''
+> +            URI to which to persist experiment and run data.
 > +
-> +  testScript = ''
-> +    with subtest("Web interface gets ready"):
-> +        machine.wait_for_unit("mlflow.service")
-> +        # Wait until server accepts connections
-> +        machine.wait_until_succeeds("curl -fs localhost:5000")
-> +  '';
+> +            Acceptable URIs are SQLAlchemy-compatible database connection
+> +            strings (e.g. 'sqlite:///path/to/file.db') or local filesystem URIs
+> +            (e.g. 'file:///absolute/path/to/directory'). Using a SQL-backed
+> +            store is required for a number of features.
 
-A VM test is a bit overkill here.
+is postgres supported? We should probably mention that instead of the repeated sqlite default.
