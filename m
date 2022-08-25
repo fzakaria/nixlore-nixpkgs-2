@@ -1,10 +1,12 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlformat_0_24_1: added
-Date: Thu, 25 Aug 2022 15:09:30 +0000
-Message-ID: <188297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlformat_0_24_1: added
+Date: Thu, 25 Aug 2022 15:09:31 +0000
+Message-ID: <188297.patch.cc457c5912ff@nixpkgs.nixlore.dev>
+In-Reply-To: <188297@nixpkgs.nixlore.dev>
+References: <188297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188297/commits/cc457c5912ffe25e658ea0e232f57a493b43b6d4
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 It is identical to 0.24.0 in dependency.
 
-Speaking of 0.24.0, it wasn't actually [released into Opam](https://github.com/ocaml/opam-repository/pull/21774) so I also
+Speaking of 0.24.0, it wasn't actually released into Opam so I also
 removed it from all-packages.nix. It's still available through override.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188297
-base-commit: 6943487ddeb6dd9c24cca8556d0f823d038a7b0f
+ pkgs/development/tools/ocaml/ocamlformat/default.nix | 2 +-
+ pkgs/development/tools/ocaml/ocamlformat/generic.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                      | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index a92fafeac4ac..f90eaca5273c 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -11,7 +11,7 @@ rec {
+   ocamlformat_0_21_0 = ocamlformat.override { version = "0.21.0"; };
+   ocamlformat_0_22_4 = ocamlformat.override { version = "0.22.4"; };
+   ocamlformat_0_23_0 = ocamlformat.override { version = "0.23.0"; };
+-  ocamlformat_0_24_0 = ocamlformat.override { version = "0.24.0"; };
++  ocamlformat_0_24_1 = ocamlformat.override { version = "0.24.1"; };
+ 
+   ocamlformat = callPackage ./generic.nix {};
+ }
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+index a27672fcd7f3..325ab8227b72 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchurl, fetchzip, ocaml-ng
+-, version ? "0.24.0"
++, version ? "0.24.1"
+ , tarballName ? "ocamlformat-${version}.tbz",
+ }:
+ 
+@@ -14,6 +14,7 @@ let src =
+       "0.22.4" = "sha256-61TeK4GsfMLmjYGn3ICzkagbc3/Po++Wnqkb2tbJwGA=";
+       "0.23.0" = "sha256-m9Pjz7DaGy917M1GjyfqG5Lm5ne7YSlJF2SVcDHe3+0=";
+       "0.24.0" = "sha256-Zil0wceeXmq2xy0OVLxa/Ujl4Dtsmc4COyv6Jo7rVaM=";
++      "0.24.1" = "sha256-AjQl6YGPgOpQU3sjcaSnZsFJqZV9BYB+iKAE0tX0Qc4=";
+     }."${version}";
+   };
+   ocamlPackages = ocaml-ng.ocamlPackages;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 087d384479b7..ee18ac8d60ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14209,7 +14209,7 @@ with pkgs;
+   inherit (callPackage ../development/tools/ocaml/ocamlformat { })
+     ocamlformat # latest version
+     ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0
+-    ocamlformat_0_22_4 ocamlformat_0_23_0 ocamlformat_0_24_0;
++    ocamlformat_0_22_4 ocamlformat_0_23_0 ocamlformat_0_24_1;
+ 
+   orc = callPackage ../development/compilers/orc { };
+ 
