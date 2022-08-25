@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix Hydra builds for bootstrapTools.mips64el-linux-gnuabin32
-Date: Thu, 25 Aug 2022 10:11:27 +0000
-Message-ID: <185284.c1227059557@nixpkgs.nixlore.dev>
-In-Reply-To: <185284@nixpkgs.nixlore.dev>
-References: <185284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update powerpc64le bootstrap-files
+Date: Thu, 25 Aug 2022 13:07:22 +0000
+Message-ID: <185182.merged.1661432842@nixpkgs.nixlore.dev>
+In-Reply-To: <185182@nixpkgs.nixlore.dev>
+References: <185182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284#issuecomment-1227059557
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185182
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, yes: https://hydra.nixos.org/eval/1777726?filter=mips
-Some failing jobs remain, but those steps probably shouldn't be attempted and "fix" would be by removing them (or something similar).
+Merged into master as 14181ab15250a466ae03aa1d316fece8be2e4f54.
