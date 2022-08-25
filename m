@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Thu, 25 Aug 2022 17:02:37 +0000
-Message-ID: <188002.r1085812941@nixpkgs.nixlore.dev>
-In-Reply-To: <188002@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mne-python: 1.0.3 -> 1.1.0
+Date: Thu, 25 Aug 2022 17:47:27 +0000
+Message-ID: <187587.merged.1661449647@nixpkgs.nixlore.dev>
+In-Reply-To: <187587@nixpkgs.nixlore.dev>
+References: <187587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#pullrequestreview-1085812941
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187587
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The change looks good `.nix`-code-wise. But I know nothing about `nginx` configs or idioms.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 0b297fdf65252732333db2228fc59f76c040b6a4.
