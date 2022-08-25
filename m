@@ -1,31 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python310Packages.cryptography: remove empty dev output
-Date: Thu, 25 Aug 2022 11:53:38 +0000
-Message-ID: <188284.patch.dc3e75802bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] libtirpc: remove no longer required postPatch
+Date: Thu, 25 Aug 2022 11:53:39 +0000
+Message-ID: <188284.patch.37a436591323@nixpkgs.nixlore.dev>
 In-Reply-To: <188284@nixpkgs.nixlore.dev>
 References: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/dc3e75802bf3ca99dffb64a0578d3403d8e27ecd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/37a4365913235e405575a02d6e1765887f38527a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cryptography/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/ti-rpc/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 1442b784cb37..873d1b99356a 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -44,8 +44,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/libraries/ti-rpc/default.nix b/pkgs/development/libraries/ti-rpc/default.nix
+index fa4782b5524f..0e67ce8adea8 100644
+--- a/pkgs/development/libraries/ti-rpc/default.nix
++++ b/pkgs/development/libraries/ti-rpc/default.nix
+@@ -12,10 +12,6 @@ stdenv.mkDerivation rec {
  
-   cargoRoot = "src/rust";
+   outputs = [ "out" "dev" ];
  
--  outputs = [ "out" "dev" ];
+-  postPatch = ''
+-    sed '1i#include <stdint.h>' -i src/xdr_sizeof.c
+-  '';
 -
-   nativeBuildInputs = lib.optionals (!isPyPy) [
-     cffi
-   ] ++ [
+   KRB5_CONFIG = "${libkrb5.dev}/bin/krb5-config";
+   nativeBuildInputs = [ autoreconfHook ];
+   propagatedBuildInputs = [ libkrb5 ];
+@@ -24,7 +20,9 @@ stdenv.mkDerivation rec {
+     sed -es"|/etc/netconfig|$out/etc/netconfig|g" -i doc/Makefile.in tirpc/netconfig.h
+   '';
+ 
+-  preInstall = "mkdir -p $out/etc";
++  preInstall = ''
++    mkdir -p $out/etc
++  '';
+ 
+   doCheck = true;
+ 
