@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulseaudio: add darwin support
-Date: Thu, 25 Aug 2022 07:01:03 +0000
-Message-ID: <184329.c1226856761@nixpkgs.nixlore.dev>
-In-Reply-To: <184329@nixpkgs.nixlore.dev>
-References: <184329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-httpserver: 1.0.4 -> 1.0.5
+Date: Thu, 25 Aug 2022 07:48:31 +0000
+Message-ID: <184500.merged.1661413711@nixpkgs.nixlore.dev>
+In-Reply-To: <184500@nixpkgs.nixlore.dev>
+References: <184500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184329#issuecomment-1226856761
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184500
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, right.  Also with 2.3.16 which is the latest one.
-```
-error: syntax error, unexpected DOLLAR_CURLY, expecting ')', at pkgs/servers/pulseaudio/default.nix:52:35
+Merged into master as 0e5a8b957a1a8b1c182ac3e8c4149b32d325db97.
