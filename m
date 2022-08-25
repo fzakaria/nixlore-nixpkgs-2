@@ -1,71 +1,35 @@
 From: "firefly-cpp" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] uarmsolver: init at 0.2.4
-Date: Thu, 25 Aug 2022 09:03:30 +0000
-Message-ID: <188274.patch.a7a4f15ce6f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] maintainers: add firefly-cpp
+Date: Thu, 25 Aug 2022 09:03:31 +0000
+Message-ID: <188274.patch.cf43b6b5ca34@nixpkgs.nixlore.dev>
 In-Reply-To: <188274@nixpkgs.nixlore.dev>
 References: <188274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274/commits/a7a4f15ce6f5ccd13f5ff5c1e256f0e5e35f94ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274/commits/cf43b6b5ca34444d3dbd414d63b9f7e7df5da2db
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../machine-learning/uarmsolver/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/science/machine-learning/uarmsolver/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/science/machine-learning/uarmsolver/default.nix b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
-new file mode 100644
-index 000000000000..45ce35e6d829
---- /dev/null
-+++ b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "uarmsolver";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+   owner = "firefly-cpp";
-+   repo = "uARMSolver";
-+   rev = "${version}";
-+   sha256 = "17px69z0kw0z6cip41c45i6srbw56b0md92i9vbqyzinx8b75mzw";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5bca2dca9f77..55ea3da4a374 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4328,6 +4328,12 @@
+     githubId = 415760;
+     name = "Jonas Höglund";
+   };
++  firefly-cpp = {
++    email = "iztok@iztok-jr-fister.eu";
++    github = "firefly-cpp";
++    githubId = 1633361;
++    name = "Iztok Fister Jr.";
 +  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  installPhase = ''
-+   install -D -t $out/bin uARMSolver
-+  '';
-+
-+  meta = with lib; {
-+   description = "universal Association Rule Mining Solver";
-+   homepage    = "https://github.com/firefly-cpp/uARMSolver";
-+   license     = licenses.mit;
-+   platforms   = platforms.all;
-+   maintainers = with maintainers; [ firefly-cpp ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 087d384479b7..8def9d142971 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34111,6 +34111,8 @@ with pkgs;
- 
-   sc2-headless = callPackage ../applications/science/machine-learning/sc2-headless { };
- 
-+  uarmsolver = callPackage ../applications/science/machine-learning/uarmsolver { };
-+
-   ### SCIENCE/MATH
- 
-   _4ti2  = callPackage ../applications/science/math/4ti2 { };
+   fishi0x01 = {
+     email = "fishi0x01@gmail.com";
+     github = "fishi0x01";
