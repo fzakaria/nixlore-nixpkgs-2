@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 6.61 -> 6.66
-Date: Thu, 25 Aug 2022 10:05:41 +0000
-Message-ID: <187215.merged.1661421941@nixpkgs.nixlore.dev>
-In-Reply-To: <187215@nixpkgs.nixlore.dev>
-References: <187215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: fortran: enable stackprotector on M1
+Date: Thu, 25 Aug 2022 13:27:44 +0000
+Message-ID: <187399.c1227259835@nixpkgs.nixlore.dev>
+In-Reply-To: <187399@nixpkgs.nixlore.dev>
+References: <187399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187215
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187399#issuecomment-1227259835
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ca9af3a47cf3d44412f2165dfa091f036067ec2.
+Let's let it cook in staging.
