@@ -1,31 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cffi: drop empty dev output
-Date: Thu, 25 Aug 2022 01:11:05 +0000
-Message-ID: <188238.patch.e1c292692ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <188238@nixpkgs.nixlore.dev>
-References: <188238@nixpkgs.nixlore.dev>
+Subject: Re: GnuPG regression with YubiKey
+Date: Thu, 25 Aug 2022 01:20:58 +0000
+Message-ID: <188228.c1226663061@nixpkgs.nixlore.dev>
+In-Reply-To: <188228@nixpkgs.nixlore.dev>
+References: <188228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188238/commits/e1c292692ff8a78222ceca5c812340b20557d7e6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188228#issuecomment-1226663061
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cffi/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-index 7691d9b7d59b..66b315f14ab0 100644
---- a/pkgs/development/python-modules/cffi/default.nix
-+++ b/pkgs/development/python-modules/cffi/default.nix
-@@ -11,8 +11,6 @@ if isPyPy then null else buildPythonPackage rec {
-     sha256 = "sha256-1AC/uaN7E1ElPLQCZxzqfom97MKU6AFqcH9tHYrJNPk=";
-   };
- 
--  outputs = [ "out" "dev" ];
--
-   buildInputs = [ libffi ];
- 
-   nativeBuildInputs = [ pkg-config ];
+~This regression has definitely come from PR #183753, because if I have my user profile updated to the latest commit of `nixpkgs-unstable`, but set `programs.gpg.package` (in the home-manager module) to use the `gnupg` package from a separate flake input that is pinned to commit 22e81f39ace64964bae3b6c89662d1221a11324c (the last commit to `nixpkgs/pkgs/tools/security/gnupg`/ before this PR was merged), then I get the correct behaviour.~
