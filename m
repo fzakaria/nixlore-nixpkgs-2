@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmplay2: 22.06.16 -> 22.08.21
-Date: Thu, 25 Aug 2022 01:58:06 +0000
-Message-ID: <188100.c1226680430@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 01:58:57 +0000
+Message-ID: <188100.c1226680764@nixpkgs.nixlore.dev>
 In-Reply-To: <188100@nixpkgs.nixlore.dev>
 References: <188100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188100#issuecomment-1226680430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188100#issuecomment-1226680764
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
