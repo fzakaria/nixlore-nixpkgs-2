@@ -1,19 +1,17 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
-Date: Thu, 25 Aug 2022 22:48:15 +0000
-Message-ID: <188296.c1227831437@nixpkgs.nixlore.dev>
-In-Reply-To: <188296@nixpkgs.nixlore.dev>
-References: <188296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl8189fs: patch for 5.19.2 and 6.0
+Date: Thu, 25 Aug 2022 22:49:15 +0000
+Message-ID: <188332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1227831437
-X-GitHub-Login: ParetoOptimalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188332
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the changes required are very close to what I had... but I've hit a wall and I'm not quite sure what else to try or what I need to learn more about.
+rtl8189fs: patch for kernels 5.19.2 and 6.0
 
-I've been reading everything I can about nix and cross compilation in hopes that the solution will eventually become obvious... but that could take some time.
-
-If I do figure it out, I'll send a PR immediately for sure!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188332
+base-commit: 6a0d3815a30b5484e9df7b41990f6d8137808b62
