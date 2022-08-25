@@ -1,38 +1,23 @@
-From: "Solene Rapenne" <solene@perso.pw>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris: 0.5.10.1 -> 0.5.11
-Date: Thu, 25 Aug 2022 20:04:11 +0000
-Message-ID: <188319.patch.a92619ff25da@nixpkgs.nixlore.dev>
-In-Reply-To: <188319@nixpkgs.nixlore.dev>
-References: <188319@nixpkgs.nixlore.dev>
+Subject: Re: monitor: "Show indicators in Wingpanel" does not work
+Date: Thu, 25 Aug 2022 20:05:18 +0000
+Message-ID: <188318.c1227706054@nixpkgs.nixlore.dev>
+In-Reply-To: <188318@nixpkgs.nixlore.dev>
+References: <188318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188319/commits/a92619ff25daf87f2107b327c12c00687d6675d8
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188318#issuecomment-1227706054
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lutris/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The package description says:
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
-index 58946f227ee2..f60c478c6824 100644
---- a/pkgs/applications/misc/lutris/default.nix
-+++ b/pkgs/applications/misc/lutris/default.nix
-@@ -84,13 +84,13 @@ let
- in
- buildPythonApplication rec {
-   pname = "lutris-original";
--  version = "0.5.10.1";
-+  version = "0.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "lutris";
-     repo = "lutris";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-Bf8UEGEM6M4PKoX/qKQNb9XxrxLcjKZD1vR3R2/PykI=";
-+    sha256 = "sha256-D2qMKYmi5TC8jEAECcz2V0rUrmp5kjXJ5qyW6C4re3w=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
+>To use the wingpanel indicator in this application, see the Pantheon section in the NixOS manual.
+
+So i added this to my config. and now it works:
+
+`services.xserver.desktopManager.pantheon.extraWingpanelIndicators = with pkgs; [ monitor ];`
+
+![Screenshot from 2022-08-25 23-16-40](https://user-images.githubusercontent.com/91113/186772189-3abe8449-829c-4669-b607-ab2c0281f38c.png)
