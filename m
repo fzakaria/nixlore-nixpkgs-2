@@ -1,25 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Create services.mlflow
-Date: Thu, 25 Aug 2022 11:28:27 +0000
-Message-ID: <181484.rc954850095@nixpkgs.nixlore.dev>
-In-Reply-To: <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
-References: <181484@nixpkgs.nixlore.dev> <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wire desktop bump
+Date: Thu, 25 Aug 2022 13:08:49 +0000
+Message-ID: <181379.c1227236626@nixpkgs.nixlore.dev>
+In-Reply-To: <181379@nixpkgs.nixlore.dev>
+References: <181379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#discussion_r954850095
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181379#issuecomment-1227236626
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-> @@ -74,10 +75,17 @@ buildPythonPackage rec {
->      "mlflow"
->    ];
->  
-> +  # Some mlflow subcommands like `mlflow server` run the gunicorn binary which
-> +  # in turn attempts to find the mlflow package again. Gunicorn does not have
-> +  # mlflow in its closure and won't find it unless we expose it here.
-> +  makeWrapperArgs = ''--prefix PYTHONPATH ":" "$PYTHONPATH"'';
+Result of `nixpkgs-review pr 181379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-also not when you use `python3.withPackages`?
+  1 package built:
+
+- wire-desktop
