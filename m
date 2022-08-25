@@ -1,36 +1,21 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] evolution: 3.44.3 -> 3.44.4
-Date: Thu, 25 Aug 2022 15:30:17 +0000
-Message-ID: <188298.patch.0414c7e07426@nixpkgs.nixlore.dev>
-In-Reply-To: <188298@nixpkgs.nixlore.dev>
-References: <188298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] removeReferencesTo: kill lone hashes
+Date: Thu, 25 Aug 2022 15:33:33 +0000
+Message-ID: <188299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188298/commits/0414c7e0742614bbd4de6200e060dc7a7aaeaf9d
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188299
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nix counts any occurrence of a store path's *hash* as a reference, even without a store directory prefix. The current version only kills references of the form `/nix/store/<hash>-`, which can fail e.g. for compressed files.
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index 6a571ffacf8f..19d6469e96a7 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -46,11 +46,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.44.3";
-+  version = "3.44.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "U2sR9BM99vIW8nr5okgaGe164Ivi1KE7EoBhwmKjZJk=";
-+    sha256 = "8LFuerrTx5RaKcMi8X2rSgjWHpm9fMkbjfNQU8XBLow=";
-   };
- 
-   nativeBuildInputs = [
+This change might break things, but only in a good way: it will reveal references that weren't supposed to be there (though I doubt we have any instances of this in nixpkgs).
+
+cc @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188299
+base-commit: 187be07f46ed2c129f074631971d1586d4acb371
