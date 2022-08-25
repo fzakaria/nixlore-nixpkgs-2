@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luarocks add sqlite
-Date: Wed, 24 Aug 2022 20:45:06 +0000
-Message-ID: <178158.rc954283913@nixpkgs.nixlore.dev>
-In-Reply-To: <178158.patch.011911bc5465@nixpkgs.nixlore.dev>
-References: <178158@nixpkgs.nixlore.dev> <178158.patch.011911bc5465@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 09:26:50 +0000
+Message-ID: <178158.rc954734219@nixpkgs.nixlore.dev>
+In-Reply-To: <178158.rc954283913@nixpkgs.nixlore.dev>
+References: <178158@nixpkgs.nixlore.dev> <178158.rc954283913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178158#discussion_r954283913
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178158#discussion_r954734219
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 >      ++ buildInputs
 
-you forgot to move / remove this
-
-https://github.com/NixOS/nixpkgs/pull/187934
+Can I let you deal with this, not sure I understand your comment apart that it's linked with cross platform building ?
