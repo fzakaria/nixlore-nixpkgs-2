@@ -1,29 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uarmsolver: init at 0.2.4
-Date: Thu, 25 Aug 2022 14:40:23 +0000
-Message-ID: <188274.rc955055128@nixpkgs.nixlore.dev>
-In-Reply-To: <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
-References: <188274@nixpkgs.nixlore.dev> <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomod2nix: init at 1.5.0
+Date: Thu, 25 Aug 2022 14:49:12 +0000
+Message-ID: <188272.c1227365605@nixpkgs.nixlore.dev>
+In-Reply-To: <188272@nixpkgs.nixlore.dev>
+References: <188272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274#discussion_r955055128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272#issuecomment-1227365605
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/uarmsolver/default.nix b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  name = "uarmsolver";
-> +  version = "0.2.4";
-> +
-> +  src = fetchFromGitHub {
-> +   owner = "firefly-cpp";
-> +   repo = "uARMSolver";
-> +   rev = "${version}";
+> There is plenty of prior art in nixpkgs already.
 
-```suggestion
-   rev = version;
-```
+Package sets or separate packages like this?
+
+> I don't see the problem.
+
+Searching "github.com/google/trillian" to find the version isn't a problem?  Seems like we're trading one form of bad UX for another?
+
+https://user-images.githubusercontent.com/59103226/186696170-4ade15a0-edf5-4689-bc00-eed19daf48d6.png
