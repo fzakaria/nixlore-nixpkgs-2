@@ -1,47 +1,45 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic: 0.13.1 -> 0.14.0
-Date: Thu, 25 Aug 2022 19:00:51 +0000
-Message-ID: <188312.patch.5c7f600e6728@nixpkgs.nixlore.dev>
-In-Reply-To: <188312@nixpkgs.nixlore.dev>
-References: <188312@nixpkgs.nixlore.dev>
+Subject: smartd_warning.sh can't find sed
+Date: Thu, 25 Aug 2022 19:01:51 +0000
+Message-ID: <188313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188312/commits/5c7f600e6728b64dc4b83d7712f1221cb556ff0f
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188313
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/restic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+smartd fails to send an email as sed is not in its path. This is quite an issue as it fails _silently_, not warning users of potential important events.
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index 3d799844ed8e..3b4a644a71f6 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -3,13 +3,13 @@
- 
- buildGoModule rec {
-   pname = "restic";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    sha256 = "sha256-jQgUPZumcIDkZ4s7R8o5F/p/b4ilPJGMPFKvUU30WaY=";
-+    hash = "sha256-DwXAifXXQNnbzj2XngCyqPABzB9PS/T9U2/T4/z7wm0=";
-   };
- 
-   patches = [
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     ./0001-Skip-testing-restore-with-permission-failure.patch
-   ];
- 
--  vendorSha256 = "sha256-DWfCjGXjZnZa2mXPmXQmvGDtXb0H1wJqCgVsDjdVy9U=";
-+  vendorSha256 = "sha256-FakmnQ8RkBYjmj3piA1lDV61FdYIyBmFLY2XXN3AyIQ=";
- 
-   subPackages = [ "cmd/restic" ];
- 
+### Steps To Reproduce
+set `services.smartd.notifications.test = true`, with the service and mail enabled and configured
+
+### Expected behavior
+smartd_warning.sh should correctly execute and notify users.
+
+### Additional context
+```
+Aug 25 20:55:21 xanadu smartd[145180]: Executing test of /nix/store/jvq800z9lz4rhanyvxk9xrc1dsakydi5-smartd-notify.sh to <nomailer> ...
+Aug 25 20:55:21 xanadu smartd[145180]: Test of /nix/store/jvq800z9lz4rhanyvxk9xrc1dsakydi5-smartd-notify.sh to <nomailer> produced unexpected output (118 bytes) to STDOUT/STDERR:
+Aug 25 20:55:21 xanadu smartd[145180]: /nix/store/2iwn0lzf58n7aqhrrzgifmvq5pwjhrm7-smartmontools-7.3/etc/smartd_warning.sh: line 125: sed: command not found
+Aug 25 20:55:21 xanadu smartd[145180]: Test of /nix/store/jvq800z9lz4rhanyvxk9xrc1dsakydi5-smartd-notify.sh to <nomailer>: failed (32-bit/8-bit exit status: 32512/127)
+```
+### Notify maintainers
+@pacien
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.60-hardened1, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"agenix, home-manager, nixos, nixos-mailserver"`
+ - channels(govanify): `"home-manager, nixos-mailserver, nixpkgs"`
+ - nixpkgs: `/home/govanify/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188313
