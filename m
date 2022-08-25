@@ -1,41 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomod2nix: init at 1.5.0
-Date: Thu, 25 Aug 2022 17:34:18 +0000
-Message-ID: <188272.c1227571233@nixpkgs.nixlore.dev>
-In-Reply-To: <188272@nixpkgs.nixlore.dev>
-References: <188272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/minecraft-server: optimize world generation inside test enviroment
+Date: Thu, 25 Aug 2022 17:40:15 +0000
+Message-ID: <188307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272#issuecomment-1227571233
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188307
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Carnix is another one (code generator)
+Due to how complex minecraft world generation has gotten in recent
+years, it now can take several minutes to complete the first generation
+of a world seed, even on relatively new and powerful hardware.
 
-https://github.com/NixOS/nixpkgs/blob/6943487ddeb6dd9c24cca8556d0f823d038a7b0f/pkgs/tools/toml2nix/default.nix#L9
+We are testing if a minecraft server can run inside of a nix enviroment,
+and not so much about stress testing the CI.
 
-> so is poetry2nix (reads pyproject.toml).
+Test running before this change:
 
-https://github.com/NixOS/nixpkgs/blob/6943487ddeb6dd9c24cca8556d0f823d038a7b0f/pkgs/tools/package-management/nixops/default.nix#L26
+> (finished: waiting for TCP port 43000, in 118.49 seconds)
 
-Not familiar with these but at a glance they both seem pretty close to a standard package?
+Test running with this change:
 
-> I think it's disingenuous to say that Emacs is easier to inspect visually, the majority of that lives in massive auto generated files. The same goes for Haskell, Node & many more.
+> (finished: waiting for TCP port 43000, in 27.88 seconds)
 
-They all seem to declare a version that isn't mixed in with it's own deps?
+Choice of using `level-type` and `generate-structures` was made as they
+support almost every version of minecraft. These two also make it
+extremely clear what it does, compared to the more complex
+`generator-settings` and all its toggles.
 
-___
+###### Description of changes
 
-> My take is that this whole version in the nix file or not comment is just bike shedding with extremely small practical impact.
+###### Things done
 
-> The needs of a packager packaging up an application in a private repo has somewhat different concerns than someone packaging something that is developed entirely outside of the package tree.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> buildGoModule lacks this flexibility which (imo) makes it unusable as a tool to integrate into a typical development workflow.
-
-I'll response to these all at once as it's basically the same point:
-
-Yeah, I agree that buildGoModule isn't fit for dev use outside of nixpkgs and yes, I agree that different packagers have different needs. For packages that are in nixpkgs we don't need (and IMO really don't want) a more complex tool that can be used in multiple ways/styles. We have ~1200 `go` packages and we add more each day. Allowing `go` packaging to become more complicated and more prone to debate doesn't make the lives of the `go` maintainers easier. Same applies for people reviewing `go` package PRs. 
-
-Just to be clear: I'm not objecting to using `gomod2nix` in nixpkgs, I'd just like to only allow one style to be used in nixpkgs that covers all but extreme cases so we have less bike shedding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188307
+base-commit: 786f03985974a7f0af1cebcaf22eedf962455c5d
