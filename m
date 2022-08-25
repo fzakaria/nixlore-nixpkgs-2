@@ -1,35 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 0.23.1 -> 0.28.1
-Date: Wed, 24 Aug 2022 18:46:15 +0000
-Message-ID: <170534.c1226103127@nixpkgs.nixlore.dev>
-In-Reply-To: <170534@nixpkgs.nixlore.dev>
-References: <170534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
+Date: Thu, 25 Aug 2022 12:15:53 +0000
+Message-ID: <170215.c1227178506@nixpkgs.nixlore.dev>
+In-Reply-To: <170215@nixpkgs.nixlore.dev>
+References: <170215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170534#issuecomment-1226103127
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1227178506
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @happysalada, I think I misunderstood your question regarding the failing tests (thought you mean the `doCheck`, not the `passthru.tests` :see_no_evil: )
-
-Yes, I think you are right with your assumption of an API Change breaking the test.
-
-The error mentioned is raised by an [assertion, checking whether the creation of an index in a new setup meilisearch instance was successful](https://github.com/NixOS/nixpkgs/blob/0b4b412714e798056424b5e01e04a8bf462a9859/nixos/tests/meilisearch.nix#L41):
-
-```
-assert len(indexes) == 1, "index wasn't created"
-```
-
-However, the endpoint in use (`/indexes`) returns the following (with the index already created):
-```
-{'results': [{'uid': 'movies', 'createdAt': '2022-08-24T18:08:52.727732992Z', 'updatedAt': '2022-08-24T18:08:52.727732992Z', 'primaryKey': None}], 'offset': 0, 'limit': 20, 'total': 1}
-```
-
-Therefore, the assumption's `len(index)` returns `4`, causing the error.
-
----
-
-The simplest fix would be to us the JSON's `total` attribute, representing the count of indexes.
-I will open a PR right away.
+I tested the compilation for a bit, but stumbled upon a `prelink` compilation error. It was fixed in da1ea54ad82fee3b3f5a825cb4f7151457c87f01, so if you could rebase your PR, it would help me test this further. But since it went pretty far, I think we can be pretty confident that it works.
