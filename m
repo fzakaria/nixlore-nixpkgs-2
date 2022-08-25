@@ -1,13 +1,13 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nat: Use the package specified in networking.firewall.package
-Date: Thu, 25 Aug 2022 17:26:29 +0000
-Message-ID: <181334.rc955240150@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 19:49:23 +0000
+Message-ID: <181334.rc955361131@nixpkgs.nixlore.dev>
 In-Reply-To: <181334.rc954973515@nixpkgs.nixlore.dev>
 References: <181334@nixpkgs.nixlore.dev> <181334.rc954973515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181334#discussion_r955240150
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181334#discussion_r955361131
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      environment.systemPackages = [ pkgs.iptables ];
 > +      environment.systemPackages = optional (!config.networking.firewall.enable) config.networking.firewall.package;
 
-The intention is to have iptables in systemPackages (the existing behavior) even when firewall is _not_ enabled.
+That seems like weird behavior, cc. @andir @flokli
