@@ -1,38 +1,36 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] gnupg: Fix regression when using YubiKey devices
-Date: Thu, 25 Aug 2022 11:53:16 +0000
-Message-ID: <188284.patch.f2805f293dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] cmake: 3.24.0 -> 3.24.1
+Date: Thu, 25 Aug 2022 11:53:17 +0000
+Message-ID: <188284.patch.410a9ae7000e@nixpkgs.nixlore.dev>
 In-Reply-To: <188284@nixpkgs.nixlore.dev>
 References: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/f2805f293dd95bbc32bd49134263f52d8212508d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/410a9ae7000e5dc2c6ca55b1c8b3cb188b841708
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as smart cards.
 ---
- pkgs/tools/security/gnupg/23.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
-index b93e533e6fd8..af28b4903df2 100644
---- a/pkgs/tools/security/gnupg/23.nix
-+++ b/pkgs/tools/security/gnupg/23.nix
-@@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 0bdc6514cf7e..7badaccf8ab1 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -37,11 +37,11 @@ stdenv.mkDerivation rec {
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.24.0";
++  version = "3.24.1";
  
-     # Patch for DoS vuln from https://seclists.org/oss-sec/2022/q3/27
-     ./v3-0001-Disallow-compressed-signatures-and-certificates.patch
-+
-+    # Fix regression when using YubiKey devices as smart cards.
-+    # See https://dev.gnupg.org/T6070 for details.
-+    # Committed upstream, remove this patch when updating to the next release.
-+    (fetchpatch {
-+      url = "https://dev.gnupg.org/rGf34b9147eb3070bce80d53febaa564164cd6c977?diff=1";
-+      sha256 = "sha256-J/PLSz8yiEgtGv+r3BTGTHrikV70AbbHQPo9xbjaHFE=";
-+    })
-   ];
-   postPatch = ''
-     sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
+   src = fetchurl {
+     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-wrYffN7LFXbK0l+Rio9CuGhdiKgy/UtiueD6MukVplg=";
++    sha256 = "sha256-STHid6TbGoBfE7qnATp3V6DL/lt5MogpJccGHZ0fqCs=";
+   };
+ 
+   patches = [
