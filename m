@@ -1,17 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: Build emacs packages on Hydra
-Date: Thu, 25 Aug 2022 01:51:48 +0000
-Message-ID: <188110.r1084689145@nixpkgs.nixlore.dev>
-In-Reply-To: <188110@nixpkgs.nixlore.dev>
-References: <188110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmplay2: 22.06.16 -> 22.08.21
+Date: Thu, 25 Aug 2022 01:52:24 +0000
+Message-ID: <188100.merged.1661392344@nixpkgs.nixlore.dev>
+In-Reply-To: <188100@nixpkgs.nixlore.dev>
+References: <188100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188110#pullrequestreview-1084689145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188100
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 31c252e209d4a766b3f5d5267a8adc79dd7a3b35.
