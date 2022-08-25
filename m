@@ -1,93 +1,47 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python.pkgs.sphinxcontrib-openapi: switch to cilium fork
-Date: Thu, 25 Aug 2022 11:06:09 +0000
-Message-ID: <188280.patch.4c9c4cf95ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <188280@nixpkgs.nixlore.dev>
-References: <188280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] nixos/{jitsi-meet,prosody}: Reload prosody after switch
+Date: Thu, 25 Aug 2022 11:07:56 +0000
+Message-ID: <188281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280/commits/4c9c4cf95ae1c00953e26c0a55c6f608e6bcdfdc
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188281
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fork uses m2r instead of mdinclude.
+Jitsi breaks after switch, not allowing a second person to join a meeting.
+This should fix the poblem.
+See Issue:
+https://github.com/NixOS/nixpkgs/issues/117212
 
-m2r is unmaintained and incompatible with recent versions of mistune.
+Should I sqash the commits together or keep it as is?
 
-See
+###### Description of changes
+Adds `ReloadIfChanged=` to the systemd service configuration.
 
- - https://github.com/cilium/cilium/commit/b9862461568dd41d4dc8924711d4cc363907270b
- - https://github.com/cilium/openapi/commit/cd829a05caebd90b31e325d4c9c2714b459d135f
+###### Things done
 
-for details.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../sphinxcontrib-openapi/default.nix         | 37 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index c85d967222e3..fbdeb9ae00a3 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -1,26 +1,46 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, deepmerge
-+, fetchFromGitHub
-+, fetchpatch
- , isPy27
- , setuptools-scm
--, m2r
--, pyyaml
- , jsonschema
-+, picobox
-+, pyyaml
-+, sphinx-mdinclude
- , sphinxcontrib_httpdomain
- }:
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-openapi";
--  version = "0.7.0";
-+  version = "unstable-2022-08-26";
-   disabled = isPy27;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1c1bd10d7653912c59a42f727c62cbb7b75f7905ddd9ccc477ebfd1bc69f0cf3";
-+  # Switch to Cilums' fork of openapi, which uses m2r instead of mdinclude,
-+  # as m2r is unmaintained and incompatible with the version of mistune.
-+  # See
-+  # https://github.com/cilium/cilium/commit/b9862461568dd41d4dc8924711d4cc363907270b and
-+  # https://github.com/cilium/openapi/commit/cd829a05caebd90b31e325d4c9c2714b459d135f
-+  # for details.
-+  src = fetchFromGitHub {
-+    owner = "cilium";
-+    repo = "openapi";
-+    rev = "0ea3332fa6482114f1a8248a32a1eacb61aebb69";
-+    hash = "sha256-a/oVMg9gGTD+NClfpC2SpjbY/mIcZEVLLOR0muAg5zY=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ pyyaml jsonschema m2r sphinxcontrib_httpdomain ];
-+  propagatedBuildInputs = [
-+    deepmerge
-+    jsonschema
-+    picobox
-+    pyyaml
-+    sphinx-mdinclude
-+    sphinxcontrib_httpdomain
-+  ];
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   doCheck = false;
- 
-@@ -29,5 +49,4 @@ buildPythonPackage rec {
-     description = "OpenAPI (fka Swagger) spec renderer for Sphinx";
-     license = licenses.bsd0;
-   };
--
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/188281
+base-commit: d1e54d3cb0ba6e43cf9355fd1a3d55c9334b9f4f
