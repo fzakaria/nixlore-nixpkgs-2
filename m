@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.14.6 -> 2.14.7
-Date: Thu, 25 Aug 2022 11:52:16 +0000
-Message-ID: <188283.merged.1661428336@nixpkgs.nixlore.dev>
-In-Reply-To: <188283@nixpkgs.nixlore.dev>
-References: <188283@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-08-25
+Date: Thu, 25 Aug 2022 11:52:28 +0000
+Message-ID: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188283
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbf9a129d273d203a98c2fefe8bda52af42ab5e3.
+- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
+- important job(s): [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
+- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/186941
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188284
+base-commit: 0868c44f3c3f82a38b79695cac80e220cc3188bc
