@@ -1,12 +1,12 @@
 From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.22.1 -> 0.23.0
-Date: Thu, 25 Aug 2022 06:16:24 +0000
-Message-ID: <188209.r1084839545@nixpkgs.nixlore.dev>
-In-Reply-To: <188209@nixpkgs.nixlore.dev>
-References: <188209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala:_3.1.0_=E2=86=92_3.1.3?=
+Date: Thu, 25 Aug 2022 06:16:48 +0000
+Message-ID: <188210.r1084839865@nixpkgs.nixlore.dev>
+In-Reply-To: <188210@nixpkgs.nixlore.dev>
+References: <188210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188209#pullrequestreview-1084839545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188210#pullrequestreview-1084839865
 X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
