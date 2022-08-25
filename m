@@ -1,21 +1,56 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2022-08-25
-Date: Thu, 25 Aug 2022 11:52:28 +0000
-Message-ID: <188284@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libmysqlconnectorcpp: pin to openssl_1_1
+Date: Thu, 25 Aug 2022 11:52:29 +0000
+Message-ID: <188284.patch.b17c551aa2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <188284@nixpkgs.nixlore.dev>
+References: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/b17c551aa2bc948181a5e62e4fd4e813c2cb224c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: [nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy)
-- important job(s): [hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents](https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents)
-- jobset: [hydra.nixos.org/jobset/nixpkgs/staging-next](https://hydra.nixos.org/jobset/nixpkgs/staging-next)
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/186941
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188284
-base-commit: 0868c44f3c3f82a38b79695cac80e220cc3188bc
+ pkgs/development/compilers/dotnet/build-dotnet.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                    | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index f8cf3d302ec4..6cc7dace6f15 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -15,7 +15,7 @@ assert if type == "sdk" then packages != null else true;
+ , autoPatchelfHook
+ , makeWrapper
+ , libunwind
+-, openssl
++, openssl_1_1
+ , libuuid
+ , zlib
+ , curl
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     icu
+     libunwind
+     libuuid
+-    openssl
++    openssl_1_1
+   ] ++ lib.optional stdenv.isLinux lttng-ust_2_12);
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12a40b658322..4f5d695a16f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19440,7 +19440,9 @@ with pkgs;
+ 
+   libmysofa = callPackage ../development/libraries/audio/libmysofa { };
+ 
+-  libmysqlconnectorcpp = callPackage ../development/libraries/libmysqlconnectorcpp { };
++  libmysqlconnectorcpp = callPackage ../development/libraries/libmysqlconnectorcpp {
++    openssl = openssl_1_1;
++  };
+ 
+   libnatpmp = callPackage ../development/libraries/libnatpmp { };
+ 
