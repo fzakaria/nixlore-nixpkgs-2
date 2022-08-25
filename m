@@ -1,55 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honggfuzz: pin to binutils-2.38 until upstream ports to 2.39
-Date: Thu, 25 Aug 2022 07:33:28 +0000
-Message-ID: <188262.patch.3bf810a75098@nixpkgs.nixlore.dev>
-In-Reply-To: <188262@nixpkgs.nixlore.dev>
-References: <188262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bthome-ble: 0.3.6 -> 0.3.6, python310Packages.sensor-state-data: 2.3.1 -> 2.3.2
+Date: Thu, 25 Aug 2022 07:33:59 +0000
+Message-ID: <188257.c1226887437@nixpkgs.nixlore.dev>
+In-Reply-To: <188257@nixpkgs.nixlore.dev>
+References: <188257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188262/commits/3bf810a750983d8d5fc36e7cb25df60891eb3a55
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188257#issuecomment-1226887437
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on binutils-2.39 branch as:
+Result of `nixpkgs-review pr 188257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    linux/bfd.c: In function 'arch_bfdDisasm':
-    linux/bfd.c:231:5: error: too few arguments to function 'init_disassemble_info'
-      231 |     init_disassemble_info(&info, instr, arch_bfdFPrintF);
-          |     ^~~~~~~~~~~~~~~~~~~~~
----
- pkgs/tools/security/honggfuzz/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+  25 packages built:
 
-diff --git a/pkgs/tools/security/honggfuzz/default.nix b/pkgs/tools/security/honggfuzz/default.nix
-index 300e41750bab..5d709a4441d3 100644
---- a/pkgs/tools/security/honggfuzz/default.nix
-+++ b/pkgs/tools/security/honggfuzz/default.nix
-@@ -1,5 +1,15 @@
--{ lib, stdenv, fetchFromGitHub, callPackage, makeWrapper, clang, llvm, libbfd
--, libopcodes, libunwind, libblocksruntime }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, callPackage
-+, makeWrapper
-+, clang
-+, llvm
-+# TODO: switch to latest versions when 2.6 release is out to include
-+#   https://github.com/google/honggfuzz/commit/90fdf81006614664ef05e5e3c6f94d91610f11b2
-+, libbfd_2_38, libopcodes_2_38
-+, libunwind
-+, libblocksruntime }:
- 
- stdenv.mkDerivation rec {
-   pname = "honggfuzz";
-@@ -21,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ llvm ];
--  propagatedBuildInputs = [ libbfd libopcodes libunwind libblocksruntime ];
-+  propagatedBuildInputs = [ libbfd_2_38 libopcodes_2_38 libunwind libblocksruntime ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.xiaomi_ble
+- python310Packages.atc-ble
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.bthome-ble
+- python310Packages.govee-ble
+- python310Packages.inkbird-ble
+- python310Packages.moat-ble
+- python310Packages.qingping-ble
+- python310Packages.sensor-state-data
+- python310Packages.sensorpush-ble
+- python310Packages.xiaomi-ble
+- python39Packages.atc-ble
+- python39Packages.bluetooth-sensor-state-data
+- python39Packages.bthome-ble
+- python39Packages.govee-ble
+- python39Packages.inkbird-ble
+- python39Packages.moat-ble
+- python39Packages.qingping-ble
+- python39Packages.sensor-state-data
+- python39Packages.sensorpush-ble
+- python39Packages.xiaomi-ble
