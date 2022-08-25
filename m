@@ -1,12 +1,12 @@
 From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: populate load-path recursively
-Date: Thu, 25 Aug 2022 02:11:08 +0000
-Message-ID: <161445.rc954438079@nixpkgs.nixlore.dev>
+Date: Thu, 25 Aug 2022 02:19:26 +0000
+Message-ID: <161445.rc954441106@nixpkgs.nixlore.dev>
 In-Reply-To: <161445.rc954433825@nixpkgs.nixlore.dev>
 References: <161445@nixpkgs.nixlore.dev> <161445.rc954433825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161445#discussion_r954438079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161445#discussion_r954441106
 X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +;;; Extend `load-path' to search for elisp files in subdirectories of all folders in `NIX_PROFILES'.
 > +;;; Non-Nix distros have similar logic in /usr/share/emacs/site-lisp/subdirs.el.
 
-Thanks so much for the review!
+P.S. I left out the `(fboundp 'normal-top-level-add-subdirs-to-load-path)` predicate because we know its present for Emacs built by Nixpkgs. Amusingly I just checked git blame on the Emacs source repo... that function was introduced all the way back in 1998.
 
-Here's the full contents of `usr/share/emacs/28.1/site-lisp/subdirs.el` from Arch's package:
-```elisp
-(if (fboundp 'normal-top-level-add-subdirs-to-load-path)
-    (normal-top-level-add-subdirs-to-load-path))
-```
-
-If you want to verify, you can download the package archive from https://archlinux.org/packages/extra/x86_64/emacs/
-
----
-
-Also, here's an excerpt from [the relevant Emac's info page](https://www.gnu.org/software/emacs/manual/html_node/elisp/Library-Search.html)
-> For each directory in load-path, Emacs then checks to see if it contains a file subdirs.el, and if so, loads it. The subdirs.el file is created when Emacs is built/installed, and contains code that causes Emacs to add any subdirectories of those directories to load-path. Both immediate subdirectories and subdirectories multiple levels down are added. But it excludes subdirectories whose names do not start with a letter or digit, and subdirectories named RCS or CVS, and subdirectories containing a file named .nosearch.
+And here's where the upstream Emacs makefile generates `subdirs.el` (lines 525-533): https://git.savannah.gnu.org/cgit/emacs.git/tree/Makefile.in?h=master#n525
