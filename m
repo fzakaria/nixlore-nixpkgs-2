@@ -1,41 +1,31 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbox-cli: update nautilus-dropbox url
-Date: Thu, 25 Aug 2022 14:35:25 +0000
-Message-ID: <188295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbox-cli: update nautilus-dropbox url
+Date: Thu, 25 Aug 2022 14:35:26 +0000
+Message-ID: <188295.patch.91b2e1f7ca89@nixpkgs.nixlore.dev>
+In-Reply-To: <188295@nixpkgs.nixlore.dev>
+References: <188295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188295/commits/91b2e1f7ca899997673138b5c46698d7f420140a
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://linux.dropboxstatic.com/packages/nautilus-dropbox-2020.03.04.tar.bz2 404s here, but https://linux.dropbox.com/packages/nautilus-dropbox-2020.03.04.tar.bz2 works. I've verified that the hash hasn't changed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188295
-base-commit: 3d4de2ae3eb4b80f767ef5caca8225f9d86ca03b
+ pkgs/applications/networking/dropbox/cli.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/dropbox/cli.nix b/pkgs/applications/networking/dropbox/cli.nix
+index f602bab27e8a..ffbf42715f53 100644
+--- a/pkgs/applications/networking/dropbox/cli.nix
++++ b/pkgs/applications/networking/dropbox/cli.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation {
+   outputs = [ "out" "nautilusExtension" ];
+ 
+   src = fetchurl {
+-    url = "https://linux.dropboxstatic.com/packages/nautilus-dropbox-${version}.tar.bz2";
++    url = "https://linux.dropbox.com/packages/nautilus-dropbox-${version}.tar.bz2";
+     sha256 = "1jjc835n2j61d23kvygdb4n4jsrw33r9mbwxrm4fqin6x01l2w7k";
+   };
+ 
