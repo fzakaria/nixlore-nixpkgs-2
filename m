@@ -1,15 +1,17 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: smartd_warning.sh can't find sed
-Date: Thu, 25 Aug 2022 19:04:34 +0000
-Message-ID: <188313.closed.1661454274@nixpkgs.nixlore.dev>
-In-Reply-To: <188313@nixpkgs.nixlore.dev>
-References: <188313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.13.1 -> 0.14.0
+Date: Thu, 25 Aug 2022 19:05:51 +0000
+Message-ID: <188312.r1085971009@nixpkgs.nixlore.dev>
+In-Reply-To: <188312@nixpkgs.nixlore.dev>
+References: <188312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188313
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188312#pullrequestreview-1085971009
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
