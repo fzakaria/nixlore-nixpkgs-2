@@ -1,15 +1,16 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "isti115" <isti115@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.43.3 -> 0.44.1
-Date: Thu, 25 Aug 2022 10:18:42 +0000
-Message-ID: <184356.merged.1661422722@nixpkgs.nixlore.dev>
-In-Reply-To: <184356@nixpkgs.nixlore.dev>
-References: <184356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vieb: 7.2.0 -> 9.5.0
+Date: Thu, 25 Aug 2022 18:16:06 +0000
+Message-ID: <184119.c1227609109@nixpkgs.nixlore.dev>
+In-Reply-To: <184119@nixpkgs.nixlore.dev>
+References: <184119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184356
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184119#issuecomment-1227609109
+X-GitHub-Login: isti115
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6edb99bc556a727ada5809384ee5bcec36de1e28.
+Builds and launches correctly for me, but executing `:version` outputs `Vieb 20.0.1` instead of `Vieb 9.0.0`. :thinking: 
+I guess that it retrieves the Electron version instead of the actual app version for some reason?
