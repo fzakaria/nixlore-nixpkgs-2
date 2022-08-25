@@ -1,63 +1,43 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia_x11_vulkan_beta: 470.62.13 -> 515.49.14
-Date: Thu, 25 Aug 2022 12:25:33 +0000
-Message-ID: <188191.c1227188696@nixpkgs.nixlore.dev>
-In-Reply-To: <188191@nixpkgs.nixlore.dev>
-References: <188191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] famistudio: 3.3.1 -> 4.0.1
+Date: Thu, 25 Aug 2022 12:27:17 +0000
+Message-ID: <188287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188191#issuecomment-1227188696
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188287
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages marked as broken and skipped:
+Changelogs: [4.0.0](https://github.com/BleuBleu/FamiStudio/releases/tag/4.0.0), [4.0.1](https://github.com/BleuBleu/FamiStudio/releases/tag/4.0.1)
 
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta_open
+Tested opening the application, playing some songs and exporting one to a video.
 
-  40 packages built:
+###### Things done
 
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_4_9.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_4_9.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_5_18.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_18.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_18_hardened.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_18_hardened.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_19.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_19.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_xanmod_tt.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod_tt.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188287
+base-commit: cbf9a129d273d203a98c2fefe8bda52af42ab5e3
