@@ -1,82 +1,45 @@
-From: "Alex Wied" <centromere@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-cryptography: init at 1.1
-Date: Thu, 25 Aug 2022 19:45:56 +0000
-Message-ID: <188316.patch.0f1a17e1a6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <188316@nixpkgs.nixlore.dev>
-References: <188316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rar: 6.11 -> 6.12
+Date: Thu, 25 Aug 2022 19:46:25 +0000
+Message-ID: <188317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188316/commits/0f1a17e1a6f9a681383aea2bb4872a03316bc707
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188317
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-cryptography/default.nix           | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-cryptography/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/django-cryptography/default.nix b/pkgs/development/python-modules/django-cryptography/default.nix
-new file mode 100644
-index 000000000000..6443e74aa378
---- /dev/null
-+++ b/pkgs/development/python-modules/django-cryptography/default.nix
-@@ -0,0 +1,43 @@
-+{ buildPythonPackage
-+, cryptography
-+, django
-+, django-appconf
-+, fetchFromGitHub
-+, lib
-+, python
-+, pythonOlder }:
-+
-+buildPythonPackage rec {
-+  pname = "django-cryptography";
-+  version = "1.1";
-+  disabled = pythonOlder "3.7";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "georgemarshall";
-+    repo = "django-cryptography";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-C3E2iT9JdLvF+1g+xhZ8dPDjjh25JUxLAtTMnalIxPk=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    cryptography
-+    django
-+    django-appconf
-+  ];
-+
-+  pythonImportsCheck = [ "django_cryptography" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} ./runtests.py
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/georgemarshall/django-cryptography";
-+    description = "A set of primitives for performing cryptography in Django";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ centromere ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d82696a1ce79..022c5428c228 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2489,6 +2489,8 @@ in {
- 
-   django-cors-headers = callPackage ../development/python-modules/django-cors-headers { };
- 
-+  django-cryptography = callPackage ../development/python-modules/django-cryptography { };
-+
-   django-csp = callPackage ../development/python-modules/django-csp { };
- 
-   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
+> RAR/Unix 6.12 release
+> CVE-2022-30333 security vulnerability is fixed in Unix RAR versions.
+>
+
+See https://nvd.nist.gov/vuln/detail/CVE-2022-30333
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188317
+base-commit: 00c57dfa98d6e193b027173b70efbedfc4724f22
