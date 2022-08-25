@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
-Date: Thu, 25 Aug 2022 15:03:28 +0000
-Message-ID: <188296.c1227383433@nixpkgs.nixlore.dev>
-In-Reply-To: <188296@nixpkgs.nixlore.dev>
-References: <188296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime: fix wrappers: avoid splitting args with spaces
+Date: Thu, 25 Aug 2022 15:04:16 +0000
+Message-ID: <188168.c1227384245@nixpkgs.nixlore.dev>
+In-Reply-To: <188168@nixpkgs.nixlore.dev>
+References: <188168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1227383433
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188168#issuecomment-1227384245
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/error-attribute-runtimeshell-missing-cross-compiling-aarch64-multiplatform-elm-binary/21216/3
+This should be fixed by #187653 too, along with some other issues.
