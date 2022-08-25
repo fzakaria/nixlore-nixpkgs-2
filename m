@@ -1,18 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
-Date: Wed, 24 Aug 2022 18:01:15 +0000
-Message-ID: <171136.c1226057913@nixpkgs.nixlore.dev>
-In-Reply-To: <171136@nixpkgs.nixlore.dev>
-References: <171136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtrx: 8.2.2 -> 8.3.1
+Date: Thu, 25 Aug 2022 21:45:41 +0000
+Message-ID: <171087.c1227792144@nixpkgs.nixlore.dev>
+In-Reply-To: <171087@nixpkgs.nixlore.dev>
+References: <171087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1226057913
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171087#issuecomment-1227792144
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current behavior I have with the xfce lock screen is:
-- fingerprint unlocks
-- if fingerprint fails, I can unlock with password
-(on 22.05)
+Result of `nixpkgs-review pr 171087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dtrx
