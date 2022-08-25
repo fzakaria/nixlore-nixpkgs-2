@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] Merge pull request #157171 from DarkKirb/soundtouch-2.3.1
-Date: Thu, 25 Aug 2022 11:53:37 +0000
-Message-ID: <188284.patch.7efd61a09a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python310Packages.cryptography: remove empty dev output
+Date: Thu, 25 Aug 2022 11:53:38 +0000
+Message-ID: <188284.patch.dc3e75802bf3@nixpkgs.nixlore.dev>
 In-Reply-To: <188284@nixpkgs.nixlore.dev>
 References: <188284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/7efd61a09a17bb43278a39958a64444832b268b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284/commits/dc3e75802bf3ca99dffb64a0578d3403d8e27ecd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7efd61a09a17bb43278a39958a64444832b268b9 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/cryptography/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 1442b784cb37..873d1b99356a 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -44,8 +44,6 @@ buildPythonPackage rec {
+ 
+   cargoRoot = "src/rust";
+ 
+-  outputs = [ "out" "dev" ];
+-
+   nativeBuildInputs = lib.optionals (!isPyPy) [
+     cffi
+   ] ++ [
