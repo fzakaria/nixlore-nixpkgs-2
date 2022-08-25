@@ -1,22 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: added patch to support master_preferences
-Date: Thu, 25 Aug 2022 18:54:45 +0000
-Message-ID: <187300.r1085950802@nixpkgs.nixlore.dev>
-In-Reply-To: <187300@nixpkgs.nixlore.dev>
-References: <187300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt_9: init at 9.0.0
+Date: Thu, 25 Aug 2022 19:42:51 +0000
+Message-ID: <187482.c1227687628@nixpkgs.nixlore.dev>
+In-Reply-To: <187482@nixpkgs.nixlore.dev>
+References: <187482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187300#pullrequestreview-1085950802
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187482#issuecomment-1227687628
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the comment. I updated the commit as per your suggestion to `fmt_latest`.
 
-An important question from me as the current Chromium maintainer:
-Are you willing to maintain that additional patch? I.e., I'll contact you if the patch breaks and you'll rebase it. I'm asking because I don't have the time and motivation for that and ~~would~~ will remove it before it delays a stable release.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In general I'm not keen on any additional Chromium patches but I'm fine with it as long as doesn't make maintaining Chromium even more time consuming.
+  1 package built:
 
-Also: Please write proper commit messages (https://cbea.ms/git-commit/). Thanks :) The current ones don't follow our Nixpkgs conventions and you should also add a brief description/body (the content of the PR description should be acceptable but some more details/information would make it even better). And in common.nix I'd also mention why we need this patch (for the new NixOS module functionality and I'd also add a link to the GitHub issue there or in the commit message).
+- fmt_latest
+
+I tried also `fmt_8` -> `fmt_latest` and did a nixpkgs-review, but many packages would become broken (it may look similar for `fmt_7`). So I think it must be done gradually and per package:
+```
+3 packages marked as broken and skipped:
+libsForQt512.plasma-vault libsForQt514.plasma-vault lizardfs
+
+51 packages failed to build:
+contour cryfs gerbera gnss-sdr gnuradio gnuradioMinimal gnuradio3_9Packages.gnuradio hal-hardware-analyzer irods irods-icommands kodi kodi-gbm kodi-wayland kodiPackages.a4ksubtitles kodiPackages.archive_tool kodiPackages.iagl kodiPackages.inputstream-adaptive kodiPackages.inputstream-ffmpegdirect kodiPackages.inputstream-rtmp kodiPackages.invidious kodiPackages.joystick kodiPackages.kodi-platform kodiPackages.libretro kodiPackages.libretro-genplus kodiPackages.libretro-mgba kodiPackages.libretro-snes9x kodiPackages.netflix kodiPackages.pvr-hdhomerun kodiPackages.pvr-hts kodiPackages.pvr-iptvsimple kodiPackages.steam-controller kodiPackages.vfs-libarchive kodiPackages.vfs-sftp libsForQt5.plasma-vault openroad python310Packages.qiskit python310Packages.qiskit-aer python310Packages.qiskit-finance python310Packages.qiskit-ibmq-provider python310Packages.qiskit-ignis python310Packages.qiskit-nature python310Packages.qiskit-optimization python39Packages.qiskit python39Packages.qiskit-aer python39Packages.qiskit-finance python39Packages.qiskit-ibmq-provider python39Packages.qiskit-ignis python39Packages.qiskit-nature python39Packages.qiskit-optimization vowpal-wabbit waybar
+
+27 packages built:
+ananicy-cpp bear cherrytree coeurl dwarfs easyeffects far2l fmt_latest folly furnace mariadb_107 mariadb_108 micromamba mtxclient nheko nrfutil pc-ble-driver pynitrokey python310Packages.pc-ble-driver-py python310Packages.vowpalwabbit python39Packages.pc-ble-driver-py python39Packages.vowpalwabbit spdlog wasmedge wdt yuzu-early-access yuzu-mainline
+```
+Should `fmt_latest` and the possible bumps fmt_x -> fmt_latest in various packages be backported to 22.05?
