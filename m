@@ -1,26 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.38 -> 2.39
-Date: Wed, 24 Aug 2022 21:22:17 +0000
-Message-ID: <185297.c1226381339@nixpkgs.nixlore.dev>
-In-Reply-To: <185297@nixpkgs.nixlore.dev>
-References: <185297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcc: fix Hydra builds for bootstrapTools.mips64el-linux-gnuabin32
+Date: Thu, 25 Aug 2022 03:16:05 +0000
+Message-ID: <185284.c1226721612@nixpkgs.nixlore.dev>
+In-Reply-To: <185284@nixpkgs.nixlore.dev>
+References: <185284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185297#issuecomment-1226381339
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284#issuecomment-1226721612
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More failures:
-
-* `init_disassemble_info()` API fallout:
-
-  - [x] eztrace: https://github.com/NixOS/nixpkgs/pull/188224
-  - [x] kcov: https://github.com/NixOS/nixpkgs/pull/188259
-  - [x] bpftrace: https://github.com/NixOS/nixpkgs/pull/188261
-  - [x] honggfuzz: https://github.com/NixOS/nixpkgs/pull/188262
-
-* `PTR` -> `void *` API cleanup fallout:
-
-  - [x] ucx: https://github.com/NixOS/nixpkgs/pull/188258
+[This Hydra build](https://hydra.nixos.org/build/188389586#tabs-summary) is the first one to include this PR, so it ought to produce a working bootstrap-files.
