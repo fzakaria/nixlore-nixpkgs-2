@@ -1,15 +1,27 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: Allow to specify additional options
-Date: Thu, 25 Aug 2022 18:04:39 +0000
-Message-ID: <188292.c1227598586@nixpkgs.nixlore.dev>
-In-Reply-To: <188292@nixpkgs.nixlore.dev>
-References: <188292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: additional config options
+Date: Thu, 25 Aug 2022 18:08:54 +0000
+Message-ID: <188273.rc955275805@nixpkgs.nixlore.dev>
+In-Reply-To: <188273.rc955236175@nixpkgs.nixlore.dev>
+References: <188273@nixpkgs.nixlore.dev> <188273.rc955236175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188292#issuecomment-1227598586
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#discussion_r955275805
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry would you mind having a look?
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -35,6 +35,30 @@ in
+> [...]
+>        };
+>  
+> +      configPath = mkOption {
+> +        type = types.nullOr types.path;
+> +        default = "/etc/klipper.cfg";
+> +        example = "/var/lib/klipper/printer.cfg";
+> +        description = lib.mdDoc "Path to Klipper config file.";
+> +      };
+
+ty, good idea)
