@@ -1,17 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomod2nix: init at 1.5.0
-Date: Thu, 25 Aug 2022 14:36:01 +0000
-Message-ID: <188272.c1227348149@nixpkgs.nixlore.dev>
-In-Reply-To: <188272@nixpkgs.nixlore.dev>
-References: <188272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uarmsolver: init at 0.2.4
+Date: Thu, 25 Aug 2022 14:39:50 +0000
+Message-ID: <188274.c1227353047@nixpkgs.nixlore.dev>
+In-Reply-To: <188274@nixpkgs.nixlore.dev>
+References: <188274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272#issuecomment-1227348149
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274#issuecomment-1227353047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry but I think burying the version in the toml is absolutely horrible.
-
-Ok, I don't see the problem. There is plenty of prior art in nixpkgs already.
+Please add yourself as a maintainer by adding an alphabetically sorted entry to `maintainers/maintainer-list.nix` and commit this change into a separate commit with the message ``maintainers: add NAME`` into this PR.
