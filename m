@@ -1,31 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.sphinxcontrib-openapi: unbreak, switch to cilium fork
-Date: Thu, 25 Aug 2022 19:18:05 +0000
-Message-ID: <188280.rc955334938@nixpkgs.nixlore.dev>
-In-Reply-To: <188280.rc955298052@nixpkgs.nixlore.dev>
-References: <188280@nixpkgs.nixlore.dev> <188280.rc955298052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver on darwin: patch library loading, run more tests
+Date: Thu, 25 Aug 2022 19:18:19 +0000
+Message-ID: <188194.rc955335234@nixpkgs.nixlore.dev>
+In-Reply-To: <188194.rc954337984@nixpkgs.nixlore.dev>
+References: <188194@nixpkgs.nixlore.dev> <188194.rc954337984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280#discussion_r955334938
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188194#discussion_r955335234
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/picobox/default.nix b/pkgs/development/python-modules/picobox/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+> @@ -39,6 +50,13 @@ unwrapped = stdenv.mkDerivation rec {
 > [...]
-> +}:
+>      # We need that to use wrapped executable and correct config file.
+>      sed '/^ExecStart=/d' -i systemd/kresd@.service.in
 > +
-> +buildPythonPackage rec {
-> +  pname = "picobox";
-> +  version = "2.2.0";
-> +
-> +  # currently broken on 3.10 due to https://github.com/ikalnytskyi/picobox/issues/55
-> +  disabled = isPy27 || pythonAtLeast "3.10";
+> +    # On x86_64-darwin loading by soname fails to find the libs, surprisingly.
+> +    # Even though they should already be loaded and they're in RPATH, too.
+> +    for f in daemon/lua/{kres,zonefile}.lua; do
+> +      substituteInPlace "$f" \
+> +        --replace "ffi.load("    "ffi.load('${lib.getLib knot-dns}/lib/' .. "
 
-I initially packaged this with tests, and then saw the some tests are broken, on Python 3.10, while they succeed on 3.9.
-
-See the [linked issue](https://github.com/ikalnytskyi/picobox/issues/55) for test logs.
-
-I'm not sure if openapi or other potential downstream consumers of this package make use of the (currently broken) functionality that picobox exposes, and rather mark it as broken for 3.10.
+OK, done.
