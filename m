@@ -1,236 +1,45 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trillian: re-package using gomod2nix
-Date: Thu, 25 Aug 2022 08:28:10 +0000
-Message-ID: <188272.patch.a69d2301a4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <188272@nixpkgs.nixlore.dev>
-References: <188272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper: additional config options
+Date: Thu, 25 Aug 2022 08:33:27 +0000
+Message-ID: <188273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272/commits/a69d2301a4bdf2e614504b15913e73011d13f6a5
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trillian/default.nix    |  29 +---
- pkgs/tools/misc/trillian/gomod2nix.toml | 167 ++++++++++++++++++++++++
- 2 files changed, 173 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/tools/misc/trillian/gomod2nix.toml
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/trillian/default.nix b/pkgs/tools/misc/trillian/default.nix
-index 4a76a3a0045d..500039feb862 100644
---- a/pkgs/tools/misc/trillian/default.nix
-+++ b/pkgs/tools/misc/trillian/default.nix
-@@ -1,32 +1,15 @@
- { lib
--, buildGoModule
-+, gomod2nix
- , fetchFromGitHub
- }:
- 
--buildGoModule rec {
-+gomod2nix.buildGoApplication {
-   pname = "trillian";
--  version = "1.5.0";
--  vendorSha256 = "sha256-235uQK4E/GLl5XLBd6lkTIgWIjT9MZZGnyfZbOoTFo0=";
--
--  src = fetchFromGitHub {
--    owner = "google";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-XZHVGuIN+5mFbaxOprhdHlpgz2NE2NsJxGWJciDMUqI=";
--  };
--
--  subPackages = [
--    "cmd/trillian_log_server"
--    "cmd/trillian_log_signer"
--    "cmd/createtree"
--    "cmd/deletetree"
--    "cmd/updatetree"
--  ];
--
--  meta = with lib; {
-+  pwd = ./.;
-+  meta = {
-     homepage = "https://github.com/google/trillian";
-     description = "A transparent, highly scalable and cryptographically verifiable data store.";
--    license = [ licenses.asl20 ];
--    maintainers = [ maintainers.adisbladis ];
-+    license = [ lib.licenses.asl20 ];
-+    maintainers = [ lib.maintainers.adisbladis ];
-   };
- }
-diff --git a/pkgs/tools/misc/trillian/gomod2nix.toml b/pkgs/tools/misc/trillian/gomod2nix.toml
-new file mode 100644
-index 000000000000..8854e5f49f10
---- /dev/null
-+++ b/pkgs/tools/misc/trillian/gomod2nix.toml
-@@ -0,0 +1,167 @@
-+schema = 3
-+subPackages = ["cmd/trillian_log_server", "cmd/trillian_log_signer", "cmd/createtree", "cmd/deletetree", "cmd/updatetree"]
-+goPackagePath = "github.com/google/trillian"
-+
-+[mod]
-+  [mod."bitbucket.org/creachadair/shell"]
-+    version = "v0.0.7"
-+    hash = "sha256-8tCzjb26WacDChPL08BLPiAPSwspr+GYJGiSMHVPdA8="
-+  [mod."cloud.google.com/go"]
-+    version = "v0.102.1"
-+    hash = "sha256-rv3MHFvIrN6AcrmWcWGSQwgaZLbjJMmJFi3bsfHoiO4="
-+  [mod."cloud.google.com/go/compute"]
-+    version = "v1.7.0"
-+    hash = "sha256-g+n7L36LC+NP4KaiEu9fCMn6S9fkxjp4PCLOp/oXV38="
-+  [mod."cloud.google.com/go/monitoring"]
-+    version = "v1.1.0"
-+    hash = "sha256-FnOrzs16NCqaFtb+3I0aYoDVUjg/3ooloMhybz0OiGE="
-+  [mod."cloud.google.com/go/spanner"]
-+    version = "v1.36.0"
-+    hash = "sha256-FHTrjvWrLJC6u6h4+sp1MNlK3kbaUSi1eVO0jJrXMaM="
-+  [mod."cloud.google.com/go/trace"]
-+    version = "v1.0.0"
-+    hash = "sha256-ezdTxi65b4Gkdo2vnc0ATso1upWLgombwPwwUaq+kFw="
-+  [mod."contrib.go.opencensus.io/exporter/stackdriver"]
-+    version = "v0.13.12"
-+    hash = "sha256-iUSrc8XdiJOj1OdPEnwGja8WpsvuhdIivjTboZMfZoE="
-+  [mod."github.com/aws/aws-sdk-go"]
-+    version = "v1.37.0"
-+    hash = "sha256-dJcjUQG3N7QzSmJsM7/P/DtUr2clheGSncX3/ZYlK7Y="
-+  [mod."github.com/beorn7/perks"]
-+    version = "v1.0.1"
-+    hash = "sha256-h75GUqfwJKngCJQVE5Ao5wnO3cfKD9lSIteoLp/3xJ4="
-+  [mod."github.com/census-instrumentation/opencensus-proto"]
-+    version = "v0.3.0"
-+    hash = "sha256-BsfAB8Mnqc/LFUjUrCT/WpkcYtdSyba4Zu+BnCmgND0="
-+  [mod."github.com/cespare/xxhash/v2"]
-+    version = "v2.1.2"
-+    hash = "sha256-YV9SmXDtmmgQylQUfrUgQLAPfqYexcHxegMBT+IX9qM="
-+  [mod."github.com/cncf/udpa/go"]
-+    version = "v0.0.0-20210930031921-04548b0d99d4"
-+    hash = "sha256-3E8BNhFNIdSJg92cUmfB2fAUawpcQPQxtSDO8S5h7Is="
-+  [mod."github.com/cncf/xds/go"]
-+    version = "v0.0.0-20211011173535-cb28da3451f1"
-+    hash = "sha256-Vn9KOztHYqlX4zO+MZ28NFYz7BpdZibKhUD3gAN/igo="
-+  [mod."github.com/coreos/go-semver"]
-+    version = "v0.3.0"
-+    hash = "sha256-ielBK5+kGscOuygfFNNr5iKuuF1qKBiXLlK8eGuA4Bw="
-+  [mod."github.com/coreos/go-systemd/v22"]
-+    version = "v22.3.2"
-+    hash = "sha256-rPrbVhxorJrdhUCrTH67imhVIuu4j5brPf4fJtpgnA4="
-+  [mod."github.com/envoyproxy/go-control-plane"]
-+    version = "v0.10.2-0.20220325020618-49ff273808a1"
-+    hash = "sha256-AKavO3tfcwHcax33tBhF4id7kKkNeqb6suCJx16ELsQ="
-+  [mod."github.com/envoyproxy/protoc-gen-validate"]
-+    version = "v0.3.0-java"
-+    hash = "sha256-x3uvwbEgeijJhPUEfHr9YG4uw+2EM3ILmd2N33fh/Pg="
-+  [mod."github.com/go-sql-driver/mysql"]
-+    version = "v1.6.0"
-+    hash = "sha256-mMIiUN5XUXxYOpdlMQMFzYB4AX2xrpGgkkEBL0jLKrg="
-+  [mod."github.com/gogo/protobuf"]
-+    version = "v1.3.2"
-+    hash = "sha256-pogILFrrk+cAtb0ulqn9+gRZJ7sGnnLLdtqITvxvG6c="
-+  [mod."github.com/golang/glog"]
-+    version = "v1.0.0"
-+    hash = "sha256-bglITqRgzi52zc6FoYYnfCvrjFWV4RVOacPCnbEBom4="
-+  [mod."github.com/golang/groupcache"]
-+    version = "v0.0.0-20210331224755-41bb18bfe9da"
-+    hash = "sha256-7Gs7CS9gEYZkbu5P4hqPGBpeGZWC64VDwraSKFF+VR0="
-+  [mod."github.com/golang/mock"]
-+    version = "v1.6.0"
-+    hash = "sha256-fWdnMQisRbiRzGT3ISrUHovquzLRHWvcv1JEsJFZRno="
-+  [mod."github.com/golang/protobuf"]
-+    version = "v1.5.2"
-+    hash = "sha256-IVwooaIo46iq7euSSVWTBAdKd+2DUaJ67MtBao1DpBI="
-+  [mod."github.com/google/go-cmp"]
-+    version = "v0.5.8"
-+    hash = "sha256-8zkIo+Sr1NXMnj3PNmvjX2sZKnAKWXOFvmnX7D9bwxQ="
-+  [mod."github.com/google/trillian"]
-+    version = "v1.5.0"
-+    hash = "sha256-FR/38pmpKK/i0NqFxva24kDqryblpVUfXRs0MJ/TCAI="
-+  [mod."github.com/googleapis/enterprise-certificate-proxy"]
-+    version = "v0.1.0"
-+    hash = "sha256-fxaElfiGGh1mLmltkFpVFdiuaagrLZLTW9btVpK13wg="
-+  [mod."github.com/googleapis/gax-go/v2"]
-+    version = "v2.4.0"
-+    hash = "sha256-zzat4+3iF2XBTQ6RZAUgsCbfK0HgO0nYhM4utA5dqz0="
-+  [mod."github.com/grpc-ecosystem/go-grpc-middleware"]
-+    version = "v1.3.0"
-+    hash = "sha256-seaTQMNz/lWzpR3ex2gSM1Yo2yD2q6bJQZvB1L3CONk="
-+  [mod."github.com/jmespath/go-jmespath"]
-+    version = "v0.4.0"
-+    hash = "sha256-xpT9g2qIXmPq7eeHUXHiDqJeQoHCudh44G/KCSFbcuo="
-+  [mod."github.com/matttproud/golang_protobuf_extensions"]
-+    version = "v1.0.1"
-+    hash = "sha256-ystDNStxR90j4CK+AMcEQ5oyYFRgWoGdvWlS0XQMDLQ="
-+  [mod."github.com/prometheus/client_golang"]
-+    version = "v1.13.0"
-+    hash = "sha256-5nC5FuGuAB71k6Dm4vBcmpPpBAKfvArO/yr7e9rfQfg="
-+  [mod."github.com/prometheus/client_model"]
-+    version = "v0.2.0"
-+    hash = "sha256-LTHxYPRgoggl+v89ly2/RkyPIuJlmZRdGs6ZRtK3zkk="
-+  [mod."github.com/prometheus/common"]
-+    version = "v0.37.0"
-+    hash = "sha256-B2v0WsP8uKWYBpZcrog/sQXStIXwWZcVLmfPgnh1ZZA="
-+  [mod."github.com/prometheus/procfs"]
-+    version = "v0.8.0"
-+    hash = "sha256-hgrilokQsXCOCCvwgOSfuErxoFAQpXM/+zNJKcMVHyM="
-+  [mod."github.com/prometheus/prometheus"]
-+    version = "v2.5.0+incompatible"
-+    hash = "sha256-oTy1WyLEgduNcLB9QGztYZ93kOGBHpzsFeF3HXFUJbA="
-+  [mod."github.com/transparency-dev/merkle"]
-+    version = "v0.0.1"
-+    hash = "sha256-pbAVN6/keLV6oFYx4Mwder3i0Yvt3UwlAOsiomRjbuQ="
-+  [mod."go.etcd.io/etcd/api/v3"]
-+    version = "v3.5.4"
-+    hash = "sha256-9CJIQOnvp1Nyulgw1/R9vEq6gT4DDwW8zRSBxDI4CWY="
-+  [mod."go.etcd.io/etcd/client/pkg/v3"]
-+    version = "v3.5.4"
-+    hash = "sha256-EqHkVeXEvkceGU2ITV8r45CqVBYRvJnxbt9n3+dWrS0="
-+  [mod."go.etcd.io/etcd/client/v3"]
-+    version = "v3.5.4"
-+    hash = "sha256-QgvbZJyALDQbfrjNw2RQ+9nHvgD/WX9vdpdmoQcYxCY="
-+  [mod."go.opencensus.io"]
-+    version = "v0.23.0"
-+    hash = "sha256-R3O9GyNtv6j0ic7s+2xkLLaLzbJEop0Otj1nJDFBjsg="
-+  [mod."go.uber.org/atomic"]
-+    version = "v1.9.0"
-+    hash = "sha256-D8OtLaViqPShz1w8ijhIHmjw9xVaRu0qD2hXKj63r4Q="
-+  [mod."go.uber.org/multierr"]
-+    version = "v1.8.0"
-+    hash = "sha256-WHWgw6hLI4tPKEqJt+WC38yt64OGCXfkUJDem6mM+Mw="
-+  [mod."go.uber.org/zap"]
-+    version = "v1.21.0"
-+    hash = "sha256-ZqIYkENfis3vlN4Z1Ejdn9Nn0pU89tHtcAYcR+b2Kb0="
-+  [mod."golang.org/x/net"]
-+    version = "v0.0.0-20220722155237-a158d28d115b"
-+    hash = "sha256-TccMT2GgC1qKp8Yxk1zShJVvr29GemCqKSNJeYkjLo4="
-+  [mod."golang.org/x/oauth2"]
-+    version = "v0.0.0-20220622183110-fd043fe589d2"
-+    hash = "sha256-VLffpTpx3DlUzXB8mKiJfFzm4ZmgnLSUuLB5Ir0WQUg="
-+  [mod."golang.org/x/sync"]
-+    version = "v0.0.0-20220722155255-886fb9371eb4"
-+    hash = "sha256-ZZyIlxh+nqsOiWHstW7eHXN7RhHnbSL2eDIzcve07Q0="
-+  [mod."golang.org/x/sys"]
-+    version = "v0.0.0-20220722155257-8c9f86f7a55f"
-+    hash = "sha256-mXgFTb2vfUEjTPA6PX7CZTvKGJWaxoU2QplyI1GjC+w="
-+  [mod."golang.org/x/text"]
-+    version = "v0.3.7"
-+    hash = "sha256-XH2pUzzQx95O0rak00grQvfACfL+EmZiV7ZzJBkX+XY="
-+  [mod."golang.org/x/xerrors"]
-+    version = "v0.0.0-20220609144429-65e65417b02f"
-+    hash = "sha256-tl8pv3oddbz2+KoIp7PFDKsxjQF8ocjPF8XPsY3sw38="
-+  [mod."google.golang.org/api"]
-+    version = "v0.92.0"
-+    hash = "sha256-I6HTrgj6FoEkhJqgx6v1Vg/yUfDjow/tkkgmSy57qrc="
-+  [mod."google.golang.org/appengine"]
-+    version = "v1.6.7"
-+    hash = "sha256-zIxGRHiq4QBvRqkrhMGMGCaVL4iM4TtlYpAi/hrivS4="
-+  [mod."google.golang.org/genproto"]
-+    version = "v0.0.0-20220706185917-7780775163c4"
-+    hash = "sha256-ZiYU5xiLv7lmg3cn9FCOEKTKSnno8AtH4QQ0KbLHhvU="
-+  [mod."google.golang.org/grpc"]
-+    version = "v1.48.0"
-+    hash = "sha256-sF2W+L5IHiCO1t/SsHpmht1tPiXJ2RBiiosk+BngfKA="
-+  [mod."google.golang.org/protobuf"]
-+    version = "v1.28.1"
-+    hash = "sha256-sTJYgvlv5is7vHNxcuigF2lNASp0QonhUgnrguhfHSU="
+This allows for easier interop with Moonraker, as well as giving an
+ability to store klipper configuration files in /var/lib/klipper, thus not
+littering /etc with all the backups SAVE_CONFIG does.
+
+~~For backward compatibility, default config location is left as it is, however it would be nice to move it to /var/lib/klipper.~~
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188273
+base-commit: b11b13845d37065dec584f4fa9ef0f1d09c502b0
