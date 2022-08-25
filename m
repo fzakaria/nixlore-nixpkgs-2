@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: init at unstable-2022-06-05
-Date: Wed, 24 Aug 2022 23:38:48 +0000
-Message-ID: <186398.r1084621034@nixpkgs.nixlore.dev>
-In-Reply-To: <186398@nixpkgs.nixlore.dev>
-References: <186398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3-credentials: 0.12.1 -> 0.13
+Date: Thu, 25 Aug 2022 03:48:15 +0000
+Message-ID: <186515.merged.1661399295@nixpkgs.nixlore.dev>
+In-Reply-To: <186515@nixpkgs.nixlore.dev>
+References: <186515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186398#pullrequestreview-1084621034
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186515
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM
+Merged into master as 5bbc57aec6c9e9cd325cf7ef202a557dd2972fd1.
