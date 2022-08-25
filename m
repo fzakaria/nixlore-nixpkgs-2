@@ -1,80 +1,99 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python.pkgs.sphinx-mdinclude: init at 0.5.2
-Date: Thu, 25 Aug 2022 11:06:07 +0000
-Message-ID: <188280.patch.74653c2289a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python.pkgs.picobox: init
+Date: Thu, 25 Aug 2022 11:06:08 +0000
+Message-ID: <188280.patch.ee51f569cc06@nixpkgs.nixlore.dev>
 In-Reply-To: <188280@nixpkgs.nixlore.dev>
 References: <188280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280/commits/74653c2289a542172ec2061948f5b3f1882ff4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280/commits/ee51f569cc06b2649202fe84f6b1b47c661a7392
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This adds a dependency needed for recent sphinxcontrib-openapi.
 ---
- .../sphinx-mdinclude/default.nix              | 41 +++++++++++++++++++
+ .../python-modules/picobox/default.nix        | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-mdinclude/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/picobox/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-mdinclude/default.nix b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
+diff --git a/pkgs/development/python-modules/picobox/default.nix b/pkgs/development/python-modules/picobox/default.nix
 new file mode 100644
-index 000000000000..246c30e79664
+index 000000000000..6094b65efaac
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/picobox/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
++, fetchFromGitHub
 +, fetchpatch
-+, fetchPypi
-+, flit-core
-+, docutils
-+, mistune
-+, pygments
++, flask
++, isPy27
++, pytestCheckHook
++, pythonAtLeast
++, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-mdinclude";
-+  version = "0.5.2";
-+  format = "flit";
++  pname = "picobox";
++  version = "2.2.0";
 +
-+  src = fetchPypi {
-+    pname = "sphinx_mdinclude";
-+    inherit version;
-+    hash = "sha256-F7UVe1xNrz+vCbJOCxwyJQoxfwSCORW+qu9vDH7oEPc=";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "ikalnytskyi";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-B2A8GMhBFU/mb/JiiqtP+HvpPj5FYwaYO3gQN2QI6z0=";
 +  };
 +
-+  nativeBuildInputs = [ flit-core ];
-+  propagatedBuildInputs = [ mistune docutils ];
++  patches = [
++    (fetchpatch {
++      # already in master, but no new release yet.
++      # https://github.com/ikalnytskyi/picobox/issues/55
++      url = "https://github.com/ikalnytskyi/picobox/commit/1fcc4a0c26a7cd50ee3ef6694139177b5dfb2be0.patch";
++      hash = "sha256-/NIEzTFlZ5wG7jHT/YdySYoxT/UhSk29Up9/VqjG/jg=";
++      includes = [
++        "tests/test_box.py"
++        "tests/test_stack.py"
++      ];
++    })
++  ];
 +
-+  checkInputs = [ pygments ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  checkInputs = [
++    flask
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "picobox"
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/miyakogi/m2r";
-+    description = "Sphinx extension for including or writing pages in Markdown format.";
-+    longDescription = ''
-+      A simple Sphinx extension that enables including Markdown documents from within
-+      reStructuredText.
-+      It provides the .. mdinclude:: directive, and automatically converts the content of
-+      Markdown documents to reStructuredText format.
-+
-+      sphinx-mdinclude is a fork of m2r and m2r2, focused only on providing a Sphinx extension.
-+    '';
++    description = "Opinionated dependency injection framework";
++    homepage = "https://github.com/ikalnytskyi/picobox";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ flokli ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77438d1d63a5..025ae352ec48 100644
+index 025ae352ec48..eb3b661d6350 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10348,6 +10348,8 @@ in {
+@@ -6736,6 +6736,8 @@ in {
  
-   sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree { };
+   pickleshare = callPackage ../development/python-modules/pickleshare { };
  
-+  sphinx-mdinclude = callPackage ../development/python-modules/sphinx-mdinclude { };
++  picobox = callPackage ../development/python-modules/picobox { };
 +
-   sphinx_pypi_upload = callPackage ../development/python-modules/sphinx_pypi_upload { };
+   picos = callPackage ../development/python-modules/picos { };
  
-   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };
+   pid = callPackage ../development/python-modules/pid { };
