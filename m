@@ -1,44 +1,94 @@
-From: "GeorgesAlkhouri" <GeorgesAlkhouri@users.noreply.github.com>
+From: "Georges" <georges.alkhouri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tlpui: init at 1.5.0
-Date: Thu, 25 Aug 2022 10:51:07 +0000
-Message-ID: <188278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tlpui: init at 1.5.0
+Date: Thu, 25 Aug 2022 10:51:08 +0000
+Message-ID: <188278.patch.55cf28e91d51@nixpkgs.nixlore.dev>
+In-Reply-To: <188278@nixpkgs.nixlore.dev>
+References: <188278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188278/commits/55cf28e91d51df77932da6c12dbf1b98ffa697b0
 X-GitHub-Login: GeorgesAlkhouri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added tlpui as a nix package.
-
-> A GTK user interface for TLP written in Python
-https://github.com/d4nj1/TLPUI
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188278
-base-commit: 7de60eae375274fa70d5ee98ff046e169ae68d9d
+ pkgs/tools/misc/tlpui/default.nix | 55 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/misc/tlpui/default.nix
+
+diff --git a/pkgs/tools/misc/tlpui/default.nix b/pkgs/tools/misc/tlpui/default.nix
+new file mode 100644
+index 000000000000..8c06b84c7146
+--- /dev/null
++++ b/pkgs/tools/misc/tlpui/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  pkgs,
++  wrapGAppsHook,
++  fetchFromGitHub,
++  buildPythonPackage,
++}:
++with lib;
++  buildPythonPackage rec {
++    pname = "tlpui";
++    version = "1.5.0-5";
++
++    # src = fetchFromGitHub {
++    #   owner = "d4nj1";
++    #   repo = "TLPUI";
++    #   rev = "tlpui-${version}";
++    #   sha256 = "sha256-Xzp+UrgPQ6OHEgnQ1aRvaZ+NWCSjeLdXG88zlgsaTw0=";
++    # };
++
++    src = fetchFromGitHub {
++      owner = "GeorgesAlkhouri";
++      repo = "TLPUI";
++      rev = "4c8b381f74cc7a21c0c16f86fc0626a17f984eea";
++      sha256 = "sha256-URdYZJh9dcWhdtTQee7KUUaQngTNHppL/rb2NSPrSSE=";
++    };
++
++    doCheck = false;
++    # TODO enable tests
++    # checkInputs = with pkgs.python3Packages; [tox pycodestyle];
++    # checkPhase = "tox";
++    nativeBuildInputs = [wrapGAppsHook];
++
++    buildInputs = with pkgs; [
++      gtk3
++      cairo
++      gobject-introspection
++    ];
++    # sandbox = true;
++    propagatedBuildInputs = with pkgs; with pkgs.python3Packages; [pycairo pygobject3 tlp pciutils usbutils];
++
++    meta = {
++      homepage = "https://github.com/d4nj1/TLPUI";
++      description = "A GTK user interface for TLP written in Python";
++      longDescription = ''
++        The Python scripts in this project generate a GTK-UI to change TLP configuration files easily.
++        It has the aim to protect users from setting bad configuration and to deliver a basic overview of all the valid configuration values.
++      '';
++      license = licenses.gpl2Only;
++      platforms = platforms.linux;
++      maintainers = with maintainers; [];
++    };
++  }
++# nix-build -E '((import <nixpkgs> {}).pkgs.python3Packages.callPackage (import ./default.nix) { })'
++# nix-build -E '((import ../../../../default.nix {}).pkgs.python3Packages.callPackage (import ./default.nix) { })'
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7524e08d3ea..59801e4e5ff3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30979,6 +30979,8 @@ with pkgs;
+     inherit (linuxPackages) x86_energy_perf_policy;
+   };
+ 
++  tlpui = python3Packages.callPackage ../tools/misc/tlpui { };
++
+   tippecanoe = callPackage ../applications/misc/tippecanoe { };
+ 
+   tmatrix = callPackage ../applications/misc/tmatrix { };
