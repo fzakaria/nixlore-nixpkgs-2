@@ -1,15 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.tree-sitter-langs: Link to each grammar's query files
-Date: Thu, 25 Aug 2022 17:14:26 +0000
-Message-ID: <188303.merged.1661447666@nixpkgs.nixlore.dev>
-In-Reply-To: <188303@nixpkgs.nixlore.dev>
-References: <188303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: additional config options
+Date: Thu, 25 Aug 2022 17:18:27 +0000
+Message-ID: <188273.rc955233273@nixpkgs.nixlore.dev>
+In-Reply-To: <188273.patch.849c40b5f507@nixpkgs.nixlore.dev>
+References: <188273@nixpkgs.nixlore.dev> <188273.patch.849c40b5f507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188303
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#discussion_r955233273
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 786f03985974a7f0af1cebcaf22eedf962455c5d.
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -35,6 +35,30 @@ in
+> [...]
+> +      };
+> +
+> +      gcodeFolder = mkOption {
+> +        type = types.nullOr types.path;
+> +        default = null;
+> +        example = "/var/lib/klipper/gcodes";
+> +        description = lib.mdDoc ''
+> +          Path to Klipper GCode folder. This will create and set permissions on one if it doesn't exist.
+
+```suggestion
+          Path to Klipper GCode folder. It will be created if it doesn't already exist.
+```
