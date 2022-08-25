@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x11: Source startup files for various shells
-Date: Thu, 25 Aug 2022 20:58:59 +0000
-Message-ID: <187620.rc955418823@nixpkgs.nixlore.dev>
-In-Reply-To: <187620.patch.f7a252eaf0ce@nixpkgs.nixlore.dev>
-References: <187620@nixpkgs.nixlore.dev> <187620.patch.f7a252eaf0ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miller: 6.3.0 -> 6.4.0
+Date: Thu, 25 Aug 2022 21:37:50 +0000
+Message-ID: <187768.r1086141310@nixpkgs.nixlore.dev>
+In-Reply-To: <187768@nixpkgs.nixlore.dev>
+References: <187768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187620#discussion_r955418823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187768#pullrequestreview-1086141310
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sddm.nix b/nixos/tests/sddm.nix
-> @@ -65,5 +66,99 @@ let
-> [...]
-> +  in
-> +    lib.recursiveUpdate profileTestBase profileTest;
-> +
-> +  allTests = tests // profileTests;
->  in
-> -  lib.mapAttrs (lib.const makeTest) tests
-> +  lib.mapAttrs (lib.const makeTest) allTests
-> +
+Approved.
 
-One final new line to much
+Looks good.
+
+Reviewed-by: mstarzyk <mstarzyk@users.noreply.github.com>
