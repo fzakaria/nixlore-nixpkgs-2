@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: 0.1.20 -> 0.1.23
-Date: Fri, 26 Aug 2022 21:46:03 +0000
-Message-ID: <188432.r1087546208@nixpkgs.nixlore.dev>
-In-Reply-To: <188432@nixpkgs.nixlore.dev>
-References: <188432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastcore: 1.5.18 -> 1.5.22
+Date: Fri, 26 Aug 2022 21:46:15 +0000
+Message-ID: <188431.r1087546319@nixpkgs.nixlore.dev>
+In-Reply-To: <188431@nixpkgs.nixlore.dev>
+References: <188431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188432#pullrequestreview-1087546208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188431#pullrequestreview-1087546319
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,12 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 188432 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 188431 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
 
-- vscode-extensions.jnoortheen.nix-ide
+- ghdorker
+- python310Packages.fastcore
+- python310Packages.ghapi
+- python39Packages.fastcore
+- python39Packages.ghapi
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
