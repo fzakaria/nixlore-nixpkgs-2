@@ -1,48 +1,66 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/tests/pulseaudio: fix pavucontrol detection
-Date: Fri, 26 Aug 2022 14:03:54 +0000
-Message-ID: <188399.patch.e376bc6bee2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/pulseaudio: add pulse-access group
+Date: Fri, 26 Aug 2022 14:03:55 +0000
+Message-ID: <188399.patch.d106c00eae29@nixpkgs.nixlore.dev>
 In-Reply-To: <188399@nixpkgs.nixlore.dev>
 References: <188399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188399/commits/e376bc6bee2adb1a993a22303bbee09061d67510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188399/commits/d106c00eae2924c81430a00a16e4dbee62819316
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test tries to detect the presence of pavucontrol's
-window by looking for the tab label "Playback".
-However, the OCR mechanism fails to resolve the
-text, possibly due to the grey background color.
+According to pulseaudio(1), a system wide pulseaudio instance
+can only be accessed by members of the `pulse-access` group.
+This name seems to be hardcoded in
+pulseaudio -- I didn't find any switch to change it.
+We need to define the group so users can connect to the deamon.
 
-To fix this issue, we instead look for the name of the
-sound device ("Dummy Output") which gets resolved by OCR.
+This commit also fixes the systemwide pulseaudio vm test:
+Previously, the test user `alice`
+was just a member of the `audio` group.
+This blocked access to the daemon and failed the test.
+The commit changes the group assignment and fixes the vm test.
 
-Note: Strangely, the tab "Playback" *is* correctly
-resolved when the test is run in interactive mode.
-This might be due to the changed screen resolution,
-but I didn't investigate further.
-
-(cherry picked from commit 0fd253867885cebd9a8384110c0f0f50e9a5b327)
+(cherry picked from commit 7ba079505aa414bb01c53f9d1ed6f97112f791c4)
 ---
- nixos/tests/pulseaudio.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/pulseaudio.nix | 3 ++-
+ nixos/tests/pulseaudio.nix          | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index 01555d28b73f..346c97e3a17f 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -102,7 +102,7 @@ in {
+           each user that tries to use the sound system. The server runs
+           with user privileges. If true, one system-wide PulseAudio
+           server is launched on boot, running as the user "pulse", and
+-          only users in the "audio" group will have access to the server.
++          only users in the "pulse-access" group will have access to the server.
+           Please read the PulseAudio documentation for more details.
+ 
+           Don't enable this option unless you know what you are doing.
+@@ -310,6 +310,7 @@ in {
+       };
+ 
+       users.groups.pulse.gid = gid;
++      users.groups.pulse-access = {};
+ 
+       systemd.services.pulseaudio = {
+         description = "PulseAudio System-Wide Server";
 diff --git a/nixos/tests/pulseaudio.nix b/nixos/tests/pulseaudio.nix
-index f23be66fdda8..c553527a482c 100644
+index c553527a482c..16809228b9dd 100644
 --- a/nixos/tests/pulseaudio.nix
 +++ b/nixos/tests/pulseaudio.nix
-@@ -59,9 +59,9 @@ let
-           machine.screenshot("testPlay")
+@@ -40,7 +40,7 @@ let
+             environment.systemPackages = [ testers.testPlay pkgs.pavucontrol ]
+               ++ lib.optional pkgs.stdenv.isx86_64 testers.testPlay32;
+           } // lib.optionalAttrs systemWide {
+-            users.users.alice.extraGroups = [ "audio" ];
++            users.users.alice.extraGroups = [ "pulse-access" ];
+             systemd.services.pulseaudio.wantedBy = [ "multi-user.target" ];
+           };
  
-           # Pavucontrol only loads when Pulseaudio is running. If it isn't, the
--          # text "Playback" (one of the tabs) will never show.
-+          # text "Dummy Output" (sound device name) will never show.
-           machine.send_chars("pavucontrol\n")
--          machine.wait_for_text("Playback")
-+          machine.wait_for_text("Dummy Output")
-           machine.screenshot("Pavucontrol")
-         '';
-       });
