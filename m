@@ -1,35 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python310Packages.archinfo: 9.2.14 -> 9.2.15
-Date: Fri, 26 Aug 2022 12:24:23 +0000
-Message-ID: <188391.patch.0278afdf5daf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python310Packages.ailment: 9.2.14 -> 9.2.15
+Date: Fri, 26 Aug 2022 12:24:24 +0000
+Message-ID: <188391.patch.efbd46c0f19c@nixpkgs.nixlore.dev>
 In-Reply-To: <188391@nixpkgs.nixlore.dev>
 References: <188391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/0278afdf5daf6c321c7887cdd4077b8288b5d4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/efbd46c0f19cb5b97df2ed6dd6d4cdd016a3b341
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/archinfo/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ailment/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 651404e7fedc..92a81589233f 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -2,26 +2,24 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
--, nose
- , pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 30c524ce9bce..f90cc4683203 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -7,16 +7,16 @@
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.2.14";
 +  version = "9.2.15";
    format = "pyproject";
@@ -41,12 +35,8 @@ index 651404e7fedc..92a81589233f 100644
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-kWZ5z9Tn0SAqrGP4gtGfPny+kj/2ibSdTwp+0RCx40s=";
-+    hash = "sha256-K9EAyCvwgWhiZ+rkPKPGBr3lWYIIRCf0FAzPjIjrcU8=";
+-    hash = "sha256-Axjyqn1TtZbYdgaC6hOhIQM3FBs0a1oHNK8wLuWQLHM=";
++    hash = "sha256-CXJ9UVTrJzXumDJ6wghDbxVfZo9ZC67qBpz8B5D0DLo=";
    };
  
-   checkInputs = [
--    nose
-     pytestCheckHook
-   ];
- 
+   propagatedBuildInputs = [
