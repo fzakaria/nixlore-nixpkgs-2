@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eddyb" <eddyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
-Date: Fri, 26 Aug 2022 11:20:19 +0000
-Message-ID: <155426.c1228372170@nixpkgs.nixlore.dev>
-In-Reply-To: <155426@nixpkgs.nixlore.dev>
-References: <155426@nixpkgs.nixlore.dev>
+Subject: Re: GTK_THEME is not set by plasma wayland
+Date: Fri, 26 Aug 2022 14:19:32 +0000
+Message-ID: <155292.c1228549994@nixpkgs.nixlore.dev>
+In-Reply-To: <155292@nixpkgs.nixlore.dev>
+References: <155292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1228372170
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155292#issuecomment-1228549994
+X-GitHub-Login: eddyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+After fixing most GTK apps as described in https://github.com/NixOS/nixpkgs/issues/180720#issuecomment-1228334905 (on @SuperSamus' issue), I still seem to need `GTK_THEME` for anything *presumably* using `libadwaita` (based on https://wiki.archlinux.org/title/GTK#Themes):
+```console
+$ dconf read /org/gnome/desktop/interface/gtk-theme
+'Breeze'
+$ easyeffects # Still looks like Adwaita...
+$ GTK_THEME=Breeze-Dark easyeffects # Absolutely Breeze-y!
+```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1139
+So I'm worried I'll have to stick `GTK_THEME=Breeze-Dark` in my NixOS configuration.
