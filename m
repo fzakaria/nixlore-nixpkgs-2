@@ -1,25 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
-Date: Fri, 26 Aug 2022 12:29:10 +0000
-Message-ID: <188389.rc955992296@nixpkgs.nixlore.dev>
-In-Reply-To: <188389.patch.bc307040f3d1@nixpkgs.nixlore.dev>
-References: <188389@nixpkgs.nixlore.dev> <188389.patch.bc307040f3d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: support strings with absolute paths in `disabledModules`
+Date: Fri, 26 Aug 2022 12:29:15 +0000
+Message-ID: <188289.c1228428584@nixpkgs.nixlore.dev>
+In-Reply-To: <188289@nixpkgs.nixlore.dev>
+References: <188289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r955992296
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188289#issuecomment-1228428584
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/git/paf.nix b/pkgs/development/ocaml-modules/git/paf.nix
-> @@ -25,7 +25,7 @@
->  buildDunePackage {
->    pname = "git-paf";
->  
-> -  inherit (git) version src minimumOCamlVersion useDune2;
-> +  inherit (git) version src minimalOCamlVersion;
+Seems like a good idea.
+Please add a test case in `lib/tests/modules.sh`.
 
-```suggestion
-  inherit (git) version src;
-```
+I think we'll also want to support modules that have a `key` attr at some point. A little trickier, but seems feasible. Not something you have to do now, unless you feel like it. I think you'd have to invoke the module with `specialArgs` and `throw (msg attrName)` values for the `functionArgs` of the module.
