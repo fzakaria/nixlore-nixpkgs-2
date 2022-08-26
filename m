@@ -1,39 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tig: 2.5.6 -> 2.5.7
-Date: Fri, 26 Aug 2022 05:39:40 +0000
-Message-ID: <188355.patch.219fd334e08c@nixpkgs.nixlore.dev>
-In-Reply-To: <188355@nixpkgs.nixlore.dev>
-References: <188355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 2022.8.6 -> 2022.8.7
+Date: Fri, 26 Aug 2022 06:11:27 +0000
+Message-ID: <188324.merged.1661494287@nixpkgs.nixlore.dev>
+In-Reply-To: <188324@nixpkgs.nixlore.dev>
+References: <188324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188355/commits/219fd334e08c4a48d78a7f3f1e787f96fd779def
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188324
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- .../version-management/git-and-tools/tig/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-index bf8168b5ca5f..f4416dcc1340 100644
---- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tig";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "jonas";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-WJtva3LbzVqtcAt0kmnti3RZTPg/CBjk6JQYa2VzpSQ=";
-+    sha256 = "sha256-D5NQaxkGhwyBoScI7fZxnSHC0ABmsUeRf8pZCKooV3w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper autoreconfHook asciidoc xmlto docbook_xsl docbook_xml_dtd_45 findXMLCatalogs pkg-config ];
+Merged into master as 4862fd195f912101055728e14be5834a3d447d18.
