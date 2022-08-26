@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: rename from ipfs
-Date: Fri, 26 Aug 2022 12:37:36 +0000
-Message-ID: <183349.c1228436482@nixpkgs.nixlore.dev>
-In-Reply-To: <183349@nixpkgs.nixlore.dev>
-References: <183349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-telegram: 0.11.3 -> 0.12.0 and rework packaging
+Date: Fri, 26 Aug 2022 14:17:36 +0000
+Message-ID: <183261.c1228547660@nixpkgs.nixlore.dev>
+In-Reply-To: <183261@nixpkgs.nixlore.dev>
+References: <183261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183349#issuecomment-1228436482
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183261#issuecomment-1228547660
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 183261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/591
+  1 package failed to build:
+
+- mautrix-signal
+
+  6 packages built:
+
+- mautrix-facebook
+- mautrix-telegram
+- python310Packages.cryptg
+- python310Packages.mautrix (python310Packages.mautrix-appservice)
+- python39Packages.cryptg
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
