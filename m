@@ -1,15 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.10.1 -> 0.5.11
-Date: Fri, 26 Aug 2022 03:24:11 +0000
-Message-ID: <188319.merged.1661484251@nixpkgs.nixlore.dev>
-In-Reply-To: <188319@nixpkgs.nixlore.dev>
-References: <188319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.16.7 -> 1.17.1
+Date: Fri, 26 Aug 2022 03:24:31 +0000
+Message-ID: <188342.r1086352980@nixpkgs.nixlore.dev>
+In-Reply-To: <188342@nixpkgs.nixlore.dev>
+References: <188342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188342#pullrequestreview-1086352980
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43a70c7505185d808a50ade7c0d385f68a140bef.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
