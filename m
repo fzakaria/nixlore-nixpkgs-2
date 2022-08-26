@@ -1,20 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linkerd: 2.11.2 -> 2.12.0
-Date: Fri, 26 Aug 2022 19:12:14 +0000
-Message-ID: <188415.c1228828948@nixpkgs.nixlore.dev>
-In-Reply-To: <188415@nixpkgs.nixlore.dev>
-References: <188415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: fix plugin loading order
+Date: Fri, 26 Aug 2022 19:17:23 +0000
+Message-ID: <188205.c1228832717@nixpkgs.nixlore.dev>
+In-Reply-To: <188205@nixpkgs.nixlore.dev>
+References: <188205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188415#issuecomment-1228828948
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188205#issuecomment-1228832717
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- linkerd
-- linkerd_edge
+the test fails without the fix so all good. I will add a comment about why we need to set the rtp in a follow up PR.
