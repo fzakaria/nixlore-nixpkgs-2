@@ -1,21 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Split7fire" <Split7fire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jira-cli-go: build manpages
-Date: Fri, 26 Aug 2022 04:37:15 +0000
-Message-ID: <188320.r1086386625@nixpkgs.nixlore.dev>
-In-Reply-To: <188320@nixpkgs.nixlore.dev>
-References: <188320@nixpkgs.nixlore.dev>
+Subject: Package Request: XOD
+Date: Fri, 26 Aug 2022 05:05:16 +0000
+Message-ID: <188353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188320#pullrequestreview-1086386625
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188353
+X-GitHub-Login: Split7fire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Project description: A visual programming language for microcontrollers
 
-Diff and ofborg LGTM.
+Metadata
 
-Thanks and welcome aboard!
+    homepage URL: https://xod.io/
+    source URL: https://github.com/xodio/xod
+    license: GPL 3
+    platforms: Linux
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188353
