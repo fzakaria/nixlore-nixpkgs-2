@@ -1,15 +1,15 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkd.nix: added Group= option in sectionLink of systemd.networkd config
-Date: Fri, 26 Aug 2022 02:31:35 +0000
-Message-ID: <187444.c1227976214@nixpkgs.nixlore.dev>
-In-Reply-To: <187444@nixpkgs.nixlore.dev>
-References: <187444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsimd: 7.5.0 -> 8.1.0
+Date: Fri, 26 Aug 2022 03:25:11 +0000
+Message-ID: <187380.c1228009522@nixpkgs.nixlore.dev>
+In-Reply-To: <187380@nixpkgs.nixlore.dev>
+References: <187380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187444#issuecomment-1227976214
-X-GitHub-Login: peigongdsd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187380#issuecomment-1228009522
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So anyone here？This is quite a tiny patch, but it works. I've been using it to set netdev group on my own server for a long time.
+Disabled the problematic test suite (which is already failing in earlier versions), now this PR should be good to merge
