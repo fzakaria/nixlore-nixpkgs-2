@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python310Packages.ailment: 9.2.14 -> 9.2.15
-Date: Fri, 26 Aug 2022 12:24:24 +0000
-Message-ID: <188391.patch.efbd46c0f19c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python310Packages.claripy: 9.2.14 -> 9.2.15
+Date: Fri, 26 Aug 2022 12:24:25 +0000
+Message-ID: <188391.patch.006be6fbd7e0@nixpkgs.nixlore.dev>
 In-Reply-To: <188391@nixpkgs.nixlore.dev>
 References: <188391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/efbd46c0f19cb5b97df2ed6dd6d4cdd016a3b341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/006be6fbd7e035c15c0855a1db08d9a2dcd86a25
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ailment/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/claripy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index 30c524ce9bce..f90cc4683203 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index 78457c2da6ce..bc755166221b 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -14,16 +14,16 @@
  
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "claripy";
 -  version = "9.2.14";
 +  version = "9.2.15";
    format = "pyproject";
@@ -35,8 +35,17 @@ index 30c524ce9bce..f90cc4683203 100644
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-Axjyqn1TtZbYdgaC6hOhIQM3FBs0a1oHNK8wLuWQLHM=";
-+    hash = "sha256-CXJ9UVTrJzXumDJ6wghDbxVfZo9ZC67qBpz8B5D0DLo=";
+-    hash = "sha256-802ToJGxwJSFcnl3suQMPNz0/7HnqvqxCpy9u7iU6EE=";
++    hash = "sha256-3v5te+j3I4yzxoBO8kY8VGLCrWfb1iOz9GHzun1DT0I=";
    };
  
    propagatedBuildInputs = [
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+   postPatch = ''
+     # Use upstream z3 implementation
+     substituteInPlace setup.cfg \
+-      --replace "z3-solver >= 4.8.5.0" ""
++      --replace "z3-solver == 4.10.2.0" ""
+   '';
+ 
+   pythonImportsCheck = [
