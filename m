@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lua-packages.nix: use makeScopeWithSplicing
-Date: Fri, 26 Aug 2022 18:09:17 +0000
-Message-ID: <187934.rc956297437@nixpkgs.nixlore.dev>
-In-Reply-To: <187934.rc952016404@nixpkgs.nixlore.dev>
-References: <187934@nixpkgs.nixlore.dev> <187934.rc952016404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.carto: init at 1.2.0
+Date: Fri, 26 Aug 2022 19:52:45 +0000
+Message-ID: <187891.merged.1661543565@nixpkgs.nixlore.dev>
+In-Reply-To: <187891@nixpkgs.nixlore.dev>
+References: <187891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187934#discussion_r956297437
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-> @@ -43,12 +52,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ lua curl which ];
-> +  buildInputs = [ curl which ];
->  
->    postInstall = ''
->      sed -e "1s@.*@#! ${lua}/bin/lua$LUA_SUFFIX@" -i "$out"/bin/*
-> +
-> +    substituteInPlace $out/etc/luarocks/* \
-> +      --replace '${buildPackages.lua}' '${lua}'
-
-fixed by using `lua.luaOnBuild`
+Merged into master as 12f74551c79d33235229888af1df6c127d3aeb86.
