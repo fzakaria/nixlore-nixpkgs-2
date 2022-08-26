@@ -1,15 +1,15 @@
 From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Thu, 25 Aug 2022 23:34:39 +0000
-Message-ID: <185723.c1227856775@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2022 00:15:43 +0000
+Message-ID: <185723.c1227876834@nixpkgs.nixlore.dev>
 In-Reply-To: <185723@nixpkgs.nixlore.dev>
 References: <185723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1227856775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1227876834
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separate PR to bump luarocks-nix?
+I don't understand the error...
