@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, clang-tools: move libcxx before cflags
-Date: Fri, 26 Aug 2022 09:23:17 +0000
-Message-ID: <185569.c1228268525@nixpkgs.nixlore.dev>
-In-Reply-To: <185569@nixpkgs.nixlore.dev>
-References: <185569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update
+Date: Fri, 26 Aug 2022 15:11:39 +0000
+Message-ID: <185723.c1228617687@nixpkgs.nixlore.dev>
+In-Reply-To: <185723@nixpkgs.nixlore.dev>
+References: <185723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185569#issuecomment-1228268525
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1228617687
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking into this, `xcbuild` indeed builds with these commits. Now I'm verifying it indeed doesn't without them. (Apologies for not getting around to it sooner but I was away for a couple weeks and then nixpkgs-review gave me a hard time, so I'm checking things out manually for now.)
+Ah, makes sense. So what fetcher would work?
