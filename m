@@ -1,21 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.sphinxcontrib-openapi: unbreak, switch to cilium fork
-Date: Fri, 26 Aug 2022 10:03:00 +0000
-Message-ID: <188280.c1228306046@nixpkgs.nixlore.dev>
-In-Reply-To: <188280@nixpkgs.nixlore.dev>
-References: <188280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
+Date: Fri, 26 Aug 2022 10:11:59 +0000
+Message-ID: <188354.rc955891235@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.rc955757064@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.rc955757064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280#issuecomment-1228306046
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r955891235
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, the python 3.10 fix for picobox is already in master, there just hasn't been a release yet. I `fetchpatch`'ed the patch and removed the python 3.9 restriction.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -54,4 +54,24 @@
+> [...]
+>  
+> +  # find: String -> Path -> [ Path ]
+> +  #
+> +  # Given a suffix and directory, return a filtered list containing the full
+> +  # path to all files matching the given suffix recursively.
+> +  #
+> +  # Example:
+> +  #   find ".csv" "${glibc.dev}/include/protocols"
 
-Likewise, `sphinx-mdinclude` [docutils support was fixed too](https://github.com/amyreese/sphinx-mdinclude/issues/8), so no need to ship a downstream patch in nixpkgs, we can fetchpatch this commit too.
-
-In both cases, I linked to the issue/comment asking for a release containing the fixes.
-
-I'd like to wait until https://github.com/cilium/openapi/pull/1 is merged before merging this PR in, so we can point to the final commit there, too.
+Ah derp. I had been using this for CSVs and copy pasted my example, lol. Thank you!
