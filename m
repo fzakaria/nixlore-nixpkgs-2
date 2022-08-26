@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tessen: init at 2.1.2
-Date: Fri, 26 Aug 2022 09:20:17 +0000
-Message-ID: <187148.rc955846420@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2022 09:20:21 +0000
+Message-ID: <187148.rc955846471@nixpkgs.nixlore.dev>
 In-Reply-To: <187148.patch.9ba64cc54fd8@nixpkgs.nixlore.dev>
 References: <187148@nixpkgs.nixlore.dev> <187148.patch.9ba64cc54fd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#discussion_r955846420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#discussion_r955846471
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/tessen/default.nix b/pkgs/applications/misc/tessen/default.nix
 > @@ -0,0 +1,53 @@
-> [...]
-> +, pass
-> +, wl-clipboard
-> +, wtype
-> +, rofi
-> +, backend ? rofi
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> +{ lib
+> +, stdenv
 
 ```suggestion
-stdenvNoCC.mkDerivation rec {
+, stdenvNoCC
 ```
