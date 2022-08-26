@@ -1,69 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.accuweather: 0.3.0 -> 0.4.0
-Date: Fri, 26 Aug 2022 09:14:33 +0000
-Message-ID: <188376.patch.dae79f1dbba4@nixpkgs.nixlore.dev>
-In-Reply-To: <188376@nixpkgs.nixlore.dev>
-References: <188376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.thermopro-ble: init at 0.4.0
+Date: Fri, 26 Aug 2022 09:16:24 +0000
+Message-ID: <188363.merged.1661505384@nixpkgs.nixlore.dev>
+In-Reply-To: <188363@nixpkgs.nixlore.dev>
+References: <188363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188376/commits/dae79f1dbba498b6e1fb59fabcde96d26d773cce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188363
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/accuweather/default.nix         | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
-index 618510363683..c5040b0feace 100644
---- a/pkgs/development/python-modules/accuweather/default.nix
-+++ b/pkgs/development/python-modules/accuweather/default.nix
-@@ -3,6 +3,7 @@
- , aioresponses
- , buildPythonPackage
- , fetchFromGitHub
-+, orjson
- , pytest-asyncio
- , pytest-error-for-skips
- , pytestCheckHook
-@@ -11,14 +12,16 @@
- 
- buildPythonPackage rec {
-   pname = "accuweather";
--  version = "0.3.0";
--  disabled = pythonOlder "3.6";
-+  version = "0.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Kn2hP0mdnC4+Lk8wsTznC23CsYLYKhya+HlHox1Fo2o=";
-+    hash = "sha256-NnDpSOEIqPuPLIr0Ty6yjrs9WRKyhykcdyiRPB/cHEw=";
-   };
- 
-   postPatch = ''
-@@ -30,6 +33,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    orjson
-   ];
- 
-   checkInputs = [
-@@ -39,7 +43,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "accuweather" ];
-+  pythonImportsCheck = [
-+    "accuweather"
-+  ];
- 
-   meta = with lib; {
-     description = "Python wrapper for getting weather data from AccuWeather servers";
+Merged into master as 20cc34811f6e1d524ce267837aab25fce4bb312c.
