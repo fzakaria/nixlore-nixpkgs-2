@@ -1,57 +1,38 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glibcLocales: follow host platform endianness
-Date: Fri, 26 Aug 2022 09:37:16 +0000
-Message-ID: <188381.patch.81c37edce4ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/i18n: use glibcLocales from the host packages
+Date: Fri, 26 Aug 2022 09:37:17 +0000
+Message-ID: <188381.patch.09df3d551527@nixpkgs.nixlore.dev>
 In-Reply-To: <188381@nixpkgs.nixlore.dev>
 References: <188381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188381/commits/81c37edce4ce14a25ff7b35cbd0e1cb22a48c401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188381/commits/09df3d551527d858fe1a870c54f59942586c9d2e
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The locale-archive is dependent on the endianness of the host system
 ---
- pkgs/development/libraries/glibc/locales.nix | 23 +++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ nixos/modules/config/i18n.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-index bada8b3f31f7..d2cf0f89cb07 100644
---- a/pkgs/development/libraries/glibc/locales.nix
-+++ b/pkgs/development/libraries/glibc/locales.nix
-@@ -19,19 +19,26 @@ callPackage ./common.nix { inherit stdenv; } {
- 
-   extraNativeBuildInputs = [ glibc ];
- 
--  # Awful hack: `localedef' doesn't allow the path to `locale-archive'
--  # to be overriden, but you *can* specify a prefix, i.e. it will use
--  # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
--  # $TMPDIR as a prefix, meaning that the locale-archive is placed in
--  # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
--  buildPhase =
--    ''
-+  LOCALEDEF_FLAGS = [
-+    (if stdenv.hostPlatform.isLittleEndian
-+    then "--little-endian"
-+    else "--big-endian")
-+  ];
-+
-+  buildPhase = ''
-+      # Awful hack: `localedef' doesn't allow the path to `locale-archive'
-+      # to be overriden, but you *can* specify a prefix, i.e. it will use
-+      # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
-+      # $TMPDIR as a prefix, meaning that the locale-archive is placed in
-+      # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
-+      LOCALEDEF_FLAGS+=" --prefix=$TMPDIR"
-+
-       mkdir -p $TMPDIR/"${buildPackages.glibc.out}/lib/locale"
- 
-       echo 'C.UTF-8/UTF-8 \' >> ../glibc-2*/localedata/SUPPORTED
- 
-       # Hack to allow building of the locales (needed since glibc-2.12)
--      sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef --prefix='$TMPDIR',' ../glibc-2*/localedata/Makefile
-+      sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef $(LOCALEDEF_FLAGS),' ../glibc-2*/localedata/Makefile
-     ''
-       + lib.optionalString (!allLocales) ''
-       # Check that all locales to be built are supported
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index f73f10f0f369..b1efc00773dc 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -10,12 +10,12 @@ with lib;
+     i18n = {
+       glibcLocales = mkOption {
+         type = types.path;
+-        default = pkgs.buildPackages.glibcLocales.override {
++        default = pkgs.glibcLocales.override {
+           allLocales = any (x: x == "all") config.i18n.supportedLocales;
+           locales = config.i18n.supportedLocales;
+         };
+         defaultText = literalExpression ''
+-          pkgs.buildPackages.glibcLocales.override {
++          pkgs.glibcLocales.override {
+             allLocales = any (x: x == "all") config.i18n.supportedLocales;
+             locales = config.i18n.supportedLocales;
+           }
