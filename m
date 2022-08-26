@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Fri, 26 Aug 2022 12:48:56 +0000
-Message-ID: <188354.rc956008423@nixpkgs.nixlore.dev>
-In-Reply-To: <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
-References: <188354@nixpkgs.nixlore.dev> <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2022 12:51:12 +0000
+Message-ID: <188354.rc956010368@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.rc956008423@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.rc956008423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r956008423
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r956010368
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # ]
 > +  findSuffix = suffix: dir: (builtins.filter
 
-This seems a bit redundant when you could already do `find ".*\\.h"`.
+See the above resolved conversation https://github.com/NixOS/nixpkgs/pull/188354#discussion_r955759338, I do not believe that it's right to force regexp when suffixes are fine for a lot of cases.
