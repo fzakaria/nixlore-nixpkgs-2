@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nat: Use the package specified in networking.firewall.package
-Date: Thu, 25 Aug 2022 22:03:12 +0000
-Message-ID: <181334.rc955458097@nixpkgs.nixlore.dev>
-In-Reply-To: <181334.rc954973515@nixpkgs.nixlore.dev>
-References: <181334@nixpkgs.nixlore.dev> <181334.rc954973515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserver: init at 8.2.7
+Date: Fri, 26 Aug 2022 14:32:33 +0000
+Message-ID: <181543.merged.1661524353@nixpkgs.nixlore.dev>
+In-Reply-To: <181543@nixpkgs.nixlore.dev>
+References: <181543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181334#discussion_r955458097
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181543
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
-> @@ -319,7 +319,7 @@ in
->          }
->        ];
->  
-> -      environment.systemPackages = [ pkgs.iptables ];
-> +      environment.systemPackages = optional (!config.networking.firewall.enable) config.networking.firewall.package;
-
-I'll take a look at this tomorrow.
+Merged into master as d3c343f104d28737cac863452c088bcb33284e2e.
