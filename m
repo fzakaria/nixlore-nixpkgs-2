@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.adafruit-platformdetect: 3.27.1 -> 3.27.2
-Date: Fri, 26 Aug 2022 20:50:04 +0000
-Message-ID: <188424.patch.57a494592850@nixpkgs.nixlore.dev>
-In-Reply-To: <188424@nixpkgs.nixlore.dev>
-References: <188424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.christian-kohler.path-intellisense: 2.8.0 -> 2.8.1
+Date: Fri, 26 Aug 2022 20:53:36 +0000
+Message-ID: <188425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188424/commits/57a4945928509e2a17c5ab18938b13956f017f42
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188425
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+vscode-extensions.christian-kohler.path-intellisense: 2.8.0 -> 2.8.1
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index 0cb34b22bd0b..f9434454df16 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.27.1";
-+  version = "3.27.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-HAymQ08RauE8oATYzKE+UaqMsmNK3O+VyLLd6w/jPFc=";
-+    hash = "sha256-bsehvoX625Lr+5/ieYnIBUMUpkCv3mlDDCCf2UyXsMk=";
-   };
- 
-   nativeBuildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188425
+base-commit: 4919d1d95537128dcd9e2b4da13620d9179c5bb7
