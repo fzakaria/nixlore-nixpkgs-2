@@ -1,31 +1,29 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Fri, 26 Aug 2022 10:35:28 +0000
-Message-ID: <188354.rc955908842@nixpkgs.nixlore.dev>
-In-Reply-To: <188354.rc955759338@nixpkgs.nixlore.dev>
-References: <188354@nixpkgs.nixlore.dev> <188354.rc955759338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
+Date: Fri, 26 Aug 2022 10:44:06 +0000
+Message-ID: <188306.rc955915074@nixpkgs.nixlore.dev>
+In-Reply-To: <188306.patch.5357d2698138@nixpkgs.nixlore.dev>
+References: <188306@nixpkgs.nixlore.dev> <188306.patch.5357d2698138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r955908842
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#discussion_r955915074
+X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -54,4 +54,24 @@
+> diff --git a/pkgs/development/python-modules/apache-airflow/yarn.lock b/pkgs/development/python-modules/apache-airflow/yarn.lock
+> @@ -1390,23 +3770,22 @@ caniuse-api@^3.0.0:
 > [...]
-> +  # Returns:
-> +  #  [
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/routed.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/rwhod.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/talkd.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/timed.h"
-> +  # ]
-> +  find = suffix: dir: (builtins.filter
+> -    ansi-styles "^2.2.1"
+> -    escape-string-regexp "^1.0.2"
+> -    has-ansi "^2.0.0"
+> -    strip-ansi "^3.0.0"
+> -    supports-color "^2.0.0"
+> +caniuse-lite@^1.0.30001219:
+> +  version "1.0.30001312"
+> +  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001312.tgz#e11eba4b87e24d22697dae05455d5aea28550d5f"
 
-We're pretty limited to making this ergonomic though. With `builtins.match` we would force everyone to have to write regex. Then we can't have it be as easy as a shell `find ./. -name '*.h'` would be.
+I had to make a manual change to get a fully resolved URL (with the sha after the `#`), otherwise I was getting an error `Can't make a request in offline mode` from yarn.  I suspect this dependency comes from an npm lock file rather than yarn, hence the different format, but I don't know much about how this works.  I got the corrected install by manually running `yarn add caniuse-lite@1.0.30001312` and copying it from the generated yarn.lock.
 
-Either way, I've renamed it and added a more generic `find` function which is the same but operating on a `builtins.match` that you may like.
-
-I've also renamed the suffix based function to `findSuffix`. Since this is `lib.filesystems.findSuffix`, so the "by" is explainable by the fact that it is in the `filesystems` namespace.
+I've kept the old yarn.lock from upstream to make it clear that I've modified it.
