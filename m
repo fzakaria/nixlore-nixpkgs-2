@@ -1,85 +1,43 @@
-From: "Xander" <xandbi@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gruvbox-material-icons-gtk: init at unstable-2021-07-25
-Date: Fri, 26 Aug 2022 14:46:35 +0000
-Message-ID: <188402.patch.acbdc508a876@nixpkgs.nixlore.dev>
-In-Reply-To: <188402@nixpkgs.nixlore.dev>
-References: <188402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charybdis: support ziplinks by default
+Date: Fri, 26 Aug 2022 14:53:24 +0000
+Message-ID: <188403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188402/commits/acbdc508a8764822fcd48dc328e27945fd8795c6
-X-GitHub-Login: xerbalind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188403
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gruvbox-material-icons-gtk/default.nix    | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/data/icons/gruvbox-material-icons-gtk/default.nix
 
-diff --git a/pkgs/data/icons/gruvbox-material-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-material-icons-gtk/default.nix
-new file mode 100644
-index 000000000000..0533ad5516a1
---- /dev/null
-+++ b/pkgs/data/icons/gruvbox-material-icons-gtk/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gtk3
-+, gtk-engine-murrine
-+, hicolor-icon-theme
-+, breeze-icons
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gruvbox-material-gtk";
-+  version = "unstable-2021-07-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "TheGreatMcPain";
-+    repo = pname;
-+    rev = "cc255d43322ad646bb35924accb0778d5e959626";
-+    sha256 = "sha256-1O34p9iZelqRFBloOSZkxV0Z/7Jffciptpj3fwXPHbc=";
-+  };
-+
-+  nativeBuildInputs = [ gtk3 ];
-+
-+  propagatedBuildInputs = [ breeze-icons hicolor-icon-theme ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons
-+    cp -r icons/Gruvbox-Material-Dark $out/share/icons
-+    gtk-update-icon-cache $out/share/icons/Gruvbox-Material-Dark
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Gruvbox material icons for GTK based desktop environments";
-+    homepage = "https://github.com/TheGreatMcPain/gruvbox-material-gtk";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.xerbalind ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7745fc6afec1..b0f23cacaad8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25281,6 +25281,10 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
-   };
- 
-+  gruvbox-material-icons-gtk = callPackage ../data/icons/gruvbox-material-icons-gtk {
-+    inherit (plasma5Packages) breeze-icons;
-+  };
-+
-   gubbi-font = callPackage ../data/fonts/gubbi { };
- 
-   gyre-fonts = callPackage ../data/fonts/gyre {};
+###### Description of changes
+
+- Support ziplinks by providing zlib in the context.
+- Add myself as a maintainer as I run a small IRC server for a community using Charybdis and build a complicated module on the top of it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188403
+base-commit: bc745182528ded091a62da523fce04546af40886
