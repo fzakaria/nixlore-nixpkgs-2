@@ -1,43 +1,78 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Fri, 26 Aug 2022 05:22:21 +0000
-Message-ID: <188354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib: Add find and findSuffix to lib.filesystem
+Date: Fri, 26 Aug 2022 05:22:22 +0000
+Message-ID: <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
+In-Reply-To: <188354@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354/commits/782b27b50274d9b2cb74bad3259faa4b024c9531
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Add friendly functions to easily return a filtered list of files within
+a directory that match the given suffix or builtins.match regex. This
+would be similar to the common use case of `find x -name "*.y"` in
+shell.
 
-Add a friendly function to easily return a filtered list of files within
-a directory that match the given suffix. This would be similar to the
-common use case of `find x -name "*.y"` in shell.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Benoit de Chezelles <bew@users.noreply.github.com>
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188354
-base-commit: ac44ef87ab36610b31e7a0034c0010b780431f5b
+ lib/filesystem.nix | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 948196055203..50ad1ecae4c0 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -76,4 +76,48 @@ in
+       dir + "/${name}"
+   ) (builtins.readDir dir));
+ 
++  # findBySuffix: String -> Path -> [ Path ]
++  #
++  # Given a suffix and directory, return a filtered list containing the full
++  # path to all files matching the given suffix recursively.
++  #
++  # NOTE: If the path parameter is a derivation output, the derivation must be built
++  #       before evaluation can proceed. This is commonly called "import from derivation"
++  #       or IFD. Unlike a normal dependency, this creates a sequential bottleneck.
++  #       If possible, process such directories in a build script instead of the Nix language.
++  #       Nixpkgs disallows import from derivation. If the path parameter is a local directory,
++  #       this note does not apply.
++  #
++  # Example:
++  #   findSuffix ".h" ./src
++  #
++  # Returns:
++  #  [ "./src/foo.h" ]
++  findSuffix = suffix: dir: (builtins.filter
++    (x: (lib.hasSuffix suffix (toString x)))
++      (lib.filesystem.listFilesRecursive dir)
++  );
++
++  # find: String -> Path -> [ Path ]
++  #
++  # Given a POSIX regular expression and directory, return a filtered list containing the full
++  # path to all files matching the given regex recursively.
++  #
++  # NOTE: If the path parameter is a derivation output, the derivation must be built
++  #       before evaluation can proceed. This is commonly called "import from derivation"
++  #       or IFD. Unlike a normal dependency, this creates a sequential bottleneck.
++  #       If possible, process such directories in a build script instead of the Nix language.
++  #       Nixpkgs disallows import from derivation. If the path parameter is a local directory,
++  #       this note does not apply.
++  #
++  # Example:
++  #   find ".+\\.h" ./src
++  #
++  # Returns:
++  #  [ "./src/foo.h" ]
++  find = pattern: dir: (builtins.filter
++    (x: ((builtins.match pattern (toString x)) != null))
++      (lib.filesystem.listFilesRecursive dir)
++  );
++
+ }
