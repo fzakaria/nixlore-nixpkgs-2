@@ -1,42 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.thermopro-ble: init at 0.4.0
-Date: Fri, 26 Aug 2022 07:18:22 +0000
-Message-ID: <188363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.thermopro-ble: init at 0.4.0
+Date: Fri, 26 Aug 2022 07:18:23 +0000
+Message-ID: <188363.patch.b1dbcccb23f3@nixpkgs.nixlore.dev>
+In-Reply-To: <188363@nixpkgs.nixlore.dev>
+References: <188363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188363/commits/b1dbcccb23f36e1ded1d64c9afc1679fa89112a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library for Thermopro BLE devices
-
-https://github.com/bluetooth-devices/thermopro-ble
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188363
-base-commit: 8ab89c7196df9f2843eac3fa8d25d9d3a5bc2904
+ .../python-modules/thermopro-ble/default.nix  | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/thermopro-ble/default.nix
+
+diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
+new file mode 100644
+index 000000000000..a82430a8105c
+--- /dev/null
++++ b/pkgs/development/python-modules/thermopro-ble/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, bluetooth-sensor-state-data
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, sensor-state-data
++}:
++
++buildPythonPackage rec {
++  pname = "thermopro-ble";
++  version = "0.4.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "bluetooth-devices";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-YVSJG+H4kUMrsVUBNjW67V2s/ziYH6RzQIk6CvMfRfg=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    bluetooth-sensor-state-data
++    sensor-state-data
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=thermopro_ble --cov-report=term-missing:skip-covered" ""
++  '';
++
++  pythonImportsCheck = [
++    "thermopro_ble"
++  ];
++
++  meta = with lib; {
++    description = "Library for Thermopro BLE devices";
++    homepage = "https://github.com/bluetooth-devices/thermopro-ble";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a1045e102845..77438d1d63a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10807,6 +10807,8 @@ in {
+ 
+   thermobeacon-ble = callPackage ../development/python-modules/thermobeacon-ble { };
+ 
++  thermopro-ble = callPackage ../development/python-modules/thermopro-ble { };
++
+   thespian = callPackage ../development/python-modules/thespian { };
+ 
+   thinc = callPackage ../development/python-modules/thinc {
