@@ -1,16 +1,16 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: 1.16.7 -> 1.17.1
-Date: Fri, 26 Aug 2022 01:58:29 +0000
-Message-ID: <188342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: 1.16.7 -> 1.17.1
+Date: Fri, 26 Aug 2022 01:58:30 +0000
+Message-ID: <188342.patch.5b78302c38e0@nixpkgs.nixlore.dev>
+In-Reply-To: <188342@nixpkgs.nixlore.dev>
+References: <188342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188342/commits/5b78302c38e01d5bbd91c62b760508aa18c5d306
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 notable changes:
 - improved handling for disc with mastering errors, structure protection
@@ -39,28 +39,36 @@ MakeMKV v1.17.0 (27.6.2022 )
         Program failed on some DVD streams recorded from sattelite feed (TiVO DVD)
         Program could hang if internet connection wasn't available
 ```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188342
-base-commit: f6c433d5a61bb05c675562a1988d0a8177f3f9a1
+ pkgs/applications/video/makemkv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index c3d758268917..9fd289f6fae6 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -14,21 +14,21 @@
+ }:
+ 
+ let
+-  version = "1.16.7";
++  version = "1.17.1";
+   # Using two URLs as the first one will break as soon as a new version is released
+   src_bin = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
+     ];
+-    sha256 = "sha256-YjsYW2MmzDZqOMdYlqE0dZ399Qq8hJRQ9BCViNexLHs=";
++    sha256 = "sha256-B4SQiwf5/Icweg+VgQW34tN/XxDA7xoSgIVOfXwGsfM=";
+   };
+   src_oss = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
+     ];
+-    sha256 = "sha256-TL0PRP/pDg16qsbYi9RYyD0egNDaxuApmR86hiR/Rq8=";
++    sha256 = "sha256-DVcrG5N9lydct11xoUKz1VVCiuvVOmQWGlAP2nrnZv4=";
+   };
+ 
+ in mkDerivation {
