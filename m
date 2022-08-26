@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad_1_2: 1.2.9 -> 1.2.11
-Date: Fri, 26 Aug 2022 02:03:33 +0000
-Message-ID: <188343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad_1_2: 1.2.9 -> 1.2.11
+Date: Fri, 26 Aug 2022 02:03:34 +0000
+Message-ID: <188343.patch.7374e6644a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <188343@nixpkgs.nixlore.dev>
+References: <188343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188343/commits/7374e6644a6dd6a6ae7e73e4828544499bdfb571
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,36 @@ https://github.com/hashicorp/nomad/releases/tag/v1.2.11
 
 > https://github.com/hashicorp/nomad/commit/fa9836a0490d0f39ae72eb70212eec1c1f5aebfe
 > Backport of build: update to go1.19 into release/1.2.x
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188343
-base-commit: f6c433d5a61bb05c675562a1988d0a8177f3f9a1
+ pkgs/applications/networking/cluster/nomad/1.2.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.2.nix b/pkgs/applications/networking/cluster/nomad/1.2.nix
+index 5a35a9493e87..a478dc3b4fee 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.2.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.2.nix
+@@ -4,7 +4,7 @@
+ 
+ callPackage ./generic.nix {
+   inherit buildGoModule;
+-  version = "1.2.9";
+-  sha256 = "05pd4y5aq91ac73447aqr0pk56rx5qhqzzp5cw4w06yh5iry0bmn";
+-  vendorSha256 = "08nqqd3dz8bzxnh729kckvg59wnvmixmsh8g74nlxk90gq07zsn4";
++  version = "1.2.11";
++  sha256 = "sha256-mBaqTiPCPNjhdBKv4ydlNuJxGwFCcJTj4khaOJs9LQM=";
++  vendorSha256 = "sha256-2Draoydjsu15GK1QMHiZCB9ldTrAb0FwhO7MUH3s1Q8=";
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60a66681b7d9..b9c5cbccf78a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9120,7 +9120,7 @@ with pkgs;
+   # Upstream partially documents used Go versions here
+   # https://github.com/hashicorp/nomad/blob/master/contributing/golang.md
+   nomad_1_2 = callPackage ../applications/networking/cluster/nomad/1.2.nix {
+-    buildGoModule = buildGo117Module;
++    buildGoModule = buildGo119Module;
+   };
+   nomad_1_3 = callPackage ../applications/networking/cluster/nomad/1.3.nix {
+     buildGoModule = buildGo119Module;
