@@ -1,15 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] famistudio: 3.3.1 -> 4.0.1
-Date: Fri, 26 Aug 2022 00:38:52 +0000
-Message-ID: <188287.merged.1661474332@nixpkgs.nixlore.dev>
-In-Reply-To: <188287@nixpkgs.nixlore.dev>
-References: <188287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packwiz: unstable-2022-06-08 -> unstable-2022-08-25
+Date: Fri, 26 Aug 2022 00:39:47 +0000
+Message-ID: <188251.c1227889438@nixpkgs.nixlore.dev>
+In-Reply-To: <188251@nixpkgs.nixlore.dev>
+References: <188251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188251#issuecomment-1227889438
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c433d5a61bb05c675562a1988d0a8177f3f9a1.
+Result of `nixpkgs-review pr 188251` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- packwiz
