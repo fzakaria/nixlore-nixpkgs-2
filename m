@@ -1,15 +1,15 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tessen: init at 2.1.2
-Date: Fri, 26 Aug 2022 01:04:42 +0000
-Message-ID: <187148.c1227903624@nixpkgs.nixlore.dev>
-In-Reply-To: <187148@nixpkgs.nixlore.dev>
-References: <187148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkd.nix: added Group= option in sectionLink of systemd.networkd config
+Date: Fri, 26 Aug 2022 02:31:35 +0000
+Message-ID: <187444.c1227976214@nixpkgs.nixlore.dev>
+In-Reply-To: <187444@nixpkgs.nixlore.dev>
+References: <187444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187148#issuecomment-1227903624
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187444#issuecomment-1227976214
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My PR at #187900 adds the same package but a more recent version. It also seems mine has a bit more progress in terms of reviews (furthermore, mine uses fetchFromSourcehut to fetch the sourcehut version which is the official repo, the github one is a mirror, i don't think that matters though). Do I close mine? @magnouvean
+So anyone here？This is quite a tiny patch, but it works. I've been using it to set netdev group on my own server for a long time.
