@@ -1,46 +1,45 @@
-From: "Ryan Lahfa" <masterancpp@gmail.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charybdis: support ziplinks by default
-Date: Fri, 26 Aug 2022 14:53:25 +0000
-Message-ID: <188403.patch.7338ae5364c3@nixpkgs.nixlore.dev>
-In-Reply-To: <188403@nixpkgs.nixlore.dev>
-References: <188403@nixpkgs.nixlore.dev>
+Subject: GNOME Control Center dies on clicking "View and Customize Shortcuts"
+Date: Fri, 26 Aug 2022 15:07:34 +0000
+Message-ID: <188404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188403/commits/7338ae5364c3b9cb75de9a9b0442692f5525cb06
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188404
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Support ziplinks by providing zlib in the context.
-- Add myself as a maintainer as I run a small IRC server for a community using Charybdis and build a complicated module on the top of it.
----
- pkgs/servers/irc/charybdis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After clicking "View and Customize Shortcuts", Control Center dies. The following error can be seen if launched in terminal:
+```console
+(gnome-control-center:39317): GLib-GIO-ERROR **: 22:53:41.107: Settings schema 'org.gnome.GPaste' is not installed
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch `gnome-control-center` in terminal
+2. Go to keyboard settings
+3. Click "View and Customize Shortcuts"
 
-diff --git a/pkgs/servers/irc/charybdis/default.nix b/pkgs/servers/irc/charybdis/default.nix
-index 37d5b299837d..b1bbfa52901d 100644
---- a/pkgs/servers/irc/charybdis/default.nix
-+++ b/pkgs/servers/irc/charybdis/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, bison, flex, openssl, gnutls }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, bison, flex, openssl, gnutls, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "charybdis";
-@@ -26,13 +26,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook bison flex ];
--  buildInputs = [ openssl gnutls ];
-+  buildInputs = [ openssl gnutls zlib ];
- 
-   meta = with lib; {
-     description = "IRCv3 server designed to be highly scalable";
-     homepage    = "https://github.com/charybdis-ircd/charybdis";
-     license     = licenses.gpl2;
--    maintainers = with maintainers; [ lassulus ];
-+    maintainers = with maintainers; [ lassulus raitobezarius ];
-     platforms   = platforms.unix;
-   };
- 
+### Expected behavior
+The shortcut setting interface should appear.
+
+### Additional context
+I've set `programs.gpaste.enable = true` in my NixOS configuration. The error is likely to be related to GPaste, but GPaste works without issues for me so far.
+
+### Notify maintainers
+
+@bobby285271 @hedning @jtojnar @dasj19 @maxeaubrey
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.62, NixOS, 22.11 (Raccoon), 22.11pre403473.b784c5ae63d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(yes): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188404
