@@ -1,23 +1,21 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages: Fix formatting of the entire file
-Date: Fri, 26 Aug 2022 10:02:30 +0000
-Message-ID: <188382.patch.345923b0479d@nixpkgs.nixlore.dev>
-In-Reply-To: <188382@nixpkgs.nixlore.dev>
-References: <188382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.sphinxcontrib-openapi: unbreak, switch to cilium fork
+Date: Fri, 26 Aug 2022 10:03:00 +0000
+Message-ID: <188280.c1228306046@nixpkgs.nixlore.dev>
+In-Reply-To: <188280@nixpkgs.nixlore.dev>
+References: <188280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188382/commits/345923b0479d63b36b93d2c422f538ee019ab0be
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188280#issuecomment-1228306046
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 48298 +++++++++++++++--------------
- 1 file changed, 24161 insertions(+), 24137 deletions(-)
+Apparently, the python 3.10 fix for picobox is already in master, there just hasn't been a release yet. I `fetchpatch`'ed the patch and removed the python 3.9 restriction.
 
-[nixlore: this patch is 2050619 bytes, so its hunks are left out. The file headers below are complete.]
+Likewise, `sphinx-mdinclude` [docutils support was fixed too](https://github.com/amyreese/sphinx-mdinclude/issues/8), so no need to ship a downstream patch in nixpkgs, we can fetchpatch this commit too.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+In both cases, I linked to the issue/comment asking for a release containing the fixes.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/345923b0479d63b36b93d2c422f538ee019ab0be.patch
+I'd like to wait until https://github.com/cilium/openapi/pull/1 is merged before merging this PR in, so we can point to the final commit there, too.
