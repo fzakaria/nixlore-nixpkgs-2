@@ -1,31 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python310Packages.claripy: 9.2.14 -> 9.2.15
-Date: Fri, 26 Aug 2022 12:24:25 +0000
-Message-ID: <188391.patch.006be6fbd7e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python310Packages.cle: 9.2.14 -> 9.2.15
+Date: Fri, 26 Aug 2022 12:24:26 +0000
+Message-ID: <188391.patch.4399c8addad8@nixpkgs.nixlore.dev>
 In-Reply-To: <188391@nixpkgs.nixlore.dev>
 References: <188391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/006be6fbd7e035c15c0855a1db08d9a2dcd86a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188391/commits/4399c8addad87c2dc9bdd38601e541126597d4c7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 78457c2da6ce..bc755166221b 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 1932856fd956..e2cf9dac779f 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -15,7 +15,7 @@
  
- buildPythonPackage rec {
-   pname = "claripy";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.14";
 +  version = "9.2.15";
+ 
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -31,13 +31,13 @@ buildPythonPackage rec {
+   inherit version;
    format = "pyproject";
  
 -  disabled = pythonOlder "3.6";
@@ -35,17 +40,8 @@ index 78457c2da6ce..bc755166221b 100644
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-802ToJGxwJSFcnl3suQMPNz0/7HnqvqxCpy9u7iU6EE=";
-+    hash = "sha256-3v5te+j3I4yzxoBO8kY8VGLCrWfb1iOz9GHzun1DT0I=";
+-    hash = "sha256-ueR5reEmaI9drFMQn/CBHCW7DmsTWWYi1zCNaUQ2y7g=";
++    hash = "sha256-vGIthytW0gZy0X2OXuFwdBnPuvcWkV47FeaXZY8FCVc=";
    };
  
    propagatedBuildInputs = [
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     # Use upstream z3 implementation
-     substituteInPlace setup.cfg \
--      --replace "z3-solver >= 4.8.5.0" ""
-+      --replace "z3-solver == 4.10.2.0" ""
-   '';
- 
-   pythonImportsCheck = [
