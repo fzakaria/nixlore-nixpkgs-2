@@ -1,25 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lua-packages.nix: use makeScopeWithSplicing
-Date: Fri, 26 Aug 2022 03:20:54 +0000
-Message-ID: <187934.rc955615570@nixpkgs.nixlore.dev>
-In-Reply-To: <187934.rc954793459@nixpkgs.nixlore.dev>
-References: <187934@nixpkgs.nixlore.dev> <187934.rc954793459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
+Date: Fri, 26 Aug 2022 03:28:16 +0000
+Message-ID: <187960.rc955618036@nixpkgs.nixlore.dev>
+In-Reply-To: <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
+References: <187960@nixpkgs.nixlore.dev> <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187934#discussion_r955615570
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r955618036
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
-> @@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
->      cp openrussian $out/bin
->  
->      wrapProgram $out/bin/openrussian \
-> -      --prefix LUA_PATH ';' '${lua.pkgs.lib.genLuaPathAbsStr luaEnv}' \
-> -      --prefix LUA_CPATH ';' '${lua.pkgs.lib.genLuaCPathAbsStr luaEnv}'
-> +      --prefix LUA_PATH ';' '${lua.pkgs.luaLib.genLuaPathAbsStr luaEnv}' \
-> +      --prefix LUA_CPATH ';' '${lua.pkgs.luaLib.genLuaCPathAbsStr luaEnv}'
+> diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +buildFHSUserEnv {
+> +  name = "heroic";
+> +
+> +  runScript = "heroic";
+> +
+> +  targetPkgs = pkgs: with pkgs; [
+> +    heroic-unwrapped
+> +
 
-`luaLib` isn't in the pkgs scope so it would have to be inherit (which I don't like)
+```suggestion
+```
