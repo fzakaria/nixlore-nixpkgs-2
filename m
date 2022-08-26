@@ -1,15 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsStatic.cachix` fails to build
-Date: Fri, 26 Aug 2022 15:10:29 +0000
-Message-ID: <188401.c1228616197@nixpkgs.nixlore.dev>
-In-Reply-To: <188401@nixpkgs.nixlore.dev>
-References: <188401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-signald: fix output path
+Date: Fri, 26 Aug 2022 15:18:19 +0000
+Message-ID: <188387.rc956153787@nixpkgs.nixlore.dev>
+In-Reply-To: <188387.patch.d62730e1adaf@nixpkgs.nixlore.dev>
+References: <188387@nixpkgs.nixlore.dev> <188387.patch.d62730e1adaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188401#issuecomment-1228616197
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188387#discussion_r956153787
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicates https://github.com/cachix/cachix/issues/184
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix
+> @@ -19,9 +19,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
+> -  PKG_CONFIG_PURPLE_DATADIR = "${placeholder "out"}/share";
+> -
+> -  installFlags = [ "DESTDIR=$(out)" ];
+> +  PKG_CONFIG_PIDGIN_DATADIR = "${placeholder "out"}/share";
+
+I think it should still use `PKG_CONFIG_PURPLE_DATADIR`, so that Finch and other clients can use it, but the installFlags are probably causing the problem.
