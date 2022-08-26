@@ -1,17 +1,19 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastapi: 0.79.0 -> 0.79.1
-Date: Fri, 26 Aug 2022 18:23:58 +0000
-Message-ID: <187524.r1087367781@nixpkgs.nixlore.dev>
-In-Reply-To: <187524@nixpkgs.nixlore.dev>
-References: <187524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: 0.10.0 -> 0.11.0
+Date: Fri, 26 Aug 2022 21:15:26 +0000
+Message-ID: <187231.c1228955231@nixpkgs.nixlore.dev>
+In-Reply-To: <187231@nixpkgs.nixlore.dev>
+References: <187231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187524#pullrequestreview-1087367781
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187231#issuecomment-1228955231
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 187231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wd15 <wd15@users.noreply.github.com>
+  1 package built:
+
+- elixir_ls
