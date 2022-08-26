@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btrfs-progs: add udevSupport arg
-Date: Fri, 19 Aug 2022 17:40:52 +0000
-Message-ID: <174323.merged.1660930852@nixpkgs.nixlore.dev>
-In-Reply-To: <174323@nixpkgs.nixlore.dev>
-References: <174323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-sql-proxy: 1.30.0 -> 1.31.2
+Date: Fri, 26 Aug 2022 06:20:33 +0000
+Message-ID: <174437.c1228101070@nixpkgs.nixlore.dev>
+In-Reply-To: <174437@nixpkgs.nixlore.dev>
+References: <174437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174437#issuecomment-1228101070
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e234e5a1a9f11dcd7fcf7ab2053c609cabf952b.
+Result of `nixpkgs-review pr 174437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cloud-sql-proxy
