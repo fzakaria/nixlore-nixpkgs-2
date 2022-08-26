@@ -1,19 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-08-25
-Date: Fri, 26 Aug 2022 07:45:07 +0000
-Message-ID: <188284.c1228166335@nixpkgs.nixlore.dev>
-In-Reply-To: <188284@nixpkgs.nixlore.dev>
-References: <188284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
+Date: Fri, 26 Aug 2022 07:45:19 +0000
+Message-ID: <188354.rc955757064@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284#issuecomment-1228166335
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r955757064
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `python3.pkgs.graphviz` and `python3.pkgs.pygraphviz` both fail in `test_render` @dotlambda 
-  https://hydra.nixos.org/build/188590842
-  bisected to https://github.com/NixOS/nixpkgs/pull/188175 and reported upstream
-- [x] `python3.pkgs.moto` fails multiple tests due to incompatible werkzeug upgrade
-  https://hydra.nixos.org/build/188714289
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -54,4 +54,24 @@
+> [...]
+>  
+> +  # find: String -> Path -> [ Path ]
+> +  #
+> +  # Given a suffix and directory, return a filtered list containing the full
+> +  # path to all files matching the given suffix recursively.
+> +  #
+> +  # Example:
+> +  #   find ".csv" "${glibc.dev}/include/protocols"
+
+```suggestion
+  #   find ".h" "${glibc.dev}/include/protocols"
+```
