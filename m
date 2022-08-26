@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.werkzeug: add moto, sentry-sdk to passthru.tests, python310Packages.click: add typer to passthru.tests
-Date: Fri, 26 Aug 2022 14:17:48 +0000
-Message-ID: <188397.merged.1661523468@nixpkgs.nixlore.dev>
-In-Reply-To: <188397@nixpkgs.nixlore.dev>
-References: <188397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask: add key reverse dependencies
+Date: Fri, 26 Aug 2022 14:18:02 +0000
+Message-ID: <188377.merged.1661523482@nixpkgs.nixlore.dev>
+In-Reply-To: <188377@nixpkgs.nixlore.dev>
+References: <188377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188377
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a593beeaa8f23cbda9ef4d84d1a06104206aadbe.
+Merged into master as b76df7321ecfaca5b6f5a264704dfe70aa1e3a9d.
