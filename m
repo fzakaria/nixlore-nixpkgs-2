@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "xerbalind" <xerbalind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: msmtpq fails with `can't find the msmtp executable [ msmtp ]`
-Date: Fri, 26 Aug 2022 12:07:40 +0000
-Message-ID: <188380.closed.1661515660@nixpkgs.nixlore.dev>
-In-Reply-To: <188380@nixpkgs.nixlore.dev>
-References: <188380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] new maintainer
+Date: Fri, 26 Aug 2022 12:17:43 +0000
+Message-ID: <188390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188380
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188390
+X-GitHub-Login: xerbalind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188390
+base-commit: cef50cde2bd337c795159e8b26c7c246206b6740
