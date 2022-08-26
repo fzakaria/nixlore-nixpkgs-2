@@ -1,34 +1,48 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/tests/pulseaudio: fix url to mp3 sample file
-Date: Fri, 26 Aug 2022 14:03:53 +0000
-Message-ID: <188399.patch.757c0ee4c01d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/tests/pulseaudio: fix pavucontrol detection
+Date: Fri, 26 Aug 2022 14:03:54 +0000
+Message-ID: <188399.patch.e376bc6bee2a@nixpkgs.nixlore.dev>
 In-Reply-To: <188399@nixpkgs.nixlore.dev>
 References: <188399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188399/commits/757c0ee4c01de5c1c1e0856dc2bbeeb01e517f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188399/commits/e376bc6bee2adb1a993a22303bbee09061d67510
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old URL returns 404
+The test tries to detect the presence of pavucontrol's
+window by looking for the tab label "Playback".
+However, the OCR mechanism fails to resolve the
+text, possibly due to the grey background color.
 
-(cherry picked from commit 7df2bb1902e5bfe7a9891c66e11ac9ce20a6a226)
+To fix this issue, we instead look for the name of the
+sound device ("Dummy Output") which gets resolved by OCR.
+
+Note: Strangely, the tab "Playback" *is* correctly
+resolved when the test is run in interactive mode.
+This might be due to the changed screen resolution,
+but I didn't investigate further.
+
+(cherry picked from commit 0fd253867885cebd9a8384110c0f0f50e9a5b327)
 ---
- nixos/tests/pulseaudio.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/pulseaudio.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/pulseaudio.nix b/nixos/tests/pulseaudio.nix
-index cfdc61bc6c2b..f23be66fdda8 100644
+index f23be66fdda8..c553527a482c 100644
 --- a/nixos/tests/pulseaudio.nix
 +++ b/nixos/tests/pulseaudio.nix
-@@ -4,7 +4,7 @@ let
-       let
-         testFile = pkgs.fetchurl {
-           url =
--            "https://file-examples-com.github.io/uploads/2017/11/file_example_MP3_700KB.mp3";
-+            "https://file-examples.com/storage/fe5947fd2362fc197a3c2df/2017/11/file_example_MP3_700KB.mp3";
-           hash = "sha256-+iggJW8s0/LfA/okfXsB550/55Q0Sq3OoIzuBrzOPJQ=";
-         };
+@@ -59,9 +59,9 @@ let
+           machine.screenshot("testPlay")
  
+           # Pavucontrol only loads when Pulseaudio is running. If it isn't, the
+-          # text "Playback" (one of the tabs) will never show.
++          # text "Dummy Output" (sound device name) will never show.
+           machine.send_chars("pavucontrol\n")
+-          machine.wait_for_text("Playback")
++          machine.wait_for_text("Dummy Output")
+           machine.screenshot("Pavucontrol")
+         '';
+       });
