@@ -1,105 +1,84 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpack: reenable stackprotector on aarch64-darwin
-Date: Fri, 26 Aug 2022 04:06:55 +0000
-Message-ID: <188346.c1228028663@nixpkgs.nixlore.dev>
-In-Reply-To: <188346@nixpkgs.nixlore.dev>
-References: <188346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evolution: 3.44.3 -> 3.44.4
+Date: Fri, 26 Aug 2022 04:07:51 +0000
+Message-ID: <188298.c1228029136@nixpkgs.nixlore.dev>
+In-Reply-To: <188298@nixpkgs.nixlore.dev>
+References: <188298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188346#issuecomment-1228028663
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188298#issuecomment-1228029136
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188346` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 188298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
-- librsb
-- octavePackages.fem-fenics
-- octavePackages.gsl
-- octavePackages.level-set
-- octavePackages.ocl
-- octavePackages.octproj
-- octavePackages.sparsersb
-- octavePackages.strings
-- octavePackages.tisean
-- octavePackages.vibes
-- octavePackages.video
-- octavePackages.vrml
-- python310Packages.python-igraph
-- python310Packages.scikit-tda
-- python39Packages.python-igraph
-- python39Packages.scikit-tda
+- gnome.gnome-books
+- gnome.gnome-documents
+- pantheon.file-roller
+- xmonad_log_applet
 
-  3 packages failed to build:
+  1 package failed to build:
 
-- hal-hardware-analyzer
-- octavePackages.communications
-- octavePackages.image
+- nautilus-open-any-terminal
 
-  62 packages built:
+  55 packages built:
 
-- arpack
-- calculix
-- gama
-- igraph
-- minc_widgets
-- octave
-- octavePackages.bim
-- octavePackages.bsltl
-- octavePackages.cgi
-- octavePackages.control
-- octavePackages.data-smoothing
-- octavePackages.database
-- octavePackages.dataframe
-- octavePackages.divand
-- octavePackages.doctest
-- octavePackages.econometrics
-- octavePackages.financial
-- octavePackages.fits
-- octavePackages.fpl
-- octavePackages.fuzzy-logic-toolkit
-- octavePackages.ga
-- octavePackages.general
-- octavePackages.generate_html
-- octavePackages.geometry
-- octavePackages.instrument-control
-- octavePackages.interval
-- octavePackages.io
-- octavePackages.linear-algebra
-- octavePackages.lssa
-- octavePackages.ltfat
-- octavePackages.mapping
-- octavePackages.matgeom
-- octavePackages.miscellaneous
-- octavePackages.msh
-- octavePackages.mvn
-- octavePackages.nan
-- octavePackages.ncarray
-- octavePackages.netcdf
-- octavePackages.nurbs
-- octavePackages.octclip
-- octavePackages.optics
-- octavePackages.optim
-- octavePackages.optiminterp
-- octavePackages.parallel
-- octavePackages.quaternion
-- octavePackages.queueing
-- octavePackages.signal
-- octavePackages.sockets
-- octavePackages.splines
-- octavePackages.statistics
-- octavePackages.stk
-- octavePackages.struct
-- octavePackages.symbolic
-- octavePackages.tsa
-- octavePackages.windows
-- octavePackages.zeromq
-- python310Packages.explorerscript
-- python310Packages.igraph
-- python310Packages.kmapper
-- python39Packages.explorerscript
-- python39Packages.igraph
-- python39Packages.kmapper
+- adapta-gtk-theme
+- almanah
+- bubblemail
+- calls
+- chatty
+- chrome-gnome-shell
+- dropbox-cli
+- eiciel
+- elementary-planner
+- empathy (gnome.empathy)
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-ews
+- evolutionWithPlugins
+- folks
+- gnome-console
+- gnome-photos
+- gnome.file-roller
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-flashback
+- gnome.gnome-maps
+- gnome.gnome-notes
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-todo
+- gnome.gnome-tweaks
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- mojave-gtk-theme
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.file-roller-contract
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- tracker-miners
+- vimix-gtk-themes
+- whitesur-gtk-theme
