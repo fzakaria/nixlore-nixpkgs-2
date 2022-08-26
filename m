@@ -1,27 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Fri, 26 Aug 2022 13:14:41 +0000
-Message-ID: <188002.rc956031049@nixpkgs.nixlore.dev>
-In-Reply-To: <188002.rc955864904@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev> <188002.rc955864904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix randstructSeed support for 5.19
+Date: Fri, 26 Aug 2022 13:45:45 +0000
+Message-ID: <187732.rc956060073@nixpkgs.nixlore.dev>
+In-Reply-To: <187732.rc955758663@nixpkgs.nixlore.dev>
+References: <187732@nixpkgs.nixlore.dev> <187732.rc955758663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#discussion_r956031049
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187732#discussion_r956060073
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -140,6 +140,50 @@ let
-> [...]
-> +          text/javascript
-> +          text/plain
-> +          text/vcard
-> +          text/vnd.rim.location.xloc
-> +          text/vtt
-> +          text/x-component
-> +          text/x-cross-domain-policy
-> +          text/xml;
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -132,6 +132,11 @@ let
+>              --replace NIXOS_RANDSTRUCT_SEED \
+>              $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
+>          fi
+> +        if [ -f scripts/gen-randstruct-seed.sh ]; then
+> +          substituteInPlace scripts/gen-randstruct-seed.sh \
+> +            --replace NIXOS_RANDSTRUCT_SEED \
+> +            $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
+> +        fi
 
-Gzip and brotli have different parameter names.
+Good idea!  I applied your suggestion and confirmed I can still rebuild my kernel.
