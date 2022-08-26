@@ -1,16 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma: Wayland applications don't follow GTK theme
-Date: Fri, 26 Aug 2022 11:31:00 +0000
-Message-ID: <180720.c1228380962@nixpkgs.nixlore.dev>
-In-Reply-To: <180720@nixpkgs.nixlore.dev>
-References: <180720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pbkdf: 1.1.0 -> 1.2.0
+Date: Fri, 26 Aug 2022 12:41:03 +0000
+Message-ID: <180725.r1086897206@nixpkgs.nixlore.dev>
+In-Reply-To: <180725@nixpkgs.nixlore.dev>
+References: <180725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180720#issuecomment-1228380962
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180725#pullrequestreview-1086897206
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enabling dconf and setting the Apllication Style in System Settings worked!
-(Didn't need to use the terminal command.)
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
