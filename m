@@ -1,19 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 2.0.6 -> 2.1.2
-Date: Fri, 26 Aug 2022 00:51:45 +0000
-Message-ID: <188321.c1227895844@nixpkgs.nixlore.dev>
-In-Reply-To: <188321@nixpkgs.nixlore.dev>
-References: <188321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-cross.nix: skip job which requires build.canExec host
+Date: Fri, 26 Aug 2022 00:54:55 +0000
+Message-ID: <188339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188321#issuecomment-1227895844
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188339
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package built:
+This fixes the Hydra build failure that @vcunat noticed [here](https://github.com/NixOS/nixpkgs/pull/185284#issuecomment-1227059557).
 
-- vcv-rack
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188339
+base-commit: f6c433d5a61bb05c675562a1988d0a8177f3f9a1
