@@ -1,53 +1,58 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ocamlPackages.bigstringaf: 0.7.0 -> 0.9.0
-Date: Fri, 26 Aug 2022 12:00:26 +0000
-Message-ID: <188389.patch.51d939796c74@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ocamlPackages.decompress: 1.4.2 -> 1.5.1
+Date: Fri, 26 Aug 2022 12:00:27 +0000
+Message-ID: <188389.patch.a9ff67e57bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <188389@nixpkgs.nixlore.dev>
 References: <188389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389/commits/51d939796c74809b6292c59ee229ae923df2c24e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389/commits/a9ff67e57bf45d1bb94bb1d83bfd28ffc5e80363
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/bigstringaf/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../ocaml-modules/decompress/default.nix      | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-index de7ca0556134..8ef32fd33ea1 100644
---- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-@@ -2,17 +2,15 @@
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+index 4b5d2e0208fd..30e7391f8c3a 100644
+--- a/pkgs/development/ocaml-modules/decompress/default.nix
++++ b/pkgs/development/ocaml-modules/decompress/default.nix
+@@ -1,25 +1,23 @@
+-{ lib, fetchurl, buildDunePackage, ocaml
+-, checkseum, bigarray-compat, optint, cmdliner
+-, bigstringaf, alcotest, camlzip, base64, ctypes, fmt
++{ lib, fetchurl, buildDunePackage
++, checkseum, optint, cmdliner
++, bigstringaf, alcotest, camlzip, base64, ctypes, fmt, crowbar, rresult
+ }:
  
  buildDunePackage rec {
-   pname = "bigstringaf";
--  version = "0.7.0";
-+  version = "0.9.0";
+-  version = "1.4.2";
+   pname = "decompress";
++  version = "1.5.1";
  
--  useDune2 = true;
+-  minimumOCamlVersion = "4.07";
 -
--  minimumOCamlVersion = "4.03";
+-  useDune2 = true;
 +  minimalOCamlVersion = "4.08";
  
-   src = fetchFromGitHub {
-     owner = "inhabitedtype";
-     repo = pname;
-     rev = version;
--    sha256 = "1q1sqxzdnlrpl95ccrhl7lwy3zswgd9rbn19ildclh0lyi2vazbj";
-+    sha256 = "sha256-HXPjnE56auy2MI6HV2XuBX/VeqsO50HFzTul17lKEqE=";
+   src = fetchurl {
+-    url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-v${version}.tbz";
+-    sha256 = "822f125b46c87f4a902c334db8c86d4d5f33ebe978e93c40351a4d3269b95225";
++    url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-${version}.tbz";
++    sha256 = "sha256-y/OVojFxhksJQQvvtS38SF7ZnMEQhAtwDey0ISwypP4=";
    };
  
-   # This currently fails with dune
-@@ -20,8 +18,7 @@ buildDunePackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
-   checkInputs = [ alcotest ];
--  propagatedBuildInputs = [ bigarray-compat ];
+   buildInputs = [ cmdliner ];
+-  propagatedBuildInputs = [ optint bigarray-compat checkseum ];
+-  checkInputs = [ alcotest bigstringaf ctypes fmt camlzip base64 ];
 -  doCheck = lib.versionAtLeast ocaml.version "4.08";
++  propagatedBuildInputs = [ optint checkseum ];
++  checkInputs = [ alcotest bigstringaf ctypes fmt camlzip base64 crowbar rresult ];
 +  doCheck = true;
  
    meta = {
-     description = "Bigstring intrinsics and fast blits based on memcpy/memmove";
+     description = "Pure OCaml implementation of Zlib";
