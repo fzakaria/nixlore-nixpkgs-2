@@ -1,45 +1,33 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linkerd: skip Release Candidate versions on update script
-Date: Fri, 26 Aug 2022 19:08:17 +0000
-Message-ID: <188415.patch.a0d7eaf10c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linkerd: 2.11.2 -> 2.12.0
+Date: Fri, 26 Aug 2022 19:08:18 +0000
+Message-ID: <188415.patch.a2f0336e5913@nixpkgs.nixlore.dev>
 In-Reply-To: <188415@nixpkgs.nixlore.dev>
 References: <188415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188415/commits/a0d7eaf10c5f94febc782e06bfb5b8d3c44c5715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188415/commits/a2f0336e5913a428ebce0ded9f1eba1be53dba2c
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/linkerd/update-edge.sh   | 2 +-
- pkgs/applications/networking/cluster/linkerd/update-stable.sh | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/linkerd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-edge.sh b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-index 937d41a79423..0e5be4f197e1 100755
---- a/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-+++ b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-@@ -7,7 +7,7 @@ cd $(dirname "$0")
+diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
+index fed35f12bedc..83d75d7d189a 100644
+--- a/pkgs/applications/networking/cluster/linkerd/default.nix
++++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+@@ -2,7 +2,7 @@
  
- VERSION=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-     --silent https://api.github.com/repos/linkerd/linkerd2/releases | \
--    jq 'map(.tag_name)' | grep edge | sed 's/["|,| ]//g' | sed 's/edge-//' | sort -V -r | head -n1)
-+    jq 'map(.tag_name)' | grep -v -e '-rc' | grep edge | sed 's/["|,| ]//g' | sed 's/edge-//' | sort -V -r | head -n1)
- 
- SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/edge-${VERSION}.tar.gz)
- 
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-stable.sh b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-index 5ec96af796c0..19aa4274bed3 100755
---- a/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-+++ b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-@@ -7,7 +7,7 @@ cd $(dirname "$0")
- 
- VERSION=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-     --silent https://api.github.com/repos/linkerd/linkerd2/releases | \
--    jq 'map(.tag_name)' | grep stable | sed 's/["|,| ]//g' | sed 's/stable-//' | sort -V -r | head -n1)
-+    jq 'map(.tag_name)' | grep -v -e '-rc' | grep stable | sed 's/["|,| ]//g' | sed 's/stable-//' | sort -V -r | head -n1)
- 
- SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/stable-${VERSION}.tar.gz)
- 
+ (callPackage ./generic.nix { }) {
+   channel = "stable";
+-  version = "2.11.2";
+-  sha256 = "sha256-6FlOHnOmqZ2jqx9qFMPA5jkxBaNqzeCwsepwXR1Imss=";
+-  vendorSha256 = "sha256-wM5qIjabg9ICJcLi8QV9P4G4E7Rn3ctVCqdm2GO8RyU=";
++  version = "2.12.0";
++  sha256 = "0p8k5c0gzpmqp7qrhfcjrhbgwd2mzsn2qpsv7ym0ywjkvrkg3355";
++  vendorSha256 = "sha256-qjXpzS1ctEQfXFjzyBUiIp6+oqABedpwHqDxQz0DJ8U=";
+ }
