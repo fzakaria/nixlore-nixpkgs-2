@@ -1,31 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclint: init at 0.3.4
-Date: Fri, 26 Aug 2022 03:33:19 +0000
-Message-ID: <188300.rc955619564@nixpkgs.nixlore.dev>
-In-Reply-To: <188300.patch.8f3ad850f74c@nixpkgs.nixlore.dev>
-References: <188300@nixpkgs.nixlore.dev> <188300.patch.8f3ad850f74c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] rar: 6.11 -> 6.12
+Date: Fri, 26 Aug 2022 03:35:35 +0000
+Message-ID: <188349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188300#discussion_r955619564
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188349
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/eclint/default.nix b/pkgs/development/tools/eclint/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-9i2oAqFXflWGeBumE/5njaafBRhuRQSbA/ggUS72fwk=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-XAyHy7UAb2LgwhsxaJgj0Qy6ukw9szeRC9JkRb+zc0Y=";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/greut/eclint";
+Bot-based backport to `release-22.05`, triggered by a label in #188317.
 
-github is a mirror
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```suggestion
-    homepage = "https://gitlab.com/greut/eclint";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188349
+base-commit: 058de3818577db19d1965c21e2479916a3eaaf95
