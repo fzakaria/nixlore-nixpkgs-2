@@ -1,21 +1,28 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [22.05] Miscellaneous security patches/backports
-Date: Fri, 26 Aug 2022 01:53:11 +0000
-Message-ID: <187893.r1086290672@nixpkgs.nixlore.dev>
-In-Reply-To: <187893@nixpkgs.nixlore.dev>
-References: <187893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.azdavis.millet: init at 0.3.5
+Date: Fri, 26 Aug 2022 02:56:12 +0000
+Message-ID: <187819.rc955602244@nixpkgs.nixlore.dev>
+In-Reply-To: <187819.patch.ed775257a0a2@nixpkgs.nixlore.dev>
+References: <187819@nixpkgs.nixlore.dev> <187819.patch.ed775257a0a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893#pullrequestreview-1086290672
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187819#discussion_r955602244
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -311,6 +312,26 @@ let
+>          };
+>        };
+>  
+> +      azdavis.millet = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "Millet";
+> +          publisher = "azdavis";
+> +          version = "0.3.3";
 
-Do you mind collapsing the Go bumps into one commit per version? For example, take [go_1_17: 1.17.10 -> 1.17.11](https://github.com/NixOS/nixpkgs/pull/187893/commits/614665a7eec607164b9a8dddfbefee91a644dc6b), [go_1_17: 1.17.11 -> 1.17.12](https://github.com/NixOS/nixpkgs/pull/187893/commits/2c3222bcc088741c2f78bd6998e21cb540d80b04), and [go_1_17: 1.17.12 -> 1.17.13](https://github.com/NixOS/nixpkgs/pull/187893/commits/245c28bdc7e24281b1398404ff7ec08d33d1f118), and make one commit titled `go_1_17: 1.17.10 -> 1.17.13`. I think it's a lot of extra noise for no good reason, though I'm open to discussing this if you think I'm being overly nitpicky.
-
-(I'd suggest the same for rsync, but keeping those separated might be good since it's \<bump>, \<refactor>, \<bump>. That first commit can be removed, though it's probably not worth the effort.)
-
-Also, please cherry-pick bf0aa680881de6d6523b73b35b3f66977ded3c93. (Sandro's refactor re-added this when it was removed in the previous bump, presumably because it was older than that bump.)
+```suggestion
+          version = "0.3.5";
+```
