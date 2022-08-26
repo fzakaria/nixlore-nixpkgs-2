@@ -1,16 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.pre+date=2022-01-18 -> unstable-2022-08-22
-Date: Fri, 26 Aug 2022 10:32:01 +0000
-Message-ID: <188024.c1228332619@nixpkgs.nixlore.dev>
-In-Reply-To: <188024@nixpkgs.nixlore.dev>
-References: <188024@nixpkgs.nixlore.dev>
+Subject: Re: collision when creating an env with liblapack and openblas
+Date: Fri, 26 Aug 2022 11:31:42 +0000
+Message-ID: <187875.c1228381608@nixpkgs.nixlore.dev>
+In-Reply-To: <187875@nixpkgs.nixlore.dev>
+References: <187875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188024#issuecomment-1228332619
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187875#issuecomment-1228381608
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's Friday.
-Though, thinking about it, this version is labelled as a "Preview Build", so maybe it'd be better to wait for the next stable build instead, or alternatively use the current one (Jul 08).
+This is not surprising to me that there is a collision. `openblas` and `liblapack` both their own implementation of `liblapack.so`. Putting both in an environment directly thus will not work. In principle, you only need one of them.
+
+If you want to build a package against different implementations, I would recommend taking a look at the override mechanism: https://nixos.org/manual/nixpkgs/stable/#sec-overlays-alternatives-blas-lapack.
