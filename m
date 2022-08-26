@@ -1,48 +1,57 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix glibc locales on cross endian
-Date: Fri, 26 Aug 2022 09:37:15 +0000
-Message-ID: <188381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glibcLocales: follow host platform endianness
+Date: Fri, 26 Aug 2022 09:37:16 +0000
+Message-ID: <188381.patch.81c37edce4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <188381@nixpkgs.nixlore.dev>
+References: <188381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188381/commits/81c37edce4ce14a25ff7b35cbd0e1cb22a48c401
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-When cross-compiling between systems which have different endianness, the locale-archive from `glibcLocales` is unusable since it follows the host system's endianness.
-
-cc @shlevy if you see any drawback of undoing your commit aebb024b2f35d826f99d3e97caeff8522ff6e3c7
-
-Not sure if I should target `staging` but since it basically will trigger rebuilds of all NixOS systems...
-
-Currently tested only by comparing the hexdump of `${glibcLocales}/lib/locales/locale-archive` and  `${glibc}/lib/locales/locale-archive`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] cross x86_64-linux -> ppc64
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188381
-base-commit: bb97e96c23a8831b765e8c7d1f2a8d6709394414
+ pkgs/development/libraries/glibc/locales.nix | 23 +++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
+index bada8b3f31f7..d2cf0f89cb07 100644
+--- a/pkgs/development/libraries/glibc/locales.nix
++++ b/pkgs/development/libraries/glibc/locales.nix
+@@ -19,19 +19,26 @@ callPackage ./common.nix { inherit stdenv; } {
+ 
+   extraNativeBuildInputs = [ glibc ];
+ 
+-  # Awful hack: `localedef' doesn't allow the path to `locale-archive'
+-  # to be overriden, but you *can* specify a prefix, i.e. it will use
+-  # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
+-  # $TMPDIR as a prefix, meaning that the locale-archive is placed in
+-  # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
+-  buildPhase =
+-    ''
++  LOCALEDEF_FLAGS = [
++    (if stdenv.hostPlatform.isLittleEndian
++    then "--little-endian"
++    else "--big-endian")
++  ];
++
++  buildPhase = ''
++      # Awful hack: `localedef' doesn't allow the path to `locale-archive'
++      # to be overriden, but you *can* specify a prefix, i.e. it will use
++      # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
++      # $TMPDIR as a prefix, meaning that the locale-archive is placed in
++      # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
++      LOCALEDEF_FLAGS+=" --prefix=$TMPDIR"
++
+       mkdir -p $TMPDIR/"${buildPackages.glibc.out}/lib/locale"
+ 
+       echo 'C.UTF-8/UTF-8 \' >> ../glibc-2*/localedata/SUPPORTED
+ 
+       # Hack to allow building of the locales (needed since glibc-2.12)
+-      sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef --prefix='$TMPDIR',' ../glibc-2*/localedata/Makefile
++      sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef $(LOCALEDEF_FLAGS),' ../glibc-2*/localedata/Makefile
+     ''
+       + lib.optionalString (!allLocales) ''
+       # Check that all locales to be built are supported
