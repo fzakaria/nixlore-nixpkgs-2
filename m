@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2022.8.6 -> 2022.8.7
-Date: Fri, 26 Aug 2022 06:11:27 +0000
-Message-ID: <188324.merged.1661494287@nixpkgs.nixlore.dev>
-In-Reply-To: <188324@nixpkgs.nixlore.dev>
-References: <188324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.makePythonWriter: fix cross compile
+Date: Fri, 26 Aug 2022 06:15:26 +0000
+Message-ID: <188338.merged.1661494526@nixpkgs.nixlore.dev>
+In-Reply-To: <188338@nixpkgs.nixlore.dev>
+References: <188338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188324
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188338
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4862fd195f912101055728e14be5834a3d447d18.
+Merged into master as 57102926ce41eaf5151ec92a9100b919d2385985.
