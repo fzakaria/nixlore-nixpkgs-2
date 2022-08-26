@@ -1,589 +1,451 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] ocamlPackages.irmin: 2.9.1 -> 3.4.1
-Date: Fri, 26 Aug 2022 12:00:29 +0000
-Message-ID: <188389.patch.924f761fc59a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] ligo: 0.36.0 -> 0.47.0
+Date: Fri, 26 Aug 2022 12:00:30 +0000
+Message-ID: <188389.patch.ae1e7e813ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <188389@nixpkgs.nixlore.dev>
 References: <188389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389/commits/924f761fc59a5753c42da4741d052b1b645e1b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389/commits/ae1e7e813ccf2a611fe5d5ff3b2144b100683a7e
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ocamlPackages.ringo: 0.5 → 0.9
+ocamlPackages.data-encoding: 0.4.0 → 0.5.3
+ocamlPackages.bls12-381: 1.1.0 -> 3.0.0
 ---
- pkgs/development/compilers/ligo/default.nix   |  1 +
- .../development/ocaml-modules/irmin/chunk.nix |  6 ++--
- .../ocaml-modules/irmin/containers.nix        |  6 ++--
- .../ocaml-modules/irmin/default.nix           | 28 ++++++++++------
- pkgs/development/ocaml-modules/irmin/fs.nix   | 13 +++-----
- pkgs/development/ocaml-modules/irmin/git.nix  | 15 +++++----
- .../ocaml-modules/irmin/graphql.nix           | 15 +++------
- pkgs/development/ocaml-modules/irmin/http.nix | 12 +++----
- .../ocaml-modules/irmin/layers.nix            | 18 ----------
- .../ocaml-modules/irmin/mirage-git.nix        |  2 +-
- .../ocaml-modules/irmin/mirage-graphql.nix    |  2 +-
- .../ocaml-modules/irmin/mirage.nix            |  2 +-
- pkgs/development/ocaml-modules/irmin/pack.nix | 17 +++++-----
- pkgs/development/ocaml-modules/irmin/ppx.nix  | 11 ++++---
- pkgs/development/ocaml-modules/irmin/test.nix | 25 +++++++++++---
- .../development/ocaml-modules/irmin/tezos.nix | 33 +++++++++++++++++++
- pkgs/development/ocaml-modules/irmin/unix.nix | 33 -------------------
- .../development/ocaml-modules/wodan/irmin.nix |  3 +-
- pkgs/top-level/ocaml-packages.nix             |  4 +--
- 19 files changed, 121 insertions(+), 125 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/irmin/layers.nix
- create mode 100644 pkgs/development/ocaml-modules/irmin/tezos.nix
- delete mode 100644 pkgs/development/ocaml-modules/irmin/unix.nix
+ pkgs/development/compilers/ligo/default.nix   | 16 +--
+ pkgs/development/compilers/ligo/ligo.patch    | 99 +++++++++++--------
+ .../ocaml-modules/bls12-381/default.nix       | 21 +++-
+ .../ocaml-modules/bls12-381/unix.nix          | 34 -------
+ .../ocaml-modules/data-encoding/default.nix   | 15 ++-
+ .../ocaml-modules/ringo/default.nix           |  6 +-
+ pkgs/development/ocaml-modules/ringo/lwt.nix  |  2 +-
+ pkgs/top-level/ocaml-packages.nix             |  1 -
+ 8 files changed, 99 insertions(+), 95 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/bls12-381/unix.nix
 
 diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index ab61043048af..4629ebf1c46e 100644
+index 4629ebf1c46e..632737562f8c 100644
 --- a/pkgs/development/compilers/ligo/default.nix
 +++ b/pkgs/development/compilers/ligo/default.nix
-@@ -93,5 +93,6 @@ coq.ocamlPackages.buildDunePackage rec {
+@@ -3,27 +3,27 @@
+ , git
+ , coq
+ , cacert
++, ocaml-crunch
+ }:
+ 
+ coq.ocamlPackages.buildDunePackage rec {
+   pname = "ligo";
+-  version = "0.36.0";
++  version = "0.47.0";
+   src = fetchFromGitLab {
+     owner = "ligolang";
+     repo = "ligo";
+     rev = version;
+-    sha256 = "0zx8ai79ha3npm3aybzgisil27v9i052cqdllfri0fsc67dig78b";
++    sha256 = "sha256-VJs0pKA99mZXhipK1bSAZmgAHvYbGbjxdI2XyJYjSm0=";
+     fetchSubmodules = true;
+   };
+ 
+   # The build picks this up for ligo --version
+   LIGO_VERSION = version;
+ 
+-  useDune2 = true;
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
++    ocaml-crunch
+     git
+     coq
+     coq.ocamlPackages.menhir
+@@ -49,6 +49,11 @@ coq.ocamlPackages.buildDunePackage rec {
+     core_unix
+     pprint
+     linenoise
++    dune-configurator
++    ctypes_stubs_js
++    crunch
++    zarith_stubs_js
++    pure-splitmix
+ 
+     # Test helpers deps
+     qcheck
+@@ -61,7 +66,7 @@ coq.ocamlPackages.buildDunePackage rec {
+     hacl-star-raw
+     lwt-canceler
+     ipaddr
+-    bls12-381-unix
++    bls12-381
+     bls12-381-legacy
+     ptime
+     mtime
+@@ -93,6 +98,5 @@ coq.ocamlPackages.buildDunePackage rec {
      license = licenses.mit;
      platforms = [ "x86_64-linux" ];
      maintainers = with maintainers; [ ulrikstrid ];
-+    broken = true; # at 2022-09-26; Must be updated to work with latest irmin
+-    broken = true; # at 2022-09-26; Must be updated to work with latest irmin
    };
  }
-diff --git a/pkgs/development/ocaml-modules/irmin/chunk.nix b/pkgs/development/ocaml-modules/irmin/chunk.nix
-index 0014bbbcfcb0..59bd81544945 100644
---- a/pkgs/development/ocaml-modules/irmin/chunk.nix
-+++ b/pkgs/development/ocaml-modules/irmin/chunk.nix
-@@ -1,11 +1,11 @@
--{ lib, buildDunePackage, irmin, irmin-test, alcotest }:
-+{ lib, buildDunePackage, irmin, irmin-test, fmt, logs, lwt, alcotest }:
- 
- buildDunePackage rec {
- 
-   pname = "irmin-chunk";
--  inherit (irmin) version src useDune2;
-+  inherit (irmin) version src strictDeps;
- 
--  propagatedBuildInputs = [ irmin ];
-+  propagatedBuildInputs = [ irmin fmt logs lwt ];
- 
-   doCheck = true;
-   checkInputs = [ alcotest irmin-test ];
-diff --git a/pkgs/development/ocaml-modules/irmin/containers.nix b/pkgs/development/ocaml-modules/irmin/containers.nix
-index 76383099a41d..547ec4105263 100644
---- a/pkgs/development/ocaml-modules/irmin/containers.nix
-+++ b/pkgs/development/ocaml-modules/irmin/containers.nix
-@@ -1,19 +1,19 @@
- { buildDunePackage
--, irmin, irmin-unix, irmin-git, ppx_irmin, lwt, mtime
-+, irmin, irmin-fs, ppx_irmin, lwt, mtime
- , alcotest, alcotest-lwt, cacert
- }:
- 
- buildDunePackage {
-   pname = "irmin-containers";
- 
--  inherit (ppx_irmin) src version useDune2;
-+  inherit (ppx_irmin) src version strictDeps;
- 
-   nativeBuildInputs = [
-     ppx_irmin
-   ];
- 
-   propagatedBuildInputs = [
--    irmin irmin-unix irmin-git ppx_irmin lwt mtime
-+    irmin irmin-fs ppx_irmin lwt mtime
-   ];
- 
-   doCheck = true;
-diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
-index 447024f6e120..66b572f576d6 100644
---- a/pkgs/development/ocaml-modules/irmin/default.nix
-+++ b/pkgs/development/ocaml-modules/irmin/default.nix
-@@ -1,33 +1,41 @@
- { lib, buildDunePackage
- , astring, digestif, fmt, jsonm, logs, ocaml_lwt, ocamlgraph, uri
--, repr, ppx_irmin, bheap, uutf
-+, repr, ppx_irmin, bheap, uutf, mtime, lwt, optint
-+, vector, hex, alcotest, qcheck-alcotest
- }:
- 
- buildDunePackage {
-   pname = "irmin";
- 
--  inherit (ppx_irmin) src version;
-+  inherit (ppx_irmin) src version strictDeps;
- 
--  useDune2 = true;
--  minimumOCamlVersion = "4.08";
-+  minimalOCamlVersion = "4.08";
- 
-   propagatedBuildInputs = [
-     astring
-+    bheap
-     digestif
-     fmt
-     jsonm
-     logs
--    ocaml_lwt
-+    lwt
-+    mtime
-     ocamlgraph
--    uri
--    repr
--    bheap
-+    optint
-     ppx_irmin
-+    repr
-+    uri
-     uutf
-   ];
- 
--  # circular dependency on irmin-mem
--  doCheck = false;
-+  checkInputs = [
-+    vector
-+    hex
-+    alcotest
-+    qcheck-alcotest
-+  ];
+diff --git a/pkgs/development/compilers/ligo/ligo.patch b/pkgs/development/compilers/ligo/ligo.patch
+index 1a076cf18cee..644e158318f7 100644
+--- a/pkgs/development/compilers/ligo/ligo.patch
++++ b/pkgs/development/compilers/ligo/ligo.patch
+@@ -1,23 +1,40 @@
++From 6926fed076c2f5aa3282dbca10538d156c045c6f Mon Sep 17 00:00:00 2001
++From: bezmuth <benkel97@protonmail.com>
++Date: Wed, 3 Aug 2022 15:53:10 +0100
++Subject: [PATCH] Compat with core v0.15.0
 +
-+  doCheck = true;
- 
-   meta = ppx_irmin.meta // {
-     description = "A distributed database built on the same principles as Git";
-diff --git a/pkgs/development/ocaml-modules/irmin/fs.nix b/pkgs/development/ocaml-modules/irmin/fs.nix
-index 0e9596751b82..54483d39b7e6 100644
---- a/pkgs/development/ocaml-modules/irmin/fs.nix
-+++ b/pkgs/development/ocaml-modules/irmin/fs.nix
-@@ -1,16 +1,15 @@
--{ lib, buildDunePackage, irmin, irmin-test }:
-+{ lib, buildDunePackage, irmin, astring, logs, lwt
-+, alcotest, irmin-test, irmin-watcher }:
- 
- buildDunePackage rec {
- 
-   pname = "irmin-fs";
- 
--  inherit (irmin) version src;
-+  inherit (irmin) version src strictDeps;
- 
--  propagatedBuildInputs = [ irmin ];
-+  propagatedBuildInputs = [ irmin astring logs lwt ];
- 
--  useDune2 = true;
--
--  checkInputs = lib.optional doCheck irmin-test;
-+  checkInputs = [ alcotest irmin-test irmin-watcher ];
- 
-   doCheck = true;
- 
-@@ -19,5 +18,3 @@ buildDunePackage rec {
-   };
- 
- }
--
--
-diff --git a/pkgs/development/ocaml-modules/irmin/git.nix b/pkgs/development/ocaml-modules/irmin/git.nix
-index d477c932928e..387fc60a0aa9 100644
---- a/pkgs/development/ocaml-modules/irmin/git.nix
-+++ b/pkgs/development/ocaml-modules/irmin/git.nix
-@@ -1,16 +1,15 @@
- { lib, buildDunePackage
--, git, irmin, irmin-test, ppx_irmin, git-cohttp-unix, git-unix
-+, git, irmin, ppx_irmin, git-unix, irmin-watcher
- , digestif, cstruct, fmt, astring, fpath, logs, lwt, uri
--, mtime, alcotest, cacert
-+, cohttp-lwt-unix, mimic
-+, irmin-test, mtime, alcotest, cacert
- }:
- 
- buildDunePackage {
- 
-   pname = "irmin-git";
- 
--  inherit (irmin) version src;
--
--  useDune2 = true;
-+  inherit (irmin) version src strictDeps;
- 
-   propagatedBuildInputs = [
-     git
-@@ -24,9 +23,13 @@ buildDunePackage {
-     logs
-     lwt
-     uri
-+    irmin-watcher
-+    git-unix
-+    mimic
-+    cohttp-lwt-unix
-   ];
- 
--  checkInputs = [ mtime alcotest git-cohttp-unix git-unix irmin-test cacert ];
-+  checkInputs = [ mtime alcotest irmin-test cacert ];
- 
-   doCheck = true;
- 
-diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
-index 3074cfd368e1..1b5ecb51396f 100644
---- a/pkgs/development/ocaml-modules/irmin/graphql.nix
-+++ b/pkgs/development/ocaml-modules/irmin/graphql.nix
-@@ -1,5 +1,5 @@
--{ lib, buildDunePackage, cohttp-lwt, graphql-cohttp, graphql-lwt, irmin
--, alcotest, alcotest-lwt, logs, yojson, cohttp-lwt-unix, cacert
-+{ lib, buildDunePackage, cohttp-lwt, cohttp-lwt-unix, graphql-cohttp, graphql-lwt, irmin, git-unix
-+, alcotest, alcotest-lwt, logs, yojson, cacert
- }:
- 
- buildDunePackage rec {
-@@ -8,26 +8,19 @@ buildDunePackage rec {
- 
-   inherit (irmin) version src;
- 
--  useDune2 = true;
--
--  propagatedBuildInputs = [ cohttp-lwt graphql-cohttp graphql-lwt irmin ];
-+  propagatedBuildInputs = [ cohttp-lwt cohttp-lwt-unix graphql-cohttp graphql-lwt irmin git-unix ];
- 
-   doCheck = true;
++---
++ ligo.opam                                  | 4 +++-
++ ligo.opam.locked                           | 5 +++--
++ src/bin/cli.ml                             | 4 ++--
++ src/bin/dune                               | 4 +++-
++ src/main/helpers/cli_helpers.ml            | 4 ++--
++ src/main/interpreter/dune                  | 2 +-
++ src/main/interpreter/interpreter.ml        | 2 ++
++ vendors/ligo-utils/simple-utils/dune       | 1 +
++ vendors/ligo-utils/simple-utils/snippet.ml | 2 +-
++ 9 files changed, 18 insertions(+), 10 deletions(-)
 +
-   checkInputs = [
-     alcotest
-     alcotest-lwt
-     logs
--    cohttp-lwt-unix
-     yojson
-     cacert
-   ];
- 
-   meta = irmin.meta // {
-     description = "GraphQL server for Irmin";
--    broken = true; # Not compatible with graphql 0.14
-   };
--
- }
--
--
--
-diff --git a/pkgs/development/ocaml-modules/irmin/http.nix b/pkgs/development/ocaml-modules/irmin/http.nix
-index 7bfae9982021..1f58daca536a 100644
---- a/pkgs/development/ocaml-modules/irmin/http.nix
-+++ b/pkgs/development/ocaml-modules/irmin/http.nix
-@@ -1,5 +1,6 @@
--{ lib, buildDunePackage, cohttp-lwt, irmin, webmachine
--, checkseum, git-unix, irmin-git, irmin-test, digestif, git-cohttp-unix
-+{ lib, buildDunePackage, astring, cohttp-lwt, cohttp-lwt-unix, irmin, webmachine
-+, fmt, jsonm, logs, lwt, uri
-+, git-unix, irmin-git, irmin-test, irmin-fs, digestif
- , cacert
- }:
- 
-@@ -7,14 +8,13 @@ buildDunePackage rec {
- 
-   pname = "irmin-http";
- 
--  inherit (irmin) version src;
-+  inherit (irmin) version src strictDeps;
- 
--  useDune2 = true;
- 
--  propagatedBuildInputs = [ cohttp-lwt irmin webmachine ];
-+  propagatedBuildInputs = [ astring cohttp-lwt cohttp-lwt-unix fmt jsonm logs lwt uri irmin webmachine ];
- 
-   checkInputs = [
--    digestif checkseum git-cohttp-unix git-unix irmin-git irmin-test cacert
-+    digestif git-unix irmin-git irmin-test irmin-fs cacert
-   ];
- 
-   doCheck = true;
-diff --git a/pkgs/development/ocaml-modules/irmin/layers.nix b/pkgs/development/ocaml-modules/irmin/layers.nix
-deleted file mode 100644
-index 40410b004ae7..000000000000
---- a/pkgs/development/ocaml-modules/irmin/layers.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ buildDunePackage, irmin, mtime, logs, lwt }:
--
--buildDunePackage {
--  pname = "irmin-layers";
--
--  inherit (irmin) version src useDune2;
--
--  propagatedBuildInputs = [
--    irmin
--    mtime
--    logs
--    lwt
--  ];
--
--  meta = irmin.meta // {
--    description = "Combine different Irmin stores into a single, layered store";
--  };
--}
-diff --git a/pkgs/development/ocaml-modules/irmin/mirage-git.nix b/pkgs/development/ocaml-modules/irmin/mirage-git.nix
-index e33b766bd4cb..09c1820d6094 100644
---- a/pkgs/development/ocaml-modules/irmin/mirage-git.nix
-+++ b/pkgs/development/ocaml-modules/irmin/mirage-git.nix
-@@ -6,7 +6,7 @@
- buildDunePackage {
-   pname = "irmin-mirage-git";
- 
--  inherit (irmin-mirage) version src useDune2;
-+  inherit (irmin-mirage) version src strictDeps;
- 
-   propagatedBuildInputs = [
-     irmin-mirage
-diff --git a/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix b/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
-index d550b9c924b1..bfbe45b39019 100644
---- a/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
-+++ b/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
-@@ -5,7 +5,7 @@
- buildDunePackage {
-   pname = "irmin-mirage-graphql";
- 
--  inherit (irmin-mirage) version src useDune2;
-+  inherit (irmin-mirage) version src strictDeps;
- 
-   propagatedBuildInputs = [
-     irmin-mirage
-diff --git a/pkgs/development/ocaml-modules/irmin/mirage.nix b/pkgs/development/ocaml-modules/irmin/mirage.nix
-index 675c8a3fdd28..9e4bd9330799 100644
---- a/pkgs/development/ocaml-modules/irmin/mirage.nix
-+++ b/pkgs/development/ocaml-modules/irmin/mirage.nix
-@@ -3,7 +3,7 @@
- buildDunePackage {
-   pname = "irmin-mirage";
- 
--  inherit (irmin) version src useDune2;
-+  inherit (irmin) version src strictDeps;
- 
-   propagatedBuildInputs = [
-     irmin fmt ptime mirage-clock
-diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
-index 63ad03a3a866..a1a2974a4d74 100644
---- a/pkgs/development/ocaml-modules/irmin/pack.nix
-+++ b/pkgs/development/ocaml-modules/irmin/pack.nix
-@@ -1,23 +1,22 @@
- { lib, buildDunePackage
--, alcotest-lwt, index, irmin, irmin-layers, irmin-test, ocaml_lwt, fpath, optint
-+, index, ppx_irmin, irmin, optint, fmt, logs, lwt, mtime, cmdliner
-+, alcotest, alcotest-lwt, astring, irmin-test
- }:
- 
- buildDunePackage rec {
--  minimumOCamlVersion = "4.02.3";
-+  minimalOCamlVersion = "4.08";
- 
-   pname = "irmin-pack";
- 
--  inherit (irmin) version src;
-+  inherit (irmin) version src strictDeps;
- 
--  useDune2 = true;
-+  nativeBuildInputs = [ ppx_irmin ];
- 
--  buildInputs = [ fpath ];
--  propagatedBuildInputs = [ index irmin irmin-layers ocaml_lwt optint ];
-+  propagatedBuildInputs = [ index irmin optint fmt logs lwt mtime cmdliner ];
- 
--  checkInputs = [ alcotest-lwt irmin-test ];
-+  checkInputs = [ astring alcotest alcotest-lwt irmin-test ];
- 
--  # Check fails with cmdliner ≥ 1.1
--  doCheck = false;
-+  doCheck = true;
- 
-   meta = irmin.meta // {
-     description = "Irmin backend which stores values in a pack file";
-diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
-index 2eecc3a1e5e6..8749aef1433d 100644
---- a/pkgs/development/ocaml-modules/irmin/ppx.nix
-+++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
-@@ -1,21 +1,22 @@
--{ lib, fetchurl, buildDunePackage, ppxlib, ppx_repr }:
-+{ lib, fetchurl, buildDunePackage, ppxlib, ppx_repr, logs }:
- 
- buildDunePackage rec {
-   pname = "ppx_irmin";
--  version = "2.9.1";
-+  version = "3.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/irmin/releases/download/${version}/irmin-${version}.tbz";
--    sha256 = "10r7j4z4gx3dp48lavjhpb1cam27n6ch751amslb0drphy53l00n";
-+    sha256 = "sha256-kig2EWww7GgGijhpSgm7pSHPR+3Q5K5E4Ha5tJY9oYA=";
-   };
- 
--  minimumOCamlVersion = "4.08";
-+  minimalOCamlVersion = "4.10";
- 
--  useDune2 = true;
-+  strictDeps = false; # We must provide checkInputs as buildInputs because dune builds tests at build time
- 
-   propagatedBuildInputs = [
-     ppx_repr
-     ppxlib
-+    logs
-   ];
- 
-   meta = {
-diff --git a/pkgs/development/ocaml-modules/irmin/test.nix b/pkgs/development/ocaml-modules/irmin/test.nix
-index 90141d925e6f..942200bf429a 100644
---- a/pkgs/development/ocaml-modules/irmin/test.nix
-+++ b/pkgs/development/ocaml-modules/irmin/test.nix
-@@ -1,19 +1,34 @@
--{ buildDunePackage
--, alcotest, cmdliner, irmin, metrics-unix, mtime, irmin-layers
-+{ buildDunePackage, irmin, ppx_irmin, mtime, astring, fmt, jsonm, logs, lwt
-+, metrics-unix, ocaml-syntax-shims, cmdliner, metrics, alcotest-lwt
-+, hex, vector
- }:
- 
- buildDunePackage {
- 
-   pname = "irmin-test";
- 
--  inherit (irmin) version src;
-+  inherit (irmin) version src strictDeps;
- 
--  useDune2 = true;
-+  nativeBuildInputs = [ ppx_irmin ];
- 
-   propagatedBuildInputs = [
--    alcotest cmdliner irmin metrics-unix mtime irmin-layers
-+    irmin
-+    ppx_irmin
-+    alcotest-lwt
-+    mtime
-+    astring
-+    fmt
-+    jsonm
-+    logs
-+    lwt
-+    metrics-unix
-+    ocaml-syntax-shims
-+    cmdliner
-+    metrics
-   ];
- 
-+  checkInputs = [ hex vector ];
+ diff --git a/ligo.opam b/ligo.opam
+-index d561c74d1..3a8d34feb 100644
++index 47513217f..073f68ff5 100644
+ --- a/ligo.opam
+ +++ b/ligo.opam
+ @@ -10,7 +10,9 @@ license: "MIT"
+  # If you change the dependencies, run `opam lock` in the root
+  depends: [
+    # Jane Street Core
+--  "core"
+-+  "core" { >= "v0.14.0" & < "v0.16.0" }
+-+  "core_kernel" { >= "v0.14.0" & "v0.16.0" }
+-+  "core_unix" { >= "v0.14.0" & "v0.16.0" }
++-  "core" {= "v0.14.1"}
+++  "core" {>= "v0.14.1" & < "v0.16.0"}
+++  "core_kernel" { >= "v0.14.1" & "v0.16.0"}
+++  "core_unix" { >= "v0.14.1"  & "v0.16.0"}
+    # Tooling
+    "odoc" { build }
+    "ocamlfind" { build }
+ diff --git a/ligo.opam.locked b/ligo.opam.locked
+-index b4501cc76..c8ed8a41f 100644
++index fd6fccf03..458e11791 100644
+ --- a/ligo.opam.locked
+ +++ b/ligo.opam.locked
+-@@ -50,8 +50,9 @@ depends: [
++@@ -47,8 +47,9 @@ depends: [
+    "conf-rust" {= "0.1"}
+    "conf-which" {= "1"}
+    "coq" {= "8.13.2"}
+@@ -28,12 +45,12 @@ index b4501cc76..c8ed8a41f 100644
+ +  "core_unix" {= "v0.15.0"}
+    "cppo" {= "1.6.8"}
+    "csexp" {= "1.5.1"}
+-   "cstruct" {= "6.0.1"}
++   "cstruct" {= "6.1.0"}
+ diff --git a/src/bin/cli.ml b/src/bin/cli.ml
+-index a6fc13e0d..ef5177868 100644
++index dcaa85621..e411d8f32 100644
+ --- a/src/bin/cli.ml
+ +++ b/src/bin/cli.ml
+-@@ -12,7 +12,7 @@ let entry_point =
++@@ -14,7 +14,7 @@ let entry_point =
+  let source_file =
+      let name = "SOURCE_FILE" in
+      let _doc = "the path to the smart contract file." in
+@@ -42,7 +59,7 @@ index a6fc13e0d..ef5177868 100644
+  
+  let package_name =
+    let name = "PACKAGE_NAME" in
+-@@ -662,7 +662,7 @@ let main = Command.group ~preserve_subcommand_order:() ~summary:"the LigoLANG co
++@@ -783,7 +783,7 @@ let main = Command.group ~preserve_subcommand_order:() ~summary:"The LigoLANG co
+    ]
+  
+  let run ?argv () =
+@@ -51,27 +68,8 @@ index a6fc13e0d..ef5177868 100644
+    (* Effect to error code *)
+    match !return with
+      Done -> 0;
+-@@ -677,4 +677,3 @@ let run ?argv () =
+-     match exn with
+-     | Failure msg -> message msg
+-     | exn -> message (Exn.to_string exn)
+--  
+-diff --git a/src/bin/cli_helpers.ml b/src/bin/cli_helpers.ml
+-index b64a17d53..8c4c43dde 100644
+---- a/src/bin/cli_helpers.ml
+-+++ b/src/bin/cli_helpers.ml
+-@@ -66,7 +66,7 @@ let run_command (cmd : command) =
+-     (fun p -> Lwt.map  
+-       (fun status -> 
+-         match status with
+--          Caml.Unix.WEXITED 0 -> Ok ()
+-+          Caml_unix.WEXITED 0 -> Ok ()
+-         | _ -> Error ("unknown error"))
+-         p#status) in
+-   Lwt_main.run status
+-\ No newline at end of file
+ diff --git a/src/bin/dune b/src/bin/dune
+-index 295c056f3..08d980439 100644
++index 03e5f17b5..74340ae9d 100644
+ --- a/src/bin/dune
+ +++ b/src/bin/dune
+ @@ -11,7 +11,9 @@
+@@ -84,31 +82,47 @@ index 295c056f3..08d980439 100644
+ +  core_unix.filename_unix)
+   (modules cli version))
+  
+- (library
++ 
++diff --git a/src/main/helpers/cli_helpers.ml b/src/main/helpers/cli_helpers.ml
++index 3d09ee6b8..585cca6fa 100644
++--- a/src/main/helpers/cli_helpers.ml
+++++ b/src/main/helpers/cli_helpers.ml
++@@ -71,7 +71,7 @@ let run_command (cmd : command) =
++     (fun p -> Lwt.map  
++       (fun status -> 
++         match status with
++-          Caml.Unix.WEXITED 0 -> Ok ()
+++          Caml_unix.WEXITED 0 -> Ok ()
++         | _ -> Error ("unknown error"))
++         p#status) in
++-  Lwt_main.run status
++\ No newline at end of file
+++  Lwt_main.run status
+ diff --git a/src/main/interpreter/dune b/src/main/interpreter/dune
+-index c55e24a88..f9762a297 100644
++index 6ccc74ff0..7d38bb822 100644
+ --- a/src/main/interpreter/dune
+ +++ b/src/main/interpreter/dune
+ @@ -4,4 +4,4 @@
+   (instrumentation
+    (backend bisect_ppx))
+-  (libraries tezos-011-PtHangz2-test-helpers ast_aggregated ligo_interpreter
+--   main_errors ligo_compile build fuzz ligo_run self_ast_typed))
+-+   main_errors ligo_compile build fuzz ligo_run self_ast_typed core_unix.sys_unix))
++  (libraries tezos-013-PtJakart-test-helpers ast_aggregated ligo_interpreter
++-   main_errors ligo_compile build fuzz ligo_run self_ast_typed bls12-381))
+++   main_errors ligo_compile build fuzz ligo_run self_ast_typed bls12-381 core_unix.sys_unix))
+ diff --git a/src/main/interpreter/interpreter.ml b/src/main/interpreter/interpreter.ml
+-index b0379029c..530e08c3a 100644
++index 0f76a286c..d9a389a6b 100644
+ --- a/src/main/interpreter/interpreter.ml
+ +++ b/src/main/interpreter/interpreter.ml
+-@@ -2,6 +2,7 @@ open Simple_utils.Trace
+- open Simple_utils
++@@ -3,6 +3,8 @@ open Simple_utils
+  open Ligo_interpreter.Types
+  open Ligo_interpreter.Combinators
+-+module Sys = Sys_unix
+  
+++module Sys = Sys_unix
+++
+  module AST = Ast_aggregated
+  
++ include AST.Types
+ diff --git a/vendors/ligo-utils/simple-utils/dune b/vendors/ligo-utils/simple-utils/dune
+-index ca9f2bf5c..62c39087b 100644
++index becca2f86..a890dbf62 100644
+ --- a/vendors/ligo-utils/simple-utils/dune
+ +++ b/vendors/ligo-utils/simple-utils/dune
+ @@ -6,6 +6,7 @@
+@@ -132,3 +146,6 @@ index 658f115f2..f23000590 100644
+    let start = l#start#line in
+    let start_column = l#start#offset `Byte in
+    let stop = l#stop#line in
++-- 
++2.36.1
 +
-   meta = irmin.meta // {
-     description = "Irmin test suite";
-   };
-diff --git a/pkgs/development/ocaml-modules/irmin/tezos.nix b/pkgs/development/ocaml-modules/irmin/tezos.nix
-new file mode 100644
-index 000000000000..8426316ed398
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/irmin/tezos.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildDunePackage
-+, irmin, irmin-pack, ppx_irmin, digestif, cmdliner, fmt, yojson, tezos-base58
-+, alcotest, hex, irmin-test, fpath
+diff --git a/pkgs/development/ocaml-modules/bls12-381/default.nix b/pkgs/development/ocaml-modules/bls12-381/default.nix
+index 0568f8990320..a78132f9ba0b 100644
+--- a/pkgs/development/ocaml-modules/bls12-381/default.nix
++++ b/pkgs/development/ocaml-modules/bls12-381/default.nix
+@@ -1,14 +1,17 @@
+-{ lib, buildDunePackage, fetchFromGitLab, ff-sig, zarith }:
++{ lib, buildDunePackage, fetchFromGitLab, ff-sig, zarith
++, zarith_stubs_js, integers_stubs_js, integers, hex
++, ff-pbt, bisect_ppx, alcotest
 +}:
-+
-+buildDunePackage rec {
-+  pname = "irmin-tezos";
-+
-+  inherit (irmin) version src strictDeps;
-+
-+  propagatedBuildInputs = [
-+   irmin
-+   irmin-pack
-+   ppx_irmin
-+   digestif
-+   fmt
-+   tezos-base58
+ 
+ buildDunePackage rec {
+   pname = "bls12-381";
+-  version = "1.1.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "dannywillems";
+     repo = "ocaml-bls12-381";
+-    rev = "22247018c0651ea62ae898c8ffcc388cc73f758f";
+-    sha256 = "ku6Rc+/lwFDoHTZTxgkhiF+kLkagi7944ntcu9vXWgI=";
++    rev = "4bbc7818e9ccd025c5e32006f8a9de370739bc43";
++    sha256 = "/Rw0mQvTfHyPqosWFPv+1FoY5Dwuwv9mB8UYjjHxodE=";
+   };
+ 
+   useDune2 = true;
+@@ -18,6 +21,16 @@ buildDunePackage rec {
+   propagatedBuildInputs = [
+     ff-sig
+     zarith
++    zarith_stubs_js
++    integers_stubs_js
++    integers
++    hex
 +  ];
 +
-+  buildInputs = [
-+   cmdliner
-+   yojson
-+  ];
-+
-+  checkInputs = [ alcotest hex irmin-test fpath ];
-+
-+  doCheck = true;
-+
-+  meta = irmin.meta // {
-+    description = "Irmin implementation of the Tezos context hash specification";
-+    maintainers = [ lib.maintainers.ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/irmin/unix.nix b/pkgs/development/ocaml-modules/irmin/unix.nix
++  checkInputs = [
++    ff-pbt
++    bisect_ppx
++    alcotest
+   ];
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/bls12-381/unix.nix b/pkgs/development/ocaml-modules/bls12-381/unix.nix
 deleted file mode 100644
-index 2906e77b1b6f..000000000000
---- a/pkgs/development/ocaml-modules/irmin/unix.nix
+index 3ac3bb5d99f2..000000000000
+--- a/pkgs/development/ocaml-modules/bls12-381/unix.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, buildDunePackage
--, checkseum, cmdliner, git-unix, git-cohttp-unix, yaml, fpath
--, irmin, irmin-fs, irmin-git, irmin-graphql, irmin-http
--, irmin-pack, irmin-watcher, irmin-test, cacert
+@@ -1,34 +0,0 @@
+-{ lib
+-, buildDunePackage
+-, bls12-381
+-, hex
+-, integers
+-, zarith
+-, alcotest
+-, bisect_ppx
+-, ff-pbt
 -}:
 -
--buildDunePackage rec {
+-buildDunePackage {
+-  pname = "bls12-381-unix";
 -
--  pname = "irmin-unix";
--
--  inherit (irmin) version src;
--
--  useDune2 = true;
+-  inherit (bls12-381) version src useDune2 doCheck;
 -
 -  propagatedBuildInputs = [
--    checkseum cmdliner git-unix yaml fpath
--    irmin irmin-fs irmin-git irmin-graphql irmin-http
--    irmin-pack irmin-watcher git-cohttp-unix
+-    bls12-381
+-    hex
+-    integers
+-    zarith
 -  ];
 -
 -  checkInputs = [
--    irmin-test cacert
+-    alcotest
+-    bisect_ppx
+-    ff-pbt
 -  ];
 -
--  doCheck = true;
--
--  meta = irmin.meta // {
--    description = "Unix backends for Irmin";
--    mainProgram = "irmin";
+-  meta = {
+-    description = "UNIX version of BLS12-381 primitives implementing the virtual package bls12-381";
+-    license = lib.licenses.mit;
 -  };
--
 -}
--
-diff --git a/pkgs/development/ocaml-modules/wodan/irmin.nix b/pkgs/development/ocaml-modules/wodan/irmin.nix
-index 4b158d5427ef..6389b47b6179 100644
---- a/pkgs/development/ocaml-modules/wodan/irmin.nix
-+++ b/pkgs/development/ocaml-modules/wodan/irmin.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, irmin-chunk, irmin-git, irmin-unix
-+{ lib, buildDunePackage, irmin-chunk, irmin-git
- , mirage-block-ramdisk, mirage-block-unix, wodan }:
+diff --git a/pkgs/development/ocaml-modules/data-encoding/default.nix b/pkgs/development/ocaml-modules/data-encoding/default.nix
+index f7036d38d388..7bd01ff83157 100644
+--- a/pkgs/development/ocaml-modules/data-encoding/default.nix
++++ b/pkgs/development/ocaml-modules/data-encoding/default.nix
+@@ -1,30 +1,36 @@
+ { lib
+ , fetchFromGitLab
+ , buildDunePackage
++, ppx_hash
++, either
+ , ezjsonm
+ , zarith
++, zarith_stubs_js
+ , hex
+ , json-data-encoding
+ , json-data-encoding-bson
+ , alcotest
+ , crowbar
++, ppx_expect
+ }:
+ 
+ buildDunePackage {
+   pname = "data-encoding";
+-  version = "0.4.0";
++  version = "0.5.3";
+ 
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "data-encoding";
+-    rev = "v0.4";
+-    sha256 = "1f88l9azpfk730hps5v6zlg4yyyyhj1gl27qy3cbbkzjc82d2rhx";
++    rev = "v0.5.3";
++    sha256 = "sha256-HMNpjh5x7vU/kXQNRjJtOvShEENoNuxjNNPBJfm+Rhg=";
+   };
+-  useDune2 = true;
+ 
+   propagatedBuildInputs = [
++    either
+     ezjsonm
++    ppx_hash
+     zarith
++    zarith_stubs_js
+     hex
+     json-data-encoding
+     json-data-encoding-bson
+@@ -33,6 +39,7 @@ buildDunePackage {
+   checkInputs = [
+     alcotest
+     crowbar
++    ppx_expect
+   ];
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/ringo/default.nix b/pkgs/development/ocaml-modules/ringo/default.nix
+index 7bfd38b869da..87a64beaa50d 100644
+--- a/pkgs/development/ocaml-modules/ringo/default.nix
++++ b/pkgs/development/ocaml-modules/ringo/default.nix
+@@ -2,19 +2,17 @@
  
  buildDunePackage rec {
-@@ -9,7 +9,6 @@ buildDunePackage rec {
-     /* io-page-unix */ # No longer available in nixpkgs
-     irmin-chunk
-     irmin-git
--    irmin-unix
-     mirage-block-ramdisk
-     mirage-block-unix
-     wodan
+   pname = "ringo";
+-  version = "0.5";
++  version = "0.9";
+ 
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "ringo";
+     rev = "v${version}";
+-    sha256 = "1zwha0ycv3rm3qnw7nkg2m08ibx39yxnx5fan4lnn82b0pdasjag";
++    sha256 = "sha256-lPb+WrRsmtOow9BX9FW4HoILlsTuuMrVlK0XPcXWZ9U=";
+   };
+ 
+   minimalOCamlVersion = "4.05";
+ 
+-  useDune2 = true;
+-
+   doCheck = true;
+ 
+   # If we just run the test as is it will try to test ringo-lwt
+diff --git a/pkgs/development/ocaml-modules/ringo/lwt.nix b/pkgs/development/ocaml-modules/ringo/lwt.nix
+index be9f5bbf2b22..7fb8fb7054e1 100644
+--- a/pkgs/development/ocaml-modules/ringo/lwt.nix
++++ b/pkgs/development/ocaml-modules/ringo/lwt.nix
+@@ -2,7 +2,7 @@
+ 
+ buildDunePackage {
+   pname = "ringo-lwt";
+-  inherit (ringo) version src doCheck useDune2;
++  inherit (ringo) version src doCheck;
+ 
+   minimalOCamlVersion = "4.08";
+ 
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8593cd041439..ab35954827b5 100644
+index ab35954827b5..ca3223703079 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -627,8 +627,6 @@ let
+@@ -92,7 +92,6 @@ let
  
-     irmin-http = callPackage ../development/ocaml-modules/irmin/http.nix { };
+     bls12-381 = callPackage ../development/ocaml-modules/bls12-381 { };
+     bls12-381-gen = callPackage ../development/ocaml-modules/bls12-381/gen.nix { };
+-    bls12-381-unix = callPackage ../development/ocaml-modules/bls12-381/unix.nix { };
+     bls12-381-legacy = callPackage ../development/ocaml-modules/bls12-381/legacy.nix { };
  
--    irmin-layers = callPackage ../development/ocaml-modules/irmin/layers.nix { };
--
-     irmin-mirage = callPackage ../development/ocaml-modules/irmin/mirage.nix { };
- 
-     irmin-mirage-git = callPackage ../development/ocaml-modules/irmin/mirage-git.nix { };
-@@ -639,7 +637,7 @@ let
- 
-     irmin-test = callPackage ../development/ocaml-modules/irmin/test.nix { };
- 
--    irmin-unix = callPackage ../development/ocaml-modules/irmin/unix.nix { };
-+    irmin-tezos = callPackage ../development/ocaml-modules/irmin/tezos.nix { };
- 
-     irmin-watcher = callPackage ../development/ocaml-modules/irmin-watcher { };
- 
+     bos = callPackage ../development/ocaml-modules/bos { };
