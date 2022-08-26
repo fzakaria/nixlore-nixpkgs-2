@@ -1,15 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: 2.1.0 -> 2.2.0
-Date: Fri, 26 Aug 2022 16:33:20 +0000
-Message-ID: <188408.c1228701980@nixpkgs.nixlore.dev>
-In-Reply-To: <188408@nixpkgs.nixlore.dev>
-References: <188408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdaliclock: 2.44 -> 2.45
+Date: Fri, 26 Aug 2022 16:38:31 +0000
+Message-ID: <188388.c1228706583@nixpkgs.nixlore.dev>
+In-Reply-To: <188388@nixpkgs.nixlore.dev>
+References: <188388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188408#issuecomment-1228701980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188388#issuecomment-1228706583
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@msfjarvis Duplicated #188407 ?
+Result of `nixpkgs-review pr 188388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xdaliclock
