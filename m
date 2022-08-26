@@ -1,26 +1,23 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix randstructSeed support for 5.19
-Date: Fri, 26 Aug 2022 13:45:45 +0000
-Message-ID: <187732.rc956060073@nixpkgs.nixlore.dev>
-In-Reply-To: <187732.rc955758663@nixpkgs.nixlore.dev>
-References: <187732@nixpkgs.nixlore.dev> <187732.rc955758663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
+Date: Fri, 26 Aug 2022 14:14:40 +0000
+Message-ID: <188002.rc956088248@nixpkgs.nixlore.dev>
+In-Reply-To: <188002.rc955861019@nixpkgs.nixlore.dev>
+References: <188002@nixpkgs.nixlore.dev> <188002.rc955861019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187732#discussion_r956060073
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#discussion_r956088248
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -132,6 +132,11 @@ let
->              --replace NIXOS_RANDSTRUCT_SEED \
->              $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
->          fi
-> +        if [ -f scripts/gen-randstruct-seed.sh ]; then
-> +          substituteInPlace scripts/gen-randstruct-seed.sh \
-> +            --replace NIXOS_RANDSTRUCT_SEED \
-> +            $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
-> +        fi
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22836,7 +22836,7 @@ with pkgs;
+>      withPerl = false;
+>      # We don't use `with` statement here on purpose!
+>      # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+> -    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+> +    modules = [ nginxModules.brotli nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
 
-Good idea!  I applied your suggestion and confirmed I can still rebuild my kernel.
+How to implement the first variant? I don't know how to implement module comparison mechanism.
