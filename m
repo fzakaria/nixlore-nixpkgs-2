@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: fix Hydra builds for bootstrapTools.mips64el-linux-gnuabin32
-Date: Fri, 26 Aug 2022 00:55:17 +0000
-Message-ID: <185284.c1227897794@nixpkgs.nixlore.dev>
-In-Reply-To: <185284@nixpkgs.nixlore.dev>
-References: <185284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutdown: Protect system from make-initrd-ng
+Date: Fri, 26 Aug 2022 01:28:32 +0000
+Message-ID: <185085.c1227915150@nixpkgs.nixlore.dev>
+In-Reply-To: <185085@nixpkgs.nixlore.dev>
+References: <185085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185284#issuecomment-1227897794
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085#issuecomment-1227915150
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed, there are a ton of Hydra failures in this category; I count 17 of them:
-
-The fix is #188339.
+@pennae What issues do you foresee (even if unlikely)? Since systemd handles everything, I don't see what could be an issue.
