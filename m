@@ -1,33 +1,55 @@
-From: "Marcus Crestani" <marcus.crestani@active-group.de>
+From: "cresh" <cresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: Fix `can't find the msmtp executable` when running `msmtpq`.
-Date: Fri, 26 Aug 2022 09:28:57 +0000
-Message-ID: <188379.patch.959e082150fa@nixpkgs.nixlore.dev>
-In-Reply-To: <188379@nixpkgs.nixlore.dev>
-References: <188379@nixpkgs.nixlore.dev>
+Subject: msmtpq fails with `can't find the msmtp executable [ msmtp ]`
+Date: Fri, 26 Aug 2022 09:29:05 +0000
+Message-ID: <188380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188379/commits/959e082150fa8c481e25228acc6fc572236635e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188380
 X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/msmtp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Describe the bug
+running `msmtpq` fails with `can't find the msmtp executable [ msmtp ]`
 
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 8006d81c9298..5703bb3a8d62 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -109,8 +109,9 @@ let
-         ] ++ optionals withSystemd [
-           "cannot:${getBin systemd}/bin/systemd-cat"
-         ];
--        fix."$MSMTP" = [ "msmtp" ];
-+        fix."$MSMTP" = [ "${getBin binaries}/bin/msmtp" ];
-         fake.external = [ "ping" ]
-+          ++ [ "${getBin binaries}/bin/msmtp" ]
-           ++ optionals (!withSystemd) [ "systemd-cat" ];
-       };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Run `msmtpq --q-mgmt`
+
+The command fails with `can't find the msmtp executable [ msmtp ]`.
+
+(Actually, it fails with an error that is caused by https://github.com/marlam/msmtp-mirror/issues/93, but it boils down to `executable not found`.)
+
+### Expected behavior
+
+The above command should output 
+
+```
+  no mail in queue
+
+```
+
+if no mail is in queue.
+
+### Notify maintainers
+
+@peterhoeg 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.5.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixpkgs"`
+ - channels(crestani): `"nixpkgs"`
+ - nixpkgs: `/Users/crestani/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188380
