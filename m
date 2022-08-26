@@ -1,43 +1,41 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: upgrade dependency as requested by upstream
-Date: Fri, 26 Aug 2022 08:02:28 +0000
-Message-ID: <188373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: upgrade dependency as requested by upstream
+Date: Fri, 26 Aug 2022 08:02:29 +0000
+Message-ID: <188373.patch.6f92f05f538c@nixpkgs.nixlore.dev>
+In-Reply-To: <188373@nixpkgs.nixlore.dev>
+References: <188373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188373/commits/6f92f05f538c478fefb6abdd0c2e0390f57a4373
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates the electron dependency from version 17 to version 18 as recommended on https://forum.obsidian.md/t/update-popup-on-latest-version/40810/4. This gets rid of the following annoying popup at every start up:
-
-![2022-08-26-095521_434x277_scrot](https://user-images.githubusercontent.com/1108325/186853440-8863179a-a28a-4f02-96b1-8e70364b6ec4.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://forum.obsidian.md/t/update-popup-on-latest-version/40810/4.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188373
-base-commit: 49fd6342e59e232fe1d3a3b8020ca333ff971ec5
+ pkgs/applications/misc/obsidian/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index daa1441ffc53..c38ee194b4e2 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -2,7 +2,7 @@
+ , fetchurl
+ , lib
+ , makeWrapper
+-, electron_17
++, electron_18
+ , makeDesktopItem
+ , graphicsmagick
+ , writeScript
+@@ -50,7 +50,7 @@ let
+     installPhase = ''
+       runHook preInstall
+       mkdir -p $out/bin
+-      makeWrapper ${electron_17}/bin/electron $out/bin/obsidian \
++      makeWrapper ${electron_18}/bin/electron $out/bin/obsidian \
+         --add-flags $out/share/obsidian/app.asar
+       install -m 444 -D resources/app.asar $out/share/obsidian/app.asar
+       install -m 444 -D resources/obsidian.asar $out/share/obsidian/obsidian.asar
