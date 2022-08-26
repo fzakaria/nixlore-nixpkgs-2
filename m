@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.295.0 -> 2.296.0
-Date: Fri, 26 Aug 2022 18:12:13 +0000
-Message-ID: <188117.c1228782295@nixpkgs.nixlore.dev>
-In-Reply-To: <188117@nixpkgs.nixlore.dev>
-References: <188117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] github-runner: 2.295.0 -> 2.296.0
+Date: Fri, 26 Aug 2022 18:17:00 +0000
+Message-ID: <188414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188117#issuecomment-1228782295
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188414
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this service broken on NixOS for anyone else? `github-runner` refuses to run without first self updating.
+Bot-based backport to `release-22.05`, triggered by a label in #188117.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188414
+base-commit: 4ad364d69e128ff87e46acff419ea3f24d4e4cae
