@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "necauqua" <necauqua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: find-tarballs.nix not including patches
-Date: Fri, 26 Aug 2022 13:42:50 +0000
-Message-ID: <186831.c1228506793@nixpkgs.nixlore.dev>
-In-Reply-To: <186831@nixpkgs.nixlore.dev>
-References: <186831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awesome: fix luaModules using pkgs.lua instead of awesome.lua
+Date: Fri, 26 Aug 2022 15:11:17 +0000
+Message-ID: <186876.c1228617187@nixpkgs.nixlore.dev>
+In-Reply-To: <186876@nixpkgs.nixlore.dev>
+References: <186876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186831#issuecomment-1228506793
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186876#issuecomment-1228617187
+X-GitHub-Login: necauqua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/where-is-the-fetch-information-stored-in-a-derivation/21261/1
+@SuperSandro2000 also sorry to ping you, maybe you'd take a look, I've no idea how to correctly find reviewers for things like this - it's a oneline fix here
