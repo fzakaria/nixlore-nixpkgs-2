@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.azdavis.millet: init at 0.3.5
-Date: Fri, 26 Aug 2022 12:58:57 +0000
-Message-ID: <187819.merged.1661518737@nixpkgs.nixlore.dev>
-In-Reply-To: <187819@nixpkgs.nixlore.dev>
-References: <187819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yash: 2.52 -> 2.53
+Date: Fri, 26 Aug 2022 13:04:28 +0000
+Message-ID: <188052.c1228462480@nixpkgs.nixlore.dev>
+In-Reply-To: <188052@nixpkgs.nixlore.dev>
+References: <188052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187819
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188052#issuecomment-1228462480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c1424acea78ae65a6da82ecd713476e43bf560e.
+> Upstream changes: [https://github.com/magicant/yash/blob/trunk/NEWS](https://github.com/magicant/yash/blob/trunk/NEWS?rgh-link-date=2022-08-23T16%3A37%3A03Z)
+
+This should be added to meta.changelog so that we don't need to manually write it into the commit message.
