@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioswitcher: 2.0.9 -> 2.0.10
-Date: Fri, 26 Aug 2022 06:30:33 +0000
-Message-ID: <187964.c1228108233@nixpkgs.nixlore.dev>
-In-Reply-To: <187964@nixpkgs.nixlore.dev>
-References: <187964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlog: 1.2.15 -> 1.2.16
+Date: Fri, 26 Aug 2022 06:32:35 +0000
+Message-ID: <187809.r1086469402@nixpkgs.nixlore.dev>
+In-Reply-To: <187809@nixpkgs.nixlore.dev>
+References: <187809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187964#issuecomment-1228108233
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187809#pullrequestreview-1086469402
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Looks fine to me, at least it builds and the build artifacts looks as expected.
 
-- home-assistant-component-tests.switcher_kis
-- python310Packages.aioswitcher
-- python39Packages.aioswitcher
+Result of `nixpkgs-review pr 187809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zlog
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
