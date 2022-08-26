@@ -1,142 +1,89 @@
-From: "Joshua Trees" <me@jtrees.io>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] everspace: init at 1.3.5.3655
-Date: Fri, 26 Aug 2022 11:00:01 +0000
-Message-ID: <188385.patch.4f37b479ade6@nixpkgs.nixlore.dev>
-In-Reply-To: <188385@nixpkgs.nixlore.dev>
-References: <188385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngtcp2-gnutls: init at 0.7.0 and use in knot-dns
+Date: Fri, 26 Aug 2022 11:01:14 +0000
+Message-ID: <188383.c1228356216@nixpkgs.nixlore.dev>
+In-Reply-To: <188383@nixpkgs.nixlore.dev>
+References: <188383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188385/commits/4f37b479ade642a9e109dcb0e6ae99f064ee688b
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188383#issuecomment-1228356216
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the version from gog.com.
----
- pkgs/games/everspace/default.nix | 102 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |   2 +
- 2 files changed, 104 insertions(+)
- create mode 100644 pkgs/games/everspace/default.nix
+Not working this variant?
+```diff
+index 90372cc97a2..8c75eb1b8c5 100644
+--- a/pkgs/development/libraries/ngtcp2/default.nix
++++ b/pkgs/development/libraries/ngtcp2/default.nix
+@@ -1,10 +1,14 @@
+ { lib, stdenv, fetchFromGitHub
+ , autoreconfHook, pkg-config, file
+-, libev, nghttp3, quictls
++, libev, nghttp3
+ , cunit, ncurses
+ , withJemalloc ? false, jemalloc
++, withGnutls ? false, gnutls
++, withQuictls ? true, quictls
+ }:
 
-diff --git a/pkgs/games/everspace/default.nix b/pkgs/games/everspace/default.nix
-new file mode 100644
-index 000000000000..dce777a68cb1
---- /dev/null
-+++ b/pkgs/games/everspace/default.nix
-@@ -0,0 +1,102 @@
-+{
-+  # Packaging Dependencies
-+  lib, stdenv, requireFile, autoPatchelfHook, unzip,
++assert !(withGnutls && withQuictls);
 +
-+  # Everspace Dependencies
-+  cairo, gdk-pixbuf, gnome2, gtk2-x11, libGL, openal,
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+   version = "0.7.0";
+@@ -19,9 +23,16 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "doc" ];
+
+   nativeBuildInputs = [ autoreconfHook pkg-config file ];
+-  buildInputs = [ libev nghttp3 quictls ] ++ lib.optional withJemalloc jemalloc;
 +
-+  # Unreal Engine 4 Dependencies
-+  xorg
-+}:
++  buildInputs = [ libev nghttp3 ]
++    ++ lib.optional withQuictls quictls
++    ++ lib.optional withGnutls gnutls
++    ++ lib.optional withJemalloc jemalloc;
 +
-+# Known issues:
-+# - Video playback (upon starting a new game) does not work (screen is black)
-+stdenv.mkDerivation {
-+  pname = "everspace";
-+  version = "1.3.5.3655";
+   checkInputs = [ cunit ncurses ];
+
++  configureFlags = lib.optional withGnutls "--with-gnutls=yes";
 +
-+  src = requireFile {
-+    name = "everspace_1_3_5_3655_32896.sh";
-+    url = "https://www.gog.com/";
-+    sha256 = "0jlvxq14k1pxmbr08y8kar0ijlqxcnkfqlvw883j96v9zr34ynj3";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    gdk-pixbuf
-+    gnome2.pango
-+    gtk2-x11
-+    openal
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  runtimeDependencies = [
-+    libGL
-+
-+    # ue4
-+    xorg.libX11
-+    xorg.libXScrnSaver
-+    xorg.libXau
-+    xorg.libXcursor
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXrandr
-+    xorg.libXrender
-+    xorg.libXxf86vm
-+    xorg.libxcb
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    # The shell script contains a zip file. Unzipping it works but will result
-+    # in some error output and an error exit code.
-+    unzip "$src" || true
-+
-+    runHook postUnpack
-+  '';
-+
-+  postPatch = ''
-+    ## Remove Bundled Libs ##
-+
-+    # vlc libs
-+    #
-+    # TODO: This is probably what breaks video playback. It would be cleaner
-+    #   to remove the bundled libs and replace them with system libs but there
-+    #   are so many. Copy-pasting the list from the vlc package is a good start
-+    #   but still leaves us with many unresolved dependencies.
-+    rm -rf ./data/noarch/game/RSG/Plugins/VlcMedia
-+
-+    # openal
-+    rm -rf ./data/noarch/game/Engine/Binaries/ThirdParty/OpenAL
-+  '';
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/opt"
-+    cp -r "./data/noarch" "$out/opt/everspace"
-+
-+    mkdir -p "$out/bin"
-+    ln -s "$out/opt/everspace/game/RSG/Binaries/Linux/RSG-Linux-Shipping" "$out/bin/everspace"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Action-focused single-player space shooter with roguelike elements";
-+    homepage = "https://classic.everspace-game.com/";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ jtrees ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+   preConfigure = ''
+     substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
+   '';
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 23fefe80e76..fff31f86df3 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, gnutls, liburcu, lmdb, libcap_ng, libidn2, libunistring
+-, systemd, nettle, libedit, zlib, libiconv, libintl, libmaxminddb, libbpf, nghttp2, libmnl
++, systemd, nettle, libedit, zlib, libiconv, libintl, libmaxminddb, libbpf, ngtcp2, nghttp2, libmnl
+ , autoreconfHook, nixosTests, knot-resolver
+ }:
+
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+     gnutls liburcu libidn2 libunistring
+     nettle libedit
+     libiconv lmdb libintl
++    ngtcp2
+     nghttp2 # DoH support in kdig
+     libmaxminddb # optional for geoip module (it's tiny)
+     # without sphinx &al. for developer documentation
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3118b5a6822..e4fd84bae2dc 100644
+index bb0430ef58d..6d7576bacef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31284,6 +31284,8 @@ with pkgs;
- 
-   enigma = callPackage ../games/enigma { };
- 
-+  everspace = callPackage ../games/everspace { };
+@@ -22657,7 +22657,10 @@ with pkgs;
+
+   keycloak = callPackage ../servers/keycloak { };
+
+-  knot-dns = callPackage ../servers/dns/knot-dns { };
++  knot-dns = callPackage ../servers/dns/knot-dns {
++    ngtcp2 = ngtcp2.override { withGnutls = true; withQuictls = false; };
++  };
 +
-   ezquake = callPackage ../games/ezquake { };
- 
-   fmodex = callPackage ../games/zandronum/fmod.nix { };
+   knot-resolver = callPackage ../servers/dns/knot-resolver {
+     systemd = systemdMinimal; # in closure already anyway
+   };
+```
