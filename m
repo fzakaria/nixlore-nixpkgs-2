@@ -1,19 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform.withPlugins: load providers from libexec
-Date: Thu, 25 Aug 2022 12:29:42 +0000
-Message-ID: <155477.c1227192830@nixpkgs.nixlore.dev>
-In-Reply-To: <155477@nixpkgs.nixlore.dev>
-References: <155477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
+Date: Fri, 26 Aug 2022 11:20:19 +0000
+Message-ID: <155426.c1228372170@nixpkgs.nixlore.dev>
+In-Reply-To: <155426@nixpkgs.nixlore.dev>
+References: <155426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155477#issuecomment-1227192830
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1228372170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > If we're going to keep the two implementations compatible WDTY about moving `nixpkgs-terraform-providers-bin` to the `nix-community` org?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Yes, that was my plan all along. Usually, I move things once the design is stable and am happy to promote it fully.
-
-@zimbatm Are you okay with moving it now?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1139
