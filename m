@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fastddsgen: init at 2.2.0
-Date: Fri, 26 Aug 2022 10:33:34 +0000
-Message-ID: <186326.rc955907422@nixpkgs.nixlore.dev>
-In-Reply-To: <186326.patch.1c84dfc1d3c2@nixpkgs.nixlore.dev>
-References: <186326@nixpkgs.nixlore.dev> <186326.patch.1c84dfc1d3c2@nixpkgs.nixlore.dev>
+Date: Fri, 26 Aug 2022 10:48:40 +0000
+Message-ID: <186326.rc955918363@nixpkgs.nixlore.dev>
+In-Reply-To: <186326.rc955907422@nixpkgs.nixlore.dev>
+References: <186326@nixpkgs.nixlore.dev> <186326.rc955907422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186326#discussion_r955907422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186326#discussion_r955918363
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ wentasah ];
 > +    platforms = platforms.all;
 
-That's wrong. It is at most openjdk8.meta.platforms.
+Updated.
