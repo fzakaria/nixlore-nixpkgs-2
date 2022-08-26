@@ -1,16 +1,23 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: CEMU
-Date: Fri, 26 Aug 2022 21:43:49 +0000
-Message-ID: <188187.c1228973975@nixpkgs.nixlore.dev>
-In-Reply-To: <188187@nixpkgs.nixlore.dev>
-References: <188187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.christian-kohler.path-intellisense: 2.8.0 -> 2.8.1
+Date: Fri, 26 Aug 2022 21:43:50 +0000
+Message-ID: <188425.r1087544938@nixpkgs.nixlore.dev>
+In-Reply-To: <188425@nixpkgs.nixlore.dev>
+References: <188425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1228973975
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188425#pullrequestreview-1087544938
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder how it should be named. `cemu-emulator`, while correct (and the title on the Google Search result), is also correct for the other. `cemu-wiiu`... meh.
-On the AUR, `nixpkgs#cemu` is named `ticemu`, while the Wii U emulator is `cemu`. Renaming them around however is something that can't exactly be done lightly.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 188425 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- vscode-extensions.christian-kohler.path-intellisense
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
