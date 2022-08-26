@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: init at unstable-2022-06-05
-Date: Thu, 25 Aug 2022 19:37:51 +0000
-Message-ID: <186398.rc955352962@nixpkgs.nixlore.dev>
-In-Reply-To: <186398.patch.8acd2a6a6c58@nixpkgs.nixlore.dev>
-References: <186398@nixpkgs.nixlore.dev> <186398.patch.8acd2a6a6c58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastddsgen: init at 2.2.0
+Date: Fri, 26 Aug 2022 10:30:55 +0000
+Message-ID: <186326.c1228331627@nixpkgs.nixlore.dev>
+In-Reply-To: <186326@nixpkgs.nixlore.dev>
+References: <186326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186398#discussion_r955352962
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186326#issuecomment-1228331627
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/dmlive/default.nix b/pkgs/applications/video/dmlive/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-TziP7n9Xgi/wHaiF/NI6noMp1iR6vRuAXxvKJwQHbTw=";
-> +
-> +  OPENSSL_NO_VENDOR = true;
-> +
-> +  nativeBuildInputs = [ pkg-config makeWrapper ];
-> +  buildInputs = [ openssl ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can you try to fix the darwin build by adding ``Security`` framework for darwin only?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1138
