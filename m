@@ -1,44 +1,37 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] baresip: 1.1.0 -> 2.6.0, librem: 1.0.0 -> 2.6.0, libre: 2.0.1 -> 2.6.1
-Date: Sat, 27 Aug 2022 07:27:52 +0000
-Message-ID: <188462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libre: 2.0.1 -> 2.6.1
+Date: Sat, 27 Aug 2022 07:27:53 +0000
+Message-ID: <188462.patch.f62655273cc2@nixpkgs.nixlore.dev>
+In-Reply-To: <188462@nixpkgs.nixlore.dev>
+References: <188462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188462/commits/f62655273cc23234381d70103c371b10aff4d5ac
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-releases
-- baresip https://github.com/baresip/baresip/releases
-- librem https://github.com/baresip/rem/releases
-- libre https://github.com/baresip/re/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188462
-base-commit: 69940c042cb6a0f2db1f3696fb5b78defde28470
+ pkgs/development/libraries/libre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libre/default.nix b/pkgs/development/libraries/libre/default.nix
+index 36f1a288f1a5..6496d1acff06 100644
+--- a/pkgs/development/libraries/libre/default.nix
++++ b/pkgs/development/libraries/libre/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, zlib, openssl }:
+ stdenv.mkDerivation rec {
+-  version = "2.0.1";
++  version = "2.6.1";
+   pname = "libre";
+   src = fetchFromGitHub {
+     owner = "baresip";
+     repo = "re";
+     rev = "v${version}";
+-    sha256 = "sha256-/1J9cs0W96CtnHAoX/jg3FLGD9coa0eOEgf8uMQHuUk=";
++    sha256 = "sha256-S+RvD7sXn8yjGAHv1OqiJJMAA45r8N1Rhz89d8yGv1Q=";
+   };
+   buildInputs = [ zlib openssl ];
+   makeFlags = [ "USE_ZLIB=1" "USE_OPENSSL=1" "PREFIX=$(out)" ]
