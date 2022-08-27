@@ -1,41 +1,101 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseaudio: remove compat for 15.0
-Date: Sat, 27 Aug 2022 20:05:47 +0000
-Message-ID: <188532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseaudio: remove compat for 15.0
+Date: Sat, 27 Aug 2022 20:05:48 +0000
+Message-ID: <188532.patch.c882c08f9c59@nixpkgs.nixlore.dev>
+In-Reply-To: <188532@nixpkgs.nixlore.dev>
+References: <188532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188532/commits/c882c08f9c59d907bf860e7a3dfd5e69f1a7426e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #188275.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188532
-base-commit: 324c8aaf25b2f2027af7798e5582ce3040a793b6
+ nixos/modules/config/pulseaudio.nix           |  2 +-
+ .../0001-Make-gio-2.0-optional-15.patch       | 26 -------------------
+ pkgs/servers/pulseaudio/default.nix           | 12 ++-------
+ 3 files changed, 3 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/servers/pulseaudio/0001-Make-gio-2.0-optional-15.patch
+
+diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
+index aa3ca549f09a..096152cefe97 100644
+--- a/nixos/modules/config/pulseaudio.nix
++++ b/nixos/modules/config/pulseaudio.nix
+@@ -263,7 +263,7 @@ in {
+           (drv: drv.override { pulseaudio = overriddenPackage; })
+           cfg.extraModules;
+         modulePaths = builtins.map
+-          (drv: "${drv}/${overriddenPackage.pulseDir}/modules")
++          (drv: "${drv}/lib/pulseaudio/modules")
+           # User-provided extra modules take precedence
+           (overriddenModules ++ [ overriddenPackage ]);
+       in lib.concatStringsSep ":" modulePaths;
+diff --git a/pkgs/servers/pulseaudio/0001-Make-gio-2.0-optional-15.patch b/pkgs/servers/pulseaudio/0001-Make-gio-2.0-optional-15.patch
+deleted file mode 100644
+index c087dcd7e7d1..000000000000
+--- a/pkgs/servers/pulseaudio/0001-Make-gio-2.0-optional-15.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From 72f3fe059f031f24c5ad026cb2fc16318f227c09 Mon Sep 17 00:00:00 2001
+-From: Andrew Childs <andrew.childs@bibo.com.ph>
+-Date: Tue, 19 Apr 2022 16:29:58 +0900
+-Subject: [PATCH 1/8] Make gio-2.0 optional when gsettings is disabled
+-
+-Derived from https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/merge_requests/654
+----
+- meson.build | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/meson.build b/meson.build
+-index d7e468cab..f7adf1413 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -614,7 +614,7 @@ if dbus_dep.found()
+-   cdata.set('HAVE_DBUS', 1)
+- endif
+- 
+--gio_dep = dependency('gio-2.0', version : '>= 2.26.0')
+-+gio_dep = dependency('gio-2.0', version : '>= 2.26.0', required : false)
+- if get_option('gsettings').enabled()
+-   assert(gio_dep.found(), 'GSettings support needs glib I/O library (GIO)')
+-   cdata.set('HAVE_GSETTINGS', 1)
+--- 
+-2.35.1
+-
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 760a0a5511bd..5084bd720514 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     # but use a conventional runtime sysconfdir outside the store
+     ./add-option-for-installation-sysconfdir.patch
+     # https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/merge_requests/654
+-    (./. + "/0001-Make-gio-2.0-optional-${lib.versions.major version}.patch")
++    ./0001-Make-gio-2.0-optional-16.patch
+     # TODO (not sent upstream)
+     ./0002-Ignore-SCM_CREDS-on-darwin.patch
+     ./0003-Ignore-HAVE_CPUID_H-on-aarch64-darwin.patch
+@@ -147,20 +147,12 @@ stdenv.mkDerivation rec {
+   ''
+   # add .so symlinks for modules to be found under macOS
+   + lib.optionalString stdenv.isDarwin ''
+-    for file in $out/${passthru.pulseDir}/modules/*.dylib; do
++    for file in $out/lib/pulseaudio/modules/*.dylib; do
+       ln -s "''$file" "''${file%.dylib}.so"
+       ln -s "''$file" "$out/lib/pulseaudio/''$(basename ''$file .dylib).so"
+     done
+   '';
+ 
+-  passthru = {
+-    pulseDir =
+-      if (lib.versionAtLeast version "16.0") then
+-        "lib/pulseaudio"
+-      else
+-        "lib/pulse-" + lib.versions.majorMinor version;
+-  };
+-
+   meta = {
+     description = "Sound server for POSIX and Win32 systems";
+     homepage    = "http://www.pulseaudio.org/";
