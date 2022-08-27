@@ -1,41 +1,30 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: =?utf-8?q?Lio=E6=9D=8E=E6=AD=90?= <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geth: remove lionello from maintainers
-Date: Sat, 27 Aug 2022 20:08:38 +0000
-Message-ID: <188533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geth: remove lionello from maintainers
+Date: Sat, 27 Aug 2022 20:08:39 +0000
+Message-ID: <188533.patch.ea372796ac6d@nixpkgs.nixlore.dev>
+In-Reply-To: <188533@nixpkgs.nixlore.dev>
+References: <188533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188533/commits/ea372796ac6dbd087ae5048d772e3fb67a451018
 X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'm no longer able to maintain the `geth` package so I'm removing myself from the `maintainers` list.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188533
-base-commit: 324c8aaf25b2f2027af7798e5582ce3040a793b6
+ pkgs/applications/blockchains/go-ethereum/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/blockchains/go-ethereum/default.nix b/pkgs/applications/blockchains/go-ethereum/default.nix
+index 7766158193d5..423f1f43b141 100644
+--- a/pkgs/applications/blockchains/go-ethereum/default.nix
++++ b/pkgs/applications/blockchains/go-ethereum/default.nix
+@@ -56,6 +56,6 @@ in buildGoModule rec {
+     homepage = "https://geth.ethereum.org/";
+     description = "Official golang implementation of the Ethereum protocol";
+     license = with licenses; [ lgpl3Plus gpl3Plus ];
+-    maintainers = with maintainers; [ adisbladis lionello RaghavSood ];
++    maintainers = with maintainers; [ adisbladis RaghavSood ];
+   };
+ }
