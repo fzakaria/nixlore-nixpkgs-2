@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinegrow: 6.6 -> 6.8
-Date: Sat, 27 Aug 2022 13:42:23 +0000
-Message-ID: <188288.merged.1661607743@nixpkgs.nixlore.dev>
-In-Reply-To: <188288@nixpkgs.nixlore.dev>
-References: <188288@nixpkgs.nixlore.dev>
+Subject: Re: Baserow is broken
+Date: Sat, 27 Aug 2022 13:43:21 +0000
+Message-ID: <188212.c1229195042@nixpkgs.nixlore.dev>
+In-Reply-To: <188212@nixpkgs.nixlore.dev>
+References: <188212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188288
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188212#issuecomment-1229195042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd73ca3ea1c14db267a586f29ffa1db553cdfd9.
+Looks like that the modules from `uvicorn[standard]` are missing. Solution could be as simple as adding something like `] ++ python3.pkgs.uvicorn.optional-dependencies.standard;`.
