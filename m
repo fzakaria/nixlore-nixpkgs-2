@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: init at unstable-2022-06-05
-Date: Fri, 26 Aug 2022 20:44:46 +0000
-Message-ID: <186398.merged.1661546686@nixpkgs.nixlore.dev>
-In-Reply-To: <186398@nixpkgs.nixlore.dev>
-References: <186398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.django-compressor: Enable more tests
+Date: Sat, 27 Aug 2022 19:03:04 +0000
+Message-ID: <186298.rc956613345@nixpkgs.nixlore.dev>
+In-Reply-To: <186298.rc946802353@nixpkgs.nixlore.dev>
+References: <186298@nixpkgs.nixlore.dev> <186298.rc946802353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186298#discussion_r956613345
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4919d1d95537128dcd9e2b4da13620d9179c5bb7.
+> diff --git a/pkgs/development/python-modules/calmjs/default.nix b/pkgs/development/python-modules/calmjs/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    calmjs-parse
+> +    calmjs-types
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+
+After that pytestCheckHook ran 0 tests :(
