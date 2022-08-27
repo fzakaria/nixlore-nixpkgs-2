@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtrx: 8.2.2 -> 8.3.1
-Date: Thu, 25 Aug 2022 21:45:43 +0000
-Message-ID: <171087.merged.1661463943@nixpkgs.nixlore.dev>
-In-Reply-To: <171087@nixpkgs.nixlore.dev>
-References: <171087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_kernel: init at 1.6.0
+Date: Sat, 27 Aug 2022 02:12:14 +0000
+Message-ID: <171202.c1229100329@nixpkgs.nixlore.dev>
+In-Reply-To: <171202@nixpkgs.nixlore.dev>
+References: <171202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171087
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171202#issuecomment-1229100329
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53f45437c10b2c8e3d0eba150d09b9a7f6e5f624.
+@SuperSandro2000 @siraben ping again on this.
