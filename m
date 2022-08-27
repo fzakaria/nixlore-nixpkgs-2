@@ -1,17 +1,27 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Baitinq" <Baitinq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: additional config options
-Date: Sat, 27 Aug 2022 16:42:15 +0000
-Message-ID: <188273.c1229224808@nixpkgs.nixlore.dev>
-In-Reply-To: <188273@nixpkgs.nixlore.dev>
-References: <188273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manga-cli: init at 1.0.5
+Date: Sat, 27 Aug 2022 16:42:23 +0000
+Message-ID: <188444.rc956601337@nixpkgs.nixlore.dev>
+In-Reply-To: <188444.rc956599632@nixpkgs.nixlore.dev>
+References: <188444@nixpkgs.nixlore.dev> <188444.rc956599632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#issuecomment-1229224808
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188444#discussion_r956601337
+X-GitHub-Login: Baitinq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow there's a lot more to do on this module than I initially anticipated. I need to somehow befriend `settings` with `configFile` now — or at least make `settings` nullable. I guess having `fromTOML` makes it somewhat easier, but still
+> diff --git a/pkgs/tools/misc/manga-cli/default.nix b/pkgs/tools/misc/manga-cli/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, img2pdf
+> +, zathura
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "manga-cli";
+> +
+> +  version = "unstable-2022-04-11";
 
-Or not — it's not even toml.
+Sure, 1s
