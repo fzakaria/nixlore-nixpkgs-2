@@ -1,27 +1,17 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] magnifier: init (and new maintainer)
-Date: Sat, 27 Aug 2022 15:58:43 +0000
-Message-ID: <188449.rc956597181@nixpkgs.nixlore.dev>
-In-Reply-To: <188449.rc956581075@nixpkgs.nixlore.dev>
-References: <188449@nixpkgs.nixlore.dev> <188449.rc956581075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngtcp2-gnutls: init at 0.7.0 and use in knot-dns
+Date: Sat, 27 Aug 2022 16:01:44 +0000
+Message-ID: <188383.r1087696373@nixpkgs.nixlore.dev>
+In-Reply-To: <188383@nixpkgs.nixlore.dev>
+References: <188383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188449#discussion_r956597181
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188383#pullrequestreview-1087696373
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/magnifier/default.nix b/pkgs/tools/security/magnifier/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "trailofbits";
-> +    repo = "magnifier";
-> +    rev = "27c849db162e509aa413bdd971d7c55e32bc00a3";
-> +    sha256 = "sha256-yL71f3j9R52c1rFAsB9jPUoBASwdpyFeLSvSAAn9xms=";
-> +  };
-> +
-> +  patches = [ ./CMakeLists.txt.patch ];
+Approved.
 
-good point, thanks!
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
