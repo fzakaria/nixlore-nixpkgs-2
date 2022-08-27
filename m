@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: 2.2.0 -> 2.2.1
-Date: Sat, 27 Aug 2022 14:11:56 +0000
-Message-ID: <188456.merged.1661609516@nixpkgs.nixlore.dev>
-In-Reply-To: <188456@nixpkgs.nixlore.dev>
-References: <188456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devspace: 6.0.0 -> 6.0.1
+Date: Sat, 27 Aug 2022 14:12:18 +0000
+Message-ID: <188480.merged.1661609538@nixpkgs.nixlore.dev>
+In-Reply-To: <188480@nixpkgs.nixlore.dev>
+References: <188480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188456
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188480
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f67d4587d1c3111daa01d87e9bac78db128a3dd5.
+Merged into master as b4f86a3746b47026a1ca041a072cebf7d3e5f876.
