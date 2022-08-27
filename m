@@ -1,34 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qemu: add patch for CVE-2020-14394
-Date: Sat, 27 Aug 2022 13:31:54 +0000
-Message-ID: <188503.patch.42a7627f0931@nixpkgs.nixlore.dev>
-In-Reply-To: <188503@nixpkgs.nixlore.dev>
-References: <188503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: init at 0.45.0
+Date: Sat, 27 Aug 2022 13:34:29 +0000
+Message-ID: <188441.c1229193765@nixpkgs.nixlore.dev>
+In-Reply-To: <188441@nixpkgs.nixlore.dev>
+References: <188441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188503/commits/42a7627f09313cdddd61c01f0fe33a804ddb111c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188441#issuecomment-1229193765
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 188441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index e83005517c4f..32dc872a5c4b 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -142,6 +142,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/qemu-project/qemu/-/commit/4367a20cc442c56b05611b4224de9a61908f9eac.patch";
-       sha256 = "sha256-hpNu4Zjw1dIbT6Vt57cayHE1Elaltp0a/bsKlDY0Qr8=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2020-14394.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/effaf5a240e03020f4ae953e10b764622c3e87cc.patch";
-+      sha256 = "sha256-NobsIxRC+xlyj8d/oD4mqgXAGX37pfww/PQQuKhrTzc=";
-+    })
-   ]
-   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
- 
+  1 package built:
+
+- qovery-cli
