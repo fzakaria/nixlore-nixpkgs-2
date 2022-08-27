@@ -1,31 +1,33 @@
-From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lzlib: add shared objects to build
-Date: Sat, 27 Aug 2022 00:28:41 +0000
-Message-ID: <188446.patch.932827dd0579@nixpkgs.nixlore.dev>
-In-Reply-To: <188446@nixpkgs.nixlore.dev>
-References: <188446@nixpkgs.nixlore.dev>
+Subject: `cudaPackages.cudnn` is currently failing to evaluate
+Date: Sat, 27 Aug 2022 01:24:37 +0000
+Message-ID: <188447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188446/commits/932827dd057936950787eea1a8d2effc80ddeb72
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188447
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lzlib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
+Broken by https://github.com/NixOS/nixpkgs/pull/182953.
 
-diff --git a/pkgs/development/libraries/lzlib/default.nix b/pkgs/development/libraries/lzlib/default.nix
-index d0064947c929..7ddf4fa5f178 100644
---- a/pkgs/development/libraries/lzlib/default.nix
-+++ b/pkgs/development/libraries/lzlib/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "CC:=$(CC)" ];
-   doCheck = true;
- 
-+  configureFlags = [ "--enable-shared" ];
-+
-   meta = with lib; {
-     homepage = "https://www.nongnu.org/lzip/${pname}.html";
-     description =
+### Steps to reproduce
+Checkout master after cb704bf922aac3032a8bd98d73d708197fa661d9 and run `nix-build -A cudaPackages.cudnn --show-trace`.
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.47, NixOS, 22.05 (Quokka), 22.05.1105.f91f4c0fb60`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nix-ld, nixos-22.05-small"`
+ - channels(skainswo): `"home-manager, nixpkgs-unstable-22.05pre343295.adf7f03d3bf"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188447
