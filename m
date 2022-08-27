@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: CEMU
-Date: Sat, 27 Aug 2022 21:12:06 +0000
-Message-ID: <188187.c1229267990@nixpkgs.nixlore.dev>
-In-Reply-To: <188187@nixpkgs.nixlore.dev>
-References: <188187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-material-icons-gtk: init at unstable-2021-07-25
+Date: Sat, 27 Aug 2022 21:13:14 +0000
+Message-ID: <188402.rc956624261@nixpkgs.nixlore.dev>
+In-Reply-To: <188402.rc956583958@nixpkgs.nixlore.dev>
+References: <188402@nixpkgs.nixlore.dev> <188402.rc956583958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1229267990
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188402#discussion_r956624261
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leiserfg Can you push the ZArchive fixes so I can take a look at it where you left off?
+> diff --git a/pkgs/data/icons/gruvbox-material-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-material-icons-gtk/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    gtk-update-icon-cache $out/share/icons/Gruvbox-Material-Dark
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Gruvbox material icons for GTK based desktop environments";
+> +    homepage = "https://github.com/TheGreatMcPain/gruvbox-material-gtk";
+> +    license = licenses.mit;
+> +    platforms = platforms.unix;
+
+My intention was to suggest you to remove this line because it's not needed. :^)
