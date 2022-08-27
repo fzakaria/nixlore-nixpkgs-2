@@ -1,34 +1,22 @@
-From: "xeals" <dev@xeal.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/portunus: fix specification of client secret
-Date: Sat, 27 Aug 2022 07:53:37 +0000
-Message-ID: <188464.patch.836505dee4a2@nixpkgs.nixlore.dev>
-In-Reply-To: <188464@nixpkgs.nixlore.dev>
-References: <188464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: 4.1.7 -> 4.1.8
+Date: Sat, 27 Aug 2022 08:00:30 +0000
+Message-ID: <188463.c1229146589@nixpkgs.nixlore.dev>
+In-Reply-To: <188463@nixpkgs.nixlore.dev>
+References: <188463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188464/commits/836505dee4a27ce850cfff33ac083b6d1ad70503
-X-GitHub-Login: xeals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188463#issuecomment-1229146589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Environment variables are only expanded in *Env variables.
+Result of `nixpkgs-review pr 188463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ref dexidp/dex#1664
----
- nixos/modules/services/misc/portunus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  4 packages built:
 
-diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
-index afe145d7cc63..70a8e5602622 100644
---- a/nixos/modules/services/misc/portunus.nix
-+++ b/nixos/modules/services/misc/portunus.nix
-@@ -214,7 +214,7 @@ in
-           inherit (client) id;
-           redirectURIs = [ client.callbackURL ];
-           name = "OIDC for ${client.id}";
--          secret = "$DEX_CLIENT_${client.id}";
-+          secretEnv = "DEX_CLIENT_${client.id}";
-         });
-       };
-     };
+- home-assistant-component-tests.unifiprotect
+- python310Packages.pyunifiprotect
+- python39Packages.pyunifiprotect
+- unifi-protect-backup
