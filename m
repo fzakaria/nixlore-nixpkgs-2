@@ -1,40 +1,49 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.apfs: unstable-2022-07-24 -> unstable-2022-08-15
-Date: Sat, 27 Aug 2022 16:24:26 +0000
-Message-ID: <188512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.apfs: unstable-2022-07-24 -> unstable-2022-08-15
+Date: Sat, 27 Aug 2022 16:24:27 +0000
+Message-ID: <188512.patch.f9b83ece2bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <188512@nixpkgs.nixlore.dev>
+References: <188512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188512/commits/f9b83ece2bc18d3e297159a76e7d0c8011bd55bc
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 This fixes a compatibility issue with Linux 5.19: https://github.com/linux-apfs/linux-apfs-rw/issues/29.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188512
-base-commit: 7d2f19cb709841de4e403f7fb0abacc4f31aeb74
+ pkgs/os-specific/linux/apfs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+index bcc53e82b9aa..6b7f596683e4 100644
+--- a/pkgs/os-specific/linux/apfs/default.nix
++++ b/pkgs/os-specific/linux/apfs/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "apfs";
+-  version = "unstable-2022-07-24-${kernel.version}";
++  version = "unstable-2022-08-15-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-apfs";
+     repo = "linux-apfs-rw";
+-    rev = "925d86b7be3ccf21b17734cfececf40e43c4598e";
+-    sha256 = "sha256-N5lGJu4c03cVDk3WTcegzZHBDmguPEX8dCedJS2TMSI=";
++    rev = "e4bf2d51d3fe8485ad2b28a89c157ada32ee3d77";
++    sha256 = "sha256-zvl1H9AIExgt6t2A2w7zDwXmRsmLY8y3P6EfbBuFdh8=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/linux-apfs/linux-apfs-rw";
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
+-    broken = kernel.kernelOlder "4.9" || kernel.kernelAtLeast "5.19";
++    broken = kernel.kernelOlder "4.9";
+     maintainers = with maintainers; [ Luflosi ];
+   };
+ }
