@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plex: specify PIDFile in systemd service
-Date: Sat, 27 Aug 2022 19:26:57 +0000
-Message-ID: <188513.c1229251878@nixpkgs.nixlore.dev>
-In-Reply-To: <188513@nixpkgs.nixlore.dev>
-References: <188513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylua: 0.14.2 -> 0.14.3
+Date: Sat, 27 Aug 2022 19:32:00 +0000
+Message-ID: <188497.c1229252856@nixpkgs.nixlore.dev>
+In-Reply-To: <188497@nixpkgs.nixlore.dev>
+References: <188497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188513#issuecomment-1229251878
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188497#issuecomment-1229252856
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sciencentistguy I think Plex doesn't refuse to start because the pid file exsists but it refuses to start because a process with the same PID is already running. See https://github.com/NixOS/nixpkgs/pull/187344 for details.
+Result of `nixpkgs-review pr 188497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- stylua
