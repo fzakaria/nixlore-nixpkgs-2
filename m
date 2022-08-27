@@ -1,26 +1,37 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: additional config options
-Date: Sat, 27 Aug 2022 18:16:08 +0000
-Message-ID: <188273.rc956609453@nixpkgs.nixlore.dev>
-In-Reply-To: <188273.rc956607441@nixpkgs.nixlore.dev>
-References: <188273@nixpkgs.nixlore.dev> <188273.rc956607441@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: CEMU
+Date: Sat, 27 Aug 2022 18:24:32 +0000
+Message-ID: <188187.c1229241164@nixpkgs.nixlore.dev>
+In-Reply-To: <188187@nixpkgs.nixlore.dev>
+References: <188187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#discussion_r956609453
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1229241164
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -168,6 +168,8 @@ Use `configure.packages` instead.
->  
->  - The `diamond` package has been update from 0.8.36 to 2.0.15. See the [upstream release notes](https://github.com/bbuchfink/diamond/releases) for more details.
->  
-> +- `services.klipper` will now use `/var/lib/klipper` as its default configuration folder, and will populate `/var/lib/klipper/gcodes` for gcode storage.
-> +
+It's failing while building     Zarchive:
+```
+Target "zarchive" links to:
 
-gooood, okay
+    zstd::libzstd_static
 
-that removes ability to specify initial config with nix options, which is not good
-so I am adding `isConfigMutable`, and explicitly naming options — or it will become undecipherable ;D
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+    ```
+seems like something around here https://github.com/Exzap/ZArchive/blob/48914a07df3c213333c580bb5e5bb3393442ca5b/cmake/Findzstd.cmake#L10-L14  but I don't know how to make it work.
