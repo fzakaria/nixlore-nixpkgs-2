@@ -1,39 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llpp fails to build
-Date: Sat, 27 Aug 2022 18:53:40 +0000
-Message-ID: <188525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfssl: 1.6.1 -> 1.6.2
+Date: Sat, 27 Aug 2022 18:56:59 +0000
+Message-ID: <188452.r1087710788@nixpkgs.nixlore.dev>
+In-Reply-To: <188452@nixpkgs.nixlore.dev>
+References: <188452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188525
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188452#pullrequestreview-1087710788
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks in advance for your time and contributions.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build llpp
+Result of `nixpkgs-review pr 188452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
-https://gist.github.com/cafkafk/1b4e101d45b71d6ca81f96402b7a90ce
+1 package built:
 
-### Additional context
-Updated system and all packages today.
+- cfssl
 
-### Notify maintainers
-@pSub 
+* `passthru.tests` :heavy_check_mark:
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.3, NixOS, 22.11 (Raccoon), 22.11.20220824.b784c5a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(ces): `"nixos"`
- - nixpkgs: `/nix/store/06gmb4plrmlcmqz82xfv77pzwdaixp3h-source`
+LGTM
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188525
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
