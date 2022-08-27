@@ -1,10 +1,12 @@
-From: "silasdavis" <silasdavis@users.noreply.github.com>
+From: "Silas Davis" <silas.davis@monax.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Intellij Idea: depend on system Go debugger delve
-Date: Sat, 27 Aug 2022 11:01:38 +0000
-Message-ID: <188488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Intellij Idea: depend on system Go debugger delve
+Date: Sat, 27 Aug 2022 11:01:39 +0000
+Message-ID: <188488.patch.b7399cd9bb16@nixpkgs.nixlore.dev>
+In-Reply-To: <188488@nixpkgs.nixlore.dev>
+References: <188488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188488/commits/b7399cd9bb16257200bb9fcaa79e61b226109e2a
 X-GitHub-Login: silasdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,33 +37,57 @@ It would be possible to use the system `dlv` for Goland and the Go
 plugin if consistency is preferred.
 
 Signed-off-by: Silas Davis <silas.davis@monax.io>
-
-###### Description of changes
-
-See above
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188488
-base-commit: 407865abf82e2347fdf59045681975920453bb98
+ maintainers/maintainer-list.nix                 | 10 ++++++++++
+ pkgs/applications/editors/jetbrains/default.nix | 10 ++++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a5643d3039bb..7bc15826b602 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12032,6 +12032,16 @@
+       fingerprint = "ADF4 C13D 0E36 1240 BD01  9B51 D1DE 6D7F 6936 63A5";
+     }];
+   };
++  silasdavis = {
++    name = "Silas Davis";
++    email = "nix@silasdavis.net";
++    matrix = "@silasdavis:one.ems.host";
++    github = "silasdavis";
++    githubId = 99715;
++    keys = [{
++      fingerprint = "B32B 47E3 1B54 4D1F 37FD  EC14 A611 84BC 079C 32DD";
++    }];
++  };
+   simarra = {
+     name = "simarra";
+     email = "loic.martel@protonmail.com";
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 3ec39fa071fd..fbb355a41fdc 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -5,6 +5,7 @@
+ , maven
+ , autoPatchelfHook
+ , libdbusmenu
++, delve
+ , vmopts ? null
+ }:
+ 
+@@ -135,6 +136,15 @@ let
+         maintainers = with maintainers; [ edwtjo gytis-ivaskevicius steinybot AnatolyPopov ];
+         platforms = ideaPlatforms;
+       };
++    }).overrideAttrs (attrs: {
++      postFixup = (attrs.postFixup or "") + lib.optionalString stdenv.isLinux ''
++        cat >> $out/$pname/bin/idea.properties << EOL
++
++        # The delve Go debugger is packaged with Goland/the Go plugin, but the binary is not correctly linked for NixOS.
++        # This instructs Idea to use the system version of delve instead.
++        dlv.path=${delve}/bin/dlv
++        EOL
++      '';
+     });
+ 
+   buildMps = { pname, version, src, license, description, wmClass, product, ... }:
