@@ -1,53 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] gccgo6: fix build w/glibc-2.36
-Date: Sat, 27 Aug 2022 11:35:34 +0000
-Message-ID: <188492.patch.89fda21faecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] nixos/doc: mention glibc update in release notes
+Date: Sat, 27 Aug 2022 11:35:35 +0000
+Message-ID: <188492.patch.667fac1b4e25@nixpkgs.nixlore.dev>
 In-Reply-To: <188492@nixpkgs.nixlore.dev>
 References: <188492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188492/commits/89fda21faeccce95f523e3b1c20327a137c83014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188492/commits/667fac1b4e25ea36077bb3e1207f5ab5b8b5233f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/193810432
 ---
- pkgs/development/compilers/gcc/6/default.nix       |  1 +
- .../gcc/6/gogcc-workaround-glibc-2.36.patch        | 14 ++++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index cd45ac0354a0..1c0f727cbb98 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -78,6 +78,7 @@ let majorVersion = "6";
-       ++ optional langAda ./gnat-glibc234.patch
-       ++ optional langFortran ../gfortran-driving.patch
-       ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
-+      ++ optional langGo ./gogcc-workaround-glibc-2.36.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 76e439373114..aae55e15c98e 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -16,6 +16,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+     It's recommended to use `nixos-rebuild boot` and `reboot`, rather than `nixos-rebuild switch` - since in some rare cases
+     the switch of a live system might fail.
  
-       # Obtain latest patch with ../update-mcfgthread-patches.sh
-       ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
-diff --git a/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch b/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
-new file mode 100644
-index 000000000000..bc11f990e5e9
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
-@@ -0,0 +1,14 @@
-+diff --git a/libgo/mksysinfo.sh b/libgo/mksysinfo.sh
-+index dd456e907..24e607c7b 100755
-+--- a/libgo/mksysinfo.sh
-++++ b/libgo/mksysinfo.sh
-+@@ -148,9 +148,6 @@ cat > sysinfo.c <<EOF
-+ #if defined(HAVE_LINUX_ETHER_H)
-+ #include <linux/ether.h>
-+ #endif
-+-#if defined(HAVE_LINUX_FS_H)
-+-#include <linux/fs.h>
-+-#endif
-+ #if defined(HAVE_LINUX_REBOOT_H)
-+ #include <linux/reboot.h>
-+ #endif
++  - glibc: 2.35 -\> 2.37
++
+ - Cinnamon has been updated to 5.6, see [the pull request](https://github.com/NixOS/nixpkgs/pull/201328#issue-1449910204) for what is changed.
+ 
+ - KDE Plasma has been updated to v5.27, see [the release notes](https://kde.org/announcements/plasma/5/5.27.0/) for what is changed.
