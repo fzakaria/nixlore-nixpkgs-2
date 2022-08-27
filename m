@@ -1,37 +1,66 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jwx: init at 2.0.6
-Date: Sat, 27 Aug 2022 10:31:45 +0000
-Message-ID: <188482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jwx: init at 2.0.6
+Date: Sat, 27 Aug 2022 10:31:46 +0000
+Message-ID: <188482.patch.f9200712c599@nixpkgs.nixlore.dev>
+In-Reply-To: <188482@nixpkgs.nixlore.dev>
+References: <188482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188482/commits/f9200712c5999d9ebc2fac80b9b8f14acfc33eeb
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188482
-base-commit: 41189975881ad3e1424ba3c0aaf97a97e7a25d9a
+ pkgs/tools/security/jwx/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/jwx/default.nix
+
+diff --git a/pkgs/tools/security/jwx/default.nix b/pkgs/tools/security/jwx/default.nix
+new file mode 100644
+index 000000000000..0b8447e6e488
+--- /dev/null
++++ b/pkgs/tools/security/jwx/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "jwx";
++  version = "2.0.6";
++
++  src = fetchFromGitHub {
++    owner = "lestrrat-go";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-7X+UeguaWk7+IQ2/PgoFZR7OKpOTzgT/mo8k4eSl53A=";
++  };
++
++  vendorSha256 = "sha256-XZk/cwbfg05RkUFMs+AHTfEZiEvqYYoPoSVZVFM967g=";
++
++  sourceRoot = "source/cmd/jwx";
++
++  meta = with lib; {
++    description = " Implementation of various JWx (Javascript Object Signing and Encryption/JOSE) technologies";
++    homepage = "https://github.com/lestrrat-go/jwx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ arianvp flokli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed143bc5cfd2..18ff55a52428 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4130,6 +4130,8 @@ with pkgs;
+ 
+   jwt-hack = callPackage ../tools/security/jwt-hack { } ;
+ 
++  jwx = callPackage ../tools/security/jwx { } ;
++
+   kapacitor = callPackage ../servers/monitoring/kapacitor { };
+ 
+   kaldi = callPackage ../tools/audio/kaldi { };
