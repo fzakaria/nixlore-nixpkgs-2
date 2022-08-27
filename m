@@ -1,41 +1,41 @@
-From: "anandsuresh" <anandsuresh@users.noreply.github.com>
+From: "Anand Suresh" <anandsuresh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] improve documentation for `nix.settings.sandbox`
-Date: Sat, 27 Aug 2022 21:28:26 +0000
-Message-ID: <188541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] improve documentation for `nix.settings.sandbox`
+Date: Sat, 27 Aug 2022 21:28:27 +0000
+Message-ID: <188541.patch.7b8d4dcc419c@nixpkgs.nixlore.dev>
+In-Reply-To: <188541@nixpkgs.nixlore.dev>
+References: <188541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188541/commits/7b8d4dcc419c8c42fe5423ad21d89968a646d5ce
 X-GitHub-Login: anandsuresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "relaxed" option for `nix.settings.sandbox` is not well documented. Thanks to @zimbatm for his insights.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The "relaxed" option is not well documented. Thanks to @zimbatm for his insights.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188541
-base-commit: 219b71278a6dc5ea8493974b1d184096f3fd4047
+ nixos/modules/services/misc/nix-daemon.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 965da197f30f..613d0f4d6d3d 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -509,10 +509,17 @@ in
+                 will set up automatically for each build. This prevents impurities
+                 in builds by disallowing access to dependencies outside of the Nix
+                 store by using network and mount namespaces in a chroot environment.
++                
+                 This is enabled by default even though it has a possible performance
+                 impact due to the initial setup time of a sandbox for each build. It
+                 doesn't affect derivation hashes, so changing this option will not
+                 trigger a rebuild of packages.
++                
++                When set to "relaxed", this option permits derivations that set
++                <literal>__noChroot = true;</literal> to run outside of the sandboxed
++                environment. Exercise caution when using this mode of operation! It is
++                intended to be a quick hack when building with packages that are not
++                easily setup to be built reproducibly.
+               '';
+             };
+ 
