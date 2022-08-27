@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.swift: 2.29.1 -> 2.30.0
-Date: Sat, 27 Aug 2022 15:49:04 +0000
-Message-ID: <188507.patch.270bd248965f@nixpkgs.nixlore.dev>
-In-Reply-To: <188507@nixpkgs.nixlore.dev>
-References: <188507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tailscale: 0.2.0 -> 0.3.0
+Date: Sat, 27 Aug 2022 15:49:17 +0000
+Message-ID: <188370.merged.1661615357@nixpkgs.nixlore.dev>
+In-Reply-To: <188370@nixpkgs.nixlore.dev>
+References: <188370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188507/commits/270bd248965fb0fef5f7a74e09f67b76ac8ca706
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188370
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
-index 6457a4521a40..c56b8abd0978 100644
---- a/pkgs/development/python-modules/swift/default.nix
-+++ b/pkgs/development/python-modules/swift/default.nix
-@@ -24,11 +24,11 @@
- 
- buildPythonPackage rec {
-   pname = "swift";
--  version = "2.29.1";
-+  version = "2.30.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-PoTob/Qz/XxEv/A271RQWT11rIIJBejVGjpAT14iKUg=";
-+    sha256 = "sha256-Ytxs7hWQa7iaBinO2nhiXhNvo7lsuhmDPnqE1K62C5k=";
-   };
- 
-   postPatch = ''
+Merged into master as 7d2f19cb709841de4e403f7fb0abacc4f31aeb74.
