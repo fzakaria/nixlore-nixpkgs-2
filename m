@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: 0.56.4 -> 0.56.10
-Date: Sat, 27 Aug 2022 10:52:08 +0000
-Message-ID: <183859.c1229170206@nixpkgs.nixlore.dev>
-In-Reply-To: <183859@nixpkgs.nixlore.dev>
-References: <183859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipyard: 0.3.48 -> 0.4.10
+Date: Sat, 27 Aug 2022 11:05:06 +0000
+Message-ID: <183846.c1229171872@nixpkgs.nixlore.dev>
+In-Reply-To: <183846@nixpkgs.nixlore.dev>
+References: <183846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183859#issuecomment-1229170206
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183846#issuecomment-1229171872
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rev` is still not updated - #188486
+Result of `nixpkgs-review pr 183846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- shipyard
