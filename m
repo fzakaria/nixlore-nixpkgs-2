@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] bambootracker: 0.5.1 -> 0.5.2
-Date: Sat, 27 Aug 2022 22:49:00 +0000
-Message-ID: <188502.r1087779951@nixpkgs.nixlore.dev>
-In-Reply-To: <188502@nixpkgs.nixlore.dev>
-References: <188502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] syncstorage-rs: 0.12.0 -> 0.12.3, module updates
+Date: Sat, 27 Aug 2022 22:51:23 +0000
+Message-ID: <188412.c1229284207@nixpkgs.nixlore.dev>
+In-Reply-To: <188412@nixpkgs.nixlore.dev>
+References: <188412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188502#pullrequestreview-1087779951
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188412#issuecomment-1229284207
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+0.12.1 is buggy and will break sync on at least desktop firefox when oauth tokens are used.
