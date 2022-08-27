@@ -1,15 +1,17 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiringpi: init at 2.61-1
-Date: Sat, 27 Aug 2022 10:01:52 +0000
-Message-ID: <188293.c1229162904@nixpkgs.nixlore.dev>
-In-Reply-To: <188293@nixpkgs.nixlore.dev>
-References: <188293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] borgbackup: 1.2.1 -> 1.2.2
+Date: Sat, 27 Aug 2022 10:08:24 +0000
+Message-ID: <188410.r1087666127@nixpkgs.nixlore.dev>
+In-Reply-To: <188410@nixpkgs.nixlore.dev>
+References: <188410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188293#issuecomment-1229162904
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188410#pullrequestreview-1087666127
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note - I would stay clear of `wiringPi gpio` and prefer `libgpiod` for new projects but I understand that many projects depend on this. Good job.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
