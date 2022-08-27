@@ -1,27 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/service/languagetool: init
-Date: Sat, 27 Aug 2022 14:23:44 +0000
-Message-ID: <187147.rc956587752@nixpkgs.nixlore.dev>
-In-Reply-To: <187147.rc956293995@nixpkgs.nixlore.dev>
-References: <187147@nixpkgs.nixlore.dev> <187147.rc956293995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] dendrite: 0.8.5 -> 0.9.4
+Date: Sat, 27 Aug 2022 16:17:02 +0000
+Message-ID: <187208.merged.1661617022@nixpkgs.nixlore.dev>
+In-Reply-To: <187208@nixpkgs.nixlore.dev>
+References: <187208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#discussion_r956587752
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187208
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      '';
-> +    };
-> +
-> +    settings = lib.mkOption {
-> +      type = settingsFormat.type;
-> +      default = {
-> +        cacheSize = mkDefault 1000;
-> +      };
-
-that's very nice!
+Merged into release-22.05 as 0252a6ee4c95a24ad860eed8ea11335c717f608a.
