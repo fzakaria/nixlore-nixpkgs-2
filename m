@@ -1,56 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "madper" <madper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylua: 0.14.2 -> 0.14.3
-Date: Sat, 27 Aug 2022 12:23:05 +0000
-Message-ID: <188497.patch.a107d964efb4@nixpkgs.nixlore.dev>
-In-Reply-To: <188497@nixpkgs.nixlore.dev>
-References: <188497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: fix listenOptions
+Date: Sat, 27 Aug 2022 12:37:07 +0000
+Message-ID: <188498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188497/commits/a107d964efb4999f60c573d5d5145d281d5aa4e2
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188498
+X-GitHub-Login: madper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JohnnyMorganz/StyLua/releases/tag/v0.14.3
----
- pkgs/development/tools/stylua/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
-index 7e234eef66c3..383a6534671b 100644
---- a/pkgs/development/tools/stylua/default.nix
-+++ b/pkgs/development/tools/stylua/default.nix
-@@ -3,20 +3,29 @@
- , rustPlatform
- , lua52Support ? true
- , luauSupport ? false
-+, fetchpatch
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "stylua";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "johnnymorganz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FqtpMRR647YiIIduIf37rKewytXgRl01OCmBUXd/44k=";
-+    sha256 = "sha256-l4q6Qlgdxgm4K5+NkWMZI3Hhtx6m/0DG9PE4gvo/ylo=";
-   };
- 
--  cargoSha256 = "sha256-Z5W1eJUHFFuHRSemXspW3gUhiAieyUg/6lIVvqAL/Oo=";
-+  cargoSha256 = "sha256-zlk9KdiSKWknyuJTTqpzCeSJUXJGDK2A0g1ss8AHoYs=";
-+
-+  cargoPatches = [
-+    # fixes broken 0.14.3 lockfile
-+    (fetchpatch {
-+      url = "https://github.com/JohnnyMorganz/StyLua/commit/834f632f67af6425e7773eaade8d23a880946843.patch";
-+      sha256 = "sha256-oM2gaILwiNMqTGFRQBw6/fxbjljNWxeIb0lcXcAJR3w=";
-+    })
-+  ];
- 
-   buildFeatures = lib.optional lua52Support "lua52"
-     ++ lib.optional luauSupport "luau";
+`listenOptions` exists but doesn't take effect.
+
+###### Things done
+
+Pass the value of `listenOptions` to `daemon.settings`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188498
+base-commit: 8023e6aeea939aa2cbb59ad2d56bdb530889640f
