@@ -1,35 +1,43 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r-modules: update misleading checkPhase
-Date: Sat, 27 Aug 2022 18:35:10 +0000
-Message-ID: <188522.patch.0a8b56b7b3b5@nixpkgs.nixlore.dev>
-In-Reply-To: <188522@nixpkgs.nixlore.dev>
-References: <188522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.10.21 -> 1.10.23
+Date: Sat, 27 Aug 2022 18:38:42 +0000
+Message-ID: <188523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188522/commits/0a8b56b7b3b5e9240da9fd2897cd5840b99370f4
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188523
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes 98575.  It still remains to define a default `checkPhase` such that `doCheck = true` will work.
----
- pkgs/development/r-modules/generic-builder.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index beb669d9893f..0fd7a6af396b 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -48,9 +48,8 @@ stdenv.mkDerivation ({
-     fi
-   '';
- 
--  checkPhase = ''
--    # noop since R CMD INSTALL tests packages
--  '';
-+  doCheck = false;
-+
- } // attrs // {
-   name = "r-" + name;
- })
+Changelog: https://github.com/ethereum/go-ethereum/releases/tag/v1.10.23
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Thanks to @jakubgs for the help with this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188523
+base-commit: c21c0551e2f27d7e1d61456443d2757c8d86dbe1
