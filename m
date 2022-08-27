@@ -1,43 +1,60 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.cudnn: migrate to `hash` and SRI hashes
-Date: Sat, 27 Aug 2022 01:42:13 +0000
-Message-ID: <188448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.cudnn: migrate to `hash` and SRI hashes
+Date: Sat, 27 Aug 2022 01:42:14 +0000
+Message-ID: <188448.patch.8382e78fdb6e@nixpkgs.nixlore.dev>
+In-Reply-To: <188448@nixpkgs.nixlore.dev>
+References: <188448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188448/commits/8382e78fdb6e4314e7906ec862cb4ea9dcd2076a
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Follow up to https://github.com/NixOS/nixpkgs/pull/172786. Standardizing on `hash` simplifies matters and `sha256` is being phased out.
-
-cc @NixOS/cuda-maintainers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188448
-base-commit: 36342ac7ad9edffdcdcc1450b611dd419f6d2a40
+ .../development/libraries/science/math/cudnn/extension.nix | 2 +-
+ pkgs/development/libraries/science/math/cudnn/generic.nix  | 7 ++-----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
+index 265e09f436ab..01ec5e4b9b5d 100644
+--- a/pkgs/development/libraries/science/math/cudnn/extension.nix
++++ b/pkgs/development/libraries/science/math/cudnn/extension.nix
+@@ -37,7 +37,7 @@ final: prev: let
+       rec {
+         fileVersion = "10.0";
+         fullVersion = "7.4.2.24";
+-        sha256 = "18ys0apiz9afid2s6lvy9qbyi8g66aimb2a7ikl1f3dm09mciprf";
++        hash = "sha256-Lt/IagK1DRfojEeJVaMy5qHoF05+U6NFi06lH68C2qM=";
+         url = "${urlPrefix}/v${majorMinorPatch fullVersion}/cudnn-10.0-linux-x64-v${fullVersion}.tgz";
+         supportedCudaVersions = [ "10.0" ];
+       }
+diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+index 1a798ad704a2..773d130ba735 100644
+--- a/pkgs/development/libraries/science/math/cudnn/generic.nix
++++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
+@@ -21,13 +21,10 @@
+ 
+ { fullVersion
+ , url
+-, hash ? ""
+-, sha256 ? ""
++, hash
+ , supportedCudaVersions ? [ ]
+ }:
+ 
+-assert (hash != "") || (sha256 != "");
+-
+ assert useCudatoolkitRunfile || (libcublas != null);
+ 
+ let
+@@ -46,7 +43,7 @@ stdenv.mkDerivation {
+   inherit version;
+ 
+   src = fetchurl {
+-    inherit url hash sha256;
++    inherit url hash;
+   };
+ 
+   # Check and normalize Runpath against DT_NEEDED using autoPatchelf.
