@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: 6.0.0 -> 6.0.1
-Date: Sat, 27 Aug 2022 14:12:18 +0000
-Message-ID: <188480.merged.1661609538@nixpkgs.nixlore.dev>
-In-Reply-To: <188480@nixpkgs.nixlore.dev>
-References: <188480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mympd: 8.0.4 -> 9.5.2
+Date: Sat, 27 Aug 2022 14:14:47 +0000
+Message-ID: <188468.c1229200462@nixpkgs.nixlore.dev>
+In-Reply-To: <188468@nixpkgs.nixlore.dev>
+References: <188468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188480
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188468#issuecomment-1229200462
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f86a3746b47026a1ca041a072cebf7d3e5f876.
+https://jcorporation.github.io/mympd -> https://jcorporation.github.io
