@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krill: 0.9.4 -> 0.9.6
-Date: Sat, 27 Aug 2022 14:26:41 +0000
-Message-ID: <183654.c1229202584@nixpkgs.nixlore.dev>
-In-Reply-To: <183654@nixpkgs.nixlore.dev>
-References: <183654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inherd-quake: 0.5.0 -> 0.5.1
+Date: Sat, 27 Aug 2022 14:45:59 +0000
+Message-ID: <183648.c1229206164@nixpkgs.nixlore.dev>
+In-Reply-To: <183648@nixpkgs.nixlore.dev>
+References: <183648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183654#issuecomment-1229202584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183648#issuecomment-1229206164
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build krill
+Result of `nixpkgs-review pr 183648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- inherd-quake
