@@ -1,15 +1,15 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "Superfly-Johnson" <Superfly-Johnson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.rtl8192eu: 4.4.1.20200620 -> unstable-2021-01-11
-Date: Wed, 10 Aug 2022 11:28:16 +0000
-Message-ID: <110786.closed.1660130896@nixpkgs.nixlore.dev>
-In-Reply-To: <110786@nixpkgs.nixlore.dev>
-References: <110786@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.localSystem gccarch issue
+Date: Sat, 27 Aug 2022 03:48:45 +0000
+Message-ID: <110651.c1229114826@nixpkgs.nixlore.dev>
+In-Reply-To: <110651@nixpkgs.nixlore.dev>
+References: <110651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110786
-X-GitHub-Login: troydm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110651#issuecomment-1229114826
+X-GitHub-Login: Superfly-Johnson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Uh, how did you solve your problem? I'm having the same issue
