@@ -1,17 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "opeik" <opeik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manga-cli: init at 1.0.5
-Date: Sat, 27 Aug 2022 16:25:28 +0000
-Message-ID: <188444.r1087698283@nixpkgs.nixlore.dev>
-In-Reply-To: <188444@nixpkgs.nixlore.dev>
-References: <188444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: upgrade dependency as requested by upstream
+Date: Sat, 27 Aug 2022 16:25:43 +0000
+Message-ID: <188373.r1087698330@nixpkgs.nixlore.dev>
+In-Reply-To: <188373@nixpkgs.nixlore.dev>
+References: <188373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188444#pullrequestreview-1087698283
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188373#pullrequestreview-1087698330
+X-GitHub-Login: opeik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks good. Just one tiny nitpick left.
+Reviewed-by: opeik <opeik@users.noreply.github.com>
