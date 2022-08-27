@@ -1,55 +1,57 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnupg: use better trick to update the agent TTY
-Date: Sat, 27 Aug 2022 22:21:12 +0000
-Message-ID: <188543.patch.576005a34a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <188543@nixpkgs.nixlore.dev>
-References: <188543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] binutils-unwrapped: install gcc LTO plugin
+Date: Sat, 27 Aug 2022 22:30:33 +0000
+Message-ID: <188544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188543/commits/576005a34a9b3bbdb0fbe1ce1548fb1fb02fd9ef
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188544
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long story short: the SSH agent protocol doesn't support telling from
-which tty the request is coming from, so the the pinentry curses prompt
-appears on the login tty and messes up the output and may hang.
+Reviewers' note: I did a very hacky condition of gcc and binutils compatibility. I think it's slightly incorrect for cross case. Please have a close look at it.
 
-The current trick to workaround this is informing the gnupg agent every
-time you start a shell: this assumes you will run `ssh` in the latest
-tty, if you don't the latest tty will be messed up this time.
-The ideal solution would be updating the tty exactly when (and where)
-you run `ssh`. This is actually possible using a catch-all Match block
-in ssh_config and using the `exec` feature that hooks a command to the
-current shell.
+Before the change binutils was not able to handle LTO bytecode without
+explicit plugin being passed:
 
-Source for the new trick: https://unix.stackexchange.com/a/499133/110465
+    $ touch a.c && gcc -flto -fPIC -c a.c -o a.o && ar cr a.a a.o
+    ar: a.o: plugin needed to handle lto object
+
+After the change binutils can now handle LTO bytecode and build valid
+indices:
+
+    $ touch a.c && gcc -flto -fPIC -c a.c -o a.o && ar cr a.a a.o
+    <ok>
+
+The change fixes LTO build of sway:
+
+    $ nix build --impure --expr 'with import ./. {}; sway-unwrapped.overrideAttrs (oa: { NIX_CFLAGS_COMPILE = "-flto=auto"; NIX_CFLAGS_LINK = "-flto=auto"; })
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/gnupg.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index 1028ef53bae1..1a9006aad14e 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -129,12 +129,14 @@ in
-     environment.interactiveShellInit = ''
-       # Bind gpg-agent to this TTY if gpg commands are used.
-       export GPG_TTY=$(tty)
-+    '';
- 
--    '' + (optionalString cfg.agent.enableSSHSupport ''
--      # SSH agent protocol doesn't support changing TTYs, so bind the agent
--      # to every new TTY.
--      ${cfg.package}/bin/gpg-connect-agent --quiet updatestartuptty /bye > /dev/null
--    '');
-+    programs.ssh.extraConfig = optionalString cfg.agent.enableSSHSupport ''
-+      # The SSH agent protocol doesn't have support for changing TTYs; however we
-+      # can simulate this with the `exec` feature of openssh (see ssh_config(5))
-+      # that hooks a command to the shell currently running the ssh program.
-+      Match host * exec "${cfg.package}/bin/gpg-connect-agent --quiet updatestartuptty /bye > /dev/null"
-+    '';
- 
-     environment.extraInit = mkIf cfg.agent.enableSSHSupport ''
-       if [ -z "$SSH_AUTH_SOCK" ]; then
+GitHub: https://github.com/NixOS/nixpkgs/pull/188544
+base-commit: e61c4306f1ab9ac61f38781d4241bbbb33a216bd
