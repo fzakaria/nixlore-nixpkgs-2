@@ -1,15 +1,15 @@
-From: "necauqua" <necauqua@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/awesome: fix luaModules using pkgs.lua instead of awesome.lua
-Date: Fri, 26 Aug 2022 15:11:17 +0000
-Message-ID: <186876.c1228617187@nixpkgs.nixlore.dev>
-In-Reply-To: <186876@nixpkgs.nixlore.dev>
-References: <186876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fixes for cross-compilation
+Date: Sat, 27 Aug 2022 14:49:00 +0000
+Message-ID: <186564.merged.1661611740@nixpkgs.nixlore.dev>
+In-Reply-To: <186564@nixpkgs.nixlore.dev>
+References: <186564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186876#issuecomment-1228617187
-X-GitHub-Login: necauqua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186564
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 also sorry to ping you, maybe you'd take a look, I've no idea how to correctly find reviewers for things like this - it's a oneline fix here
+Merged into master as 79c42aa06c387e3ce3bd31e084086e25da1aed13.
