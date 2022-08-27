@@ -1,37 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.jellyfin-apiclient-python: 1.8.1 -> 1.9.1
-Date: Sat, 27 Aug 2022 10:51:39 +0000
-Message-ID: <188485.patch.4f66e4fdd806@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.jellyfin-apiclient-python: adjust inputs
+Date: Sat, 27 Aug 2022 10:51:40 +0000
+Message-ID: <188485.patch.c5692172b344@nixpkgs.nixlore.dev>
 In-Reply-To: <188485@nixpkgs.nixlore.dev>
 References: <188485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188485/commits/4f66e4fdd806185de9a8e3decfdc29f2e63a8164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188485/commits/c5692172b344a37fca263d775924b771c70cffff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jellyfin-apiclient-python/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../jellyfin-apiclient-python/default.nix     | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-index 08eed6e941e7..afb867835703 100644
+index afb867835703..be848b652827 100644
 --- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
 +++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -10,12 +10,12 @@
+@@ -1,36 +1,42 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+-, fetchPypi
+ , certifi
++, fetchPypi
++, pythonOlder
+ , requests
+-, six
++, urllib3
+ , websocket-client
+ }:
  
  buildPythonPackage rec {
    pname = "jellyfin-apiclient-python";
--  version = "1.8.1";
-+  version = "1.9.1";
+   version = "1.9.1";
++  format = "setuptools";
++
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "t2XmZ7rsrZq943lzRDrqzsY/djFNjFbkEYeHeA2AViI=";
-+    sha256 = "sha256-fS+NQUTKNxHuE+qsV91mpTlYt7DfXQVsA9ybfLlHYtc=";
+-    sha256 = "sha256-fS+NQUTKNxHuE+qsV91mpTlYt7DfXQVsA9ybfLlHYtc=";
++    hash = "sha256-fS+NQUTKNxHuE+qsV91mpTlYt7DfXQVsA9ybfLlHYtc=";
    };
  
    propagatedBuildInputs = [
+     certifi
+     requests
+-    six
++    urllib3
+     websocket-client
+   ];
+ 
+-  doCheck = false; # no tests
+-  pythonImportsCheck = [ "jellyfin_apiclient_python" ];
++  # Module has no test
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "jellyfin_apiclient_python"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/jellyfin/jellyfin-apiclient-python";
+     description = "Python API client for Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-apiclient-python";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ jojosch ];
+   };
