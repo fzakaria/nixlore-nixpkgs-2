@@ -1,21 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [22.05] Miscellaneous security patches/backports
-Date: Sat, 27 Aug 2022 03:31:23 +0000
-Message-ID: <187893.c1229112739@nixpkgs.nixlore.dev>
-In-Reply-To: <187893@nixpkgs.nixlore.dev>
-References: <187893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
+Date: Sat, 27 Aug 2022 04:42:45 +0000
+Message-ID: <188002.rc956536969@nixpkgs.nixlore.dev>
+In-Reply-To: <188002.rc955861019@nixpkgs.nixlore.dev>
+References: <188002@nixpkgs.nixlore.dev> <188002.rc955861019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893#issuecomment-1229112739
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#discussion_r956536969
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (cherry picked from commit https://github.com/NixOS/nixpkgs/commit/47016de7effddab56c374598de8de7c704543c84)
-> (cherry picked from commit https://github.com/NixOS/nixpkgs/commit/6b6a73f53e600267d4016775270a2e770178d4e6)
-> (cherry picked from commit https://github.com/NixOS/nixpkgs/commit/8fb01fab4f38dbcf6e5e55a786aef0d77fe28865)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22836,7 +22836,7 @@ with pkgs;
+>      withPerl = false;
+>      # We don't use `with` statement here on purpose!
+>      # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+> -    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+> +    modules = [ nginxModules.brotli nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
 
-Not sure how I feel about these in the Go bumps' descriptions (ideally it would just be the last commit, we don't care about the intermediate state), but I thought asking you to change it would be way too nit-picky of me since it doesn't matter in any actual way 😅
-
-Curious: did you add that manually, or did Git do it? If it was a conscious choice, why did you think that was preferable to having one cherry-pick note, or even none at all?
+In the release notes, I wrote that nginx is now built with brotli module by default. Maybe something needs to be added?
