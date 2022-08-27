@@ -1,15 +1,20 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pluto: 5.7.0 -> 5.10.5
-Date: Sat, 27 Aug 2022 12:57:30 +0000
-Message-ID: <183733.merged.1661605050@nixpkgs.nixlore.dev>
-In-Reply-To: <183733@nixpkgs.nixlore.dev>
-References: <183733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: 1.3.1 -> 1.4.0
+Date: Sat, 27 Aug 2022 13:09:03 +0000
+Message-ID: <183728.c1229190015@nixpkgs.nixlore.dev>
+In-Reply-To: <183728@nixpkgs.nixlore.dev>
+References: <183728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183728#issuecomment-1229190015
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d859f86e167d18c353b8a8276062623a0d3346c.
+Result of `nixpkgs-review pr 183728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pico-sdk
+- picotool
