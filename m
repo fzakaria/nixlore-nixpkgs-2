@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages.cudnn: fix source fetching
-Date: Sat, 27 Aug 2022 01:35:01 +0000
-Message-ID: <172786.merged.1661564101@nixpkgs.nixlore.dev>
+Date: Sat, 27 Aug 2022 02:22:03 +0000
+Message-ID: <172786.c1229102453@nixpkgs.nixlore.dev>
 In-Reply-To: <172786@nixpkgs.nixlore.dev>
 References: <172786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172786
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172786#issuecomment-1229102453
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36342ac7ad9edffdcdcc1450b611dd419f6d2a40.
+@samuela Thanks for merging!
