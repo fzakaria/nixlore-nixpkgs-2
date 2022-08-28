@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "snaar" <snaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: logiops
-Date: Wed, 27 Jul 2022 12:34:41 +0000
-Message-ID: <122208.c1196670460@nixpkgs.nixlore.dev>
-In-Reply-To: <122208@nixpkgs.nixlore.dev>
-References: <122208@nixpkgs.nixlore.dev>
+Subject: Re: run-scaled no longer works
+Date: Sun, 28 Aug 2022 21:48:25 +0000
+Message-ID: <122159.c1229560980@nixpkgs.nixlore.dev>
+In-Reply-To: <122159@nixpkgs.nixlore.dev>
+References: <122159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122208#issuecomment-1196670460
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-1229560980
+X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module is basically done and I've been using it for 4 months now. Just need someone to review.
+Seems to be fixed in #172682 - certainly works in 22.05
