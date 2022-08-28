@@ -1,19 +1,26 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2022.7.1 -> 2022.8.2
-Date: Sun, 28 Aug 2022 01:02:29 +0000
-Message-ID: <188548.r1087786744@nixpkgs.nixlore.dev>
-In-Reply-To: <188548@nixpkgs.nixlore.dev>
-References: <188548@nixpkgs.nixlore.dev>
+Subject: I missed the invitation to join the NixOS organization
+Date: Sun, 28 Aug 2022 01:23:27 +0000
+Message-ID: <188550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188548#pullrequestreview-1087786744
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188550
+X-GitHub-Login: YisuiDenghua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-LGTM, can you also rm me from maintainers of this package as well?
+Hello, I was invited to join the NixOS organization July 28, but I was busy at that time and  I didn't check my email inbox, I missed the invitation. I'm sorry.  Could you please tell me how can I receive the invitation again?
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188550
