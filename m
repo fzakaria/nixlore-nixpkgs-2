@@ -1,50 +1,113 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] asouldocs: rename from peach, asouldocs: 0.9.8 -> 1.0.0
-Date: Sun, 28 Aug 2022 18:20:28 +0000
-Message-ID: <188673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] asouldocs: rename from peach
+Date: Sun, 28 Aug 2022 18:20:29 +0000
+Message-ID: <188673.patch.aaa42b9592ef@nixpkgs.nixlore.dev>
+In-Reply-To: <188673@nixpkgs.nixlore.dev>
+References: <188673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188673/commits/aaa42b9592ef248186214481174e13c09fc4b88d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Rename peach package to asouldocs
-  * asouldocs is the new name for peach
-  * Repository was moved to https://github.com/asoul-sig/asouldocs
-  * License has been changed to MIT
-
-* Upgrade asouldocs from 0.9.8 to 1.0.0
-  * See release notes: https://github.com/asoul-sig/asouldocs/releases/
-
-* Added myself (@anthonyroussel) to maintainers
-  * I would like to maintain and contribute to this package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188673
-base-commit: adf66cc31390f920854340679d7505ac577a5a8b
+ pkgs/servers/asouldocs/default.nix | 22 ++++++++++++++++++++++
+ pkgs/servers/peach/default.nix     | 22 ----------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ pkgs/top-level/all-packages.nix    |  4 ++--
+ 4 files changed, 25 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/servers/asouldocs/default.nix
+ delete mode 100644 pkgs/servers/peach/default.nix
+
+diff --git a/pkgs/servers/asouldocs/default.nix b/pkgs/servers/asouldocs/default.nix
+new file mode 100644
+index 000000000000..59d5a6c2f60d
+--- /dev/null
++++ b/pkgs/servers/asouldocs/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "peach";
++  version = "0.9.8";
++
++  src = fetchFromGitHub {
++    owner = "peachdocs";
++    repo = "peach";
++    rev = "v${version}";
++    sha256 = "1pzk3sah39hz8n1kswxl35djh6wm0qcfcwrbfi50nd4k3bdgz7xl";
++  };
++
++  vendorSha256 = "0f215hd5a9d4fyvdirp2j14ghap5vwv12i28jmzm6wxjihj8nn1g";
++
++  meta = with lib; {
++    description = "Web server for multi-language, real-time synchronization and searchable documentation";
++    homepage = "https://peachdocs.org/";
++    license = licenses.asl20;
++    maintainers = [ maintainers.ivar ];
++  };
++}
+diff --git a/pkgs/servers/peach/default.nix b/pkgs/servers/peach/default.nix
+deleted file mode 100644
+index 59d5a6c2f60d..000000000000
+--- a/pkgs/servers/peach/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "peach";
+-  version = "0.9.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "peachdocs";
+-    repo = "peach";
+-    rev = "v${version}";
+-    sha256 = "1pzk3sah39hz8n1kswxl35djh6wm0qcfcwrbfi50nd4k3bdgz7xl";
+-  };
+-
+-  vendorSha256 = "0f215hd5a9d4fyvdirp2j14ghap5vwv12i28jmzm6wxjihj8nn1g";
+-
+-  meta = with lib; {
+-    description = "Web server for multi-language, real-time synchronization and searchable documentation";
+-    homepage = "https://peachdocs.org/";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.ivar ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dcc7db2e2b5e..f1e82693e361 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1030,6 +1030,7 @@ mapAliases ({
+   pdf2htmlEx = throw "pdf2htmlEx has been removed from nixpkgs, as it was unmaintained"; # Added 2020-11-03
+   pdfmod = throw "pdfmod has been removed"; # Added 2022-01-15
+   pdfread = throw "pdfread has been remove because it is unmaintained for years and the sources are no longer available"; # Added 2021-07-22
++  peach = asouldocs; # Added 2022-08-28
+   pentablet-driver = xp-pen-g430-driver; # Added 2022-06-23
+   perlXMLParser = throw "'perlXMLParser' has been renamed to/replaced by 'perlPackages.XMLParser'"; # Converted to throw 2022-02-22
+   perlArchiveCpio = throw "'perlArchiveCpio' has been renamed to/replaced by 'perlPackages.ArchiveCpio'"; # Converted to throw 2022-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5c39a8405e1..b6c66d3d7b1e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22432,6 +22432,8 @@ with pkgs;
+ 
+   archiveopteryx = callPackage ../servers/mail/archiveopteryx { };
+ 
++  asouldocs = callPackage ../servers/asouldocs { };
++
+   atlassian-bamboo = callPackage ../servers/atlassian/bamboo.nix { };
+   atlassian-confluence = callPackage ../servers/atlassian/confluence.nix { };
+   atlassian-crowd = callPackage ../servers/atlassian/crowd.nix { };
+@@ -30026,8 +30028,6 @@ with pkgs;
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-libav;
+   };
+ 
+-  peach = callPackage ../servers/peach { };
+-
+   peaclock = callPackage ../applications/misc/peaclock {
+     stdenv = gccStdenv;
+   };
