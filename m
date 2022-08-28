@@ -1,46 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] sysdig: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:28 +0000
-Message-ID: <188631.patch.240ace010db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] swiProlog: pin to openssl_1_1
+Date: Sun, 28 Aug 2022 13:31:29 +0000
+Message-ID: <188631.patch.09f53a8624ba@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/240ace010db8979fed8c0246fe978497b4404484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/09f53a8624ba3b7a9bea9da5a64f8e680b68c0fd
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix  | 1 +
- pkgs/top-level/linux-kernels.nix | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb0948fca9d0..1cdfb7bbddc8 100644
+index 1cdfb7bbddc8..bbbfe9b4487c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24623,6 +24623,7 @@ with pkgs;
-   statifier = callPackage ../os-specific/linux/statifier { };
+@@ -14544,6 +14544,7 @@ with pkgs;
+   swift = callPackage ../development/compilers/swift { };
  
-   sysdig = callPackage ../os-specific/linux/sysdig {
+   swiProlog = callPackage ../development/compilers/swi-prolog {
 +    openssl = openssl_1_1;
-     kernel = null;
-   }; # sysdig is a client, for a driver look at linuxPackagesFor
- 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index bb19710ffd87..3dd6e2c43c30 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -442,7 +442,9 @@ in {
- 
-     rr-zen_workaround = callPackage ../development/tools/analysis/rr/zen_workaround.nix { };
- 
--    sysdig = callPackage ../os-specific/linux/sysdig {};
-+    sysdig = callPackage ../os-specific/linux/sysdig {
-+      openssl = pkgs.openssl_1_1;
-+    };
- 
-     systemtap = callPackage ../development/tools/profiling/systemtap { };
- 
+     inherit (darwin.apple_sdk.frameworks) Security;
+     jdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
