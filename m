@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.7.2 -> 1.7.3
-Date: Sun, 28 Aug 2022 19:38:44 +0000
-Message-ID: <188694.patch.ce357ff2b093@nixpkgs.nixlore.dev>
-In-Reply-To: <188694@nixpkgs.nixlore.dev>
-References: <188694@nixpkgs.nixlore.dev>
+Subject: ntfy: Web ui missing from binary
+Date: Sun, 28 Aug 2022 19:41:54 +0000
+Message-ID: <188695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188694/commits/ce357ff2b09382700f1362865680ecbf0a4441a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188695
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kyverno/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The binary build by nixpkgs is missing the webui.
 
-diff --git a/pkgs/applications/networking/cluster/kyverno/default.nix b/pkgs/applications/networking/cluster/kyverno/default.nix
-index 81abb6f50203..f240550d115a 100644
---- a/pkgs/applications/networking/cluster/kyverno/default.nix
-+++ b/pkgs/applications/networking/cluster/kyverno/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    sha256 = "sha256-Lx+ae0Eb8iVKurXpsb3NPTFrh59vxxf4fA18o1JTIv0=";
-+    sha256 = "sha256-lxfDbsBldMuF++Bb7rXsz+etLC78nTmWAaGbs6mcnBo=";
-   };
- 
-   ldflags = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `ntfy serve`
+2. open http://localhost:80/app
+3. Empty page is returned
+
+### Expected behavior
+The web ui is build and include in the binary
+
+### Notify maintainers
+
+@arjan-s
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.106, NixOS, 22.11 (Raccoon), 22.11.20220824.b784c5a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(root): `"nixos-21.11"`
+ - nixpkgs: `/nix/store/06gmb4plrmlcmqz82xfv77pzwdaixp3h-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188695
