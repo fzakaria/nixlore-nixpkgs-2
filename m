@@ -1,19 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyway: 9.1.6 -> 9.2.0
+Subject: Re: [PATCH 0/1] godns: 2.8.8 -> 2.8.9
 Date: Sun, 28 Aug 2022 13:56:57 +0000
-Message-ID: <188612.c1229463215@nixpkgs.nixlore.dev>
-In-Reply-To: <188612@nixpkgs.nixlore.dev>
-References: <188612@nixpkgs.nixlore.dev>
+Message-ID: <188613.merged.1661695017@nixpkgs.nixlore.dev>
+In-Reply-To: <188613@nixpkgs.nixlore.dev>
+References: <188613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188612#issuecomment-1229463215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188613
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flyway
+Merged into master as 79e35b3c8367537f624547768464ddc3137b053a.
