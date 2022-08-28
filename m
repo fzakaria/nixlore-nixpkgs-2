@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailcap: update mime types
-Date: Sun, 28 Aug 2022 22:23:16 +0000
-Message-ID: <188537.c1229566444@nixpkgs.nixlore.dev>
-In-Reply-To: <188537@nixpkgs.nixlore.dev>
-References: <188537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-material-icons-gtk: init at unstable-2021-07-25
+Date: Sun, 28 Aug 2022 22:26:42 +0000
+Message-ID: <188402.c1229566977@nixpkgs.nixlore.dev>
+In-Reply-To: <188402@nixpkgs.nixlore.dev>
+References: <188402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188537#issuecomment-1229566444
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188402#issuecomment-1229566977
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you explain a bit better why this is needed? Is there like some release notes or wiki page explaining this patch, or does debian do something like this?
+Result of `nixpkgs-review pr 188402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gruvbox-material-icons-gtk
