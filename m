@@ -1,21 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyjson5: remove duplicate package, python310Packages.json5: 0.9.6 -> 0.9.9
-Date: Sun, 28 Aug 2022 14:16:01 +0000
-Message-ID: <188601.c1229468468@nixpkgs.nixlore.dev>
-In-Reply-To: <188601@nixpkgs.nixlore.dev>
-References: <188601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evans: 0.10.8 -> 0.10.9
+Date: Sun, 28 Aug 2022 14:17:26 +0000
+Message-ID: <188600.c1229468853@nixpkgs.nixlore.dev>
+In-Reply-To: <188600@nixpkgs.nixlore.dev>
+References: <188600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188601#issuecomment-1229468468
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188600#issuecomment-1229468853
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15 I'm getting
+Result of `nixpkgs-review pr 188600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-FAILED tests/lib_test.py::TestDumps::test_object_roundtrip - hypothesis.error...
-```
+  1 package built:
 
-for `json5` on python 3.9 & 3.10. This might be timeout-related.
+- evans
