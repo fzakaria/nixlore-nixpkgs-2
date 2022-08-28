@@ -1,56 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.env-canada: 0.5.24 -> 0.5.25
-Date: Sun, 28 Aug 2022 09:25:05 +0000
-Message-ID: <188586.patch.2de7aa27e5e5@nixpkgs.nixlore.dev>
-In-Reply-To: <188586@nixpkgs.nixlore.dev>
-References: <188586@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] allow fetchpatch everywhere, without restrictions
+Date: Sun, 28 Aug 2022 09:29:44 +0000
+Message-ID: <188587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188586/commits/2de7aa27e5e557cb45d971c9144990457f040dad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/env-canada/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 77ed6401f65c..74b0fa28b6bd 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -5,6 +5,7 @@
- , geopy
- , imageio
- , lxml
-+, pandas
- , pillow
- , pytestCheckHook
- , python-dateutil
-@@ -14,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.5.24";
-+  version = "0.5.25";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +24,7 @@ buildPythonPackage rec {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-R6X4TY0yrfSj30FXHmHHK6QBHAT3pb+UXjjZ3SW1SP8=";
-+    sha256 = "sha256-UF04TAhgeb76bYisNYOAraw59K54WkX9a8QOtHywMTQ=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-     geopy
-     imageio
-     lxml
-+    pandas
-     pillow
-     python-dateutil
-     voluptuous
+This PR eliminates all restrictions on the use of `fetchpatch`, and makes a point of using it in the earliest part of the `stdenv` bootstrap (i.e. `binutils`) to demonstrate the functionality and serve as a regression test going forward.
+
+If this merges it can be followed by a treewide to delete all of the (untested and untestable) "cannot use fetchpatch" comments.
+
+See also https://github.com/NixOS/nix/pull/7052; if you are running Nix >=2.12 you can revert the last two commits in this series.
+
+###### Things done
+
+- Built (`stdenv`) on platform(s)
+  - [x] x86_64-linux
+  - [x] powerpc64le-linux
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188587
+base-commit: dee5ceff4ff28f6658f0283d69f420a3b711589c
