@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Sat, 27 Aug 2022 20:49:25 +0000
-Message-ID: <188002.c1229264567@nixpkgs.nixlore.dev>
-In-Reply-To: <188002@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zint: 2.11.0 -> 2.11.1
+Date: Sun, 28 Aug 2022 07:58:55 +0000
+Message-ID: <187991.c1229401831@nixpkgs.nixlore.dev>
+In-Reply-To: <187991@nixpkgs.nixlore.dev>
+References: <187991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#issuecomment-1229264567
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187991#issuecomment-1229401831
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved update mailcap to this PR - https://github.com/NixOS/nixpkgs/pull/188537
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1144
