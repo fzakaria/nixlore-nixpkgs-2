@@ -1,30 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] git-subset: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:48 +0000
-Message-ID: <188631.patch.76064cccc240@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] perlPackages.CryptOpenSSLGuess: 0.11 -> 0.15
+Date: Sun, 28 Aug 2022 13:31:49 +0000
+Message-ID: <188631.patch.424885f5f8f1@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/76064cccc240946a80a972ca64ede231920b51dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/424885f5f8f1db8df2991d5ddfbc579bc4719c74
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c813026cbd1c..b96095a52e64 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6734,6 +6734,7 @@ with pkgs;
-   git-subrepo = callPackage ../applications/version-management/git-and-tools/git-subrepo { };
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 55f09410856c..72449e9d5a03 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -4826,10 +4826,10 @@ let
  
-   git-subset = callPackage ../applications/version-management/git-and-tools/git-subset {
-+    openssl = openssl_1_1;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
+   CryptOpenSSLGuess = buildPerlPackage {
+     pname = "Crypt-OpenSSL-Guess";
+-    version = "0.11";
++    version = "0.15";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/A/AK/AKIYM/Crypt-OpenSSL-Guess-0.11.tar.gz";
+-      sha256 = "0rvi9l4ljcbhwwvspq019nfq2h2v746dk355h2nwnlmqikiihsxa";
++      url = "mirror://cpan/authors/id/A/AK/AKIYM/Crypt-OpenSSL-Guess-0.15.tar.gz";
++      sha256 = "1c5033381819fdb4c9087dd291b90ec70e7810d31d57eade9b388eccfd70386d";
+     };
+     meta = {
+       description = "Guess OpenSSL include path";
