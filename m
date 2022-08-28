@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] imagemagick: 7.1.0-46 -> 7.1.0-47
-Date: Sun, 28 Aug 2022 20:39:19 +0000
-Message-ID: <188683.merged.1661719159@nixpkgs.nixlore.dev>
-In-Reply-To: <188683@nixpkgs.nixlore.dev>
-References: <188683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tiled: 1.8.4 -> 1.9.1
+Date: Sun, 28 Aug 2022 20:40:17 +0000
+Message-ID: <188687.c1229549440@nixpkgs.nixlore.dev>
+In-Reply-To: <188687@nixpkgs.nixlore.dev>
+References: <188687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188683
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188687#issuecomment-1229549440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6f3cca98782e1ef73b0c2f9fa6f696c59792f70a.
+The package does not build.
