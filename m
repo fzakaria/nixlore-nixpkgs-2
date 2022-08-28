@@ -1,19 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godns: 2.8.8 -> 2.8.9
-Date: Sun, 28 Aug 2022 13:56:25 +0000
-Message-ID: <188613.c1229463095@nixpkgs.nixlore.dev>
+Date: Sun, 28 Aug 2022 13:56:41 +0000
+Message-ID: <188613.r1087866777@nixpkgs.nixlore.dev>
 In-Reply-To: <188613@nixpkgs.nixlore.dev>
 References: <188613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188613#issuecomment-1229463095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188613#pullrequestreview-1087866777
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- godns
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
