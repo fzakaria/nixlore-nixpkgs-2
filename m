@@ -1,17 +1,20 @@
-From: "mendsec" <mendsec@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Need to update version
-Date: Sun, 28 Aug 2022 17:13:52 +0000
-Message-ID: <188565.c1229510910@nixpkgs.nixlore.dev>
-In-Reply-To: <188565@nixpkgs.nixlore.dev>
-References: <188565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.inotify: init at 3.0.0
+Date: Sun, 28 Aug 2022 17:17:18 +0000
+Message-ID: <188630.rc956757738@nixpkgs.nixlore.dev>
+In-Reply-To: <188630.patch.51228d186f47@nixpkgs.nixlore.dev>
+References: <188630@nixpkgs.nixlore.dev> <188630.patch.51228d186f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188565#issuecomment-1229510910
-X-GitHub-Login: mendsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188630#discussion_r956757738
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 'nix-prefetch-url --unpack ...' or change the hash, let nix build and fail and print the correct hash for you.
+> diff --git a/pkgs/development/php-packages/inotify/default.nix b/pkgs/development/php-packages/inotify/default.nix
+> @@ -0,0 +1,19 @@
+> +{ buildPecl
+> +, lib
 
-I'm waiting. I tried to get the hash before, but to no avail.
+Could you please put those parameters on a single line? Just like other extensions.
