@@ -1,16 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.20688 -> 0.1.20788
-Date: Sun, 28 Aug 2022 14:45:33 +0000
-Message-ID: <188579.c1229476262@nixpkgs.nixlore.dev>
-In-Reply-To: <188579@nixpkgs.nixlore.dev>
-References: <188579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyjson5: remove duplicate package, python310Packages.json5: 0.9.6 -> 0.9.9
+Date: Sun, 28 Aug 2022 15:02:26 +0000
+Message-ID: <188601.c1229479965@nixpkgs.nixlore.dev>
+In-Reply-To: <188601@nixpkgs.nixlore.dev>
+References: <188601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188579#issuecomment-1229476262
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188601#issuecomment-1229479965
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has shell completion. And it is missing from package.
-@synthetica
+On a less loaded system it does indeed build for me on macos 10.15 now.
