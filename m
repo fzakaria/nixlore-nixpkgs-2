@@ -1,31 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsq: 0.21.0 -> 0.22.0
-Date: Sun, 28 Aug 2022 09:44:21 +0000
-Message-ID: <188592.patch.da0d2457aa95@nixpkgs.nixlore.dev>
-In-Reply-To: <188592@nixpkgs.nixlore.dev>
-References: <188592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.daemonocle: 1.0.2 -> 1.2.3
+Date: Sun, 28 Aug 2022 09:46:06 +0000
+Message-ID: <188590.c1229420006@nixpkgs.nixlore.dev>
+In-Reply-To: <188590@nixpkgs.nixlore.dev>
+References: <188590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188592/commits/da0d2457aa950c88117ac3fcf8784091e4d95820
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188590#issuecomment-1229420006
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dsq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of nixpkgs-review pr 188590 run on x86_64-linux 1
 
-diff --git a/pkgs/tools/misc/dsq/default.nix b/pkgs/tools/misc/dsq/default.nix
-index 6aa22a7f64f0..1a93ccd629d3 100644
---- a/pkgs/tools/misc/dsq/default.nix
-+++ b/pkgs/tools/misc/dsq/default.nix
-@@ -15,7 +15,7 @@
- 
- buildGoModule rec {
-   pname = "dsq";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "multiprocessio";
+3 packages built:
+
+- dyndnsc
+- python310Packages.daemonocle
+- python39Packages.daemonocle
