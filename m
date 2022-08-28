@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 50 -> 53
-Date: Sun, 28 Aug 2022 09:54:16 +0000
-Message-ID: <188176.c1229421703@nixpkgs.nixlore.dev>
-In-Reply-To: <188176@nixpkgs.nixlore.dev>
-References: <188176@nixpkgs.nixlore.dev>
+Subject: Re: kitty, discord and possibly more not rendering on x11 with dwm
+Date: Sun, 28 Aug 2022 09:58:26 +0000
+Message-ID: <188494.c1229422508@nixpkgs.nixlore.dev>
+In-Reply-To: <188494@nixpkgs.nixlore.dev>
+References: <188494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188176#issuecomment-1229421703
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188494#issuecomment-1229422508
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we should wait until upstream sorts things out and releases version 54 with correct metadata: https://github.com/GSConnect/gnome-shell-extension-gsconnect/issues/1412
+Problem occurs on my [framework](https://frame.work) laptop with 12th gen cpu + graphics.
+
+I'll try to find a minimal configuration that reproduces the bug once I have time.
