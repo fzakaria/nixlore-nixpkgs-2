@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils-unwrapped: install gcc LTO plugin
-Date: Sun, 28 Aug 2022 06:46:49 +0000
-Message-ID: <188544.c1229392764@nixpkgs.nixlore.dev>
-In-Reply-To: <188544@nixpkgs.nixlore.dev>
-References: <188544@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Control Center dies on clicking "View and Customize Shortcuts"
+Date: Sun, 28 Aug 2022 06:52:21 +0000
+Message-ID: <188404.c1229393508@nixpkgs.nixlore.dev>
+In-Reply-To: <188404@nixpkgs.nixlore.dev>
+References: <188404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188544#issuecomment-1229392764
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188404#issuecomment-1229393508
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed `bootstrapTools` (and cross-`bootstrapTools`) building by removing LTO plugin link as otherwise it leaks out reference to boot gcc.
+What terminal emulator and shell do you use? It sounds like it doesn't inherit the environment set by PAM.
