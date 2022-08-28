@@ -1,37 +1,54 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.jupyterlab-widgets: 2.0.0b1 -> 3.0.2
-Date: Sun, 28 Aug 2022 13:51:44 +0000
-Message-ID: <188637.patch.5c379b04c8bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.ipywidgets: 7.7.1 -> 8.0.0
+Date: Sun, 28 Aug 2022 13:51:45 +0000
+Message-ID: <188637.patch.d9a72217f885@nixpkgs.nixlore.dev>
 In-Reply-To: <188637@nixpkgs.nixlore.dev>
 References: <188637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188637/commits/5c379b04c8bfd313498ee5784cebf2c8430a29c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188637/commits/d9a72217f885925925f4fc7a447ad3c2dca7df62
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jupyterlab-widgets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ipywidgets/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab-widgets/default.nix b/pkgs/development/python-modules/jupyterlab-widgets/default.nix
-index 26794fbc77b5..3bd8c9d1cad6 100644
---- a/pkgs/development/python-modules/jupyterlab-widgets/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-widgets/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index 62737e74785a..7c9ce676969b 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -8,16 +8,17 @@
+ , pytestCheckHook
+ , traitlets
+ , widgetsnbextension
++, pytz
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyterlab-widgets";
--  version = "2.0.0b1";
-+  version = "3.0.2";
+   pname = "ipywidgets";
+-  version = "7.7.1";
++  version = "8.0.0";
+   format = "setuptools";
  
    src = fetchPypi {
-     pname = "jupyterlab_widgets";
-     inherit version;
--    sha256 = "1xinfk3bhqmfp9ygfpi8b87h4ky8dv3sdr96035psx1jjgyyw8bi";
-+    hash = "sha256-R6tUzRZaoMs7zvEjLXdHFYDNLDa74hU/xbox4mrYcyA=";
+     inherit pname version;
+-    hash = "sha256-Xy+ht6+uGvMsiAiMmCitl43pPd2jk9ftQU5VP+6T3Ks=";
++    hash = "sha256-cpXT8K2/6VR5oqMyi/Py4CfyWy4aWUSR4Fo9UZ3S5nM=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+@@ -29,7 +30,10 @@ buildPythonPackage rec {
+     widgetsnbextension
+   ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++    pytz
++  ];
+ 
+   meta = {
+     description = "IPython HTML widgets for Jupyter";
