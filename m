@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zint: 2.11.0 -> 2.11.1
-Date: Sun, 28 Aug 2022 07:58:55 +0000
-Message-ID: <187991.c1229401831@nixpkgs.nixlore.dev>
-In-Reply-To: <187991@nixpkgs.nixlore.dev>
-References: <187991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.59.0 -> 0.59.1
+Date: Sun, 28 Aug 2022 08:29:04 +0000
+Message-ID: <187916.merged.1661675344@nixpkgs.nixlore.dev>
+In-Reply-To: <187916@nixpkgs.nixlore.dev>
+References: <187916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187991#issuecomment-1229401831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187916
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1144
+Merged into master as 24df12356d241c7d2ae702a02e97cbe3295fe3d8.
