@@ -1,41 +1,39 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Sun, 28 Aug 2022 16:25:27 +0000
-Message-ID: <188653.patch.b2ecbfeff29e@nixpkgs.nixlore.dev>
-In-Reply-To: <188653@nixpkgs.nixlore.dev>
-References: <188653@nixpkgs.nixlore.dev>
+Subject: nextcloud configuration outdated
+Date: Sun, 28 Aug 2022 16:25:50 +0000
+Message-ID: <188654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188653/commits/b2ecbfeff29e21a6aaa97d8c3c521b677cee4119
-X-GitHub-Login: macalinao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188654
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-hakari/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+### Describe the bug
+The configuration `dbport` is ignored by `nextcloud` when setting up the database as it is a configuration no longer used in the latest versions of `nextcloud`
+See https://github.com/nextcloud/server/issues/12979
 
-diff --git a/pkgs/development/tools/rust/cargo-hakari/default.nix b/pkgs/development/tools/rust/cargo-hakari/default.nix
-index 9d04579a9c8d..492bebaa83d6 100644
---- a/pkgs/development/tools/rust/cargo-hakari/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hakari/default.nix
-@@ -12,17 +12,14 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-eQrRBmlP206MKDlXxcJ64jD6/6mv3V/sv9TsybIx+8Q=";
- 
-   meta = with lib; {
--    description =
--      "Manage workspace-hack packages to speed up builds in large workspaces.";
-+    description = "Manage workspace-hack packages to speed up builds in large workspaces.";
-     longDescription = ''
-       cargo hakari is a command-line application to manage workspace-hack crates.
-       Use it to speed up local cargo build and cargo check commands by 15-95%,
-       and cumulatively by 20-25% or more.
-     '';
-     homepage = "https://crates.io/crates/cargo-hakari";
--
-     license = with licenses; [ mit asl20 ];
-     maintainers = with maintainers; [ macalinao ];
-   };
--
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set up "dbhost" to "/run/postgresql", and "dbport" to anything else than 5432 (default pgsql port), let's say 5435 for example
+2. nextcloud-setup.service will fail saying the file `/run/postgresql/.s.PGSQL.5435` is not found
+
+### Expected behavior
+In `config.php`, the value `dbhost` should be set as `host:port` instead, any `dbport` field is ignored (and should then be deleted)
+
+### Notify maintainers
+@risicle 
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.43, NixOS, 22.05 (Quokka), 22.05.20220530.ce6aa13`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188654
