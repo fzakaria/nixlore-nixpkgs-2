@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mendsec" <mendsec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swag: 1.8.4 -> 1.8.5
-Date: Sun, 28 Aug 2022 21:13:50 +0000
-Message-ID: <188662.merged.1661721230@nixpkgs.nixlore.dev>
-In-Reply-To: <188662@nixpkgs.nixlore.dev>
-References: <188662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tiled: 1.8.4 -> 1.9.1
+Date: Sun, 28 Aug 2022 21:15:28 +0000
+Message-ID: <188687.c1229554933@nixpkgs.nixlore.dev>
+In-Reply-To: <188687@nixpkgs.nixlore.dev>
+References: <188687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188662
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188687#issuecomment-1229554933
+X-GitHub-Login: mendsec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82488f1b3067f8870f6396fed9423b518592ef7a.
+> The package does not build.
+
+How to re-rebuild? Making a new commit?
