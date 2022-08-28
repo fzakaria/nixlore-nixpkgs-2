@@ -1,15 +1,21 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 2022.3.0 -> 2022.5.1
-Date: Sun, 28 Aug 2022 09:42:02 +0000
-Message-ID: <184243.merged.1661679722@nixpkgs.nixlore.dev>
-In-Reply-To: <184243@nixpkgs.nixlore.dev>
-References: <184243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.table: 1.16.7 -> 1.16.11
+Date: Sun, 28 Aug 2022 09:45:06 +0000
+Message-ID: <184241.c1229419789@nixpkgs.nixlore.dev>
+In-Reply-To: <184241@nixpkgs.nixlore.dev>
+References: <184241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184241#issuecomment-1229419789
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b639b1c5e83b2a6902a5126222ea0dad672e7348.
+Result of `nixpkgs-review pr 184241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ibus-engines.table
+- ibus-engines.table-chinese
+- ibus-engines.table-others
