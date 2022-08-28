@@ -1,37 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python310Packages.pygments: 2.12.0 -> 2.13.0
+Subject: [PATCH 1/1] wvkbd: 0.9 -> 0.10
 Date: Sun, 28 Aug 2022 13:30:19 +0000
-Message-ID: <188631.patch.bdc07d61f9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <188631@nixpkgs.nixlore.dev>
-References: <188631@nixpkgs.nixlore.dev>
+Message-ID: <188632.patch.1f698f2718d5@nixpkgs.nixlore.dev>
+In-Reply-To: <188632@nixpkgs.nixlore.dev>
+References: <188632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/bdc07d61f9dd9721b6cb2833895925d93e33be4c
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188632/commits/1f698f2718d507ec883b067f5f8d1a59383d922e
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jjsullivan5196/wvkbd/releases/tag/v0.10
 ---
- pkgs/development/python-modules/pygments/default.nix | 4 ++--
+ pkgs/applications/accessibility/wvkbd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
-index c8759a2fe056..e5c2ca53686c 100644
---- a/pkgs/development/python-modules/pygments/default.nix
-+++ b/pkgs/development/python-modules/pygments/default.nix
-@@ -10,12 +10,12 @@
- let pygments = buildPythonPackage
-   rec {
-     pname = "pygments";
--    version = "2.12.0";
-+    version = "2.13.0";
+diff --git a/pkgs/applications/accessibility/wvkbd/default.nix b/pkgs/applications/accessibility/wvkbd/default.nix
+index 7f3a1315873f..e44b68f966dd 100644
+--- a/pkgs/applications/accessibility/wvkbd/default.nix
++++ b/pkgs/applications/accessibility/wvkbd/default.nix
+@@ -13,13 +13,13 @@
  
-     src = fetchPypi {
-       pname = "Pygments";
-       inherit version;
--      sha256 = "sha256-XrEWEY+WEv8e6JrJZDe7a0no8E2KE7UUuib2ICCOJus=";
-+      sha256 = "sha256-VqhQiulfmOK5vfk6a+WuP32K+Fi0PgLFov8INya+QME=";
-     };
+ stdenv.mkDerivation rec {
+   pname = "wvkbd";
+-  version = "0.9";
++  version = "0.10";
  
-     propagatedBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "jjsullivan5196";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Dcb1mnqvf2MvwljWuqMV/8AyF/aGMcDiz4cRQ9NAFtM=";
++    sha256 = "sha256-h/hXHQfLiDkVKYZFsjyq2+w1Pnn3lR6H+r+fXYkP5ZY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
