@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karabiner-elements: init at 14.8.0
-Date: Sun, 28 Aug 2022 00:54:14 +0000
-Message-ID: <188129.c1229348898@nixpkgs.nixlore.dev>
-In-Reply-To: <188129@nixpkgs.nixlore.dev>
-References: <188129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2022.7.1 -> 2022.8.2
+Date: Sun, 28 Aug 2022 01:02:29 +0000
+Message-ID: <188548.r1087786744@nixpkgs.nixlore.dev>
+In-Reply-To: <188548@nixpkgs.nixlore.dev>
+References: <188548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188129#issuecomment-1229348898
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188548#pullrequestreview-1087786744
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1143
+LGTM, can you also rm me from maintainers of this package as well?
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
