@@ -1,22 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyjson5: remove duplicate package, python310Packages.json5: 0.9.6 -> 0.9.9
-Date: Sun, 28 Aug 2022 14:00:54 +0000
-Message-ID: <188601.rc956733397@nixpkgs.nixlore.dev>
-In-Reply-To: <188601.rc956732830@nixpkgs.nixlore.dev>
-References: <188601@nixpkgs.nixlore.dev> <188601.rc956732830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyway: 9.1.6 -> 9.2.0
+Date: Sun, 28 Aug 2022 14:03:32 +0000
+Message-ID: <188612.c1229465029@nixpkgs.nixlore.dev>
+In-Reply-To: <188612@nixpkgs.nixlore.dev>
+References: <188612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188601#discussion_r956733397
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188612#issuecomment-1229465029
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -126,6 +126,7 @@ mapAliases ({
->    pycryptodome-test-vectors = throw "pycryptodome-test-vectors has been removed because it is an internal package to pycryptodome"; # added 2022-05-28
->    pyialarmxr = pyialarmxr-homeassistant; # added 2022-06-07
->    pyialarmxr-homeassistant = throw "The package was removed together with the component support in home-assistant 2022.7.0"; # added 2022-07-07
-> +  pyjson5 = throw "pyjson5 has been renamed to/replaced by json5"; # added 2022-08-28
+Result of `nixpkgs-review pr 188612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the review. Fixed
+  1 package built:
+
+- flyway
