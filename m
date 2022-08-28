@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] waf: 2.0.23 -> 2.0.24
-Date: Sun, 28 Aug 2022 13:30:15 +0000
-Message-ID: <188631.patch.b51e4f631e69@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] util-linux: 2.38 -> 2.38.1
+Date: Sun, 28 Aug 2022 13:30:16 +0000
+Message-ID: <188631.patch.a73156c64cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/b51e4f631e694b0ada2c227fa1d833e4194b33e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/a73156c64cc44a3b0270706ab9044e89c698ba99
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/waf/default.nix | 4 ++--
+ pkgs/os-specific/linux/util-linux/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
-index c0707a1cd935..8fcb5f2dbac1 100644
---- a/pkgs/development/tools/build-managers/waf/default.nix
-+++ b/pkgs/development/tools/build-managers/waf/default.nix
-@@ -8,13 +8,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "waf";
--  version = "2.0.23";
-+  version = "2.0.24";
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index cb323e623bed..d57fdba7310b 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -14,11 +14,11 @@
  
-   src = fetchFromGitLab {
-     owner = "ita1024";
-     repo = "waf";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-AASjkXb3eCVjbuT0GOwhagoNHxG7/XP1Mj0i1U4j13Q=";
-+    sha256 = "sha256-nunPDYAy0yfDJpsc+E8SyyFLny19wwrVzxeUOhh7nc4=";
+ stdenv.mkDerivation rec {
+   pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
+-  version = "2.38";
++  version = "2.38.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
+-    hash = "sha256-bREcvk1VszbbLx++/7xluJkIcEwBE2Nx0yqpvsNz62Q=";
++    hash = "sha256-YEkqGbRObPmj3f9oMlszO4tStsWc4+vWoOyqTFEX6E8=";
    };
  
-   nativeBuildInputs = [ python3 ensureNewerSourcesForZipFilesHook ];
+   patches = [
