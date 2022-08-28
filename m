@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: remove compat for 15.0
-Date: Sun, 28 Aug 2022 11:43:26 +0000
-Message-ID: <188532.merged.1661687006@nixpkgs.nixlore.dev>
-In-Reply-To: <188532@nixpkgs.nixlore.dev>
-References: <188532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openstacksdk: 0.100.0 -> 0.101.0
+Date: Sun, 28 Aug 2022 11:46:04 +0000
+Message-ID: <188496.merged.1661687164@nixpkgs.nixlore.dev>
+In-Reply-To: <188496@nixpkgs.nixlore.dev>
+References: <188496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff94c4e74f7f92e43994af47dec003701646ef0a.
+Merged into master as b22e530fd237bd2088654c1e97919f60b996a7bd.
