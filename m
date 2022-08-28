@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.apheleia: 1.2 -> 3.0
-Date: Sun, 28 Aug 2022 10:05:37 +0000
-Message-ID: <188594.patch.ce67b8f1f888@nixpkgs.nixlore.dev>
-In-Reply-To: <188594@nixpkgs.nixlore.dev>
-References: <188594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unvanquished: 0.52.1 -> 0.53.1
+Date: Sun, 28 Aug 2022 10:09:01 +0000
+Message-ID: <188595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188594/commits/ce67b8f1f88875558913dfef4cd5bf3b04d849a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188595
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/apheleia/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
-index e7d673e3391b..bacd502666bc 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/apheleia/default.nix
-@@ -7,13 +7,13 @@
- 
- trivialBuild rec {
-   pname = "apheleia";
--  version = "1.2";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "raxod502";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yd9yhQOs0+RB8RKaXnV/kClDm8cO97RkC8yw5b8IKRo=";
-+    hash = "sha256-rck7ghnvOf6Q6wKwshQ4Si47omIIzbGtdromszmB+Do=";
-   };
- 
-   buildInputs = [
+https://unvanquished.net/unvanquished-0-53-beta-what-a-milestone/ + https://unvanquished.net/unvanquished-0-53-1-and-launcher-0-2-0-quick-fix-and-dark-magic/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - [x] client
+  - [x] server
+  - [ ] minimal testing client (not really useful anyway)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+See also https://github.com/NixOS/nixpkgs/pull/188599 for 22.05
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188595
+base-commit: 712fd552d6fbbb5a91494510e5792026937f50c5
