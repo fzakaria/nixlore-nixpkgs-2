@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.8.9 -> 0.8.10
-Date: Sun, 28 Aug 2022 22:07:22 +0000
-Message-ID: <188706.patch.1af1849bf9d5@nixpkgs.nixlore.dev>
-In-Reply-To: <188706@nixpkgs.nixlore.dev>
-References: <188706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: 103.0.1-2 -> 104.0-1
+Date: Sun, 28 Aug 2022 22:11:27 +0000
+Message-ID: <188574.c1229564467@nixpkgs.nixlore.dev>
+In-Reply-To: <188574@nixpkgs.nixlore.dev>
+References: <188574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188706/commits/1af1849bf9d50657809581f68cc35cbb34a25b89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188574#issuecomment-1229564467
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 0cd3972cc0c7..0aad6619a7de 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bQrfYbzYd6T9PD2lLuldp1pGoZKpU71bO1D1SXcoZ7M=";
-+    sha256 = "sha256-Re/tcS9aZhMtMuUIVrDLjTM8stm7LE6VF5H4EEmcqq4=";
-   };
- 
-   vendorSha256 = "sha256-KtRQwrCBsOX7Jk9mKdDNOD7zfssADfBXCO1RPZbp5Aw=";
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-188574-to-release-22.05 origin/release-22.05
+cd .worktree/backport-188574-to-release-22.05
+git checkout -b backport-188574-to-release-22.05
+ancref=$(git merge-base 24df12356d241c7d2ae702a02e97cbe3295fe3d8 eb3cea96da092b437913a2d7efc3e310f2d9f348)
+git cherry-pick -x $ancref..eb3cea96da092b437913a2d7efc3e310f2d9f348
+```
