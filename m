@@ -1,43 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python310Packages.markdown: 3.3.7 -> 3.4.1
-Date: Sun, 28 Aug 2022 13:30:26 +0000
-Message-ID: <188631.patch.bd01cc76fb1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python310Packages.Nikola: 8.2.2 -> 8.2.3
+Date: Sun, 28 Aug 2022 13:30:27 +0000
+Message-ID: <188631.patch.775ba7860854@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/bd01cc76fb1f3202714e735865167dd8c0ee7ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/775ba78608546df5f8273b79f1062ab2f391257b
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Python-Markdown/markdown/blob/3.4.1/docs/change_log/release-3.4.md
+https://github.com/getnikola/nikola/releases/tag/v8.2.3
 ---
- pkgs/development/python-modules/markdown/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/Nikola/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index 999fe2682b8c..da3a8af52058 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
+index b15f07bfcaeb..804a93883b7a 100644
+--- a/pkgs/development/python-modules/Nikola/default.nix
++++ b/pkgs/development/python-modules/Nikola/default.nix
+@@ -41,12 +41,12 @@
  
  buildPythonPackage rec {
-   pname = "markdown";
--  version = "3.3.7";
-+  version = "3.4.1";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   format = "setuptools";
+   pname = "Nikola";
+-  version = "8.2.2";
++  version = "8.2.3";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
-     pname = "Markdown";
-     inherit version;
--    sha256 = "cbb516f16218e643d8e0a95b309f77eb118cb138d39a4f27851e6a63581db874";
-+    sha256 = "3b809086bb6efad416156e00a0da66fe47618a5d6918dd688f53f40c8e4cfeff";
+     inherit pname version;
+-    sha256 = "sha256-lfSrBRwkWMHTFEJ4KmrWIx9XIMO5I9XxcuJe7zTxJsE=";
++    sha256 = "sha256-c8eadkmYWS88nGwi6QwPqHg7FBXlkdazKSrbWDMw/UA=";
    };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
+   propagatedBuildInputs = [
