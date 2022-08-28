@@ -1,32 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ceph: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:37 +0000
-Message-ID: <188631.patch.ad76e3dd3925@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] git-crypt: fix build with openssl_3
+Date: Sun, 28 Aug 2022 13:31:38 +0000
+Message-ID: <188631.patch.9c8e33f2cebd@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/ad76e3dd39255770ddba7774c5bab96d1317858e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/9c8e33f2cebde1c1e0ad17598021517bccfc0069
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-propagated through curl
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../version-management/git-and-tools/git-crypt/default.nix   | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24058c9db8e7..c24c74dec26f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4919,6 +4919,8 @@ with pkgs;
-   libceph = ceph.lib;
-   inherit (callPackages ../tools/filesystems/ceph {
-     lua = lua5_4;
-+    # needs to be the same openssl version as python/pyopenssl
-+    curl = (curl.override { openssl = openssl_1_1; });
-   })
-     ceph
-     ceph-client;
+diff --git a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+index 1cf29fbd6c2d..49dcb14fc013 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-crypt/default.nix
+@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
+     "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
+   ];
+ 
++  # https://github.com/AGWA/git-crypt/issues/232
++  CXXFLAGS = [
++    "-DOPENSSL_API_COMPAT=0x30000000L"
++  ];
++
+   postFixup = ''
+     wrapProgram $out/bin/git-crypt \
+       --suffix PATH : ${lib.makeBinPath [ git gnupg ]}
