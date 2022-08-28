@@ -1,22 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitolite: fix reference to /bin
-Date: Sun, 28 Aug 2022 15:25:04 +0000
-Message-ID: <188554.rc956744975@nixpkgs.nixlore.dev>
-In-Reply-To: <188554.rc956665322@nixpkgs.nixlore.dev>
-References: <188554@nixpkgs.nixlore.dev> <188554.rc956665322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: additional config options
+Date: Sun, 28 Aug 2022 15:54:59 +0000
+Message-ID: <188273.rc956748598@nixpkgs.nixlore.dev>
+In-Reply-To: <188273.patch.849c40b5f507@nixpkgs.nixlore.dev>
+References: <188273@nixpkgs.nixlore.dev> <188273.patch.849c40b5f507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188554#discussion_r956744975
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#discussion_r956748598
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ nettools perl ];
->    nativeBuildInputs = [ makeWrapper ];
-> -  propagatedBuildInputs = [ git ];
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -35,6 +35,38 @@ in
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        example = true;
+> +        description = lib.mdDoc ''
+> +          Whether to copy config to mutable folder instead of using one directly from the store.
+> +          This will only copy config from NixOS configuration if file at `services.klipper.mutableConfigPath` doesn't exist.
+> +        '';
+> +      };
 
-It might be superfluous to have added it here. But the intention was to ensure it is added to the runtime environment. This is probably not the right thing to do here. I’ll fix.
+IMO, naming it `mutableConfig` is less confusing, `isMutableConfig` sounds like it should be an immutable option I can only read, to my ears.
