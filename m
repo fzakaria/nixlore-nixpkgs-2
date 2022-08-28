@@ -1,38 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python310Packages.Nikola: 8.2.2 -> 8.2.3
-Date: Sun, 28 Aug 2022 13:30:27 +0000
-Message-ID: <188631.patch.775ba7860854@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pkgsMusl.colord: enable the daemon
+Date: Sun, 28 Aug 2022 13:30:28 +0000
+Message-ID: <188631.patch.36c03d0f55d3@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/775ba78608546df5f8273b79f1062ab2f391257b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/36c03d0f55d3fcc0518f898fa5da9a0b5fba7090
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getnikola/nikola/releases/tag/v8.2.3
+Since f95d9a668ef ("pkgsMusl.polkit: fix build"), pkgsMusl.polkit
+builds, which means the colord daemon can also build in pkgsMusl.
 ---
- pkgs/development/python-modules/Nikola/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/colord/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-index b15f07bfcaeb..804a93883b7a 100644
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ b/pkgs/development/python-modules/Nikola/default.nix
-@@ -41,12 +41,12 @@
+diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+index 77d06a6848ac..c2a3cd10803f 100644
+--- a/pkgs/tools/misc/colord/default.nix
++++ b/pkgs/tools/misc/colord/default.nix
+@@ -26,7 +26,7 @@
+ , docbook_xml_dtd_412
+ , gtk-doc
+ , libxslt
+-, enableDaemon ? !stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isStatic
++, enableDaemon ? true
+ }:
  
- buildPythonPackage rec {
-   pname = "Nikola";
--  version = "8.2.2";
-+  version = "8.2.3";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-lfSrBRwkWMHTFEJ4KmrWIx9XIMO5I9XxcuJe7zTxJsE=";
-+    sha256 = "sha256-c8eadkmYWS88nGwi6QwPqHg7FBXlkdazKSrbWDMw/UA=";
-   };
- 
-   propagatedBuildInputs = [
+ stdenv.mkDerivation rec {
