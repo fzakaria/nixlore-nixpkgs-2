@@ -1,47 +1,33 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] tqsl: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:18 +0000
-Message-ID: <188631.patch.cc120206d830@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] odp-dpdk: pin to openssl_1_1
+Date: Sun, 28 Aug 2022 13:31:19 +0000
+Message-ID: <188631.patch.b9c0db8d86d7@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/cc120206d830998a1bcb8ad7aa9f1b2e8c213b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/b9c0db8d86d7a2d278fb5d439c3a2504ff010073
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/tqsl/default.nix | 2 +-
- pkgs/top-level/all-packages.nix          | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/radio/tqsl/default.nix b/pkgs/applications/radio/tqsl/default.nix
-index b5198f78b0aa..069656560c9f 100644
---- a/pkgs/applications/radio/tqsl/default.nix
-+++ b/pkgs/applications/radio/tqsl/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     openssl
-     zlib
-     db
--    curl
-+    (curl.override { inherit openssl; })
-     wxGTK
-   ];
- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3005b5150cfc..fb8a9f4ab7b1 100644
+index fb8a9f4ab7b1..be853bd4a762 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31102,7 +31102,9 @@ with pkgs;
-     buildGoModule = buildGo117Module;
-   };
+@@ -24406,7 +24406,9 @@ with pkgs;
  
--  tqsl = callPackage ../applications/radio/tqsl { };
-+  tqsl = callPackage ../applications/radio/tqsl {
+   odin = callPackage ../development/compilers/odin { };
+ 
+-  odp-dpdk = callPackage ../os-specific/linux/odp-dpdk { };
++  odp-dpdk = callPackage ../os-specific/linux/odp-dpdk {
 +    openssl = openssl_1_1;
 +  };
-   trustedqsl = tqsl; # Alias added 2019-02-10
  
-   transcode = callPackage ../applications/audio/transcode { };
+   odroid-xu3-bootloader = callPackage ../tools/misc/odroid-xu3-bootloader { };
+ 
