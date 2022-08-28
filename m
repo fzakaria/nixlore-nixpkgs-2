@@ -1,33 +1,51 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] thrift: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:02 +0000
-Message-ID: <188631.patch.6ebaf8532ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] mariadb: use openssl_1_1 for older releases
+Date: Sun, 28 Aug 2022 13:31:03 +0000
+Message-ID: <188631.patch.84f17a308249@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/6ebaf8532ecc4b467518622b188e6737b44faf4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/84f17a3082491d6a01baa840e3a94c5fb6128941
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://jira.mariadb.org/browse/MDEV-28339
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/sql/mariadb/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78fbabe6224e..00ee17172cd1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21559,7 +21559,9 @@ with pkgs;
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 71b638b9ab8c..6cedd8d05fb4 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -2,7 +2,7 @@
+ # Native buildInputs components
+ , bison, boost, cmake, fixDarwinDylibNames, flex, makeWrapper, pkg-config
+ # Common components
+-, curl, libiconv, ncurses, openssl, pcre, pcre2
++, curl, libiconv, ncurses, openssl, openssl_1_1, pcre, pcre2
+ , libkrb5, libaio, liburing, systemd
+ , CoreServices, cctools, perl
+ , jemalloc, less, libedit
+@@ -39,13 +39,16 @@ commonOptions = packageSettings: rec { # attributes common to both builds
+     ++ lib.optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
  
-   theft = callPackage ../development/libraries/theft { };
+   buildInputs = [
+-    curl libiconv ncurses openssl zlib
++    libiconv ncurses zlib
+   ] ++ (packageSettings.extraBuildInputs or [])
+     ++ lib.optionals stdenv.hostPlatform.isLinux ([ libkrb5 systemd ]
+     ++ (if (lib.versionOlder version "10.6") then [ libaio ] else [ liburing ]))
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices cctools perl libedit ]
+     ++ lib.optional (!stdenv.hostPlatform.isDarwin) [ jemalloc ]
+-    ++ (if (lib.versionOlder version "10.5") then [ pcre ] else [ pcre2 ]);
++    ++ (if (lib.versionOlder version "10.5") then [ pcre ] else [ pcre2 ])
++    ++ (if (lib.versionOlder version "10.8")
++      then [ openssl_1_1 (curl.override { openssl = openssl_1_1; }) ]
++      else [ openssl curl ]);
  
--  thrift = callPackage ../development/libraries/thrift { };
-+  thrift = callPackage ../development/libraries/thrift {
-+    openssl = openssl_1_1;
-+  };
- 
-   thrift-0_10 = callPackage ../development/libraries/thrift/0.10.nix { };
- 
+   prePatch = ''
+     sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
