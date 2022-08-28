@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itk: enable additional cmake modules
-Date: Sat, 27 Aug 2022 18:09:47 +0000
-Message-ID: <186747.c1229238905@nixpkgs.nixlore.dev>
-In-Reply-To: <186747@nixpkgs.nixlore.dev>
-References: <186747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.orval: init at 6.9.6
+Date: Sun, 28 Aug 2022 09:53:13 +0000
+Message-ID: <186921.c1229421483@nixpkgs.nixlore.dev>
+In-Reply-To: <186921@nixpkgs.nixlore.dev>
+References: <186921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186747#issuecomment-1229238905
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186921#issuecomment-1229421483
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+# Known problems with nix:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/592
+- Orval generates different outputs as it is a little impure. (6.9.x)
+   - e.g failed to import @tanstack/react-query 
+
+Just a brief comment to all users, that want to use the (orval) generator within a seperate build step for your node projects. 
+Orval in the current version (6.9.x) does search for your package.json and if it does not find anything, because you are in a different build-step in your isolated nix-builds it makes predictions about your project. If you cannot use the generated code you must either manually harmonize the dependencies of orval and your project, or (recommended) include the package.json of the project you want to generate your client for. [example see here](https://orval.dev/reference/configuration/output#packagejson)
+
+[#anymaniax/orval/issues/558](https://github.com/anymaniax/orval/issues/558)
+The maintainer replied that he will fix this impurity in a future version. Until then we unfortunately have to deal with it.
