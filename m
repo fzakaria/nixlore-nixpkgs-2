@@ -1,21 +1,32 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: additional config options
-Date: Sun, 28 Aug 2022 07:07:35 +0000
-Message-ID: <188273.c1229395479@nixpkgs.nixlore.dev>
-In-Reply-To: <188273@nixpkgs.nixlore.dev>
-References: <188273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] improve documentation for `nix.settings.sandbox`
+Date: Sun, 28 Aug 2022 07:42:39 +0000
+Message-ID: <188541.rc956683823@nixpkgs.nixlore.dev>
+In-Reply-To: <188541.patch.82bf48c628e1@nixpkgs.nixlore.dev>
+References: <188541@nixpkgs.nixlore.dev> <188541.patch.82bf48c628e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273#issuecomment-1229395479
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188541#discussion_r956683823
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think I got it this time ;D
+> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+> @@ -509,10 +509,17 @@ in
+> [...]
+> +
+>                  This is enabled by default even though it has a possible performance
+>                  impact due to the initial setup time of a sandbox for each build. It
+>                  doesn't affect derivation hashes, so changing this option will not
+>                  trigger a rebuild of packages.
+> +
+> +                When set to "relaxed", this option permits derivations that set
+> +                <literal>__noChroot = true;</literal> to run outside of the sandboxed
 
-I removed release notes, since now nothing breaking is happening or is version gated — all of the new behavior is gated by `isConfigMutable`. You can also now specify `configFile`, which is mutually exclusive with `settings`. Either is used for /etc/klipper.cfg if config is not mutable, and as a default value for `mutableConfigPath` otherwise.
+By wrapped in `lib.mdDoc` the description is expected to be written in CommonMark
 
-It looks like it generates proper systemd files, although I do need some double-checking.
 
-@lovesegfault pleeeease? <3
+```suggestion
+                `__noChroot = true;` to run outside of the sandboxed
+```
