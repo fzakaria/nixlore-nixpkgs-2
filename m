@@ -1,18 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyjson5: remove duplicate package, python310Packages.json5: 0.9.6 -> 0.9.9
-Date: Sun, 28 Aug 2022 13:42:48 +0000
-Message-ID: <188601.c1229459861@nixpkgs.nixlore.dev>
-In-Reply-To: <188601@nixpkgs.nixlore.dev>
-References: <188601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.inotify: init at 3.0.0
+Date: Sun, 28 Aug 2022 13:43:11 +0000
+Message-ID: <188630.r1087865090@nixpkgs.nixlore.dev>
+In-Reply-To: <188630@nixpkgs.nixlore.dev>
+References: <188630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188601#issuecomment-1229459861
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188630#pullrequestreview-1087865090
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `throw` probably belongs in `python-aliases.nix`.
+Approved.
 
-@risicle Thanks for the review.
-I moved the `throw` to `python-aliases.nix`
+Reviewed-by: drupol <drupol@users.noreply.github.com>
