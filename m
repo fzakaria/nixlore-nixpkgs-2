@@ -1,10 +1,12 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xssproxy: 1.0.1 -> 1.1.0
-Date: Sun, 28 Aug 2022 11:07:22 +0000
-Message-ID: <188614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xssproxy: 1.0.1 -> 1.1.0
+Date: Sun, 28 Aug 2022 11:07:23 +0000
+Message-ID: <188614.patch.b5df06b95c17@nixpkgs.nixlore.dev>
+In-Reply-To: <188614@nixpkgs.nixlore.dev>
+References: <188614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188614/commits/b5df06b95c17f8c76890e4a7043b4f3c7ef1a5e9
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 This also changes location of the source code (the old location
 redirects to the new one).
-
-###### Description of changes
-
-This version adds a way to ignore inhibitions requests from some software (like Firefox)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188614
-base-commit: cc9076cbea08bae81dc55036539873eca01b5736
+ pkgs/misc/screensavers/xssproxy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/xssproxy/default.nix b/pkgs/misc/screensavers/xssproxy/default.nix
+index 2c51d20807db..6f28a9ce132e 100644
+--- a/pkgs/misc/screensavers/xssproxy/default.nix
++++ b/pkgs/misc/screensavers/xssproxy/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xssproxy";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "timakro";
++    owner = "vincentbernat";
+     repo = "xssproxy";
+     rev = "v${version}";
+-    sha256 = "sha256-xaFr+AM5GdTZQsN1g8QsXgzsfve9GoteiXHpoMvwEBg=";
++    sha256 = "sha256-BE/v1CJAwKwxlK3Xg3ezD+IXyT7ZFGz3bQzGxFQfEnU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Forward freedesktop.org Idle Inhibition Service calls to Xss";
+-    homepage = "https://github.com/timakro/xssproxy";
++    homepage = "https://github.com/vincentbernat/xssproxy";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ benley ];
+     platforms = lib.platforms.unix;
