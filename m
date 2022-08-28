@@ -1,15 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 2.8.8 -> 2.8.9
-Date: Sun, 28 Aug 2022 13:56:57 +0000
-Message-ID: <188613.merged.1661695017@nixpkgs.nixlore.dev>
-In-Reply-To: <188613@nixpkgs.nixlore.dev>
-References: <188613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyjson5: remove duplicate package, python310Packages.json5: 0.9.6 -> 0.9.9
+Date: Sun, 28 Aug 2022 14:00:54 +0000
+Message-ID: <188601.rc956733397@nixpkgs.nixlore.dev>
+In-Reply-To: <188601.rc956732830@nixpkgs.nixlore.dev>
+References: <188601@nixpkgs.nixlore.dev> <188601.rc956732830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188613
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188601#discussion_r956733397
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79e35b3c8367537f624547768464ddc3137b053a.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -126,6 +126,7 @@ mapAliases ({
+>    pycryptodome-test-vectors = throw "pycryptodome-test-vectors has been removed because it is an internal package to pycryptodome"; # added 2022-05-28
+>    pyialarmxr = pyialarmxr-homeassistant; # added 2022-06-07
+>    pyialarmxr-homeassistant = throw "The package was removed together with the component support in home-assistant 2022.7.0"; # added 2022-07-07
+> +  pyjson5 = throw "pyjson5 has been renamed to/replaced by json5"; # added 2022-08-28
+
+Thanks for the review. Fixed
