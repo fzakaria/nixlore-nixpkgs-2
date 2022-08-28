@@ -1,19 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-material-icons-gtk: init at unstable-2021-07-25
-Date: Sun, 28 Aug 2022 22:26:42 +0000
-Message-ID: <188402.c1229566977@nixpkgs.nixlore.dev>
-In-Reply-To: <188402@nixpkgs.nixlore.dev>
-References: <188402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: update misleading checkPhase
+Date: Sun, 28 Aug 2022 22:36:49 +0000
+Message-ID: <188522.c1229568664@nixpkgs.nixlore.dev>
+In-Reply-To: <188522@nixpkgs.nixlore.dev>
+References: <188522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188402#issuecomment-1229566977
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188522#issuecomment-1229568664
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+R packages, sadly, aren't built as part of trunk: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/release.nix#L211. R-updates is the only branch that's built by hydra.
 
-  1 package built:
-
-- gruvbox-material-icons-gtk
+I think we should take this opportunity to create a working checkPhase. We can wait say a month and do it at the same time as bumping the package set.
