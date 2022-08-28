@@ -1,46 +1,74 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qdrant: init at 0.9.1
-Date: Sun, 28 Aug 2022 11:51:00 +0000
-Message-ID: <188617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdrant: init at 0.9.1
+Date: Sun, 28 Aug 2022 11:51:01 +0000
+Message-ID: <188617.patch.47069e24370f@nixpkgs.nixlore.dev>
+In-Reply-To: <188617@nixpkgs.nixlore.dev>
+References: <188617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188617/commits/47069e24370fc9530f17320ae7b74601d033abbc
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Qdrant (read: quadrant ) is a vector similarity search engine. It provides a production-ready service with a convenient API to store, search, and manage points - vectors with an additional payload. Qdrant is tailored to extended filtering support. It makes it useful for all sorts of neural-network or semantic-based matching, faceted search, and other applications.
-
-Qdrant is written in Rust crab, which makes it fast and reliable even under high load.
-
-With Qdrant, embeddings or neural network encoders can be turned into full-fledged applications for matching, searching, recommending, and much more!
-
-https://github.com/qdrant/qdrant
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-- and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+try fixing building on darwin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188617
-base-commit: adf66cc31390f920854340679d7505ac577a5a8b
+ pkgs/servers/search/qdrant/default.nix | 34 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/search/qdrant/default.nix
+
+diff --git a/pkgs/servers/search/qdrant/default.nix b/pkgs/servers/search/qdrant/default.nix
+new file mode 100644
+index 000000000000..0dd836db900e
+--- /dev/null
++++ b/pkgs/servers/search/qdrant/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, protobuf
++, stdenv
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "qdrant";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "qdrant";
++    repo = "qdrant";
++    rev = "refs/tags/v${version}"; # just v${version} fails to unpack as there is a branch of the same name
++    sha256 = "sha256-rOIWiSpAqIUf2V9BMMTZqF/urz754pZV4yHav26dxqY=";
++  };
++
++  cargoSha256 = "sha256-ovHxtOYlzVsALw/4bhL9EcFXaKr6Bg/D0w6OPMCLZoQ=";
++
++  nativeBuildInputs = [ protobuf rustPlatform.bindgenHook ];
++
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-faligned-allocation";
++
++  meta = with lib; {
++    description = "Vector Search Engine for the next generation of AI applications";
++    longDescription = ''
++      Expects a config file at config/config.yaml with content similar to
++      https://github.com/qdrant/qdrant/blob/master/config/config.yaml
++    '';
++    homepage = "https://github.com/qdrant/qdrant";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5c39a8405e1..4a77d981bb42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10185,6 +10185,8 @@ with pkgs;
+ 
+   qarte = libsForQt5.callPackage ../applications/video/qarte { };
+ 
++  qdrant = callPackage ../servers/search/qdrant { };
++
+   qlcplus = libsForQt5.callPackage ../applications/misc/qlcplus { };
+ 
+   qnial = callPackage ../development/interpreters/qnial { };
