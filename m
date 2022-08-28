@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ipfs: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:31:44 +0000
-Message-ID: <188631.patch.dc13b70ad9cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] nzbget: pin to openssl_1_1
+Date: Sun, 28 Aug 2022 13:31:45 +0000
+Message-ID: <188631.patch.fffda8a63ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/dc13b70ad9cc5f5f55b2b93373bd4a649c806a8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/fffda8a63ff9ce66ecd89a577745901255bb9bfd
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d9583ea3018..635854ab4761 100644
+index 635854ab4761..12a40b658322 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7585,7 +7585,9 @@ with pkgs;
+@@ -9263,7 +9263,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   ipfetch = callPackage ../tools/networking/ipfetch { };
- 
--  ipfs = callPackage ../applications/networking/ipfs { };
-+  ipfs = callPackage ../applications/networking/ipfs {
+-  nzbget = callPackage ../tools/networking/nzbget { };
++  nzbget = callPackage ../tools/networking/nzbget {
 +    openssl = openssl_1_1;
 +  };
-   ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
  
-   ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix { };
+   nzbhydra2 = callPackage ../servers/nzbhydra2 {
+     # You need Java (at least 8, at most 15)
