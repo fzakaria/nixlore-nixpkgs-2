@@ -1,41 +1,83 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.daemonocle: 1.0.2 -> 1.2.3
-Date: Sun, 28 Aug 2022 09:42:03 +0000
-Message-ID: <188590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.daemonocle: 1.0.2 -> 1.2.3
+Date: Sun, 28 Aug 2022 09:42:04 +0000
+Message-ID: <188590.patch.636f3747ae07@nixpkgs.nixlore.dev>
+In-Reply-To: <188590@nixpkgs.nixlore.dev>
+References: <188590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188590/commits/636f3747ae07a0001a73aca73ca4c08dba60746a
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/jnrbsn/daemonocle/blob/v1.2.3/HISTORY.rst#v123-2021-04-22
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188590
-base-commit: b639b1c5e83b2a6902a5126222ea0dad672e7348
+ .../python-modules/daemonocle/default.nix     | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/daemonocle/default.nix b/pkgs/development/python-modules/daemonocle/default.nix
+index ac470b83f7b2..0bdc795159ca 100644
+--- a/pkgs/development/python-modules/daemonocle/default.nix
++++ b/pkgs/development/python-modules/daemonocle/default.nix
+@@ -4,27 +4,44 @@
+ , click
+ , psutil
+ , pytestCheckHook
++, lsof
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "daemonocle";
+-  version = "1.0.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jnrbsn";
+     repo = "daemonocle";
+     rev = "v${version}";
+-    hash = "sha256-kDCbosXTIffuCzHcReXhiW4YPbxDW3OPnTbMC/EGJrM=";
++    hash = "sha256-K+IqpEQ4yhfSguPPm2Ult3kGNO/9H56B+kD5ntaCZdk=";
+   };
+ 
+-  propagatedBuildInputs = [ click psutil ];
+-  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [
++    click
++    psutil
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    lsof
++  ];
+ 
+   # One third of the tests fail on the sandbox with
+   # "psutil.NoSuchProcess: no process found with pid 0".
+-  doCheck = false;
+-  disabledTests = [ "sudo" ];
+-  pythonImportsCheck = [ "daemonocle" ];
++  disabledTests = [
++    "sudo"
++    "test_chrootdir_without_permission"
++    "test_uid_and_gid_without_permission"
++    "test_multi_daemon"
++    "test_multi_daemon_action_worker_id"
++    "test_exec_worker"
++  ];
++
++  pythonImportsCheck = [
++    "daemonocle"
++  ];
+ 
+   meta = with lib; {
+     description = "A Python library for creating super fancy Unix daemons";
+@@ -36,7 +53,7 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/jnrbsn/daemonocle";
+     license = licenses.mit;
+-    maintainers = [ maintainers.AluisioASG ];
++    maintainers = with maintainers; [ AluisioASG ];
+     platforms = platforms.unix;
+   };
+ }
