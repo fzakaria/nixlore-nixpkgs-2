@@ -1,24 +1,15 @@
-From: "YHNdnzj" <YHNdnzj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: linx-server
-Date: Sun, 28 Aug 2022 17:37:05 +0000
-Message-ID: <188667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdrant: init at 0.9.1
+Date: Sun, 28 Aug 2022 17:38:57 +0000
+Message-ID: <188617.c1229515980@nixpkgs.nixlore.dev>
+In-Reply-To: <188617@nixpkgs.nixlore.dev>
+References: <188617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188667
-X-GitHub-Login: YHNdnzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188617#issuecomment-1229515980
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Self-hosted file/code/media sharing website.
-
-**Metadata**
-
-* homepage URL: https://put.icu
-* source URL: https://github.com/ZizzyDizzyMC/linx-server
-* license: GPLv3
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188667
+WFM - could you squash the commits please?
