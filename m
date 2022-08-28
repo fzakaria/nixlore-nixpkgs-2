@@ -1,105 +1,31 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Adam Joseph" <54836058+amjoseph-nixpkgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] fetchurl: drop vendored fetchurl.nix
-Date: Sun, 28 Aug 2022 09:29:53 +0000
-Message-ID: <188587.patch.30a099f3628b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] Update pkgs/development/tools/misc/binutils/default.nix
+Date: Sun, 28 Aug 2022 09:29:54 +0000
+Message-ID: <188587.patch.0049f3168ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <188587@nixpkgs.nixlore.dev>
 References: <188587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587/commits/30a099f3628b711b734ef9f18cab264061530b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587/commits/0049f3168ac6ece15eba8f5cf980f0bd92266fc5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit assumes that https://github.com/NixOS/nix/pull/7052 merges.  If it
-has not yet merged and you did not cherry-pick it into your copy of Nix, revert
-this commit before testing.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/build-support/fetchurl/boot.nix         |  7 ++--
- pkgs/build-support/fetchurl/nix-fetchurl.nix | 44 --------------------
- 2 files changed, 4 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/build-support/fetchurl/nix-fetchurl.nix
+ pkgs/development/tools/misc/binutils/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
-index c292a13cd540..a70dbe4204c4 100644
---- a/pkgs/build-support/fetchurl/boot.nix
-+++ b/pkgs/build-support/fetchurl/boot.nix
-@@ -9,6 +9,7 @@ let mirrors = import ./mirrors.nix; in
- , sha256 ? ""
- , hash ? ""
- , name ? baseNameOf (toString url)
-+, __impure ? false
- , postFetch ? null
- }@args:
- 
-@@ -17,8 +18,8 @@ assert hash != "" -> sha256 == "";
- assert sha256 != "" -> hash == "";
- 
- if postFetch==null
--then import ./nix-fetchurl.nix {
--  inherit system hash sha256 name;
-+then import <nix/fetchurl.nix> {
-+  inherit system hash sha256 name __impure;
- 
-   url =
-     # Handle mirror:// URIs. Since <nix/fetchurl.nix> currently
-@@ -32,7 +33,7 @@ else stdenv.mkDerivation {
-   srcs = [ ];
-   unpackPhase = ''
-     runHook preUnpack
--    cp '${fetchurl (args // { postFetch=null; hash=""; sha256=""; })}' $out
-+    cp '${fetchurl (args // { postFetch=null; hash=""; sha256=""; __impure=true; })}' $out
-     chmod +w $out
-     runHook postUnpack
-   '';
-diff --git a/pkgs/build-support/fetchurl/nix-fetchurl.nix b/pkgs/build-support/fetchurl/nix-fetchurl.nix
-deleted file mode 100644
-index 5d64c277326c..000000000000
---- a/pkgs/build-support/fetchurl/nix-fetchurl.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--# this file was copied from https://github.com/NixOS/nix and modified to
--# add support for marking fetches as __impure derivations.
--
--{ system ? "" # obsolete
--, url
--, hash ? "" # an SRI hash
--
--# Legacy hash specification
--, md5 ? "", sha1 ? "", sha256 ? "", sha512 ? ""
--, outputHash ?
--    if hash != "" then hash else if sha512 != "" then sha512 else if sha1 != "" then sha1 else if md5 != "" then md5 else sha256
--, outputHashAlgo ?
--    if hash != "" then "" else if sha512 != "" then "sha512" else if sha1 != "" then "sha1" else if md5 != "" then "md5" else "sha256"
--
--, executable ? false
--, unpack ? false
--, name ? baseNameOf (toString url)
--}:
--
--derivation ({
--  builder = "builtin:fetchurl";
--
--  # New-style output content requirements.
--  outputHashMode = if unpack || executable then "recursive" else "flat";
--  __impure = outputHash=="";
--
--  inherit name url executable unpack;
--
--  system = "builtin";
--
--  # No need to double the amount of network traffic
--  preferLocalBuild = true;
--
--  impureEnvVars = [
--    # We borrow these environment variables from the caller to allow
--    # easy proxy configuration.  This is impure, but a fixed-output
--    # derivation like fetchurl is allowed to do so since its result is
--    # by definition pure.
--    "http_proxy" "https_proxy" "ftp_proxy" "all_proxy" "no_proxy"
--  ];
--
--  # To make "nix-prefetch-url" work.
--  urls = [ url ];
--} // (if outputHash=="" then { } else { inherit outputHashAlgo outputHash; }))
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index e0941470d29d..bc9d617f816b 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -85,7 +85,6 @@ stdenv.mkDerivation {
+       url = "https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=bef9ef8ca0f941d743c77cc55b5fe7985990b2a7";
+       revert = true;
+       excludes = [ "ChangeLog" ];
+-      #hash = "sha256-VQyyPmY1P9NT7PYwu0vqocWmQGSyt45tADe6ecTc8fk=";
+       hash = "sha256-FcTkFK9FfbgDR6iS+H6w7KRpPo/mFJ+0u7v5EvIlecQ=";
+     })
+     #./0001-Revert-libtool.m4-fix-nm-BSD-flag-detection.patch
