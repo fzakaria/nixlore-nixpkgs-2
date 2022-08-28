@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Update grammars
+Subject: Re: [PATCH 0/1] fido2luks: mark broken
 Date: Sun, 28 Aug 2022 23:31:35 +0000
-Message-ID: <188649.merged.1661729495@nixpkgs.nixlore.dev>
-In-Reply-To: <188649@nixpkgs.nixlore.dev>
-References: <188649@nixpkgs.nixlore.dev>
+Message-ID: <188716.c1229580111@nixpkgs.nixlore.dev>
+In-Reply-To: <188716@nixpkgs.nixlore.dev>
+References: <188716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188649
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188716#issuecomment-1229580111
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169fb54e9929676218f071dd461c946de595b316.
+https://github.com/NixOS/nixpkgs/issues/188524
