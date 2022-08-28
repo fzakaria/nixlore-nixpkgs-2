@@ -1,55 +1,40 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] openssl: versionAtLeast 1.1.0 -> 1.1.1
-Date: Sun, 28 Aug 2022 13:30:36 +0000
-Message-ID: <188631.patch.075b85282026@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] oven-media-engine: openssl_3_0 -> openssl
+Date: Sun, 28 Aug 2022 13:30:37 +0000
+Message-ID: <188631.patch.ac6e552a3049@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/075b85282026478801afaa7680f99d8a047c7fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/ac6e552a3049218b13362b4fed3b1fe4042dc0b8
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we don't have/support 1.1.0 anymore, so 1.1.1 is the new minimum
 ---
- pkgs/development/libraries/openssl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/misc/oven-media-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 60f3a0eb45ee..471666129fc1 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -30,7 +30,7 @@ let
+diff --git a/pkgs/servers/misc/oven-media-engine/default.nix b/pkgs/servers/misc/oven-media-engine/default.nix
+index 02e904fa98e6..76357bb4d8ab 100644
+--- a/pkgs/servers/misc/oven-media-engine/default.nix
++++ b/pkgs/servers/misc/oven-media-engine/default.nix
+@@ -5,7 +5,7 @@
+ , bc
+ , pkg-config
+ , perl
+-, openssl_3
++, openssl
+ , zlib
+ , ffmpeg
+ , libvpx
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-     postPatch = ''
-       patchShebangs Configure
--    '' + lib.optionalString (lib.versionOlder version "1.1.0") ''
-+    '' + lib.optionalString (lib.versionOlder version "1.1.1") ''
-       patchShebangs test/*
-       for a in test/t* ; do
-         substituteInPlace "$a" \
-@@ -40,7 +40,7 @@ let
-     # config is a configure script which is not installed.
-     + lib.optionalString (lib.versionAtLeast version "1.1.1") ''
-       substituteInPlace config --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
--    '' + lib.optionalString (lib.versionAtLeast version "1.1.0" && stdenv.hostPlatform.isMusl) ''
-+    '' + lib.optionalString (lib.versionAtLeast version "1.1.1" && stdenv.hostPlatform.isMusl) ''
-       substituteInPlace crypto/async/arch/async_posix.h \
-         --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
-                   '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
-@@ -130,11 +130,11 @@ let
-     ] ++ lib.optional enableSSL2 "enable-ssl2"
-       ++ lib.optional enableSSL3 "enable-ssl3"
-       ++ lib.optional (lib.versionAtLeast version "3.0.0") "enable-ktls"
--      ++ lib.optional (lib.versionAtLeast version "1.1.0" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
-+      ++ lib.optional (lib.versionAtLeast version "1.1.1" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
-       # OpenSSL needs a specific `no-shared` configure flag.
-       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
-       # for a comprehensive list of configuration options.
--      ++ lib.optional (lib.versionAtLeast version "1.1.0" && static) "no-shared"
-+      ++ lib.optional (lib.versionAtLeast version "1.1.1" && static) "no-shared"
-       ++ lib.optional (lib.versionAtLeast version "3.0.0" && static) "no-module"
-       # This introduces a reference to the CTLOG_FILE which is undesired when
-       # trying to build binaries statically.
+   nativeBuildInputs = [ bc pkg-config perl ];
+-  buildInputs = [ openssl_3 srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid ];
++  buildInputs = [ openssl srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid ];
+ 
+   preBuild = ''
+     patchShebangs core/colorg++
