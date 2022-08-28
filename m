@@ -1,53 +1,41 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: /run/current-system/sw/bin/vim does not have a shebang
-Date: Sun, 28 Aug 2022 11:42:19 +0000
-Message-ID: <188615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile: add extensions search path to setup hook
+Date: Sun, 28 Aug 2022 11:42:33 +0000
+Message-ID: <188616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188615
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188616
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-The script behind `which vim` does not have a shebang.
+Adds `GUILE_EXTENSIONS_PATH` as one of the search paths on the setup hook. Though, this is only available on Guile 3.0.6 and above.
 
-This causes to break (for example):
+###### Things done
 
-```rust
-// rust:
-let out = std::process::Command::new("vim").output();
-println!("out = {:?}", out);
-```
-
-to fail because "Exec format error".
-
-I would say this is not a Rust issue. NixOS makes `which vim` to be a bash/sh script, so it should have a shebang!
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `head -n 1 $(which vim)`
-2. check if it has a shebang
-3. if not, try above rust snippet
-
-### Expected behavior
-
-`head -n 1 $(which vim)` returns a valid shebang
-
-### Screenshots
-
-![photo_2022-08-28_13-41-12](https://user-images.githubusercontent.com/427866/187072386-132ea3dd-c20b-4e7a-b76e-d9614f9f374e.jpg)
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.git.52527082ea2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/var/src/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/188615
+GitHub: https://github.com/NixOS/nixpkgs/pull/188616
+base-commit: 93e281b651a947aef4ddd3f1b2f78932273bf205
