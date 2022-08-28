@@ -1,39 +1,38 @@
-From: "Rasmus Rendal" <rasmus@rend.al>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] mingw-w64: 9.0.0 -> 10.0.0
-Date: Sun, 28 Aug 2022 13:30:14 +0000
-Message-ID: <188631.patch.6932bbea6301@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] waf: 2.0.23 -> 2.0.24
+Date: Sun, 28 Aug 2022 13:30:15 +0000
+Message-ID: <188631.patch.b51e4f631e69@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/6932bbea63011e044a52990edceb67a39237dfff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/b51e4f631e694b0ada2c227fa1d833e4194b33e5
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 4 ++--
+ pkgs/development/tools/build-managers/waf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index 38293e65f70f..73d66945e1fb 100644
---- a/pkgs/os-specific/windows/mingw-w64/default.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, windows, fetchurl }:
+diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+index c0707a1cd935..8fcb5f2dbac1 100644
+--- a/pkgs/development/tools/build-managers/waf/default.nix
++++ b/pkgs/development/tools/build-managers/waf/default.nix
+@@ -8,13 +8,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "waf";
+-  version = "2.0.23";
++  version = "2.0.24";
  
- let
--  version = "9.0.0";
-+  version = "10.0.0";
- in stdenv.mkDerivation {
-   pname = "mingw-w64";
-   inherit version;
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
--    sha256 = "10a15bi4lyfi0k0haj0klqambicwma6yi7vssgbz8prg815vja8r";
-+    hash = "sha256-umtDCu1yxjo3aFMfaj/8Kw/eLFejslFFDc9ImolPCJQ=";
+   src = fetchFromGitLab {
+     owner = "ita1024";
+     repo = "waf";
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-AASjkXb3eCVjbuT0GOwhagoNHxG7/XP1Mj0i1U4j13Q=";
++    sha256 = "sha256-nunPDYAy0yfDJpsc+E8SyyFLny19wwrVzxeUOhh7nc4=";
    };
  
-   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [ python3 ensureNewerSourcesForZipFilesHook ];
