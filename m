@@ -1,15 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdrant: init at 0.9.1
-Date: Sun, 28 Aug 2022 17:52:44 +0000
-Message-ID: <188617.c1229518753@nixpkgs.nixlore.dev>
-In-Reply-To: <188617@nixpkgs.nixlore.dev>
-References: <188617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cloudscraper: 1.2.60 -> 1.2.63
+Date: Sun, 28 Aug 2022 17:52:54 +0000
+Message-ID: <188622.r1087893593@nixpkgs.nixlore.dev>
+In-Reply-To: <188622@nixpkgs.nixlore.dev>
+References: <188622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188617#issuecomment-1229518753
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188622#pullrequestreview-1087893593
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle :)
+Approved.
+
+Reviewed-by: kini <kini@users.noreply.github.com>
