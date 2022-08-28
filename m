@@ -1,38 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nginx: remove openssl_3 override
-Date: Sun, 28 Aug 2022 13:31:24 +0000
-Message-ID: <188631.patch.04e9a388b208@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] tengine: pin to openssl_1_1
+Date: Sun, 28 Aug 2022 13:31:25 +0000
+Message-ID: <188631.patch.3908614fe906@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/04e9a388b208832a32acac6749e69a473a1c1fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/3908614fe9061c51800c6451f620819ee687d1ee
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2d4d2d56bbd..73ea3c84abce 100644
+index 73ea3c84abce..cb6d6e1f63f8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22816,7 +22816,6 @@ with pkgs;
+@@ -33372,6 +33372,7 @@ with pkgs;
+   teeworlds = callPackage ../games/teeworlds { };
  
-   nginxStable = callPackage ../servers/http/nginx/stable.nix {
-     zlib = zlib-ng.override { withZlibCompat = true; };
--    openssl = openssl_3;
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
-     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
-@@ -22825,7 +22824,6 @@ with pkgs;
+   tengine = callPackage ../servers/http/tengine {
++    openssl = openssl_1_1;
+     modules = with nginxModules; [ rtmp dav moreheaders modsecurity-nginx ];
+   };
  
-   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
-     zlib = zlib-ng.override { withZlibCompat = true; };
--    openssl = openssl_3;
-     withKTLS = true;
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
