@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-resolver on darwin: patch library loading, run more tests
-Date: Sun, 28 Aug 2022 13:19:30 +0000
-Message-ID: <188194.merged.1661692770@nixpkgs.nixlore.dev>
-In-Reply-To: <188194@nixpkgs.nixlore.dev>
-References: <188194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 105.3.0 -> 105.21.0
+Date: Sun, 28 Aug 2022 13:34:20 +0000
+Message-ID: <188294.c1229458250@nixpkgs.nixlore.dev>
+In-Reply-To: <188294@nixpkgs.nixlore.dev>
+References: <188294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188194
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188294#issuecomment-1229458250
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f6004d021897afe16b6bc9115dd9193d09f9303.
+Result of `nixpkgs-review pr 188294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.svelte.svelte-vscode
