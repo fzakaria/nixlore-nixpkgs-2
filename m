@@ -1,22 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jellyfin-apiclient-python: 1.8.1 -> 1.9.1
-Date: Sun, 28 Aug 2022 09:22:01 +0000
-Message-ID: <188485.c1229414987@nixpkgs.nixlore.dev>
-In-Reply-To: <188485@nixpkgs.nixlore.dev>
-References: <188485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 105.3.0 -> 105.21.0
+Date: Sun, 28 Aug 2022 09:37:14 +0000
+Message-ID: <188294.rc956698518@nixpkgs.nixlore.dev>
+In-Reply-To: <188294.patch.bd56129fbaea@nixpkgs.nixlore.dev>
+References: <188294@nixpkgs.nixlore.dev> <188294.patch.bd56129fbaea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188485#issuecomment-1229414987
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188294#discussion_r956698518
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2285,11 +2285,16 @@ let
+> [...]
+>          };
+>          meta = {
+> +          changelog = "https://github.com/sveltejs/language-tools/releases";
+> +          description = "Svelte language support for VS Code";
+> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode";
+> +          homepage = "https://github.com/sveltejs/language-tools#readme";
+>            license = lib.licenses.mit;
+> +          maintainers = with maintainers; [ fabianhauser ];
 
-  4 packages built:
-
-- home-assistant-component-tests.jellyfin
-- jellyfin-mpv-shim
-- python310Packages.jellyfin-apiclient-python
-- python39Packages.jellyfin-apiclient-python
+```suggestion
+          maintainers = with lib.maintainers; [ fabianhauser ];
+```
