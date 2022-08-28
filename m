@@ -1,40 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.emoji-selector: 20 -> 22
-Date: Sun, 28 Aug 2022 13:07:15 +0000
-Message-ID: <188628.patch.b7ee5671c255@nixpkgs.nixlore.dev>
-In-Reply-To: <188628@nixpkgs.nixlore.dev>
-References: <188628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] find-tarballs.nix: Include patches
+Date: Sun, 28 Aug 2022 13:08:48 +0000
+Message-ID: <188626.c1229454008@nixpkgs.nixlore.dev>
+In-Reply-To: <188626@nixpkgs.nixlore.dev>
+References: <188626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188628/commits/b7ee5671c255ce32696cfac3c032d9f2be024d79
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188626#issuecomment-1229454008
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/maoschanz/emoji-selector-for-gnome/releases/tag/21
-- https://github.com/maoschanz/emoji-selector-for-gnome/releases/tag/22
----
- pkgs/desktops/gnome/extensions/emoji-selector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/extensions/emoji-selector/default.nix b/pkgs/desktops/gnome/extensions/emoji-selector/default.nix
-index 9b24c1241e13..bb8931510876 100644
---- a/pkgs/desktops/gnome/extensions/emoji-selector/default.nix
-+++ b/pkgs/desktops/gnome/extensions/emoji-selector/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-emoji-selector";
--  version = "20";
-+  version = "22";
- 
-   src = fetchFromGitHub {
-     owner = "maoschanz";
-     repo = "emoji-selector-for-gnome";
-     rev = version;
--    sha256 = "sha256-I5aEHDC5GaGkAoH+1l4eyhBmJ+lmyZZoDw2Fq2SSlmo=";
-+    sha256 = "sha256-sD/xlNrs2ntI7KaPMopT5CnFyuXd9ZKuKPNQYgiho0U=";
-   };
- 
-   passthru = {
+I wrote the tool https://tildegit.org/solene/nixpkgs-mirror-tarballs to easily download all sources required to build a list of packages.
