@@ -1,38 +1,37 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Solene Rapenne" <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] find-tarballs.nix: Include patches
-Date: Sun, 28 Aug 2022 13:01:54 +0000
-Message-ID: <188626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] find-tarballs.nix: add a new attribute and include patches files
+Date: Sun, 28 Aug 2022 13:01:55 +0000
+Message-ID: <188626.patch.e9b835d9752c@nixpkgs.nixlore.dev>
+In-Reply-To: <188626@nixpkgs.nixlore.dev>
+References: <188626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188626/commits/e9b835d9752c801642721d1cc9918d66dcc1f0f0
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'd like to be able to download all sources files required to build a package while being offline, but also check upstream is reachable.
-
-We can currently have `find-tarballs.nix` to obtain a list of urls / hash / name for all distfiles of a given packages, but it's skipping patches files defined with `fetchpatch`. This is so because they have a "postFetch" attribute containing a script that must be run on the downloaded file to sanitize it, the file hash corresponds to the sanitized output.
-
-I'm proposing to include the patches files to the list and to add an attribute `isPatch` to the result which can be used to differentiate between patches and non-patches. The other commit in the PR include changes to find-tarballs.nix consumer copy-tarballs.nix by adding the code to skip patches files because this would require some work to support them.
-
-This fixes https://github.com/NixOS/nixpkgs/issues/186831
-
-With this change, it's now possible to download all sources for a package by iterating over the json output of find-tarballs, and using nix-instantiate to either call fetchurl or fetchpatch.
-
-Here is a sample of Perl code I'm using
-```perl
-    if ($val->{isPatch}) {
-        $return = `nix-instantiate '<nixpkgs>' -A fetchpatch --argstr url "$val->{url}" --argstr name "$val->{name}" --argstr sha256 "$val->{hash}"`;
-        print $return;
-    } else {
-        $return = `nix-instantiate '<nixpkgs>' -A fetchurl --argstr url "$val->{url}" --argstr sha256 "$val->{hash}"`;
-        print $return;
-    }
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188626
-base-commit: 0b36375f7f6744b59057f170ef1cb27f535aeb2c
+ maintainers/scripts/find-tarballs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/scripts/find-tarballs.nix b/maintainers/scripts/find-tarballs.nix
+index 990185bbb3bc..32fb5ea0111c 100644
+--- a/maintainers/scripts/find-tarballs.nix
++++ b/maintainers/scripts/find-tarballs.nix
+@@ -14,12 +14,12 @@ let
+     operator = const [ ];
+   });
+ 
+-  urls = map (drv: { url = head (drv.urls or [ drv.url ]); hash = drv.outputHash; type = drv.outputHashAlgo; name = drv.name; }) fetchurlDependencies;
++  urls = map (drv: { url = head (drv.urls or [ drv.url ]); hash = drv.outputHash; isPatch = (drv?postFetch); type = drv.outputHashAlgo; name = drv.name; }) fetchurlDependencies;
+ 
+   fetchurlDependencies =
+     filter
+       (drv: drv.outputHash or "" != "" && drv.outputHashMode or "flat" == "flat"
+-          && drv.postFetch or "" == "" && (drv ? url || drv ? urls))
++          && (drv ? url || drv ? urls))
+       dependencies;
+ 
+   dependencies = map (x: x.value) (genericClosure {
