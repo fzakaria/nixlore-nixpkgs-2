@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: enable 32bit support
-Date: Sun, 28 Aug 2022 20:35:39 +0000
-Message-ID: <188699.rc956778582@nixpkgs.nixlore.dev>
-In-Reply-To: <188699.patch.f2cf772f0a5b@nixpkgs.nixlore.dev>
-References: <188699@nixpkgs.nixlore.dev> <188699.patch.f2cf772f0a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] imagemagick: 7.1.0-46 -> 7.1.0-47
+Date: Sun, 28 Aug 2022 20:39:19 +0000
+Message-ID: <188683.merged.1661719159@nixpkgs.nixlore.dev>
+In-Reply-To: <188683@nixpkgs.nixlore.dev>
+References: <188683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188699#discussion_r956778582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188683
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-> @@ -22,8 +23,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +    wayland
-> +  ]
-> +  ++ lib.optionals (!stdenv.isi686) [
-> +    obs-studio
-> +  ];
-> +
-> +  # Support 32bit Vulkan applications by linking in the 32bit Vulkan layer
-> +  postInstall = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-
-We can't get this file without building the package for 32bit including all dependencies? Would cp'ing this file reduce the dependency tree? If we compare to ``"x86_64-linux"`` we should restrict platforms to ``"x86_64-linux" "i686-linux``
+Merged into release-22.05 as 6f3cca98782e1ef73b0c2f9fa6f696c59792f70a.
