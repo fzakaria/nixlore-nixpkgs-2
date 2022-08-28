@@ -1,17 +1,19 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dasel: 1.26.0 -> 1.26.1
-Date: Sun, 28 Aug 2022 12:23:48 +0000
-Message-ID: <188588.r1087854429@nixpkgs.nixlore.dev>
+Date: Sun, 28 Aug 2022 12:23:56 +0000
+Message-ID: <188588.c1229446223@nixpkgs.nixlore.dev>
 In-Reply-To: <188588@nixpkgs.nixlore.dev>
 References: <188588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188588#pullrequestreview-1087854429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188588#issuecomment-1229446223
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 188588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+  1 package built:
+
+- dasel
