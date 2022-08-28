@@ -1,33 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] libsForQt.qca-qt5_2_3_2: pin to openssl_1_1
-Date: Sun, 28 Aug 2022 13:30:48 +0000
-Message-ID: <188631.patch.08ed8cfc65d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] mysql57: pin to openssl_1_1
+Date: Sun, 28 Aug 2022 13:30:49 +0000
+Message-ID: <188631.patch.3c33219182cc@nixpkgs.nixlore.dev>
 In-Reply-To: <188631@nixpkgs.nixlore.dev>
 References: <188631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/08ed8cfc65d70bf19fc2aa46526ed31d013fe978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188631/commits/3c33219182cc4666754a2022a60f1aae5a7f2b5e
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/qt5-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index c4bd055f5738..02735c5b0f46 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -175,7 +175,9 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
-   qca-qt5 = callPackage ../development/libraries/qca-qt5 { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c30ed673d2d..8c96e59a7a96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23015,6 +23015,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     boost = boost159;
+     protobuf = protobuf3_7;
++    openssl = openssl_1_1;
+   };
  
-   # Until macOS SDK allows for Qt 5.15, darwin is limited to 2.3.2
--  qca-qt5_2_3_2 = callPackage ../development/libraries/qca-qt5/2.3.2.nix { };
-+  qca-qt5_2_3_2 = callPackage ../development/libraries/qca-qt5/2.3.2.nix {
-+    openssl = pkgs.openssl_1_1;
-+  };
- 
-   qcoro = callPackage ../development/libraries/qcoro { };
- 
+   mysql80 = callPackage ../servers/sql/mysql/8.0.x.nix {
