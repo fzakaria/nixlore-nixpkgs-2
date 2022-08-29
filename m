@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clightning: 0.11.2 -> 0.12.0
-Date: Mon, 29 Aug 2022 08:47:09 +0000
-Message-ID: <188701.c1229967162@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 08:47:25 +0000
+Message-ID: <188701.c1229967407@nixpkgs.nixlore.dev>
 In-Reply-To: <188701@nixpkgs.nixlore.dev>
 References: <188701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188701#issuecomment-1229967162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188701#issuecomment-1229967407
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erikarvstedt seems that the build failed because of the network error in the CI
+@GrahamcOfBorg build clightning
