@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flufl_lock: 7.0 -> 7.1
-Date: Mon, 29 Aug 2022 14:25:52 +0000
-Message-ID: <188763.merged.1661783152@nixpkgs.nixlore.dev>
-In-Reply-To: <188763@nixpkgs.nixlore.dev>
-References: <188763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actionlint: 1.6.16 -> 1.6.17
+Date: Mon, 29 Aug 2022 14:30:52 +0000
+Message-ID: <188779.c1230393449@nixpkgs.nixlore.dev>
+In-Reply-To: <188779@nixpkgs.nixlore.dev>
+References: <188779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188763
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188779#issuecomment-1230393449
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 504e7dd0a8e41e632ef9c67796fad138cc099804.
+Result of `nixpkgs-review pr 188779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- actionlint
