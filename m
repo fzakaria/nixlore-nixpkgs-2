@@ -1,15 +1,16 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 8.11.0 -> 8.11.2
-Date: Mon, 29 Aug 2022 05:32:21 +0000
-Message-ID: <188422.merged.1661751141@nixpkgs.nixlore.dev>
-In-Reply-To: <188422@nixpkgs.nixlore.dev>
-References: <188422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: update mime types
+Date: Mon, 29 Aug 2022 06:21:27 +0000
+Message-ID: <188537.c1229829100@nixpkgs.nixlore.dev>
+In-Reply-To: <188537@nixpkgs.nixlore.dev>
+References: <188537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188422
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188537#issuecomment-1229829100
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9c77dcd74a6e7c47f0a90f889bb6b65c88b04f.
+This update is needed to enable gzip/brotli compression working for these file types - https://github.com/NixOS/nixpkgs/pull/188002
+Values for `brotli_types/gzip_types` are from here - https://github.com/h5bp/server-configs-nginx/blob/main/h5bp/web_performance/compression.conf
