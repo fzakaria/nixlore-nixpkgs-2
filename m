@@ -1,28 +1,15 @@
-From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-signald: fix output path
-Date: Mon, 29 Aug 2022 08:55:21 +0000
-Message-ID: <188387.rc957059163@nixpkgs.nixlore.dev>
-In-Reply-To: <188387.rc956153787@nixpkgs.nixlore.dev>
-References: <188387@nixpkgs.nixlore.dev> <188387.rc956153787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2022-08-11T00-30-48Z -> 2022-08-23T05-45-20Z
+Date: Mon, 29 Aug 2022 09:20:13 +0000
+Message-ID: <188073.merged.1661764813@nixpkgs.nixlore.dev>
+In-Reply-To: <188073@nixpkgs.nixlore.dev>
+References: <188073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188387#discussion_r957059163
-X-GitHub-Login: DanielSiepmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188073
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix
-> @@ -19,9 +19,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
-> -  PKG_CONFIG_PURPLE_DATADIR = "${placeholder "out"}/share";
-> -
-> -  installFlags = [ "DESTDIR=$(out)" ];
-> +  PKG_CONFIG_PIDGIN_DATADIR = "${placeholder "out"}/share";
-
-Not configuring `PIDGIN_DATADIR` will result in:
-```
-install: cannot create regular file '/nix/store/maf4a5lyaijfxbzix7icha98019wbmkl-pidgin-2.14.10/share/pixmaps/pidgin/protocols/16/signal.png': Permission denied
-```
+Merged into master as 462f09458287934d7f9bb385310ba75236664914.
