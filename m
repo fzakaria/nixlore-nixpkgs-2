@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.airthings-ble: 0.3.0 -> 0.5.0
-Date: Mon, 29 Aug 2022 06:57:47 +0000
-Message-ID: <188775.c1229857873@nixpkgs.nixlore.dev>
-In-Reply-To: <188775@nixpkgs.nixlore.dev>
-References: <188775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.11.{1.8356,3.3882} -> 5.11.{9.10046,10.4400}
+Date: Mon, 29 Aug 2022 07:00:03 +0000
+Message-ID: <188774.rc956958871@nixpkgs.nixlore.dev>
+In-Reply-To: <188774.patch.7aabe71f78e3@nixpkgs.nixlore.dev>
+References: <188774@nixpkgs.nixlore.dev> <188774.patch.7aabe71f78e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188775#issuecomment-1229857873
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188774#discussion_r956958871
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+> @@ -44,23 +44,23 @@ let
+> [...]
+> -  version = {
+> -    aarch64-darwin =import ./arm64-darwin-version.nix;
+> +  versions = {
+> +    aarch64-darwin = import ./arm64-darwin-version.nix;
+>      x86_64-darwin = import ./x86_64-darwin-version.nix;
+>      x86_64-linux = import ./x86_64-linux-version.nix;
+> -   }.${system} or throwSystem;
+> +  };
 
-  2 packages built:
-
-- python310Packages.airthings-ble
-- python39Packages.airthings-ble
+Why did you change this?
