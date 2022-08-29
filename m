@@ -1,27 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 24 Aug 2022 06:39:32 +0000
-Message-ID: <158486.rc953404946@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc901014713@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc901014713@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 01:54:19 +0000
+Message-ID: <158486.r946467320@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r953404946
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#pullrequestreview-946467320
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +      repo = "singularity";
-> +      rev = "v${version}";
-> +      sha256 = "7NFAJpSxtWRGNU6dhxr5bnLTZbXhpTxt0NBvteG2pbQ=";
-> +    };
-> +
-> +    # Update by running
-> +    # nix-prefetch -E "{ sha256 }: ((import ./. { }).singularity-legacy.override { vendorSha256 = sha256; }).go-modules"
-> +    # at the root directory of the Nixpkgs repository
+Approved.
 
-It doesn't seem to work here.
+Apptainer 1.0.3 is released now, we can bump to that, but otherwise LGTM.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
