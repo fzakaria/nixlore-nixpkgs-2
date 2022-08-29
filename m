@@ -1,27 +1,27 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Mon, 29 Aug 2022 17:46:27 +0000
-Message-ID: <188354.rc957635219@nixpkgs.nixlore.dev>
-In-Reply-To: <188354.rc956008423@nixpkgs.nixlore.dev>
-References: <188354@nixpkgs.nixlore.dev> <188354.rc956008423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.screeninfo: fix on X11
+Date: Mon, 29 Aug 2022 17:51:25 +0000
+Message-ID: <188197.rc957639314@nixpkgs.nixlore.dev>
+In-Reply-To: <188197.rc956765747@nixpkgs.nixlore.dev>
+References: <188197@nixpkgs.nixlore.dev> <188197.rc956765747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r957635219
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188197#discussion_r957639314
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -54,4 +54,44 @@
+> diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+> @@ -31,6 +31,15 @@ buildPythonApplication rec {
 > [...]
-> +  # Returns:
-> +  #  [
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/routed.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/rwhod.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/talkd.h"
-> +  #   "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh-glibc-2.35-163-dev/include/protocols/timed.h"
-> +  # ]
-> +  findSuffix = suffix: dir: (builtins.filter
+>  
+> +  postPatch = ''
+> +    substituteInPlace screeninfo/enumerators/xinerama.py \
+> +      --replace 'load_library("X11")' 'ctypes.cdll.LoadLibrary("${libX11}/lib/libX11.so")' \
+> +      --replace 'load_library("Xinerama")' 'ctypes.cdll.LoadLibrary("${libXinerama}/lib/libXinerama.so")'
+> +    substituteInPlace screeninfo/enumerators/xrandr.py \
+> +      --replace 'load_library("X11")' 'ctypes.cdll.LoadLibrary("${libX11}/lib/libX11.so")' \
+> +      --replace 'load_library("Xrandr")' 'ctypes.cdll.LoadLibrary("${libXrandr}/lib/libXrandr.so")'
 
-fwiw you can go also go `find -name "*.h"`.
+right, yes
