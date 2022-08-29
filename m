@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 18.0.0 -> 19.0.1
-Date: Mon, 29 Aug 2022 21:23:05 +0000
-Message-ID: <188862.patch.471ebeef4e60@nixpkgs.nixlore.dev>
-In-Reply-To: <188862@nixpkgs.nixlore.dev>
-References: <188862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: specify that `longDescription` should be Markdown
+Date: Mon, 29 Aug 2022 21:30:14 +0000
+Message-ID: <188805.rc957811927@nixpkgs.nixlore.dev>
+In-Reply-To: <188805.rc957759310@nixpkgs.nixlore.dev>
+References: <188805@nixpkgs.nixlore.dev> <188805.rc957759310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188862/commits/471ebeef4e604be21cf30d8d29e5eaa0a3092196
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188805#discussion_r957811927
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -80,7 +80,7 @@ Right: `"A library for decoding PNG images"`
+>  
+>  ### `longDescription` {#var-meta-longDescription}
+>  
+> -An arbitrarily long description of the package.
+> +An arbitrarily long description of the package in [CommonMark](https://commonmark.org) Markdown.
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index ded809c163e5..b9ad426a2fa3 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "18.0.0";
-+  version = "19.0.1";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    sha256 = "0fxf9m50hpjplj077z2zjp0qibixz5y4lbc8159cnxbd4gzpkaaf";
-+    sha256 = "sha256-3hqnFH0zWvgOgpQHV4eMqTGzUWEoRwxvOcOUL2s8YQk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper jre ];
+@jtojnar in that case, add "the".
+
+```suggestion
+An arbitrarily long description of the package in the [CommonMark](https://commonmark.org) Markdown dialect.
+```
