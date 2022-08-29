@@ -1,41 +1,159 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] baserow: unbreak the backend
-Date: Mon, 29 Aug 2022 22:09:21 +0000
-Message-ID: <188872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] baserow: unbreak the backend
+Date: Mon, 29 Aug 2022 22:09:22 +0000
+Message-ID: <188872.patch.4935d7e9fb9f@nixpkgs.nixlore.dev>
+In-Reply-To: <188872@nixpkgs.nixlore.dev>
+References: <188872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188872/commits/4935d7e9fb9f2e506405ae84a9bfdc1e045af516
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Using @fabaff suggestions and @mweinelt patch, this unbreak the backend of Baserow.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188872
-base-commit: ad464c35b5d02727ab7919d7c8eb2798e63abb48
+ pkgs/servers/baserow/default.nix | 78 +++++++++-----------------------
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 23 insertions(+), 57 deletions(-)
+
+diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
+index bb0919698370..cdb1329ce2e4 100644
+--- a/pkgs/servers/baserow/default.nix
++++ b/pkgs/servers/baserow/default.nix
+@@ -1,66 +1,21 @@
+ { lib
+-, buildPythonPackage
+ , fetchFromGitLab
+-, regex
+-, service-identity
+-, itsdangerous
+-, requests
+-, redis
+-, channels
+-, channels-redis
+-, psycopg2
+-, gunicorn
+-, django-cors-headers
+-, django-celery-email
+-, advocate
+-, django-storages
+-, pillow
+-, faker
+-, uvicorn
+-, twisted
+-, django
+-, drf-jwt
+-, cryptography
+-, tqdm
+-, celery-redbeat
+-, drf-spectacular
+-, websockets
+-, asgiref
+-, antlr4-python3-runtime
+-, psutil
+-, dj-database-url
+-, django-health-check
+-, celery
+-, unicodecsv
+-, django-celery-beat
+-, django-redis
+-, zipp
+-, boto3
+-, cached-property
+-, importlib-resources
+-, zope_interface
+-, freezegun
+-, pyinstrument
+-, responses
+-, pytestCheckHook
+-, setuptools
+-, pytest-django
+-, python
+-, httpretty
+-, pytest-unordered
+-, openapi-spec-validator }:
++, makeWrapper
++, python3
++}:
+ 
+ let
+ 
+-  baserow_premium = with python.pkgs; ( buildPythonPackage rec {
++  baserow_premium = with python3.pkgs; ( buildPythonPackage rec {
+     pname = "baserow_premium";
+     version = "1.10.2";
++    foramt = "setuptools";
+ 
+     src = fetchFromGitLab {
+       owner = "bramw";
+       repo = pname;
+-      rev = version;
+-      sha256 = "sha256-4BrhTwAxHboXz8sMZL0V68skgNw2D2/YJuiWVNe0p4w=";
++      rev = "refs/tags/${version}";
++      hash = "sha256-4BrhTwAxHboXz8sMZL0V68skgNw2D2/YJuiWVNe0p4w=";
+     };
+ 
+     sourceRoot = "source/premium/backend";
+@@ -70,15 +25,16 @@ let
+ 
+ in
+ 
+-buildPythonPackage rec {
++with python3.pkgs; buildPythonPackage rec {
+   pname = "baserow";
+   version = "1.10.2";
++  format = "setuptools";
+ 
+   src = fetchFromGitLab {
+     owner = "bramw";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-4BrhTwAxHboXz8sMZL0V68skgNw2D2/YJuiWVNe0p4w=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4BrhTwAxHboXz8sMZL0V68skgNw2D2/YJuiWVNe0p4w=";
+   };
+ 
+   sourceRoot = "source/backend";
+@@ -87,8 +43,11 @@ buildPythonPackage rec {
+     # remove dependency constraints
+     sed 's/[~<>=].*//' -i requirements/base.in requirements/base.txt
+     sed 's/zope-interface/zope.interface/' -i requirements/base.in requirements/base.txt
++    sed 's/\[standard\]//' -i requirements/base.in requirements/base.txt
+   '';
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   propagatedBuildInputs = [
+     advocate
+     antlr4-python3-runtime
+@@ -122,8 +81,15 @@ buildPythonPackage rec {
+     twisted
+     unicodecsv
+     uvicorn
++    watchgod
+     zipp
+-  ];
++  ] ++ uvicorn.optional-dependencies.standard;
++
++  postInstall = ''
++    wrapProgram $out/bin/baserow \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --prefix DJANGO_SETTINGS_MODULE : "baserow.config.settings.base"
++  '';
+ 
+   checkInputs = [
+     baserow_premium
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc41958306ea..9518e825e091 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22478,7 +22478,7 @@ with pkgs;
+ 
+   sabnzbd = callPackage ../servers/sabnzbd { };
+ 
+-  baserow = python3Packages.callPackage ../servers/baserow { };
++  baserow = callPackage ../servers/baserow { };
+ 
+   bftpd = callPackage ../servers/ftp/bftpd {};
+ 
