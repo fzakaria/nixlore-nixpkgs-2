@@ -1,17 +1,15 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safe: 1.6.1 -> 1.7.0
-Date: Mon, 29 Aug 2022 09:26:01 +0000
-Message-ID: <188729.r1088337731@nixpkgs.nixlore.dev>
-In-Reply-To: <188729@nixpkgs.nixlore.dev>
-References: <188729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: be less verbose when building
+Date: Mon, 29 Aug 2022 09:27:12 +0000
+Message-ID: <188765.merged.1661765232@nixpkgs.nixlore.dev>
+In-Reply-To: <188765@nixpkgs.nixlore.dev>
+References: <188765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188729#pullrequestreview-1088337731
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
+Merged into master as 85a23f7460cc10d000c6eae3c0cb30d4548eea19.
