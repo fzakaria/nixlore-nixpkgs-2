@@ -1,41 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsoundio: fix build on darwin
-Date: Mon, 29 Aug 2022 22:57:03 +0000
-Message-ID: <188875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsoundio: fix build on darwin
+Date: Mon, 29 Aug 2022 22:57:04 +0000
+Message-ID: <188875.patch.dce67ae4528b@nixpkgs.nixlore.dev>
+In-Reply-To: <188875@nixpkgs.nixlore.dev>
+References: <188875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188875/commits/dce67ae4528b68a7bd117fd2146e5f3292260220
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #187375.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188875
-base-commit: 34be73b1585de0fa51502fd71e66706c4f094639
+ pkgs/development/libraries/libsoundio/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsoundio/default.nix b/pkgs/development/libraries/libsoundio/default.nix
+index 2ef629e5467b..438c278bfadc 100644
+--- a/pkgs/development/libraries/libsoundio/default.nix
++++ b/pkgs/development/libraries/libsoundio/default.nix
+@@ -13,10 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ libjack2 libpulseaudio ]
+-    ++ lib.optional stdenv.isLinux alsa-lib
++  buildInputs = [ libjack2 ]
++    ++ lib.optionals stdenv.isLinux [ libpulseaudio alsa-lib ]
+     ++ lib.optional stdenv.isDarwin AudioUnit;
+ 
++  cmakeFlags = lib.optionals stdenv.isDarwin [
++    "-DBUILD_TESTS=OFF"
++  ];
++
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-strict-prototypes";
+ 
+   meta = with lib; {
