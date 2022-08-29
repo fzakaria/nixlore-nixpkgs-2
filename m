@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stenc: 1.0.8 -> 1.1.1
-Date: Mon, 29 Aug 2022 18:59:28 +0000
-Message-ID: <187484.merged.1661799568@nixpkgs.nixlore.dev>
-In-Reply-To: <187484@nixpkgs.nixlore.dev>
-References: <187484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.icontract: 2.6.1 -> 2.6.2
+Date: Mon, 29 Aug 2022 19:36:43 +0000
+Message-ID: <187515.c1230775847@nixpkgs.nixlore.dev>
+In-Reply-To: <187515@nixpkgs.nixlore.dev>
+References: <187515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187484
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187515#issuecomment-1230775847
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3e4dc4f6d23c7e41dda5ce98956c75c7779e2fa.
+@onny thanks, good point. I must have forgotten about this update. Reactivated test tracked in #188851
