@@ -1,62 +1,39 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-icon-theme: 2022-05-11 -> 2022-08-30
-Date: Mon, 29 Aug 2022 19:41:39 +0000
-Message-ID: <188853.patch.9bf849a06fee@nixpkgs.nixlore.dev>
-In-Reply-To: <188853@nixpkgs.nixlore.dev>
-References: <188853@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_valentina:_0.6.1_=E2=86=92_0.7.51?=
+Date: Mon, 29 Aug 2022 19:42:10 +0000
+Message-ID: <188854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188853/commits/9bf849a06fee21400bcd6fa9825ae52aed0c4f22
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188854
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../data/icons/whitesur-icon-theme/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+###### Description of changes
+[Changelog](https://gitlab.com/smart-pattern/valentina/-/blob/v0.7.51/ChangeLog.txt)
 
-diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
-index 8708ee28807d..6270d2a66429 100644
---- a/pkgs/data/icons/whitesur-icon-theme/default.nix
-+++ b/pkgs/data/icons/whitesur-icon-theme/default.nix
-@@ -12,17 +12,28 @@
- let
-   pname = "Whitesur-icon-theme";
- in
--lib.checkListOfEnum "${pname}: theme variants" [ "default" "purple" "pink" "red" "orange" "yellow" "green" "grey" "nord" "all" ] themeVariants
-+lib.checkListOfEnum "${pname}: theme variants" [
-+  "default"
-+  "purple"
-+  "pink"
-+  "red"
-+  "orange"
-+  "yellow"
-+  "green"
-+  "grey"
-+  "nord"
-+  "all"
-+] themeVariants
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2022-05-11";
-+  version = "2022-08-30";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7Bbkjbh6nZdYot0tJMWFuW1Jnl9U4KOLN/n+z92UWh4=";
-+    sha256 = "pcvRD4CUwUT46/kmMbnerj5mqPCcHIRreVIh9wz6Kfg=";
-   };
- 
-   nativeBuildInputs = [ gtk3 jdupes ];
-@@ -32,7 +43,6 @@ stdenvNoCC.mkDerivation rec {
-   # These fixup steps are slow and unnecessary
-   dontPatchELF = true;
-   dontRewriteSymlinks = true;
--
-   dontDropIconThemeCache = true;
- 
-   postPatch = ''
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188854
+base-commit: 2dbf5a0a1e6170707c0c127c51fd18d32365d37a
