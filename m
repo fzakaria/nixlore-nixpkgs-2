@@ -1,41 +1,42 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "Niko Strijbol" <strijbol.niko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kwalletcli: fix kwalletcli_getpin command
-Date: Mon, 29 Aug 2022 15:10:14 +0000
-Message-ID: <188818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kwalletcli: fix kwalletcli_getpin command
+Date: Mon, 29 Aug 2022 15:10:15 +0000
+Message-ID: <188818.patch.95baf1747741@nixpkgs.nixlore.dev>
+In-Reply-To: <188818@nixpkgs.nixlore.dev>
+References: <188818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188818/commits/95baf1747741e604c8c3922f5c7168a985db5b16
 X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix the command `kwalletcli_getpin` from `kwalletcli`, in the same way `pinentry-kwallet` was fixed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188818
-base-commit: e9a25f0a02f7c373825c746fe8e1719d1e0477d7
+ pkgs/tools/security/kwalletcli/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/security/kwalletcli/default.nix b/pkgs/tools/security/kwalletcli/default.nix
+index d18d5c1ef8b5..a4deed9c4d1c 100644
+--- a/pkgs/tools/security/kwalletcli/default.nix
++++ b/pkgs/tools/security/kwalletcli/default.nix
+@@ -22,6 +22,9 @@ mkDerivation rec {
+ 
+     substituteInPlace pinentry-kwallet \
+       --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
++
++    substituteInPlace kwalletcli_getpin \
++      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
+   '';
+ 
+   makeFlags = [ "KDE_VER=5" ];
+@@ -38,6 +41,9 @@ mkDerivation rec {
+     wrapProgram $out/bin/pinentry-kwallet \
+       --prefix PATH : $out/bin:${lib.makeBinPath [ pinentry-qt ]} \
+       --set-default PINENTRY pinentry-qt
++    wrapProgram $out/bin/kwalletcli_getpin \
++      --prefix PATH : $out/bin:${lib.makeBinPath [ pinentry-qt ]} \
++      --set-default PINENTRY pinentry-qt
+   '';
+ 
+   meta = with lib; {
