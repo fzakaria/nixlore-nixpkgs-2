@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
-Date: Mon, 29 Aug 2022 00:41:05 +0000
-Message-ID: <188038.c1229603410@nixpkgs.nixlore.dev>
-In-Reply-To: <188038@nixpkgs.nixlore.dev>
-References: <188038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] haskellPackages: update stackage and hackage
+Date: Mon, 29 Aug 2022 02:47:07 +0000
+Message-ID: <187575.merged.1661741227@nixpkgs.nixlore.dev>
+In-Reply-To: <187575@nixpkgs.nixlore.dev>
+References: <187575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188038#issuecomment-1229603410
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187575
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently I maintain pacman and other related packages on [my NUR](https://github.com/SamLukeYes/nix-custom-packages). If anyone is still interested in this pull request, please leave a comment below.
+Merged into master as ab0f52080fd0d50babb45aae14f605ffdb096e62.
