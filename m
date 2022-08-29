@@ -1,38 +1,38 @@
-From: "quasigod-io" <quasigod-io@protonmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grapejuice: 5.2.2 -> 5.5.4
-Date: Mon, 29 Aug 2022 02:26:25 +0000
-Message-ID: <188757.patch.289ace3de1ec@nixpkgs.nixlore.dev>
-In-Reply-To: <188757@nixpkgs.nixlore.dev>
-References: <188757@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] haskellPackages: update stackage and hackage
+Date: Mon, 29 Aug 2022 02:48:37 +0000
+Message-ID: <188758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188757/commits/289ace3de1ec233ba5adfa0077ce0cbddbf40e8e
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188758
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/grapejuice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### This Merge
 
-diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-index 24835f604ae3..8f621ff7fe48 100644
---- a/pkgs/games/grapejuice/default.nix
-+++ b/pkgs/games/grapejuice/default.nix
-@@ -18,13 +18,13 @@
- 
- python3Packages.buildPythonApplication rec  {
-   pname = "grapejuice";
--  version = "5.2.2";
-+  version = "5.5.4";
- 
-   src = fetchFromGitLab {
-     owner = "BrinkerVII";
-     repo = "grapejuice";
-     rev = "v${version}";
--    sha256 = "sha256-YEAYoZF1Lf0ykB13cuRf5sOR1HIxwdcibyJLgP3g4Jk=";
-+    sha256 = "sha256-y4J0589FgNahRmoPkVtHYtc6/OIfUi9bhz6BZrSeWVI=";
-   };
- 
-   nativeBuildInputs = [
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #187575. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188758
+base-commit: f1717fe83c5ac508c50baa4d2be71490cfa95b2a
