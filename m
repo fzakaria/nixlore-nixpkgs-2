@@ -1,41 +1,75 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hal-hardware-analyzer: use overridden fmt 8.0.1 for spdlog
-Date: Mon, 29 Aug 2022 19:44:14 +0000
-Message-ID: <188855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hal-hardware-analyzer: use overridden fmt 8.0.1 for spdlog
+Date: Mon, 29 Aug 2022 19:44:15 +0000
+Message-ID: <188855.patch.29d9c256267d@nixpkgs.nixlore.dev>
+In-Reply-To: <188855@nixpkgs.nixlore.dev>
+References: <188855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188855/commits/29d9c256267deb6d5b1f8146f85733932834136e
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Broken in #179584, hal doesn't have support for recent fmt/spdlog in a released version (https://github.com/emsec/hal/issues/452), so override back to 8.0.1 until hal 4.0.0 comes out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188855
-base-commit: 2dbf5a0a1e6170707c0c127c51fd18d32365d37a
+ .../hal-hardware-analyzer/default.nix         | 40 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+index 6b5f04fe7349..cf073d89be7a 100644
+--- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
++++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+@@ -1,9 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, ninja, pkg-config, python3Packages
+-, boost, rapidjson, qtbase, qtsvg, igraph, spdlog, wrapQtAppsHook
+-, graphviz, llvmPackages, z3
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, ninja
++, pkg-config
++, python3Packages
++, boost
++, rapidjson
++, qtbase
++, qtsvg
++, igraph
++, spdlog
++, wrapQtAppsHook
++, graphviz
++, llvmPackages
++, z3
++, fmt_8
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  # no stable hal release yet with recent spdlog/fmt support, remove
++  # once 4.0.0 is released - see https://github.com/emsec/hal/issues/452
++  spdlog' = spdlog.override {
++    fmt_8 = fmt_8.overrideAttrs (_: rec {
++      version = "8.0.1";
++      src = fetchFromGitHub {
++        owner = "fmtlib";
++        repo = "fmt";
++        rev = version;
++        sha256 = "1mnvxqsan034d2jiqnw2yvkljl7lwvhakmj5bscwp1fpkn655bbw";
++      };
++    });
++  };
++in stdenv.mkDerivation rec {
+   version = "3.3.0";
+   pname = "hal-hardware-analyzer";
+ 
+@@ -34,7 +64,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ cmake ninja pkg-config ];
+-  buildInputs = [ qtbase qtsvg boost rapidjson igraph spdlog graphviz wrapQtAppsHook z3 ]
++  buildInputs = [ qtbase qtsvg boost rapidjson igraph spdlog' graphviz wrapQtAppsHook z3 ]
+     ++ (with python3Packages; [ python pybind11 ])
+     ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+ 
