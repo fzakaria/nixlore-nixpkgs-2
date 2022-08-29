@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretender: init at 1.0.0
-Date: Mon, 29 Aug 2022 06:40:36 +0000
-Message-ID: <188773.c1229844339@nixpkgs.nixlore.dev>
-In-Reply-To: <188773@nixpkgs.nixlore.dev>
-References: <188773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 6.0.9 -> 6.0.10
+Date: Mon, 29 Aug 2022 06:45:00 +0000
+Message-ID: <188732.r1088141326@nixpkgs.nixlore.dev>
+In-Reply-To: <188732@nixpkgs.nixlore.dev>
+References: <188732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188773#issuecomment-1229844339
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188732#pullrequestreview-1088141326
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Deployed for manual testing, LGTM!
 
-- pretender
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
