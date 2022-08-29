@@ -1,15 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: add videocrop and pipewire gst plugins to buildInputs
-Date: Mon, 29 Aug 2022 06:21:15 +0000
-Message-ID: <156761.c1229828945@nixpkgs.nixlore.dev>
-In-Reply-To: <156761@nixpkgs.nixlore.dev>
-References: <156761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-v2ray-exporter: init at 0.6.0
+Date: Mon, 29 Aug 2022 13:00:55 +0000
+Message-ID: <156813.c1230255002@nixpkgs.nixlore.dev>
+In-Reply-To: <156813@nixpkgs.nixlore.dev>
+References: <156813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156761#issuecomment-1229828945
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156813#issuecomment-1230255002
+X-GitHub-Login: jqqqqqqqqqq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, I could not get the app working at all. Went for an alternative.
+@SuperSandro2000 can you take a look again? thank you!
