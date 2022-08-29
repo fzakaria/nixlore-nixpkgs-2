@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Mon, 29 Aug 2022 15:27:47 +0000
-Message-ID: <185723.c1230474997@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 16:07:19 +0000
+Message-ID: <185723.c1230524227@nixpkgs.nixlore.dev>
 In-Reply-To: <185723@nixpkgs.nixlore.dev>
 References: <185723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1230474997
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1230524227
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The reason is that it happens during evaluation. So even --dry-run and similar queries will trigger it, but at that point we don't want them to happen.
-
-@vcunat you mean fetchTarball is doing some external computation during eval while fetchZip doesnt ? even if you have a hash all set ? I have trouble finding info about this. @Scoder12 sry I sent you on the wrong track :'( but now you have merge rights on luarocks-nix it should be ok to swap fetchTarball with fetchZip.
+It is completely executed during evaluation, i.e. it downloads, unpacks and checks hash (if the hash is specified; it's optional in there).  EDIT: though there's some laziness in evaluation everywhere.
