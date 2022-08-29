@@ -1,22 +1,21 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support
-Date: Sun, 28 Aug 2022 15:58:02 +0000
-Message-ID: <179823.c1229493378@nixpkgs.nixlore.dev>
-In-Reply-To: <179823@nixpkgs.nixlore.dev>
-References: <179823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scenic-view: use jdk11
+Date: Mon, 29 Aug 2022 16:40:42 +0000
+Message-ID: <179587.c1230559365@nixpkgs.nixlore.dev>
+In-Reply-To: <179587@nixpkgs.nixlore.dev>
+References: <179587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179823#issuecomment-1229493378
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179587#issuecomment-1230559365
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything that could be done to speed up merge of this PR? It's the only thing that keeps me from installing NixOS on my laptop, and I would be glad to help with anything
+Thanks a lot for testing.
 
-What needs to be done are:
-1. Figure out the exact patches and changes needed
-2. Make sure that they are actually secure
-3. Create a NixOS VM test
+> During building I recognized that jdk11 and jdk17 is downloaded. I guess gradle default to jdk17. Maybe it would be useful to build with jdk11 as well.
 
-@zhaofengli Do you mind further helping with this PR?
+That would mean either using gradle_6 or overriding gradle with a different jdk which since this is a development tool many users will already have installed. If there is some policy/concensus that build tools should use the same language version as their own runtime or a specific one for jdk/gradle I can change it but IMO it is cleaner to only override to older versions where it is absolutely necessary.
+
+ Otherwise I think this could be merged.
