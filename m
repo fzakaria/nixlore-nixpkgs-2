@@ -1,39 +1,49 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.markdown2: 2.4.1 -> 2.4.3
-Date: Mon, 29 Aug 2022 11:02:08 +0000
-Message-ID: <188803.patch.7f0b3c288fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.markdown2: add patch for xss issue SNYK-PYTHON-MARKDOWN2-2606985
+Date: Mon, 29 Aug 2022 11:02:09 +0000
+Message-ID: <188803.patch.c64ca0283bce@nixpkgs.nixlore.dev>
 In-Reply-To: <188803@nixpkgs.nixlore.dev>
 References: <188803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188803/commits/7f0b3c288fb128c0681e9bec2098aeb70d71252d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188803/commits/c64ca0283bce0c57678d2d5422bb3227f5850098
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdown2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/markdown2/default.nix         | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-index 5793f6336d4f..e4cad4bda031 100644
+index e4cad4bda031..385fa8f89a9d 100644
 --- a/pkgs/development/python-modules/markdown2/default.nix
 +++ b/pkgs/development/python-modules/markdown2/default.nix
-@@ -2,14 +2,14 @@
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, python, pygments }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, python
++, pygments
++}:
  
  buildPythonPackage rec {
    pname = "markdown2";
--  version = "2.4.1";
-+  version = "2.4.3";
- 
-   # PyPI does not contain tests, so using GitHub instead.
-   src = fetchFromGitHub {
-     owner = "trentm";
-     repo = "python-markdown2";
-     rev = version;
--    sha256 = "0y7kh9jj8ys00qkfmmyqj63y21g7wn7yr715kj0j1nabs6xbp0y7";
-+    sha256 = "sha256-zNZ7/dDZbPIwcxSLvf8u5oaAgHLrZ6kk4vXNPUuZs/4=";
+@@ -12,6 +18,14 @@ buildPythonPackage rec {
+     sha256 = "sha256-zNZ7/dDZbPIwcxSLvf8u5oaAgHLrZ6kk4vXNPUuZs/4=";
    };
  
++  patches = [
++    (fetchpatch {
++      name = "SNYK-PYTHON-MARKDOWN2-2606985-xss.patch";  # no CVE (yet?)
++      url = "https://github.com/trentm/python-markdown2/commit/5898fcc1090ef7cd7783fa1422cc0e53cbca9d1b.patch";
++      sha256 = "sha256-M6kKxjHVC3O0BvDeEF4swzfpFsDO/LU9IHvfjK4hznA=";
++    })
++  ];
++
    checkInputs = [ pygments ];
+ 
+   checkPhase = ''
