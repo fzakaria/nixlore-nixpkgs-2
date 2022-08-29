@@ -1,44 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretender: init at 1.0.0
-Date: Mon, 29 Aug 2022 06:33:44 +0000
-Message-ID: <188773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretender: init at 1.0.0
+Date: Mon, 29 Aug 2022 06:33:45 +0000
+Message-ID: <188773.patch.3e9b99058e81@nixpkgs.nixlore.dev>
+In-Reply-To: <188773@nixpkgs.nixlore.dev>
+References: <188773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188773/commits/3e9b99058e8182e29d866185c90129cc2572713d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool for handling machine-in-the-middle tasks
-
-https://github.com/RedTeamPentesting/pretender
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188773
-base-commit: f09f7f1778d7113651967e53bfbc2b0e92976d2e
+ pkgs/tools/security/pretender/default.nix | 28 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/pretender/default.nix
+
+diff --git a/pkgs/tools/security/pretender/default.nix b/pkgs/tools/security/pretender/default.nix
+new file mode 100644
+index 000000000000..d665b72a749d
+--- /dev/null
++++ b/pkgs/tools/security/pretender/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "pretender";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "RedTeamPentesting";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-JTNmebubaJQMtZm1ZGZote1qXjjiMcxSGQYPgLZXd0o=";
++  };
++
++  vendorSha256 = "sha256-CpMrxAZ+7Dc1UgH+AnuGh+gpBZpLshck/1+9WJNssEk=";
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool for handling machine-in-the-middle tasks";
++    homepage = "https://github.com/RedTeamPentesting/pretender";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 181ae50c8391..a010ca6fa5d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10008,6 +10008,8 @@ with pkgs;
+ 
+   pre-commit = callPackage ../tools/misc/pre-commit { };
+ 
++  pretender = callPackage ../tools/security/pretender { };
++
+   pretty-simple = callPackage ../development/tools/pretty-simple { };
+ 
+   prettyping = callPackage ../tools/networking/prettyping { };
