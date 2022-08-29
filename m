@@ -1,30 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.icontract: enable deal test, python3Packages.pyschemes: fix python3.10 compatibility
-Date: Mon, 29 Aug 2022 20:03:43 +0000
-Message-ID: <188851.rc957746814@nixpkgs.nixlore.dev>
-In-Reply-To: <188851.patch.ee27ae199e68@nixpkgs.nixlore.dev>
-References: <188851@nixpkgs.nixlore.dev> <188851.patch.ee27ae199e68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2022-05-11 -> 2022-08-30
+Date: Mon, 29 Aug 2022 20:03:53 +0000
+Message-ID: <188853.rc957746937@nixpkgs.nixlore.dev>
+In-Reply-To: <188853.patch.9bf849a06fee@nixpkgs.nixlore.dev>
+References: <188853@nixpkgs.nixlore.dev> <188853.patch.9bf849a06fee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188851#discussion_r957746814
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188853#discussion_r957746937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyschemes/default.nix b/pkgs/development/python-modules/pyschemes/default.nix
-> @@ -1,24 +1,29 @@
+> diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
+> @@ -6,23 +6,24 @@
 > [...]
->      owner = "spy16";
->      repo = pname;
->      rev = "ca6483d13159ba65ba6fc2f77b90421c40f2bbf2";
->      hash = "sha256-PssucudvlE8mztwVme70+h+2hRW/ri9oV9IZayiZhdU=";
->    };
+>  let
+>    pname = "Whitesur-icon-theme";
+>  in
+>  lib.checkListOfEnum "${pname}: theme variants" [ "default" "purple" "pink" "red" "orange" "yellow" "green" "grey" "nord" "all" ] themeVariants
 >  
-> +  patches = [
-> +    # Fix python 3.10 compatibility
+> -stdenvNoCC.mkDerivation rec {
+> +  stdenvNoCC.mkDerivation
+> +rec {
 
-```suggestion
-    # Fix python 3.10 compatibility
-    # https://github.com/spy16/pyschemes/pull/6
-```
+I am not sure what happened here but can you revert the formatting?
