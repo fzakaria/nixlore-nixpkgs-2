@@ -1,17 +1,25 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Mon, 29 Aug 2022 14:08:32 +0000
-Message-ID: <188354.c1230359736@nixpkgs.nixlore.dev>
-In-Reply-To: <188354@nixpkgs.nixlore.dev>
-References: <188354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-signald: fix output path
+Date: Mon, 29 Aug 2022 14:53:21 +0000
+Message-ID: <188387.rc957445215@nixpkgs.nixlore.dev>
+In-Reply-To: <188387.rc956153787@nixpkgs.nixlore.dev>
+References: <188387@nixpkgs.nixlore.dev> <188387.rc956153787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#issuecomment-1230359736
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188387#discussion_r957445215
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should add a note about IFD somewhere and reference it here and in other `filesystem` functions.
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-signald/default.nix
+> @@ -19,9 +19,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
+> -  PKG_CONFIG_PURPLE_DATADIR = "${placeholder "out"}/share";
+> -
+> -  installFlags = [ "DESTDIR=$(out)" ];
+> +  PKG_CONFIG_PIDGIN_DATADIR = "${placeholder "out"}/share";
 
-I've done everything else you've suggested, but I am no expert on the subtleties of IFD, so if you could make that comment as a commit suggestion, etc, I'd be grateful.
+Oh right, DATADIR, not PLUGINDIR, of course. It should be fine to set both PIDGIN and PURPLE, in that case!
