@@ -1,39 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/41] haskellPackages.recursion-schemes: fix patch line ending issues
-Date: Mon, 29 Aug 2022 02:48:44 +0000
-Message-ID: <188758.patch.ea5a5bffbd55@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/41] blucontrols: allow building with finite-typelits 0.1.6.0
+Date: Mon, 29 Aug 2022 02:48:45 +0000
+Message-ID: <188758.patch.19f1864eb317@nixpkgs.nixlore.dev>
 In-Reply-To: <188758@nixpkgs.nixlore.dev>
 References: <188758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188758/commits/ea5a5bffbd55dec85d5e506def288bd73566e628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188758/commits/19f1864eb317f048a2767dacf4e395272ccceaec
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8c1f9a5331c9..650e2577fe27 100644
+index 650e2577fe27..7beaaf8e70c7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2186,7 +2186,15 @@ self: super: {
+@@ -2196,6 +2196,10 @@ self: super: {
+     '';
+   }) super.recursion-schemes;
  
-   # Fixes https://github.com/NixOS/nixpkgs/issues/140613
-   # https://github.com/recursion-schemes/recursion-schemes/issues/128
--  recursion-schemes = appendPatch ./patches/recursion-schemes-128.patch super.recursion-schemes;
-+  recursion-schemes = overrideCabal (drv: {
-+    patches = drv.patches or [] ++ [
-+      ./patches/recursion-schemes-128.patch
-+    ];
-+    # make sure line endings don't break the patch
-+    prePatch = drv.prePatch or "" + ''
-+      "${pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
-+    '';
-+  }) super.recursion-schemes;
- 
++  # 2022-08-30 Too strict bounds on finite-typelits
++  # https://github.com/jumper149/blucontrol/issues/1
++  blucontrol = doJailbreak super.blucontrol;
++
    # Fix from https://github.com/brendanhay/gogol/pull/144 which has seen no release
    # Can't use fetchpatch as it required tweaking the line endings as the .cabal
+   # file revision on hackage was gifted CRLF line endings
