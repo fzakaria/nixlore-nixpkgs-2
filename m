@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-language-server-0.36.2 not supported for interpreter python3.9 on Nixos 21.11?
-Date: Wed, 03 Aug 2022 23:43:14 +0000
-Message-ID: <151659.closed.1659570194@nixpkgs.nixlore.dev>
-In-Reply-To: <151659@nixpkgs.nixlore.dev>
-References: <151659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rc: fix static build
+Date: Mon, 29 Aug 2022 23:16:15 +0000
+Message-ID: <152020.c1230964163@nixpkgs.nixlore.dev>
+In-Reply-To: <152020@nixpkgs.nixlore.dev>
+References: <152020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151659
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152020#issuecomment-1230964163
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Since it is very hard to find somebody to review change to `release.nix`, let's skip it. @SuperSandro2000 ?
