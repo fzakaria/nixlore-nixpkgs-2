@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
-Date: Mon, 29 Aug 2022 08:55:51 +0000
-Message-ID: <186894.r1088297991@nixpkgs.nixlore.dev>
-In-Reply-To: <186894@nixpkgs.nixlore.dev>
-References: <186894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2022.8.14 -> 2022.8.24
+Date: Mon, 29 Aug 2022 10:03:11 +0000
+Message-ID: <186750.r1088403753@nixpkgs.nixlore.dev>
+In-Reply-To: <186750@nixpkgs.nixlore.dev>
+References: <186750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#pullrequestreview-1088297991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186750#pullrequestreview-1088403753
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Result of `nixpkgs-review pr 186750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pipenv
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
