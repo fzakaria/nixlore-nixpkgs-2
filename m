@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: detect unicode properly
-Date: Mon, 29 Aug 2022 17:16:26 +0000
-Message-ID: <183904.c1230605269@nixpkgs.nixlore.dev>
-In-Reply-To: <183904@nixpkgs.nixlore.dev>
-References: <183904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.3.12 -> 1.3.20
+Date: Mon, 29 Aug 2022 19:34:21 +0000
+Message-ID: <183838.merged.1661801661@nixpkgs.nixlore.dev>
+In-Reply-To: <183838@nixpkgs.nixlore.dev>
+References: <183838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183904#issuecomment-1230605269
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183838
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the keymap in initrd: `/init: line 267: locale: not found`. Someone please have a look if `locale` has to be added to initrd.
+Merged into master as b9e856365a66505bd79b009c5b3be0e5498bca8f.
