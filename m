@@ -1,31 +1,16 @@
-From: "goldyard" <goldyard@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim compiles against Lua 5.1 instead of luajit on aarch64-darwin
-Date: Mon, 25 Jul 2022 12:41:12 +0000
-Message-ID: <128959.c1193998589@nixpkgs.nixlore.dev>
-In-Reply-To: <128959@nixpkgs.nixlore.dev>
-References: <128959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: add wrapRc option
+Date: Mon, 29 Aug 2022 19:26:17 +0000
+Message-ID: <128827.c1230762809@nixpkgs.nixlore.dev>
+In-Reply-To: <128827@nixpkgs.nixlore.dev>
+References: <128827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128959#issuecomment-1193998589
-X-GitHub-Login: goldyard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128827#issuecomment-1230762809
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This problem appear again, I used on ubuntu22.04 aarch64 (m1 Docker), and got same error with the NVIM 0.7.2:
-
-```
-NVIM v0.7.2
-Build type: Release
-Lua 5.1
-Compiled by team+vim@tracker.debian.org
-
-Features: +acl +iconv +tui
-See ":help feature-compile"
-
-   system vimrc file: "$VIM/sysinit.vim"
-  fall-back for $VIM: "/usr/share/nvim"
-
-Run :checkhealth for more info
-```
-And my luaSnip plugin can not work. (It's ok under intel x64)
+a bit lower we have `wrapRc = (configure != {});` maybe keep that as default for now. 
+Also for more context https://github.com/NixOS/nixpkgs/issues/177375 .
