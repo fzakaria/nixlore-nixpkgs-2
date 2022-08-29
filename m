@@ -1,35 +1,26 @@
 From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qpdf fails to cross-compile
-Date: Mon, 29 Aug 2022 21:46:07 +0000
-Message-ID: <188867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qpdf: fix cross-compilation
+Date: Mon, 29 Aug 2022 21:52:07 +0000
+Message-ID: <188868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188868
 X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build .#pkgsCross.aarch64-multiplatform.qpdf`
+Fixes NixOS#188867
 
-### Build log
-```
-checking for "/dev/urandom"... configure: error: cannot check for file existence when cross compiling
-```
+###### Description of changes
 
-### Metadata
+If under cross compilation then supply `--with-random=/dev/urandom`. This is the same approach as done for curl.
 
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.132, NixOS, 22.05 (Quokka), 22.05.20220728.9370544`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(yvesf): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- Checked native compilation  on x86-64 - no change
+- Checked cross compilation `.#pkgsCross.aarch64-multiplatform.qpdf`  - works
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/188867
+GitHub: https://github.com/NixOS/nixpkgs/pull/188868
+base-commit: 05c6bc610cad403406989a1a08c782253e3ac7a1
