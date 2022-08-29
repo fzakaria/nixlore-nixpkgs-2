@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb_lite: 7.5.3 -> 7.6.0
-Date: Mon, 29 Aug 2022 12:44:48 +0000
-Message-ID: <188725.c1230237607@nixpkgs.nixlore.dev>
-In-Reply-To: <188725@nixpkgs.nixlore.dev>
-References: <188725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: specify that `longDescription` should be Markdown
+Date: Mon, 29 Aug 2022 12:50:52 +0000
+Message-ID: <188805.c1230244128@nixpkgs.nixlore.dev>
+In-Reply-To: <188805@nixpkgs.nixlore.dev>
+References: <188805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188725#issuecomment-1230237607
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188805#issuecomment-1230244128
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of  #188724
+Please reference RFC72 in the commit message so we have a paper trail for the reasoning behind the change.
+(I recommend writing the motivation in the commit message and re-using it for the pull-request description.)
