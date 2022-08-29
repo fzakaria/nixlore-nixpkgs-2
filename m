@@ -1,41 +1,76 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/restic: make it possible to use the existing backup cache for prune/check
-Date: Mon, 29 Aug 2022 23:41:44 +0000
-Message-ID: <188881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/restic: make it possible to use the existing backup cache for prune/check
+Date: Mon, 29 Aug 2022 23:41:45 +0000
+Message-ID: <188881.patch.dd34f474ed6c@nixpkgs.nixlore.dev>
+In-Reply-To: <188881@nixpkgs.nixlore.dev>
+References: <188881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188881/commits/dd34f474ed6c719c094085e24108888761ab2b67
 X-GitHub-Login: shadaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Configures the `--cache-dir` parameter for the prune and check commands run after backing up. For `check`, also adds a `checkOpts` flag to enable using the cache, since that is disabled by default.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188881
-base-commit: b0a9d65c79ea623d5a14460dd8dc234253cfea2f
+ nixos/modules/services/backup/restic.nix | 16 ++++++++++++++--
+ nixos/tests/restic.nix                   |  4 ++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index 2b0dcb16344c..6fde11927c03 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -196,6 +196,18 @@ in
+           ];
+         };
+ 
++        checkOpts = mkOption {
++          type = types.listOf types.str;
++          default = [ ];
++          description = lib.mdDoc ''
++            A list of options for 'restic check', which is run after
++            pruning.
++          '';
++          example = [
++            "--with-cache"
++          ];
++        };
++
+         dynamicFilesFrom = mkOption {
+           type = with types; nullOr str;
+           default = null;
+@@ -270,8 +282,8 @@ in
+               then if (backup.paths != null) then concatStringsSep " " backup.paths else ""
+               else "--files-from ${filesFromTmpFile}";
+             pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
+-              (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
+-              (resticCmd + " check")
++              (resticCmd + " forget --prune --cache-dir=%C/restic-backups-${name} " + (concatStringsSep " " backup.pruneOpts))
++              (resticCmd + " check --cache-dir=%C/restic-backups-${name} " + (concatStringsSep " " backup.checkOpts))
+             ];
+             # Helper functions for rclone remotes
+             rcloneRemoteName = builtins.elemAt (splitString ":" backup.repository) 1;
+diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+index 75fffe9d9a84..16dd5f8c5c8a 100644
+--- a/nixos/tests/restic.nix
++++ b/nixos/tests/restic.nix
+@@ -68,6 +68,9 @@ import ./make-test-python.nix (
+               package = pkgs.writeShellScriptBin "restic" ''
+                 echo "$@" >> /tmp/fake-restic.log;
+               '';
++
++              pruneOpts = [ "--keep-last 1" ];
++              checkOpts = [ "--some-check-option" ];
+             };
+           };
+ 
+@@ -98,6 +101,7 @@ import ./make-test-python.nix (
+           '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
+           "systemctl start restic-backups-custompackage.service",
+           "grep 'backup .* /opt' /tmp/fake-restic.log",
++          "grep 'check .* --some-check-option' /tmp/fake-restic.log",
+           "timedatectl set-time '2017-12-13 13:45'",
+           "systemctl start restic-backups-remotebackup.service",
+           "rm /opt/backupCleanupCommand",
