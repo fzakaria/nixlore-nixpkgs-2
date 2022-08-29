@@ -1,41 +1,95 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiled: 1.8.4 > 1.9.2
-Date: Mon, 29 Aug 2022 18:38:07 +0000
-Message-ID: <188839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiled: 1.8.4 > 1.9.2
+Date: Mon, 29 Aug 2022 18:38:08 +0000
+Message-ID: <188839.patch.49c592267546@nixpkgs.nixlore.dev>
+In-Reply-To: <188839@nixpkgs.nixlore.dev>
+References: <188839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188839/commits/49c5922675469bcd8b2c5aa457a806b4b1fd384b
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bumped version. Upstream removed support for qmake and now only supports qbs.
-
-cc @SuperSandro2000 for review.
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188839
-base-commit: a04a4bbbeb5476687a5a1444a187c4b2877233ed
+ pkgs/applications/editors/tiled/default.nix | 60 ++++++++++++++++++---
+ 1 file changed, 53 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
+index 7be6d4897109..03c6d19b80c4 100644
+--- a/pkgs/applications/editors/tiled/default.nix
++++ b/pkgs/applications/editors/tiled/default.nix
+@@ -1,19 +1,65 @@
+-{ lib, mkDerivation, fetchFromGitHub, pkg-config, qmake
+-, python3, qtbase, qttools }:
++{ lib
++, stdenv
++, env
++, fetchFromGitHub
++, pkg-config
++, qbs
++, wrapQtAppsHook
++, qtbase
++, qtdeclarative
++, qttools
++, qtsvg
++, zlib
++, libGL
++}:
+ 
+-mkDerivation rec {
++let
++  qtEnv = env "tiled-qt-env" [ qtbase qtdeclarative qtsvg qttools ];
++in
++
++stdenv.mkDerivation rec {
+   pname = "tiled";
+-  version = "1.8.4";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bjorn";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-QYA2krbwH807BkzVST+/+sjSR6So/aGY/YenEjYxE48=";
++    sha256 = "sha256-026OO7r8n1BUapUtKRHvqKdSZiClTQIiYfajiC2TAcQ=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config qmake ];
+-  buildInputs = [ python3 qtbase qttools ];
++  nativeBuildInputs = [ pkg-config qbs wrapQtAppsHook ];
++  buildInputs = [ qtEnv zlib libGL ];
++
++  outputs = [ "out" "dev" ];
++
++  strictDeps = true;
++
++  configurePhase = ''
++    runHook preConfigure
++
++    qbs setup-qt --settings-dir . ${qtEnv}/bin/qmake qtenv
++    qbs config --settings-dir . defaultProfile qtenv
++    qbs resolve --settings-dir . config:release qbs.installPrefix:/ projects.Tiled.installHeaders:true
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    qbs build --settings-dir . config:release
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    qbs install --settings-dir . --install-root $out config:release
++
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Free, easy to use and flexible tile map editor";
