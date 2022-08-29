@@ -1,15 +1,16 @@
-From: "ooesili" <ooesili@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Firefox libs to beginning of LD_LIBRARY_PATH
-Date: Tue, 02 Aug 2022 18:41:30 +0000
-Message-ID: <119434.c1203084755@nixpkgs.nixlore.dev>
-In-Reply-To: <119434@nixpkgs.nixlore.dev>
-References: <119434@nixpkgs.nixlore.dev>
+Subject: Re: sane-backends: libsane.rules does not exist
+Date: Mon, 29 Aug 2022 21:26:13 +0000
+Message-ID: <119377.c1230878818@nixpkgs.nixlore.dev>
+In-Reply-To: <119377@nixpkgs.nixlore.dev>
+References: <119377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119434#issuecomment-1203084755
-X-GitHub-Login: ooesili
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119377#issuecomment-1230878818
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier It worked for a while but it appears broken on my machine. I think it got re-broken again.
+this issue changed by changes to sane-backends definition in the mean time. 
+I opened as replacement https://github.com/NixOS/nixpkgs/issues/188858
