@@ -1,8 +1,8 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.pallets-sphinx-theme: init at 2.0.2
-Date: Mon, 29 Aug 2022 22:41:30 +0000
-Message-ID: <172731.closed.1661812890@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 22:57:39 +0000
+Message-ID: <172731.reopened.1661813859@nixpkgs.nixlore.dev>
 In-Reply-To: <172731@nixpkgs.nixlore.dev>
 References: <172731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
