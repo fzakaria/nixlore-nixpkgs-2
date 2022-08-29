@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qFlipper: 1.1.2 -> 1.1.3
-Date: Mon, 29 Aug 2022 16:20:34 +0000
-Message-ID: <187398.merged.1661790034@nixpkgs.nixlore.dev>
-In-Reply-To: <187398@nixpkgs.nixlore.dev>
-References: <187398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 0.40.26 -> 0.40.28
+Date: Mon, 29 Aug 2022 16:26:06 +0000
+Message-ID: <187425.c1230544745@nixpkgs.nixlore.dev>
+In-Reply-To: <187425@nixpkgs.nixlore.dev>
+References: <187425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187425#issuecomment-1230544745
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa03a6856de2116e57efcf356dda555b223610a0.
+Result of `nixpkgs-review pr 187425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dolt
