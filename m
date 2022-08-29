@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-analysis:_0.3.13_=E2=86=92?= =?utf-8?q?_0.5.3?=
-Date: Mon, 29 Aug 2022 15:42:16 +0000
-Message-ID: <187700.c1230491954@nixpkgs.nixlore.dev>
-In-Reply-To: <187700@nixpkgs.nixlore.dev>
-References: <187700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
+Date: Mon, 29 Aug 2022 15:54:15 +0000
+Message-ID: <187987.c1230505627@nixpkgs.nixlore.dev>
+In-Reply-To: <187987@nixpkgs.nixlore.dev>
+References: <187987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187700#issuecomment-1230491954
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187987#issuecomment-1230505627
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cyril, may you help regarding the test that you’ve suggested?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1148
