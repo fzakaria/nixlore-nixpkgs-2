@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "crinklywrappr" <crinklywrappr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
-Date: Sun, 28 Aug 2022 23:21:33 +0000
-Message-ID: <188296.c1229577424@nixpkgs.nixlore.dev>
-In-Reply-To: <188296@nixpkgs.nixlore.dev>
-References: <188296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tdfgo: init at git commit 9f0b3325eed3
+Date: Mon, 29 Aug 2022 00:59:13 +0000
+Message-ID: <188351.c1229611316@nixpkgs.nixlore.dev>
+In-Reply-To: <188351@nixpkgs.nixlore.dev>
+References: <188351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1229577424
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188351#issuecomment-1229611316
+X-GitHub-Login: crinklywrappr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This error is super common: it happens when `makeWrapper` has been placed incorrectly into the `buildInputs` instead of `nativeBuildInputs` of some derivation.
+> > @digitallyserviced 🙏🏻
+> 
+> I was tagged lol, do I need to do anything?
+
+Nope.  I just thought you might want to watch this ticket.
