@@ -1,36 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
-Date: Mon, 29 Aug 2022 16:03:02 +0000
-Message-ID: <185231.rc957525415@nixpkgs.nixlore.dev>
-In-Reply-To: <185231.rc957472684@nixpkgs.nixlore.dev>
-References: <185231@nixpkgs.nixlore.dev> <185231.rc957472684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lighthouse: init at 2.5.1
+Date: Mon, 29 Aug 2022 16:59:39 +0000
+Message-ID: <185503.rc957580010@nixpkgs.nixlore.dev>
+In-Reply-To: <185503.patch.04c34e130b69@nixpkgs.nixlore.dev>
+References: <185503@nixpkgs.nixlore.dev> <185503.patch.04c34e130b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#discussion_r957525415
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185503#discussion_r957580010
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -33,15 +33,40 @@ in
+> diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +      '';
->        example = "https://10.0.0.10:6443";
->        default = "";
->      };
->  
-> +    clusterInit = mkOption {
-> +      type = types.bool;
-> +      default = cfg.role == "server";
+> +    hash = "sha256-o8fntnEDRRtxDHsqHTJ3GoHpFtRpuwPQQJ+kxHV1NKA=";
+> +  };
+> +
+> +  cargoHash = "sha256-oyX+v2dJ54GXd0XdesZC/zw7FXtFfx6qOJgX4OJLR+A=";
+> +
+> +  # Do not run tests, because currently some tests require ganache (https://www.npmjs.com/package/ganache),
+> +  # and I haven't figured out how to import ganache into Nixpkgs.
+> +  doCheck = false;
 
-The host abstraction model we are using comes short to cluster. While we can describe a host properly, it ain't what the user actually wants. While I don't have a perfect solution to this, I think we can still make things easier, as:
-
-Update `roles` option to account for HA:
-`master` has (automatically) clusterInit true, rejects serverAddr.
-`replica` rejects clusterInit, requires master's serverAddr.
-`nodes` rejects clusterInit, requires IPs from both master & replica in serverAddr (Right? I need to confirm this.).
-
-Then infer and warn accordingly and ~~hide~~ infer `clusterInit` option.
-
-(Humm... I will think more about this.)
+Try adding `nodePackages.ganache` to `nativeBuildInputs`.
