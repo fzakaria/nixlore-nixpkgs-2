@@ -1,12 +1,12 @@
 From: "DanielSiepmann" <DanielSiepmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-signald: fix output path
-Date: Mon, 29 Aug 2022 08:52:44 +0000
-Message-ID: <188387.rc957056627@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 08:55:21 +0000
+Message-ID: <188387.rc957059163@nixpkgs.nixlore.dev>
 In-Reply-To: <188387.rc956153787@nixpkgs.nixlore.dev>
 References: <188387@nixpkgs.nixlore.dev> <188387.rc956153787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188387#discussion_r957056627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188387#discussion_r957059163
 X-GitHub-Login: DanielSiepmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,7 @@ Content-Transfer-Encoding: 8bit
 > -  installFlags = [ "DESTDIR=$(out)" ];
 > +  PKG_CONFIG_PIDGIN_DATADIR = "${placeholder "out"}/share";
 
-I've changed this, as this is used within `Makefile`: https://github.com/hoehermann/purple-signald/blob/v0.11.0/Makefile#L28
-But I'm not used to C, Makefile, pkg-config, etc.
-But seems like both are used: https://github.com/hoehermann/purple-signald/blob/v0.11.0/Makefile#L26 So I'll update to provide both?
-
-The share doesn't work within nix for pidgin anyway, see: #8999. So not too important for me right now.
+Not configuring `PIDGIN_DATADIR` will result in:
+```
+install: cannot create regular file '/nix/store/maf4a5lyaijfxbzix7icha98019wbmkl-pidgin-2.14.10/share/pixmaps/pidgin/protocols/16/signal.png': Permission denied
+```
