@@ -1,21 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.icontract: enable deal test, python3Packages.pyschemes: fix python3.10 compatibility
-Date: Mon, 29 Aug 2022 20:22:46 +0000
-Message-ID: <188851.c1230821352@nixpkgs.nixlore.dev>
-In-Reply-To: <188851@nixpkgs.nixlore.dev>
-References: <188851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell: 1.7.0 -> 1.7.1
+Date: Mon, 29 Aug 2022 20:22:55 +0000
+Message-ID: <188827.rc957762997@nixpkgs.nixlore.dev>
+In-Reply-To: <188827.patch.d290e698fae4@nixpkgs.nixlore.dev>
+References: <188827@nixpkgs.nixlore.dev> <188827.patch.d290e698fae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188851#issuecomment-1230821352
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188827#discussion_r957762997
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry to note that one last thing. We usually split changes into seperate commits. In this case we would have three commits:
-``` 
-python3Packages.deal: Remove unneeded dependencies
-python3Packages.icontract: Enable more tests
-python3Packages.pyschemes: Enable python 3.10
-```
-I hope this is not too much work, but it would help a lot for the readability of the PR
+> diff --git a/pkgs/development/libraries/hunspell/default.nix b/pkgs/development/libraries/hunspell/default.nix
+> @@ -11,18 +18,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -  buildInputs = [ ncurses readline ];
+> -  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = [ncurses readline];
+> +  nativeBuildInputs = [autoreconfHook];
+>  
+>    patches = [
+>      ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch
+> -    (fetchpatch {
+
+Please remove the unused fetchpatch from inputs.
