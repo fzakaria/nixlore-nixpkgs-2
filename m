@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Black Box terminal & Marble library
-Date: Mon, 29 Aug 2022 16:58:25 +0000
-Message-ID: <188609.rc957578949@nixpkgs.nixlore.dev>
-In-Reply-To: <188609.rc957240810@nixpkgs.nixlore.dev>
-References: <188609@nixpkgs.nixlore.dev> <188609.rc957240810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.inotify: init at 3.0.0
+Date: Mon, 29 Aug 2022 17:05:07 +0000
+Message-ID: <188630.rc957584715@nixpkgs.nixlore.dev>
+In-Reply-To: <188630.patch.51228d186f47@nixpkgs.nixlore.dev>
+References: <188630@nixpkgs.nixlore.dev> <188630.patch.51228d186f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188609#discussion_r957578949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188630#discussion_r957584715
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/development/php-packages/inotify/default.nix b/pkgs/development/php-packages/inotify/default.nix
+> @@ -0,0 +1,19 @@
 > [...]
-> +, qt5
-> +}:
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "blackbox-terminal";
-> +  version = "0.12.0";
+> +  version = "3.0.0";
+> +  sha256 = "sha256-xxt4ZEwBFVecx5T1jnhEFEF1HXgEC52dGiI9Ppwtcj0=";
 > +
-> +  strictDeps = false;
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "Inotify bindings";
 
-Then there should probably be a comment explaining the build failure.
+This should probably mention this is a PHP extension.
