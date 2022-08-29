@@ -1,41 +1,15 @@
-From: "Ian Macalinao" <ian@moving.wtf>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix formatting
-Date: Mon, 29 Aug 2022 19:31:26 +0000
-Message-ID: <188850.patch.85200fa38b22@nixpkgs.nixlore.dev>
-In-Reply-To: <188850@nixpkgs.nixlore.dev>
-References: <188850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-sdkutils: 0.1.2 -> 0.1.3
+Date: Mon, 29 Aug 2022 19:34:38 +0000
+Message-ID: <188564.merged.1661801678@nixpkgs.nixlore.dev>
+In-Reply-To: <188564@nixpkgs.nixlore.dev>
+References: <188564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188850/commits/85200fa38b22067582b56df48dcb3bd1a46e5596
-X-GitHub-Login: macalinao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/aptos/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/aptos/default.nix b/pkgs/applications/blockchains/aptos/default.nix
-index 97d29f92e385..5fdb5c95e045 100644
---- a/pkgs/applications/blockchains/aptos/default.nix
-+++ b/pkgs/applications/blockchains/aptos/default.nix
-@@ -78,13 +78,11 @@ let
-         rocksdb
-         postgresql # libpq
-         openssl # libssl
--      ] ++ (
--        lib.optional stdenv.isDarwin [
--          libiconv
--          DiskArbitration
--          Foundation
--        ]
--      );
-+      ] ++ lib.optionals stdenv.isDarwin [
-+        libiconv
-+        DiskArbitration
-+        Foundation
-+      ];
- 
-       meta = with lib; {
-         description = "A layer 1 for everyone";
+Merged into master as 5504da26e36d531f78c7e17a6303e291a386250c.
