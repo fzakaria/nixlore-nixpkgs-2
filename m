@@ -1,15 +1,30 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2022-08-13T21-54-44Z -> 2022-08-25T07-17-05Z
-Date: Mon, 29 Aug 2022 09:20:27 +0000
-Message-ID: <188079.merged.1661764827@nixpkgs.nixlore.dev>
-In-Reply-To: <188079@nixpkgs.nixlore.dev>
-References: <188079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
+Date: Mon, 29 Aug 2022 09:30:35 +0000
+Message-ID: <188354.rc957091322@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.patch.782b27b50274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188079
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r957091322
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9634ca8deaa3b79032debbcade7ef8910edf811e.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -54,4 +54,44 @@
+> [...]
+>  
+> +  # findSuffix: String -> Path -> [ Path ]
+> +  #
+> +  # Given a suffix and directory, return a filtered list containing the full
+> +  # path to all files matching the given suffix recursively.
+> +  #
+> +  # Example:
+> +  #   findSuffix ".h" "${glibc.dev}/include/protocols"
+
+This is a bad examples because it encourages IFD.
+IFD isn't bad when it's the only option, but I've seen a couple of cases where people use it for things that are easily achieved without IFD in the depending derivation.
+
+Could you change this to a fictional local source, like `findSuffix ".h" ./src`?
