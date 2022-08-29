@@ -1,24 +1,15 @@
-From: "noahdotpy" <noahdotpy@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Waterfox
-Date: Mon, 29 Aug 2022 23:55:13 +0000
-Message-ID: <188883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-icon-theme: init at 2022-02-28
+Date: Mon, 29 Aug 2022 23:55:22 +0000
+Message-ID: <188852.r1089469395@nixpkgs.nixlore.dev>
+In-Reply-To: <188852@nixpkgs.nixlore.dev>
+References: <188852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188883
-X-GitHub-Login: noahdotpy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188852#pullrequestreview-1089469395
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Waterfox is a browser based off of firefox, that has additional features.
-
-**Metadata**
-
-* homepage URL: https://www.waterfox.net/
-* source URL: https://github.com/WaterfoxCo/Waterfox/
-* license: ?
-* platforms: linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188883
+Changes requested.
