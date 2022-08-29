@@ -1,47 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.bthome-ble: 0.4.0 -> 0.5.1
-Date: Mon, 29 Aug 2022 18:37:43 +0000
-Message-ID: <188838.c1230708127@nixpkgs.nixlore.dev>
-In-Reply-To: <188838@nixpkgs.nixlore.dev>
-References: <188838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiled: 1.8.4 > 1.9.2
+Date: Mon, 29 Aug 2022 18:38:07 +0000
+Message-ID: <188839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188838#issuecomment-1230708127
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188839
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Bumped version. Upstream removed support for qmake and now only supports qbs.
 
-  29 packages built:
+cc @SuperSandro2000 for review.
+###### Things done
 
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.xiaomi_ble
-- python310Packages.atc-ble
-- python310Packages.bluetooth-sensor-state-data
-- python310Packages.bthome-ble
-- python310Packages.govee-ble
-- python310Packages.inkbird-ble
-- python310Packages.moat-ble
-- python310Packages.qingping-ble
-- python310Packages.sensor-state-data
-- python310Packages.sensorpush-ble
-- python310Packages.thermobeacon-ble
-- python310Packages.thermopro-ble
-- python310Packages.xiaomi-ble
-- python39Packages.atc-ble
-- python39Packages.bluetooth-sensor-state-data
-- python39Packages.bthome-ble
-- python39Packages.govee-ble
-- python39Packages.inkbird-ble
-- python39Packages.moat-ble
-- python39Packages.qingping-ble
-- python39Packages.sensor-state-data
-- python39Packages.sensorpush-ble
-- python39Packages.thermobeacon-ble
-- python39Packages.thermopro-ble
-- python39Packages.xiaomi-ble
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/188839
+base-commit: a04a4bbbeb5476687a5a1444a187c4b2877233ed
