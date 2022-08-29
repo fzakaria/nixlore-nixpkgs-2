@@ -1,27 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "astutecat" <astutecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagsuite: init at 1.80
-Date: Mon, 29 Aug 2022 20:45:22 +0000
-Message-ID: <188718.rc957779708@nixpkgs.nixlore.dev>
-In-Reply-To: <188718.rc957767519@nixpkgs.nixlore.dev>
-References: <188718@nixpkgs.nixlore.dev> <188718.rc957767519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zld: 1.3.3 -> 1.3.4
+Date: Mon, 29 Aug 2022 20:47:40 +0000
+Message-ID: <188830.rc957781519@nixpkgs.nixlore.dev>
+In-Reply-To: <188830.rc957761045@nixpkgs.nixlore.dev>
+References: <188830@nixpkgs.nixlore.dev> <188830.rc957761045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188718#discussion_r957779708
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188830#discussion_r957781519
+X-GitHub-Login: astutecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/pagsuite/default.nix b/pkgs/applications/science/math/pagsuite/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  pname = "pagsuite";
-> +  version = "1.80";
-> +
-> +  src = fetchzip {
-> +    url = "https://gitlab.com/kumm/${pname}/-/raw/master/releases/${pname}_${builtins.replaceStrings ["."] ["_"] version}.zip";
-> +    stripRoot = false;
-> +    postFetch = ''mv $out/${pname}*/* $out'';
-> +    sha256 = "sha256-JuRuDPhKKBGz8jUBkZcZW5s2berOewjsPNR/n7kuofY=";
+> diff --git a/pkgs/development/tools/zld/default.nix b/pkgs/development/tools/zld/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "zld";
+> -  version = "1.3.3";
+> +  version = "1.3.4";
+>    src = fetchzip {
+>      url = "https://github.com/michaeleisel/zld/releases/download/${version}/zld.zip";
+>      sha256 = "0qb4l7a4vhpnzkgzhw0jivz40jr5gdhqfyynhbkhn7ryh5s52d1p";
 
-Done.
+whoops, sorry about that - I've updated and pushed.
