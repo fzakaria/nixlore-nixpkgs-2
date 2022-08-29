@@ -1,23 +1,24 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: init at 2.11.0
-Date: Mon, 29 Aug 2022 14:56:14 +0000
-Message-ID: <188777.c1230427048@nixpkgs.nixlore.dev>
-In-Reply-To: <188777@nixpkgs.nixlore.dev>
-References: <188777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] z3: add 4.11
+Date: Mon, 29 Aug 2022 15:04:35 +0000
+Message-ID: <188650.rc957459229@nixpkgs.nixlore.dev>
+In-Reply-To: <188650.rc956783516@nixpkgs.nixlore.dev>
+References: <188650@nixpkgs.nixlore.dev> <188650.rc956783516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188777#issuecomment-1230427048
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188650#discussion_r957459229
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > You need to update the fallback paths too.
-> 
-> 
-> 
-> If you read the top post you'll see that this in another PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34634,9 +34634,10 @@ with pkgs;
+>  
+>  
+>    inherit (callPackages ../applications/science/logic/z3 { python = python2; })
+> +    z3_4_11
+>      z3_4_8
+>      z3_4_7;
 
-I'm on my phone, so it was hidden.
-
-Just cherry-pick into this branch so they land together.
+If you _do_ choose to remove it, add it to `aliases.nix`.
