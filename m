@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: init at 2.11.0
-Date: Mon, 29 Aug 2022 12:52:59 +0000
-Message-ID: <188777.rc957285890@nixpkgs.nixlore.dev>
-In-Reply-To: <188777.patch.6e56024e67fb@nixpkgs.nixlore.dev>
-References: <188777@nixpkgs.nixlore.dev> <188777.patch.6e56024e67fb@nixpkgs.nixlore.dev>
+Date: Mon, 29 Aug 2022 12:56:02 +0000
+Message-ID: <188777.rc957288819@nixpkgs.nixlore.dev>
+In-Reply-To: <188777.rc957285890@nixpkgs.nixlore.dev>
+References: <188777@nixpkgs.nixlore.dev> <188777.rc957285890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188777#discussion_r957285890
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188777#discussion_r957288819
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-9+rpYzI+SmxJn+EbYxjGv68Ucp22bdFUSy/4LkHkkDQ=";
 > +    patches = [ ./patches/flaky-tests.patch ];
 
-Is this still needed?
+yes
