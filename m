@@ -1,30 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
-Date: Mon, 29 Aug 2022 18:13:47 +0000
-Message-ID: <188354.rc957658289@nixpkgs.nixlore.dev>
-In-Reply-To: <188354.patch.905c19b10598@nixpkgs.nixlore.dev>
-References: <188354@nixpkgs.nixlore.dev> <188354.patch.905c19b10598@nixpkgs.nixlore.dev>
+Subject: Re: vscode: Fails to register service workers breaking web views
+Date: Mon, 29 Aug 2022 18:19:02 +0000
+Message-ID: <188222.c1230689146@nixpkgs.nixlore.dev>
+In-Reply-To: <188222@nixpkgs.nixlore.dev>
+References: <188222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r957658289
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188222#issuecomment-1230689146
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -1206,4 +1206,15 @@ runTests {
-> [...]
-> +    expected = [ ./testData/files/itchy.scratchy ];
-> +  };
-> +
-> +  testFindSuffix = {
-> +    expr = filesystem.findSuffix ".scratchy" ./testData/files;
-> +    expected = [ ./testData/files/itchy.scratchy ];
-> +  };
-> +
+I should have put the version of VS Code in the issue, apologies for that. Here is what I get when I check the version (with my flake locked on `nixos/nixpkgs/release-22.05`):
 
-Please add four test cases. For both functions, two scenarios:
+```bash
+➜ nix run .#vscode -- --version                          
+1.69.2
+3b889b090b5ad5793f524b5d1d39fda662b96a2a
+x64
+```
 
- - `expected = [ ]`
- - `expected` is two files, one of which is in a subdirectory, checking the recursiveness.
+Switching my flake to `nixos/nixpkgs` so it'll be using `master`, I get:
+
+```bash
+➜ nix run .#vscode -- --version 
+1.70.2
+e4503b30fc78200f846c62cf8091b76ff5547662
+x64
+```
+
+The issue persists for both of these versions unfortunately.
