@@ -1,43 +1,84 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] coqPackages.mkCoqDerivation: add a lib.overrideCoqDerivation function
-Date: Mon, 29 Aug 2022 06:02:50 +0000
-Message-ID: <188766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] coqPackages.mkCoqDerivation: add a coqPackages.lib.overrideCoqDerivation function
+Date: Mon, 29 Aug 2022 06:02:51 +0000
+Message-ID: <188766.patch.06ece659f097@nixpkgs.nixlore.dev>
+In-Reply-To: <188766@nixpkgs.nixlore.dev>
+References: <188766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188766/commits/06ece659f09716f744ee5e6fcf5565d7dcbab30b
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+`overrideCoqDerivation` allows end-users the ability to easily override
+arguments to the underlying call to `mkCoqDerivation` for a given Coq
+library.
 
-This PR adds a `coqPackages.lib.overrideCoqDerivation` function for easily overriding arguments to `mkCoqDerivation`.
-
-This PR also adds the beginnings of a testing architecture for the various Coq-related functions in Nixpkgs (with currently just a single test for `overrideCoqDerivation`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is similar to `haskell.lib.overrideCabal` for Haskell packages and
+`.overridePythonAttrs` for Python packges.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188766
-base-commit: 6c9c77dcd74a6e7c47f0a90f889bb6b65c88b04f
+ pkgs/build-support/coq/extra-lib.nix | 37 ++++++++++++++++++++++++++++
+ pkgs/top-level/coq-packages.nix      |  2 +-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/coq/extra-lib.nix b/pkgs/build-support/coq/extra-lib.nix
+index 65b48f511267..90600271d42b 100644
+--- a/pkgs/build-support/coq/extra-lib.nix
++++ b/pkgs/build-support/coq/extra-lib.nix
+@@ -142,4 +142,41 @@ with builtins; with lib; recursiveUpdate lib (rec {
+         if cl?case then compare cl.case var
+         else all (equal true) (zipListsWith compare cl.cases var); in
+     switch-if (map (cl: { cond = combine cl var; inherit (cl) out; }) clauses) default;
++
++  /* Override arguments to mkCoqDerivation for a Coq library.
++
++     This function allows you to easily override arguments to mkCoqDerivation,
++     even when they are not exposed by the Coq library directly.
++
++     Type: overrideCoqDerivation :: AttrSet -> CoqLibraryDerivation -> CoqLibraryDerivation
++
++     Example:
++
++     ```nix
++     coqPackages.lib.overrideCoqDerivation
++       {
++         defaultVersion = "9999";
++         release."9999".sha256 = "1lq8x86vd3vqqh2yq6hvyagpnhfq5wmk5pg2z0xq7b7dbbbhyfkw";
++       }
++       coqPackages.QuickChick;
++     ```
++
++     This example overrides the `defaultVersion` and `release` arguments that
++     are passed to `mkCoqDerivation` in the QuickChick derivation.
++
++     Note that there is a difference between using `.override` on a Coq
++     library vs this `overrideCoqDerivation` function. `.override` allows you
++     to modify arguments to the derivation itself, for instance by passing
++     different versions of dependencies:
++
++     ```nix
++     coqPackages.QuickCick.override { ssreflect = my-cool-ssreflect; }
++     ```
++
++     whereas `overrideCoqDerivation` allows you to override arguments to the
++     call to `mkCoqDerivation` in the Coq library.
++  */
++  overrideCoqDerivation = f: drv: (drv.override (args: {
++    mkCoqDerivation = drv_: (args.mkCoqDerivation drv_).override f;
++  }));
+ })
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index e013bf7cd1bc..0cf24f1d8b9f 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -11,7 +11,7 @@ let
+ 
+       metaFetch = import ../build-support/coq/meta-fetch/default.nix
+         {inherit lib stdenv fetchzip; };
+-      mkCoqDerivation = callPackage ../build-support/coq {};
++      mkCoqDerivation = lib.makeOverridable (callPackage ../build-support/coq {});
+ 
+       contribs = recurseIntoAttrs
+         (callPackage ../development/coq-modules/contribs {});
