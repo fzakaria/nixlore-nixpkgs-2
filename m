@@ -1,17 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.21.0 -> 1.21.1
-Date: Mon, 29 Aug 2022 13:05:49 +0000
-Message-ID: <188802.r1088646455@nixpkgs.nixlore.dev>
-In-Reply-To: <188802@nixpkgs.nixlore.dev>
-References: <188802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Black Box terminal & Marble library
+Date: Mon, 29 Aug 2022 13:06:05 +0000
+Message-ID: <188609.rc957300255@nixpkgs.nixlore.dev>
+In-Reply-To: <188609.rc957245537@nixpkgs.nixlore.dev>
+References: <188609@nixpkgs.nixlore.dev> <188609.rc957245537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188802#pullrequestreview-1088646455
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188609#discussion_r957300255
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1699,6 +1699,48 @@ with pkgs;
+> [...]
+> +      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [
+> +        gtk4
+> +      ];
+> +      mesonFlags = attrs.mesonFlags ++ [
+> +        "-Dgtk4=true"
+> +      ];
+> +    });
+> +  };
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+OK, sure
