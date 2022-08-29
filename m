@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: fix build
-Date: Mon, 29 Aug 2022 18:39:24 +0000
-Message-ID: <188350.c1230709657@nixpkgs.nixlore.dev>
-In-Reply-To: <188350@nixpkgs.nixlore.dev>
-References: <188350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
+Date: Mon, 29 Aug 2022 18:46:51 +0000
+Message-ID: <188354.rc957685742@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.rc957658289@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.rc957658289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188350#issuecomment-1230709657
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r957685742
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry I was on vacation.
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -1206,4 +1206,15 @@ runTests {
+> [...]
+> +    expected = [ ./testData/files/itchy.scratchy ];
+> +  };
+> +
+> +  testFindSuffix = {
+> +    expr = filesystem.findSuffix ".scratchy" ./testData/files;
+> +    expected = [ ./testData/files/itchy.scratchy ];
+> +  };
+> +
+
+Done
