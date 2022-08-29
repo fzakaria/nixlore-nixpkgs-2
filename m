@@ -1,19 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.32.0 -> 0.33.0
-Date: Mon, 29 Aug 2022 13:49:29 +0000
-Message-ID: <188813.c1230335868@nixpkgs.nixlore.dev>
-In-Reply-To: <188813@nixpkgs.nixlore.dev>
-References: <188813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Black Box terminal & Marble library
+Date: Mon, 29 Aug 2022 13:55:47 +0000
+Message-ID: <188609.rc957370768@nixpkgs.nixlore.dev>
+In-Reply-To: <188609.rc957240810@nixpkgs.nixlore.dev>
+References: <188609@nixpkgs.nixlore.dev> <188609.rc957240810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188813#issuecomment-1230335868
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188609#discussion_r957370768
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +, qt5
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "blackbox-terminal";
+> +  version = "0.12.0";
+> +
+> +  strictDeps = false;
 
-  1 package built:
-
-- fluxcd
+Yes, but the build breaks if it is enabled, which might be a future default.
