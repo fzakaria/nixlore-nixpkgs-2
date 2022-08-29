@@ -1,15 +1,17 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntfy: Web ui missing from binary
-Date: Mon, 29 Aug 2022 20:53:26 +0000
-Message-ID: <188695.c1230849964@nixpkgs.nixlore.dev>
-In-Reply-To: <188695@nixpkgs.nixlore.dev>
-References: <188695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pagsuite: init at 1.80
+Date: Mon, 29 Aug 2022 20:57:40 +0000
+Message-ID: <188718.r1089347124@nixpkgs.nixlore.dev>
+In-Reply-To: <188718@nixpkgs.nixlore.dev>
+References: <188718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188695#issuecomment-1230849964
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188718#pullrequestreview-1089347124
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I will look into this.
+Approved.
+
+Reviewed-by: azahi <azahi@users.noreply.github.com>
