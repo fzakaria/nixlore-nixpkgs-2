@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.standard-version: init
-Date: Mon, 29 Aug 2022 19:49:59 +0000
-Message-ID: <188418.c1230790052@nixpkgs.nixlore.dev>
-In-Reply-To: <188418@nixpkgs.nixlore.dev>
-References: <188418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/modules/config/gtk/gtk-icon-cache:_do_not?= =?utf-8?q?_generate_icon_caches_=E2=80=A6?=
+Date: Mon, 29 Aug 2022 19:50:20 +0000
+Message-ID: <188467.r1089272333@nixpkgs.nixlore.dev>
+In-Reply-To: <188467@nixpkgs.nixlore.dev>
+References: <188467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188418#issuecomment-1230790052
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188467#pullrequestreview-1089272333
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am especially eager to merge this as regenerating the nodeset takes 4/5 hours !! running a nixpkgs review at the moment
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
