@@ -1,15 +1,40 @@
-From: "tathougies" <tathougies@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] Merge pull request #187040 from NixOS/backport-186949-to-release-22.05
-Date: Tue, 30 Aug 2022 03:45:51 +0000
-Message-ID: <188915.patch.eddfa420ecd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux: 4.19.254 -> 4.19.255
+Date: Tue, 30 Aug 2022 03:45:52 +0000
+Message-ID: <188915.patch.b12014e4cfae@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/eddfa420ecd3994cf99fd8791760cd7c0e2e7fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/b12014e4cfae3e1b7c8e948367b7545a30386903
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eddfa420ecd3994cf99fd8791760cd7c0e2e7fcb is a merge and has no patch of its own.]
+(cherry picked from commit dc78e9719c907a15d63d282d5a8675445b881b0a)
+---
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index afa8423d578b..0981efb66a77 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.19.254";
++  version = "4.19.255";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1rd40wmdaymbly2zvf60mjqsflkd4n1y232qz0ixn1rfl28yz62i";
++    sha256 = "0hwa3g09cmllc2z01s2jqbczpznzdp3ldngx18k5c2ac7w394fbp";
+   };
+ } // (args.argsOverride or {}))
