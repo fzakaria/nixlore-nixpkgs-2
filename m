@@ -1,26 +1,26 @@
-From: "macalinao" <macalinao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: init at 0.8.11
-Date: Tue, 30 Aug 2022 18:07:21 +0000
-Message-ID: <188987.rc958786238@nixpkgs.nixlore.dev>
-In-Reply-To: <188987.rc958775096@nixpkgs.nixlore.dev>
-References: <188987@nixpkgs.nixlore.dev> <188987.rc958775096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
+Date: Tue, 30 Aug 2022 18:19:11 +0000
+Message-ID: <188986.rc958796043@nixpkgs.nixlore.dev>
+In-Reply-To: <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
+References: <188986@nixpkgs.nixlore.dev> <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#discussion_r958786238
-X-GitHub-Login: macalinao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188986#discussion_r958796043
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -43,89 +45,111 @@ let
->    };
->  
->    pname = "solc";
-> -  version = "0.8.13";
->    meta = with lib; {
->      description = "Compiler for Ethereum smart contract language Solidity";
->      homepage = "https://github.com/ethereum/solidity";
->      license = licenses.gpl3;
+> diff --git a/pkgs/tools/system/stacer/default.nix b/pkgs/tools/system/stacer/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, qtcharts
+> +, qttranslations
 
-updated
+```suggestion
+, qttools
+```
