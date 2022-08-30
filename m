@@ -1,41 +1,90 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freedv: fix build on darwin
-Date: Tue, 30 Aug 2022 03:16:34 +0000
-Message-ID: <188912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freedv: fix build on darwin
+Date: Tue, 30 Aug 2022 03:16:35 +0000
+Message-ID: <188912.patch.e61ffae1360e@nixpkgs.nixlore.dev>
+In-Reply-To: <188912@nixpkgs.nixlore.dev>
+References: <188912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188912/commits/e61ffae1360ee4e05daf7665e831514d07d20318
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #165422.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/188912
-base-commit: 05a7d8eda297c7599c4946936be550f7504da82c
+ pkgs/applications/radio/freedv/default.nix | 23 +++++++++++++++++++---
+ pkgs/top-level/all-packages.nix            |  4 +++-
+ 2 files changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+index df2379b6c704..9e400a11bee5 100644
+--- a/pkgs/applications/radio/freedv/default.nix
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -13,6 +13,10 @@
+ , hamlib
+ , wxGTK31-gtk3
+ , pulseSupport ? config.pulseaudio or stdenv.isLinux
++, AppKit
++, AVFoundation
++, Cocoa
++, CoreMedia
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +30,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-LPCY5gPinxJkfPfumKggI/JQorcW+Qw/ZAP6XQmPkeA=";
+   };
+ 
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace "if(APPLE)" "if(0)" \
++      --replace "\''${FREEDV_LINK_LIBS})" "\''${FREEDV_LINK_LIBS} \''${FREEDV_LINK_LIBS_OSX})" \
++      --replace "\''${RES_FILES})" "\''${RES_FILES} \''${FREEDV_SOURCES_OSX})"
++  '';
++
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     codec2
+     libsamplerate
+@@ -35,7 +47,13 @@ stdenv.mkDerivation rec {
+     speexdsp
+     hamlib
+     wxGTK31-gtk3
+-  ] ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ]);
++  ] ++ (if pulseSupport then [ libpulseaudio ] else [ portaudio ])
++  ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    AVFoundation
++    Cocoa
++    CoreMedia
++  ];
+ 
+   cmakeFlags = [
+     "-DUSE_INTERNAL_CODEC2:BOOL=FALSE"
+@@ -46,8 +64,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://freedv.org/";
+     description = "Digital voice for HF radio";
+     license = licenses.lgpl21;
+-    maintainers = with maintainers; [ mvs ];
++    maintainers = with maintainers; [ mvs wegank ];
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;  # see https://github.com/NixOS/nixpkgs/issues/165422
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 181ae50c8391..65501e1218de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27671,7 +27671,9 @@ with pkgs;
+       shiboken2;
+   };
+ 
+-  freedv = callPackage ../applications/radio/freedv { };
++  freedv = callPackage ../applications/radio/freedv {
++    inherit (darwin.apple_sdk.frameworks) AppKit AVFoundation Cocoa CoreMedia;
++  };
+ 
+   freemind = callPackage ../applications/misc/freemind {
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
