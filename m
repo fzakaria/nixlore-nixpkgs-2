@@ -1,51 +1,64 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] zynaddsubfx: pull upstream fix for -fno-common (mruby-zest)
-Date: Tue, 30 Aug 2022 03:46:25 +0000
-Message-ID: <188915.patch.a10998848d4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] mariadb: sha256 -> hash
+Date: Tue, 30 Aug 2022 03:46:26 +0000
+Message-ID: <188915.patch.ea6332c906fe@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/a10998848d4de77090a56230e60e952f947fb8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/ea6332c906fe169749c8cb5e700e6545469e2ecc
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change internal dependency mruby-zest fails to build on
--fno-common toolchain as:
-
-    ld: libmruby.a(nvg_context.o):mruby-nanovg/src/nvg_context.c:217: multiple definition of
-      `mrb_nvg_context_type'; libmruby.a(gem.o):mruby-widget-lib/src/gem.c:293: first defined here
-
-(cherry picked from commit 338484a75e756e7430d3edec20dcf8c3fff13992)
+(cherry picked from commit 9c6f7712a246d1c1aae7279de9684897dc015542)
 ---
- .../audio/zynaddsubfx/mruby-zest/default.nix             | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/sql/mariadb/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix b/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
-index 9dd5b583817d..1c9cb0a463dc 100644
---- a/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/mruby-zest/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , bison
- , git
- , python2
-@@ -71,6 +72,14 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./force-gcc-as-linker.patch
-     ./system-libuv.patch
-+
-+    # Pull upstream fix for -fno-common toolchains:
-+    #   https://github.com/mruby-zest/mruby-zest-build/issues/25
-+    (fetchpatch {
-+      name = "fno-common.patch";
-+      url = "https://github.com/mruby-zest/mruby-zest-build/commit/4eb88250f22ee684acac95d4d1f114df504e37a7.patch";
-+      sha256 = "0wg7qy1vg0mzcxagf35bv35dlr0q17pxjicigpf86yqppvgrzrsb";
-+    })
-   ];
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 50989a42e3e3..1f22010113ec 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -31,7 +31,7 @@ commonOptions = packageSettings: rec { # attributes common to both builds
  
-   # Add missing dependencies of deps/mruby-dir-glob/mrbgem.rake
+   src = fetchurl {
+     url = "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz";
+-    inherit (packageSettings) sha256;
++    inherit (packageSettings) hash;
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ]
+@@ -239,26 +239,26 @@ in {
+   mariadb_104 = mariadbPackage {
+     # Supported until 2024-06-18
+     version = "10.4.25";
+-    sha256 = "1y3ym8pb0pyra3dwy8sbzc4656c4y7g1savgyrsvf1mw2573r5pz";
++    hash = "sha256:1y3ym8pb0pyra3dwy8sbzc4656c4y7g1savgyrsvf1mw2573r5pz";
+   };
+   mariadb_105 = mariadbPackage {
+     # Supported until 2025-06-24
+     version = "10.5.16";
+-    sha256 = "19nj7ilk1aqs9zvvzhx4619pgfqjp7ac90ffr3fdaw4viljqfgn1";
++    hash = "sha256:19nj7ilk1aqs9zvvzhx4619pgfqjp7ac90ffr3fdaw4viljqfgn1";
+   };
+   mariadb_106 = mariadbPackage {
+     # Supported until 2026-07
+     version = "10.6.8";
+-    sha256 = "0f6lkvv0dbq64y7zpks7nvhy1n08gad0i0dp0s2zpgfcb62liaap";
++    hash = "sha256:0f6lkvv0dbq64y7zpks7nvhy1n08gad0i0dp0s2zpgfcb62liaap";
+   };
+   mariadb_107 = mariadbPackage {
+     # Supported until 2023-02
+     version = "10.7.4";
+-    sha256 = "0ws17azsw3f26pkphjkyxmmi9qbv9gwidvz0ll6g482m6afrrpbk";
++    hash = "sha256:0ws17azsw3f26pkphjkyxmmi9qbv9gwidvz0ll6g482m6afrrpbk";
+   };
+   mariadb_108 = mariadbPackage {
+     # Supported until 2023-05
+     version = "10.8.3";
+-    sha256 = "14h80lfb9b3rv3fd8nkljbqhx6dmwjnqkz6c3ynixb3na72sszl8";
++    hash = "sha256:14h80lfb9b3rv3fd8nkljbqhx6dmwjnqkz6c3ynixb3na72sszl8";
+   };
+ }
