@@ -1,17 +1,19 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "astutecat" <astutecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] find-tarballs.nix: Include patches
-Date: Tue, 30 Aug 2022 12:58:27 +0000
-Message-ID: <188626.c1231632496@nixpkgs.nixlore.dev>
-In-Reply-To: <188626@nixpkgs.nixlore.dev>
-References: <188626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zld: 1.3.3 -> 1.3.4
+Date: Tue, 30 Aug 2022 13:02:03 +0000
+Message-ID: <188830.c1231636676@nixpkgs.nixlore.dev>
+In-Reply-To: <188830@nixpkgs.nixlore.dev>
+References: <188830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188626#issuecomment-1231632496
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188830#issuecomment-1231636676
+X-GitHub-Login: astutecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a `git grep` both script doesn't seem to be documented or be tested.
+> Commit message should be: `zld: 1.3.3 -> 1.3.4`
+> 
+> https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
 
-I overlooked `find-tarballs.nix` is used in `pkgs/top-level/make-tarball.nix` to generate a json with all tarballs to download for a release, it seems to be used to feed Hydra. Maybe hydra is using `copy-tarballs.nix` with this file, so the changes would have no impact.
+apologies, should be fixed now.
