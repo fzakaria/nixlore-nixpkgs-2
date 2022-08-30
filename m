@@ -1,24 +1,17 @@
-From: "pawann-2000" <pawann-2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stacer
-Date: Tue, 30 Aug 2022 04:44:03 +0000
-Message-ID: <188921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.8.0 -> 1.9.0
+Date: Tue, 30 Aug 2022 05:26:25 +0000
+Message-ID: <188824.r1089647330@nixpkgs.nixlore.dev>
+In-Reply-To: <188824@nixpkgs.nixlore.dev>
+References: <188824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188921
-X-GitHub-Login: pawann-2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188824#pullrequestreview-1089647330
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Stacer is an open source system optimizer and application monitor that helps users to manage entire system with different aspects, its an all in one system utility.
+Approved.
 
-**Metadata**
-
-* homepage URL: https://oguzhaninan.github.io/Stacer-Web/
-* source URL: https://github.com/oguzhaninan/Stacer
-* license:  GPL-3.0 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188921
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
