@@ -1,15 +1,17 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keepmenu
-Date: Mon, 29 Aug 2022 02:00:47 +0000
-Message-ID: <163594.c1229656143@nixpkgs.nixlore.dev>
-In-Reply-To: <163594@nixpkgs.nixlore.dev>
-References: <163594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepmenu: init at 1.2.2
+Date: Tue, 30 Aug 2022 14:55:55 +0000
+Message-ID: <163667.c1231784165@nixpkgs.nixlore.dev>
+In-Reply-To: <163667@nixpkgs.nixlore.dev>
+References: <163667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163594#issuecomment-1229656143
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163667#issuecomment-1231784165
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for reviewer
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1150
