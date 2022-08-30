@@ -1,57 +1,40 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] newsflash: fix adding xdg-open to PATH
-Date: Tue, 30 Aug 2022 03:46:57 +0000
-Message-ID: <188915.patch.827b9dfc86e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] linux: 5.15.60 -> 5.15.61
+Date: Tue, 30 Aug 2022 03:46:58 +0000
+Message-ID: <188915.patch.2979783becff@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/827b9dfc86e79beeda0dfeca0d5b3674e1d04e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/2979783becff7a2beb8f7b0c0e3b2ad8b3b94148
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd7ccff1f3435195035a1deeb610809fc28bbbb9)
+(cherry picked from commit 7aeb316e7e6884aa4aa4291106f775fd07ab0598)
 ---
- .../networking/feedreaders/newsflash/default.nix     | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-index fdecf62c6a43..71836c382e89 100644
---- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-@@ -15,8 +15,8 @@
- , webkitgtk
- , glib-networking
- , librsvg
--, xdg-utils
- , gst_all_1
-+, xdg-utils
- }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index db9cc5611277..ab9bdee6c30d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- stdenv.mkDerivation rec {
-@@ -78,9 +78,6 @@ stdenv.mkDerivation rec {
+ buildLinux (args // rec {
+-  version = "5.15.60";
++  version = "5.15.61";
  
-     # SVG support for gdk-pixbuf
-     librsvg
--
--    # Open links in browser
--    xdg-utils
-   ] ++ (with gst_all_1; [
-     # Audio & video support for webkitgtk WebView
-     gstreamer
-@@ -89,6 +86,13 @@ stdenv.mkDerivation rec {
-     gst-plugins-bad
-   ]);
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -15,6 +15,6 @@ buildLinux (args // rec {
  
-+  preFixup = ''
-+    gappsWrapperArgs+=(--suffix PATH : "${lib.makeBinPath [
-+      # Open links in browser
-+      xdg-utils
-+    ]}")
-+  '';
-+
-   meta = with lib; {
-     description = "A modern feed reader designed for the GNOME desktop";
-     homepage = "https://gitlab.com/news-flash/news_flash_gtk";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0yi3bvqz4qn8nvgr910ic09zvpisafwi282j0y2gvbvgr7vlb59d";
++    sha256 = "0hpx0ziz162lc41jwi2ybj3qgidinjcsp71lchvmp6h0vyiddj9v";
+   };
+ } // (args.argsOverride or { }))
