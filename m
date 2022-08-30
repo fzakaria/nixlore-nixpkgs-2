@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changie: 1.8.0 -> 1.9.0
-Date: Tue, 30 Aug 2022 06:09:56 +0000
-Message-ID: <188824.r1089681802@nixpkgs.nixlore.dev>
-In-Reply-To: <188824@nixpkgs.nixlore.dev>
-References: <188824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell: 1.7.0 -> 1.7.1
+Date: Tue, 30 Aug 2022 06:12:40 +0000
+Message-ID: <188827.c1231190634@nixpkgs.nixlore.dev>
+In-Reply-To: <188827@nixpkgs.nixlore.dev>
+References: <188827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188824#pullrequestreview-1089681802
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188827#issuecomment-1231190634
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I am sorry. I left Alejandra on and didn't notice :/ will fix.
