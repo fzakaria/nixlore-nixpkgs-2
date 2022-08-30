@@ -1,20 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 5.16.7 -> 5.18.1
-Date: Tue, 30 Aug 2022 19:39:54 +0000
-Message-ID: <189008.c1232086914@nixpkgs.nixlore.dev>
-In-Reply-To: <189008@nixpkgs.nixlore.dev>
-References: <189008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmcbeans: init at 1.4.0
+Date: Tue, 30 Aug 2022 19:40:15 +0000
+Message-ID: <188890.rc958862336@nixpkgs.nixlore.dev>
+In-Reply-To: <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
+References: <188890@nixpkgs.nixlore.dev> <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189008#issuecomment-1232086914
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#discussion_r958862336
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/tmcbeans/default.nix b/pkgs/applications/editors/tmcbeans/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  };
+> +
+> +  buildCommand = ''
+> +    # Unpack and perform some path patching.
+> +    unzip $src
+> +    patchShebangs .
+> +
+> +    rm tmcbeans/bin/*.exe
 
-  2 packages built:
-
-- python310Packages.peaqevcore
-- python39Packages.peaqevcore
+There are more `exe` files.
+```suggestion
+    find -name \*.exe -exec rm -f {} \;
+```
