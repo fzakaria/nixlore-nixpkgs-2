@@ -1,31 +1,27 @@
 From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: streamline HA setup
-Date: Tue, 30 Aug 2022 07:30:33 +0000
-Message-ID: <185231.rc958105897@nixpkgs.nixlore.dev>
-In-Reply-To: <185231.rc958020275@nixpkgs.nixlore.dev>
-References: <185231@nixpkgs.nixlore.dev> <185231.rc958020275@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 07:42:49 +0000
+Message-ID: <185231.rc958118146@nixpkgs.nixlore.dev>
+In-Reply-To: <185231.rc957431819@nixpkgs.nixlore.dev>
+References: <185231@nixpkgs.nixlore.dev> <185231.rc957431819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#discussion_r958105897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185231#discussion_r958118146
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -33,15 +33,40 @@ in
+> diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
+> @@ -65,14 +65,38 @@ import ../make-test-python.nix ({ pkgs, ... }:
 > [...]
-> +      type = types.bool;
-> +      default = cfg.role == "server";
-> +      defaultText = literalExpression ''cfg.role == "server"'';
-> +      example = false;
-> +      description = lib.mdDoc ''
-> +        Initialize a cluster if k3s is started for the first time.
-> +
-> +        If the cluster is already initialized, this option has no effect.
+> +          clusterInit = false;
+> +          extraFlags = "--no-deploy coredns,servicelb,traefik,local-storage,metrics-server --pause-image test.local/pause:local --node-ip 192.168.1.3";
+> +        };
+> +        networking.firewall.allowedTCPPorts = [ 2379 2380 6443 ];
+> +        networking.firewall.allowedUDPPorts = [ 8472 ];
+> +        networking.firewall.trustedInterfaces = [ "flannel.1" ];
+> +        networking.useDHCP = false;
+> +        networking.defaultGateway = "192.168.1.3";
 
-I can expose the `--datastore-endpoint` option. Then assert that it is `etcd` if we're enabling cluster-init.
-
-Finally I can change the defaults to be sqlite without cluster-init, to stick closer to upstream.
-
-Does that seem a good solution?
+I have no idea, I was just copying the other server definitions.
