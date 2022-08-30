@@ -1,39 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.torchvision: 1.13.0 -> 1.13.1
-Date: Tue, 30 Aug 2022 20:20:14 +0000
-Message-ID: <189013.patch.aba6cd17c478@nixpkgs.nixlore.dev>
-In-Reply-To: <189013@nixpkgs.nixlore.dev>
-References: <189013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
+Date: Tue, 30 Aug 2022 20:22:39 +0000
+Message-ID: <188948.rc958896130@nixpkgs.nixlore.dev>
+In-Reply-To: <188948@nixpkgs.nixlore.dev>
+References: <188948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189013/commits/aba6cd17c4785a82e6261cc00316cf97862a1ed2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948#discussion_r958896130
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytorch/vision/releases/tag/v0.13.1
----
- pkgs/development/python-modules/torchvision/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libvdwxc/default.nix b/pkgs/development/libraries/libvdwxc/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  hardeningDisable = [
+> +    "format"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Portable C library of density functionals with van der Waals interactions for density functional theory";
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index 594aee03431e..c44413ba4948 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -24,13 +24,13 @@ let
-   cudaArchStr = lib.optionalString cudaSupport lib.strings.concatStringsSep ";" torch.cudaArchList;
- in buildPythonPackage rec {
-   pname = "torchvision";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "vision";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-nIE1HvmAhRh3Hvj3qlF52sN9LGIorLiXlLtN7tzQxqU=";
-+    hash = "sha256-QlUAFAG6zEDCDSXR5n2CznspU3fT0kbqySzofGLPgK4=";
-   };
- 
-   nativeBuildInputs = [ libpng ninja which ]
+`pkgs/development/libraries` these days has a `science` subdir that this probably belongs in.
