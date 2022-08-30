@@ -1,206 +1,210 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] nixos/*: <screen> -> <programlisting>
-Date: Tue, 30 Aug 2022 16:30:11 +0000
-Message-ID: <188993.patch.0cfcb5908cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] nixos/*: convert multiline inline code to listings
+Date: Tue, 30 Aug 2022 16:30:12 +0000
+Message-ID: <188993.patch.7d102d113abd@nixpkgs.nixlore.dev>
 In-Reply-To: <188993@nixpkgs.nixlore.dev>
 References: <188993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993/commits/0cfcb5908cc7164236f78cd21e02cc168dd028ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993/commits/7d102d113abd84dd29bed71cd589f1c68a7f7f3d
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-most of the screen tags used in option docs are actually listings of
-some sort. nsd had a notable exception where its screen usage was pretty
-much a raw markdown block that made most sense to convert into docbook lists.
+presumably it was not intended to have these blocks rendered inline, and
+markdown conversion would be messy as well.
 ---
- nixos/modules/misc/label.nix                  |  9 ++--
- nixos/modules/services/development/zammad.nix |  6 +--
- nixos/modules/services/networking/nsd.nix     | 47 +++++++++++--------
- nixos/modules/services/web-apps/discourse.nix |  6 +--
- nixos/modules/system/activation/top-level.nix |  6 +--
- nixos/modules/system/boot/initrd-ssh.nix      | 11 +++--
- 6 files changed, 47 insertions(+), 38 deletions(-)
+ nixos/modules/services/databases/cockroachdb.nix     |  4 ++--
+ nixos/modules/services/hardware/lcd.nix              |  4 ++--
+ nixos/modules/services/logging/awstats.nix           |  8 ++++----
+ nixos/modules/services/networking/3proxy.nix         | 12 ++++++------
+ .../modules/services/networking/hylafax/options.nix  |  4 ++--
+ nixos/modules/services/security/hockeypuck.nix       |  4 ++--
+ nixos/modules/virtualisation/lxcfs.nix               |  6 +++---
+ nixos/modules/virtualisation/lxd.nix                 |  6 +++---
+ 8 files changed, 24 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/misc/label.nix b/nixos/modules/misc/label.nix
-index b97cbaa26304..e51e935c5c27 100644
---- a/nixos/modules/misc/label.nix
-+++ b/nixos/modules/misc/label.nix
-@@ -32,13 +32,14 @@ in
-         Useful for not loosing track of configurations built from different
-         nixos branches/revisions, e.g.:
+diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+index b8d7321d00f5..850fed6d541d 100644
+--- a/nixos/modules/services/databases/cockroachdb.nix
++++ b/nixos/modules/services/databases/cockroachdb.nix
+@@ -68,12 +68,12 @@ in
+           like datacenter.  The tiers and order must be the same on all nodes.
+           Including more tiers is better than including fewer. For example:
  
--        <screen>
-+        <programlisting>
-         #!/bin/sh
-         today=`date +%Y%m%d`
-         branch=`(cd nixpkgs ; git branch 2>/dev/null | sed -n '/^\* / { s|^\* ||; p; }')`
-         revision=`(cd nixpkgs ; git rev-parse HEAD)`
-         export NIXOS_LABEL_VERSION="$today.$branch-''${revision:0:7}"
--        nixos-rebuild switch</screen>
-+        nixos-rebuild switch
-+        </programlisting>
-       '';
-     };
- 
-@@ -53,12 +54,12 @@ in
-         Useful for not loosing track of configurations built with
-         different options, e.g.:
- 
--        <screen>
-+        <programlisting>
-         {
-           system.nixos.tags = [ "with-xen" ];
-           virtualisation.xen.enable = true;
-         }
--        </screen>
-+        </programlisting>
-       '';
-     };
- 
-diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
-index e81eef3c0a51..b18906f776f5 100644
---- a/nixos/modules/services/development/zammad.nix
-+++ b/nixos/modules/services/development/zammad.nix
-@@ -160,9 +160,9 @@ in
-           Needs to be a 64 byte long string of hexadecimal
-           characters. You can generate one by running
- 
--          <screen>
--          <prompt>$ </prompt>openssl rand -hex 64 >/path/to/secret_key_base_file
--          </screen>
+-          <literal>
 +          <programlisting>
-+          openssl rand -hex 64 >/path/to/secret_key_base_file
-+          </programlisting>
+               country=us,region=us-west,datacenter=us-west-1b,rack=12
+               country=ca,region=ca-east,datacenter=ca-east-2,rack=4
  
-           This should be a string, not a nix path, since nix paths are
-           copied into the world-readable nix store.
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index cf2afcacc528..8fc171b23217 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -215,22 +215,28 @@ let
+               planet=earth,province=manitoba,colo=secondary,power=3
+-          </literal>
++          </programlisting>
+         '';
+       };
+ 
+diff --git a/nixos/modules/services/hardware/lcd.nix b/nixos/modules/services/hardware/lcd.nix
+index c817225c1f21..7eb5f58d9fbb 100644
+--- a/nixos/modules/services/hardware/lcd.nix
++++ b/nixos/modules/services/hardware/lcd.nix
+@@ -72,9 +72,9 @@ in with lib; {
+             values, you can run the <command>lsusb</command> command. Example
+             output:
+ 
+-            <literal>
++            <programlisting>
+             Bus 005 Device 002: ID 0403:c630 Future Technology Devices International, Ltd lcd2usb interface
+-            </literal>
++            </programlisting>
+ 
+             In this case the vendor id is 0403 and the product id is c630.
+           '';
+diff --git a/nixos/modules/services/logging/awstats.nix b/nixos/modules/services/logging/awstats.nix
+index ad87c3bd907f..3d116f1118ea 100644
+--- a/nixos/modules/services/logging/awstats.nix
++++ b/nixos/modules/services/logging/awstats.nix
+@@ -29,9 +29,9 @@ let
+           The log file to be scanned.
+ 
+           For mail, set this to
+-          <literal>
++          <programlisting>
+           journalctl $OLD_CURSOR -u postfix.service | ''${pkgs.perl}/bin/perl ''${pkgs.awstats.out}/share/awstats/tools/maillogconvert.pl standard |
+-          </literal>
++          </programlisting>
+         '';
+       };
+ 
+@@ -42,9 +42,9 @@ let
+           The log format being used.
+ 
+           For mail, set this to
+-          <literal>
++          <programlisting>
+           %time2 %email %email_r %host %host_r %method %url %code %bytesd
+-          </literal>
++          </programlisting>
+         '';
+       };
+ 
+diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
+index 9fc1dac7c280..fb11f5bc05eb 100644
+--- a/nixos/modules/services/networking/3proxy.nix
++++ b/nixos/modules/services/networking/3proxy.nix
+@@ -23,17 +23,17 @@ in {
+ 
+         Example users file with plain-text passwords:
+ 
+-        <literal>
++        <programlisting>
+           test1:CL:password1
+           test2:CL:password2
+-        </literal>
++        </programlisting>
+ 
+         Example users file with md5-crypted passwords:
+ 
+-        <literal>
++        <programlisting>
+           test1:CR:$1$tFkisVd2$1GA8JXkRmTXdLDytM/i3a1
+           test2:CR:$1$rkpibm5J$Aq1.9VtYAn0JrqZ8M.1ME.
+-        </literal>
++        </programlisting>
+ 
+         You can generate md5-crypted passwords via https://unix4lyfe.org/crypt/
+         Note that htpasswd tool generates incompatible md5-crypted passwords.
+@@ -130,7 +130,7 @@ in {
+ 
+               Double authentication is possible, e.g.
+ 
+-              <literal>
++              <programlisting>
+                 {
+                   auth = [ "iponly" "strong" ];
+                   acl = [
+@@ -144,7 +144,7 @@ in {
+                     }
                    ];
-         description = ''
-           Listed primary servers are allowed to notify this secondary server.
--          <screen><![CDATA[
--          Format: <ip> <key-name | NOKEY | BLOCKED>
- 
--          <ip> either a plain IPv4/IPv6 address or range. Valid patters for ranges:
--          * 10.0.0.0/24            # via subnet size
--          * 10.0.0.0&255.255.255.0 # via subnet mask
--          * 10.0.0.1-10.0.0.254    # via range
-+          Format: <literal>&lt;ip&gt; &lt;key-name | NOKEY | BLOCKED&gt;</literal>
- 
--          A optional port number could be added with a '@':
--          * 2001:1234::1@1234
-+          <literal>&lt;ip&gt;</literal> either a plain IPv4/IPv6 address or range.
-+          Valid patters for ranges:
-+          <itemizedlist>
-+            <listitem><para><literal>10.0.0.0/24</literal>: via subnet size</para></listitem>
-+            <listitem><para><literal>10.0.0.0&amp;255.255.255.0</literal>: via subnet mask</para></listitem>
-+            <listitem><para><literal>10.0.0.1-10.0.0.254</literal>: via range</para></listitem>
-+          </itemizedlist>
- 
--          <key-name | NOKEY | BLOCKED>
--          * <key-name> will use the specified TSIG key
--          * NOKEY      no TSIG signature is required
--          * BLOCKED    notifies from non-listed or blocked IPs will be ignored
--          * ]]></screen>
-+          A optional port number could be added with a '@':
-+          <itemizedlist>
-+            <listitem><para><literal>2001:1234::1@1234</literal></para></listitem>
-+          </itemizedlist>
-+
-+          <literal>&lt;key-name | NOKEY | BLOCKED&gt;</literal>
-+          <itemizedlist>
-+            <listitem><para><literal>&lt;key-name&gt;</literal> will use the specified TSIG key</para></listitem>
-+            <listitem><para><literal>NOKEY</literal> no TSIG signature is required</para></listitem>
-+            <listitem><para><literal>BLOCKED</literal>notifies from non-listed or blocked IPs will be ignored</para></listitem>
-+          </itemizedlist>
-         '';
-       };
- 
-@@ -347,15 +353,16 @@ let
-         description = ''
-           This primary server will notify all given secondary servers about
-           zone changes.
--          <screen><![CDATA[
--          Format: <ip> <key-name | NOKEY>
- 
--          <ip> a plain IPv4/IPv6 address with on optional port number (ip@port)
-+          Format: <literal>&lt;ip&gt; &lt;key-name | NOKEY&gt;</literal>
-+
-+          <literal>&lt;ip&gt;</literal> a plain IPv4/IPv6 address with on optional port number (ip@port)
- 
--          <key-name | NOKEY>
--          * <key-name> sign notifies with the specified key
--          * NOKEY      don't sign notifies
--          ]]></screen>
-+          <literal>&lt;key-name | NOKEY&gt;</literal>
-+          <itemizedlist>
-+            <listitem><para><literal>&lt;key-name&gt;</literal> sign notifies with the specified key</para></listitem>
-+            <listitem><para><literal>NOKEY</literal> don't sign notifies</para></listitem>
-+          </itemizedlist>
-         '';
-       };
- 
-diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-index a1ab3bfca4a6..49db9d8da5a9 100644
---- a/nixos/modules/services/web-apps/discourse.nix
-+++ b/nixos/modules/services/web-apps/discourse.nix
-@@ -68,9 +68,9 @@ in
-           Needs to be a 64 byte long string of hexadecimal
-           characters. You can generate one by running
- 
--          <screen>
--          <prompt>$ </prompt>openssl rand -hex 64 >/path/to/secret_key_base_file
--          </screen>
-+          <programlisting>
-+          openssl rand -hex 64 >/path/to/secret_key_base_file
-+          </programlisting>
- 
-           This should be a string, not a nix path, since nix paths are
-           copied into the world-readable nix store.
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 76150cc95999..9f27727cbf8b 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -172,9 +172,9 @@ in
-         To switch to a specialised configuration
-         (e.g. <literal>fewJobsManyCores</literal>) at runtime, run:
- 
--        <screen>
--        <prompt># </prompt>sudo /run/current-system/specialisation/fewJobsManyCores/bin/switch-to-configuration test
--        </screen>
+                 }
+-              </literal>
++              </programlisting>
+               In this example strong username authentication is not required to access 192.168.0.0/16.
+             '';
+           };
+diff --git a/nixos/modules/services/networking/hylafax/options.nix b/nixos/modules/services/networking/hylafax/options.nix
+index 79275d628b60..4b013ec55496 100644
+--- a/nixos/modules/services/networking/hylafax/options.nix
++++ b/nixos/modules/services/networking/hylafax/options.nix
+@@ -180,13 +180,13 @@ in
+         readable only by the <literal>uucp</literal> user.
+         See hosts.hfaxd(5) for details.
+         This configuration permits access for all users:
+-        <literal>
 +        <programlisting>
-+        sudo /run/current-system/specialisation/fewJobsManyCores/bin/switch-to-configuration test
+           environment.etc."hosts.hfaxd" = {
+             mode = "0600";
+             user = "uucp";
+             text = ".*";
+           };
+-        </literal>
++        </programlisting>
+         Note that host-based access can be controlled with
+         <option>config.systemd.sockets.hylafax-hfaxd.listenStreams</option>;
+         by default, only 127.0.0.1 is permitted to connect.
+diff --git a/nixos/modules/services/security/hockeypuck.nix b/nixos/modules/services/security/hockeypuck.nix
+index 6fdad13f2556..43e90c646054 100644
+--- a/nixos/modules/services/security/hockeypuck.nix
++++ b/nixos/modules/services/security/hockeypuck.nix
+@@ -49,7 +49,7 @@ in {
+         the database yourself.
+ 
+         Example:
+-        <literal>
++        <programlisting>
+           services.postgresql = {
+             enable = true;
+             ensureDatabases = [ "hockeypuck" ];
+@@ -58,7 +58,7 @@ in {
+               ensurePermissions."DATABASE hockeypuck" = "ALL PRIVILEGES";
+             }];
+           };
+-        </literal>
 +        </programlisting>
        '';
-       type = types.attrsOf (types.submodule (
-         local@{ ... }: let
-diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-index 265399e562fc..171c51308a79 100644
---- a/nixos/modules/system/boot/initrd-ssh.nix
-+++ b/nixos/modules/system/boot/initrd-ssh.nix
-@@ -51,12 +51,13 @@ in
-         Specify SSH host keys to import into the initrd.
+     };
+   };
+diff --git a/nixos/modules/virtualisation/lxcfs.nix b/nixos/modules/virtualisation/lxcfs.nix
+index b2457403463a..7d2879a95f4b 100644
+--- a/nixos/modules/virtualisation/lxcfs.nix
++++ b/nixos/modules/virtualisation/lxcfs.nix
+@@ -19,9 +19,9 @@ in {
+           This enables LXCFS, a FUSE filesystem for LXC.
+           To use lxcfs in include the following configuration in your
+           container configuration:
+-          <code>
+-            virtualisation.lxc.defaultConfig = "lxc.include = ''${pkgs.lxcfs}/share/lxc/config/common.conf.d/00-lxcfs.conf";
+-          </code>
++          <programlisting>
++          virtualisation.lxc.defaultConfig = "lxc.include = ''${pkgs.lxcfs}/share/lxc/config/common.conf.d/00-lxcfs.conf";
++          </programlisting>
+         '';
+       };
+   };
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index f1eabee5ffaf..e81edf67f3c3 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -26,9 +26,9 @@ in {
  
-         To generate keys, use
--        <citerefentry><refentrytitle>ssh-keygen</refentrytitle><manvolnum>1</manvolnum></citerefentry>:
-+        <citerefentry><refentrytitle>ssh-keygen</refentrytitle><manvolnum>1</manvolnum></citerefentry>
-+        as root:
+           Most of the time, you'll also want to start lxcfs, so
+           that containers can "see" the limits:
+-          <code>
+-            virtualisation.lxc.lxcfs.enable = true;
+-          </code>
++          <programlisting>
++          virtualisation.lxc.lxcfs.enable = true;
++          </programlisting>
+         '';
+       };
  
--        <screen>
--        <prompt># </prompt>ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
--        <prompt># </prompt>ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
--        </screen>
-+        <programlisting>
-+        ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
-+        ssh-keygen -t ed25519 -N "" -f /etc/secrets/initrd/ssh_host_ed25519_key
-+        </programlisting>
- 
-         <warning>
-           <para>
