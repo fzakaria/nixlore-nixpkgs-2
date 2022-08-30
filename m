@@ -1,40 +1,27 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bundler: add meta
-Date: Tue, 30 Aug 2022 17:07:46 +0000
-Message-ID: <188995.patch.d055a2ec1e75@nixpkgs.nixlore.dev>
-In-Reply-To: <188995@nixpkgs.nixlore.dev>
-References: <188995@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wibo:_0.2.0_=E2=86=92_0.2.4?=
+Date: Tue, 30 Aug 2022 17:08:25 +0000
+Message-ID: <188797.rc958733940@nixpkgs.nixlore.dev>
+In-Reply-To: <188797.rc957612620@nixpkgs.nixlore.dev>
+References: <188797@nixpkgs.nixlore.dev> <188797.rc957612620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188995/commits/d055a2ec1e75e8c7c34bc51c9d5604740b92722b
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188797#discussion_r958733940
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/emulators/wibo/default.nix b/pkgs/applications/emulators/wibo/default.nix
+> @@ -1,24 +1,40 @@
+> [...]
+> +    unzip
+>    ];
+>  
+> +  doCheck = true;
+> +  # Test step from https://github.com/decompals/wibo/blob/main/.github/workflows/ci.yml
+> +  checkPhase = let
+> +    gc = fetchurl {
+> +      url = "https://cdn.discordapp.com/attachments/727918646525165659/917185027656286218/GC_WII_COMPILERS.zip";
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 46e5b8b3aa7a..8daf80400209 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -1,4 +1,4 @@
--{ buildRubyGem, ruby, writeScript }:
-+{ lib, buildRubyGem, ruby, writeScript }:
- 
- buildRubyGem rec {
-   inherit ruby;
-@@ -21,4 +21,11 @@ buildRubyGem rec {
-   postFixup = ''
-     sed -i -e "s/activate_bin_path/bin_path/g" $out/bin/bundle
-   '';
-+
-+  meta = with lib; {
-+    description = "Manage your Ruby application's gem dependencies";
-+    homepage = "https://bundler.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [anthonyroussel];
-+  };
- }
+In such case `allowUnfree = true` will be required, despite the fact that `doCheck = false;`. I don't think it's good, since wibo is actually free (MIT).
