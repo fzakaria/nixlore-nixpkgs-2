@@ -1,41 +1,53 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "Nathanael Robbins" <nejrobbins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psst: add .desktop file
-Date: Tue, 30 Aug 2022 18:24:12 +0000
-Message-ID: <189002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psst: add .desktop file
+Date: Tue, 30 Aug 2022 18:24:13 +0000
+Message-ID: <189002.patch.4e5a4eb4d617@nixpkgs.nixlore.dev>
+In-Reply-To: <189002@nixpkgs.nixlore.dev>
+References: <189002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189002/commits/4e5a4eb4d617575f3163228ebb0feab41c24eb5d
 X-GitHub-Login: robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add .desktop file to allow launching from application menus and fixes the location of the program icon to properly display. Closes #188953
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189002
-base-commit: 3402d9c4a4fe77e245c1b3b061997a83e6f7504e
+ pkgs/applications/audio/psst/default.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
+index 5d41661b6d53..a3d05f97e45e 100644
+--- a/pkgs/applications/audio/psst/default.nix
++++ b/pkgs/applications/audio/psst/default.nix
+@@ -1,5 +1,17 @@
+-{ lib, fetchFromGitHub, rustPlatform, alsa-lib, atk, cairo, dbus, gdk-pixbuf, glib, gtk3, pango, pkg-config }:
++{ lib, fetchFromGitHub, rustPlatform, alsa-lib, atk, cairo, dbus, gdk-pixbuf, glib, gtk3, pango, pkg-config, makeDesktopItem }:
+ 
++let
++  desktopItem = makeDesktopItem {
++    name = "Psst";
++    exec = "psst-gui";
++    comment = "Fast and multi-platform Spotify client with native GUI";
++    desktopName = "Psst";
++    type = "Application";
++    categories = [ "Audio" "AudioVideo" ];
++    icon = "psst";
++    terminal = false;
++  };
++in
+ rustPlatform.buildRustPackage rec {
+   pname = "psst";
+   version = "unstable-2022-05-19";
+@@ -29,7 +41,10 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   postInstall = ''
+-    install -Dm444 psst-gui/assets/logo_512.png $out/share/icons/${pname}.png
++    mkdir -pv $out/share/icons/hicolor/512x512/apps
++    install -Dm444 psst-gui/assets/logo_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++    mkdir -pv $out/share/applications
++    ln -s ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ 
+   meta = with lib; {
