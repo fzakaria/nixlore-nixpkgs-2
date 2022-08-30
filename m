@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/lightdm: make lightdm user shell bash"
-Date: Tue, 30 Aug 2022 11:36:12 +0000
-Message-ID: <187466.merged.1661859372@nixpkgs.nixlore.dev>
-In-Reply-To: <187466@nixpkgs.nixlore.dev>
-References: <187466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xorg.libX11:_1.7.2_=E2=86=92_1.8.1?=
+Date: Tue, 30 Aug 2022 11:38:02 +0000
+Message-ID: <187454.rc958367118@nixpkgs.nixlore.dev>
+In-Reply-To: <187454.patch.1ab5ab5fca0f@nixpkgs.nixlore.dev>
+References: <187454@nixpkgs.nixlore.dev> <187454.patch.1ab5ab5fca0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187466
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187454#discussion_r958367118
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f6381644892d1bb903f8c2a55ba282de0b564b5.
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -858,11 +858,11 @@ lib.makeScope newScope (self: with self; {
+>    # THIS IS A GENERATED FILE.  DO NOT EDIT!
+>    libX11 = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libxcb, xtrans }: stdenv.mkDerivation {
+>      pname = "libX11";
+> -    version = "1.7.2";
+> +    version = "1.8.1";
+>      builder = ./builder.sh;
+>      src = fetchurl {
+>        url = "mirror://xorg/individual/lib/libX11-1.7.2.tar.bz2";
+
+This seems wrong
