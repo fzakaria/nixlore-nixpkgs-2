@@ -1,24 +1,15 @@
-From: "Schlaefer" <Schlaefer@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package request] gmusicbrowser
-Date: Tue, 30 Aug 2022 07:27:55 +0000
-Message-ID: <188928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpu-x: 4.3.1 -> 4.4.0
+Date: Tue, 30 Aug 2022 07:33:00 +0000
+Message-ID: <188784.closed.1661844780@nixpkgs.nixlore.dev>
+In-Reply-To: <188784@nixpkgs.nixlore.dev>
+References: <188784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188928
-X-GitHub-Login: Schlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188784
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Jukebox for large collections of mp3/ogg/flac/mpc files
-
-**Metadata**
-
-* homepage URL: https://gmusicbrowser.org/
-* source URL: https://github.com/squentin/gmusicbrowser
-* license: gpl3+ 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/188928
+Closed without merging.
