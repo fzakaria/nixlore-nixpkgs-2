@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_aws-sdk-cpp:_unpin_i686_instead_remove_failing_?= =?utf-8?q?test_and_mark_broken_w=E2=80=A6?=
-Date: Tue, 30 Aug 2022 17:33:39 +0000
-Message-ID: <188983.rc958756448@nixpkgs.nixlore.dev>
-In-Reply-To: <188983.patch.b77a8d11f29c@nixpkgs.nixlore.dev>
-References: <188983@nixpkgs.nixlore.dev> <188983.patch.b77a8d11f29c@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 17:40:59 +0000
+Message-ID: <188983.rc958762671@nixpkgs.nixlore.dev>
+In-Reply-To: <188983.rc958756448@nixpkgs.nixlore.dev>
+References: <188983@nixpkgs.nixlore.dev> <188983.rc958756448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188983#discussion_r958756448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188983#discussion_r958762671
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # building ec2 runs out of memory: cc1plus: out of memory allocating 33554372 bytes after a total of 74424320 bytes
 > +    broken = ((builtins.elem "ec2" apis) || (builtins.elem "*" apis));
 
-I think that's only an issue if `stdenv.buildPlatform.is32bit`.
+At least Hydra still succeeds: https://hydra.nixos.org/job/nixpkgs/trunk/aws-sdk-cpp.x86_64-linux
