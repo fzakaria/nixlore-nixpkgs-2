@@ -1,12 +1,12 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gomod2nix: init at 1.5.0
-Date: Tue, 30 Aug 2022 13:43:07 +0000
-Message-ID: <188272.rc958500519@nixpkgs.nixlore.dev>
-In-Reply-To: <188272.rc958478640@nixpkgs.nixlore.dev>
-References: <188272@nixpkgs.nixlore.dev> <188272.rc958478640@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 13:45:34 +0000
+Message-ID: <188272.rc958503530@nixpkgs.nixlore.dev>
+In-Reply-To: <188272.rc958489884@nixpkgs.nixlore.dev>
+References: <188272@nixpkgs.nixlore.dev> <188272.rc958489884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272#discussion_r958500519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188272#discussion_r958503530
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/go/gomod2nix/default.nix b/pkgs/build-support/go/gomod2nix/default.nix
 > @@ -0,0 +1,431 @@
 > [...]
-> +  (
-> +    let
-> +      goVersion = goMod.go;
-> +      goAttr = "go_" + (replaceStrings [ "." ] [ "_" ] goVersion);
+> +        inherit go modulesStruct defaultPackage goMod pwd;
+> +      };
+> +
+> +      pname = attrs.pname or (baseNameOf defaultPackage);
+> +
 > +    in
-> +    (
-> +      if hasAttr goAttr pkgs then pkgs.${goAttr}
-> +      else trace "go.mod specified Go version ${goVersion} but doesn't exist. Falling back to ${pkgs.go.version}." pkgs.go
+> +    warnIf (buildFlags != "" || buildFlagsArray != "")
+> +      "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
 
-yeah higher compile lower usually works, as long as "Falling back" uses the latest go we have it's probably good
+this behavior is the same as the existing buildGoModule behavior
 
-also yeah the version in go.mod is *meant* (sometimes devs don't actually update this) to specify the *lowest* version of go it compiles with
-Using a newer one should always be preferable unless something actually breaks
+I guess if we're hoping to fix some of the other existing pain points we could look through for strings that mention "ldflags" or "tags" which while it could have false positives it should show up a lot less frequently
+not sure how the performance would be but I think we can assume there would be a string less than 200 characters or an array of strings less than 30 items in length
