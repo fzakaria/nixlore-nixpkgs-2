@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pybase64: 1.2.2 -> 1.2.3
+Subject: Re: [PATCH 0/1] cri-o: 1.24.2 -> 1.25.0
 Date: Tue, 30 Aug 2022 07:49:57 +0000
-Message-ID: <188741.merged.1661845797@nixpkgs.nixlore.dev>
-In-Reply-To: <188741@nixpkgs.nixlore.dev>
-References: <188741@nixpkgs.nixlore.dev>
+Message-ID: <188934.r1089800257@nixpkgs.nixlore.dev>
+In-Reply-To: <188934@nixpkgs.nixlore.dev>
+References: <188934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188741
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188934#pullrequestreview-1089800257
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37cd0a2802a37076cf9f9ceae1c88ce761d47dbf.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
