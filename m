@@ -1,43 +1,79 @@
-From: "Yaya" <mak@nyantec.com>
+From: "Danielle Hutzley" <endergeryt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nextcloud: 23.0.7 -> 23.0.8, 24.0.3 -> 24.0.4
-Date: Tue, 30 Aug 2022 03:45:31 +0000
-Message-ID: <188915.patch.42ca6231ff5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] minetest: 5.5.1 -> 5.6.0
+Date: Tue, 30 Aug 2022 03:45:32 +0000
+Message-ID: <188915.patch.43626f1d6386@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/42ca6231ff5abf45ac6e0dce0bfb45549121c57f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/43626f1d63869cb56f2c5fb477bb231c2904a079
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/changelog/#latest23
-https://nextcloud.com/changelog/#latest24
-(cherry picked from commit 333c145d41fbf9404faeec028a773e0c1f41369b)
+(cherry picked from commit 5bf982e2f4c4ecc194230212d51011c78897c7b8)
 ---
- pkgs/servers/nextcloud/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/irrlichtmt/default.nix | 12 +++++++-----
+ pkgs/games/minetest/default.nix                   | 12 +++++++-----
+ 2 files changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 01cdddfd398f..bf3e80d09303 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -46,13 +46,13 @@ in {
+diff --git a/pkgs/development/libraries/irrlichtmt/default.nix b/pkgs/development/libraries/irrlichtmt/default.nix
+index e7537404f09c..5865b876207a 100644
+--- a/pkgs/development/libraries/irrlichtmt/default.nix
++++ b/pkgs/development/libraries/irrlichtmt/default.nix
+@@ -16,13 +16,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "irrlichtmt";
+-  version = "1.9.0mt5";
++  version = "1.9.0mt7";
+ 
+   src = fetchFromGitHub {
+     owner = "minetest";
+     repo = "irrlicht";
+     rev = version;
+-    sha256 = "sha256-ocsO4nKab2YxHY1qqZbF4OErpBKmG4V+psgC40APs8s=";
++    sha256 = "sha256-Eu7zW3mXl7GPRmLnKjt/dPoZ64HPYulI7MO1dJfj+10=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,9 +30,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # https://github.com/minetest/minetest/pull/10729
+-  postPatch = lib.optionalString withTouchSupport ''
+-    substituteInPlace include/IrrCompileConfig.h \
+-      --replace '//#define _IRR_LINUX_X11_XINPUT2_' '#define _IRR_LINUX_X11_XINPUT2_'
++  postPatch = lib.optionalString (!withTouchSupport) ''
++    sed -i '1i #define NO_IRR_LINUX_X11_XINPUT2_' include/IrrCompileConfig.h
++
++    # HACK: Fix mistake in build script
++    sed -i '/''${X11_Xi_LIB}/d' source/Irrlicht/CMakeLists.txt
    '';
  
-   nextcloud23 = generic {
--    version = "23.0.7";
--    sha256 = "89a53d3447d1dcb7ea382d18accf52223040336d08899f0b7568c6dd8a36cd50";
-+    version = "23.0.8";
-+    sha256 = "ac3d042253399be25a2aa01c799dec75a1459b6ae453874414f6528cc2ee5061";
+   buildInputs = [
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index ed6b2deda509..4bc2e24329ea 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -132,12 +132,14 @@ let
    };
  
-   nextcloud24 = generic {
--    version = "24.0.3";
--    sha256 = "320c81f9b902922b4bcef3eacf858596a14347fd45bddd26dac198562d212439";
-+    version = "24.0.4";
-+    sha256 = "d107426f8e1c193db882a04c844f9bc7e7eeb7c21e46c46197e5154d6d6ac28e";
+   v5 = {
+-    version = "5.5.1";
+-    sha256 = "sha256-ssaDy6tYxhXGZ1+05J5DwoKYnfhKIKtZj66DOV84WxA=";
+-    dataSha256 = "sha256-SI6I1wXbB0CgTmIemm3VY9DNnWMoI5bt/hqRwHlUl4k=";
++    version = "5.6.0";
++    sha256 = "sha256-wcbYcVHs4L0etOwUBjKvzsmZtnpOxpFgLV8nx3UfJQI=";
++    dataSha256 = "sha256-TVaDHYstFEuT0nBExwLE1PtM1CZh71t9CRxC9rEYTd4=";
    };
  
-   # tip: get the sha with:
++  mkClient = version: generic (version // { buildClient = true; buildServer = false; });
++  mkServer = version: generic (version // { buildClient = false; buildServer = true; });
+ in {
+-  minetestclient_5 = generic (v5 // { buildClient = true; buildServer = false; });
+-  minetestserver_5 = generic (v5 // { buildClient = false; buildServer = true; });
++  minetestclient_5 = mkClient v5;
++  minetestserver_5 = mkServer v5;
+ }
