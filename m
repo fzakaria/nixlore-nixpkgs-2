@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] ccache: 4.6 -> 4.6.1
-Date: Tue, 30 Aug 2022 03:46:19 +0000
-Message-ID: <188915.patch.3a98132fb576@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] linuxPackages.xpadneo: 0.9.1 -> 0.9.4
+Date: Tue, 30 Aug 2022 03:46:20 +0000
+Message-ID: <188915.patch.83d33f927973@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/3a98132fb576d873b181535e77197d8f7b249992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/83d33f92797386db3a78cf59940d6a5e8b5f7887
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a925882648ca00b141ece4b95d66fe3f4afd0f9)
+(cherry picked from commit dcbe29d119564582006e1eb500c8d73250b4ae57)
 ---
- pkgs/development/tools/misc/ccache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/xpadneo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index 8b5e61580590..98ae2d42ba40 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index c5aa09a88608..829344eec3ec 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -2,13 +2,13 @@
  
- let ccache = stdenv.mkDerivation rec {
-   pname = "ccache";
--  version = "4.6";
-+  version = "4.6.1";
+ stdenv.mkDerivation rec {
+   pname = "xpadneo";
+-  version = "0.9.1";
++  version = "0.9.4";
  
    src = fetchFromGitHub {
-     owner = pname;
+     owner = "atar-axis";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "011i1aczv4nixq4gvjixcd73df2xplcrldfv0w12yaz5iy4vaw6b";
-+    sha256 = "sha256-XcelGBb5bRLZKSbtC2J40d6CsSF/ZF3eJW0UXe1Y40A=";
+-    rev = "v${version}";
+-    hash = "sha256-VUcS4OzvPj0o627ZWIOBqEAQJ4JuMCMjgaZoMkL/IHc=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-4zd+x9uYl0lJgePM9LEgLYFqvcw6VPF/CbR1XiYSwGE=";
    };
  
-   outputs = [ "out" "man" ];
+   setSourceRoot = ''
