@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] vkBasalt: 0.3.2.5 -> 0.3.2.6
-Date: Tue, 30 Aug 2022 03:46:18 +0000
-Message-ID: <188915.patch.8675f6ceb692@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] ccache: 4.6 -> 4.6.1
+Date: Tue, 30 Aug 2022 03:46:19 +0000
+Message-ID: <188915.patch.3a98132fb576@nixpkgs.nixlore.dev>
 In-Reply-To: <188915@nixpkgs.nixlore.dev>
 References: <188915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/8675f6ceb692d78fb3d61482d0b423c2865e2e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188915/commits/3a98132fb576d873b181535e77197d8f7b249992
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b971c83e6a191820731b1cc1397bca33f0fbf7a)
+(cherry picked from commit 6a925882648ca00b141ece4b95d66fe3f4afd0f9)
 ---
- pkgs/tools/graphics/vkBasalt/default.nix | 4 ++--
+ pkgs/development/tools/misc/ccache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vkBasalt/default.nix b/pkgs/tools/graphics/vkBasalt/default.nix
-index b0b9c9b07b41..5ace5af97e50 100644
---- a/pkgs/tools/graphics/vkBasalt/default.nix
-+++ b/pkgs/tools/graphics/vkBasalt/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+index 8b5e61580590..98ae2d42ba40 100644
+--- a/pkgs/development/tools/misc/ccache/default.nix
++++ b/pkgs/development/tools/misc/ccache/default.nix
+@@ -15,13 +15,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "vkBasalt";
--  version = "0.3.2.5";
-+  version = "0.3.2.6";
+ let ccache = stdenv.mkDerivation rec {
+   pname = "ccache";
+-  version = "4.6";
++  version = "4.6.1";
  
    src = fetchFromGitHub {
-     owner = "DadSchoorse";
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-1UHxPtpmkDNOJwKXVlRN2lpvRm4XPHNwxOBpEikXxqA=";
-+    sha256 = "sha256-wk/bmbwdE1sBZPlD+EqXfQWDITIfCelTpoFBtNtZV8Q=";
+-    sha256 = "011i1aczv4nixq4gvjixcd73df2xplcrldfv0w12yaz5iy4vaw6b";
++    sha256 = "sha256-XcelGBb5bRLZKSbtC2J40d6CsSF/ZF3eJW0UXe1Y40A=";
    };
  
-   nativeBuildInputs = [ glslang meson ninja pkg-config ];
+   outputs = [ "out" "man" ];
