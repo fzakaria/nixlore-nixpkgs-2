@@ -1,41 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.37.2 -> 2.37.3
-Date: Tue, 30 Aug 2022 20:43:51 +0000
-Message-ID: <189018.patch.447182e04db8@nixpkgs.nixlore.dev>
-In-Reply-To: <189018@nixpkgs.nixlore.dev>
-References: <189018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.lamdera: init at 1.0.1
+Date: Tue, 30 Aug 2022 20:44:59 +0000
+Message-ID: <188783.rc958913648@nixpkgs.nixlore.dev>
+In-Reply-To: <188783.rc958909652@nixpkgs.nixlore.dev>
+References: <188783@nixpkgs.nixlore.dev> <188783.rc958909652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189018/commits/447182e04db8615f32bff21812ec420202caefd3
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188783#discussion_r958913648
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lore.kernel.org/git/xmqqzgflk211.fsf@gitster.g/T/#u
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +
+> +  installPhase = ''
+> +    install -m755 -D $src $out/bin/lamdera
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = https://lamdera.com;
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 20cc283af989..95327f31ddcd 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -28,7 +28,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.37.2";
-+  version = "2.37.3";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "sha256-HD2cghxFOOem2sMKSvi9jc/k9lH5VHTFJrUvg0BtsAM=";
-+    sha256 = "sha256-gUZB1/YWWc+8F4JdBGJJnKFAPjn/U9dqhRIFDmSD6Ho=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+should we be using strings @ajs124 ?
