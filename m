@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix glibc locales on cross endian
-Date: Tue, 30 Aug 2022 15:35:51 +0000
-Message-ID: <188381.rc958639464@nixpkgs.nixlore.dev>
-In-Reply-To: <188381.patch.81c37edce4ce@nixpkgs.nixlore.dev>
-References: <188381@nixpkgs.nixlore.dev> <188381.patch.81c37edce4ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicom2nifti: 2.3.0 -> 2.4.3
+Date: Tue, 30 Aug 2022 16:01:55 +0000
+Message-ID: <188536.c1231867524@nixpkgs.nixlore.dev>
+In-Reply-To: <188536@nixpkgs.nixlore.dev>
+References: <188536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188381#discussion_r958639464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188536#issuecomment-1231867524
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-> @@ -19,19 +19,27 @@ callPackage ./common.nix { inherit stdenv; } {
->  
->    extraNativeBuildInputs = [ glibc ];
->  
-> +  LOCALEDEF_FLAGS = [
-> +    # See comment below
-
-```suggestion
-    # /tmp as a prefix, meaning that the locale-archive is placed in
-    # /tmp/nix/store/...-glibc-.../lib/locale/locale-archive.
-```
+@ofborg build python310Packages.dicom2nifti
