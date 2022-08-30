@@ -1,42 +1,25 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Tue, 30 Aug 2022 22:20:31 +0000
-Message-ID: <189028.patch.134802862ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <189028@nixpkgs.nixlore.dev>
-References: <189028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.36.6 -> 2.36.7
+Date: Tue, 30 Aug 2022 22:25:46 +0000
+Message-ID: <188815.c1232231812@nixpkgs.nixlore.dev>
+In-Reply-To: <188815@nixpkgs.nixlore.dev>
+References: <188815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028/commits/134802862ffad8cf1c40298529ae719ff575f05c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188815#issuecomment-1232231812
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index 822b19e02dbc..3adb6f829ab2 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -14,15 +14,15 @@ buildPythonPackage rec {
-     hash = "sha256-iNLQu9c8Q3B+FXMObRTtxqE3B/siJIlIlCH6T0rX+sY=";
-   };
- 
-+  patches = [
-+    ./0001-locate-libnvidia-ml.so.1-on-NixOS.patch
-+  ];
-+
-   # no tests
-   doCheck = false;
- 
-   pythonImportsCheck = [ "pynvml" ];
- 
--  patches = [
--    ./0001-locate-libnvidia-ml.so.1-on-NixOS.patch
--  ];
--
-   meta = {
-     description = "Python Bindings for the NVIDIA Management Library";
-     homepage = "https://pypi.org/project/nvidia-ml-py";
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-188815-to-release-22.05 origin/release-22.05
+cd .worktree/backport-188815-to-release-22.05
+git checkout -b backport-188815-to-release-22.05
+ancref=$(git merge-base f3b7d6414b06eb493ed7f258a6938be440b7cdaf cb40cdf49a9dfb5ebaa4dbfbc564420803e5a5cb)
+git cherry-pick -x $ancref..cb40cdf49a9dfb5ebaa4dbfbc564420803e5a5cb
+```
