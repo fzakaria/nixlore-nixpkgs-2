@@ -1,51 +1,26 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "macalinao" <macalinao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wibo:_0.2.0_=E2=86=92_0.2.4?=
-Date: Tue, 30 Aug 2022 18:07:19 +0000
-Message-ID: <188797.rc958786218@nixpkgs.nixlore.dev>
-In-Reply-To: <188797.rc957612620@nixpkgs.nixlore.dev>
-References: <188797@nixpkgs.nixlore.dev> <188797.rc957612620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: init at 0.8.11
+Date: Tue, 30 Aug 2022 18:07:21 +0000
+Message-ID: <188987.rc958786238@nixpkgs.nixlore.dev>
+In-Reply-To: <188987.rc958775096@nixpkgs.nixlore.dev>
+References: <188987@nixpkgs.nixlore.dev> <188987.rc958775096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188797#discussion_r958786218
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#discussion_r958786238
+X-GitHub-Login: macalinao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wibo/default.nix b/pkgs/applications/emulators/wibo/default.nix
-> @@ -1,24 +1,40 @@
-> [...]
-> +    unzip
->    ];
+> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+> @@ -43,89 +45,111 @@ let
+>    };
 >  
-> +  doCheck = true;
-> +  # Test step from https://github.com/decompals/wibo/blob/main/.github/workflows/ci.yml
-> +  checkPhase = let
-> +    gc = fetchurl {
-> +      url = "https://cdn.discordapp.com/attachments/727918646525165659/917185027656286218/GC_WII_COMPILERS.zip";
+>    pname = "solc";
+> -  version = "0.8.13";
+>    meta = with lib; {
+>      description = "Compiler for Ethereum smart contract language Solidity";
+>      homepage = "https://github.com/ethereum/solidity";
+>      license = licenses.gpl3;
 
-Right, we would also have to wrap the checkPhase in an `optionalString doCheck` so that gc would not evaluate when allowUnfree = false.
-
-```diff
-   doCheck = false;
-   # Test step from https://github.com/decompals/wibo/blob/main/.github/workflows/ci.yml
-   checkPhase = let
--    gc = fetchurl {
--      url = "https://cdn.discordapp.com/attachments/727918646525165659/917185027656286218/GC_WII_COMPILERS.zip";
--      hash = "sha256-iT5i/PUe37aEB9zoW0k+ic9ZDnkWn6Us6IOHtsjI9qc=";
-+    gc = srcOnly {
-+      name = "GC_WII_COMPILERS";
-+      src = fetchurl {
-+        url = "https://cdn.discordapp.com/attachments/727918646525165659/917185027656286218/GC_WII_COMPILERS.zip";
-+        hash = "sha256-iT5i/PUe37aEB9zoW0k+ic9ZDnkWn6Us6IOHtsjI9qc=";
-+      };
-+      meta.license = lib.licenses.unfree;
-     };
--  in ''
-+  in lib.optionalString doCheck ''
-     unzip ${gc}
-     MWCIncludes=. ./wibo GC/2.7/mwcceppc.exe -c ../test/test.c
-     file test.o | grep "ELF 32-bit"
-```
-
-I think this is important because Hydra should not under any circumstance download and serve GC_WII_COMPILERS.
+updated
