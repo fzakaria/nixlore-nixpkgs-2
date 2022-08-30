@@ -1,15 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwndbg: 2022.01.05 -> 2022.08.30
-Date: Tue, 30 Aug 2022 23:45:59 +0000
-Message-ID: <189001.merged.1661903159@nixpkgs.nixlore.dev>
-In-Reply-To: <189001@nixpkgs.nixlore.dev>
-References: <189001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doppler: 3.41.0 -> 3.42.0
+Date: Tue, 30 Aug 2022 23:49:33 +0000
+Message-ID: <188942.c1232285337@nixpkgs.nixlore.dev>
+In-Reply-To: <188942@nixpkgs.nixlore.dev>
+References: <188942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188942#issuecomment-1232285337
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1cf9e9f8d49977082486764e7518157f7bc2ca7.
+Result of `nixpkgs-review pr 188942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- doppler
