@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
-Date: Tue, 30 Aug 2022 15:25:34 +0000
-Message-ID: <188948.r1090524289@nixpkgs.nixlore.dev>
-In-Reply-To: <188948@nixpkgs.nixlore.dev>
-References: <188948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfp: 0.5.5 -> 1.0.0
+Date: Tue, 30 Aug 2022 15:26:34 +0000
+Message-ID: <188847.c1231823470@nixpkgs.nixlore.dev>
+In-Reply-To: <188847@nixpkgs.nixlore.dev>
+References: <188847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948#pullrequestreview-1090524289
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188847#issuecomment-1231823470
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Let's see if now it works
