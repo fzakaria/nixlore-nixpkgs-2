@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: fix build on darwin
-Date: Tue, 30 Aug 2022 13:12:27 +0000
-Message-ID: <188912.c1231649592@nixpkgs.nixlore.dev>
-In-Reply-To: <188912@nixpkgs.nixlore.dev>
-References: <188912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zld: 1.3.3 -> 1.3.4
+Date: Tue, 30 Aug 2022 13:14:25 +0000
+Message-ID: <188830.r1090298533@nixpkgs.nixlore.dev>
+In-Reply-To: <188830@nixpkgs.nixlore.dev>
+References: <188830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188912#issuecomment-1231649592
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188830#pullrequestreview-1090298533
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knl `authorizationStatusForMediaType` is on macOS 10.14+. Maybe we just need to bump the SDK version?
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
