@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.moto: disable failing tests after werkzeug update
-Date: Tue, 30 Aug 2022 19:16:56 +0000
-Message-ID: <188962.c1232065342@nixpkgs.nixlore.dev>
-In-Reply-To: <188962@nixpkgs.nixlore.dev>
-References: <188962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
+Date: Tue, 30 Aug 2022 19:22:05 +0000
+Message-ID: <188993.c1232070084@nixpkgs.nixlore.dev>
+In-Reply-To: <188993@nixpkgs.nixlore.dev>
+References: <188993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188962#issuecomment-1232065342
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#issuecomment-1232070084
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunate about the regressions, but I think this is the right path for now to help stabilize staging-next.
+Hehe I see, I think using an approximate version is also fine then, like maybe just the latest master version? Make sure to mention that it might not be exactly the same though.
