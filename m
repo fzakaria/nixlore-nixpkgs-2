@@ -1,27 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
-Date: Tue, 30 Aug 2022 19:36:07 +0000
-Message-ID: <188986.rc958859271@nixpkgs.nixlore.dev>
-In-Reply-To: <188986.rc958857502@nixpkgs.nixlore.dev>
-References: <188986@nixpkgs.nixlore.dev> <188986.rc958857502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 5.16.7 -> 5.18.1
+Date: Tue, 30 Aug 2022 19:39:54 +0000
+Message-ID: <189008.c1232086914@nixpkgs.nixlore.dev>
+In-Reply-To: <189008@nixpkgs.nixlore.dev>
+References: <189008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188986#discussion_r958859271
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189008#issuecomment-1232086914
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/stacer/default.nix b/pkgs/tools/system/stacer/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "oguzhaninan";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0qndzzkbq6abapvwq202kva8j619jdn9977sbqmmfs9zkjz4mbsd";
-> +  };
-> +
+Result of `nixpkgs-review pr 189008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess, we can submit this fix to upstream.
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
