@@ -1,34 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
-Date: Tue, 30 Aug 2022 19:33:42 +0000
-Message-ID: <188986.rc958857502@nixpkgs.nixlore.dev>
-In-Reply-To: <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
-References: <188986@nixpkgs.nixlore.dev> <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmcbeans: init at 1.4.0
+Date: Tue, 30 Aug 2022 19:36:00 +0000
+Message-ID: <188890.rc958859184@nixpkgs.nixlore.dev>
+In-Reply-To: <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
+References: <188890@nixpkgs.nixlore.dev> <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188986#discussion_r958857502
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#discussion_r958859184
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/stacer/default.nix b/pkgs/tools/system/stacer/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/applications/editors/tmcbeans/default.nix b/pkgs/applications/editors/tmcbeans/default.nix
+> @@ -0,0 +1,70 @@
 > [...]
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "oguzhaninan";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0qndzzkbq6abapvwq202kva8j619jdn9977sbqmmfs9zkjz4mbsd";
-> +  };
+> +  nativeBuildInputs = [ makeWrapper unzip ];
+> +  buildInputs = [ perl libicns imagemagick ];
 > +
+> +  meta = {
+> +    description = "A customized version of the Netbeans IDE for Java, C, C++ and PHP with the Test My Code system installed";
+> +    homepage = "https://www.mooc.fi";
+> +    license = lib.licenses.asl20;
 
-```suggestion
-  postPatch = ''
-    substituteInPlace stacer/Managers/app_manager.cpp \
-      --replace 'qApp->applicationDirPath() + "/translations"' \
-                'QStandardPaths::locate(QStandardPaths::AppDataLocation, "translations", QStandardPaths::LocateDirectory)'
-  '';
-
-```
+How did you determine the license? I couldn't find anything relevant on their webpage or in the zip file, nor did I find a link to the source code.
