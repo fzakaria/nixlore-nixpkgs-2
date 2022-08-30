@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oslo-db: 12.0.0 -> 12.1.0
-Date: Tue, 30 Aug 2022 21:41:42 +0000
-Message-ID: <189025.patch.6d09a0268c80@nixpkgs.nixlore.dev>
-In-Reply-To: <189025@nixpkgs.nixlore.dev>
-References: <189025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] default-crate-overrides: prost-build needs protobuf
+Date: Tue, 30 Aug 2022 21:55:08 +0000
+Message-ID: <189026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189025/commits/6d09a0268c8082923cbee097ef40af07f6340b13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189026
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 7a393e69e741..6f50c4cbffb3 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "12.0.0";
-+  version = "12.1.0";
- 
-   src = fetchPypi {
-     pname = "oslo.db";
-     inherit version;
--    sha256 = "sha256-EFuxQWOk7GG85z+N8ZADLIdZiJuA8B1ZrsdwR+cN24c=";
-+    sha256 = "sha256-NekFa19t537lMlld8CX6iG4qstxIN4v11vTobdN8v3Y=";
-   };
- 
-   nativeBuildInputs = [ pbr ];
+The [prost-build crate](https://lib.rs/crates/prost-build) expects to find the `protobuf` binary at a location pointed to by `$PROTOC`.  This adds that.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189026
+base-commit: c128da46bf6f5e24a92e66927ce79a0f6bfc7ea4
