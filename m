@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Datadog fix python integration
-Date: Tue, 30 Aug 2022 11:37:39 +0000
-Message-ID: <185805.c1231545047@nixpkgs.nixlore.dev>
-In-Reply-To: <185805@nixpkgs.nixlore.dev>
-References: <185805@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build Jekyll site due to Nokogiri failures
+Date: Tue, 30 Aug 2022 13:07:59 +0000
+Message-ID: <185841.c1231643982@nixpkgs.nixlore.dev>
+In-Reply-To: <185841@nixpkgs.nixlore.dev>
+References: <185841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185805#issuecomment-1231545047
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185841#issuecomment-1231643982
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-185805-to-release-22.05 origin/release-22.05
-cd .worktree/backport-185805-to-release-22.05
-git checkout -b backport-185805-to-release-22.05
-ancref=$(git merge-base 7e5ce549220729d6a3ebe08c5a6a0325be7a8641 fab8a905ab871c3c054e2ff9951de7a96160f0d0)
-git cherry-pick -x $ancref..fab8a905ab871c3c054e2ff9951de7a96160f0d0
-```
+As a temporary solution, try replacing `nokogiri`'s hash in `gemset.nix` with ` sha256-ecJ5KYsvIv1Odg9JmQx5MENrrBsc/v97rP8ZLzDt6jw=` and re-running?
