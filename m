@@ -1,15 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2022-02-21 -> 2022-08-26
-Date: Tue, 30 Aug 2022 11:41:20 +0000
-Message-ID: <188909.merged.1661859680@nixpkgs.nixlore.dev>
-In-Reply-To: <188909@nixpkgs.nixlore.dev>
-References: <188909@nixpkgs.nixlore.dev>
+Subject: psst missing desktop entry
+Date: Tue, 30 Aug 2022 11:48:29 +0000
+Message-ID: <188953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188909
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188953
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70c3bfea5719751840a48a149f22fe356dd7d26b.
+### Describe the bug
+I'm unable to launch `psst-gui` from my application launcher due to it missing the [`psst.desktop`](https://github.com/jpochyla/psst/blob/master/.pkg/psst.desktop) entry
+
+### Notify maintainers
+@vbrandl & @peterhoeg
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.10, NixOS, 22.11 (Raccoon), 22.11.20220809.36cc29d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.0pre20220810_8f3fdef`
+ - channels(root): `"home-manager, nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/5yyw0c73qqqqy3brz1ny4vm0fz72jj79-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188953
