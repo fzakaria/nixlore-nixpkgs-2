@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch{,-bin}: rename from pytorch{,-bin}
-Date: Tue, 30 Aug 2022 17:14:57 +0000
-Message-ID: <188984.c1231944521@nixpkgs.nixlore.dev>
-In-Reply-To: <188984@nixpkgs.nixlore.dev>
-References: <188984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.lamdera: init at 1.0.1
+Date: Tue, 30 Aug 2022 17:15:38 +0000
+Message-ID: <188783.merged.1661879738@nixpkgs.nixlore.dev>
+In-Reply-To: <188783@nixpkgs.nixlore.dev>
+References: <188783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188984#issuecomment-1231944521
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188783
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's neither the pname nor part of the description I don't believe so. Probably something to take up with the search people?
-
-The official description would also need to be set to
-
-> Tensors and Dynamic neural networks in Python with strong GPU acceleration 
-
-I will do that on the 1.12.1 update that I have queued locally.
+Merged into master as d003639e6f1266a0847df3bf1703dde4744c03f0.
