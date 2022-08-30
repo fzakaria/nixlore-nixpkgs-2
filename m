@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Tue, 30 Aug 2022 13:34:22 +0000
-Message-ID: <180469.rc958490077@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 13:34:53 +0000
+Message-ID: <180469.rc958490729@nixpkgs.nixlore.dev>
 In-Reply-To: <180469.rc958340485@nixpkgs.nixlore.dev>
 References: <180469@nixpkgs.nixlore.dev> <180469.rc958340485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958490077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958490729
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "4.36.5";
 > +  webUiStatic = fetchurl {
 
-You'd use `finalAttrs.ui` for `postPatch` too
+function-style `mkDerivation` is really `rec` + "magic override support" (as long as you use `finalAttrs`)
