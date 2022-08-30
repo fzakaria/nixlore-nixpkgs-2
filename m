@@ -1,19 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sish: 2.5.0 -> 2.6.0
-Date: Tue, 30 Aug 2022 07:56:24 +0000
-Message-ID: <188731.c1231288673@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 07:56:47 +0000
+Message-ID: <188731.merged.1661846207@nixpkgs.nixlore.dev>
 In-Reply-To: <188731@nixpkgs.nixlore.dev>
 References: <188731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188731#issuecomment-1231288673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188731
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sish
+Merged into master as 5fa0a1f4764761ffb7e0e0f2d18e7ca1cf62e62c.
