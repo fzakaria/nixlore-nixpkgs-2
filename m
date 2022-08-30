@@ -1,27 +1,43 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.prometheus.exporters.ipmi: new module along with underlying ipmi_exporter package
-Date: Tue, 30 Aug 2022 19:55:28 +0000
-Message-ID: <188754.rc958874254@nixpkgs.nixlore.dev>
-In-Reply-To: <188754.patch.866d9772120d@nixpkgs.nixlore.dev>
-References: <188754@nixpkgs.nixlore.dev> <188754.patch.866d9772120d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonic-pi: 4.0.3 -> 4.1.0
+Date: Tue, 30 Aug 2022 19:56:51 +0000
+Message-ID: <189012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188754#discussion_r958874254
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189012
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        Path to configuration file that can enable TLS or authentication.
-> +      '';
-> +    };
-> +  };
-> +
-> +  serviceOpts = let
-> +    checkedConfigFile = checkConfigLocation cfg.configFile;
-> +    checkedWebConfigFile = checkConfigLocation cfg.webConfigFile;
+###### Description of changes
 
-Wouldn't it be better to do this with `assertions = []`?
+Bump Sonic Pi version to [v4.1.0](https://github.com/sonic-pi-net/sonic-pi/releases/tag/v4.1.0) and make the whitespace cleanups mentioned in https://github.com/NixOS/nixpkgs/pull/180732#discussion_r933852961
+
+The new version seems to work fine in my brief testing
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189012
+base-commit: 6eb620ace7d78f64ba6c18d9abe7b5775b5c6358
