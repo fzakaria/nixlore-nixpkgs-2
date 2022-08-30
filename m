@@ -1,19 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ethorbit" <Ethorbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwltool: 3.1.20221201130942 -> 3.1.20230127121939
-Date: Mon, 29 Aug 2022 15:55:12 +0000
-Message-ID: <169342.c1230506672@nixpkgs.nixlore.dev>
-In-Reply-To: <169342@nixpkgs.nixlore.dev>
-References: <169342@nixpkgs.nixlore.dev>
+Subject: Re: Apparmor tools are broken (aa-genprof, aa-logprof, ...)
+Date: Tue, 30 Aug 2022 12:51:15 +0000
+Message-ID: <169056.c1231623908@nixpkgs.nixlore.dev>
+In-Reply-To: <169056@nixpkgs.nixlore.dev>
+References: <169056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169342#issuecomment-1230506672
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169056#issuecomment-1231623908
+X-GitHub-Login: Ethorbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 169342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Anything on this yet? It's bizzarre this is still an issue... There are no solutions online. 
 
-  1 package failed to build:
-
-- cwltool
+Does this mean the aa- tools just do not work in NixOS?
