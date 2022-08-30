@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: init at 2.11.0
-Date: Tue, 30 Aug 2022 15:14:24 +0000
-Message-ID: <188777.c1231808596@nixpkgs.nixlore.dev>
-In-Reply-To: <188777@nixpkgs.nixlore.dev>
-References: <188777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kleopatra: fix broken build
+Date: Tue, 30 Aug 2022 15:17:11 +0000
+Message-ID: <188974.c1231811963@nixpkgs.nixlore.dev>
+In-Reply-To: <188974@nixpkgs.nixlore.dev>
+References: <188974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188777#issuecomment-1231808596
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188974#issuecomment-1231811963
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but we must ensure they are merged in correct order.
+Result of `nixpkgs-review pr 188974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think that is worth it for the little convince improvement.
+  4 packages marked as broken and skipped:
+
+- libsForQt512.kleopatra
+- libsForQt512.kmail
+- libsForQt514.kleopatra
+- libsForQt514.kmail
+
+  2 packages built:
+
+- libsForQt5.kleopatra (libsForQt515.kleopatra ,plasma5Packages.kleopatra)
+- libsForQt5.kmail (libsForQt515.kmail ,plasma5Packages.kmail)
