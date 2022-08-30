@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pure-maps: 3.1.0 -> 3.1.1
-Date: Tue, 30 Aug 2022 00:10:58 +0000
-Message-ID: <188886.patch.77a42381738d@nixpkgs.nixlore.dev>
-In-Reply-To: <188886@nixpkgs.nixlore.dev>
-References: <188886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.27.2 -> 4.27.3
+Date: Tue, 30 Aug 2022 00:12:34 +0000
+Message-ID: <188869.merged.1661818354@nixpkgs.nixlore.dev>
+In-Reply-To: <188869@nixpkgs.nixlore.dev>
+References: <188869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188886/commits/77a42381738d6178167d86da06964c8eed0fe98e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188869
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pure-maps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
-index d7eeb95db691..793e5291d5b5 100644
---- a/pkgs/applications/misc/pure-maps/default.nix
-+++ b/pkgs/applications/misc/pure-maps/default.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "pure-maps";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "rinigus";
-     repo = "pure-maps";
-     rev = version;
--    hash = "sha256-PjZ8aKF+g3mH7z6LIUxI7mbtkcFv3wznBywaX/Y+1FU=";
-+    hash = "sha256-ZPW2hNnaRfv5aTXqku7hPShN0leOuVEJ3T/OOTzwgXQ=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as 60737ae4ce7795ef7f3e2e268381f3ccc0b64ec5.
