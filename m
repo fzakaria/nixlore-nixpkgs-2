@@ -1,19 +1,22 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-icon-theme: init at 2022-02-28
-Date: Tue, 30 Aug 2022 14:50:39 +0000
-Message-ID: <188852.r1090472271@nixpkgs.nixlore.dev>
-In-Reply-To: <188852@nixpkgs.nixlore.dev>
-References: <188852@nixpkgs.nixlore.dev>
+Subject: python: interpreter package not reproducible
+Date: Tue, 30 Aug 2022 14:53:10 +0000
+Message-ID: <188978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188852#pullrequestreview-1090472271
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188978
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Building the python interpreter twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches.
 
-LGTM now!
+For more background on the cause(s) of this problem, see #120858 and further resources linked there.
 
-Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
+Notably, the remaining known upstream issue (https://github.com/python/cpython/issues/81777) has been fixed in Python 3.11, so we should verify the problem remains after bumping the default python version to 3.11.
+
+Anecdotally, on nixpkgs 6512b21eabb4d52e87ea2edcf31a288e67b2e4f8 `nix-build --check '<nixpkgs>' -A python311` indeed succeeded for me, which is promising.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188978
