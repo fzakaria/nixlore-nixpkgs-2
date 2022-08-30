@@ -1,19 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Tue, 30 Aug 2022 11:10:24 +0000
-Message-ID: <180469.r1090114820@nixpkgs.nixlore.dev>
-In-Reply-To: <180469@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 11:12:59 +0000
+Message-ID: <180469.rc958344227@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.rc958340485@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.rc958340485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#pullrequestreview-1090114820
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958344227
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+> @@ -0,0 +1,81 @@
+> +{ lib, fetchFromGitHub, buildGoModule, installShellFiles, fetchurl }:
+> +
+> +let
+> +  version = "4.36.5";
+> +  webUiStatic = fetchurl {
 
-Sounds good to me.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+good point
