@@ -1,49 +1,29 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonic-pi: 4.0.3 -> 4.1.0
-Date: Tue, 30 Aug 2022 19:56:52 +0000
-Message-ID: <189012.patch.db28e9a05fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <189012@nixpkgs.nixlore.dev>
-References: <189012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.prometheus.exporters.ipmi: new module along with underlying ipmi_exporter package
+Date: Tue, 30 Aug 2022 19:59:26 +0000
+Message-ID: <188754.rc958877340@nixpkgs.nixlore.dev>
+In-Reply-To: <188754.patch.ca1690c2edff@nixpkgs.nixlore.dev>
+References: <188754@nixpkgs.nixlore.dev> <188754.patch.ca1690c2edff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189012/commits/db28e9a05fb01793159b97c48126f7c82dcee8e8
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188754#discussion_r958877340
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sonic-pi/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/ipmi-exporter.nix b/pkgs/servers/monitoring/prometheus/ipmi-exporter.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An IPMI exporter for Prometheus";
+> +    homepage = "https://github.com/prometheus-community/ipmi_exporter";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ snaar ];
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
-index 051a326c607d..3e7f2ddd4ad9 100644
---- a/pkgs/applications/audio/sonic-pi/default.nix
-+++ b/pkgs/applications/audio/sonic-pi/default.nix
-@@ -39,13 +39,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sonic-pi";
--  version = "4.0.3";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "sonic-pi-net";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kTuW+i/kdPhyG3L6SkgQTE9UvADY49KahJcw3+5Uz4k=";
-+    hash = "sha256-kEZNVTAWkiqxyPJHSL4Gismpwxd+PnXiH8CgQCV3+PQ=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
-@@ -61,10 +61,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     wrapQtAppsHook
-     copyDesktopItems
--
-     cmake
-     pkg-config
--
-     erlang
-     elixir
-     beamPackages.hex
+It's the default.
+```suggestion
+```
