@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doppler: 3.41.0 -> 3.42.0
-Date: Tue, 30 Aug 2022 09:49:25 +0000
-Message-ID: <188942.patch.a61f70f8972b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doppler: fix typo in description
+Date: Tue, 30 Aug 2022 09:49:26 +0000
+Message-ID: <188942.patch.976d6026f748@nixpkgs.nixlore.dev>
 In-Reply-To: <188942@nixpkgs.nixlore.dev>
 References: <188942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188942/commits/a61f70f8972b957712bb3dbdefca77083a2180f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188942/commits/976d6026f748b59561dbe8812b3e5bb8af3828a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/doppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/doppler/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
-index 135aa15ad1c9..ff762d020811 100644
+index ff762d020811..904af7e5660a 100644
 --- a/pkgs/tools/security/doppler/default.nix
 +++ b/pkgs/tools/security/doppler/default.nix
-@@ -2,13 +2,13 @@
+@@ -21,7 +21,7 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "doppler";
--  version = "3.41.0";
-+  version = "3.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-nYw3ZEGrqmuo6UKtlE+xS/mX1P5VXZ0zn8s/3K3k0jk=";
-+    sha256 = "sha256-bIcBn6BjRerbIb+2/own51avbp6rUr4kClrY3iyTKso=";
+   meta = with lib; {
+     homepage = "https://doppler.com";
+-    description = "The official CLI for interacting with your Doppler Enclave secrets and configuation";
++    description = "The official CLI for interacting with your Doppler Enclave secrets and configuration";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ lucperkins ];
    };
- 
-   vendorSha256 = "sha256-evG1M0ZHfn9hsMsSncwxF5Hr/VJ7y6Ir0D2gHJaunBo=";
