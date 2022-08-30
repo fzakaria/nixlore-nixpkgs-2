@@ -1,75 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flower: 1.1.0 -> 1.2.0
-Date: Tue, 30 Aug 2022 17:49:10 +0000
-Message-ID: <188997.patch.b38c93f80363@nixpkgs.nixlore.dev>
-In-Reply-To: <188997@nixpkgs.nixlore.dev>
-References: <188997@nixpkgs.nixlore.dev>
+Subject: locale not found at init
+Date: Tue, 30 Aug 2022 17:49:30 +0000
+Message-ID: <188998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188997/commits/b38c93f803630c026bcc7912efab089ec736be05
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188998
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2022-30034
----
- .../python-modules/flower/default.nix           | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
-index 14bb7ae6cb46..5d3e7d4482bd 100644
---- a/pkgs/development/python-modules/flower/default.nix
-+++ b/pkgs/development/python-modules/flower/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , celery
- , humanize
--, mock
- , pytz
- , tornado
- , prometheus-client
-@@ -12,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "flower";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-+SDKKQLXU5/BgKsV5R8dkYNV5cwj2oVP+dWcbloXJbY=";
-+    sha256 = "46493c7e8d9ca2167e8a46eb97ae8d280997cb40a81993230124d74f0fe40bac";
-   };
- 
-   postPatch = ''
-@@ -35,27 +34,17 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    mock
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError as the celery release can't be detected
--    "test_default"
--    "test_with_app"
--  ];
--
-   pythonImportsCheck = [
-     "flower"
-   ];
- 
-   meta = with lib; {
--    description = "Celery Flower";
-+    description = "Real-time monitor and web admin for Celery distributed task queue";
-     homepage = "https://github.com/mher/flower";
-     license = licenses.bsdOriginal;
-     maintainers = with maintainers; [ arnoldfarkas ];
--    knownVulnerabilities = [
--      "CVE-2022-30034"
--    ];
-   };
- }
+I'm using nixos-unstable. This is my config https://github.com/tfmoraes/nixoscfg/. In the last two updates this error message is showing at init to me:
+
+```
+stage-1-init: [Tue Aug 30 17:36:22 UTC 2022] /init: line 267: locale: not found
+```
+
+But the system is running ok.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. I'm using this config https://github.com/tfmoraes/nixoscfg
+2. `nixos-rebuild --flake '.#' --use-remote-sudo switch`
+3. reboot
+
+### Expected behavior
+
+Not show that message
+
+### Additional context
+I'm using `luks` and `btrfs`.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.4, NixOS, 22.11 (Raccoon), 22.11.20220828.a63021a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188998
