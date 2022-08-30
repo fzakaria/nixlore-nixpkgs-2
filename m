@@ -1,30 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmcbeans: init at 1.4.0
-Date: Tue, 30 Aug 2022 19:31:44 +0000
-Message-ID: <188890.rc958856041@nixpkgs.nixlore.dev>
-In-Reply-To: <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
-References: <188890@nixpkgs.nixlore.dev> <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
+Date: Tue, 30 Aug 2022 19:31:51 +0000
+Message-ID: <188993.c1232079081@nixpkgs.nixlore.dev>
+In-Reply-To: <188993@nixpkgs.nixlore.dev>
+References: <188993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#discussion_r958856041
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#issuecomment-1232079081
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/tmcbeans/default.nix b/pkgs/applications/editors/tmcbeans/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    mkdir -pv $out/share/applications
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
-> +  '';
-> +
-> +  nativeBuildInputs = [ makeWrapper unzip ];
-> +  buildInputs = [ perl libicns imagemagick ];
-> +
-> +  meta = {
-
-```suggestion
-  meta = with lib; {
-```
-And please remove other occurrences of `lib`.
+added a note to the auto-conversion commit with the most likely revision. luckily the tool won't ever break the docs unless it is severely mangled, so if anything a reproduction attempt would only see some changes missing.
