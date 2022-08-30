@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Tue, 30 Aug 2022 13:31:30 +0000
-Message-ID: <180469.rc958486622@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 13:34:22 +0000
+Message-ID: <180469.rc958490077@nixpkgs.nixlore.dev>
 In-Reply-To: <180469.rc958340485@nixpkgs.nixlore.dev>
 References: <180469@nixpkgs.nixlore.dev> <180469.rc958340485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958486622
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958490077
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "4.36.5";
 > +  webUiStatic = fetchurl {
 
-but the `postPatch` would still need changing no? I'd have thought it'd use the old `ui` value
-
-I guess I can cahnge the postPatch bit to use the bash var `$ui` rather than using the value directly from nix eval `${ui}` ?
+You'd use `finalAttrs.ui` for `postPatch` too
