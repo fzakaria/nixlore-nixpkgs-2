@@ -1,24 +1,19 @@
-From: "SheetKey" <SheetKey@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs lsp-bridge
-Date: Tue, 30 Aug 2022 21:15:21 +0000
-Message-ID: <189022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.1.4 -> 2.1.5
+Date: Tue, 30 Aug 2022 21:15:40 +0000
+Message-ID: <188955.r1090975709@nixpkgs.nixlore.dev>
+In-Reply-To: <188955@nixpkgs.nixlore.dev>
+References: <188955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189022
-X-GitHub-Login: SheetKey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188955#pullrequestreview-1090975709
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-lsp-bridge is an lsp client for emacs.
+Approved.
 
-**Metadata**
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
 
-* homepage URL: https://github.com/manateelazycat/lsp-bridge
-* source URL: https://github.com/manateelazycat/lsp-bridge
-* license: 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/189022
+Reviewed-by: risicle <risicle@users.noreply.github.com>
