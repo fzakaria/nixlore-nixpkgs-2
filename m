@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gum: 0.4.0 -> 0.5.0
-Date: Tue, 30 Aug 2022 15:12:09 +0000
-Message-ID: <188966.merged.1661872329@nixpkgs.nixlore.dev>
-In-Reply-To: <188966@nixpkgs.nixlore.dev>
-References: <188966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: init at 2.11.0
+Date: Tue, 30 Aug 2022 15:14:24 +0000
+Message-ID: <188777.c1231808596@nixpkgs.nixlore.dev>
+In-Reply-To: <188777@nixpkgs.nixlore.dev>
+References: <188777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188966
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188777#issuecomment-1231808596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 717f656b06614a56b0b34ff047a06795010c3163.
+> but we must ensure they are merged in correct order.
+
+I don't think that is worth it for the little convince improvement.
