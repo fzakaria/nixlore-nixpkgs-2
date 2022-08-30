@@ -1,27 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Tue, 30 Aug 2022 11:09:16 +0000
-Message-ID: <180469.rc958340976@nixpkgs.nixlore.dev>
-In-Reply-To: <180469.rc916379250@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev> <180469.rc916379250@nixpkgs.nixlore.dev>
+Date: Tue, 30 Aug 2022 11:10:24 +0000
+Message-ID: <180469.r1090114820@nixpkgs.nixlore.dev>
+In-Reply-To: <180469@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r958340976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#pullrequestreview-1090114820
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  postPatch = ''
-> +    rm -r internal/server/public_html
-> +    tar -C internal/server -xzf ${webUiStatic}
-> +  '';
-> +
-> +  subPackages = [ "cmd/authelia" ];
-> +
-> +  ldflags = let p = "github.com/authelia/authelia/v${lib.versions.major version}/internal/utils"; in [
+Approved.
 
-I think the suggestion was not applied?
+Sounds good to me.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
