@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts: 0.7.1 -> 0.8.0
-Date: Tue, 30 Aug 2022 21:55:53 +0000
-Message-ID: <188870.merged.1661896553@nixpkgs.nixlore.dev>
-In-Reply-To: <188870@nixpkgs.nixlore.dev>
-References: <188870@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt=5Flog:_1.1.1_=E2=86=92_1.1.2?=
+Date: Tue, 30 Aug 2022 21:57:19 +0000
+Message-ID: <188980.r1091013851@nixpkgs.nixlore.dev>
+In-Reply-To: <188980@nixpkgs.nixlore.dev>
+References: <188980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188870
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188980#pullrequestreview-1091013851
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32f9880f3810d27eaaa07ebc9b9a3c0bdc3455c2.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
