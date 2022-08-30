@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sish: 2.5.0 -> 2.6.0
-Date: Tue, 30 Aug 2022 07:56:47 +0000
-Message-ID: <188731.merged.1661846207@nixpkgs.nixlore.dev>
-In-Reply-To: <188731@nixpkgs.nixlore.dev>
-References: <188731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linux kernel update 2022-08-29
+Date: Tue, 30 Aug 2022 07:57:10 +0000
+Message-ID: <188814.c1231289989@nixpkgs.nixlore.dev>
+In-Reply-To: <188814@nixpkgs.nixlore.dev>
+References: <188814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188731
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188814#issuecomment-1231289989
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa0a1f4764761ffb7e0e0f2d18e7ca1cf62e62c.
+There's no reason to skip a backport. Would be cool if you could take care of that if you're willing to do kernel updates more often, I mean these days it's just adding a single label.
