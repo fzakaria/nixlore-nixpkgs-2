@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.xsdata: 22.7 -> 22.8
-Date: Tue, 30 Aug 2022 15:22:42 +0000
-Message-ID: <187917.merged.1661872962@nixpkgs.nixlore.dev>
-In-Reply-To: <187917@nixpkgs.nixlore.dev>
-References: <187917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorestic: 1.7.1 -> 1.7.3
+Date: Tue, 30 Aug 2022 15:23:44 +0000
+Message-ID: <187955.c1231820003@nixpkgs.nixlore.dev>
+In-Reply-To: <187955@nixpkgs.nixlore.dev>
+References: <187955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187955#issuecomment-1231820003
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5acc093af396009717bc45d210f2b887eb946e1.
+Result of `nixpkgs-review pr 187955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- autorestic
