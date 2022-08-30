@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kde/gear: 22.04.3 -> 22.08.0
-Date: Tue, 30 Aug 2022 14:14:47 +0000
-Message-ID: <187453.c1231729460@nixpkgs.nixlore.dev>
-In-Reply-To: <187453@nixpkgs.nixlore.dev>
-References: <187453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsimd: 7.5.0 -> 8.1.0
+Date: Tue, 30 Aug 2022 15:23:07 +0000
+Message-ID: <187380.merged.1661872987@nixpkgs.nixlore.dev>
+In-Reply-To: <187380@nixpkgs.nixlore.dev>
+References: <187380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187453#issuecomment-1231729460
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexjp I have the same, I fixed it in #188974
+Merged into master as eabd578fe215ea93bd8facdf8c6dae32dda580c7.
