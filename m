@@ -1,27 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.lamdera: init at 1.0.1
-Date: Tue, 30 Aug 2022 20:49:03 +0000
-Message-ID: <188783.rc958916886@nixpkgs.nixlore.dev>
-In-Reply-To: <188783.rc958909652@nixpkgs.nixlore.dev>
-References: <188783@nixpkgs.nixlore.dev> <188783.rc958909652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.lamdera: homepage from URL literal to string
+Date: Tue, 30 Aug 2022 20:49:57 +0000
+Message-ID: <189019.r1090949312@nixpkgs.nixlore.dev>
+In-Reply-To: <189019@nixpkgs.nixlore.dev>
+References: <189019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188783#discussion_r958916886
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189019#pullrequestreview-1090949312
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +
-> +  installPhase = ''
-> +    install -m755 -D $src $out/bin/lamdera
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = https://lamdera.com;
+Approved.
 
-fix https://github.com/NixOS/nixpkgs/pull/189019
+LGTM
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
