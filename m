@@ -1,54 +1,36 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstemmer: install and use snowball binary from buildPackages
-Date: Tue, 30 Aug 2022 19:22:16 +0000
-Message-ID: <189006.patch.154a55389c64@nixpkgs.nixlore.dev>
-In-Reply-To: <189006@nixpkgs.nixlore.dev>
-References: <189006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
+Date: Tue, 30 Aug 2022 19:24:01 +0000
+Message-ID: <188986.rc958850156@nixpkgs.nixlore.dev>
+In-Reply-To: <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
+References: <188986@nixpkgs.nixlore.dev> <188986.patch.789d1d424825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189006/commits/154a55389c64dd28fc7c2c1a284a2e8b6cf7ba32
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188986#discussion_r958850156
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libstemmer-aarch64-unknown-linux-gnu> ./snowball algorithms/arabic.sbl -o src_c/stem_UTF_8_arabic -eprefix arabic_UTF_8_ -r ../runtime -u
-libstemmer-aarch64-unknown-linux-gnu> /nix/store/p7bpdnxqd3i5hwm92mrscf7mvxk66404-bash-5.1-p16/bin/bash: line 4: ./snowball: cannot execute binary file: Exec format error
+> diff --git a/pkgs/tools/system/stacer/default.nix b/pkgs/tools/system/stacer/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    qtcharts
+> +    qttranslations
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake wrapQtAppsHook ];
+> +
 
-ref https://github.com/archlinux/svntogit-packages/blob/packages/snowball/trunk/PKGBUILD
+```suggestion
+  preConfigure = ''
+    lrelease stacer/stacer.pro
+  '';
+ 
+  postInstall = ''
+    install -Dm644 ../translations/*.qm -t $out/share/stacer/translations
+  '';
 
-for emulator alternative
-
-ref: https://github.com/void-linux/void-packages/blob/4976c61b3af5ce6039caf19365c9dfb536d495f9/srcpkgs/snowball/template#L16-L21
----
- pkgs/development/libraries/libstemmer/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libstemmer/default.nix b/pkgs/development/libraries/libstemmer/default.nix
-index b0beafbcee26..3f66ee92a72e 100644
---- a/pkgs/development/libraries/libstemmer/default.nix
-+++ b/pkgs/development/libraries/libstemmer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, perl }:
-+{ lib, stdenv, fetchFromGitHub, perl, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "libstemmer";
-@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
- 
-   prePatch = ''
-     patchShebangs .
-+  '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    substituteInPlace GNUmakefile \
-+      --replace './snowball' '${lib.getBin buildPackages.libstemmer}/bin/snowball'
-   '';
- 
-   makeTarget = "libstemmer.a";
-@@ -23,6 +26,7 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     install -Dt $out/lib libstemmer.a
-     install -Dt $out/include include/libstemmer.h
-+    install -Dt $out/bin {snowball,stemwords}
-     runHook postInstall
-   '';
- 
+```
