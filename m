@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: init at 11.515.48
-Date: Tue, 30 Aug 2022 14:35:08 +0000
-Message-ID: <188961.closed.1661870108@nixpkgs.nixlore.dev>
-In-Reply-To: <188961@nixpkgs.nixlore.dev>
-References: <188961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: 1.7.1 -> 1.7.2
+Date: Tue, 30 Aug 2022 14:35:39 +0000
+Message-ID: <188956.merged.1661870139@nixpkgs.nixlore.dev>
+In-Reply-To: <188956@nixpkgs.nixlore.dev>
+References: <188956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188961
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188956
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 90bc280e6c4aac19618324fa659f8b240a7c63bb.
