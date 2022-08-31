@@ -1,22 +1,21 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
-Date: Wed, 31 Aug 2022 13:58:47 +0000
-Message-ID: <188970.rc959623248@nixpkgs.nixlore.dev>
-In-Reply-To: <188970.rc958832016@nixpkgs.nixlore.dev>
-References: <188970@nixpkgs.nixlore.dev> <188970.rc958832016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speechd: 0.11.1 -> 0.11.2
+Date: Wed, 31 Aug 2022 14:19:47 +0000
+Message-ID: <188903.r1091974321@nixpkgs.nixlore.dev>
+In-Reply-To: <188903@nixpkgs.nixlore.dev>
+References: <188903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r959623248
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188903#pullrequestreview-1091974321
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openmm/default.nix b/pkgs/development/python-modules/openmm/default.nix
-> @@ -0,0 +1,87 @@
-> +{ buildPythonPackage, lib, fetchFromGitHub, cmake, clang, gfortran, fftwSinglePrec
-> +, doxygen, ocl-icd, opencl-headers, swig, python, cython, numpy
-> +, cudatoolkit, enableCuda ? false
-> +} :
+Approved.
 
-You are right about the diffs. The nix tooling gets me every time ... However, has the suggested format now as by nixpkgs-fmt
+NEWS and commit summaries in the commit log look okay.
+
+We might be able to drop libtool dependency used for ltdl thanks to https://github.com/brailcom/speechd/pull/756. @aakropotkin, do you know if there are any benefits of ltdl over dl from glibc?
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
