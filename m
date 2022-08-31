@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pygobject fails to cross-compile (target: riscv64-linux) (host: x86_64-linux)
-Date: Wed, 31 Aug 2022 14:17:02 +0000
-Message-ID: <182735.closed.1661955422@nixpkgs.nixlore.dev>
-In-Reply-To: <182735@nixpkgs.nixlore.dev>
-References: <182735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli: fix local command for Werkzeug>=2.1.0
+Date: Wed, 31 Aug 2022 17:27:10 +0000
+Message-ID: <182750.c1233218927@nixpkgs.nixlore.dev>
+In-Reply-To: <182750@nixpkgs.nixlore.dev>
+References: <182750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182735
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182750#issuecomment-1233218927
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@aaronchall nice catch, fixed.
