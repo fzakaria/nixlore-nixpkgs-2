@@ -1,27 +1,27 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayest-workstyle: init at 1.3.0
-Date: Wed, 31 Aug 2022 15:12:00 +0000
-Message-ID: <188994.rc959710637@nixpkgs.nixlore.dev>
-In-Reply-To: <188994.rc958772512@nixpkgs.nixlore.dev>
-References: <188994@nixpkgs.nixlore.dev> <188994.rc958772512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
+Date: Wed, 31 Aug 2022 15:13:59 +0000
+Message-ID: <188970.rc959712857@nixpkgs.nixlore.dev>
+In-Reply-To: <188970.rc958841021@nixpkgs.nixlore.dev>
+References: <188970@nixpkgs.nixlore.dev> <188970.rc958841021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188994#discussion_r959710637
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r959712857
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/swayest-workstyle.nix b/pkgs/applications/window-managers/sway/swayest-workstyle.nix
-> @@ -0,0 +1,28 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
-> +}:
+> diff --git a/pkgs/development/python-modules/openmm/default.nix b/pkgs/development/python-modules/openmm/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    cd python
+> +    export OPENMM_INCLUDE_PATH=$out/include
+> +    export OPENMM_LIB_PATH=$out/lib
+> +    python setup.py build && python setup.py install --prefix=$out
+> +  '';
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "swayest-workstyle";
-> +  version = "1.2.7";
+> +  # Needs to explicitly set PYTHONPATH when using.
+> +  #pythonImportsCheck = [ "openmm.app" ];
 
-Addressed by latest rev which includes this: https://github.com/NixOS/nixpkgs/compare/e1c8162b15a41f493b80c1f92316f0129c507d05..8eb5b59515647e40cbddea5e1f88070511cf36a3
-Let me know if you see anything else. Thanks!
+I'm as confused here as you are. I guess we need some more eyes to look at this.
