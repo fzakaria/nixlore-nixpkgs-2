@@ -1,29 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx: adapt to upstream derivation, fix build function
-Date: Wed, 31 Aug 2022 14:56:51 +0000
-Message-ID: <189123.rc959693125@nixpkgs.nixlore.dev>
-In-Reply-To: <189123.patch.e13b87c5cd6b@nixpkgs.nixlore.dev>
-References: <189123@nixpkgs.nixlore.dev> <189123.patch.e13b87c5cd6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tor-browser-bundle-bin: 11.5.1 -> 11.5.2
+Date: Wed, 31 Aug 2022 15:04:06 +0000
+Message-ID: <189121.r1092051355@nixpkgs.nixlore.dev>
+In-Reply-To: <189121@nixpkgs.nixlore.dev>
+References: <189121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189123#discussion_r959693125
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189121#pullrequestreview-1092051355
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/styx/default.nix b/pkgs/applications/misc/styx/default.nix
-> @@ -15,27 +13,18 @@ stdenv.mkDerivation rec {
->  
->    server = "${caddy}/bin/caddy";
->    linkcheck = "${linkchecker}/bin/linkchecker";
-> +  nixpkgs = pkgs.path;
+Approved.
 
-```suggestion
-  nixpkgs = pkgs.path;
-```
-
-I'm finding this broad use odd. Maybe it is missing a wrapper for some specific libs?
-Would be nice to check with someone with better knowledge...
-
-@SuperSandro2000 Thoughts?
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
