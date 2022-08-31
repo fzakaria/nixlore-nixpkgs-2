@@ -1,15 +1,27 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Frog cannot launch
-Date: Wed, 31 Aug 2022 00:32:01 +0000
-Message-ID: <188331.c1232311460@nixpkgs.nixlore.dev>
-In-Reply-To: <188331@nixpkgs.nixlore.dev>
-References: <188331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Add find and findSuffix to lib.filesystem
+Date: Wed, 31 Aug 2022 01:12:25 +0000
+Message-ID: <188354.rc959054554@nixpkgs.nixlore.dev>
+In-Reply-To: <188354.rc958843682@nixpkgs.nixlore.dev>
+References: <188354@nixpkgs.nixlore.dev> <188354.rc958843682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188331#issuecomment-1232311460
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188354#discussion_r959054554
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the explanation, @jtojnar . Simply putting `gobject-introspection` into `nativeBuildInputs` did build and run the app (at least in the recent commits).
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -54,4 +54,48 @@
+> [...]
+> +  #       Nixpkgs disallows import from derivation. If the path parameter is a local directory,
+> +  #       this note does not apply.
+> +  #
+> +  # Example:
+> +  #   findSuffix ".h" ./src
+> +  #
+> +  # Returns:
+> +  #  [ "/nix/store/p5vg4rdba95snvxd7p0km695jnm8vvwh/foo.h" ]
+
+Done :D
