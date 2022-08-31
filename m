@@ -1,27 +1,29 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.prometheus.exporters.ipmi: new module along with underlying ipmi_exporter package
-Date: Wed, 31 Aug 2022 19:17:53 +0000
-Message-ID: <188754.rc959942610@nixpkgs.nixlore.dev>
-In-Reply-To: <188754.rc958885215@nixpkgs.nixlore.dev>
-References: <188754@nixpkgs.nixlore.dev> <188754.rc958885215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 104.0.5112.101 -> 105.0.5195.52
+Date: Wed, 31 Aug 2022 19:21:03 +0000
+Message-ID: <189033.c1233330200@nixpkgs.nixlore.dev>
+In-Reply-To: <189033@nixpkgs.nixlore.dev>
+References: <189033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188754#discussion_r959942610
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189033#issuecomment-1233330200
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +        ${pkgs.prometheus-ipmi-exporter}/bin/ipmi_exporter \
-> +          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} '' +
-> +        (optionalString (checkedWebConfigFile != null) '' --web.config.file ${escapeShellArg checkedWebConfigFile} '') +
-> +        (optionalString (checkedConfigFile != null) '' --config.file ${escapeShellArg checkedConfigFile} '') + '' \
-> +        ${concatStringsSep " \\\n  " cfg.extraFlags}
-> +      '';
-> +
-> +      ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+Just noticed that the error in https://github.com/NixOS/nixpkgs/commit/b6b51374fc7508aa4f3d90d24653fbc01ec3d1b3 is actually suspicious:
+```
+In file included from ../../third_party/wayland/src/src/wayland-client.h:40:
+```
+That file is part of //third_party/wayland:wayland_client which is only defined if `use_system_libwayland=false`.
 
-Alright, I see it now. Thanks for clearing this up.
+Do we have a build log for 105 with `use_system_libwayland=true`?
+EDIT: It appears as if the log at https://github.com/NixOS/nixpkgs/pull/188440#issuecomment-1229018830 shows the issue more clearly.
+
+It appears like the underlying problem is with include directories around the unbundled libwayland. If we look at an excerpt from that log:
+```
+In file included from ../../third_party/vulkan-deps/vulkan-headers/src/include/vulkan/vulkan.h:41:
+In file included from ../../third_party/wayland/src/src/wayland-client.h:40:
+```
+Here the Vulkan headers pull in <wayland-client.h> which ends up pointing to the *bundled* `third_party/wayland` which really shouldn't happen for an unbundled build. The compatibility issue around libwayland might go away if we consistently build with the unbundled one.
