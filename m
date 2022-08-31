@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Frog cannot launch
-Date: Wed, 31 Aug 2022 11:43:33 +0000
-Message-ID: <188331.closed.1661946213@nixpkgs.nixlore.dev>
-In-Reply-To: <188331@nixpkgs.nixlore.dev>
-References: <188331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.screeninfo: fix on X11
+Date: Wed, 31 Aug 2022 13:01:56 +0000
+Message-ID: <188197.c1232908899@nixpkgs.nixlore.dev>
+In-Reply-To: <188197@nixpkgs.nixlore.dev>
+References: <188197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188331
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188197#issuecomment-1232908899
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 188197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- manim
+- python310Packages.screeninfo
+- python39Packages.screeninfo
+- remarkable-mouse
