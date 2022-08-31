@@ -1,24 +1,54 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_aws-sdk-cpp:_unpin_i686_instead_remove_failing_?= =?utf-8?q?test_and_mark_broken_w=E2=80=A6?=
-Date: Wed, 31 Aug 2022 14:27:40 +0000
-Message-ID: <188983.rc959657687@nixpkgs.nixlore.dev>
-In-Reply-To: <188983.rc959607243@nixpkgs.nixlore.dev>
-References: <188983@nixpkgs.nixlore.dev> <188983.rc959607243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
+Date: Wed, 31 Aug 2022 14:28:31 +0000
+Message-ID: <188948.rc959658751@nixpkgs.nixlore.dev>
+In-Reply-To: <188948.rc958924512@nixpkgs.nixlore.dev>
+References: <188948@nixpkgs.nixlore.dev> <188948.rc958924512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188983#discussion_r959657687
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948#discussion_r959658751
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-> @@ -94,9 +99,6 @@ stdenv.mkDerivation rec {
->    ] ++ lib.optional (apis != ["*"])
->      "-DBUILD_ONLY=${lib.concatStringsSep ";" apis}";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3882,6 +3882,10 @@ in {
 >  
-> -  # fix build with gcc9, can be removed after bumping to current version
-> -  NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
-> -
+>    gpapi = callPackage ../development/python-modules/gpapi { };
+>  
+> +  gpaw = callPackage ../development/python-modules/gpaw {
+> +    fftw = pkgs.fftw.override { enableMpi = true; };
 
-Can you elaborate on how `aws-sdk-cpp` is related to building stdenv?
+Hm, I am not sure about this one. The point here is that libvdwxc requires FFTW, not necessarily with MPI support, on its own. GPAW however does require FFTW with MPI support and the libvdwxc that GPAW uses then also needs fftw with mpi support.
+
+But an hypothetical other package (not that I am aware of one) that utilises libvdwxc that does not require fftw directly has no use for its propagated fftw.
+
+Maybe a better alternative is to make MPI optional in libvdwxc 
+```nix
+{..., 
+fftw,
+mpi,
+enableMpi ? true
+}:
+
+let fftwMpi = fftw.override { enableMpi = true; };
+
+in stdenv.mkDerivation {
+  ...
+  buildInputs = [ ... ] ++ if enableMpi then [fftwMpi mpi] else [fftw];
+}
+```
+
+and in gpaw
+```nix
+{..., 
+fftw,
+libvdwxc
+}:
+let libvdwxcMpi = libvdwxc.override { enableMpi = true; };
+    fftwMpi = fftw.override { enableMpi = true; };
+...
+```
+
+Also not optimal but maybe better?
