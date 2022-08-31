@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: enable building doctool
-Date: Wed, 31 Aug 2022 09:28:53 +0000
-Message-ID: <189054.r1091583424@nixpkgs.nixlore.dev>
-In-Reply-To: <189054@nixpkgs.nixlore.dev>
-References: <189054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
+Date: Wed, 31 Aug 2022 09:30:18 +0000
+Message-ID: <188948.rc959370594@nixpkgs.nixlore.dev>
+In-Reply-To: <188948.rc958924512@nixpkgs.nixlore.dev>
+References: <188948@nixpkgs.nixlore.dev> <188948.rc958924512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189054#pullrequestreview-1091583424
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948#discussion_r959370594
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears to build the GIMP docs now.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3882,6 +3882,10 @@ in {
+>  
+>    gpapi = callPackage ../development/python-modules/gpapi { };
+>  
+> +  gpaw = callPackage ../development/python-modules/gpaw {
+> +    fftw = pkgs.fftw.override { enableMpi = true; };
+
+Good suggestion, has been done :)
