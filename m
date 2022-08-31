@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dagger: 0.2.31 -> 0.2.32
-Date: Wed, 31 Aug 2022 15:43:59 +0000
-Message-ID: <189122.merged.1661960639@nixpkgs.nixlore.dev>
-In-Reply-To: <189122@nixpkgs.nixlore.dev>
-References: <189122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx: adapt to upstream derivation, fix build function
+Date: Wed, 31 Aug 2022 15:44:41 +0000
+Message-ID: <189123.rc959747119@nixpkgs.nixlore.dev>
+In-Reply-To: <189123.rc959693125@nixpkgs.nixlore.dev>
+References: <189123@nixpkgs.nixlore.dev> <189123.rc959693125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189122
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189123#discussion_r959747119
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fef56742b30de431e6b843a4fd80e28c15e62851.
+> diff --git a/pkgs/applications/misc/styx/default.nix b/pkgs/applications/misc/styx/default.nix
+> @@ -15,27 +13,18 @@ stdenv.mkDerivation rec {
+>  
+>    server = "${caddy}/bin/caddy";
+>    linkcheck = "${linkchecker}/bin/linkchecker";
+> +  nixpkgs = pkgs.path;
+
+it is used [here](https://github.com/styx-static/styx/blob/1d45ff744a34b09467dcd81adcab1737cb5dc357/src/styx.sh#L118).
+I have no clue why it is called that way
