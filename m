@@ -1,84 +1,204 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] alertmanager-executor: init at unstable-2022-02-04
-Date: Wed, 31 Aug 2022 14:28:14 +0000
-Message-ID: <189119.patch.06aedd18d148@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/alertmanager-executor: init
+Date: Wed, 31 Aug 2022 14:28:15 +0000
+Message-ID: <189119.patch.00c4d9711556@nixpkgs.nixlore.dev>
 In-Reply-To: <189119@nixpkgs.nixlore.dev>
 References: <189119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119/commits/06aedd18d1489c13f168c2ac2b78e4b160bcd74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119/commits/00c4d97115567a6b880d91ee11a7a44978e5159f
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../alertmanager-executor/default.nix         | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/servers/monitoring/alertmanager-executor/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../monitoring/alertmanager-executor.nix      | 118 ++++++++++++++++++
+ nixos/tests/alertmanager-executor.nix         |  27 ++++
+ nixos/tests/all-tests.nix                     |   1 +
+ 4 files changed, 147 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/alertmanager-executor.nix
+ create mode 100644 nixos/tests/alertmanager-executor.nix
 
-diff --git a/pkgs/servers/monitoring/alertmanager-executor/default.nix b/pkgs/servers/monitoring/alertmanager-executor/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 06979a4df508..8cd7269f0664 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -898,6 +898,7 @@
+   ./services/monitoring/alerta.nix
+   ./services/monitoring/alloy.nix
+   ./services/monitoring/amazon-cloudwatch-agent.nix
++  ./services/monitoring/alertmanager-executor.nix
+   ./services/monitoring/apcupsd.nix
+   ./services/monitoring/arbtt.nix
+   ./services/monitoring/below.nix
+diff --git a/nixos/modules/services/monitoring/alertmanager-executor.nix b/nixos/modules/services/monitoring/alertmanager-executor.nix
 new file mode 100644
-index 000000000000..9953e4f8fd5d
+index 000000000000..8d84898c417e
 --- /dev/null
-+++ b/pkgs/servers/monitoring/alertmanager-executor/default.nix
-@@ -0,0 +1,45 @@
++++ b/nixos/modules/services/monitoring/alertmanager-executor.nix
+@@ -0,0 +1,118 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  nixosTests,
-+  buildGoModule,
-+  fetchFromGitHub,
++  ...
 +}:
 +
-+buildGoModule rec {
-+  pname = "alertmanager-executor";
-+  version = "unstable-2022-02-04";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "imgix";
-+    repo = "prometheus-am-executor";
-+    rev = "d43ae740ade7641258cc13c4ef2b9c19e7c63fc2";
-+    sha256 = "sha256-TJIh+mNBTOauheIlC4O6FI5xBzmcXgMyVA+zUFyYY/4=";
++let
++  cfg = config.services.alertmanager-executor;
++  settingsFormat = pkgs.formats.yaml { };
++in
++{
++  options = {
++    services.alertmanager-executor = {
++      enable = mkEnableOption "alertmanager-executor (aka prometheus-am-executor)";
++
++      user = mkOption {
++        type = types.str;
++        default = "alertmanager-executor";
++        description = "User to run the service and executed commands under.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "alertmanager-executor";
++        description = "Group to run the service and executed commands under.";
++      };
++
++      extraFlags = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        example = [ "-v" ];
++        description = "Extra flags passed to the program.";
++      };
++
++      settings = mkOption {
++        type = settingsFormat.type;
++        default = { };
++        example = {
++          listen_address = "localhost:23222";
++          commands = [
++            {
++              cmd = "echo";
++              args = [
++                "alert"
++                "firing"
++              ];
++            }
++          ];
++        };
++        description = ''
++          Configuration for alertmanager-executor. Documentation:
++          <https://github.com/imgix/prometheus-am-executor#configuration-file-format>.
++
++          Please note that depending on the command you are executing you may have
++          to loosen the {manpage}`systemd.exec(5)` sandboxing settings
++          under {option}`systemd.services.alertmanager-executor.serviceConfig`.
++        '';
++      };
++    };
 +  };
 +
-+  vendorSha256 = "sha256-NUu97fpCw1YPyRyHq4+sX9IiSHb3ALlx8yo4zvppP/A=";
++  config = mkIf cfg.enable {
++    users.users = optionalAttrs (cfg.user == "alertmanager-executor") {
++      alertmanager-executor = {
++        description = "Execute command based on Prometheus alerts";
++        isSystemUser = true;
++        group = cfg.group;
++      };
++    };
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
++    users.groups = optionalAttrs (cfg.group == "alertmanager-executor") {
++      alertmanager-executor = { };
++    };
 +
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -r $src/examples $out/share/
-+  '';
++    systemd.services.alertmanager-executor = {
++      description = "Execute command based on Prometheus alerts";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "networking.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.alertmanager-executor}/bin/prometheus-am-executor ${escapeShellArgs cfg.extraFlags} -f ${settingsFormat.generate "executor.yaml" cfg.settings}";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = "alertmanager-executor";
 +
-+  passthru.tests.alertmanager-executor = nixosTests.alertmanager-executor;
-+
-+  meta = with lib; {
-+    description = "Execute command based on Prometheus alerts";
-+    longDescription = ''
-+      The prometheus-am-executor is a HTTP server that receives alerts from the
-+      Prometheus Alertmanager and executes a given command with alert details
-+      set as environment variables.
-+    '';
-+    homepage = "https://github.com/imgix/prometheus-am-executor";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ mmilata ];
-+    platforms = platforms.linux;
++        UMask = "0077";
++        ProtectSystem = "strict";
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateTmp = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = "@system-service";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        RemoveIPC = true;
++        CapabilityBoundingSet = "";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b09635fdb986..8e3dabb885b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12103,6 +12103,8 @@ with pkgs;
- 
-   alfred = callPackage ../os-specific/linux/batman-adv/alfred.nix { };
- 
-+  alertmanager-executor = callPackage ../servers/monitoring/alertmanager-executor { };
+diff --git a/nixos/tests/alertmanager-executor.nix b/nixos/tests/alertmanager-executor.nix
+new file mode 100644
+index 000000000000..a4c5f970299a
+--- /dev/null
++++ b/nixos/tests/alertmanager-executor.nix
+@@ -0,0 +1,27 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
 +
-   alsa-utils = callPackage ../by-name/al/alsa-utils/package.nix {
-     fftw = fftwFloat;
-   };
++  {
++    name = "alertmanager-executor";
++    meta.maintainers = with lib.maintainers; [ mmilata ];
++
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        services.alertmanager-executor = {
++          enable = true;
++          settings = {
++            listen_address = "localhost:20202";
++            extraFlags = [ "-v" ];
++            commands = [ { cmd = "${pkgs.hello}/bin/hello"; } ];
++          };
++        };
++      };
++
++    testScript = ''
++      start_all()
++      machine.wait_for_unit("alertmanager-executor.service")
++      machine.wait_for_open_port(20202)
++    '';
++  }
++)
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 613ff1314488..50b54b1ac84a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -116,6 +116,7 @@ in {
+   airsonic = handleTest ./airsonic.nix {};
+   akkoma = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./akkoma.nix {};
+   akkoma-confined = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./akkoma.nix { confined = true; };
++  alertmanager-executor = handleTest ./alertmanager-executor.nix {};
+   alice-lg = handleTest ./alice-lg.nix {};
+   alloy = handleTest ./alloy.nix {};
+   allTerminfo = handleTest ./all-terminfo.nix {};
