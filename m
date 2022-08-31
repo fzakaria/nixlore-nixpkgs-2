@@ -1,27 +1,16 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gemstash: init module
-Date: Wed, 31 Aug 2022 11:30:39 +0000
-Message-ID: <186076.rc959473023@nixpkgs.nixlore.dev>
-In-Reply-To: <186076.rc959072148@nixpkgs.nixlore.dev>
-References: <186076@nixpkgs.nixlore.dev> <186076.rc959072148@nixpkgs.nixlore.dev>
+Date: Wed, 31 Aug 2022 11:37:15 +0000
+Message-ID: <186076.c1232821310@nixpkgs.nixlore.dev>
+In-Reply-To: <186076@nixpkgs.nixlore.dev>
+References: <186076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186076#discussion_r959473023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186076#issuecomment-1232821310
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/gemstash.nix b/nixos/modules/services/development/gemstash.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +          base_path = mkOption {
-> +            type = types.path;
-> +            default = "/var/lib/gemstash";
-> +            description = "Path to store the gem files and the sqlite database. If left unchanged, the directory will be created.";
-> +          };
-> +          bind = mkOption {
-> +            type = types.str;
-> +            default = "tcp://0.0.0.0:9292";
-
-Sounds like a good idea :)
+Docs are updated now - it was linked right there in the commit message template :) Hope this is all that's needed.
+Thanks for all the comments.
