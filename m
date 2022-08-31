@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] step-ca: 0.22.0 -> 0.22.1
-Date: Wed, 31 Aug 2022 22:10:02 +0000
-Message-ID: <189191.patch.3d6636ba27ca@nixpkgs.nixlore.dev>
-In-Reply-To: <189191@nixpkgs.nixlore.dev>
-References: <189191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
+Date: Wed, 31 Aug 2022 22:10:11 +0000
+Message-ID: <189119.rc960065263@nixpkgs.nixlore.dev>
+In-Reply-To: <189119.rc959908076@nixpkgs.nixlore.dev>
+References: <189119@nixpkgs.nixlore.dev> <189119.rc959908076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189191/commits/3d6636ba27ca348f3f110d8fa6c9d7ae1fce648a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119#discussion_r960065263
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/step-ca/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/alertmanager-executor.nix b/nixos/modules/services/monitoring/alertmanager-executor.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +      description = "Execute command based on Prometheus alerts";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "networking.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.alertmanager-executor}/bin/prometheus-am-executor -v -f ${settingsFormat.generate "executor.yaml" cfg.settings}";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +      };
 
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index 48fc406d9f53..66f407e26a14 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "step-ca";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "smallstep";
-     repo = "certificates";
-     rev = "v${version}";
--    sha256 = "sha256-SLURk9zdorc9PlutYcSNJ2bSocucmBxVM/2EwASVebw=";
-+    sha256 = "sha256-iWThTFH36NNjO9Acx5QyxJrUzKFl7vD/seWF/Rz05CU=";
-   };
- 
-   vendorSha256 = "sha256-AcjICy991WPQyXp/9j6rgedg4FTYXilH7O4dy8gGYq8=";
+I've added some hardening options in [781541d](https://github.com/NixOS/nixpkgs/pull/189119/commits/781541d1c526b19c484f31b0020a9c75902f30b4). We can't know what NixOS users will configure as the commands to be executed so it's not possible to come up with the single set of options, though I suppose it's better to be overly restrictive and let the users override individual options in their config.
