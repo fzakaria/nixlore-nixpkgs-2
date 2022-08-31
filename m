@@ -1,31 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
+Subject: [PATCH 06/62] nss: Drop ckpem patch
 Date: Wed, 31 Aug 2022 10:15:41 +0000
-Message-ID: <189091.rc959412150@nixpkgs.nixlore.dev>
-In-Reply-To: <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev> <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
+Message-ID: <189097.patch.59081b1618fb@nixpkgs.nixlore.dev>
+In-Reply-To: <189097@nixpkgs.nixlore.dev>
+References: <189097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r959412150
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189097/commits/59081b1618fbd147465bf6a2e02c69a2d37c060f
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "gnome-shell-extension-pano";
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "oae";
-> +    repo = "gnome-shell-pano";
-> +    rev = version;
+It's usefulness is not clear to us maintainers.
 
-`nix-env` expects versions to start with a number:
+(cherry picked from commit df214678dcf8444d290e835c6039a48cefed65b9)
+---
+ pkgs/development/libraries/nss/ckpem.patch | 11 -----------
+ pkgs/development/libraries/nss/generic.nix |  1 -
+ 2 files changed, 12 deletions(-)
+ delete mode 100644 pkgs/development/libraries/nss/ckpem.patch
 
-```suggestion
-    rev = "v${version}";
-```
+diff --git a/pkgs/development/libraries/nss/ckpem.patch b/pkgs/development/libraries/nss/ckpem.patch
+deleted file mode 100644
+index c1a65a6c0b28..000000000000
+--- a/pkgs/development/libraries/nss/ckpem.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- nss/lib/ckfw/pem/ckpem.h	2018-01-03 13:36:12.000000000 -0800
+-+++ nss/lib/ckfw/pem/ckpem.h	2018-01-03 13:36:20.000000000 -0800
+-@@ -156,8 +156,6 @@
+- NSS_EXTERN_DATA pemInternalObject nss_pem_data[];
+- NSS_EXTERN_DATA const PRUint32               nss_pem_nObjects;
+- 
+--  PRBool          logged_in;
+--
+- /* our raw object data array */
+- NSS_EXTERN_DATA pemInternalObject nss_pem_data[];
+- NSS_EXTERN_DATA const PRUint32               nss_pem_nObjects;
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index cbd52df317c9..28edb44f1cd6 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -55,7 +55,6 @@ stdenv.mkDerivation rec {
+     else
+       ./85_security_load_3.77+.patch
+     )
+-    ./ckpem.patch
+     ./fix-cross-compilation.patch
+   ];
+ 
