@@ -1,21 +1,50 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclint: 0.3.4 -> 0.3.6
-Date: Wed, 31 Aug 2022 13:10:53 +0000
-Message-ID: <189068.c1232918750@nixpkgs.nixlore.dev>
-In-Reply-To: <189068@nixpkgs.nixlore.dev>
-References: <189068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] styx: 0.7.2 -> 0.7.5
+Date: Wed, 31 Aug 2022 13:11:18 +0000
+Message-ID: <189107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189068#issuecomment-1232918750
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189107
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Version is wrong:
+###### Description of changes
 
-![image](https://user-images.githubusercontent.com/5861043/187686084-6353ba04-18d3-4425-a67b-a4c7848fba3b.png)
+Styx fails to build on current master with the following error:
+```
+error: parsimonious-0.9.0 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
+```
+Since parsimonious can run with python3 I updated the styx derivation. If there was a specific reason to include python27, please let me know.
 
-* No version test.
+Besides, I updated styx to the current version.
 
-@lucperkins Can you fix it?
+@ericsagnes as maintainer.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189107
+base-commit: c531b409f666b101bbb3f4937db7fb15e4e874b2
