@@ -1,15 +1,15 @@
-From: "jqqqqqqqqqq" <jqqqqqqqqqq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-v2ray-exporter: init at 0.6.0
-Date: Mon, 29 Aug 2022 13:00:55 +0000
-Message-ID: <156813.c1230255002@nixpkgs.nixlore.dev>
-In-Reply-To: <156813@nixpkgs.nixlore.dev>
-References: <156813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes, nixos/kubernetes: remove addon manager
+Date: Wed, 31 Aug 2022 00:33:58 +0000
+Message-ID: <156812.closed.1661906038@nixpkgs.nixlore.dev>
+In-Reply-To: <156812@nixpkgs.nixlore.dev>
+References: <156812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156813#issuecomment-1230255002
-X-GitHub-Login: jqqqqqqqqqq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156812
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 can you take a look again? thank you!
+Closed without merging.
