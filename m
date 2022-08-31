@@ -1,15 +1,27 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_6: init with a WIP implem
-Date: Tue, 30 Aug 2022 23:33:53 +0000
-Message-ID: <186106.c1232276222@nixpkgs.nixlore.dev>
-In-Reply-To: <186106@nixpkgs.nixlore.dev>
-References: <186106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gemstash: init module
+Date: Wed, 31 Aug 2022 01:57:34 +0000
+Message-ID: <186076.rc959071713@nixpkgs.nixlore.dev>
+In-Reply-To: <186076.patch.70073985ae85@nixpkgs.nixlore.dev>
+References: <186076@nixpkgs.nixlore.dev> <186076.patch.70073985ae85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186106#issuecomment-1232276222
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186076#discussion_r959071713
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the darwin stdenv is quite confusing, hopefully we can remove it soon. You're right, the java error is due to something in the jdk, you can see some discussion in https://github.com/bazelbuild/bazel/issues/16109. It's already fixed upstream, but the fix hasn't made it through all the different ways you can configure the jdk.
+> diff --git a/nixos/modules/services/development/gemstash.nix b/nixos/modules/services/development/gemstash.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +            type = types.nullOr (types.enum [ "sqlite3" "postgres" "mysql" "mysql2" ]);
+> +            default = null;
+> +            description = "Which database type to use. For choices other than sqlite3, the dbUrl has to be specified as well.";
+> +          };
+> +          db_url = mkOption {
+> +            type = types.nullOr types.str;
+> +            default = null;
+> +            description = "The database to connect to when using postgres, mysql, or mysql2";
+
+Please leave a trailing period.
