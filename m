@@ -1,60 +1,53 @@
 From: "digital" <git-voopaipa@dinid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/wireguard: add option to set firewall mark
-Date: Wed, 31 Aug 2022 20:54:28 +0000
-Message-ID: <189176.patch.084509af8bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/wireguard: add option to set mtu
+Date: Wed, 31 Aug 2022 20:54:29 +0000
+Message-ID: <189176.patch.eb49174f7b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <189176@nixpkgs.nixlore.dev>
 References: <189176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176/commits/084509af8bd86b24de1139c42fc0aade23a705f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176/commits/eb49174f7b3e4222e69a21ee9a1cb59f84b73c8d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wireguard can tag its packets with a firewall mark. This can be used for
-firewalls or policy routing. This is very useful in some setups where
-all traffic should go through a wireguard interface. The wireguard
-packets cannot go through the wireguard interface and must be routed
-differently, which can be done via the Firewall Mark.
-
-The nixos option `config.networking.wireguard.interface.<name>.fwMark`
-is of type `types.str` and not `types.int` to allow for specifying the
-mark as a hexadecimal value.
+Some networks can only transfer packets with a lower than normal maximum
+transfer unit size. In these cases, it is necessary to set a MTU that
+works for the given upstream network.
 ---
- nixos/modules/services/networking/wireguard.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/modules/services/networking/wireguard.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 23b3008f02d0..8cc4fa9faf36 100644
+index 8cc4fa9faf36..6a5d7c6b0410 100644
 --- a/nixos/modules/services/networking/wireguard.nix
 +++ b/nixos/modules/services/networking/wireguard.nix
-@@ -137,6 +137,20 @@ let
-         See [documentation](https://www.wireguard.com/netns/).
+@@ -151,6 +151,19 @@ let
+           differently.
          '';
        };
 +
-+      fwMark = mkOption {
++      mtu = mkOption {
 +        default = null;
-+        type = with types; nullOr str;
-+        example = "0x6e6978";
++        type = with types; nullOr int;
++        example = 1280;
 +        description = lib.mdDoc ''
-+          Mark all wireguard packets originating from
-+          this interface with the given firewall mark. The firewall mark can be
-+          used in firewalls or policy routing to filter the wireguard packets.
-+          This can be useful for setup where all traffic goes through the
-+          wireguard tunnel, because the wireguard packets need to be routed
-+          differently.
++          Set the maximum transmission unit in bytes for the wireguard
++          interface. Beware that the wireguard packets have a header that may
++          add up to 80 bytes to the mtu. By default, the MTU is (1500 - 80) =
++          1420. However, if the MTU of the upstream network is lower, the MTU
++          of the wireguard network has to be adjusted as well.
 +        '';
 +      };
      };
  
    };
-@@ -406,6 +420,7 @@ let
-           ${concatStringsSep " " (
-             [ ''${wg} set "${name}" private-key "${privKey}"'' ]
-             ++ optional (values.listenPort != null) ''listen-port "${toString values.listenPort}"''
-+            ++ optional (values.fwMark != null) ''fwmark "${values.fwMark}"''
-           )}
+@@ -412,6 +425,7 @@ let
  
-           ${ipPostMove} link set up dev "${name}"
+           ${ipPreMove} link add dev "${name}" type wireguard
+           ${optionalString (values.interfaceNamespace != null && values.interfaceNamespace != values.socketNamespace) ''${ipPreMove} link set "${name}" netns "${ns}"''}
++          ${optionalString (values.mtu != null) ''${ipPreMove} link set "${name}" mtu ${toString values.mtu}''}
+ 
+           ${concatMapStringsSep "\n" (ip:
+             ''${ipPostMove} address add "${ip}" dev "${name}"''
