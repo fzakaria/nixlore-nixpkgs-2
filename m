@@ -1,15 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amberol: 0.9.0 -> 0.9.1
-Date: Wed, 31 Aug 2022 15:41:33 +0000
-Message-ID: <189125.c1233106084@nixpkgs.nixlore.dev>
-In-Reply-To: <189125@nixpkgs.nixlore.dev>
-References: <189125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.31 -> 0.2.32
+Date: Wed, 31 Aug 2022 15:42:48 +0000
+Message-ID: <189122.c1233107628@nixpkgs.nixlore.dev>
+In-Reply-To: <189122@nixpkgs.nixlore.dev>
+References: <189122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189125#issuecomment-1233106084
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189122#issuecomment-1233107628
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 189122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dagger
