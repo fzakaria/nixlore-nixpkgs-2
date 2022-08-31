@@ -1,23 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
-Date: Wed, 31 Aug 2022 14:30:03 +0000
-Message-ID: <188993.rc959660665@nixpkgs.nixlore.dev>
-In-Reply-To: <188993.rc959604131@nixpkgs.nixlore.dev>
-References: <188993@nixpkgs.nixlore.dev> <188993.rc959604131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ferretdb: init at 0.5.2
+Date: Wed, 31 Aug 2022 14:35:38 +0000
+Message-ID: <188584.rc959667468@nixpkgs.nixlore.dev>
+In-Reply-To: <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
+References: <188584@nixpkgs.nixlore.dev> <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#discussion_r959660665
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188584#discussion_r959667468
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-> @@ -53,10 +53,10 @@ in
->          To generate keys, use
->          <citerefentry><refentrytitle>ssh-keygen</refentrytitle><manvolnum>1</manvolnum></citerefentry>:
-> 
-> -        <screen>
-> -        <prompt># </prompt>ssh-keygen -t rsa -N "" -f /etc/secrets/initrd/ssh_host_rsa_key
+> diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, git
+> +, tree
 
-added a note to the instructions that the commands expect to be run as root.
+Probably not used :thinking:
