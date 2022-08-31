@@ -1,50 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscad: add patches for CVE-2022-0496 & CVE-2022-0497
-Date: Wed, 31 Aug 2022 20:44:42 +0000
-Message-ID: <189175.patch.96a0d7f6384a@nixpkgs.nixlore.dev>
-In-Reply-To: <189175@nixpkgs.nixlore.dev>
-References: <189175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/wireguard: add option to set firewall mark and mtu
+Date: Wed, 31 Aug 2022 20:54:27 +0000
+Message-ID: <189176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189175/commits/96a0d7f6384a2652d2882cf9b42cb48a8035b6d9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bfe6bfca2fbe5f7f6c9d640172d482bfdcec815)
----
- pkgs/applications/graphics/openscad/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/openscad/default.nix b/pkgs/applications/graphics/openscad/default.nix
-index 2379962bb55f..b196bbe231ce 100644
---- a/pkgs/applications/graphics/openscad/default.nix
-+++ b/pkgs/applications/graphics/openscad/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , qtbase
- , qtmultimedia
- , qscintilla
-@@ -39,6 +40,19 @@ mkDerivation rec {
-     sha256 = "sha256-2tOLqpFt5klFPxHNONnHVzBKEFWn4+ufx/MU+eYbliA=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-0496.patch";
-+      url = "https://github.com/openscad/openscad/commit/00a4692989c4e2f191525f73f24ad8727bacdf41.patch";
-+      sha256 = "sha256-q3SLj2b5aM/IQ8vIDj4iVcwCajgyJ5juNV/KN35uxfI=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0497.patch";
-+      url = "https://github.com/openscad/openscad/commit/84addf3c1efbd51d8ff424b7da276400bbfa1a4b.patch";
-+      sha256 = "sha256-KNEVu10E2d4G2x+FJcuHo2tjD8ygMRuhUcW9NbN98bM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ bison flex pkg-config gettext qmake ];
- 
-   buildInputs = [
+Add two options to `networking.wireguard.interfaces.<name>`. `mtu` to set the mtu of the interface and `fwMark` to have wireguard tag its packets with the given fwmark.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189176
+base-commit: 5d7d4a2d0a8a9d9c85a1682431761f0766f17d86
