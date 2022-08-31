@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Support adding a list of credentials to fido2luks
-Date: Wed, 31 Aug 2022 18:33:45 +0000
-Message-ID: <188009.r1092325707@nixpkgs.nixlore.dev>
-In-Reply-To: <188009@nixpkgs.nixlore.dev>
-References: <188009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: remove unused code for python bindings
+Date: Wed, 31 Aug 2022 19:08:49 +0000
+Message-ID: <187840.c1233319451@nixpkgs.nixlore.dev>
+In-Reply-To: <187840@nixpkgs.nixlore.dev>
+References: <187840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009#pullrequestreview-1092325707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187840#issuecomment-1233319451
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This feature could be used outside of nixpkgs.
