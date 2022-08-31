@@ -1,27 +1,15 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmcbeans: init at 1.4.0
-Date: Wed, 31 Aug 2022 19:13:14 +0000
-Message-ID: <188890.rc959939108@nixpkgs.nixlore.dev>
-In-Reply-To: <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
-References: <188890@nixpkgs.nixlore.dev> <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
+Date: Wed, 31 Aug 2022 19:13:25 +0000
+Message-ID: <188890.r1092357489@nixpkgs.nixlore.dev>
+In-Reply-To: <188890@nixpkgs.nixlore.dev>
+References: <188890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#discussion_r959939108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#pullrequestreview-1092357489
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/tmcbeans/default.nix b/pkgs/applications/editors/tmcbeans/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    # Create a wrapper capable of starting it
-> +    makeWrapper $out/tmcbeans/bin/tmcbeans $out/bin/tmcbeans\
-> +      --prefix PATH : ${lib.makeBinPath [ jdk which ]} \
-> +      --prefix JAVA_HOME : ${jdk.home} \
-> +      --add-flags "--jdkhome ${jdk.home} \
-
-Since we've already specified `JAVA_HOME`, is `--jdkhome` needed?
+Changes requested.
