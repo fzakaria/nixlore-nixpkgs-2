@@ -1,53 +1,49 @@
 From: "digital" <git-voopaipa@dinid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/wireguard: add option to set mtu
-Date: Wed, 31 Aug 2022 20:54:29 +0000
-Message-ID: <189176.patch.eb49174f7b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/docs: update changelog
+Date: Wed, 31 Aug 2022 20:54:30 +0000
+Message-ID: <189176.patch.0c704db698bb@nixpkgs.nixlore.dev>
 In-Reply-To: <189176@nixpkgs.nixlore.dev>
 References: <189176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176/commits/eb49174f7b3e4222e69a21ee9a1cb59f84b73c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176/commits/0c704db698bbf27508976aa7053bf12a7059e0d2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some networks can only transfer packets with a lower than normal maximum
-transfer unit size. In these cases, it is necessary to set a MTU that
-works for the given upstream network.
 ---
- nixos/modules/services/networking/wireguard.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 6 ++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 8cc4fa9faf36..6a5d7c6b0410 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -151,6 +151,19 @@ let
-           differently.
-         '';
-       };
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 009b57bad863..686be4f9d45d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -640,6 +640,12 @@
+           guide</link> on how to migrate your Neo4j instance.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>networking.wireguard</literal> module now can set
++          the mtu on interfaces and tag its packets with an fwmark.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>services.matrix-synapse</literal> systemd unit
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index b4e051a841fb..a72c552f6574 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -215,6 +215,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - Neo4j was updated from version 3 to version 4. See this [migration guide](https://neo4j.com/docs/upgrade-migration-guide/current/) on how to migrate your Neo4j instance.
+ 
++- The `networking.wireguard` module now can set the mtu on interfaces and tag its packets with an fwmark.
 +
-+      mtu = mkOption {
-+        default = null;
-+        type = with types; nullOr int;
-+        example = 1280;
-+        description = lib.mdDoc ''
-+          Set the maximum transmission unit in bytes for the wireguard
-+          interface. Beware that the wireguard packets have a header that may
-+          add up to 80 bytes to the mtu. By default, the MTU is (1500 - 80) =
-+          1420. However, if the MTU of the upstream network is lower, the MTU
-+          of the wireguard network has to be adjusted as well.
-+        '';
-+      };
-     };
+ - The `services.matrix-synapse` systemd unit has been hardened.
  
-   };
-@@ -412,6 +425,7 @@ let
- 
-           ${ipPreMove} link add dev "${name}" type wireguard
-           ${optionalString (values.interfaceNamespace != null && values.interfaceNamespace != values.socketNamespace) ''${ipPreMove} link set "${name}" netns "${ns}"''}
-+          ${optionalString (values.mtu != null) ''${ipPreMove} link set "${name}" mtu ${toString values.mtu}''}
- 
-           ${concatMapStringsSep "\n" (ip:
-             ''${ipPostMove} address add "${ip}" dev "${name}"''
+ - Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
