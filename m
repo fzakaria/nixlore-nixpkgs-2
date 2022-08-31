@@ -1,27 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
-Date: Wed, 31 Aug 2022 14:52:50 +0000
-Message-ID: <188993.rc959688353@nixpkgs.nixlore.dev>
-In-Reply-To: <188993.rc959678887@nixpkgs.nixlore.dev>
-References: <188993@nixpkgs.nixlore.dev> <188993.rc959678887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ferretdb: init at 0.5.2
+Date: Wed, 31 Aug 2022 15:00:21 +0000
+Message-ID: <188584.rc959697386@nixpkgs.nixlore.dev>
+In-Reply-To: <188584.rc959667468@nixpkgs.nixlore.dev>
+References: <188584@nixpkgs.nixlore.dev> <188584.rc959667468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#discussion_r959688353
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188584#discussion_r959697386
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/spamassassin.nix b/nixos/modules/services/mail/spamassassin.nix
-> @@ -22,23 +22,26 @@ in
-> [...]
-> -        description = ''
-> +        description = lib.mdDoc ''
->            The SpamAssassin local.cf config
->  
->            If you are using this configuration:
-> -            add_header all Status _YESNO_, score=_SCORE_ required=_REQD_ tests=_TESTS_ autolearn=_AUTOLEARN_ version=_VERSION_
-> +
-> +              add_header all Status _YESNO_, score=_SCORE_ required=_REQD_ tests=_TESTS_ autolearn=_AUTOLEARN_ version=_VERSION_
+> diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, git
+> +, tree
 
-not sure? we mostly chose indentation over fences because these were indented to begin with, and to be honest indentation seems a lot more readable at a glance when reading the module source. we're not even sure the original author wanted to render this part as a dedicated code block rather than some indented lines (which docbook would've just eaten)
+You are right :thinking: it is leftover from debugging.
