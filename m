@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-compute: init at 1.4.0
-Date: Wed, 31 Aug 2022 17:52:48 +0000
-Message-ID: <188835.merged.1661968368@nixpkgs.nixlore.dev>
-In-Reply-To: <188835@nixpkgs.nixlore.dev>
-References: <188835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: init at 0.8.11
+Date: Wed, 31 Aug 2022 18:05:54 +0000
+Message-ID: <188987.c1233253930@nixpkgs.nixlore.dev>
+In-Reply-To: <188987@nixpkgs.nixlore.dev>
+References: <188987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#issuecomment-1233253930
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0e95e88ed48e05dc9c0e898e84c87cc4c50368.
+> any idea what it would take to get this merged? No rush-- just curious if I've missed anything. Thanks!
+
+I leaved a comment at https://github.com/NixOS/nixpkgs/pull/188655#issuecomment-1232431527 I just want to make sure we really need this old version of solc for move's test.
+
+1. Normally the compiler are backward compatible
+2. Is it mentioned in the upstream that the specific version of solc is needed?
+
+Adding a new version of solc is fine. But if the purpose is just to workaround some upstream bug in their test suite, the maintenance cost probably don't worth it (in this case we can simply disable move's solc test suite)
