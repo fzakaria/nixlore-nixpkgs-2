@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.32.6 -> 1.33.0
-Date: Wed, 31 Aug 2022 18:48:50 +0000
-Message-ID: <189157.patch.5d5aed0cf4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <189157@nixpkgs.nixlore.dev>
-References: <189157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
+Date: Wed, 31 Aug 2022 18:50:48 +0000
+Message-ID: <189119.rc959913072@nixpkgs.nixlore.dev>
+In-Reply-To: <189119.patch.00c4d9711556@nixpkgs.nixlore.dev>
+References: <189119@nixpkgs.nixlore.dev> <189119.patch.00c4d9711556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189157/commits/5d5aed0cf4c778bb064623939040f959484a9a50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119#discussion_r959913072
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mongodb-compass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/alertmanager-executor.nix b/nixos/modules/services/monitoring/alertmanager-executor.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +        isSystemUser = true;
+> +        group = cfg.group;
+> +      };
+> +    };
+> +
+> +    users.groups = optionalAttrs (cfg.group == "alertmanager-executor") {
+> +      alertmanager-executor = {};
+> +    };
 
-diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
-index d9c5c2a04bbe..b9e91d4e9efe 100644
---- a/pkgs/tools/misc/mongodb-compass/default.nix
-+++ b/pkgs/tools/misc/mongodb-compass/default.nix
-@@ -33,7 +33,7 @@ xorg,
- }:
- 
- let
--  version = "1.32.6";
-+  version = "1.33.0";
- 
-   rpath = lib.makeLibraryPath [
-     alsa-lib
-@@ -82,7 +82,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
--        sha256 = "sha256-lrdDy8wtkIBQC/OPdSoKmOFIuajKeu1qtyRHOLZSSVI=";
-+        sha256 = "sha256-P5QNSFaE04YP+zOPWKE5Rf6vffhcBwNdju7aTTnDbJ0=";
-       }
-     else
-       throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
+Is it a requirement to have a separate user here? Can we just use `DynamicUser`? If no, we should add this user [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/ids.nix) first.
