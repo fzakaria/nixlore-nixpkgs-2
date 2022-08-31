@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: support strings with absolute paths in `disabledModules`
-Date: Wed, 31 Aug 2022 13:27:04 +0000
-Message-ID: <188289.merged.1661952424@nixpkgs.nixlore.dev>
-In-Reply-To: <188289@nixpkgs.nixlore.dev>
-References: <188289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTux: explicitly link X libraries
+Date: Wed, 31 Aug 2022 13:27:12 +0000
+Message-ID: <188056.c1232938266@nixpkgs.nixlore.dev>
+In-Reply-To: <188056@nixpkgs.nixlore.dev>
+References: <188056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188289
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188056#issuecomment-1232938266
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ebb588ab306190ce0823d3f9cbeb993d959cf45.
+Works for me. Thanks.
