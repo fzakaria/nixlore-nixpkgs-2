@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nearcore: 1.28.0 -> 1.28.1
-Date: Wed, 31 Aug 2022 11:00:48 +0000
-Message-ID: <188965.merged.1661943648@nixpkgs.nixlore.dev>
-In-Reply-To: <188965@nixpkgs.nixlore.dev>
-References: <188965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana, grafana-image-renderer: bump for CVE-2022-31176
+Date: Wed, 31 Aug 2022 11:02:37 +0000
+Message-ID: <189037.c1232789290@nixpkgs.nixlore.dev>
+In-Reply-To: <189037@nixpkgs.nixlore.dev>
+References: <189037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188965
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189037#issuecomment-1232789290
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5df5df389a4a7a4395c5dc0d9359a85bbafd2c89.
+Local testing seems fine, deploying to my personal infrastructure. If that works well, I'll merge :)
