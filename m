@@ -1,39 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jsonschema: 4.13.0 -> 4.15.0
-Date: Wed, 31 Aug 2022 22:30:17 +0000
-Message-ID: <189192.patch.4e2901d7cbdb@nixpkgs.nixlore.dev>
-In-Reply-To: <189192@nixpkgs.nixlore.dev>
-References: <189192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tessen: refactor manpage installation
+Date: Wed, 31 Aug 2022 22:32:15 +0000
+Message-ID: <189153.rc960076538@nixpkgs.nixlore.dev>
+In-Reply-To: <189153.patch.1473c495da29@nixpkgs.nixlore.dev>
+References: <189153@nixpkgs.nixlore.dev> <189153.patch.1473c495da29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189192/commits/4e2901d7cbdbc5e536ac6507eb1218640ab6dde0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189153#discussion_r960076538
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/tessen/default.nix b/pkgs/tools/security/tessen/default.nix
+> @@ -32,6 +33,8 @@ stdenvNoCC.mkDerivation rec {
+>    '';
+> 
+>    postInstall = ''
+> +    scdoc < man/tessen.1.scd > man/tessen.1
+> +    scdoc < man/tessen.5.scd > man/tessen.5
+>      installManPage man/*
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index 2ccbacbf61c8..49d23be4eadc 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema";
--  version = "4.13.0";
-+  version = "4.15.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-N3ZRLfT1P3Tm4o/jVxe1siPBdWh1SGmEoxvJFl5/ySA=";
-+    sha256 = "sha256-IfSXk5G9zrBE5QL9jnnnOMDN+9yHc/mkm1dpRh6C/h4=";
-   };
- 
-   patches = [
+For what is the file ``share/man/manscd/tessen.1.scd.gz`` and is that expected to be in $out?
