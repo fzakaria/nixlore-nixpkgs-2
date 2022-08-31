@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Linux Kernel update 5.19.6 date 2022-08-31
-Date: Wed, 31 Aug 2022 18:52:14 +0000
-Message-ID: <189132.c1233296718@nixpkgs.nixlore.dev>
-In-Reply-To: <189132@nixpkgs.nixlore.dev>
-References: <189132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
+Date: Wed, 31 Aug 2022 18:52:21 +0000
+Message-ID: <189119.r1092325709@nixpkgs.nixlore.dev>
+In-Reply-To: <189119@nixpkgs.nixlore.dev>
+References: <189119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189132#issuecomment-1233296718
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119#pullrequestreview-1092325709
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked broken:
-* https://github.com/NixOS/nixpkgs/pull/189151
-* https://github.com/NixOS/nixpkgs/pull/189155
+Changes requested.
 
-I did not know what to do with `displaylink`. Because it is `unfree` and requires to download a file manually.
+We should also add a simple `nixosTests` test to check if the service starts and loads configuration properly.
