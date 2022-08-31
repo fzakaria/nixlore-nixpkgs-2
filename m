@@ -1,22 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update pytorch (1.12.1), torchaudio (1.13.1), torchvision (0.12.1)
-Date: Wed, 31 Aug 2022 21:39:41 +0000
-Message-ID: <189013.rc960048029@nixpkgs.nixlore.dev>
-In-Reply-To: <189013.patch.9b183572a778@nixpkgs.nixlore.dev>
-References: <189013@nixpkgs.nixlore.dev> <189013.patch.9b183572a778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.plotkicadsch: init at 0.9
+Date: Wed, 31 Aug 2022 21:43:08 +0000
+Message-ID: <189045.c1233449822@nixpkgs.nixlore.dev>
+In-Reply-To: <189045@nixpkgs.nixlore.dev>
+References: <189045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189013#discussion_r960048029
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189045#issuecomment-1233449822
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10918,14 +10918,14 @@ in {
->    toposort = callPackage ../development/python-modules/toposort { };
->  
->    torch = callPackage ../development/python-modules/torch {
-> +    cudaPackages = pkgs.cudaPackages_11_6;
+Result of `nixpkgs-review pr 189045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@tpwrules I think this is what you asked for?
+  3 packages marked as broken and skipped:
+
+- ocamlPackages.irmin-containers
+- ocamlPackages.irmin-unix
+- ocamlPackages.wodan-irmin
+
+  6 packages built:
+
+- ocamlPackages.git-unix
+- ocamlPackages.irmin-git
+- ocamlPackages.irmin-http
+- ocamlPackages.irmin-mirage-git
+- ocamlPackages.kicadsch
+- ocamlPackages.plotkicadsch
