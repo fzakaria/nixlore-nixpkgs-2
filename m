@@ -1,42 +1,48 @@
 From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vault: 1.11.2 -> 1.11.3
-Date: Wed, 31 Aug 2022 19:50:00 +0000
-Message-ID: <189166.patch.bc84691755a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vault-bin: 1.11.1 -> 1.11.3
+Date: Wed, 31 Aug 2022 19:50:01 +0000
+Message-ID: <189166.patch.346451b06309@nixpkgs.nixlore.dev>
 In-Reply-To: <189166@nixpkgs.nixlore.dev>
 References: <189166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189166/commits/bc84691755a91793d2641e8aec32345c6ea6fed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189166/commits/346451b06309e45876eca52bf8b25cffd560020b
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 0d16ee9a995d..2ed493cb6566 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index b253898c02b8..3e8dc21111fd 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -2,7 +2,7 @@
  
- buildGoModule rec {
-   pname = "vault";
--  version = "1.11.2";
+ stdenv.mkDerivation rec {
+   pname = "vault-bin";
+-  version = "1.11.1";
 +  version = "1.11.3";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "sha256-dEIrTz24zBN6axl8bPdc4N9iebE7YBF0mGUSAbHx9Ug=";
-+    sha256 = "sha256-L86wV47xGf3W6LEhFuH6cP30dtvETRbEGsmQNCHviCI=";
-   };
- 
--  vendorSha256 = "sha256-/EXrOS7kBxu6LtwTMipVJfjrJH7RuIwqD5LHH3yDADQ=";
-+  vendorSha256 = "sha256-fKHo/m2QKEclNMeDxlM8kmOxAWbKu1lsXC4cKDaImdg=";
- 
-   subPackages = [ "." ];
- 
+   src =
+     let
+@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
+         aarch64-darwin = "darwin_arm64";
+       };
+       sha256 = selectSystem {
+-        x86_64-linux = "sha256-mh/O9X4yOEspZ3Z+N22Wt8PeNee9U7U4R8laS7PCrhI=";
+-        aarch64-linux = "sha256-9LybdftRdc9NYxYzPwojYdYxu1DbtVjG0nlT88oxX9E=";
+-        i686-linux = "sha256-nPnWzxv5AVfOrGJxnFImZacUeKRZ0+Gyesf5TiRvz/0=";
+-        x86_64-darwin = "sha256-kOT1Vs2LxCih/GewL66tVI5t50eKU/ejT9ccSjp7ar8=";
+-        aarch64-darwin = "sha256-UkuZAFzT3pjg7q7NJ4+DaAk0syAVf6N512bxwLuQHHE=";
++        x86_64-linux = "sha256-k4477q9gE5CwOZkguzfAXSzZvBL/ZiAY4GWIXwKMSPM=";
++        aarch64-linux = "sha256-TIQm3pxV3ix6c7IUXMFnsAvJb9wATByNQ+i0aPYHypI=";
++        i686-linux = "sha256-Ms7LycRSRamb3myJ97Gm/9h/kQwIJrf9r99qMvIw8Dc=";
++        x86_64-darwin = "sha256-eOpXf0w2Ok89rVYqM2GJEpPpx8jIKnlThgL9esSheB8=";
++        aarch64-darwin = "sha256-JRacHUcwM2lKt2tTC6D4LUOb312F0MgQsmFqlk626fg=";
+       };
+     in
+     fetchzip {
