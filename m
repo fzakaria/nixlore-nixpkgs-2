@@ -1,182 +1,42 @@
-From: "virchau13" <virchau13@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Wed, 31 Aug 2022 10:22:53 +0000
-Message-ID: <189094.c1232753247@nixpkgs.nixlore.dev>
-In-Reply-To: <189094@nixpkgs.nixlore.dev>
-References: <189094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] the-powder-toy: 96.2.350 -> unstable-2022-08-30
+Date: Wed, 31 Aug 2022 10:23:34 +0000
+Message-ID: <189098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189094#issuecomment-1232753247
-X-GitHub-Login: virchau13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189098
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  8 packages marked as broken and skipped:
+- update to latest commit
+- fixes https://github.com/NixOS/nixpkgs/issues/156625
 
-- vimPlugins.airline
-- vimPlugins.command_T
-- vimPlugins.csv
-- vimPlugins.gitgutter
-- vimPlugins.pathogen
-- vimPlugins.sensible
-- vimPlugins.tmux-navigator
-- vimPlugins.tmuxNavigator
+###### Things done
 
-  153 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- gnvim
-- neovim
-- neovim-qt
-- neovim-remote
-- nvimpager
-- spacevim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.YouCompleteMe
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.alpha-nvim
-- vimPlugins.asynctasks-vim
-- vimPlugins.aurora
-- vimPlugins.bufferline-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chad
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.coc-nvim
-- vimPlugins.command-t
-- vimPlugins.comment-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.csv-vim
-- vimPlugins.dashboard-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.edge
-- vimPlugins.embark-vim
-- vimPlugins.everforest
-- vimPlugins.far-vim
-- vimPlugins.fern-vim
-- vimPlugins.formatter-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.git-blame-nvim
-- vimPlugins.git-messenger-vim
-- vimPlugins.glow-nvim
-- vimPlugins.gruvbox-material
-- vimPlugins.gruvbox-nvim
-- vimPlugins.hare-vim
-- vimPlugins.hologram-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lf-vim
-- vimPlugins.litee-filetree-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.mini-nvim
-- vimPlugins.neoformat
-- vimPlugins.neorg
-- vimPlugins.neoterm
-- vimPlugins.nnn-vim
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-base16
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lightbulb
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.nvimdev-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.packer-nvim
-- vimPlugins.plantuml-syntax
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.sonokai
-- vimPlugins.swayconfig-vim
-- vimPlugins.symbols-outline-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-coc-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.toggleterm-nvim
-- vimPlugins.urlview-nvim
-- vimPlugins.verilog_systemverilog-vim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-addon-errorformats
-- vimPlugins.vim-addon-nix
-- vimPlugins.vim-airline
-- vimPlugins.vim-android
-- vimPlugins.vim-clap
-- vimPlugins.vim-gitgutter
-- vimPlugins.vim-helm
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-lsp
-- vimPlugins.vim-markdown-toc
-- vimPlugins.vim-matchup
-- vimPlugins.vim-pathogen
-- vimPlugins.vim-rails
-- vimPlugins.vim-sensible
-- vimPlugins.vim-slime
-- vimPlugins.vim-snippets
-- vimPlugins.vim-startuptime
-- vimPlugins.vim-test
-- vimPlugins.vim-tmux-navigator
-- vimPlugins.vim-tpipeline
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.yats-vim
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189098
+base-commit: 757f3a19bc35c9b600ebcaad01763827948eedae
