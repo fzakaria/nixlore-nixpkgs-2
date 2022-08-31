@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/multiple-output: codify convention co-installable doc outputs
-Date: Mon, 29 Aug 2022 23:06:56 +0000
-Message-ID: <175650.c1230958642@nixpkgs.nixlore.dev>
+Date: Wed, 31 Aug 2022 22:22:31 +0000
+Message-ID: <175650.c1233479619@nixpkgs.nixlore.dev>
 In-Reply-To: <175650@nixpkgs.nixlore.dev>
 References: <175650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175650#issuecomment-1230958642
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175650#issuecomment-1233479619
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping?
+I don't feel strongly enough about this one to suggest improvements unfortunately. I'm going to have to let Sandro take this one to the finish line.
