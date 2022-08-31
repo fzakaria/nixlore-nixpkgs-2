@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: support strings with absolute paths in `disabledModules`
-Date: Tue, 30 Aug 2022 19:34:58 +0000
-Message-ID: <188289.r1090864214@nixpkgs.nixlore.dev>
-In-Reply-To: <188289@nixpkgs.nixlore.dev>
-References: <188289@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Frog cannot launch
+Date: Wed, 31 Aug 2022 00:32:01 +0000
+Message-ID: <188331.c1232311460@nixpkgs.nixlore.dev>
+In-Reply-To: <188331@nixpkgs.nixlore.dev>
+References: <188331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188289#pullrequestreview-1090864214
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188331#issuecomment-1232311460
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you for the explanation, @jtojnar . Simply putting `gobject-introspection` into `nativeBuildInputs` did build and run the app (at least in the recent commits).
