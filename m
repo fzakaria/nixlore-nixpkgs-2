@@ -1,43 +1,30 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] grafana, grafana-image-renderer: bump for CVE-2022-31176
-Date: Wed, 31 Aug 2022 00:18:23 +0000
-Message-ID: <189040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana-image-renderer: 3.4.0 -> 3.6.1 (CVE-2022-31176)
+Date: Wed, 31 Aug 2022 00:18:24 +0000
+Message-ID: <189040.patch.d8f80a07c60c@nixpkgs.nixlore.dev>
+In-Reply-To: <189040@nixpkgs.nixlore.dev>
+References: <189040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189040/commits/d8f80a07c60c27ddd7f1c1083118b36d17e82bf1
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See `master` PR: #189037.
-
-The grafana-image-renderer bump is a cherry-pick of the `master` bump. For Grafana I stuck to the current release branch being used in 22.05, so bumped to 8.5.11 using the provided update script.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit d4ada975204705bb70d77bd196d2b969668fc540)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189040
-base-commit: a28adc36c20fd2fbaeb06ec9bbd79b6bf7443979
+ .../grafana-image-renderer/default.nix        |    4 +-
+ .../grafana-image-renderer/package.json       |   59 +-
+ .../grafana-image-renderer/yarn.lock          | 3182 +++++++++++------
+ .../grafana-image-renderer/yarn.nix           | 2844 ++++++++++-----
+ 4 files changed, 4154 insertions(+), 1935 deletions(-)
+
+[nixlore: this patch is 452208 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/default.nix b/pkgs/servers/monitoring/grafana-image-renderer/default.nix
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/package.json b/pkgs/servers/monitoring/grafana-image-renderer/package.json
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/yarn.lock b/pkgs/servers/monitoring/grafana-image-renderer/yarn.lock
+diff --git a/pkgs/servers/monitoring/grafana-image-renderer/yarn.nix b/pkgs/servers/monitoring/grafana-image-renderer/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d8f80a07c60c27ddd7f1c1083118b36d17e82bf1.patch
