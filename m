@@ -1,15 +1,22 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Latest update to 22.05.2785 broke zfs-on-root
-Date: Wed, 31 Aug 2022 22:07:20 +0000
-Message-ID: <189027.closed.1661983640@nixpkgs.nixlore.dev>
-In-Reply-To: <189027@nixpkgs.nixlore.dev>
-References: <189027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update pytorch (1.12.1), torchaudio (1.13.1), torchvision (0.12.1)
+Date: Wed, 31 Aug 2022 22:12:02 +0000
+Message-ID: <189013.rc960066355@nixpkgs.nixlore.dev>
+In-Reply-To: <189013.rc960048029@nixpkgs.nixlore.dev>
+References: <189013@nixpkgs.nixlore.dev> <189013.rc960048029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189027
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189013#discussion_r960066355
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10918,14 +10918,14 @@ in {
+>    toposort = callPackage ../development/python-modules/toposort { };
+>  
+>    torch = callPackage ../development/python-modules/torch {
+> +    cudaPackages = pkgs.cudaPackages_11_6;
+
+Dropped per discussion in the nix cuda room.
