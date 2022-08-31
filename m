@@ -1,22 +1,19 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayest-workstyle: init at 1.3.0
-Date: Wed, 31 Aug 2022 17:07:11 +0000
-Message-ID: <188994.rc959827293@nixpkgs.nixlore.dev>
-In-Reply-To: <188994.rc959717088@nixpkgs.nixlore.dev>
-References: <188994@nixpkgs.nixlore.dev> <188994.rc959717088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-gitlab-ci-pipelines-exporter: 0.5.3 -> 0.5.4
+Date: Wed, 31 Aug 2022 17:30:04 +0000
+Message-ID: <188714.c1233221576@nixpkgs.nixlore.dev>
+In-Reply-To: <188714@nixpkgs.nixlore.dev>
+References: <188714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188994#discussion_r959827293
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188714#issuecomment-1233221576
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28274,6 +28274,8 @@ with pkgs;
->  
->    swaynag-battery = callPackage ../applications/misc/swaynag-battery {};
->  
-> +  swayest-workstyle = callPackage ../applications/window-managers/sway/swayest-workstyle.nix { };
+Result of `nixpkgs-review pr 188714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Worth noting [there's other packages to move](https://i.ckie.dev/sLTf8tM.txt) if we wanna be consistent.
+  1 package built:
+
+- prometheus-gitlab-ci-pipelines-exporter
