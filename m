@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epick: 0.7.0 -> 0.8.0
-Date: Wed, 31 Aug 2022 19:22:51 +0000
-Message-ID: <188836.merged.1661973771@nixpkgs.nixlore.dev>
-In-Reply-To: <188836@nixpkgs.nixlore.dev>
-References: <188836@nixpkgs.nixlore.dev>
+Subject: Re: Nix installer updates shell profiles for the wrong user
+Date: Wed, 31 Aug 2022 19:36:12 +0000
+Message-ID: <189043.c1233343395@nixpkgs.nixlore.dev>
+In-Reply-To: <189043@nixpkgs.nixlore.dev>
+References: <189043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188836
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189043#issuecomment-1233343395
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8360076dc9c46d0abdd4279ad7c138a49d58c9e.
+I'm guessing that this is in https://github.com/NixOS/nix/blob/ddb82ffda993d237d62d59578f7808a9d98c77fe/scripts/install-multi-user.sh#L866-L889 (though I suppose it could be other Nix invocations in the file).
+
+@samuela Does this location look right to you?
