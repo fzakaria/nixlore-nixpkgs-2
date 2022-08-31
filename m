@@ -1,23 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx: adapt to upstream derivation, fix build function
-Date: Wed, 31 Aug 2022 15:44:41 +0000
-Message-ID: <189123.rc959747119@nixpkgs.nixlore.dev>
-In-Reply-To: <189123.rc959693125@nixpkgs.nixlore.dev>
-References: <189123@nixpkgs.nixlore.dev> <189123.rc959693125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbfmt: 0.1.4 -> 0.2.0
+Date: Wed, 31 Aug 2022 15:45:36 +0000
+Message-ID: <189118.c1233112928@nixpkgs.nixlore.dev>
+In-Reply-To: <189118@nixpkgs.nixlore.dev>
+References: <189118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189123#discussion_r959747119
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189118#issuecomment-1233112928
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/styx/default.nix b/pkgs/applications/misc/styx/default.nix
-> @@ -15,27 +13,18 @@ stdenv.mkDerivation rec {
->  
->    server = "${caddy}/bin/caddy";
->    linkcheck = "${linkchecker}/bin/linkchecker";
-> +  nixpkgs = pkgs.path;
+Result of `nixpkgs-review pr 189118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it is used [here](https://github.com/styx-static/styx/blob/1d45ff744a34b09467dcd81adcab1737cb5dc357/src/styx.sh#L118).
-I have no clue why it is called that way
+  1 package built:
+
+- cbfmt
