@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cp instead of install to preserve symlinks in MKL
-Date: Wed, 31 Aug 2022 17:19:09 +0000
-Message-ID: <189142.c1233211226@nixpkgs.nixlore.dev>
-In-Reply-To: <189142@nixpkgs.nixlore.dev>
-References: <189142@nixpkgs.nixlore.dev>
+Subject: Re: XAMPP
+Date: Wed, 31 Aug 2022 17:19:11 +0000
+Message-ID: <189105.c1233211252@nixpkgs.nixlore.dev>
+In-Reply-To: <189105@nixpkgs.nixlore.dev>
+References: <189105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189142#issuecomment-1233211226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189105#issuecomment-1233211252
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+https://discourse.nixos.org/t/tutorial-for-setting-up-the-lamp-stack-on-a-nixos-server/12508
+https://nixos.wiki/wiki/Nginx#LEMP_stack
 
-https://discourse.nixos.org/t/copies-of-shared-libraries-instead-of-symlinks-in-the-store-and-docker/21247/7
+... but perl is missing
