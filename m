@@ -1,15 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 18.0.0 -> 19.0.1
-Date: Wed, 31 Aug 2022 15:57:50 +0000
-Message-ID: <189101.merged.1661961470@nixpkgs.nixlore.dev>
-In-Reply-To: <189101@nixpkgs.nixlore.dev>
-References: <189101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] perlPackages.IOAsyncSSL: fix test
+Date: Wed, 31 Aug 2022 15:59:04 +0000
+Message-ID: <189116.rc959762554@nixpkgs.nixlore.dev>
+In-Reply-To: <189116.rc959731017@nixpkgs.nixlore.dev>
+References: <189116@nixpkgs.nixlore.dev> <189116.rc959731017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189101
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189116#discussion_r959762554
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73305cc3d4e75f889eae95372168147b1b545061.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -12003,6 +12003,14 @@ let
+>        url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-SSL-0.23.tar.gz";
+>        hash = "sha256-0vyuFuJ+F6yjkDpK1aK/L7wmjQZRzn8ARabQVG9YTy4=";
+>      };
+> +    patches = [
+> +      (fetchpatch {
+> +        # Fixes test compatibility with OpenSSL 3
+> +        url = "https://sources.debian.org/data/main/libi/libio-async-ssl-perl/0.23-1/debian/patches/upgrade-error-match.patch";
+
+The purpose of the patch is not clear from the `name`, i think it's useful to have this as a comment. Also, keeping the comment over the specific `fetchpatch` makes more sense to me and is consistent with perlPackages in general, imho.
