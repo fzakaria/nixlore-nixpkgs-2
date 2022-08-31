@@ -1,37 +1,53 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] bcc: 0.24.0 -> 0.25.0; bpftrace: 0.15.0 -> 0.16.0
-Date: Wed, 31 Aug 2022 07:02:29 +0000
-Message-ID: <189078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] bcc: 0.24.0 -> 0.25.0
+Date: Wed, 31 Aug 2022 07:02:30 +0000
+Message-ID: <189078.patch.c35e6853fd43@nixpkgs.nixlore.dev>
+In-Reply-To: <189078@nixpkgs.nixlore.dev>
+References: <189078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189078/commits/c35e6853fd436c8cda42405851972eecd5bccf26
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-upgrade to latest bcc/bpftrace (bcc upgrade breaks older bpftrace, so PR grouped together)
-
-I've tested the tools still work with default llvm 11, but it's old so upgrading it makes more sense to have better tested code paths
-
-I've also tested the PR with #187978 (libbpf 1.0) -- the tools work with either version of libbpf
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189078
-base-commit: c49f0b22e178f2ad18b4e16e16fb623b341f8179
+ pkgs/os-specific/linux/bcc/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix        | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index bb042e31c0e8..d8026fa0d696 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -7,7 +7,7 @@
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "bcc";
+-  version = "0.24.0";
++  version = "0.25.0";
+ 
+   disabled = !stdenv.isLinux;
+ 
+@@ -15,7 +15,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "iovisor";
+     repo = "bcc";
+     rev = "v${version}";
+-    sha256 = "sha256-5Nq6LmphiyiiIyru/P2rCCmA25cwJIWn08oK1+eM3cQ=";
++    sha256 = "sha256-05FQWBxFI8bxjm6vDCoEqqpAd4Agn84M28P3G6F3tag=";
+   };
+   format = "other";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be3c2791aafb..047ffd80b808 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16752,6 +16752,7 @@ with pkgs;
+ 
+   bcc = callPackage ../os-specific/linux/bcc {
+     python = pkgs.python3;
++    libbpf = libbpf_1;
+   };
+ 
+   bpftrace = callPackage ../os-specific/linux/bpftrace { };
