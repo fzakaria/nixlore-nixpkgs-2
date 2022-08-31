@@ -1,20 +1,19 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.13.0 -> 0.14.0
-Date: Wed, 31 Aug 2022 21:18:22 +0000
-Message-ID: <189181.c1233431404@nixpkgs.nixlore.dev>
-In-Reply-To: <189181@nixpkgs.nixlore.dev>
-References: <189181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zram module: rewording documentation to avoid misconception
+Date: Wed, 31 Aug 2022 21:23:38 +0000
+Message-ID: <189111.r1092529769@nixpkgs.nixlore.dev>
+In-Reply-To: <189111@nixpkgs.nixlore.dev>
+References: <189111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189181#issuecomment-1233431404
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189111#pullrequestreview-1092529769
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+This is also my understanding after reading the linked documentation.
 
-- bat-extras.batdiff
-- delta
+Reviewed-by: bachp <bachp@users.noreply.github.com>
