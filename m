@@ -1,34 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/aesmd: add qcnl config
-Date: Wed, 31 Aug 2022 13:45:08 +0000
-Message-ID: <181347.rc959606806@nixpkgs.nixlore.dev>
-In-Reply-To: <181347.patch.a7fab34279f4@nixpkgs.nixlore.dev>
-References: <181347@nixpkgs.nixlore.dev> <181347.patch.a7fab34279f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nat: Use the package specified in networking.firewall.package
+Date: Wed, 31 Aug 2022 16:44:52 +0000
+Message-ID: <181334.rc959807000@nixpkgs.nixlore.dev>
+In-Reply-To: <181334.rc954973515@nixpkgs.nixlore.dev>
+References: <181334@nixpkgs.nixlore.dev> <181334.rc954973515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181347#discussion_r959606806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181334#discussion_r959807000
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
-> @@ -18,50 +18,155 @@ let
-> [...]
-> -            {option}`services.aesmd.settings.proxy`.
-> +        };
-> +        options.retryTimes = mkOption {
-> +          type = with types; nullOr ints.u32;
-> +          default = null;
-> +          example = 6;
-> +          description = mdDoc ''
-> +            Maximum retry times for QCNL. When `null` or set to `0`, no retry will be performed.
+> diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
+> @@ -319,7 +319,7 @@ in
+>          }
+>        ];
+>  
+> -      environment.systemPackages = [ pkgs.iptables ];
+> +      environment.systemPackages = optional (!config.networking.firewall.enable) config.networking.firewall.package;
 
-```suggestion
-          type = types.ints.u32;
-          default = 0;
-          example = 6;
-          description = mdDoc ''
-            Maximum retry times for QCNL. When set to `0`, no retry will be performed.
+Sorry, took a bit longer, it took me a while to grok this :-)
+
+`nat.nix` works like this: in case the firewall is enabled, it sets some `extra[Stop]Commands` in `networking.firewall` containing iptables invocations, otherwise, it registers a new standalone systemd service, running the same scripts only.
+
+Apparently `config.networking.firewall.package` is not used only for the firewall, but for the nat module, too, even if the firewall is disabled. It's not pretty, but that's what we're stuck for now I guess.
+
+I think we can just set
 ```
-Why not do this instead?
+environment.systemPackages = [ config.networking.firewall.package ];
+```
+
+in `nat.nix` in case nat is enabled. In case the firewall is also enabled, both modules add the same identical package to `environment.systemPackages`, which should just deduplicate without any error, and is probably less confusing.
+
+We should still add a comment next to the line explaining this.
