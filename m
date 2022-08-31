@@ -1,15 +1,21 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: r-modules/generic-builder.nix does not run tests, contrary to code comment
-Date: Tue, 30 Aug 2022 20:31:14 +0000
-Message-ID: <98575.c1232135889@nixpkgs.nixlore.dev>
-In-Reply-To: <98575@nixpkgs.nixlore.dev>
-References: <98575@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: dns not working (reply from unexpected source)
+Date: Wed, 31 Aug 2022 11:18:37 +0000
+Message-ID: <98766.c1232804319@nixpkgs.nixlore.dev>
+In-Reply-To: <98766@nixpkgs.nixlore.dev>
+References: <98766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98575#issuecomment-1232135889
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98766#issuecomment-1232804319
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`R CMD check` also tests the packages, unlike `R CMD INSTALL`.  We can of course disable extraneous or CRAN-specific checks (e.g. `--no-manual`, etc.).
+Similar to @jbalme 's solution you could also add `cni+` to `networking.firewall.trustedInterfaces`which according to https://github.com/NixOS/nixpkgs/blob/a28adc36c20fd2fbaeb06ec9bbd79b6bf7443979/nixos/modules/services/networking/firewall.nix#L136-L139
+does pretty much the same.
+
+```
+  networking.firewall.trustedInterfaces = [ "cni+" ];
+```
+So far it's working for me;)
