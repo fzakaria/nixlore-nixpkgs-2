@@ -1,41 +1,53 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] delta: 0.13.0 -> 0.14.0
-Date: Wed, 31 Aug 2022 21:14:03 +0000
-Message-ID: <189181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delta: 0.13.0 -> 0.14.0
+Date: Wed, 31 Aug 2022 21:14:04 +0000
+Message-ID: <189181.patch.96c12b4013b3@nixpkgs.nixlore.dev>
+In-Reply-To: <189181@nixpkgs.nixlore.dev>
+References: <189181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189181/commits/96c12b4013b336ba3c39a60590d306c0b3f5f636
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/dandavison/delta/releases/tag/0.14.0
 
-- add shell completions for `fish`
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add shell completions for fish
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189181
-base-commit: 23028550cf3064f519bb302361c9500ebc837f92
+ .../version-management/git-and-tools/delta/default.nix     | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+index 92914f454968..0bd1e2a51217 100644
+--- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "delta";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dandavison";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-5h4epV3RORZiynW1fkFLImqPunC3PZ/YzLiSrzescww=";
++    sha256 = "sha256-hB8qpVXsAVJvtrdTnbPYcL9K4gL2nkZLo6vunjOP/7o=";
+   };
+ 
+-  cargoSha256 = "sha256-4dPTcrT8Gx3WfT0sauqnCSmcGE9LrgIqgHrY5l503ZA=";
++  cargoSha256 = "sha256-19ZGWM8vPbIEYaCxrAZ2HWgSqbeLu3hEb8eLL4a7fAI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage rec {
+   postInstall = ''
+     installShellCompletion --bash --name delta.bash etc/completion/completion.bash
+     installShellCompletion --zsh --name _delta etc/completion/completion.zsh
++    installShellCompletion --fish --name delta.fish etc/completion/completion.fish
+   '';
+ 
+   meta = with lib; {
