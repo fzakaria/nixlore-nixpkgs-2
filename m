@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] perlPackages.IOAsyncSSL: fix test
-Date: Wed, 31 Aug 2022 18:47:51 +0000
-Message-ID: <189116.rc959910711@nixpkgs.nixlore.dev>
-In-Reply-To: <189116.rc959731017@nixpkgs.nixlore.dev>
-References: <189116@nixpkgs.nixlore.dev> <189116.rc959731017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 22.05 -> 22.08
+Date: Wed, 31 Aug 2022 18:47:59 +0000
+Message-ID: <189149.c1233292949@nixpkgs.nixlore.dev>
+In-Reply-To: <189149@nixpkgs.nixlore.dev>
+References: <189149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189116#discussion_r959910711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189149#issuecomment-1233292949
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -12003,6 +12003,14 @@ let
->        url = "mirror://cpan/authors/id/P/PE/PEVANS/IO-Async-SSL-0.23.tar.gz";
->        hash = "sha256-0vyuFuJ+F6yjkDpK1aK/L7wmjQZRzn8ARabQVG9YTy4=";
->      };
-> +    patches = [
-> +      (fetchpatch {
-> +        # Fixes test compatibility with OpenSSL 3
-> +        url = "https://sources.debian.org/data/main/libi/libio-async-ssl-perl/0.23-1/debian/patches/upgrade-error-match.patch";
+Result of `nixpkgs-review pr 189149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I meant that I think for the CVE detection to the work the comment must be before the fetchpatch, not somewhere in the middle.
+  1 package built:
+
+- helix
