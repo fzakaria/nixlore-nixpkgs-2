@@ -1,17 +1,19 @@
 From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
-Date: Wed, 31 Aug 2022 14:14:15 +0000
-Message-ID: <188306.c1232996431@nixpkgs.nixlore.dev>
+Date: Wed, 31 Aug 2022 14:23:02 +0000
+Message-ID: <188306.c1233007310@nixpkgs.nixlore.dev>
 In-Reply-To: <188306@nixpkgs.nixlore.dev>
 References: <188306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#issuecomment-1232996431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#issuecomment-1233007310
 X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please move this package out of python-modules and from `buildPythonPackage` to `buildPythonApplication`. This should make maintenance somewhat easier.
+One other thing I'm looking to add to this PR: Airflow is packaged with a number of providers which have their own dependencies.  We use a few of them and simply add additional propagatedBuildInputs for their dependencies and additional `pythonImportsCheck`s.
 
-In our use-case we use Airflow in a large python environment as just another python package alongside many others.  I understand using buildPythonApplication would make it easier to vary its dependencies and maintain it like an application, similar to something like Home Assistant, but in our use-case we'd basically just need to undo that work in our own overlays (call `toPythonModule` on it and probably fix up any version overrides to be consistent with the rest of the Nixpkgs python module set).  So I'd certainly vote to leave it as-is from our perspective just to save extra work, although I understand the motivation.  If everyone feels this would be better for Nixpkgs as a whole I'm happy to make the change though.
+I'm thinking a better way to manage this would be similar to Home Assistant components, so we'd have something like an `extraProviders` are, and a mapping of providers to their dependencies (which we could generate from the provider yaml files, e.g. https://github.com/apache/airflow/blob/main/airflow/providers/postgres/provider.yaml, again similar to HA).
+
+Does this seem reasonable to people?  Perhaps a separate PR would be cleaner if we can get agreement on merging this one.
