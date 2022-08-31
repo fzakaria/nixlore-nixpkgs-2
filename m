@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gource:_0.51_=E2=86=92_0.53?=
-Date: Wed, 31 Aug 2022 00:00:59 +0000
-Message-ID: <188950.merged.1661904059@nixpkgs.nixlore.dev>
-In-Reply-To: <188950@nixpkgs.nixlore.dev>
-References: <188950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update pytorch (1.12.1), torchaudio (1.13.1), torchvision (0.12.1)
+Date: Wed, 31 Aug 2022 00:02:02 +0000
+Message-ID: <189013.r1091096771@nixpkgs.nixlore.dev>
+In-Reply-To: <189013@nixpkgs.nixlore.dev>
+References: <189013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188950
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189013#pullrequestreview-1091096771
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9caf99cf2e7eccf63acd53912ad86b96cfc50406.
+Approved.
+
+LGTM!
+Great job!
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>
