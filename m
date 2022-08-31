@@ -1,21 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt_9: init at 9.0.0
-Date: Wed, 31 Aug 2022 20:02:10 +0000
-Message-ID: <187482.c1233365165@nixpkgs.nixlore.dev>
-In-Reply-To: <187482@nixpkgs.nixlore.dev>
-References: <187482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: init at 2022.8.29.6
+Date: Wed, 31 Aug 2022 20:18:43 +0000
+Message-ID: <187521.rc959990271@nixpkgs.nixlore.dev>
+In-Reply-To: <187521.rc958681001@nixpkgs.nixlore.dev>
+References: <187521@nixpkgs.nixlore.dev> <187521.rc958681001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187482#issuecomment-1233365165
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187521#discussion_r959990271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, now I'm trying to satisfy both sides: I reintroduced `fmt_9` and made an `fmt_latest = fmt_9` alias.
+> diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    pytest-mock
+> +  ];
+> +
+> +  pythonImportsCheck = [ "coinmetrics.api_client" ];
+> +
+> +  passthru = {
+> +    optional-dependencies = {
+> +      complete = [ pandas ];
 
-New packages can start using `fmt_latest`. Then later, someone makes a new PR for 
-
-- going through all packages with `fmt` and pin them in `.overrides` to `fmt = fmt_(7|8|9|latest)` (similar to #89731)
-- point `fmt = fmt_(9|latest)` in all-packages.nix
-- remove `fmt_latest` and replace every usage with `fmt` or remove the override
+I think the extra for dask is named complete and adds distributed.
