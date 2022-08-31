@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstemmer: install and use snowball binary from buildPackages
-Date: Wed, 31 Aug 2022 13:51:00 +0000
-Message-ID: <189006.c1232967059@nixpkgs.nixlore.dev>
-In-Reply-To: <189006@nixpkgs.nixlore.dev>
-References: <189006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
+Date: Wed, 31 Aug 2022 13:52:26 +0000
+Message-ID: <188993.rc959615381@nixpkgs.nixlore.dev>
+In-Reply-To: <188993.patch.ef176dcf7e76@nixpkgs.nixlore.dev>
+References: <188993@nixpkgs.nixlore.dev> <188993.patch.ef176dcf7e76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189006#issuecomment-1232967059
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#discussion_r959615381
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix'd up and reworded
+> diff --git a/nixos/modules/services/admin/meshcentral.nix b/nixos/modules/services/admin/meshcentral.nix
+> @@ -13,15 +13,13 @@ in with lib; {
+> [...]
+> -          <listitem><para><link xlink:href="https://github.com/Ylianst/MeshCentral/blob/master/sample-config.json">simple sample configuration</link></para></listitem>
+> -          <listitem><para><link xlink:href="https://github.com/Ylianst/MeshCentral/blob/master/sample-config-advanced.json">complex sample configuration</link></para></listitem>
+> -          <listitem><para><link xlink:href="https://www.meshcommander.com/meshcentral2">Old homepage) with documentation link</link></para></listitem>
+> -        </itemizedlist>
+> +        - [JSON Schema definition](https://github.com/Ylianst/MeshCentral/blob/master/meshcentral-config-schema.json)
+> +        - [simple sample configuration](https://github.com/Ylianst/MeshCentral/blob/master/sample-config.json)
+> +        - [complex sample configuration](https://github.com/Ylianst/MeshCentral/blob/master/sample-config-advanced.json)
+> +        - [Old homepage) with documentation link](https://www.meshcommander.com/meshcentral2)
+
+Spurious `)`.
