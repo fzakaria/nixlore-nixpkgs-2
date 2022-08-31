@@ -1,21 +1,29 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PrivateUserOwnership should be PrivateUsersOwnership in the systemd-nspawn module
-Date: Wed, 31 Aug 2022 00:38:51 +0000
-Message-ID: <189046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.plotkicadsch: init at 0.9
+Date: Wed, 31 Aug 2022 00:40:57 +0000
+Message-ID: <189045.rc959043057@nixpkgs.nixlore.dev>
+In-Reply-To: <189045@nixpkgs.nixlore.dev>
+References: <189045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189046
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189045#discussion_r959043057
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-According to [man pages](https://man.archlinux.org/man/systemd.nspawn.5#%5BFILES%5D_SECTION_OPTIONS), the name is `PrivateUsersOwnership`, not `PrivateUserOwnership`
+> diff --git a/pkgs/development/ocaml-modules/plotkicadsch/open-process.patch b/pkgs/development/ocaml-modules/plotkicadsch/open-process.patch
+> @@ -0,0 +1,19 @@
+> [...]
+> +   if Sys.win32 then Windows
+> +   else if Sys.cygwin then Cygwin
+> +   else
+> +-    let ((in_ch, _, _) as uname) = UnixLabels.open_process_full "uname" ~env:[| |] in
+> ++    let ((in_ch, _) as uname) = UnixLabels.open_process "uname" in
+> +     let os = input_line in_ch in
+> +-    ignore (UnixLabels.close_process_full uname) ;
+> ++    ignore (UnixLabels.close_process uname) ;
 
-The file in question:
+I noticed that on NixOS, the upstream code does not work whether I am installing this package via opam or Nix.
 
-https://github.com/NixOS/nixpkgs/blob/a63021a330d8d33d862a8e29924b42d73037dd37/nixos/modules/system/boot/systemd/nspawn.nix#L30
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/189046
+I'm not sure if my patch is actually safe though.
