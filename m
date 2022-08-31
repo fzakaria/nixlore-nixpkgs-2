@@ -1,21 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speechd: 0.11.1 -> 0.11.2
-Date: Wed, 31 Aug 2022 14:19:47 +0000
-Message-ID: <188903.r1091974321@nixpkgs.nixlore.dev>
-In-Reply-To: <188903@nixpkgs.nixlore.dev>
-References: <188903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
+Date: Wed, 31 Aug 2022 14:20:00 +0000
+Message-ID: <188993.rc959648248@nixpkgs.nixlore.dev>
+In-Reply-To: <188993.rc959591690@nixpkgs.nixlore.dev>
+References: <188993@nixpkgs.nixlore.dev> <188993.rc959591690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188903#pullrequestreview-1091974321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#discussion_r959648248
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -60,6 +60,8 @@ Additional syntax extensions are available, though not all extensions can be use
+>    - `` {command}`rm -rfi` `` turns into {command}`rm -rfi`
+>    - `` {option}`networking.useDHCP` `` turns into {option}`networking.useDHCP`
+>    - `` {file}`/etc/passwd` `` turns into {file}`/etc/passwd`
+> +  - `` {var}`/etc/passwd` `` turns into {var}`/etc/passwd`
+> +  - `` {env}`/etc/passwd` `` turns into {env}`/etc/passwd`
 
-NEWS and commit summaries in the commit log look okay.
-
-We might be able to drop libtool dependency used for ltdl thanks to https://github.com/brailcom/speechd/pull/756. @aakropotkin, do you know if there are any benefits of ltdl over dl from glibc?
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+yes to both.
