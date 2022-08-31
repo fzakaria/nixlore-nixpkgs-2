@@ -1,30 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.plotkicadsch: init at 0.9
-Date: Wed, 31 Aug 2022 15:15:36 +0000
-Message-ID: <189045.c1233074069@nixpkgs.nixlore.dev>
-In-Reply-To: <189045@nixpkgs.nixlore.dev>
-References: <189045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayest-workstyle: init at 1.3.0
+Date: Wed, 31 Aug 2022 15:17:35 +0000
+Message-ID: <188994.rc959717088@nixpkgs.nixlore.dev>
+In-Reply-To: <188994.patch.cc0f5950c299@nixpkgs.nixlore.dev>
+References: <188994@nixpkgs.nixlore.dev> <188994.patch.cc0f5950c299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189045#issuecomment-1233074069
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188994#discussion_r959717088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28274,6 +28274,8 @@ with pkgs;
+>  
+>    swaynag-battery = callPackage ../applications/misc/swaynag-battery {};
+>  
+> +  swayest-workstyle = callPackage ../applications/window-managers/sway/swayest-workstyle.nix { };
 
-  3 packages marked as broken and skipped:
-
-- ocamlPackages.irmin-containers
-- ocamlPackages.irmin-unix
-- ocamlPackages.wodan-irmin
-
-  6 packages built:
-
-- ocamlPackages.git-unix
-- ocamlPackages.irmin-git
-- ocamlPackages.irmin-http
-- ocamlPackages.irmin-mirage-git
-- ocamlPackages.kicadsch
-- ocamlPackages.plotkicadsch
+Normally we do one directory for each package or very close related packages, not for a package family. 
+```suggestion
+  swayest-workstyle = callPackage ../applications/window-managers/sway/swayest-workstyle { };
+```
