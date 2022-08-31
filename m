@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dagger: 0.2.31 -> 0.2.32
-Date: Wed, 31 Aug 2022 14:40:46 +0000
-Message-ID: <189122.patch.5ad2390e3dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <189122@nixpkgs.nixlore.dev>
-References: <189122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.8.3_=E2=86=92_1.8.4?=
+Date: Wed, 31 Aug 2022 14:42:03 +0000
+Message-ID: <189056.c1233031142@nixpkgs.nixlore.dev>
+In-Reply-To: <189056@nixpkgs.nixlore.dev>
+References: <189056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189122/commits/5ad2390e3dd9c46622191b04f0790b75660efe87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189056#issuecomment-1233031142
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/dagger/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 189056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/continuous-integration/dagger/default.nix b/pkgs/development/tools/continuous-integration/dagger/default.nix
-index 427f116f7558..cb12da46e97b 100644
---- a/pkgs/development/tools/continuous-integration/dagger/default.nix
-+++ b/pkgs/development/tools/continuous-integration/dagger/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dagger";
--  version = "0.2.31";
-+  version = "0.2.32";
- 
-   src = fetchFromGitHub {
-     owner = "dagger";
-     repo = "dagger";
-     rev = "v${version}";
--    sha256 = "sha256-G4SittUyh0vqpDWi9vRxTB2Be+gwluYaLCSHDoV8uMg=";
-+    sha256 = "sha256-D/iCHXEwsJ4QbDem9+cCjljMTeZY7HDmyXEcPCKjNck=";
-   };
- 
--  vendorSha256 = "sha256-kQ40tydh3CpXupqDE5DRpnj4Xb36jpHAeTRvZf5ZNus=";
-+  vendorSha256 = "sha256-GsBeitFYkjwybyRmC0GfYWGs4rwbFz4o6RlmuJibQDY=";
- 
-   subPackages = [
-     "cmd/dagger"
+  2 packages marked as broken and skipped:
+
+- libsForQt512.discover
+- libsForQt514.discover
+
+  9 packages built:
+
+- fwupd
+- gnome-firmware
+- gnome.gnome-software
+- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
