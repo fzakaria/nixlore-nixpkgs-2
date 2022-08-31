@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.10.1 -> 0.10.3
-Date: Wed, 31 Aug 2022 19:58:56 +0000
-Message-ID: <187788.merged.1661975936@nixpkgs.nixlore.dev>
-In-Reply-To: <187788@nixpkgs.nixlore.dev>
-References: <187788@nixpkgs.nixlore.dev>
+Subject: Re: It'd be nice to update the Jetbrains suite to 2022.2
+Date: Wed, 31 Aug 2022 20:03:47 +0000
+Message-ID: <187881.c1233366703@nixpkgs.nixlore.dev>
+In-Reply-To: <187881@nixpkgs.nixlore.dev>
+References: <187881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187788
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187881#issuecomment-1233366703
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df05f7eeeb248d78bddcc0cbe1a469eb6dbdfd1e.
+no idea, i use unstable. I dont think its a breaking change, so it wouldn't be too difficult to backport yourself
