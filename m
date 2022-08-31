@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux kernel update 2022-08-29
-Date: Wed, 31 Aug 2022 11:35:17 +0000
-Message-ID: <188814.c1232819484@nixpkgs.nixlore.dev>
-In-Reply-To: <188814@nixpkgs.nixlore.dev>
-References: <188814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.12.9 -> 1.12.10
+Date: Wed, 31 Aug 2022 11:36:23 +0000
+Message-ID: <188856.merged.1661945783@nixpkgs.nixlore.dev>
+In-Reply-To: <188856@nixpkgs.nixlore.dev>
+References: <188856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188814#issuecomment-1232819484
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188856
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stable is meant to get security and bugfix updates.  In particular, kernel bumps from upstream are always backported.  If someone wants no updates, that's easy for them to achieve regardless of what we do.
+Merged into master as 02cc69a666813bc3888ec73cef71b4da34ac470c.
