@@ -1,29 +1,29 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: locale not found at init
-Date: Wed, 31 Aug 2022 15:09:27 +0000
-Message-ID: <188998.c1233066265@nixpkgs.nixlore.dev>
-In-Reply-To: <188998@nixpkgs.nixlore.dev>
-References: <188998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayest-workstyle: init at 1.3.0
+Date: Wed, 31 Aug 2022 15:11:04 +0000
+Message-ID: <188994.rc959709577@nixpkgs.nixlore.dev>
+In-Reply-To: <188994.rc959050926@nixpkgs.nixlore.dev>
+References: <188994@nixpkgs.nixlore.dev> <188994.rc959050926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188998#issuecomment-1233066265
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188994#discussion_r959709577
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed this for the first time today:
+> diff --git a/pkgs/applications/window-managers/sway/swayest-workstyle.nix b/pkgs/applications/window-managers/sway/swayest-workstyle.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    sha256 = "sha256-LciTrYbmJV0y0H6QH88vTBXbDdDSx6FQtO4J/CFLjtY=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-34Ij3Hd1JI6d1vhv1XomFc9SFoB/6pbS39upLk+NeQM=";
+> +
+> +  doCheck = false; # No tests
+> +
+> +  meta = with lib; {
 
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.4, NixOS, 22.11 (Raccoon), 22.11.20220828.a63021a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixos"`
- - channels(sam): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-I think it started when I updated inputs yesterday: https://github.com/samhh/dotfiles/commit/186180c96bd7d9c64b3da5d3105454702e13b9b1
+Addressed by latest rev which has this:
+https://github.com/NixOS/nixpkgs/compare/8eb5b59515647e40cbddea5e1f88070511cf36a3..c7314009b3c556ea132c3046930ac5b4ac523a5f
+Let me know if you see anything else. Thanks!
