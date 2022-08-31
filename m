@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.9 - 0.107.11
-Date: Tue, 30 Aug 2022 22:03:09 +0000
-Message-ID: <187880.merged.1661896989@nixpkgs.nixlore.dev>
-In-Reply-To: <187880@nixpkgs.nixlore.dev>
-References: <187880@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-analysis:_0.3.13_=E2=86=92?= =?utf-8?q?_0.5.3?=
+Date: Wed, 31 Aug 2022 07:05:46 +0000
+Message-ID: <187700.c1232544808@nixpkgs.nixlore.dev>
+In-Reply-To: <187700@nixpkgs.nixlore.dev>
+References: <187700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187880
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187700#issuecomment-1232544808
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a6903f147cc145024c7beb4dcc9314c246aff57.
+LGTM
