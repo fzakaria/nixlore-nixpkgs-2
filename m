@@ -1,20 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] staging-next-22.05 - iteration 9 - 2022-08-31
-Date: Wed, 31 Aug 2022 10:15:35 +0000
-Message-ID: <189097@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] libwebp: 1.2.3 -> 1.2.4
+Date: Wed, 31 Aug 2022 10:15:36 +0000
+Message-ID: <189097.patch.2e6f1475b560@nixpkgs.nixlore.dev>
+In-Reply-To: <189097@nixpkgs.nixlore.dev>
+References: <189097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189097/commits/2e6f1475b560ab747455c37dc2ca6ea7cddbdfb9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.05
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.05/unstable#tabs-constituents
-- previous staging-next-22.05 PR: https://github.com/NixOS/nixpkgs/pull/187517
-
+(cherry picked from commit e3d4450eff5e6a7044311fbd3d7e162b2d68289c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189097
-base-commit: f4160d8a7b960c3e59169607b336d255dcb84410
+ pkgs/development/libraries/libwebp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebp/default.nix b/pkgs/development/libraries/libwebp/default.nix
+index 48b91ffa159c..2a0dc4012d4f 100644
+--- a/pkgs/development/libraries/libwebp/default.nix
++++ b/pkgs/development/libraries/libwebp/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libwebp";
+-  version = "1.2.3";
++  version = "1.2.4";
+ 
+   src = fetchFromGitHub {
+     owner  = "webmproject";
+     repo   = pname;
+     rev    = "v${version}";
+-    hash   = "sha256-t27d+eJR4iTHSLlI3J7RqHgsWACThjsI9O6R2Zb9F1g=";
++    hash   = "sha256-XX6qOWlIl8TqOQMiGpmmDVKwQnM1taG6lrqq1ZFVk5s=";
+   };
+ 
+   prePatch = "patchShebangs .";
