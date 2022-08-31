@@ -1,40 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.sphinxcontrib-openapi: link to upstream PR, add maintainers
-Date: Wed, 31 Aug 2022 13:37:28 +0000
-Message-ID: <189112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.sphinxcontrib-openapi: link to upstream PR
+Date: Wed, 31 Aug 2022 13:37:29 +0000
+Message-ID: <189112.patch.59f363c74667@nixpkgs.nixlore.dev>
+In-Reply-To: <189112@nixpkgs.nixlore.dev>
+References: <189112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189112/commits/59f363c74667a4bfaa7833d3cc0efcdfa261ab67
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds maintainers to the package, and links to the [PR sent upstream](https://github.com/sphinx-contrib/openapi/pull/127) to switch
-from m2r to sphinx-mdinclude .
+cilium sent a PR upstream at
+https://github.com/sphinx-contrib/openapi/pull/127.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link to it from here, so we know when to switch away from the fork.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189112
-base-commit: 34faae8a2f889d19e4293dae9970616fa33a4cd5
+ .../python-modules/sphinxcontrib-openapi/default.nix           | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
+index fbdeb9ae00a3..b29c5b790349 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
+@@ -23,6 +23,9 @@ buildPythonPackage rec {
+   # https://github.com/cilium/cilium/commit/b9862461568dd41d4dc8924711d4cc363907270b and
+   # https://github.com/cilium/openapi/commit/cd829a05caebd90b31e325d4c9c2714b459d135f
+   # for details.
++  # PR to switch upstream sphinx-contrib/openapi from m2r to sphinx-mdinclude:
++  # https://github.com/sphinx-contrib/openapi/pull/127
++  # (once merged, we should switch away from that fork again)
+   src = fetchFromGitHub {
+     owner = "cilium";
+     repo = "openapi";
