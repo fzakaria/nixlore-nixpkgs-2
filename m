@@ -1,15 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requesting Tor Browser (TBB) from source
-Date: Wed, 31 Aug 2022 17:40:21 +0000
-Message-ID: <188920.c1233230952@nixpkgs.nixlore.dev>
-In-Reply-To: <188920@nixpkgs.nixlore.dev>
-References: <188920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstemmer: install and use snowball binary from buildPackages
+Date: Wed, 31 Aug 2022 17:41:50 +0000
+Message-ID: <189006.c1233232245@nixpkgs.nixlore.dev>
+In-Reply-To: <189006@nixpkgs.nixlore.dev>
+References: <189006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188920#issuecomment-1233230952
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189006#issuecomment-1233232245
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tor-browser has autoupdate, so it will install the binary version sooner or later
+unrelated eval-lib-tests fail
