@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flax: 0.5.2 -> 0.6.0
-Date: Wed, 31 Aug 2022 19:12:58 +0000
-Message-ID: <187267.merged.1661973178@nixpkgs.nixlore.dev>
-In-Reply-To: <187267@nixpkgs.nixlore.dev>
-References: <187267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/service/languagetool: init
+Date: Wed, 31 Aug 2022 19:32:11 +0000
+Message-ID: <187147.rc959953398@nixpkgs.nixlore.dev>
+In-Reply-To: <187147.rc956745709@nixpkgs.nixlore.dev>
+References: <187147@nixpkgs.nixlore.dev> <187147.rc956745709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187267
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#discussion_r959953398
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 602000a55c5013047e3fdfed7a0e331702f5bfa1.
+> diff --git a/nixos/tests/languagetool.nix b/nixos/tests/languagetool.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +      services.languagetool.enable = true;
+> +      services.languagetool.port = port;
+> +    };
+> +
+> +  testScript = ''
+> +    def is_up(_) -> bool:
+> +        status, _ = machine.execute('curl -d "language=en-US" -d "text=a simple test" http://localhost:${toString port}/v2/check')
+> +        return status == 0
+
+I just copied the test for another service. I've changed it.
