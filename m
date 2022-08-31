@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-analysis:_0.3.13_=E2=86=92?= =?utf-8?q?_0.5.3?=
-Date: Wed, 31 Aug 2022 07:30:06 +0000
-Message-ID: <187700.c1232567476@nixpkgs.nixlore.dev>
-In-Reply-To: <187700@nixpkgs.nixlore.dev>
-References: <187700@nixpkgs.nixlore.dev>
+Subject: Re: GNU Screen + Sshd Artifacts
+Date: Wed, 31 Aug 2022 07:32:50 +0000
+Message-ID: <187597.c1232570201@nixpkgs.nixlore.dev>
+In-Reply-To: <187597@nixpkgs.nixlore.dev>
+References: <187597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187700#issuecomment-1232567476
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597#issuecomment-1232570201
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+This issue persists on installation also. Both stable and unstable NixOS.
