@@ -1,23 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ferretdb: init at 0.5.2
-Date: Wed, 31 Aug 2022 14:35:38 +0000
-Message-ID: <188584.rc959667468@nixpkgs.nixlore.dev>
-In-Reply-To: <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
-References: <188584@nixpkgs.nixlore.dev> <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/*: (maybe) finish description markdown conversion
+Date: Wed, 31 Aug 2022 14:38:39 +0000
+Message-ID: <188993.rc959671030@nixpkgs.nixlore.dev>
+In-Reply-To: <188993.rc959601995@nixpkgs.nixlore.dev>
+References: <188993@nixpkgs.nixlore.dev> <188993.rc959601995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188584#discussion_r959667468
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188993#discussion_r959671030
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +, git
-> +, tree
+> diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
+> @@ -215,22 +215,28 @@ let
+> [...]
+> -          <screen><![CDATA[
+> -          Format: <ip> <key-name | NOKEY | BLOCKED>
+> 
+> -          <ip> either a plain IPv4/IPv6 address or range. Valid patters for ranges:
+> -          * 10.0.0.0/24            # via subnet size
+> -          * 10.0.0.0&255.255.255.0 # via subnet mask
+> -          * 10.0.0.1-10.0.0.254    # via range
+> +          Format: <literal>&lt;ip&gt; &lt;key-name | NOKEY | BLOCKED&gt;</literal>
 
-Probably not used :thinking:
+that would indeed be preferrable, but is definitely out of scope for this PR. could spin this out into a new issue though?
