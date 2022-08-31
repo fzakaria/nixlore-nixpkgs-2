@@ -1,17 +1,20 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad_1_2: 1.2.11 -> 1.2.12, nomad_1_3: 1.3.4 -> 1.3.5
-Date: Wed, 31 Aug 2022 20:43:45 +0000
-Message-ID: <189169.r1092489366@nixpkgs.nixlore.dev>
-In-Reply-To: <189169@nixpkgs.nixlore.dev>
-References: <189169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] openscad: add patches for CVE-2022-0496 & CVE-2022-0497
+Date: Wed, 31 Aug 2022 20:44:41 +0000
+Message-ID: <189175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189169#pullrequestreview-1092489366
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189175
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #189007.
 
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189175
+base-commit: 067d5d5b89133efcda060bba31f9941c6396e3ee
