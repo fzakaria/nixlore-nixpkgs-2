@@ -1,43 +1,84 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
-Date: Wed, 31 Aug 2022 14:28:13 +0000
-Message-ID: <189119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] alertmanager-executor: init at unstable-2022-02-04
+Date: Wed, 31 Aug 2022 14:28:14 +0000
+Message-ID: <189119.patch.06aedd18d148@nixpkgs.nixlore.dev>
+In-Reply-To: <189119@nixpkgs.nixlore.dev>
+References: <189119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119/commits/06aedd18d1489c13f168c2ac2b78e4b160bcd74d
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New package: https://github.com/imgix/prometheus-am-executor - allows configured commands to be triggered by AlertManager webhook.
-
-I've changed the name of the package since the original seems confusing to me as it's only loosely related to prometheus. Let me know if the original name is preferred.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189119
-base-commit: 88d03c1bbe4b7f201ec4bc888768c4205faf7fd2
+ .../alertmanager-executor/default.nix         | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/alertmanager-executor/default.nix
+
+diff --git a/pkgs/servers/monitoring/alertmanager-executor/default.nix b/pkgs/servers/monitoring/alertmanager-executor/default.nix
+new file mode 100644
+index 000000000000..9953e4f8fd5d
+--- /dev/null
++++ b/pkgs/servers/monitoring/alertmanager-executor/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  nixosTests,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "alertmanager-executor";
++  version = "unstable-2022-02-04";
++
++  src = fetchFromGitHub {
++    owner = "imgix";
++    repo = "prometheus-am-executor";
++    rev = "d43ae740ade7641258cc13c4ef2b9c19e7c63fc2";
++    sha256 = "sha256-TJIh+mNBTOauheIlC4O6FI5xBzmcXgMyVA+zUFyYY/4=";
++  };
++
++  vendorSha256 = "sha256-NUu97fpCw1YPyRyHq4+sX9IiSHb3ALlx8yo4zvppP/A=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r $src/examples $out/share/
++  '';
++
++  passthru.tests.alertmanager-executor = nixosTests.alertmanager-executor;
++
++  meta = with lib; {
++    description = "Execute command based on Prometheus alerts";
++    longDescription = ''
++      The prometheus-am-executor is a HTTP server that receives alerts from the
++      Prometheus Alertmanager and executes a given command with alert details
++      set as environment variables.
++    '';
++    homepage = "https://github.com/imgix/prometheus-am-executor";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ mmilata ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b09635fdb986..8e3dabb885b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12103,6 +12103,8 @@ with pkgs;
+ 
+   alfred = callPackage ../os-specific/linux/batman-adv/alfred.nix { };
+ 
++  alertmanager-executor = callPackage ../servers/monitoring/alertmanager-executor { };
++
+   alsa-utils = callPackage ../by-name/al/alsa-utils/package.nix {
+     fftw = fftwFloat;
+   };
