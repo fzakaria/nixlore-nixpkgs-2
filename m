@@ -1,15 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.136 -> 0.0.137
-Date: Wed, 31 Aug 2022 16:57:35 +0000
-Message-ID: <189044.merged.1661965055@nixpkgs.nixlore.dev>
-In-Reply-To: <189044@nixpkgs.nixlore.dev>
-References: <189044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayest-workstyle: init at 1.3.0
+Date: Wed, 31 Aug 2022 17:07:11 +0000
+Message-ID: <188994.rc959827293@nixpkgs.nixlore.dev>
+In-Reply-To: <188994.rc959717088@nixpkgs.nixlore.dev>
+References: <188994@nixpkgs.nixlore.dev> <188994.rc959717088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189044
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188994#discussion_r959827293
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 658cde9a8bc2faa14b9ac0612dc0b1c33575f5c3.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28274,6 +28274,8 @@ with pkgs;
+>  
+>    swaynag-battery = callPackage ../applications/misc/swaynag-battery {};
+>  
+> +  swayest-workstyle = callPackage ../applications/window-managers/sway/swayest-workstyle.nix { };
+
+Worth noting [there's other packages to move](https://i.ckie.dev/sLTf8tM.txt) if we wanna be consistent.
