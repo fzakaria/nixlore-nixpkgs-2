@@ -1,15 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmark: 2.2.26 -> 2.2.28
-Date: Wed, 31 Aug 2022 08:58:22 +0000
-Message-ID: <188873.merged.1661936302@nixpkgs.nixlore.dev>
-In-Reply-To: <188873@nixpkgs.nixlore.dev>
-References: <188873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
+Date: Wed, 31 Aug 2022 09:11:50 +0000
+Message-ID: <188970.rc959352081@nixpkgs.nixlore.dev>
+In-Reply-To: <188970.rc958832016@nixpkgs.nixlore.dev>
+References: <188970@nixpkgs.nixlore.dev> <188970.rc958832016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188873
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r959352081
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 556428dd00a24f35c172e10a544cae0d8d6ac080.
+> diff --git a/pkgs/development/python-modules/openmm/default.nix b/pkgs/development/python-modules/openmm/default.nix
+> @@ -0,0 +1,87 @@
+> +{ buildPythonPackage, lib, fetchFromGitHub, cmake, clang, gfortran, fftwSinglePrec
+> +, doxygen, ocl-icd, opencl-headers, swig, python, cython, numpy
+> +, cudatoolkit, enableCuda ? false
+> +} :
+
+Hm why? :slightly_smiling_face:  nixfmt agrees with this format and many other packages use it.
