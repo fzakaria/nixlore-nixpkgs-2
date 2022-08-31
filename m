@@ -1,17 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/wordpress: Fix loosing theme and plugin settings on update
-Date: Wed, 31 Aug 2022 07:50:45 +0000
-Message-ID: <188863.c1232587996@nixpkgs.nixlore.dev>
-In-Reply-To: <188863@nixpkgs.nixlore.dev>
-References: <188863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.lamdera: init at 1.0.1
+Date: Wed, 31 Aug 2022 07:54:24 +0000
+Message-ID: <188783.rc959271580@nixpkgs.nixlore.dev>
+In-Reply-To: <188783.rc958909652@nixpkgs.nixlore.dev>
+References: <188783@nixpkgs.nixlore.dev> <188783.rc958909652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188863#issuecomment-1232587996
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188783#discussion_r959271580
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first option is fine as long as our infrastructure can withstand it. It's hard to make a definitive statement for the future.
+> diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +
+> +  installPhase = ''
+> +    install -m755 -D $src $out/bin/lamdera
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = https://lamdera.com;
 
-I don't see any issues with mirroring/forking/redoing the functionality on GitHub, but I'm not willing to maintain it as the current wp4nix infrastructure only exists as a necessity, not by choice.
+Sorry, I wrote the initial version of this derivation long before I was aware that URL literals are discouraged. It would be good to get a CI linter for this.
