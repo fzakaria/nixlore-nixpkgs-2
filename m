@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/endlessh-go: add module
-Date: Tue, 30 Aug 2022 15:50:51 +0000
-Message-ID: <187026.c1231853842@nixpkgs.nixlore.dev>
-In-Reply-To: <187026@nixpkgs.nixlore.dev>
-References: <187026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataexplorer: init at 3.6.2
+Date: Wed, 31 Aug 2022 11:34:40 +0000
+Message-ID: <187023.c1232818441@nixpkgs.nixlore.dev>
+In-Reply-To: <187023@nixpkgs.nixlore.dev>
+References: <187023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187026#issuecomment-1231853842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187023#issuecomment-1232818441
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1151
+Moved dataexplorer from section "APPLICATIONS " to "SCIENCE / ELECTRONICS", to better match its file path in the repo.
