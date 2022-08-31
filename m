@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Wed, 31 Aug 2022 10:43:49 +0000
-Message-ID: <189091.rc959434995@nixpkgs.nixlore.dev>
-In-Reply-To: <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev> <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-22.05] nearcore: 1.27.0 -> 1.28.1
+Date: Wed, 31 Aug 2022 11:01:06 +0000
+Message-ID: <189093.merged.1661943666@nixpkgs.nixlore.dev>
+In-Reply-To: <189093@nixpkgs.nixlore.dev>
+References: <189093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r959434995
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189093
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +      runHook preBuild
-> +
-> +      ln -sv "${nodeModules}/node_modules" node_modules
-> +      XDG_DATA_DIRS="$XDG_DATA_DIRS:${dataDirPaths}" \
-> +          node_modules/@gi.ts/cli/bin/run config --lock
-> +      node_modules/@gi.ts/cli/bin/run generate
-> +      rollup -c
-> +      glib-compile-schemas ./resources/schemas --targetdir=./dist/schemas/
-
-Is `yarn run build` and adding the GIR packages to `buildInputs` and `gobject-introspection` to `nativeBuildInputs` not sufficient?
+Merged into release-22.05 as 05e39014e9e8eaf4a17fc447faef27263c37e36b.
