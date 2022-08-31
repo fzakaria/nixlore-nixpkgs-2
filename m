@@ -1,17 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python cleanups found while reviewing #188984
-Date: Wed, 31 Aug 2022 18:53:58 +0000
-Message-ID: <188992.r1092356153@nixpkgs.nixlore.dev>
-In-Reply-To: <188992@nixpkgs.nixlore.dev>
-References: <188992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doppler: 3.41.0 -> 3.42.0
+Date: Wed, 31 Aug 2022 18:54:32 +0000
+Message-ID: <188942.c1233298765@nixpkgs.nixlore.dev>
+In-Reply-To: <188942@nixpkgs.nixlore.dev>
+References: <188942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188992#pullrequestreview-1092356153
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188942#issuecomment-1233298765
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 188942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+  1 package built:
+
+- doppler
