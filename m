@@ -1,42 +1,25 @@
-From: "Alexander Ben Nasrallah" <me@abn.sh>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supertux: add missing libSM, libICE and libXext dependency
-Date: Wed, 31 Aug 2022 11:49:37 +0000
-Message-ID: <189103.patch.b89aa8ceee29@nixpkgs.nixlore.dev>
-In-Reply-To: <189103@nixpkgs.nixlore.dev>
-References: <189103@nixpkgs.nixlore.dev>
+Subject: github-runner: wrong node directory
+Date: Wed, 31 Aug 2022 11:50:06 +0000
+Message-ID: <189104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189103/commits/b89aa8ceee29dd45220f0f9471b0b984de2027c7
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189104
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/supertux/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Describe the bug
+github-runner looks for `node` in the wrong directory.
 
-diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
-index 7f18167476a4..2e84fc32d109 100644
---- a/pkgs/games/supertux/default.nix
-+++ b/pkgs/games/supertux/default.nix
-@@ -10,6 +10,9 @@
- , libvorbis
- , libGLU
- , libGL
-+, libSM
-+, libICE
-+, libXext
- , openal
- , boost
- , glew
-@@ -37,6 +40,9 @@ stdenv.mkDerivation rec {
-     libvorbis
-     libGLU
-     libGL
-+    libSM
-+    libICE
-+    libXext
-     openal
-     boost
-     glew
+This is the log from one of the actions on my CI system:
+
+```
+Error: An error occurred trying to start process '/nix/store/5xvlnqw5jbwf2l8s42vwgclgw1p2gfzd-github-runner-2.296.0/externals/node12/bin/node' with working directory '/run/github-runner/....'. No such file or directory
+```
+
+I inspected the derivation, and `externals/node12` should be replaced with `externals/node16`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/189104
