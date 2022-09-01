@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timescaledb-tune: 0.14.0 -> 0.14.1
-Date: Thu, 01 Sep 2022 17:37:42 +0000
-Message-ID: <189313.patch.6211e08ab16e@nixpkgs.nixlore.dev>
-In-Reply-To: <189313@nixpkgs.nixlore.dev>
-References: <189313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dateparser: patch flaky test
+Date: Thu, 01 Sep 2022 17:38:33 +0000
+Message-ID: <189312.c1234585063@nixpkgs.nixlore.dev>
+In-Reply-To: <189312@nixpkgs.nixlore.dev>
+References: <189312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189313/commits/6211e08ab16e7b647adb383e205e6c9c453e71b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189312#issuecomment-1234585063
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/timescaledb-tune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/database/timescaledb-tune/default.nix b/pkgs/development/tools/database/timescaledb-tune/default.nix
-index 9be1055e4762..ba773e297d7b 100644
---- a/pkgs/development/tools/database/timescaledb-tune/default.nix
-+++ b/pkgs/development/tools/database/timescaledb-tune/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "timescaledb-tune";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-veqsVqG2UCKRRXAcJVF0bPv2FwgC/0KQ49pU+ASuIhA=";
-+    sha256 = "sha256-Met+bFvTlbn7JAE2A2IFBD4f6qVtS/4gXffwV71xvZI=";
-   };
- 
-   vendorSha256 = "sha256-n2jrg9FiR/gSrbds/QVV8Duf7BTEs36yYi4F3Ve+d0E=";
+@ofborg build python3.pkgs.dateparser
