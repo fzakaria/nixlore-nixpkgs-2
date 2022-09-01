@@ -1,58 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gobject-introspection: propagate self/targetself to avoid having to add gobject-introspection to buildInputs
-Date: Thu, 01 Sep 2022 02:55:56 +0000
-Message-ID: <189215.patch.8f40fcbb4cab@nixpkgs.nixlore.dev>
-In-Reply-To: <189215@nixpkgs.nixlore.dev>
-References: <189215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] github-runner: 2.296.0 -> 2.296.1
+Date: Thu, 01 Sep 2022 03:01:35 +0000
+Message-ID: <189214.r1092714075@nixpkgs.nixlore.dev>
+In-Reply-To: <189214@nixpkgs.nixlore.dev>
+References: <189214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189215/commits/8f40fcbb4cab70262f298070a68602288fcfc742
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189214#pullrequestreview-1092714075
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i should probably move to use the wrapper when host != build and do the
-canExecute things inside the wrapper.nix
+Approved.
 
-then i could use gobject-introspection-unwrapped in it even when
-host == build
-
-void also adds gobject-introspection to makeDepends when its gir build
-helper is used
----
- .../libraries/gobject-introspection/default.nix           | 8 ++++++++
- .../libraries/gobject-introspection/wrapper.nix           | 1 +
- 2 files changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 8dae27e7ccae..bd2873a04070 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -138,6 +138,14 @@ stdenv.mkDerivation (finalAttrs: {
-     rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
-   '';
- 
-+  # add self to buildInputs to avoid needing to add gobject-introspection to buildInputs in addition to nativeBuildInputs
-+  # builds use target-pkg-config to look for gobject-introspection instead of just looking for binaries in $PATH
-+  # wrapper uses depsTargetTargetPropagated so ignore it
-+  preFixup = lib.optionalString (!lib.hasSuffix "-wrapped" finalAttrs.pname) ''
-+    mkdir -p $dev/nix-support
-+    echo "$out" > $dev/nix-support/propagated-target-target-deps
-+  '';
-+
-   setupHook = ./setup-hook.sh;
- 
-   passthru = {
-diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-index 917debf98264..132104c1f645 100644
---- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
-+++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-@@ -18,6 +18,7 @@ in
- 
- (gobject-introspection-unwrapped.override args).overrideAttrs (previousAttrs: {
-   pname = "gobject-introspection-wrapped";
-+  depsTargetTargetPropagated = [ gobject-introspection-unwrapped ];
-   postFixup = (previousAttrs.postFixup or "") + ''
-     mv $dev/bin/g-ir-compiler $dev/bin/.g-ir-compiler-wrapped
-     mv $dev/bin/g-ir-scanner $dev/bin/.g-ir-scanner-wrapped
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
