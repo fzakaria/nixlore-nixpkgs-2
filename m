@@ -1,15 +1,29 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] config: add allowInsecurePackages that defaults to true
-Date: Thu, 01 Sep 2022 14:37:32 +0000
-Message-ID: <189261.c1234373363@nixpkgs.nixlore.dev>
-In-Reply-To: <189261@nixpkgs.nixlore.dev>
-References: <189261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd journal remote and related
+Date: Thu, 01 Sep 2022 14:41:53 +0000
+Message-ID: <189277.rc960742779@nixpkgs.nixlore.dev>
+In-Reply-To: <189277@nixpkgs.nixlore.dev>
+References: <189277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189261#issuecomment-1234373363
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277#discussion_r960742779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very likely not going to fly without involvement of some RFC process. On that topic there is also [RFC 127](https://github.com/NixOS/rfcs/pull/127), which will hopefully replace some of the current systems. Therefore, I would like to wait with any changes (especially to `pkgs/top-level/config.nix`) until that RFC is done.
+> diff --git a/nixos/tests/common/systemd-journal-remote/generate-certs.nix b/nixos/tests/common/systemd-journal-remote/generate-certs.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +}:
+> +let
+> +  conf = import ./snakeoil-certs.nix;
+> +  inherit (conf) clientDomain serverDomain;
+> +in mkDerivation {
+> +  name = "test-certs";
+> +  buildInputs = [ minica ];
+> +  phases = [ "buildPhase" "installPhase" ];
+
+```suggestion
+```
+please disable unused phases with dontBuild or similar.
