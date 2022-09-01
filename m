@@ -1,29 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Baitinq" <Baitinq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: include plugins in wrapper again
-Date: Thu, 01 Sep 2022 22:49:36 +0000
-Message-ID: <189351.rc961160123@nixpkgs.nixlore.dev>
-In-Reply-To: <189351.patch.c5e6fb193b3d@nixpkgs.nixlore.dev>
-References: <189351@nixpkgs.nixlore.dev> <189351.patch.c5e6fb193b3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwmbar: init at unstable-2021-12-22
+Date: Thu, 01 Sep 2022 22:49:40 +0000
+Message-ID: <189354.rc961160164@nixpkgs.nixlore.dev>
+In-Reply-To: <189354.rc961149301@nixpkgs.nixlore.dev>
+References: <189354@nixpkgs.nixlore.dev> <189354.rc961149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189351#discussion_r961160123
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189354#discussion_r961160164
+X-GitHub-Login: Baitinq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
-> @@ -19,13 +19,20 @@ symlinkJoin {
+> diff --git a/pkgs/applications/misc/dwmbar/default.nix b/pkgs/applications/misc/dwmbar/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> -    in concatStringsSep " " wrapCommand;
-> +    in ''
-> +    ${concatStringsSep " " wrapCommandLine}
-> +
-> +    # Remove unused obs-plugins dir to not cause confusion
-> +    rm -r $out/share/obs/obs-plugins
-> +    # Leave some breadcrumbs
-> +    echo 'Plugins are at ${pluginsJoined}/share/obs-plugins' > $out/share/obs/obs-plugins-README
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/config
+> +    cp -r modules/ $out/config/
+> +    install config $out/config/config
+> +    install bar.sh $out/config/bar.sh
+> +    substituteInPlace dwmbar --replace 'DEFAULT_CONFIG_DIR="/usr/share/dwmbar"' "DEFAULT_CONFIG_DIR=\"$out/config\""
+> +    install dwmbar $out/bin/dwmbar
 
-```suggestion
-    echo 'Plugins are at ${pluginsJoined}/share/obs/obs-plugins' > $out/share/obs/obs-plugins-README
-```
+@SuperSandro2000 Im very unfamiliar with the install command, but I believe I have implemented your suggestion. Let me know if there is anything I need to change. Thank you:)
