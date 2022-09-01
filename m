@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] weblate: init at 4.13.1, add module
-Date: Thu, 01 Sep 2022 20:08:34 +0000
-Message-ID: <169797.rc961058679@nixpkgs.nixlore.dev>
-In-Reply-To: <169797.patch.26aa22f2f90a@nixpkgs.nixlore.dev>
-References: <169797@nixpkgs.nixlore.dev> <169797.patch.26aa22f2f90a@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 21:10:16 +0000
+Message-ID: <169797.rc961104688@nixpkgs.nixlore.dev>
+In-Reply-To: <169797.rc950828034@nixpkgs.nixlore.dev>
+References: <169797@nixpkgs.nixlore.dev> <169797.rc950828034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961058679
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961104688
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/weblate/default.nix b/pkgs/servers/web-apps/weblate/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
+> @@ -0,0 +1,398 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "WeblateOrg";
-> +    repo = "weblate";
-> +    rev = "weblate-4.14";
-> +    sha256 = "sha256-PsFYL/yKu90QQ0/XdbVFHY1uTU/6H+YfitqFb6Ic4E8=";
+> +    ignore-sigpipe = true;
+> +    ignore-write-errors = true;
+> +    disable-write-exception = true;
 > +  };
-> +  pyproject = ./pyproject.toml;
-> +  poetrylock = ./poetry.lock;
+> +  environment = {
+> +    PYTHONPATH = "${settings_py}";
+> +    DJANGO_SETTINGS_MODULE = "settings";
+> +    GI_TYPELIB_PATH = "${pkgs.pango.out}/lib/girepository-1.0:${pkgs.harfbuzz}/lib/girepository-1.0";
 
-Can we upstream these?
+You're right @erictapen
