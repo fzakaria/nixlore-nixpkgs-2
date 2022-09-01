@@ -1,39 +1,202 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkradiant: init at 1.5-2022-07-31
-Date: Thu, 01 Sep 2022 15:05:05 +0000
-Message-ID: <189287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkradiant: init at unstable-2022-07-31
+Date: Thu, 01 Sep 2022 15:05:06 +0000
+Message-ID: <189287.patch.024010b18d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <189287@nixpkgs.nixlore.dev>
+References: <189287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189287/commits/024010b18d0f30b381cec67efc5537775c7c6217
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189287
-base-commit: a696a98ec71e81b37b1b3a21cc04bc8d134d3240
+ pkgs/applications/misc/gtkradiant/default.nix | 163 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 165 insertions(+)
+ create mode 100644 pkgs/applications/misc/gtkradiant/default.nix
+
+diff --git a/pkgs/applications/misc/gtkradiant/default.nix b/pkgs/applications/misc/gtkradiant/default.nix
+new file mode 100644
+index 000000000000..a8f5c91d1eb8
+--- /dev/null
++++ b/pkgs/applications/misc/gtkradiant/default.nix
+@@ -0,0 +1,163 @@
++{ lib, stdenv, fetchFromGitHub, fetchsvn
++, scons, pkg-config, python3
++, glib, libxml2, gtk2, libGLU, gnome2
++, runCommand, writeScriptBin, runtimeShell
++, makeDesktopItem, copyDesktopItems
++}:
++
++let
++  q3Pack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/Q3Pack/trunk";
++    rev = 144;
++    sha256 = "sha256-U1GtMv775JEOAJ1W2kSaRNPDCnW39W+KqVDTTG2yISY=";
++  };
++  urtPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/UrTPack/trunk";
++    rev = 144;
++    sha256 = "sha256-DQjENyQa1kEieU3ZWyMt2e4oEN0X2K3lxP79sBI91iI=";
++  };
++  etPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/ETPack/trunk";
++    rev = 144;
++    sha256 = "sha256-mqaWOYfF/F6ABh7nKA36YvsywZIdwJ9IitFi2Xp5rgk=";
++  };
++  qlPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/QLPack/trunk";
++    rev = 144;
++    sha256 = "sha256-lrn4nu3JI7j+t9jYd+UFE55GOCbc6+Sh2fZfVlEr1WM=";
++  };
++  q2Pack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/Q2Pack/trunk";
++    rev = 144;
++    sha256 = "sha256-ad8dRV+28Zz5yQsJU7hvteSIn9wWpehuqxMspw3yvvU=";
++  };
++  quetooPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/QuetooPack/trunk";
++    rev = 144;
++    sha256 = "sha256-SOblPJgdVEZrTYtvDlcF7paIm3UitSVFQ9+RahXkO64=";
++  };
++  jaPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/JAPack/trunk";
++    rev = 144;
++    sha256 = "sha256-P6lI+nNrPwoWJl5ThUHIA3Iw1nWVo2djaaWHAF5HuDo=";
++  };
++  stvefPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/STVEFPack/trunk";
++    rev = 144;
++    sha256 = "sha256-quNyVC6fg1FIBsLWx0LzRK2JfxKMNJeUEIkWGhGJHhI=";
++  };
++  wolfPack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/WolfPack/trunk";
++    rev = 144;
++    sha256 = "sha256-693k6KiIchQddVGBhRJf7ikv6ut5L9rcLt0FTZ7pSvw=";
++  };
++  unvanquishedPack = fetchsvn {
++    url = "https://github.com/Unvanquished/unvanquished-mapeditor-support.git/trunk/build/gtkradiant/";
++    rev = 212;
++    sha256 = "sha256-weBlnSBezPppbhsMOT66vubioTxpDC+AcKIOC2Xitdo=";
++  };
++  q1Pack = fetchsvn {
++    url = "svn://svn.icculus.org/gtkradiant-gamepacks/Q1Pack/trunk";
++    rev = 144;
++    sha256 = "sha256-JfmDIUoDY7dYdMgwwUMgcwNhWxuxsdkv1taw8DXhPY4=";
++  };
++  packs = runCommand "gtkradiant-packs" {} ''
++    mkdir -p $out
++    ln -s ${q3Pack} $out/Q3Pack
++    ln -s ${urtPack} $out/UrTPack
++    ln -s ${etPack} $out/ETPack
++    ln -s ${qlPack} $out/QLPack
++    ln -s ${q2Pack} $out/Q2Pack
++    ln -s ${quetooPack} $out/QuetooPack
++    ln -s ${jaPack} $out/JAPack
++    ln -s ${stvefPack} $out/STVEFPack
++    ln -s ${wolfPack} $out/WolfPack
++    ln -s ${unvanquishedPack} $out/UnvanquishedPack
++    ln -s ${q1Pack} $out/Q1Pack
++  '';
++
++in
++stdenv.mkDerivation rec {
++  pname = "gtkradiant";
++
++  version = "unstable-2022-07-31";
++
++  src = fetchFromGitHub {
++    owner = "TTimo";
++    repo = "GtkRadiant";
++    rev = "5b498bfa01bde6c2c9eb60fb94cf04666e52d22d";
++    sha256 = "sha256-407faeQnhxqbWgOUunQKj2JhHeqIzPPgrhz2K5O4CaM=";
++  };
++
++  # patch paths so that .game settings are put into the user's home instead of the read-only /nix/store
++  postPatch = ''
++    substituteInPlace radiant/preferences.cpp \
++      --replace 'gameFilePath += "games/";' 'gameFilePath = g_get_home_dir(); gameFilePath += "/.cache/radiant/games/";printf("gameFilePath: %s\\n", gameFilePath);' \
++      --replace 'radCreateDirectory( gameFilePath );' 'if (g_mkdir_with_parents( gameFilePath, 0777 ) == -1) {radCreateDirectory( gameFilePath );};' \
++      --replace 'strGamesPath = g_strAppPath.GetBuffer();' 'strGamesPath = g_get_home_dir();' \
++      --replace 'strGamesPath += "games";' 'strGamesPath += "/.cache/radiant/games";'
++  '';
++
++  nativeBuildInputs =
++    let
++      python = python3.withPackages (ps: with ps; [
++        urllib3
++      ]);
++      svn = writeScriptBin "svn" ''
++        #!${runtimeShell} -e
++        if [ "$1" = checkout ]; then
++          # link predownloaded pack to destination
++          mkdir -p $(dirname $3)
++          ln -s ${packs}/$(basename $3) $3
++          # verify existence
++          test -e $(readlink $3)
++        elif [ "$1" = update ]; then
++          # verify existence
++          test -e $(readlink $3)
++        else
++          echo "$@"
++          exit 1
++        fi
++      '';
++    in [
++      scons
++      pkg-config
++      python
++      svn
++      copyDesktopItems
++    ];
++
++  buildInputs = [ glib libxml2 gtk2 libGLU gnome2.gtkglext ];
++
++  enableParallelBuilding = true;
++
++  desktopItems = [ (makeDesktopItem {
++    name = "gtkradiant";
++    exec = "gtkradiant";
++    desktopName = "GtkRadiant";
++    comment = meta.description;
++    categories = [ "Development" ];
++    icon = "gtkradiant";
++    # includes its own splash screen
++    startupNotify = false;
++  }) ];
++
++  postInstall = ''
++    mkdir -p $out/{bin,lib}
++    cp -ar install $out/lib/gtkradiant
++
++    ln -s ../lib/gtkradiant/radiant.bin $out/bin/gtkradiant
++    ln -s ../lib/gtkradiant/{q3map2,q3map2_urt,q3data} $out/bin/
++
++    mkdir -p $out/share/pixmaps
++    ln -s ../../lib/gtkradiant/bitmaps/icon.png $out/share/pixmaps/gtkradiant.png
++  '';
++
++  meta = with lib; {
++    description = "Level editor for idTech games";
++    homepage = "https://icculus.org/gtkradiant/";
++    license = with licenses; [ gpl2Only bsdOriginal lgpl21Only ];
++    maintainers = with maintainers; [ astro ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 519144426cbf..8dbdddeaa072 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7320,6 +7320,8 @@ with pkgs;
+ 
+   gtkperf = callPackage ../development/tools/misc/gtkperf { };
+ 
++  gtkradiant = callPackage ../applications/misc/gtkradiant { };
++
+   gtk-frdp = callPackage ../development/libraries/gtk-frdp {};
+ 
+   gtk-vnc = callPackage ../tools/admin/gtk-vnc {};
