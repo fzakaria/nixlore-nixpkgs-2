@@ -1,12 +1,12 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] nixos/journald-remote: init
-Date: Thu, 01 Sep 2022 14:08:49 +0000
-Message-ID: <189277.patch.6410e72fd241@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] nixos/journald-upload: init
+Date: Thu, 01 Sep 2022 14:08:50 +0000
+Message-ID: <189277.patch.2fb8bd4baf22@nixpkgs.nixlore.dev>
 In-Reply-To: <189277@nixpkgs.nixlore.dev>
 References: <189277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277/commits/6410e72fd241bb481249a69f724502a5f9b62f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277/commits/2fb8bd4baf22958e963e615e79441f4bc446aede
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,152 +14,116 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/modules/module-list.nix                 |   1 +
- .../system/boot/systemd/journald-remote.nix   | 162 ++++++++++++++++++
- 2 files changed, 163 insertions(+)
- create mode 100644 nixos/modules/system/boot/systemd/journald-remote.nix
+ .../system/boot/systemd/journald-upload.nix   | 110 ++++++++++++++++++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 nixos/modules/system/boot/systemd/journald-upload.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4c8aba59052d..27e20fd64681 100644
+index 27e20fd64681..a48f5f6ee199 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -1462,6 +1462,7 @@
-   ./system/boot/systemd/initrd.nix
+@@ -1463,6 +1463,7 @@
    ./system/boot/systemd/journald.nix
    ./system/boot/systemd/journald-gateway.nix
-+  ./system/boot/systemd/journald-remote.nix
+   ./system/boot/systemd/journald-remote.nix
++  ./system/boot/systemd/journald-upload.nix
    ./system/boot/systemd/logind.nix
    ./system/boot/systemd/nspawn.nix
    ./system/boot/systemd/oomd.nix
-diff --git a/nixos/modules/system/boot/systemd/journald-remote.nix b/nixos/modules/system/boot/systemd/journald-remote.nix
+diff --git a/nixos/modules/system/boot/systemd/journald-upload.nix b/nixos/modules/system/boot/systemd/journald-upload.nix
 new file mode 100644
-index 000000000000..e386f10c6f21
+index 000000000000..42d169a2235c
 --- /dev/null
-+++ b/nixos/modules/system/boot/systemd/journald-remote.nix
-@@ -0,0 +1,162 @@
++++ b/nixos/modules/system/boot/systemd/journald-upload.nix
+@@ -0,0 +1,110 @@
 +{ config, lib, pkgs, ... }:
 +
 +let
-+  cfg = config.services.journald.remote;
++  cfg = config.services.journald.upload;
 +  format = pkgs.formats.systemd;
-+
-+  cliArgs = lib.cli.toGNUCommandLineShell { } {
-+    inherit (cfg) output;
-+    # "-3" specifies the file descriptor from the .socket unit.
-+    "listen-${cfg.listen}" = "-3";
-+  };
 +in
 +{
-+  options.services.journald.remote = {
-+    enable = lib.mkEnableOption "receiving systemd journals from the network";
-+
-+    listen = lib.mkOption {
-+      default = "https";
-+      type = lib.types.enum [ "https" "http" ];
-+      description = lib.mdDoc ''
-+        Which protocol to listen to.
-+      '';
-+    };
-+
-+    output = lib.mkOption {
-+      default = "/var/log/journal/remote/";
-+      type = lib.types.str;
-+      description = lib.mdDoc ''
-+        The location of the output journal.
-+
-+        In case the output file is not specified, journal files will be created
-+        underneath the selected directory. Files will be called
-+        {file}`remote-hostname.journal`, where the `hostname` part is the
-+        escaped hostname of the source endpoint of the connection, or the
-+        numerical address if the hostname cannot be determined.
-+      '';
-+    };
-+
-+    port = lib.mkOption {
-+      default = 19532;
-+      type = lib.types.port;
-+      description = ''
-+        The port to listen to.
-+
-+        Note that this option is used only if
-+        {option}`services.journald.upload.listen` is configured to be either
-+        "https" or "http".
-+      '';
-+    };
++  options.services.journald.upload = {
++    enable = lib.mkEnableOption "uploading the systemd journal to a remote server";
 +
 +    settings = lib.mkOption {
 +      default = { };
 +
 +      description = lib.mdDoc ''
-+        Configuration in the journal-remote configuration file. See
-+        {manpage}`journal-remote.conf(5)` for available options.
++        Configuration for journal-upload. See {manpage}`journal-upload.conf(5)`
++        for available options.
 +      '';
 +
 +      type = lib.types.submodule {
 +        freeformType = format.type;
 +
-+        options.Remote = {
-+          Seal = lib.mkOption {
-+            default = false;
-+            example = true;
-+            type = lib.types.bool;
++        options.Upload = {
++          URL = lib.mkOption {
++            type = lib.types.str;
++            example = "https://192.168.1.1";
 +            description = ''
-+              Periodically sign the data in the journal using Forward Secure
-+              Sealing.
-+            '';
-+          };
++              The URL to upload the journal entries to.
 +
-+          SplitMode = lib.mkOption {
-+            default = "host";
-+            example = "none";
-+            type = lib.types.enum [ "host" "none" ];
-+            description = lib.mdDoc ''
-+              With "host", a separate output file is used, based on the
-+              hostname of the other endpoint of a connection. With "none", only
-+              one output journal file is used.
++              See the description of `--url=` option in
++              {manpage}`systemd-journal-upload(8)` for the description of
++              possible values.
 +            '';
 +          };
 +
 +          ServerKeyFile = lib.mkOption {
-+            default = "/etc/ssl/private/journal-remote.pem";
-+            type = lib.types.str;
-+            description = lib.mdDoc ''
-+              A path to a SSL secret key file in PEM format.
++            type = with lib.types; nullOr str;
++            example = lib.literalExpression "./server-key.pem";
++            # Since systemd-journal-upload uses a DynamicUser, permissions must
++            # be done using groups
++            description = ''
++              SSL key in PEM format.
 +
-+              Note that due to security reasons, `systemd-journal-remote` will
-+              refuse files from the world-readable `/nix/store`. This file
-+              should be readable by the "" user.
++              In contrary to what the name suggests, this option configures the
++              client private key sent to the remote journal server.
 +
-+              This option can be used with `listen = "https"`. If the path
-+              refers to an `AF_UNIX` stream socket in the file system a
-+              connection is made to it and the key read from it.
++              This key should not be world-readable, and must be readably by
++              the `systemd-journal` group.
 +            '';
++            default = null;
 +          };
 +
 +          ServerCertificateFile = lib.mkOption {
-+            default = "/etc/ssl/certs/journal-remote.pem";
-+            type = lib.types.str;
-+            description = lib.mdDoc ''
-+              A path to a SSL certificate file in PEM format.
++            type = with lib.types; nullOr str;
++            example = lib.literalExpression "./server-ca.pem";
++            description = ''
++              SSL CA certificate in PEM format.
 +
-+              This option can be used with `listen = "https"`. If the path
-+              refers to an `AF_UNIX` stream socket in the file system a
-+              connection is made to it and the certificate read from it.
++              In contrary to what the name suggests, this option configures the
++              client certificate sent to the remote journal server.
 +            '';
++            default = null;
 +          };
 +
 +          TrustedCertificateFile = lib.mkOption {
-+            default = "/etc/ssl/ca/trusted.pem";
-+            type = lib.types.str;
-+            description = lib.mdDoc ''
-+              A path to a SSL CA certificate file in PEM format, or `all`.
++            type = with lib.types; nullOr str;
++            example = lib.literalExpression "./ca";
++            description = ''
++              SSL CA certificate.
 +
-+              If `all` is set, then client certificate checking will be
-+              disabled.
-+
-+              This option can be used with `listen = "https"`. If the path
-+              refers to an `AF_UNIX` stream socket in the file system a
-+              connection is made to it and the certificate read from it.
++              This certificate will be used to check the remote journal HTTPS
++              server certificate.
 +            '';
++            default = null;
++          };
++
++          NetworkTimeoutSec = lib.mkOption {
++            type = with lib.types; nullOr str;
++            example = "1s";
++            description = ''
++              When network connectivity to the server is lost, this option
++              configures the time to wait for the connectivity to get restored.
++
++              If the server is not reachable over the network for the
++              configured time, `systemd-journal-upload` exits. Takes a value in
++              seconds (or in other time units if suffixed with "ms", "min",
++              "h", etc). For details, see {manpage}`systemd.time(5)`.
++            '';
++            default = null;
 +          };
 +        };
 +      };
@@ -167,34 +131,18 @@ index 000000000000..e386f10c6f21
 +  };
 +
 +  config = lib.mkIf cfg.enable {
-+    systemd.additionalUpstreamSystemUnits = [
-+      "systemd-journal-remote.service"
-+      "systemd-journal-remote.socket"
-+    ];
++    systemd.additionalUpstreamSystemUnits = [ "systemd-journal-upload.service" ];
 +
-+    systemd.services.systemd-journal-remote.serviceConfig.ExecStart = [
-+      # Clear the default command line
-+      ""
-+      "${pkgs.systemd}/lib/systemd/systemd-journal-remote ${cliArgs}"
-+    ];
-+
-+    systemd.sockets.systemd-journal-remote = {
-+      wantedBy = [ "sockets.target" ];
-+      listenStreams = [
-+        # Clear the default port
-+        ""
-+        (toString cfg.port)
-+      ];
++    systemd.services."systemd-journal-upload" = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Restart = "always";
++        # To prevent flooding the server in case the server is struggling
++        RestartSec = "3sec";
++      };
 +    };
 +
-+    # User and group used by systemd-journal-remote.service
-+    users.groups.systemd-journal-remote = { };
-+    users.users.systemd-journal-remote = {
-+      isSystemUser = true;
-+      group = "systemd-journal-remote";
-+    };
-+
-+    environment.etc."systemd/journal-remote.conf".source =
-+      format.generate "journal-remote.conf" cfg.settings;
++    environment.etc."systemd/journal-upload.conf".source =
++      format.generate "journal-upload.conf" cfg.settings;
 +  };
 +}
