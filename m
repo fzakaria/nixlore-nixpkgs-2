@@ -1,38 +1,47 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] mepo: 0.4.2 -> 0.5
-Date: Thu, 01 Sep 2022 20:20:38 +0000
-Message-ID: <189344.patch.f01ffb3696ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] mepo: add gpsdSupport
+Date: Thu, 01 Sep 2022 20:20:39 +0000
+Message-ID: <189344.patch.e39a8858d40e@nixpkgs.nixlore.dev>
 In-Reply-To: <189344@nixpkgs.nixlore.dev>
 References: <189344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344/commits/f01ffb3696ce23ee786969198691e9d409cbcbe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344/commits/e39a8858d40eb7c6a1028edd673042288395e521
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/mepo/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-index 1afcd3c3f1a7..5c1745a69c18 100644
+index 5c1745a69c18..3edf5596eb87 100644
 --- a/pkgs/applications/misc/mepo/default.nix
 +++ b/pkgs/applications/misc/mepo/default.nix
-@@ -22,13 +22,13 @@ let
-   menuInputs = if withX11 then [ dmenu xdotool ] else [ bemenu ];
- in stdenv.mkDerivation rec {
-   pname = "mepo";
--  version = "0.4.2";
-+  version = "0.5";
+@@ -16,6 +16,8 @@
+ , xdotool
+ , bemenu
+ , withX11 ? false
++
++, gpsdSupport ? true , gpsd
+ }:
  
-   src = fetchFromSourcehut {
-     owner = "~mil";
-     repo = pname;
-     rev = version;
--    hash = "sha256-k6YXaqB3EwbDPlTvijZf10q+IYwt4/MiqGXL495KIcY=";
-+    hash = "sha256-V8NdlDnj6nyC7pAPu76tMbw//5LqgPcd0jOKSsvx9ZU=";
-   };
+ let
+@@ -35,7 +37,14 @@ in stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ pkg-config zig makeWrapper ];
+   buildInputs = [
+     curl SDL2 SDL2_gfx SDL2_image SDL2_ttf inconsolata-nerdfont jq ncurses
+-  ] ++ menuInputs;
++  ] ++ menuInputs
++    ++ lib.optional gpsdSupport gpsd;
++
++  postPatch = lib.optionalString gpsdSupport ''
++    substituteInPlace \
++      scripts/mepo_ui_menu_user_pin_updater.sh \
++      --replace gpspipe ${gpsd}/bin/gpspipe
++  '';
+ 
+   preBuild = ''
+     export HOME=$TMPDIR
