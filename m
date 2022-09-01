@@ -1,77 +1,65 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.aioquic: init at 0.9.20
-Date: Thu, 01 Sep 2022 12:55:42 +0000
-Message-ID: <189268.patch.e8995b4f1657@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pysqpack: init at 0.3.16
+Date: Thu, 01 Sep 2022 12:55:43 +0000
+Message-ID: <189268.patch.8c000f265156@nixpkgs.nixlore.dev>
 In-Reply-To: <189268@nixpkgs.nixlore.dev>
 References: <189268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189268/commits/e8995b4f1657beebfc1d06e53d57efafb7277d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189268/commits/8c000f265156a3c056626c3fe388914aa06ac4be
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioquic/default.nix        | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioquic/default.nix
+ .../python-modules/pylsqpack/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylsqpack/default.nix
 
-diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
+diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
 new file mode 100644
-index 000000000000..9ea35ea2d668
+index 000000000000..0fbd7a757c00
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioquic/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/pylsqpack/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, openssl
-+, pylsqpack
-+, certifi
 +, pytestCheckHook
-+, pyopenssl
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioquic";
-+  version = "0.9.20";
++  pname = "pylsqpack";
++  version = "0.3.16";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-7ENqqs6Ze4RrAeUgDtv34+VrkYJqFE77l0j9jd0zK74=";
++    sha256 = "sha256-tnps4/aTfYUGgYJ3FL5zCqNhwEnjd1Lj7Z3xHn8jL/s=";
 +  };
-+
-+  propagatedBuildInputs = [
-+    certifi
-+    pylsqpack
-+    pyopenssl
-+  ];
-+
-+  buildInputs = [ openssl ];
 +
 +  checkInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "aioquic" ];
++  pythonImportsCheck = [ "pylsqpack" ];
 +
 +  meta = with lib; {
-+    description = "Implementation of QUIC and HTTP/3";
-+    homepage = "https://github.com/aiortc/aioquic";
++    description = "Python wrapper for the ls-qpack QPACK library";
++    homepage = "https://github.com/aiortc/pylsqpack";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e01b0f15281..e0b322c2c638 100644
+index e0b322c2c638..69cab10e85ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -410,6 +410,8 @@ in {
+@@ -7888,6 +7888,8 @@ in {
  
-   aioqsw = callPackage ../development/python-modules/aioqsw { };
+   pylru = callPackage ../development/python-modules/pylru { };
  
-+  aioquic = callPackage ../development/python-modules/aioquic { };
++  pylsqpack = callPackage ../development/python-modules/pylsqpack { };
 +
-   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
+   pyls-black = callPackage ../development/python-modules/pyls-black { };
  
-   aioredis = callPackage ../development/python-modules/aioredis { };
+   pyls-flake8 = callPackage ../development/python-modules/pyls-flake8 { };
