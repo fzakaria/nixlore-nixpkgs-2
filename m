@@ -1,12 +1,12 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bundler: 2.3.20 -> 2.3.21
-Date: Thu, 01 Sep 2022 14:22:56 +0000
-Message-ID: <188995.rc960720056@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 14:24:25 +0000
+Message-ID: <188995.rc960721774@nixpkgs.nixlore.dev>
 In-Reply-To: <188995.rc960707718@nixpkgs.nixlore.dev>
 References: <188995@nixpkgs.nixlore.dev> <188995.rc960707718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188995#discussion_r960720056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188995#discussion_r960721774
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://bundler.io";
 > +    license = "MIT";
 
-Oops! Thanks for the review :)
+Fixed
