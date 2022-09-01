@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] yt-dlp: 2022.8.19 -> 2022.9.1
-Date: Thu, 01 Sep 2022 23:08:54 +0000
-Message-ID: <189279.merged.1662073734@nixpkgs.nixlore.dev>
-In-Reply-To: <189279@nixpkgs.nixlore.dev>
-References: <189279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use ffmpeg_5
+Date: Thu, 01 Sep 2022 23:09:33 +0000
+Message-ID: <189360.c1234880516@nixpkgs.nixlore.dev>
+In-Reply-To: <189360@nixpkgs.nixlore.dev>
+References: <189360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189279
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189360#issuecomment-1234880516
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as f4160d8a7b960c3e59169607b336d255dcb84410.
+On VCN 2.0 (NAVI10):
+
+```
+[RDD 2025558: MediaPDecoder #1]: D/PlatformDecoderModule FFVPX: Initialising VA-API FFmpeg decoder
+[RDD 2025558: MediaPDecoder #1]: D/PlatformDecoderModule FFVPX:   Format av1 is not accelerated
+[RDD 2025558: MediaPDecoder #1]: D/PlatformDecoderModule FFVPX: Initialising FFmpeg decoder
+[RDD 2025558: MediaPDecoder #1]: D/PlatformDecoderModule FFVPX:   codec libdav1d : dav1d AV1 decoder by VideoLAN
+```
+
+AV1 hwdec support only in
+- Intel: 11th gen (Tiger lake)
+- AMD: VCN 3.0
