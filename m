@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_6: init with a WIP implem
-Date: Thu, 01 Sep 2022 01:04:43 +0000
-Message-ID: <186106.c1233611835@nixpkgs.nixlore.dev>
-In-Reply-To: <186106@nixpkgs.nixlore.dev>
-References: <186106@nixpkgs.nixlore.dev>
+Subject: Re: pkgsCross.python3Packages.cffi passes -I${buildPackages.python}/include to gcc
+Date: Thu, 01 Sep 2022 02:20:57 +0000
+Message-ID: <186525.c1233656974@nixpkgs.nixlore.dev>
+In-Reply-To: <186525@nixpkgs.nixlore.dev>
+References: <186525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186106#issuecomment-1233611835
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186525#issuecomment-1233656974
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got some more information upstream, I think the strict deps thing is due to our java setup: https://github.com/bazelbuild/bazel/pull/16146. I haven't been able to narrow it down any further than that, I'm ok with merging this as is and continuing looking into it later.
+Could you check whether this problem still occurs in staging? I think https://github.com/NixOS/nixpkgs/commit/2e7c3920a07136c9b7321ba7b24dbdf5528d533f should fix this.
