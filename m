@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-remote: 2.3.8 -> 2.3.9
-Date: Thu, 01 Sep 2022 07:37:25 +0000
-Message-ID: <189228.patch.7d03836dae97@nixpkgs.nixlore.dev>
-In-Reply-To: <189228@nixpkgs.nixlore.dev>
-References: <189228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
+Date: Thu, 01 Sep 2022 07:38:10 +0000
+Message-ID: <189119.rc960318522@nixpkgs.nixlore.dev>
+In-Reply-To: <189119.rc959908076@nixpkgs.nixlore.dev>
+References: <189119@nixpkgs.nixlore.dev> <189119.rc959908076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189228/commits/7d03836dae970153087b2c80c7b562dadccb7487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119#discussion_r960318522
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/bazel-remote/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/alertmanager-executor.nix b/nixos/modules/services/monitoring/alertmanager-executor.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +      description = "Execute command based on Prometheus alerts";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "networking.target" ];
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.alertmanager-executor}/bin/prometheus-am-executor -v -f ${settingsFormat.generate "executor.yaml" cfg.settings}";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +      };
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-index cd5e90af73f3..74c9de9f11f3 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "bazel-remote";
--  version = "2.3.8";
-+  version = "2.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "buchgr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iMVBkmZmjk4w5WN1sPBJQWC5Ktbl3Y6g62IpyGuM0Xg=";
-+    sha256 = "sha256-Z6DCe2rkWnTaxvfhLd+ZGxLw2ldjaSPkPz/zHKzI1fs=";
-   };
- 
--  vendorSha256 = "sha256-wXgW7HigMIeUZAcZpm5TH9thfCHmpz+M42toWHgwIYo=";
-+  vendorSha256 = "sha256-BThOF6Kodmq0PqofiS24GffmTFRangrf6Q1SJ7mDVvY=";
- 
-   doCheck = false;
- 
+It doesn't have to be very comprehensive, just try poking around with `systemd-analyze security` and fix what sticks out the most. And yes, a user can always override the service definition.
