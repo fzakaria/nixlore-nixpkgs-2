@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epick: 0.8.0 -> 0.8.1
-Date: Thu, 01 Sep 2022 23:10:13 +0000
-Message-ID: <189274.merged.1662073813@nixpkgs.nixlore.dev>
-In-Reply-To: <189274@nixpkgs.nixlore.dev>
-References: <189274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use ffmpeg_5
+Date: Thu, 01 Sep 2022 23:11:08 +0000
+Message-ID: <189360.merged.1662073868@nixpkgs.nixlore.dev>
+In-Reply-To: <189360@nixpkgs.nixlore.dev>
+References: <189360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189274
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189360
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecdf160125a28cccacdd1621b6d883e4b6c5a394.
+Merged into master as ee01de29d2f58d56b1be4ae24c24bd91c5380cea.
