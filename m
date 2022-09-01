@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Baitinq" <Baitinq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support multiple Mesa versions?
-Date: Thu, 01 Sep 2022 20:01:59 +0000
-Message-ID: <189340.c1234721317@nixpkgs.nixlore.dev>
-In-Reply-To: <189340@nixpkgs.nixlore.dev>
-References: <189340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smart-wallpaper: init at unstable-2022-09-01
+Date: Thu, 01 Sep 2022 20:04:19 +0000
+Message-ID: <189301.rc961055649@nixpkgs.nixlore.dev>
+In-Reply-To: <189301.rc961001437@nixpkgs.nixlore.dev>
+References: <189301@nixpkgs.nixlore.dev> <189301.rc961001437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189340#issuecomment-1234721317
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189301#discussion_r961055649
+X-GitHub-Login: Baitinq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't know why many packages need mesa as build input.  Most should be fine with libglvnd AFAIK.  I believe that's the first step to investigate.  By itself, reducing this would shorten the feedback cycle, regardless of actually supporting multiple versions.
+> diff --git a/pkgs/tools/X11/smart-wallpaper/default.nix b/pkgs/tools/X11/smart-wallpaper/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp smart-wallpaper $out/bin/smart-wallpaper
+> +    wrapProgram $out/bin/smart-wallpaper \
+> +      --prefix PATH : ${lib.makeBinPath [ xdpyinfo killall xwinwrap ]}
+> +  '';
+> +
+> +  meta = with lib; {
+
+I dont think it can, Ill add it as a linux platform then:) Thank you.
