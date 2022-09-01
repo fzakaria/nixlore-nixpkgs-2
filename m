@@ -1,40 +1,55 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "nanashi0x74" <rian.lindenberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Flutter: 3.0.4 -> 3.3.3, flutter.dart: 2.17.5 -> 2.18.2, add a flutter2 package for "legacy" dependents
-Date: Thu, 01 Sep 2022 19:33:15 +0000
-Message-ID: <189338@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] flutter: 3.0.4->3.3.0, flutter.dart: 2.17.5->2.18.0
+Date: Thu, 01 Sep 2022 19:33:16 +0000
+Message-ID: <189338.patch.f127398be2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <189338@nixpkgs.nixlore.dev>
+References: <189338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338/commits/f127398be2b53f602cfea424edbecad2c6f8ce97
 X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://docs.flutter.dev/whats-new#aug-31-2022-flutter-vikings-edition-33-release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189338
-base-commit: ad36bf7d747c6e2286a8c22e4468a84059600eb2
+ pkgs/development/compilers/flutter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 4529d2adc1aa..5702fe805149 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -4,20 +4,20 @@ let
+   getPatches = dir:
+     let files = builtins.attrNames (builtins.readDir dir);
+     in map (f: dir + ("/" + f)) files;
+-  version = "3.0.4";
++  version = "3.3.0";
+   channel = "stable";
+   filename = "flutter_linux_${version}-${channel}.tar.xz";
+ 
+   # Decouples flutter derivation from dart derivation,
+   # use specific dart version to not need to bump dart derivation when bumping flutter.
+-  dartVersion = "2.17.5";
++  dartVersion = "2.18.0";
+   dartSourceBase = "https://storage.googleapis.com/dart-archive/channels";
+   dartForFlutter = dart.override {
+     version = dartVersion;
+     sources = {
+       "${dartVersion}-x86_64-linux" = fetchurl {
+         url = "${dartSourceBase}/stable/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
+-        sha256 = "sha256-AFJGeiPsjUZSO+DykmOIFETg2jIohg62tp3ghZrKJFk=";
++        sha256 = "sha256-45HE7Y9iO5dI+JfLWF1ikFfBFB+er46bK+EYkyuhFjI=";
+       };
+     };
+   };
+@@ -30,7 +30,7 @@ in
+     pname = "flutter";
+     src = fetchurl {
+       url = "https://storage.googleapis.com/flutter_infra_release/releases/${channel}/linux/${filename}";
+-      sha256 = "sha256-vh3QjLGFBN321DUET9XhYqSkILjEj+ZqAALu/mxY+go=";
++      sha256 = "sha256-qSonqm1EVNehz5+KClbg5daGXyz80hz1Llf3kirV1QQ=";
+     };
+     patches = getPatches ./patches;
+   };
