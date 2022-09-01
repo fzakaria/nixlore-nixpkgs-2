@@ -1,31 +1,17 @@
-From: "MatthewCroughan" <matt@croughan.sh>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/admin/auth0-cli/default.nix
-Date: Thu, 01 Sep 2022 19:02:02 +0000
-Message-ID: <189335.patch.ba5e017463b2@nixpkgs.nixlore.dev>
-In-Reply-To: <189335@nixpkgs.nixlore.dev>
-References: <189335@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugins-bad cannot use nvcodec by default
+Date: Thu, 01 Sep 2022 19:02:27 +0000
+Message-ID: <189217.c1234668324@nixpkgs.nixlore.dev>
+In-Reply-To: <189217@nixpkgs.nixlore.dev>
+References: <189217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189335/commits/ba5e017463b21e3cf3bf019fba327c6105b6fb98
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189217#issuecomment-1234668324
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Azat Bahawi <azat+github@bahawi.net>
----
- pkgs/tools/admin/auth0-cli/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Mmm, I see. What is your take on the current pattern of adding a build argument like enableCuda which defaults to false but allows users to override? For ML packages, we have a pattern of keeping both eg jaxlib and jaxlibWithCuda so that end users can choose between the smaller, non-CUDA version and the larger, unfree, CUDA-enabled version.
 
-diff --git a/pkgs/tools/admin/auth0-cli/default.nix b/pkgs/tools/admin/auth0-cli/default.nix
-index 5c5399488294..98bdf82e0ad9 100644
---- a/pkgs/tools/admin/auth0-cli/default.nix
-+++ b/pkgs/tools/admin/auth0-cli/default.nix
-@@ -16,6 +16,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s" "-w"
-     "-X github.com/auth0/auth0-cli/internal/buildinfo.Version=v${version}"
-+    "-X github.com/auth0/auth0-cli/internal/buildinfo.Revision=0000000"
-   ];
- 
-   preCheck = ''
+I think if cuda availability is critical for a use case, then having a cuda variant makes sense. But for gstreamer plugins, it's not critical, but a big QoL win if nvidia is available.
