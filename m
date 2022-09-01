@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.dateparser: patch flaky test
-Date: Thu, 01 Sep 2022 18:52:42 +0000
-Message-ID: <189315.merged.1662058362@nixpkgs.nixlore.dev>
-In-Reply-To: <189315@nixpkgs.nixlore.dev>
-References: <189315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Thu, 01 Sep 2022 18:53:18 +0000
+Message-ID: <189305.rc960998487@nixpkgs.nixlore.dev>
+In-Reply-To: <189305.patch.10429e4328f9@nixpkgs.nixlore.dev>
+References: <189305@nixpkgs.nixlore.dev> <189305.patch.10429e4328f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189315
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305#discussion_r960998487
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 612d4e9152a235e07b757a2b7232a9f17854d036.
+> diff --git a/pkgs/applications/graphics/potreeconverter/default.nix b/pkgs/applications/graphics/potreeconverter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      --replace "find_package(TBB REQUIRED)" ""
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
+> +    mv liblaszip.so $out/lib
+> +    mv PotreeConverter $out/bin
+
+This can be done with `install(2)`: `-Dm755` for executables and `-Dm644` for everything else. Also, please add `preInstall` and `postInstall` hooks.
