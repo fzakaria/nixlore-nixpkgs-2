@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.geoalchemy2: 0.12.3 -> 0.12.4
-Date: Thu, 01 Sep 2022 04:53:36 +0000
-Message-ID: <189208.r1092767088@nixpkgs.nixlore.dev>
-In-Reply-To: <189208@nixpkgs.nixlore.dev>
-References: <189208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.2 -> 0.8.3
+Date: Thu, 01 Sep 2022 04:57:03 +0000
+Message-ID: <189156.merged.1662008223@nixpkgs.nixlore.dev>
+In-Reply-To: <189156@nixpkgs.nixlore.dev>
+References: <189156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189208#pullrequestreview-1092767088
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189156
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 6b253102d973736a95e8772eef22fd7547fef8bc.
