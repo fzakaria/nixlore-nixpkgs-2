@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 5.1-1 -> 5.1-2
-Date: Thu, 01 Sep 2022 04:16:26 +0000
-Message-ID: <186870.merged.1662005786@nixpkgs.nixlore.dev>
-In-Reply-To: <186870@nixpkgs.nixlore.dev>
-References: <186870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/endlessh-go: add module
+Date: Thu, 01 Sep 2022 08:40:33 +0000
+Message-ID: <187026.rc960379887@nixpkgs.nixlore.dev>
+In-Reply-To: <187026.patch.99dc9b9c164a@nixpkgs.nixlore.dev>
+References: <187026@nixpkgs.nixlore.dev> <187026.patch.99dc9b9c164a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186870
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187026#discussion_r960379887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5ada146869589808d804a3430c5a24a025c9040.
+> diff --git a/nixos/modules/services/security/endlessh-go.nix b/nixos/modules/services/security/endlessh-go.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +{
+> +  options.services.endlessh-go = {
+> +    enable = mkEnableOption "endlessh-go service";
+> +
+> +    listenAddress = mkOption {
+> +      type = types.str;
+> +      default = "0.0.0.0";
+> +      example = "[::]";
+
+Why do we by default not listen on ipv6?
