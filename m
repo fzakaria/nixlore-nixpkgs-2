@@ -1,30 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smart-wallpaper: init at unstable-2022-09-01
-Date: Thu, 01 Sep 2022 22:20:28 +0000
-Message-ID: <189301.rc961147190@nixpkgs.nixlore.dev>
-In-Reply-To: <189301.patch.e3887562bc1b@nixpkgs.nixlore.dev>
-References: <189301@nixpkgs.nixlore.dev> <189301.patch.e3887562bc1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/gitlab: fix registry.issuer setting
+Date: Thu, 01 Sep 2022 22:21:40 +0000
+Message-ID: <189361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189301#discussion_r961147190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189361
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/smart-wallpaper/default.nix b/pkgs/tools/X11/smart-wallpaper/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    sha256 = "sha256-cFgvuntdKPzdQJ7xE2DIT+aNAazocIhM6BBbcQOlryU=";
-> +  };
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -Dm755 -t $out/bin smart-wallpaper
+Bot-based backport to `release-22.05`, triggered by a label in #180149.
 
-```suggestion
-    install -Dm755 -t $out/bin smart-wallpaper
-```
--D already does that
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189361
+base-commit: c0a4213bfeba2ae0ba6b250838b9c4937c0a0339
