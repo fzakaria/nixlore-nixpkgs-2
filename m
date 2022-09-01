@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml2rfc: 3.14.1 -> 3.14.2
-Date: Thu, 01 Sep 2022 10:37:24 +0000
-Message-ID: <188910.c1234088762@nixpkgs.nixlore.dev>
-In-Reply-To: <188910@nixpkgs.nixlore.dev>
-References: <188910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 3.23 -> 3.24
+Date: Thu, 01 Sep 2022 10:38:11 +0000
+Message-ID: <188894.c1234089514@nixpkgs.nixlore.dev>
+In-Reply-To: <188894@nixpkgs.nixlore.dev>
+References: <188894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188910#issuecomment-1234088762
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188894#issuecomment-1234089514
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps that nixpkgs-review shell is doing something with `$PYTHONPATH` or other variables.
+Result of `nixpkgs-review pr 188894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- seaweedfs
