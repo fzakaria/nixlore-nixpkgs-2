@@ -1,17 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] github-runner: 2.296.0 -> 2.296.1
-Date: Thu, 01 Sep 2022 04:27:54 +0000
-Message-ID: <189214.r1092753643@nixpkgs.nixlore.dev>
-In-Reply-To: <189214@nixpkgs.nixlore.dev>
-References: <189214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.geoalchemy2: 0.12.3 -> 0.12.4
+Date: Thu, 01 Sep 2022 04:53:36 +0000
+Message-ID: <189208.r1092767088@nixpkgs.nixlore.dev>
+In-Reply-To: <189208@nixpkgs.nixlore.dev>
+References: <189208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189214#pullrequestreview-1092753643
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189208#pullrequestreview-1092767088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
