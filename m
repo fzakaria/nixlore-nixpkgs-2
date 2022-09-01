@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataexplorer: init at 3.6.2
-Date: Wed, 31 Aug 2022 23:20:51 +0000
-Message-ID: <187023.rc960098047@nixpkgs.nixlore.dev>
-In-Reply-To: <187023.patch.16013ac6c483@nixpkgs.nixlore.dev>
-References: <187023@nixpkgs.nixlore.dev> <187023.patch.16013ac6c483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.05]_opentrack:_2.1.3_?= =?utf-8?q?=E2=86=92_2022.3.0?=
+Date: Thu, 01 Sep 2022 02:07:08 +0000
+Message-ID: <186904.c1233647883@nixpkgs.nixlore.dev>
+In-Reply-To: <186904@nixpkgs.nixlore.dev>
+References: <186904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187023#discussion_r960098047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186904#issuecomment-1233647883
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Graphical tool to analyze data, gathered from various hardware devices";
-> +    homepage = "https://www.nongnu.org/dataexplorer/index.html";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ panicgh ];
-> +    platforms = platforms.all;
+> #185520 is reproducible on 22.05.
 
-```suggestion
-    platforms = jdk.meta.platforms;
-```
+1) Will this fix it?
+2) Should this be merged?
+3) Is this causing this?
