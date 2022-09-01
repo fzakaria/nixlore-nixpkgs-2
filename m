@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] btrfs-progs: allow to build without python bindings
-Date: Thu, 01 Sep 2022 05:07:56 +0000
-Message-ID: <186527.r1092775068@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 10:17:20 +0000
+Message-ID: <186527.c1234068112@nixpkgs.nixlore.dev>
 In-Reply-To: <186527@nixpkgs.nixlore.dev>
 References: <186527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186527#pullrequestreview-1092775068
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186527#issuecomment-1234068112
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I seems you merged master into your branch. Could you please make a rebase on master instead.
+Result of `nixpkgs-review pr 186527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
