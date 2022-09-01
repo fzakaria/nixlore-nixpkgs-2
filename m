@@ -1,17 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacer: init at 1.1.0
-Date: Thu, 01 Sep 2022 00:55:59 +0000
-Message-ID: <188986.c1233605930@nixpkgs.nixlore.dev>
-In-Reply-To: <188986@nixpkgs.nixlore.dev>
-References: <188986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
+Date: Thu, 01 Sep 2022 00:58:03 +0000
+Message-ID: <188970.rc960133540@nixpkgs.nixlore.dev>
+In-Reply-To: <188970.rc958841021@nixpkgs.nixlore.dev>
+References: <188970@nixpkgs.nixlore.dev> <188970.rc958841021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188986#issuecomment-1233605930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r960133540
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NOTE: Should we include a warning in longDescription that this tool might not work as expected under NixOS and can cause unintended side effects?
+> diff --git a/pkgs/development/python-modules/openmm/default.nix b/pkgs/development/python-modules/openmm/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    cd python
+> +    export OPENMM_INCLUDE_PATH=$out/include
+> +    export OPENMM_LIB_PATH=$out/lib
+> +    python setup.py build && python setup.py install --prefix=$out
+> +  '';
+> +
+> +  # Needs to explicitly set PYTHONPATH when using.
+> +  #pythonImportsCheck = [ "openmm.app" ];
 
-Did you test the tool and what kind of side effects did it cause?
+Is there any confusion on the module name due to the presence of a folder in the working directory of something?
