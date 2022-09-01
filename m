@@ -1,21 +1,15 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.24.0 -> 0.25.0
-Date: Thu, 01 Sep 2022 09:46:28 +0000
-Message-ID: <189100.c1234033561@nixpkgs.nixlore.dev>
-In-Reply-To: <189100@nixpkgs.nixlore.dev>
-References: <189100@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python[23]Packages:_propagate_overrides_of_pyth?= =?utf-8?q?on[23]_to_python[23]Pa=E2=80=A6?=
+Date: Thu, 01 Sep 2022 09:48:17 +0000
+Message-ID: <189110.c1234035443@nixpkgs.nixlore.dev>
+In-Reply-To: <189110@nixpkgs.nixlore.dev>
+References: <189110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189100#issuecomment-1234033561
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189110#issuecomment-1234035443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please fix commit message.
-> 
-> Should have been: `python3Packages.ducc0: 0.24.0 -> 0.25.0`
-> 
-> https://nixos.org/manual/nixpkgs/unstable/#chap-submitting-changes
-
-Thanks for the heads up!
+Now your example throws.
