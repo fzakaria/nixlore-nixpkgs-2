@@ -1,27 +1,17 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: make it possible to use the existing backup cache for prune/check
-Date: Thu, 01 Sep 2022 21:13:18 +0000
-Message-ID: <188881.rc961106619@nixpkgs.nixlore.dev>
-In-Reply-To: <188881.rc959727658@nixpkgs.nixlore.dev>
-References: <188881@nixpkgs.nixlore.dev> <188881.rc959727658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baserow: unbreak the backend
+Date: Thu, 01 Sep 2022 21:23:06 +0000
+Message-ID: <188872.c1234797980@nixpkgs.nixlore.dev>
+In-Reply-To: <188872@nixpkgs.nixlore.dev>
+References: <188872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188881#discussion_r961106619
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188872#issuecomment-1234797980
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -196,6 +196,17 @@ in
-> [...]
-> +        checkOpts = mkOption {
-> +          type = types.listOf types.str;
-> +          default = [ ];
-> +          description = ''
-> +            A list of options for 'restic check'.
-> +          '';
-> +          example = [
-> +            "--with-cache"
+> Yes I have just packaged baserow backend as this was already quite some work for me as a NixOS beginner. I'm looking forward to package the frontend and a module as well. In the meantime it would be good to fix this package
 
-Hmm, I'm not sure how to go about getting this into a test. All of the `restic check` options I know of don't affect the outputs, they just are performance tuning parameters, so not sure how to test that.
+In that case, I let you review this PR and merge it if it's fine, but it would be nice to have the frontend & module before the next NixOS release as it looks like to me a half-package IMHO, at least, it should be renamed to `baserow-api` or `baserow-server`.
