@@ -1,39 +1,21 @@
-From: "kilianar" <mail@kilianar.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] AusweisApp2: 1.24.0 -> 1.24.1
-Date: Thu, 01 Sep 2022 13:57:44 +0000
-Message-ID: <189276.patch.6c79e1629e88@nixpkgs.nixlore.dev>
-In-Reply-To: <189276@nixpkgs.nixlore.dev>
-References: <189276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_5: 5.1 -> 5.1.1
+Date: Thu, 01 Sep 2022 14:04:25 +0000
+Message-ID: <189170.c1234328945@nixpkgs.nixlore.dev>
+In-Reply-To: <189170@nixpkgs.nixlore.dev>
+References: <189170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189276/commits/6c79e1629e88b08b6e71b20303c36a863dd4bf7a
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189170#issuecomment-1234328945
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Governikus/AusweisApp2/releases/tag/1.24.1
----
- pkgs/applications/misc/ausweisapp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It does as hydra doesn't try to build it? ofborg and nixpkgs-review don't work quite the same way so they still count it as a rebuild.
+> I don't see the point in doing this as it doesn't scale, the underlying issue should be fixed.
 
-diff --git a/pkgs/applications/misc/ausweisapp2/default.nix b/pkgs/applications/misc/ausweisapp2/default.nix
-index 9eee028949df..ccb8c36f6fb1 100644
---- a/pkgs/applications/misc/ausweisapp2/default.nix
-+++ b/pkgs/applications/misc/ausweisapp2/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "AusweisApp2";
--  version = "1.24.0";
-+  version = "1.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp2";
-     rev = version;
--    sha256 = "sha256-2yEUMD3FQ9JrecCnWSr0Fej4ngk7HVCZUgbRqmGbCK8=";
-+    sha256 = "sha256-Uoi12odfJGyNc8Ap7E/zm4xklYdPPQvCGNxjb9AWJOI=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Actually, when I used nixpkgs-review to build displaylink PR (https://github.com/NixOS/nixpkgs/pull/189259#issuecomment-1234186414), it did not list any build package.
+Seems to be inheritance that is not happening.
+
+Workaround at: https://github.com/NixOS/nixpkgs/pull/189266
