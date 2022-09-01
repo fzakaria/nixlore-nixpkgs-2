@@ -1,18 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: 3.18.0 -> 3.19.0
-Date: Wed, 31 Aug 2022 22:18:18 +0000
-Message-ID: <183919.c1233476693@nixpkgs.nixlore.dev>
-In-Reply-To: <183919@nixpkgs.nixlore.dev>
-References: <183919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 7.0.0 -> 7.1.0
+Date: Thu, 01 Sep 2022 12:40:15 +0000
+Message-ID: <183848.c1234224270@nixpkgs.nixlore.dev>
+In-Reply-To: <183848@nixpkgs.nixlore.dev>
+References: <183848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183919#issuecomment-1233476693
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183848#issuecomment-1234224270
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no new release came to be, so perhaps the bug hasn't been detected yet.
-The fact that it segfaults in the passthru tests for darwin would mean it's not safe to upgrade yet.
-I would like to wait for the next version unfortunately to at least have a passing test.
-Someone could take this bug upstream, unfortunately I don't have time to do it at the moment.
+@OfBorg test simple cage cagebreak cloud-init os-prober sway virtualbox
