@@ -1,77 +1,47 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell runs old version
-Date: Thu, 01 Sep 2022 05:00:03 +0000
-Message-ID: <189221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8: fix darwin build
+Date: Thu, 01 Sep 2022 05:00:58 +0000
+Message-ID: <189222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189221
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189222
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-I have the latest unstable channel.
-```
-[root@gaming:~]# nix-channel --update nixos-unstable
-unpacking channels...
+Fix the Darwin build.
+The apple_sdk_11_0 is required for the v8 instrumentation. (`os/signpost.h`)
+The symlinked tools are required since `llvm-ar` is expected in the same location as `clang_base_path` and there doesn't seem to be a package containing all the needed tools.
 
-[root@gaming:~]# nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'
-"22.11pre405311.97747d3209e"
-```
-```
-[davidak@gaming:~/code/pyzufall]$ nix-shell '<nixos-unstable>' -p scorecard --run "scorecard version"
-         __  ____     ____    ___    ____    _____    ____      _      ____    ____
-        / / / ___|   / ___|  / _ \  |  _ \  | ____|  / ___|    / \    |  _ \  |  _ \
-       / /  \___ \  | |     | | | | | |_) | |  _|   | |       / _ \   | |_) | | | | |
-  _   / /    ___) | | |___  | |_| | |  _ <  | |___  | |___   / ___ \  |  _ <  | |_| |
- (_) /_/    |____/   \____|  \___/  |_| \_\ |_____|  \____| /_/   \_\ |_| \_\ |____/
-./scorecard: Security Scorecards
+Closes #158076
 
-GitVersion:    v4.2.0
-GitCommit:     44ad5f53ad75aa220fc16c1bd2ab3facdf4d69c1
-GitTreeState:  clean
-BuildDate:     2022-04-22T23:22:43Z
-GoVersion:     go1.17.10
-Compiler:      gc
-Platform:      linux/amd64
-```
-the version should be 4.6.0 according to https://search.nixos.org/packages?channel=unstable&show=scorecard&from=0&size=50&sort=relevance&type=packages&query=scorecard
+(if you're testing this with any modifications, I recommend using ccache, otherwise it takes an hour to build)
 
-maybe i'm doing something obvious wrong and i don't see it because i'm too tired
+###### Things done
 
-or it could be that it is actually the right version, but the output is wrong (had that before with go programs). but it has a check for that which does not fail
-
-`nix build -f "<nixos-unstable>" scorecard`
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@06kellyjac
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.62, NixOS, 22.05 (Quokka), 22.05.2711.294ef54a1e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189221
+GitHub: https://github.com/NixOS/nixpkgs/pull/189222
+base-commit: 0d7948d9e627ebe8cfce748b1b3cca028370990b
