@@ -1,56 +1,55 @@
 From: "nanashi0x74" <rian.lindenberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] flutter: add cache back in for shaders
-Date: Thu, 01 Sep 2022 19:33:21 +0000
-Message-ID: <189338.patch.41754242a6ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] flutter: 3.3.0->3.3.3, flutter.dart: 2.18.0->2.18.2
+Date: Thu, 01 Sep 2022 19:33:22 +0000
+Message-ID: <189338.patch.a95999ea7f29@nixpkgs.nixlore.dev>
 In-Reply-To: <189338@nixpkgs.nixlore.dev>
 References: <189338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338/commits/41754242a6ed0b85227f0944aa9db90f1e92a3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338/commits/a95999ea7f2973823d2c5ecdbb72196b0a87bf4b
 X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/flutter/patches/move-cache.patch      | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/flutter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/patches/move-cache.patch b/pkgs/development/compilers/flutter/patches/move-cache.patch
-index 025e48b11e0e..008c5959e5b9 100644
---- a/pkgs/development/compilers/flutter/patches/move-cache.patch
-+++ b/pkgs/development/compilers/flutter/patches/move-cache.patch
-@@ -1,13 +1,9 @@
-+diff --git a/packages/flutter_tools/lib/src/artifacts.dart b/packages/flutter_tools/lib/src/artifacts.dart
- diff --git a/packages/flutter_tools/lib/src/asset.dart b/packages/flutter_tools/lib/src/asset.dart
--index 9dd7272fbe..62eb5f1277 100644
-+index 9dd7272fbe..642c8e48e4 100644
- --- a/packages/flutter_tools/lib/src/asset.dart
- +++ b/packages/flutter_tools/lib/src/asset.dart
--@@ -11,11 +11,11 @@ import 'base/file_system.dart';
-- import 'base/logger.dart';
-- import 'base/platform.dart';
-- import 'build_info.dart';
---import 'cache.dart';
-- import 'convert.dart';
-+@@ -16,6 +16,7 @@ import 'convert.dart';
-  import 'dart/package_map.dart';
-  import 'devfs.dart';
-  import 'flutter_manifest.dart';
-@@ -15,7 +11,7 @@ index 9dd7272fbe..62eb5f1277 100644
-  import 'license_collector.dart';
-  import 'project.dart';
-  
--@@ -530,8 +530,7 @@ class ManifestAssetBundle implements AssetBundle {
-+@@ -530,8 +531,7 @@ class ManifestAssetBundle implements AssetBundle {
-          final Uri entryUri = _fileSystem.path.toUri(asset);
-          result.add(_Asset(
-            baseDir: _fileSystem.path.join(
-@@ -71,7 +67,6 @@ index dd80b1e46e..8e54517765 100644
-      }
-    }
-  
--diff --git a/packages/flutter_tools/lib/src/artifacts.dart b/packages/flutter_tools/lib/src/artifacts.dart
- index c539d67156..4e0a64f7a9 100644
- --- a/packages/flutter_tools/lib/src/artifacts.dart
- +++ b/packages/flutter_tools/lib/src/artifacts.dart
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 5702fe805149..3df0ef9917ef 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -4,20 +4,20 @@ let
+   getPatches = dir:
+     let files = builtins.attrNames (builtins.readDir dir);
+     in map (f: dir + ("/" + f)) files;
+-  version = "3.3.0";
++  version = "3.3.3";
+   channel = "stable";
+   filename = "flutter_linux_${version}-${channel}.tar.xz";
+ 
+   # Decouples flutter derivation from dart derivation,
+   # use specific dart version to not need to bump dart derivation when bumping flutter.
+-  dartVersion = "2.18.0";
++  dartVersion = "2.18.2";
+   dartSourceBase = "https://storage.googleapis.com/dart-archive/channels";
+   dartForFlutter = dart.override {
+     version = dartVersion;
+     sources = {
+       "${dartVersion}-x86_64-linux" = fetchurl {
+         url = "${dartSourceBase}/stable/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
+-        sha256 = "sha256-45HE7Y9iO5dI+JfLWF1ikFfBFB+er46bK+EYkyuhFjI=";
++        sha256 = "sha256-C3+YjecXLvSmJrLwi9H7TgD9Np0AArRWx3EdBrfQpTU";
+       };
+     };
+   };
+@@ -30,7 +30,7 @@ in
+     pname = "flutter";
+     src = fetchurl {
+       url = "https://storage.googleapis.com/flutter_infra_release/releases/${channel}/linux/${filename}";
+-      sha256 = "sha256-qSonqm1EVNehz5+KClbg5daGXyz80hz1Llf3kirV1QQ=";
++      sha256 = "sha256-MTZeWQUp4/TcPzYIT6eqIKSPUPvn2Mp/thOQzNgpTXg=";
+     };
+     patches = getPatches ./patches;
+   };
