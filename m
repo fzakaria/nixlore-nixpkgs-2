@@ -1,15 +1,24 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baserow: unbreak the backend
-Date: Thu, 01 Sep 2022 09:26:02 +0000
-Message-ID: <188872.c1234010286@nixpkgs.nixlore.dev>
-In-Reply-To: <188872@nixpkgs.nixlore.dev>
-References: <188872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mcstatus: 9.4.0 -> 9.4.2
+Date: Thu, 01 Sep 2022 09:35:03 +0000
+Message-ID: <188979.c1234021051@nixpkgs.nixlore.dev>
+In-Reply-To: <188979@nixpkgs.nixlore.dev>
+References: <188979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188872#issuecomment-1234010286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188979#issuecomment-1234021051
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I have just packaged baserow backend as this was already quite some work for me as a NixOS beginner. I'm looking forward to package the frontend and a module as well. In the meantime it would be good to fix this package
+Result of `nixpkgs-review pr 188979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.minecraft_server
+
+  2 packages built:
+
+- mcstatus (python310Packages.mcstatus)
+- python39Packages.mcstatus
