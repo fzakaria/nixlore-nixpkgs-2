@@ -1,27 +1,26 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf-language-server: init at unstable-2022-08-19
-Date: Thu, 01 Sep 2022 20:06:25 +0000
-Message-ID: <189307.rc961057161@nixpkgs.nixlore.dev>
-In-Reply-To: <189307.patch.868783936a5d@nixpkgs.nixlore.dev>
-References: <189307@nixpkgs.nixlore.dev> <189307.patch.868783936a5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.2gua.rainbow-brackets: init at 0.0.6
+Date: Thu, 01 Sep 2022 20:07:41 +0000
+Message-ID: <189331.rc961058060@nixpkgs.nixlore.dev>
+In-Reply-To: <189331.patch.8b49f44a775a@nixpkgs.nixlore.dev>
+References: <189331@nixpkgs.nixlore.dev> <189331.patch.8b49f44a775a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189307#discussion_r961057161
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189331#discussion_r961058060
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/buf-language-server/default.nix b/pkgs/development/tools/buf-language-server/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "buf-language-server";
-> +  version = "unstable-2022-09-01";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "bufbuild";
-> +    repo = pname;
-> +    rev = version;
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -47,6 +47,22 @@ let
+>          };
+>        };
+>  
+> +      _2gua.rainbow-brackets = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          publisher = "2gua"
 
-You need to specify a commit ref here.
+```suggestion
+          publisher = "2gua";
+```
