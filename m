@@ -1,17 +1,29 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/service/languagetool: init
-Date: Thu, 01 Sep 2022 18:05:58 +0000
-Message-ID: <187147.c1234614777@nixpkgs.nixlore.dev>
-In-Reply-To: <187147@nixpkgs.nixlore.dev>
-References: <187147@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 18:52:07 +0000
+Message-ID: <187147.rc960997625@nixpkgs.nixlore.dev>
+In-Reply-To: <187147.patch.93943b0d0029@nixpkgs.nixlore.dev>
+References: <187147@nixpkgs.nixlore.dev> <187147.patch.93943b0d0029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#issuecomment-1234614777
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#discussion_r960997625
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a note to the release notes.
+> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.languagetool;
+> +  settingsFormat = pkgs.formats.javaProperties {};
+> +in {
+> +  options.services.languagetool = {
+> +    enable = mkEnableOption "the LanguageTool server";
 
-Thanks for your review! I've learned quite a lot :-)
+```suggestion
+    enable = mkEnableOption (mdDoc "the LanguageTool server");
+```
