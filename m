@@ -1,27 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-vkcapture: fix build against wayland
-Date: Thu, 01 Sep 2022 11:39:33 +0000
-Message-ID: <189127.r1093237270@nixpkgs.nixlore.dev>
-In-Reply-To: <189127@nixpkgs.nixlore.dev>
-References: <189127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
+Date: Thu, 01 Sep 2022 11:39:56 +0000
+Message-ID: <189186.r1093221150@nixpkgs.nixlore.dev>
+In-Reply-To: <189186@nixpkgs.nixlore.dev>
+References: <189186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189127#pullrequestreview-1093237270
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#pullrequestreview-1093221150
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Looks fixed to me:
-```
-info: [linux-vkcapture] plugin loaded successfully (version 1.2.0)
-```
-
-Before, it was failing with:
-```
-error: [linux-vkcapture] linux-vkcapture cannot run on non-EGL platforms
-```
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Please don't add me as a maintainer :)
