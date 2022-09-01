@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linphone: 4.4.8 -> 4.4.9
-Date: Thu, 01 Sep 2022 20:26:52 +0000
-Message-ID: <189346.patch.ef7442b11d1b@nixpkgs.nixlore.dev>
-In-Reply-To: <189346@nixpkgs.nixlore.dev>
-References: <189346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsprune: 21.3 -> 22
+Date: Thu, 01 Sep 2022 20:27:48 +0000
+Message-ID: <189303.merged.1662064068@nixpkgs.nixlore.dev>
+In-Reply-To: <189303@nixpkgs.nixlore.dev>
+References: <189303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189346/commits/ef7442b11d1be4f0dd5afe23b76ce818e20f0832
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189303
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/linphone/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-index 80b733955d77..dc94b0779520 100644
---- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-@@ -33,7 +33,7 @@
- 
- mkDerivation rec {
-   pname = "linphone-desktop";
--  version = "4.4.8";
-+  version = "4.4.9";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -41,7 +41,7 @@ mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-o/IyUvIthCrka6oTa0xMKg0sDj4zdon3kBr2gJ2Id8w=";
-+    sha256 = "sha256-xvKkFMZ7rUyEjnQK7rBkrzO8fhfHjpQ1DHQBUlizZ+o=";
-   };
- 
-   patches = [
+Merged into master as 28875b0fbf05d05a956f1abfac78c415685f1b2c.
