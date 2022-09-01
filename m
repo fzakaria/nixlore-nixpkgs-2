@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems: add emulatorAvailable
-Date: Thu, 01 Sep 2022 17:41:10 +0000
-Message-ID: <189314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems: add emulatorAvailable
+Date: Thu, 01 Sep 2022 17:41:11 +0000
+Message-ID: <189314.patch.20f90d392141@nixpkgs.nixlore.dev>
+In-Reply-To: <189314@nixpkgs.nixlore.dev>
+References: <189314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189314/commits/20f90d392141a155386ea2143048b4d755d07988
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,32 +19,91 @@ false
 nix-repl> pkgsCross.aarch64-multiplatform.stdenv.hostPlatform.emulatorAvailable pkgsCross.aarch64-multiplatform.buildPackages
 true
 ```
+
 will be useful for stuff like handling https://github.com/NixOS/nixpkgs/issues/187109
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189314
-base-commit: b7020a3db09ea4a070338e99fc6177a03c0c5cdd
+ lib/systems/default.nix | 69 +++++++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 30 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index eaee4ffa2874..518073863a3e 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -158,38 +158,47 @@ rec {
+         if final.isMacOS then "MACOSX_DEPLOYMENT_TARGET"
+         else if final.isiOS then "IPHONEOS_DEPLOYMENT_TARGET"
+         else null;
++    } // (
++      let
++        selectEmulator = pkgs:
++          let
++            qemu-user = pkgs.qemu.override {
++              smartcardSupport = false;
++              spiceSupport = false;
++              openGLSupport = false;
++              virglSupport = false;
++              vncSupport = false;
++              gtkSupport = false;
++              sdlSupport = false;
++              pulseSupport = false;
++              smbdSupport = false;
++              seccompSupport = false;
++              hostCpuTargets = [ "${final.qemuArch}-linux-user" ];
++            };
++            wine-name = "wine${toString final.parsed.cpu.bits}";
++            wine = (pkgs.winePackagesFor wine-name).minimal;
++          in
++          if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
++            pkgs.stdenv.hostPlatform.canExecute final
++          then "${pkgs.runtimeShell} -c '\"$@\"' --"
++          else if final.isWindows
++          then "${wine}/bin/${wine-name}"
++          else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux
++          then "${qemu-user}/bin/qemu-${final.qemuArch}"
++          else if final.isWasi
++          then "${pkgs.wasmtime}/bin/wasmtime"
++          else if final.isMmix
++          then "${pkgs.mmixware}/bin/mmix"
++          else null;
++      in {
++        emulatorAvailable = pkgs: (selectEmulator pkgs) != null;
+ 
+-      emulator = pkgs: let
+-        qemu-user = pkgs.qemu.override {
+-          smartcardSupport = false;
+-          spiceSupport = false;
+-          openGLSupport = false;
+-          virglSupport = false;
+-          vncSupport = false;
+-          gtkSupport = false;
+-          sdlSupport = false;
+-          pulseSupport = false;
+-          smbdSupport = false;
+-          seccompSupport = false;
+-          hostCpuTargets = ["${final.qemuArch}-linux-user"];
+-        };
+-        wine-name = "wine${toString final.parsed.cpu.bits}";
+-        wine = (pkgs.winePackagesFor wine-name).minimal;
+-      in
+-        if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+-           pkgs.stdenv.hostPlatform.canExecute final
+-        then "${pkgs.runtimeShell} -c '\"$@\"' --"
+-        else if final.isWindows
+-        then "${wine}/bin/${wine-name}"
+-        else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux
+-        then "${qemu-user}/bin/qemu-${final.qemuArch}"
+-        else if final.isWasi
+-        then "${pkgs.wasmtime}/bin/wasmtime"
+-        else if final.isMmix
+-        then "${pkgs.mmixware}/bin/mmix"
+-        else throw "Don't know how to run ${final.config} executables.";
++        emulator = pkgs:
++          if (final.emulatorAvailable pkgs)
++          then selectEmulator pkgs
++          else throw "Don't know how to run ${final.config} executables.";
+ 
+-    } // mapAttrs (n: v: v final.parsed) inspect.predicates
++    }) // mapAttrs (n: v: v final.parsed) inspect.predicates
+       // mapAttrs (n: v: v final.gcc.arch or "default") architectures.predicates
+       // args;
+   in assert final.useAndroidPrebuilt -> final.isAndroid;
