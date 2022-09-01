@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] displaylink: 5.6.0-59.176 -> 5.6.1-59.184
-Date: Thu, 01 Sep 2022 13:22:01 +0000
-Message-ID: <186647.merged.1662038521@nixpkgs.nixlore.dev>
-In-Reply-To: <186647@nixpkgs.nixlore.dev>
-References: <186647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: 102.0.1245.44 -> 104.0.1293.54 + hardware acceleration fix
+Date: Thu, 01 Sep 2022 14:42:38 +0000
+Message-ID: <186981.c1234380100@nixpkgs.nixlore.dev>
+In-Reply-To: <186981@nixpkgs.nixlore.dev>
+References: <186981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186647
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186981#issuecomment-1234380100
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1614b96a68dd210919865abe78bda56b501eb1ef.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/593
