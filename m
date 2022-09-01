@@ -1,27 +1,18 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/security/vault: init
-Date: Thu, 01 Sep 2022 22:55:30 +0000
-Message-ID: <129426.rc961162594@nixpkgs.nixlore.dev>
-In-Reply-To: <129426.patch.6934a3f8d8d4@nixpkgs.nixlore.dev>
-References: <129426@nixpkgs.nixlore.dev> <129426.patch.6934a3f8d8d4@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 22:56:57 +0000
+Message-ID: <129426.r1094133250@nixpkgs.nixlore.dev>
+In-Reply-To: <129426@nixpkgs.nixlore.dev>
+References: <129426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129426#discussion_r961162594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129426#pullrequestreview-1094133250
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault-agent.nix b/nixos/modules/services/security/vault-agent.nix
-> @@ -0,0 +1,340 @@
-> [...]
-> +        };
-> +      };
-> +    };
-> +in
-> +rec {
-> +  options = {
-> +    services.vault-agent = {
-> +      enable = mkEnableOption "Vault agent";
+An amazing piece of code, I really want this now. :>
+A suggestion to make it realistic to merge it for NixOS 22.11: wouldn't it be better to split vault-keys and vault-agent in two PRs?
 
-Nitpick: `HashiCorp Vault agent`
+I feel like `vault-agent` can be merged quite easily, `vault-keys` is a lot more involved IMHO.
