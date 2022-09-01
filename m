@@ -1,56 +1,41 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell runs old version
-Date: Thu, 01 Sep 2022 10:22:44 +0000
-Message-ID: <189221.c1234073658@nixpkgs.nixlore.dev>
-In-Reply-To: <189221@nixpkgs.nixlore.dev>
-References: <189221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenith: mark working on darwin
+Date: Thu, 01 Sep 2022 10:26:08 +0000
+Message-ID: <189243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189221#issuecomment-1234073658
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189243
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or you can click this link on https://search.nixos.org
+###### Description of changes
 
-thanks. didn't knew that
-```
-[davidak@gaming:~]$ nix run github:nixos/nixpkgs/nixos-unstable#scorecard version
-         __  ____     ____    ___    ____    _____    ____      _      ____    ____
-        / / / ___|   / ___|  / _ \  |  _ \  | ____|  / ___|    / \    |  _ \  |  _ \
-       / /  \___ \  | |     | | | | | |_) | |  _|   | |       / _ \   | |_) | | | | |
-  _   / /    ___) | | |___  | |_| | |  _ <  | |___  | |___   / ___ \  |  _ <  | |_| |
- (_) /_/    |____/   \____|  \___/  |_| \_\ |_____|  \____| /_/   \_\ |_| \_\ |____/
-./scorecard: Security Scorecards
+Tested on darwin intel. It works fine.
 
-GitVersion:    v4.6.0
-GitCommit:     2cbf5afd5460b51fd40939f8c44b32543b1a0bcb
-GitTreeState:  clean
-BuildDate:     2022-08-18T21:58:35Z
-GoVersion:     go1.18.5
-Compiler:      gc
-Platform:      linux/amd64
-```
-that does work. so there has to be an issue with the channel
+###### Things done
 
-> run `nix-channel --list` and `nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'` on your normal user and we should have found the issue
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-the first has empty output, so i think it has no channels. the second puts out the same version as root
-```
-[root@gaming:~]# nix-channel --list
-home-manager https://github.com/nix-community/home-manager/archive/release-22.05.tar.gz
-nixos https://nixos.org/channels/nixos-22.05
-nixos-hardware https://github.com/NixOS/nixos-hardware/archive/master.tar.gz
-nixos-unstable https://nixos.org/channels/nixos-unstable
-```
-that does look correct and i think `nix-channel --update` should update all channels, but i also run the update for the specific channel, so it should be up to date
-```
-[root@gaming:~]# nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'
-"22.11pre405311.97747d3209e"
-```
-is that the latest version or maybe an old one?
-```
-[davidak@gaming:~/code/pyzufall]$ nix-shell '<nixos-unstable>' -p scorecard --run 'readlink -f $(which scorecard)'
-/nix/store/nydkvcw9nqwhnlr665w9kaink3wk987k-scorecard-4.2.0/bin/scorecard
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189243
+base-commit: 953702197064069502a1b29e0b4bc719d7d8671f
