@@ -1,45 +1,90 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_cudatext:_1.169.2_=E2=86=92_1.170.5,_fix_build?=
-Date: Thu, 01 Sep 2022 07:51:42 +0000
-Message-ID: <189229@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cudatext:_1.169.2_=E2=86=92_1.170.5?=
+Date: Thu, 01 Sep 2022 07:51:43 +0000
+Message-ID: <189229.patch.bd4508d0777c@nixpkgs.nixlore.dev>
+In-Reply-To: <189229@nixpkgs.nixlore.dev>
+References: <189229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229/commits/bd4508d0777cd3c73986aa23257e5e8c6feb8276
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build: https://hydra.nixos.org/build/190390354
-
-Fix build error:
-```
-/build/source/app/formmain_py_api.inc(264,16) Error: (5038) identifier idents no member "AddHTMLTagListForValidation"
-```
-`AddHTMLTagListForValidation` added in https://github.com/Alexey-T/Emmet-Pascal/commit/ffe7a1a4bfdd0605dc90549790142069c1971338, so Emmet-Pascal update is required.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189229
-base-commit: 1fa2451ef5346dde2320edfbf9995a5ecd12a0dc
+ .../applications/editors/cudatext/default.nix |  4 ++--
+ pkgs/applications/editors/cudatext/deps.json  | 20 +++++++++----------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
+index 07eb699afe83..ecf8b4c2c4fb 100644
+--- a/pkgs/applications/editors/cudatext/default.nix
++++ b/pkgs/applications/editors/cudatext/default.nix
+@@ -38,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cudatext";
+-  version = "1.169.2";
++  version = "1.170.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexey-T";
+     repo = "CudaText";
+     rev = version;
+-    hash = "sha256-EQAoKft/L4sbdY8hOvyu+Cy+3I8Lt4g1KTxTlSYALac=";
++    hash = "sha256-B7t8Vg318ZMcodYEV/DpKEer4AsmAonHbE7cbK34kp0=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
+index 910f0163cb29..c8e95a7f17e9 100644
+--- a/pkgs/applications/editors/cudatext/deps.json
++++ b/pkgs/applications/editors/cudatext/deps.json
+@@ -11,18 +11,18 @@
+   },
+   "ATFlatControls": {
+     "owner": "Alexey-T",
+-    "rev": "2022.08.28",
+-    "hash": "sha256-jkVHwPQGPtLeSRy502thPIrDWzkkwvlnyGcTzjgFgIc="
++    "rev": "2022.09.03",
++    "hash": "sha256-YxGCV6oIWZ0a7rRyCq1YjOfyO17mHcxJXgBJ2esvm1U="
+   },
+   "ATSynEdit": {
+     "owner": "Alexey-T",
+-    "rev": "2022.08.28",
+-    "hash": "sha256-U/UD3vPnIdQUe/1g/mKgs5yGirsIB/uHTjD0MOouAyI="
++    "rev": "2022.09.11",
++    "hash": "sha256-lzGOcYRfaHernLGMTOe8BazpMYa41p42bjjNEmuxU/c="
+   },
+   "ATSynEdit_Cmp": {
+     "owner": "Alexey-T",
+-    "rev": "2022.08.28",
+-    "hash": "sha256-/MWC4BoU/4kflvbly0phh+cfIR8rNwgWFtrXnmxk0Ks="
++    "rev": "2022.09.01",
++    "hash": "sha256-Xnh6hWzy4lTDxlNvEOsGl2YalzKgt51bDrUcMVOvtTg="
+   },
+   "EControl": {
+     "owner": "Alexey-T",
+@@ -31,8 +31,8 @@
+   },
+   "ATSynEdit_Ex": {
+     "owner": "Alexey-T",
+-    "rev": "2022.07.20",
+-    "hash": "sha256-f/BdOMcx7NTpKgaFTz4MbK3O0GcUepyMPyRdhnZImjU="
++    "rev": "2022.09.03",
++    "hash": "sha256-6xzYn9x5tZLUhLAT9mQ4+UmpEemg386tAjlWdK8j/Ew="
+   },
+   "Python-for-Lazarus": {
+     "owner": "Alexey-T",
+@@ -41,8 +41,8 @@
+   },
+   "Emmet-Pascal": {
+     "owner": "Alexey-T",
+-    "rev": "2022.01.17",
+-    "hash": "sha256-5yqxRW7xFJ4MwHjKnxYL8/HrCDLn30a1gyQRjGMx/qw="
++    "rev": "2022.08.28",
++    "hash": "sha256-u8+qUagpy2tKppkjTrEVvXAHQkF8AGDDNtWCNJHnKbs="
+   },
+   "CudaText-lexers": {
+     "owner": "Alexey-T",
