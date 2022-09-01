@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document `security.acme.certs.<name>.directory` configuration value
-Date: Thu, 01 Sep 2022 21:12:25 +0000
-Message-ID: <189349.c1234788322@nixpkgs.nixlore.dev>
-In-Reply-To: <189349@nixpkgs.nixlore.dev>
-References: <189349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: add patch for CVE-2022-38784
+Date: Thu, 01 Sep 2022 21:12:38 +0000
+Message-ID: <189196.c1234788503@nixpkgs.nixlore.dev>
+In-Reply-To: <189196@nixpkgs.nixlore.dev>
+References: <189196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189349#issuecomment-1234788322
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189196#issuecomment-1234788503
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Totally. Lets leave this ticket open until the documentation is updated 🙂
+I untick that because it confuses the hell out of me when people do it. I'd much rather people create a derived PR of their own.
