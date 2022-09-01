@@ -1,39 +1,54 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.context-vim: init at 2022-05-02
-Date: Thu, 01 Sep 2022 15:21:12 +0000
-Message-ID: <189293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.context-vim: init at 2022-05-02
+Date: Thu, 01 Sep 2022 15:21:13 +0000
+Message-ID: <189293.patch.a6eeae269384@nixpkgs.nixlore.dev>
+In-Reply-To: <189293@nixpkgs.nixlore.dev>
+References: <189293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189293/commits/a6eeae2693849b1d3076f63378218e50d90aab11
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189293
-base-commit: 2a0a6bf909ff3a1296a190d17f6ef472fc54054e
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 880ea446be4f..da1aa12dabb6 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1948,6 +1948,18 @@ final: prev:
+     meta.homepage = "https://github.com/Olical/conjure/";
+   };
+ 
++  context-vim = buildVimPluginFrom2Nix {
++    pname = "context.vim";
++    version = "2022-05-02";
++    src = fetchFromGitHub {
++      owner = "wellle";
++      repo = "context.vim";
++      rev = "c06541451aa94957c1c07a9f8a7130ad97d83a65";
++      sha256 = "1n9623cp8ljyrwnq0i4zqfaxp1fwsl5l3shg87ksn1xvj14fw66c";
++    };
++    meta.homepage = "https://github.com/wellle/context.vim/";
++  };
++
+   context_filetype-vim = buildVimPluginFrom2Nix {
+     pname = "context_filetype.vim";
+     version = "2021-08-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 01b8166b6cc3..df226ed39a8d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -163,6 +163,7 @@ https://github.com/nvim-treesitter/completion-treesitter/,,
+ https://github.com/chikatoike/concealedyank.vim/,,
+ https://github.com/rhysd/conflict-marker.vim/,,
+ https://github.com/Olical/conjure/,,
++https://github.com/wellle/context.vim/,,
+ https://github.com/Shougo/context_filetype.vim/,,
+ https://github.com/github/copilot.vim/,,
+ https://github.com/ms-jpq/coq.artifacts/,HEAD,
