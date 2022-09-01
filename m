@@ -1,27 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Create services.mlflow
-Date: Thu, 01 Sep 2022 00:45:54 +0000
-Message-ID: <181484.rc960129495@nixpkgs.nixlore.dev>
-In-Reply-To: <181484.rc954952277@nixpkgs.nixlore.dev>
-References: <181484@nixpkgs.nixlore.dev> <181484.rc954952277@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 00:46:42 +0000
+Message-ID: <181484.rc960129785@nixpkgs.nixlore.dev>
+In-Reply-To: <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
+References: <181484@nixpkgs.nixlore.dev> <181484.patch.58364e8d7e0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#discussion_r960129495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181484#discussion_r960129785
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/development/mlflow/default.nix b/nixos/modules/services/development/mlflow/default.nix
-> @@ -0,0 +1,132 @@
+> @@ -0,0 +1,137 @@
 > [...]
-> +          default = "sqlite:////var/lib/mlflow/mlruns.db";
-> +          description = ''
-> +            URI to which to persist experiment and run data.
+> +      lib.concatMapStringsSep " " (x: toFlags k x) v
+> +    else
+> +      "${keyToFlag k} ${toString v}";
 > +
-> +            Acceptable URIs are SQLAlchemy-compatible database connection
-> +            strings (e.g. 'sqlite:///path/to/file.db') or local filesystem URIs
-> +            (e.g. 'file:///absolute/path/to/directory'). Using a SQL-backed
-> +            store is required for a number of features.
+> +  flags = lib.concatStringsSep " " (lib.mapAttrsToList toFlags cfg.settings);
+> +
+> +  valueType = with lib.types;
+> +    nullOr (oneOf [ bool float int package path port str ]);
 
-I think it would be great to have a `postgresql:///mlflow` example for people who run in trust setups with a `mlflow` database.
+It is surprising that `package` is an allowed type, can you write a comment about this?
