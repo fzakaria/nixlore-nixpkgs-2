@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mov-cli: init at unstable-2022-06-30
-Date: Thu, 01 Sep 2022 22:13:41 +0000
-Message-ID: <189195.rc961143949@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 22:13:44 +0000
+Message-ID: <189195.rc961143977@nixpkgs.nixlore.dev>
 In-Reply-To: <189195.patch.3ba8ce573af2@nixpkgs.nixlore.dev>
 References: <189195@nixpkgs.nixlore.dev> <189195.patch.3ba8ce573af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189195#discussion_r961143949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189195#discussion_r961143977
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,29 @@
 > +{ lib
 > +, python310
-> +, fetchFromGitHub
-> +}:
-> +
-> +python310.pkgs.buildPythonPackage rec {
 
 ```suggestion
-python3.pkgs.buildPythonPackage rec {
+, python3
 ```
-that is the default already
