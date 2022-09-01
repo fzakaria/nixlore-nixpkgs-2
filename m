@@ -1,51 +1,43 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hivex: fix darwin build
-Date: Thu, 01 Sep 2022 11:27:26 +0000
-Message-ID: <189252.patch.a6e8f64cd066@nixpkgs.nixlore.dev>
-In-Reply-To: <189252@nixpkgs.nixlore.dev>
-References: <189252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zen-kernels: 5.19.4 -> 5.19.6
+Date: Thu, 01 Sep 2022 11:31:38 +0000
+Message-ID: <189253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189252/commits/a6e8f64cd066e542d6dfd1982f5e367ec45c82a8
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189253
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hivex/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/hivex/default.nix b/pkgs/development/libraries/hivex/default.nix
-index e5d44edb6e74..85ca439b88fc 100644
---- a/pkgs/development/libraries/hivex/default.nix
-+++ b/pkgs/development/libraries/hivex/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, autoreconfHook, makeWrapper
--, perlPackages, libxml2, libiconv }:
-+, perlPackages, libxml2, libintl }:
- 
- stdenv.mkDerivation rec {
-   pname = "hivex";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     libxml2
-   ]
-   ++ (with perlPackages; [ perl IOStringy ])
--  ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+  ++ lib.optionals stdenv.isDarwin [ libintl ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/hivexregedit \
-@@ -29,11 +29,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "Windows registry hive extraction library";
-     license = licenses.lgpl2;
-     homepage = "https://github.com/libguestfs/hivex";
-     maintainers = with maintainers; [offline];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = platforms.unix;
-   };
- }
+New cuts for the latest kernel releases.
+
+###### Things done
+
+I'll remove from draft once it builds here.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189253
+base-commit: af3da5cc301cbe82627d406993c8c94702d23509
