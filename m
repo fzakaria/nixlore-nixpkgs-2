@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Thu, 01 Sep 2022 21:54:34 +0000
-Message-ID: <119132.r1094016734@nixpkgs.nixlore.dev>
-In-Reply-To: <119132@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 23:12:13 +0000
+Message-ID: <119132.rc961169479@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc961128389@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc961128389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#pullrequestreview-1094016734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r961169479
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats the state on this?
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -0,0 +1,438 @@
+> [...]
+> +
+> +      # Taken from here:
+> +      # https://framagit.org/framasoft/mobilizon/-/blob/1.1.0/priv/templates/setup_db.eex
+> +      script =
+> +        let
+> +          pgSu = "${pkgs.util-linux}/bin/runuser -u ${config.services.postgresql.superUser}";
+> +          psql = "${pgSu} -- ${postgresql}/bin/psql";
+> +        in
+
+Also, I think we can use sudo rather than `runuser`
