@@ -1,43 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mepo: 0.4.2 -> 0.5
-Date: Thu, 01 Sep 2022 20:20:37 +0000
-Message-ID: <189344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mepo: 0.4.2 -> 0.5
+Date: Thu, 01 Sep 2022 20:20:38 +0000
+Message-ID: <189344.patch.f01ffb3696ce@nixpkgs.nixlore.dev>
+In-Reply-To: <189344@nixpkgs.nixlore.dev>
+References: <189344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344/commits/f01ffb3696ce23ee786969198691e9d409cbcbe0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-First commit is a simple version bump.
-
-Second commit adds `gpsd` as an optional dependency and points mepo's scripts' `gpspipe` to the correct path.  It also makes silent reporting of the user's location to Mozilla and geoclue opt-in rather than opt-out; this issue has been [reported upstream](https://todo.sr.ht/~mil/mepo-tickets/41) to request a build flag so we don't have to use patches.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189344
-base-commit: 9ed722436a784856b4ee24c0f26cb8c6d6f22240
+ pkgs/applications/misc/mepo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+index 1afcd3c3f1a7..5c1745a69c18 100644
+--- a/pkgs/applications/misc/mepo/default.nix
++++ b/pkgs/applications/misc/mepo/default.nix
+@@ -22,13 +22,13 @@ let
+   menuInputs = if withX11 then [ dmenu xdotool ] else [ bemenu ];
+ in stdenv.mkDerivation rec {
+   pname = "mepo";
+-  version = "0.4.2";
++  version = "0.5";
+ 
+   src = fetchFromSourcehut {
+     owner = "~mil";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-k6YXaqB3EwbDPlTvijZf10q+IYwt4/MiqGXL495KIcY=";
++    hash = "sha256-V8NdlDnj6nyC7pAPu76tMbw//5LqgPcd0jOKSsvx9ZU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config zig makeWrapper ];
