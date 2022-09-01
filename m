@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell runs old version
-Date: Thu, 01 Sep 2022 14:08:05 +0000
-Message-ID: <189221.closed.1662041285@nixpkgs.nixlore.dev>
-In-Reply-To: <189221@nixpkgs.nixlore.dev>
-References: <189221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotty: 1.4.0 -> 1.5.0
+Date: Thu, 01 Sep 2022 14:08:32 +0000
+Message-ID: <189258.merged.1662041312@nixpkgs.nixlore.dev>
+In-Reply-To: <189258@nixpkgs.nixlore.dev>
+References: <189258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189221
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189258
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e7312d54f184e5c3e0f1ef29028f6dae8fa34a97.
