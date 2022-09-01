@@ -1,43 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTux: explicitly link X libraries
-Date: Thu, 01 Sep 2022 09:55:43 +0000
-Message-ID: <188056.rc960453777@nixpkgs.nixlore.dev>
-In-Reply-To: <188056.patch.092c7cd3fc22@nixpkgs.nixlore.dev>
-References: <188056@nixpkgs.nixlore.dev> <188056.patch.092c7cd3fc22@nixpkgs.nixlore.dev>
+Subject: Re: GnuPG regression with YubiKey
+Date: Thu, 01 Sep 2022 10:05:16 +0000
+Message-ID: <188228.c1234053682@nixpkgs.nixlore.dev>
+In-Reply-To: <188228@nixpkgs.nixlore.dev>
+References: <188228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188056#discussion_r960453777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188228#issuecomment-1234053682
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
-> @@ -14,8 +17,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -    libpng freetype glm
-> +  buildInputs = [
-> +    boost curl
-> +    SDL2 SDL2_image
-> +    libSM libXext
-> +    libpng freetype
-> +    libGL libGLU glew glm
-> +    openal libogg libvorbis
+Thank you for the link to the upstream bug. Seeing there is a fix already, here is a solution to apply the patch via overlay, I have tested it and it works:
 
-```suggestion
-    boost
-    curl
-    SDL2
-    SDL2_image
-    libSM
-    libXext
-    libpng
-    freetype
-    libGL
-    libGLU
-    glew
-    glm
-    openal
-    libogg
-    libvorbis
 ```
+final: prev:
+
+{
+  gnupg = prev.gnupg.overrideAttrs (old:
+    if old.version == "2.3.7" then {
+      patches = old.patches ++ [
+        (final.fetchpatch {
+          name = "fix-yubikey.patch";
+          url =
+            "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gnupg.git;a=patch;h=f34b9147eb3070bce80d53febaa564164cd6c977;hp=95651d1a4fec9bc5e36f623b2cdcc6a35e0c30bb";
+          sha256 = "sha256-KD8H6N9oGx+85SetHx1OJku28J2dmsj/JkJudknCueU=";
+        })
+      ];
+    } else
+      { });
+}
+```
+
+Edit:
+Updated the URL and hash to avoid unhelpful code snippet.
