@@ -1,33 +1,17 @@
-From: "Stefan Radziuk" <stefan.radziuk19@imperial.ac.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: add commandLineArgs after wayland flags
-Date: Thu, 01 Sep 2022 22:58:43 +0000
-Message-ID: <189371.patch.4c5043e3480f@nixpkgs.nixlore.dev>
-In-Reply-To: <189371@nixpkgs.nixlore.dev>
-References: <189371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 0.40.0 -> 0.40.1
+Date: Thu, 01 Sep 2022 23:00:37 +0000
+Message-ID: <189322.r1094148032@nixpkgs.nixlore.dev>
+In-Reply-To: <189322@nixpkgs.nixlore.dev>
+References: <189322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189371/commits/4c5043e3480fef777539456c6ad6cd5d50777515
-X-GitHub-Login: stefanradziuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189322#pullrequestreview-1094148032
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 79a53fbfea47..55863787f41c 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -184,8 +184,8 @@ in stdenv.mkDerivation {
-     mkdir -p "$out/bin"
- 
-     makeWrapper "${browserBinary}" "$out/bin/chromium" \
--      --add-flags ${escapeShellArg commandLineArgs} \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}" \
-+      --add-flags ${escapeShellArg commandLineArgs}
- 
-     ed -v -s "$out/bin/chromium" << EOF
-     2i
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
