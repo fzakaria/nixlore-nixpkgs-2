@@ -1,29 +1,15 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/service/languagetool: init
-Date: Thu, 01 Sep 2022 18:52:07 +0000
-Message-ID: <187147.rc960997625@nixpkgs.nixlore.dev>
-In-Reply-To: <187147.patch.93943b0d0029@nixpkgs.nixlore.dev>
-References: <187147@nixpkgs.nixlore.dev> <187147.patch.93943b0d0029@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 18:52:40 +0000
+Message-ID: <187147.r1093903143@nixpkgs.nixlore.dev>
+In-Reply-To: <187147@nixpkgs.nixlore.dev>
+References: <187147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#discussion_r960997625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187147#pullrequestreview-1093903143
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.languagetool;
-> +  settingsFormat = pkgs.formats.javaProperties {};
-> +in {
-> +  options.services.languagetool = {
-> +    enable = mkEnableOption "the LanguageTool server";
-
-```suggestion
-    enable = mkEnableOption (mdDoc "the LanguageTool server");
-```
+there's a merge conflict on the release notes (probably needs a rebase), and the enable option needs updated to not produce warnings in the docs build
