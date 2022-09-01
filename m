@@ -1,24 +1,41 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SFTP deployment is boken in JetBrains IDEs on unstable (since 2022.2 versions)
-Date: Thu, 01 Sep 2022 16:37:18 +0000
-Message-ID: <189298.c1234522199@nixpkgs.nixlore.dev>
-In-Reply-To: <189298@nixpkgs.nixlore.dev>
-References: <189298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Thu, 01 Sep 2022 16:38:55 +0000
+Message-ID: <189305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189298#issuecomment-1234522199
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some other issues introduced on those new versions, those are actual issues on the new version and not on the packing for Nixpkgs. It seems like there were quite a few related to SSH (remote debugger, SFTP, remote interpreter, etc.)
+###### Description of changes
 
-Some of them were fixes on patch releases, we need another update.
-It would be great to have a parameter allowing overwriting the version. Something like:
-```nix
-pkgs.jetbrains.<product>.withVersion {
-  version = "2022.2.2";
-  sha256 = "...";
-}
-```
+This is a program for processing potree pointcloud data.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189305
+base-commit: da141d2fef4636aca767188e7a9f6e89e65264ce
