@@ -1,39 +1,43 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] systemd: add GnuTLS when remote is enabled
-Date: Thu, 01 Sep 2022 14:08:46 +0000
-Message-ID: <189277.patch.f9a1ba6987b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] formats.systemd: init INI-style systemd config file format
+Date: Thu, 01 Sep 2022 14:08:47 +0000
+Message-ID: <189277.patch.ad586e6bebef@nixpkgs.nixlore.dev>
 In-Reply-To: <189277@nixpkgs.nixlore.dev>
 References: <189277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277/commits/f9a1ba6987b55de1ab9836af799028ade39168e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277/commits/ad586e6bebef46d3a2e61751b5e028dd261556b3
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/pkgs-lib/formats.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e6872782b832..47c2880ed33d 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -55,6 +55,7 @@
- , e2fsprogs
- , elfutils
- , linuxHeaders ? stdenv.cc.libc.linuxHeaders
-+, gnutls
- , iptables
- , withSelinux ? false
- , libselinux
-@@ -439,7 +440,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optional withPam pam
-     ++ lib.optional withPCRE2 pcre2
-     ++ lib.optional withSelinux libselinux
--    ++ lib.optional withRemote libmicrohttpd
-+    ++ lib.optionals withRemote [ libmicrohttpd gnutls ]
-     ++ lib.optionals (withHomed || withCryptsetup) [ p11-kit ]
-     ++ lib.optionals (withHomed || withCryptsetup) [ libfido2 ]
-     ++ lib.optionals withLibBPF [ libbpf ]
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 3cbda3a7ebdd..950547c4f001 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -142,6 +142,20 @@ rec {
+ 
+   };
+ 
++  # As defined by systemd.syntax(7)
++  #
++  # null does not set any value, which allows for RFC42 modules to specify
++  # optional config options.
++  systemd = let
++    mkValueString = lib.generators.mkValueStringDefault {};
++    mkKeyValue = k: v:
++      if v == null then "# ${k} is unset"
++      else "${k} = ${mkValueString v}";
++  in ini {
++    listsAsDuplicateKeys = true;
++    inherit mkKeyValue;
++  };
++
+   keyValue = {
+     # Represents lists as duplicate keys
+     listsAsDuplicateKeys ? false,
