@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-multiapi-storage: 0.9.0 -> 0.10.0
-Date: Thu, 01 Sep 2022 20:22:08 +0000
-Message-ID: <188971.merged.1662063728@nixpkgs.nixlore.dev>
-In-Reply-To: <188971@nixpkgs.nixlore.dev>
-References: <188971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.37.2 -> 2.37.3
+Date: Thu, 01 Sep 2022 20:49:49 +0000
+Message-ID: <189018.merged.1662065389@nixpkgs.nixlore.dev>
+In-Reply-To: <189018@nixpkgs.nixlore.dev>
+References: <189018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188971
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189018
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9409ab162a02650ac41755baffe583d94c609a2.
+Merged into staging as f3ac787b7a3734d6e6c3e252b4dc76438cbb303c.
