@@ -1,38 +1,52 @@
-From: "Adam Joseph" <54836058+amjoseph-nixpkgs@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] Update pkgs/applications/misc/mepo/default.nix
-Date: Thu, 01 Sep 2022 20:20:42 +0000
-Message-ID: <189344.patch.2fbe1691fdfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] https://github.com/NixOS/nixpkgs/pull/189344#discussion_r962339016
+Date: Thu, 01 Sep 2022 20:20:43 +0000
+Message-ID: <189344.patch.3e2f19b8a8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <189344@nixpkgs.nixlore.dev>
 References: <189344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344/commits/2fbe1691fdfde08ea982c4a741c31e6b989cfa71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344/commits/3e2f19b8a8a2887f5882d573cacb98e47ab45dd0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/misc/mepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/mepo/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-index a8270956092d..a141b2a72605 100644
+index a141b2a72605..5eb014fe3559 100644
 --- a/pkgs/applications/misc/mepo/default.nix
 +++ b/pkgs/applications/misc/mepo/default.nix
-@@ -18,12 +18,12 @@
- , withX11 ? false
+@@ -39,14 +39,6 @@ in stdenv.mkDerivation rec {
+     hash = "sha256-V8NdlDnj6nyC7pAPu76tMbw//5LqgPcd0jOKSsvx9ZU=";
+   };
  
- # transmits user's location without asking first
--, geoclueSupport ? false , geoclue2
-+, geoclueSupport ? false, geoclue2
+-  nativeBuildInputs = [ pkg-config zig makeWrapper ];
+-
+-  buildInputs = [
+-    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf inconsolata-nerdfont jq ncurses
+-  ] ++ menuInputs
+-    ++ lib.optional geoclueSupport geoclue2
+-    ++ lib.optional gpsdSupport gpsd;
+-
+   patches = lib.optionals (!reportLocationToMozilla) [
+     ./dont-report-user-location-to-mozilla-without-asking.patch
+   ] ++ lib.optionals (!geoclueSupport) [
+@@ -64,6 +56,14 @@ in stdenv.mkDerivation rec {
+                 ${geoclue2}/libexec/geoclue-2.0/demos/
+   '';
  
- # transmits user's location without asking first
- , reportLocationToMozilla ? false
- 
--, gpsdSupport ? true , gpsd
-+, gpsdSupport ? true, gpsd
- }:
- 
- let
++  nativeBuildInputs = [ pkg-config zig makeWrapper ];
++
++  buildInputs = [
++    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf inconsolata-nerdfont jq ncurses
++  ] ++ menuInputs
++    ++ lib.optional geoclueSupport geoclue2
++    ++ lib.optional gpsdSupport gpsd;
++
+   preBuild = ''
+     export HOME=$TMPDIR
+   '';
