@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.7.1 -> 4.7.2
-Date: Thu, 01 Sep 2022 23:13:13 +0000
-Message-ID: <189374.patch.bd1c1724d1ba@nixpkgs.nixlore.dev>
-In-Reply-To: <189374@nixpkgs.nixlore.dev>
-References: <189374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ssl: 0.5.11 -> 0.5.12
+Date: Thu, 01 Sep 2022 23:25:11 +0000
+Message-ID: <189370.r1094160886@nixpkgs.nixlore.dev>
+In-Reply-To: <189370@nixpkgs.nixlore.dev>
+References: <189370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189374/commits/bd1c1724d1bab756cc12478584befe5ee3c8011c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189370#pullrequestreview-1094160886
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index ded457c43a8b..35d79d6b1439 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.7.1";
-+  version = "4.7.2";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "sha256-0vlFc6bw5joQNMorMBwn6/LhMAplW6ZpzFAtXqjW7Gg=";
-+    sha256 = "sha256-vbQZB5D+dZd41vBRWvu8wKKLPn4bg8Vwyq84QZ1Xgg0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Should be good, I personally released this and there are no breaking changes (just new functions)
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
