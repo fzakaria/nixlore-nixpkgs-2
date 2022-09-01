@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.37.2 -> 2.37.3
-Date: Thu, 01 Sep 2022 20:49:49 +0000
-Message-ID: <189018.merged.1662065389@nixpkgs.nixlore.dev>
-In-Reply-To: <189018@nixpkgs.nixlore.dev>
-References: <189018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 1.4.0 -> unstable-2022-08-30
+Date: Thu, 01 Sep 2022 20:50:14 +0000
+Message-ID: <188572.r1094040662@nixpkgs.nixlore.dev>
+In-Reply-To: <188572@nixpkgs.nixlore.dev>
+References: <188572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189018
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188572#pullrequestreview-1094040662
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f3ac787b7a3734d6e6c3e252b4dc76438cbb303c.
+Approved.
+
+Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
