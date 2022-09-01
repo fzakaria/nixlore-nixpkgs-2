@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.80.0 -> 1.81.0
-Date: Thu, 01 Sep 2022 00:10:05 +0000
-Message-ID: <189202.patch.bb373da6577c@nixpkgs.nixlore.dev>
-In-Reply-To: <189202@nixpkgs.nixlore.dev>
-References: <189202@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.libuv fails to build
+Date: Thu, 01 Sep 2022 00:10:49 +0000
+Message-ID: <189180.c1233576499@nixpkgs.nixlore.dev>
+In-Reply-To: <189180@nixpkgs.nixlore.dev>
+References: <189180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189202/commits/bb373da6577c802c66510ca5ecd41e8ba294831a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189180#issuecomment-1233576499
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/victoriametrics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's the output upstream is asking for (note the new `# msg` line):
 
-diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
-index b68fb2cf524a..a6e9213cd748 100644
---- a/pkgs/servers/nosql/victoriametrics/default.nix
-+++ b/pkgs/servers/nosql/victoriametrics/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "VictoriaMetrics";
--  version = "1.80.0";
-+  version = "1.81.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SIwl8Mgbkk/z3xZ6wCmce7D2T2A2+dcuQ607BOsfrkQ=";
-+    sha256 = "sha256-O13dNhj+0SVz/6RNmFIJKSXqd38zdFc1CJ09q3jiKfg=";
-   };
- 
-   vendorSha256 = null;
+```
+not ok 27 - dlerror
+# exit code 134
+# Output from process `dlerror`:
+# msg Dynamic loading not supported
+# Assertion failed in test/test-dlerror.c on line 47: `strstr(msg, path) != NULL` (0 != 0)
+```
+
+The patch they sent covers the wrong assertion (it fails in line 46, patch inserts the debug stuff at line 54) so even if you got it to apply as-is, it wouldn't've given you any helpful output.
+
+```sh
+nix-build -E '
+  with import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/23028550cf3064f519bb302361c9500ebc837f92.tar.gz") { };
+
+  pkgsStatic.libuv.overrideAttrs (oa: {
+    prePatch = \'\'
+      sed -i -e \'46i printf("msg %s\\\\n", msg ? msg : "(null)");\' test/test-dlerror.c
+    \'\';
+  })' --cores 36
+```
