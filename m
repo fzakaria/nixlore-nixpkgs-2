@@ -1,41 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.14.3 -> 1.15.0
-Date: Thu, 01 Sep 2022 12:28:28 +0000
-Message-ID: <189264.patch.d19dd1834f75@nixpkgs.nixlore.dev>
-In-Reply-To: <189264@nixpkgs.nixlore.dev>
-References: <189264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exult: 1.6 -> 1.8
+Date: Thu, 01 Sep 2022 12:28:34 +0000
+Message-ID: <189246.c1234212135@nixpkgs.nixlore.dev>
+In-Reply-To: <189246@nixpkgs.nixlore.dev>
+References: <189246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189264/commits/d19dd1834f755bce5f9137e4fa936b2b8a52b913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189246#issuecomment-1234212135
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/istioctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @revuwa could you please check if this works for you? I can't test this out because I don't own Ultima 7.
 
-diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
-index 8c5c3529998f..13d08e334786 100644
---- a/pkgs/applications/networking/cluster/istioctl/default.nix
-+++ b/pkgs/applications/networking/cluster/istioctl/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.14.3";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    sha256 = "sha256-1E4YtGSiHXG7G60Rng1t4OvgLvn9tjYahCkrFnlfLyw=";
-+    sha256 = "sha256-exLLmrHHXAp/S7z4JwIr8umwxZkmV6/kp/4fd8ODh1I=";
-   };
--  vendorSha256 = "sha256-S0297wgoqhPD9+nyzPEytpfppA91PWo1q4B7L8CHKLs=";
-+  vendorSha256 = "sha256-A0Haf18ot3WckibSmZe5INjMr7zTrMB6xqqnqpUKV34=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Sure - but this is the very first time I do this, so I better tell exactly what I've done:
+
+- git clone https://github.com/NixOS/nixpkgs.git && cd nixpkgs 
+- nixpkgs-review pr 189246
+- ./results/exult/bin/exult
+
+With the result, that exult (v1.8.0) started and loaded the gamefiles without any issues.
+I played a bit; can move, can grab things, can talk to people etc.
+I would say it works - so thank you so much at this point.
+
+_BTW I would be glad to give you Ultima 7 as a gift, if you like(?)
+E. g. by donating over PayPal or whatever, and you could get it [here](https://www.gog.com/game/ultima_7_complete) (currently on sale €1.49)._
