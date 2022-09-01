@@ -1,21 +1,38 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alertmanager-executor: init at unstable-2022-02-04 + module
-Date: Thu, 01 Sep 2022 13:22:34 +0000
-Message-ID: <189119.rc960649059@nixpkgs.nixlore.dev>
-In-Reply-To: <189119.rc959906582@nixpkgs.nixlore.dev>
-References: <189119@nixpkgs.nixlore.dev> <189119.rc959906582@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell runs old version
+Date: Thu, 01 Sep 2022 13:23:24 +0000
+Message-ID: <189221.c1234276971@nixpkgs.nixlore.dev>
+In-Reply-To: <189221@nixpkgs.nixlore.dev>
+References: <189221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189119#discussion_r960649059
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189221#issuecomment-1234276971
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/alertmanager-executor/default.nix b/pkgs/servers/monitoring/alertmanager-executor/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
+> As I said `nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'` on your normal user will _likely_ give a different output to your root user
+```
+[root@gaming:~]# nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'
+"22.11pre405311.97747d3209e"
+```
+```
+[davidak@gaming:~]$ nix-instantiate --eval -E '(import <nixos-unstable> {}).lib.version'
+"22.11pre405311.97747d3209e"
+```
+no, that's not it
 
-Fixed in [935b191](https://github.com/NixOS/nixpkgs/pull/189119/commits/935b1917f9d80188da2ecb54bad2a50f86937404)
+that is also the lastest channel version at [97747d3209ef](https://github.com/NixOS/nixpkgs/commit/97747d3209efde533f7b1b28f1be11619f556a06)
+```
+[davidak@gaming:~]$ nix-channel --list
+
+```
+the normal has no channel configured
+
+> Or it could be a case of having overrides in your `~/.config/nixpkgs/config.nix`?
+```
+[davidak@gaming:~]$ cat ~/.config/nixpkgs/config.nix
+{ allowUnfree = true; }
+```
+so the channel has no issue and the package also does not have an issue (works with `nix run`). what is going on here?
