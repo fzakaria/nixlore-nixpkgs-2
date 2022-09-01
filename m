@@ -1,15 +1,38 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.hatch-fancy-pypi-readme: init at 22.3.0
-Date: Thu, 01 Sep 2022 15:34:37 +0000
-Message-ID: <189283.merged.1662046477@nixpkgs.nixlore.dev>
-In-Reply-To: <189283@nixpkgs.nixlore.dev>
-References: <189283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.12.10 -> 1.12.11
+Date: Thu, 01 Sep 2022 15:34:42 +0000
+Message-ID: <189257.r1093627218@nixpkgs.nixlore.dev>
+In-Reply-To: <189257@nixpkgs.nixlore.dev>
+References: <189257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189283
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189257#pullrequestreview-1093627218
+X-GitHub-Login: NelsonJeppesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 907f78efd7547dcf0cec2b50974a3e1ccc6068f8.
+Approved.
+
+:+1: 
+
+```
+nixpkgs on  auto-update/glooctl [$]
+❯ nixpkgs-review pr 189257
+```
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-189257]$ glooctl version;glooctl  check
+----------
+glooctl binary version (1.12.11) differs from server components (v1.11.6) by at least a minor version.
+Consider running:
+glooctl upgrade --release=v1.11.6
+.....
+
+Checking deployments... OK
+Checking pods... OK
+Checking upstreams...
+...
+```
+
+Reviewed-by: NelsonJeppesen <NelsonJeppesen@users.noreply.github.com>
