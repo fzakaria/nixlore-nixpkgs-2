@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlformat-rpc: init at 0.20.0
-Date: Fri, 26 Aug 2022 12:05:33 +0000
-Message-ID: <156448.closed.1661515533@nixpkgs.nixlore.dev>
-In-Reply-To: <156448@nixpkgs.nixlore.dev>
-References: <156448@nixpkgs.nixlore.dev>
+Subject: Re: accelerated video playback not working - firefox nightly + libva-mesa driver
+Date: Thu, 01 Sep 2022 22:08:23 +0000
+Message-ID: <156126.c1234834206@nixpkgs.nixlore.dev>
+In-Reply-To: <156126@nixpkgs.nixlore.dev>
+References: <156126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156448
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156126#issuecomment-1234834206
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The RDD sandbox paths have been fixed upstream. VAAPI is working for me (6800XT, sway).
