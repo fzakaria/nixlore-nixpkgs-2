@@ -1,43 +1,94 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] python310Packages.hatch-fancy-pypi-readme: init at 22.3.0
-Date: Thu, 01 Sep 2022 14:58:35 +0000
-Message-ID: <189283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.hatch-fancy-pypi-readme: init at 22.3.0
+Date: Thu, 01 Sep 2022 14:58:36 +0000
+Message-ID: <189283.patch.d794db6803a0@nixpkgs.nixlore.dev>
+In-Reply-To: <189283@nixpkgs.nixlore.dev>
+References: <189283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189283/commits/d794db6803a08b92b90b5e00de80289940782743
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of https://github.com/NixOS/nixpkgs/pull/187999.
-
 This is depended upon by the newest python310Packages.jsonschema.
 
 (cherry picked from commit b0beaa821ed622df8783f01ce0f15fdc0a779931)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189283
-base-commit: b82ccafb54163ab9024e893e578d840577785fea
+ .../hatch-fancy-pypi-readme/default.nix       | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatch-fancy-pypi-readme/default.nix
+
+diff --git a/pkgs/development/python-modules/hatch-fancy-pypi-readme/default.nix b/pkgs/development/python-modules/hatch-fancy-pypi-readme/default.nix
+new file mode 100644
+index 000000000000..c34c8ba84b15
+--- /dev/null
++++ b/pkgs/development/python-modules/hatch-fancy-pypi-readme/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, build
++, hatchling
++}:
++
++buildPythonPackage rec {
++  pname = "hatch-fancy-pypi-readme";
++  version = "22.3.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "hatch_fancy_pypi_readme";
++    inherit version;
++    hash = "sha256-fUZR+PB4JZMckoc8tRE3IUqTi623p1m4XB2Vv3T4bvo=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    hatchling
++  ];
++
++  checkInputs = [
++    build
++    pytestCheckHook
++  ];
++
++  # Requires network connection
++  disabledTests = [
++    "test_build"  # Requires internet
++    "test_invalid_config"
++  ];
++
++  pythonImportsCheck = [
++    "hatch_fancy_pypi_readme"
++  ];
++
++  meta = with lib; {
++    description = "Fancy PyPI READMEs with Hatch";
++    homepage = "https://github.com/hynek/hatch-fancy-pypi-readme";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fa9d6db1564f..de0a92c240d4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3833,6 +3833,8 @@ in {
+ 
+   hatchling = callPackage ../development/python-modules/hatchling { };
+ 
++  hatch-fancy-pypi-readme = callPackage ../development/python-modules/hatch-fancy-pypi-readme { };
++
+   hatch-vcs = callPackage ../development/python-modules/hatch-vcs { };
+ 
+   haversine = callPackage ../development/python-modules/haversine { };
