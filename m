@@ -1,19 +1,20 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf-language-server: init at unstable-2022-08-19
-Date: Thu, 01 Sep 2022 17:48:27 +0000
-Message-ID: <189307.c1234596637@nixpkgs.nixlore.dev>
-In-Reply-To: <189307@nixpkgs.nixlore.dev>
-References: <189307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.dateparser: patch flaky test
+Date: Thu, 01 Sep 2022 17:48:58 +0000
+Message-ID: <189315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189307#issuecomment-1234596637
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189315
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #189312.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- buf-language-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189315
+base-commit: 907f78efd7547dcf0cec2b50974a3e1ccc6068f8
