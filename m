@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab: fix registry.issuer setting
-Date: Thu, 01 Sep 2022 12:40:18 +0000
-Message-ID: <180149.c1234224316@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 22:16:23 +0000
+Message-ID: <180149.merged.1662070583@nixpkgs.nixlore.dev>
 In-Reply-To: <180149@nixpkgs.nixlore.dev>
 References: <180149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149#issuecomment-1234224316
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1159
+Merged into master as 5e515466a950da842ce6b7444d9cfcebe321835e.
