@@ -1,42 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epick: 0.8.0 -> 0.8.1
-Date: Thu, 01 Sep 2022 13:43:45 +0000
-Message-ID: <189274.patch.295ecdfde289@nixpkgs.nixlore.dev>
-In-Reply-To: <189274@nixpkgs.nixlore.dev>
-References: <189274@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell runs old version
+Date: Thu, 01 Sep 2022 13:48:16 +0000
+Message-ID: <189221.c1234307559@nixpkgs.nixlore.dev>
+In-Reply-To: <189221@nixpkgs.nixlore.dev>
+References: <189221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189274/commits/295ecdfde289f77ba97715a104b7b7c0e826c7b7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189221#issuecomment-1234307559
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/epick/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> do you get a newer version on root or also the old 4.2.0 copy?
+```
+[root@gaming:~]# nix-shell '<nixos-unstable>' -p scorecard --run "scorecard version"
+...
+GitVersion:    v4.2.0
+```
+same version
 
-diff --git a/pkgs/applications/graphics/epick/default.nix b/pkgs/applications/graphics/epick/default.nix
-index 8144a901a40f..dbe745217a38 100644
---- a/pkgs/applications/graphics/epick/default.nix
-+++ b/pkgs/applications/graphics/epick/default.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "epick";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "vv9k";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-LJg68YY8PqKF7Thn181XRFsCNJA0DkYKVFbIR1UkxGU=";
-+    sha256 = "sha256-sZ0ZPst6PE6KQ+pmjqLdcD7bWU/gLRsGH84PtWTLdSQ=";
-   };
- 
--  cargoSha256 = "sha256-j6tim6dS++ECfBMdyQlS3CqN+Tr5ozHqyZ1bPKhDKV0=";
-+  cargoSha256 = "sha256-kMVjX4AWn8XFRzI7P9NRW8B7AHcIC8TG8LQk7tzkz5o=";
- 
-   nativeBuildInputs = lib.optional stdenv.isLinux python3;
- 
+> Only other thing I can think of is keep adding `-v` flags (e.g. `-vvvvvv`) until you notice something weird
+```
+[davidak@gaming:~/code/pyzufall]$ nix-shell '<nixos-unstable>' -p scorecard --run 'readlink -f $(which scorecard)' -v
+evaluating file '/nix/store/nclw2kbg243fi1qn5yxl0mdnr6hk1jcr-nixos-22.05/nixos/default.nix'
+...
+/nix/store/nydkvcw9nqwhnlr665w9kaink3wk987k-scorecard-4.2.0/bin/scorecard
+```
+so i would say it's using the package from 22.05 channel. i might use the command wrong
+
+man page has the example: `nix-shell '<nixpkgs>' -A pan` so i think i do it correctly
+
+now i think it could be an issue with Nix or nix-shell
+```
+[davidak@gaming:~/code/pyzufall]$ nix-shell '<nixos>' -p hello --run "readlink -f $(which hello)"
+/nix/store/hkgpl034l6c5zgzhks2dyp7p41z6qyc4-hello-2.12/bin/hello
+```
+```
+[davidak@gaming:~/code/pyzufall]$ nix-shell '<nixos-unstable>' -p hello --run "readlink -f $(which hello)"
+/nix/store/hkgpl034l6c5zgzhks2dyp7p41z6qyc4-hello-2.12/bin/hello
+```
+this shouldn't be the same version
