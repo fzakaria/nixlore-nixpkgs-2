@@ -1,18 +1,19 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document `security.acme.certs.<name>.directory` configuration value
-Date: Thu, 01 Sep 2022 21:04:17 +0000
-Message-ID: <189349.c1234780631@nixpkgs.nixlore.dev>
-In-Reply-To: <189349@nixpkgs.nixlore.dev>
-References: <189349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 22.08 -> 22.08.1
+Date: Thu, 01 Sep 2022 21:11:59 +0000
+Message-ID: <189327.c1234787957@nixpkgs.nixlore.dev>
+In-Reply-To: <189327@nixpkgs.nixlore.dev>
+References: <189327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189349#issuecomment-1234780631
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189327#issuecomment-1234787957
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This key is still very much in use, however it is intended to be read-only and is used by other services to get the installation location for the relevant certificates.
+Result of `nixpkgs-review pr 189327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That makes sense, thanks for explaining.
-But I agree, an explanation of this would be helpful, as it could avoid some confusion.
+  1 package built:
+
+- helix
