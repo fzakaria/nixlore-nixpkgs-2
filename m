@@ -1,52 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dateparser: patch flaky test
+Subject: [PATCH 1/1] timescaledb-tune: 0.14.0 -> 0.14.1
 Date: Thu, 01 Sep 2022 17:37:42 +0000
-Message-ID: <189312.patch.0cece84ef3b7@nixpkgs.nixlore.dev>
-In-Reply-To: <189312@nixpkgs.nixlore.dev>
-References: <189312@nixpkgs.nixlore.dev>
+Message-ID: <189313.patch.6211e08ab16e@nixpkgs.nixlore.dev>
+In-Reply-To: <189313@nixpkgs.nixlore.dev>
+References: <189313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189312/commits/0cece84ef3b7ae1a2cd00b3f9893673e1b7e45e2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189313/commits/6211e08ab16e7b647adb383e205e6c9c453e71b9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dateparser module has a test that works with the current day of the
-month and uses it in June 2020. This breaks everytime we build the
-package on the 31st of a month, because June only has 30 days.
-
-```
-❯ cal 6 2020
-      Juni 2020
-Mo Di Mi Do Fr Sa So
- 1  2  3  4  5  6  7
- 8  9 10 11 12 13 14
-15 16 17 18 19 20 21
-22 23 24 25 26 27 28
-29 30
-```
-
-https://github.com/scrapinghub/dateparser/issues/1053
 ---
- pkgs/development/python-modules/dateparser/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/tools/database/timescaledb-tune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index 7f92077c0c73..6d113b178c5a 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -29,6 +29,13 @@ buildPythonPackage rec {
-     sha256 = "sha256-bDup3q93Zq+pvwsy/lQy2byOMjG6C/+7813hWQMbZRU=";
+diff --git a/pkgs/development/tools/database/timescaledb-tune/default.nix b/pkgs/development/tools/database/timescaledb-tune/default.nix
+index 9be1055e4762..ba773e297d7b 100644
+--- a/pkgs/development/tools/database/timescaledb-tune/default.nix
++++ b/pkgs/development/tools/database/timescaledb-tune/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "timescaledb-tune";
+-  version = "0.14.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-veqsVqG2UCKRRXAcJVF0bPv2FwgC/0KQ49pU+ASuIhA=";
++    sha256 = "sha256-Met+bFvTlbn7JAE2A2IFBD4f6qVtS/4gXffwV71xvZI=";
    };
  
-+  postPatch = ''
-+    # https://github.com/scrapinghub/dateparser/issues/1053
-+    substituteInPlace tests/test_search.py --replace \
-+      "('June 2020', datetime.datetime(2020, 6, datetime.datetime.utcnow().day, 0, 0))," \
-+      "('June 2020', datetime.datetime(2020, 6, min(30, datetime.datetime.utcnow().day), 0, 0)),"
-+  '';
-+
-   propagatedBuildInputs = [
-     # install_requires
-     python-dateutil pytz regex tzlocal
+   vendorSha256 = "sha256-n2jrg9FiR/gSrbds/QVV8Duf7BTEs36yYi4F3Ve+d0E=";
