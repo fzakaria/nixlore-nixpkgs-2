@@ -1,15 +1,15 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: fix local command for Werkzeug>=2.1.0
-Date: Wed, 31 Aug 2022 17:27:10 +0000
-Message-ID: <182750.c1233218927@nixpkgs.nixlore.dev>
-In-Reply-To: <182750@nixpkgs.nixlore.dev>
-References: <182750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DRAFT: buildGo{Module,Package}: add defaultLdflags `-s -w`
+Date: Thu, 01 Sep 2022 05:25:19 +0000
+Message-ID: <182743.c1233757115@nixpkgs.nixlore.dev>
+In-Reply-To: <182743@nixpkgs.nixlore.dev>
+References: <182743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182750#issuecomment-1233218927
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182743#issuecomment-1233757115
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronchall nice catch, fixed.
+https://github.com/NixOS/nixpkgs/issues/177698#issuecomment-1233757001
