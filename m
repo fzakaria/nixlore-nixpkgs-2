@@ -1,17 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mesa-demos is packaged "twice"
-Date: Mon, 11 Jul 2022 11:56:00 +0000
-Message-ID: <89109.c1180318680@nixpkgs.nixlore.dev>
+Date: Thu, 01 Sep 2022 19:20:47 +0000
+Message-ID: <89109.c1234687262@nixpkgs.nixlore.dev>
 In-Reply-To: <89109@nixpkgs.nixlore.dev>
 References: <89109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89109#issuecomment-1180318680
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89109#issuecomment-1234687262
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current glxinfo derivation is pretty hacky, it bypasses the build system entirely and hardcodes compilation flags and dependencies. +1 to getting rid of it. Will send a PR making it an alias.
+I think it'd be a good idea to make glxinfo and glxgears separate outputs of mesa-demos instead and expose them as top-level attrs via aliases.
 
-10MB extra on systems that already carry enough stuff to need OpenGL seems like a fairly minimal cost. If someone cares I suggest they send a followup PR making glxinfo a derivation which properly subsets the files from the mesa-demos outputs.
+That way you still get to choose to only install the minimal set most people would use to verify OGL support.
