@@ -1,39 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: add patch for CVE-2022-38784
-Date: Thu, 01 Sep 2022 09:44:05 +0000
-Message-ID: <189236.patch.b82ccafb5416@nixpkgs.nixlore.dev>
-In-Reply-To: <189236@nixpkgs.nixlore.dev>
-References: <189236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.24.0 -> 0.25.0
+Date: Thu, 01 Sep 2022 09:46:28 +0000
+Message-ID: <189100.c1234033561@nixpkgs.nixlore.dev>
+In-Reply-To: <189100@nixpkgs.nixlore.dev>
+References: <189100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189236/commits/b82ccafb54163ab9024e893e578d840577785fea
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189100#issuecomment-1234033561
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04ca7026250b634729bec87a2fb80af68063b40a)
-/cc original PR #189196
----
- pkgs/development/libraries/poppler/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> Please fix commit message.
+> 
+> Should have been: `python3Packages.ducc0: 0.24.0 -> 0.25.0`
+> 
+> https://nixos.org/manual/nixpkgs/unstable/#chap-submitting-changes
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 17a1717812fe..48d4b1c488c9 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -44,6 +44,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-oPmqo5GLrXgQOfwwemNWUqFNGzkc1Vm2bt7Evtujxdc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-38784.patch";
-+      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/27354e9d9696ee2bc063910a6c9a6b27c5184a52.patch";
-+      sha256 = "sha256-M12zaHxcgQB/37tHffllqzd+Juq9BH5gpKVGaRY00vI=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
+Thanks for the heads up!
