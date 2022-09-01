@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.32.68 -> 14.32.73
-Date: Thu, 01 Sep 2022 19:34:54 +0000
-Message-ID: <189339.patch.add9d281cef6@nixpkgs.nixlore.dev>
-In-Reply-To: <189339@nixpkgs.nixlore.dev>
-References: <189339@nixpkgs.nixlore.dev>
+Subject: Support multiple Mesa versions?
+Date: Thu, 01 Sep 2022 19:34:55 +0000
+Message-ID: <189340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189339/commits/add9d281cef6ec0960347cbae6203186fdcd08e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189340
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index 4e1497acc055..67a6f150efad 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -25,14 +25,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.32.68";
-+  version = "14.32.73";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-CCVy+24O5rlAxnd01TeYqcOhDoSrxebfR1Ez7VDDrW4=";
-+    sha256 = "sha256-95bZ6SYPKH+CGHETfdt/0YcUiZaP1gBiNf70GfUd4+M=";
-   };
- 
-   patchPhase = ''
+You often need bleeding edge Mesa for gaming purposes and lesser platforms sometimes don't work with the newest Mesa versions.
+
+What do you think of setting up a little infrastructure to support multiple versions of mesa that users can take bleeding-edge drivers from or can be used as the default on lesser platforms such as Darwin?
+
+This could also have the advantage of shortening the feedback cycles for updates to mesa because, technically, the only patch that needs to go to through staging is the patch that sets the default mesa versions packages are compiled against.  
+That way we could also have the newer mesa versions tested on master in nixosTests way before it's released to the masses via staging-next and, even more importantly, by users in actual real-world scenarios.
+
+Precedent for this exists in the zfs and nvidia kernel modules.
+
+cc @primeos @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/189340
