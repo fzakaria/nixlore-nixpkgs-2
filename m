@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
-Date: Thu, 01 Sep 2022 11:39:56 +0000
-Message-ID: <189186.r1093221150@nixpkgs.nixlore.dev>
-In-Reply-To: <189186@nixpkgs.nixlore.dev>
-References: <189186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mov-cli: init at unstable-2022-06-30
+Date: Thu, 01 Sep 2022 11:40:11 +0000
+Message-ID: <189195.c1234160775@nixpkgs.nixlore.dev>
+In-Reply-To: <189195@nixpkgs.nixlore.dev>
+References: <189195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#pullrequestreview-1093221150
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189195#issuecomment-1234160775
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please don't add me as a maintainer :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1158
