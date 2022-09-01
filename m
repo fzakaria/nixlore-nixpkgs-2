@@ -1,15 +1,18 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] trezor-suite: 22.3.2 -> 22.8.2
-Date: Thu, 01 Sep 2022 21:02:07 +0000
-Message-ID: <189348.merged.1662066127@nixpkgs.nixlore.dev>
-In-Reply-To: <189348@nixpkgs.nixlore.dev>
-References: <189348@nixpkgs.nixlore.dev>
+Subject: Re: Document `security.acme.certs.<name>.directory` configuration value
+Date: Thu, 01 Sep 2022 21:04:17 +0000
+Message-ID: <189349.c1234780631@nixpkgs.nixlore.dev>
+In-Reply-To: <189349@nixpkgs.nixlore.dev>
+References: <189349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189348
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189349#issuecomment-1234780631
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c0a4213bfeba2ae0ba6b250838b9c4937c0a0339.
+> This key is still very much in use, however it is intended to be read-only and is used by other services to get the installation location for the relevant certificates.
+
+That makes sense, thanks for explaining.
+But I agree, an explanation of this would be helpful, as it could avoid some confusion.
