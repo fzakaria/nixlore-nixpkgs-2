@@ -1,25 +1,19 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfp: 0.5.5 -> 1.0.0
-Date: Wed, 31 Aug 2022 23:28:20 +0000
-Message-ID: <188847.rc960101185@nixpkgs.nixlore.dev>
-In-Reply-To: <188847.rc957748988@nixpkgs.nixlore.dev>
-References: <188847@nixpkgs.nixlore.dev> <188847.rc957748988@nixpkgs.nixlore.dev>
+Subject: Re: Nix installer updates shell profiles for the wrong user
+Date: Thu, 01 Sep 2022 00:15:13 +0000
+Message-ID: <189043.c1233579393@nixpkgs.nixlore.dev>
+In-Reply-To: <189043@nixpkgs.nixlore.dev>
+References: <189043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188847#discussion_r960101185
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189043#issuecomment-1233579393
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
-> @@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://computing.llnl.gov/projects/zfp";
->      description = "Library for random-access compression of floating-point arrays";
->      license = licenses.bsd3;
-> -    maintainers = [ maintainers.spease ];
-> +    maintainers = with maintainers; [ spease atila ];
->      # 64-bit only
->      platforms = platforms.aarch64 ++ platforms.x86_64;
+Awesome, thanks @virusdave! It's exciting to see all the progress that's been happening on the installer recently
 
-Thanks for the review! Fixed! But darwin_x86 is still failling.
+> The message should innocuous in this case, as $HOME (and values derived from it, like profile locations) aren't relevant to this operation. The simplest thing to do here is to add the HOME guard to the script for this operation in the same way it's done elsewhere. I'll submit a PR for this.
+
+I'm not seeing anything Nix-related in either my `~/.bashrc` or `~/.profile`... Is there any way this could still be messing something up there or is that likely to be a separate issue?
