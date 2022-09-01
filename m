@@ -1,42 +1,89 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotop: fix darwin build
-Date: Thu, 01 Sep 2022 10:52:34 +0000
-Message-ID: <189247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotop: fix darwin build
+Date: Thu, 01 Sep 2022 10:52:35 +0000
+Message-ID: <189247.patch.9be329377c54@nixpkgs.nixlore.dev>
+In-Reply-To: <189247@nixpkgs.nixlore.dev>
+References: <189247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189247/commits/9be329377c54a3c00473cddd78b44bd954c7946a
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix the build on darwin and reenable tests.
-Required pulling a patch from project's PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189247
-base-commit: 76b7c2c466c898264073522465ac54f5e6fe4cfc
+ pkgs/tools/system/gotop/default.nix | 24 +++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix     |  4 +++-
+ 2 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+index d881f10b9c37..98d4698464e3 100644
+--- a/pkgs/tools/system/gotop/default.nix
++++ b/pkgs/tools/system/gotop/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, fetchpatch
++, installShellFiles
++, IOKit
++}:
+ 
+ buildGoModule rec {
+   pname = "gotop";
+@@ -11,19 +18,27 @@ buildGoModule rec {
+     hash = "sha256-jAUlaj9Nv/ipzxAkG2myd9DIboHj7IarNMVk/FQ274g=";
+   };
+ 
++  patches = [
++    # To remove after https://github.com/xxxserxxx/gotop/pull/234 is merged
++    (fetchpatch {
++      url = "https://github.com/xxxserxxx/gotop/commit/3e3243fa1f046c126bf9cb34d55a12963b3ac116.patch";
++      sha256 = "sha256-4q4dBTPpVfgXvApzUXdEEzIe31PoLHUK4mBWth6qCIg=";
++    })
++  ];
++
+   proxyVendor = true;
+-  vendorSha256 = "sha256-y4hVouvqMYUrdF7fowsvJLp0FCGCZDeVGUQXG8z8Lyg=";
++  vendorSha256 = "sha256-Sq9ol9bZb0BfR/C8phcMSEjG9qgWyTmwpo/TS30j3Vk=";
+ 
+   ldflags = [ "-s" "-w" "-X main.Version=v${version}" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
++
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  doCheck = !stdenv.isDarwin;
+-
+   postInstall = ''
+     $out/bin/gotop --create-manpage > gotop.1
+     installManPage gotop.1
+@@ -35,6 +50,5 @@ buildGoModule rec {
+     changelog = "https://github.com/xxxserxxx/gotop/raw/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ maintainers.magnetophon ];
+-    broken = stdenv.isDarwin; # needs to update gopsutil to at least v3.21.3 to include https://github.com/shirou/gopsutil/pull/1042
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 167e178e3f3f..82a78a3d2c26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24493,7 +24493,9 @@ with pkgs;
+ 
+   gotools = callPackage ../development/tools/gotools { };
+ 
+-  gotop = callPackage ../tools/system/gotop { };
++  gotop = callPackage ../tools/system/gotop {
++    inherit (darwin.apple_sdk.frameworks) IOKit;
++  };
+ 
+   go-migrate = callPackage ../development/tools/go-migrate { };
+ 
