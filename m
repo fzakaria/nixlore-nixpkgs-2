@@ -1,15 +1,26 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfinfo: 1.1.0 -> 1.2.1
-Date: Mon, 29 Aug 2022 13:26:03 +0000
-Message-ID: <183222.merged.1661779563@nixpkgs.nixlore.dev>
-In-Reply-To: <183222@nixpkgs.nixlore.dev>
-References: <183222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make swraid optional
+Date: Thu, 01 Sep 2022 08:30:09 +0000
+Message-ID: <183314.rc960368533@nixpkgs.nixlore.dev>
+In-Reply-To: <183314.patch.c0f963a33805@nixpkgs.nixlore.dev>
+References: <183314@nixpkgs.nixlore.dev> <183314.patch.c0f963a33805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183222
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183314#discussion_r960368533
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27c6acfd482a0da909383ea3ceea0f472064fde4.
+> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+> @@ -105,6 +105,11 @@ with lib;
+>          systemdStage1Network
+>        ];
+>  
+> +    boot.initrd.services = {
+> +      lvm.enable = true;
+> +      swraid.enable = true;
+> +    };
+> +
+
+Why is this necessary?
