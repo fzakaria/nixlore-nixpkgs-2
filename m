@@ -1,53 +1,57 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.ansible-later: 2.0.16 -> 2.0.19
-Date: Fri, 02 Sep 2022 15:13:16 +0000
-Message-ID: <189477.patch.bb6afeb16697@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.nested-lookup: 0.2.23 -> 0.2.25
+Date: Fri, 02 Sep 2022 15:13:17 +0000
+Message-ID: <189477.patch.ed585abd09f2@nixpkgs.nixlore.dev>
 In-Reply-To: <189477@nixpkgs.nixlore.dev>
 References: <189477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189477/commits/bb6afeb16697162db8db8a129cad4da1af37793d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189477/commits/ed585abd09f28619b1c492cb6d1402c469a6afea
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansible-later/default.nix          | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../python-modules/nested-lookup/default.nix      | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index 9e0af254b3f9..f1cec6e65613 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/nested-lookup/default.nix b/pkgs/development/python-modules/nested-lookup/default.nix
+index 7e56158ff145..660f26b4cdaf 100644
+--- a/pkgs/development/python-modules/nested-lookup/default.nix
++++ b/pkgs/development/python-modules/nested-lookup/default.nix
+@@ -1,5 +1,5 @@
+ { buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , lib
+ , pytestCheckHook
+ , six
+@@ -7,14 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "2.0.16";
-+  version = "2.0.19";
-   format = "pyproject";
+   pname = "nested-lookup";
+-  version = "0.2.23";
++  version = "0.2.25";
  
-   disabled = pythonOlder "3.8";
-@@ -32,19 +32,14 @@ buildPythonPackage rec {
-     owner = "thegeeklab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AlLy8rqqNrJtoI01OHq8W1Oi8iN8RiBdtq2sZ7zlTyM=";
-+    hash = "sha256-kyoNuykPWdH8uHxjl0nWVwyFYLeWjbtOTkEZ1fG7x5E=";
+-  src = fetchFromGitHub {
+-    owner = "russellballestrini";
+-    repo = "nested-lookup";
+-    # https://github.com/russellballestrini/nested-lookup/issues/47
+-    rev = "c1b0421479efa378545bc71efa3b72882e8fec17";
+-    sha256 = "sha256-jgfYLSsFLQSsOH4NzbDPKFIG+tWWZ1zTWcZEaX2lthg=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-b6gydIyQOB8ikdhQgJ4ySSUZ7l8lPWpay8Kdk37KAug=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace 'version = "0.0.0"' 'version = "${version}"' \
-       --replace " --cov=ansiblelater --cov-report=xml:coverage.xml --cov-report=term --cov-append --no-cov-on-fail" "" \
--      --replace 'PyYAML = "6.0"' 'PyYAML = "*"' \
--      --replace 'unidiff = "0.7.3"' 'unidiff = "*"' \
--      --replace 'jsonschema = "' 'jsonschema = "^' \
--      --replace 'python-json-logger = "' 'python-json-logger = "^' \
--      --replace 'toolz = "0.11.2' 'toolz = "*' \
--      --replace 'yamllint = "' 'yamllint = "^'
-+      --replace 'jsonschema = "4.14.0"' 'jsonschema = "*"'
-   '';
+   propagatedBuildInputs = [
+@@ -29,7 +26,7 @@ buildPythonPackage rec {
  
-   nativeBuildInputs = [
+   meta = with lib; {
+     description = "Python functions for working with deeply nested documents (lists and dicts)";
+-    homepage = "https://github.com/russellballestrini/nested-lookup";
++    homepage = "https://git.unturf.com/python/nested-lookup";
+     license = licenses.publicDomain;
+     maintainers = with maintainers; [ tboerger ];
+   };
