@@ -1,69 +1,38 @@
-From: "Chris Pattison" <chpattison@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.galois: 0.0.32 -> 0.1.1
-Date: Fri, 02 Sep 2022 19:15:59 +0000
-Message-ID: <189497.patch.eb5b565bae5e@nixpkgs.nixlore.dev>
-In-Reply-To: <189497@nixpkgs.nixlore.dev>
-References: <189497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 0.6.0 -> 0.7.0
+Date: Fri, 02 Sep 2022 19:22:35 +0000
+Message-ID: <189356.c1235829249@nixpkgs.nixlore.dev>
+In-Reply-To: <189356@nixpkgs.nixlore.dev>
+References: <189356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497/commits/eb5b565bae5e288c819513ce8b295944ceafb413
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189356#issuecomment-1235829249
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/galois/default.nix          | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Needed update `ngtcp2` and `curl`:
+```diff
+diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+index 90372cc97a2..b18d9a645ea 100644
+--- a/pkgs/development/libraries/ngtcp2/default.nix
++++ b/pkgs/development/libraries/ngtcp2/default.nix
+@@ -7,13 +7,13 @@
 
-diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-index b4d66188e312..3c0ba94d3ab4 100644
---- a/pkgs/development/python-modules/galois/default.nix
-+++ b/pkgs/development/python-modules/galois/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
-+, setuptools-scm
- , pythonOlder
- , fetchFromGitHub
- , pytestCheckHook
-@@ -11,8 +12,8 @@
- 
- buildPythonPackage rec {
-   pname = "galois";
--  version = "0.0.32";
--  format = "setuptools";
-+  version = "0.1.1";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -20,9 +21,15 @@ buildPythonPackage rec {
-     owner = "mhostetter";
-     repo = "galois";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-+cxRLrfqk3N9pWKCVsTxruZwMYZ5dQyKJRnrb8y+ECM=";
-+    sha256 = "sha256-ekbebwsdGkINdOFI+LLdwTRBN6d8mlNmftkj5SNRKNI=";
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+-  version = "0.7.0";
++  version = "0.8.1";
+
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-REAN5TW0miWXI3HFxtW3znTKTrhsBbNqu1VfjC2w0no=";
++    sha256 = "sha256-Sn03nY80UmL5oeoK6ScPye1oSUmEKxgoz2VLHcvor3U=";
    };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     numpy
-     numba
-@@ -35,8 +42,9 @@ buildPythonPackage rec {
-   ];
- 
-   postPatch = ''
--     substituteInPlace setup.cfg \
--       --replace "numpy >= 1.18.4, < 1.23" "numpy >= 1.18.4"
-+     substituteInPlace pyproject.toml \
-+       --replace "numpy >= 1.18.4, < 1.24" "numpy >= 1.18.4" \
-+       --replace "numba >= 0.53, < 0.57" "numba >= 0.53" \
-     '';
- 
-   pythonImportsCheck = [ "galois" ];
+
+   outputs = [ "out" "dev" "doc" ];
+
+```
