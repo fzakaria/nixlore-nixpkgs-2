@@ -1,42 +1,30 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libical: mark working on darwin
-Date: Fri, 02 Sep 2022 12:19:21 +0000
-Message-ID: <189449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libical: mark working on darwin
+Date: Fri, 02 Sep 2022 12:19:22 +0000
+Message-ID: <189449.patch.7b2a6e8631b3@nixpkgs.nixlore.dev>
+In-Reply-To: <189449@nixpkgs.nixlore.dev>
+References: <189449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189449/commits/7b2a6e8631b3bfc85446427e50f28cc8a5e19c20
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package works locally and works for a few selected revisions which failed on hydra.
-Running a test to see what ofborg says.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189449
-base-commit: 3640c6f2f3b1a5d23348a5adb25de7fb9a1d0aaa
+ pkgs/development/libraries/libical/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
+index 3fef461874c9..27f6129ce92e 100644
+--- a/pkgs/development/libraries/libical/default.nix
++++ b/pkgs/development/libraries/libical/default.nix
+@@ -98,7 +98,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     homepage = "https://github.com/libical/libical";
+     description = "An Open Source implementation of the iCalendar protocols";
+     license = licenses.mpl20;
