@@ -1,27 +1,23 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTux: explicitly link X libraries
-Date: Fri, 02 Sep 2022 15:35:22 +0000
-Message-ID: <188056.rc961804807@nixpkgs.nixlore.dev>
-In-Reply-To: <188056.rc960453441@nixpkgs.nixlore.dev>
-References: <188056@nixpkgs.nixlore.dev> <188056.rc960453441@nixpkgs.nixlore.dev>
+Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
+Date: Fri, 02 Sep 2022 15:58:12 +0000
+Message-ID: <188296.c1235665755@nixpkgs.nixlore.dev>
+In-Reply-To: <188296@nixpkgs.nixlore.dev>
+References: <188296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188056#discussion_r961804807
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1235665755
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
-> @@ -1,7 +1,10 @@
-> [...]
-> -}:
-> +{ lib, stdenv, fetchurl, cmake, pkg-config
-> +, boost, curl
-> +, SDL2, SDL2_image
-> +, libSM, libXext
-> +, libpng, freetype
-> +, libGLU, libGL, glew, glm
-> +, openal, libogg, libvorbis }:
+I think you should also probably add something like:
 
-Fair enough.
+```
+nativeBuildInputs = drv.nativeBuildInputs or [] ++ [ pkgs.makeWrapper ];
+```
+
+to the expression for elm.
+
+__Warning__ I don't think this will work with cabal2nix expression - we need to figure this out
