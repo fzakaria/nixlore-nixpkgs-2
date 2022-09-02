@@ -1,42 +1,113 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "Stephane Schitter" <stephane@frozenkiwi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] procmail: 3.22 -> 3.24
-Date: Fri, 02 Sep 2022 23:00:12 +0000
-Message-ID: <189522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] procmail: 3.22 -> 3.24
+Date: Fri, 02 Sep 2022 23:00:13 +0000
+Message-ID: <189522.patch.cbf720c53c16@nixpkgs.nixlore.dev>
+In-Reply-To: <189522@nixpkgs.nixlore.dev>
+References: <189522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189522/commits/cbf720c53c16778d4716fb5616b73dc73b6d2ff6
 X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Upgrade package to latest version available from github: https://github.com/BuGlessRB/procmail/releases/tag/v3.24
-- Added the ability to set a sendmail package to allow procmail forwards (using the ! action), this requires the chosen sendmail to be properly configured (in the case of msmtp it needs an msmtp config present)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/BuGlessRB/procmail/releases/tag/v3.24
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189522
-base-commit: 4dd4f963862e02285989dc305333cd8ffd4d8e3a
+ .../misc/procmail/CVE-2014-3618.patch         | 18 -------------
+ .../procmail/autoconf-bin-lookup-path.patch   | 13 ++++++++++
+ pkgs/applications/misc/procmail/default.nix   | 26 +++++++++----------
+ 3 files changed, 25 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/misc/procmail/CVE-2014-3618.patch
+ create mode 100644 pkgs/applications/misc/procmail/autoconf-bin-lookup-path.patch
+
+diff --git a/pkgs/applications/misc/procmail/CVE-2014-3618.patch b/pkgs/applications/misc/procmail/CVE-2014-3618.patch
+deleted file mode 100644
+index e3aa5600e40e..000000000000
+--- a/pkgs/applications/misc/procmail/CVE-2014-3618.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-From http://seclists.org/oss-sec/2014/q3/495 (with whitespace corrected).
+-
+---- a/src/formisc.c 2013-08-04 00:13:33.000000000 -0700
+-+++ b/src/formisc.c 2014-09-03 11:42:25.986002396 -0700
+-@@ -84,12 +84,11 @@
+- 	case '"':*target++=delim='"';start++;
+-       }
+-      ;{ int i;
+--	do
+-+	while(*start)
+- 	   if((i= *target++= *start++)==delim)	 /* corresponding delimiter? */
+- 	      break;
+- 	   else if(i=='\\'&&*start)		    /* skip quoted character */
+- 	      *target++= *start++;
+--	while(*start);						/* anything? */
+-       }
+-      hitspc=2;
+-    }
+diff --git a/pkgs/applications/misc/procmail/autoconf-bin-lookup-path.patch b/pkgs/applications/misc/procmail/autoconf-bin-lookup-path.patch
+new file mode 100644
+index 000000000000..8dbb5815bbe4
+--- /dev/null
++++ b/pkgs/applications/misc/procmail/autoconf-bin-lookup-path.patch
+@@ -0,0 +1,13 @@
++--- a/src/autoconf	1970-01-01 01:00:01.000000000 +0100
+++++ b/src/autoconf	2022-09-02 22:32:07.501456346 +0200
++@@ -1430,8 +1430,8 @@
++ echo '#endif' >>$ACONF
++
++ cat >lookfor <<HERE
++-for a in /usr/sbin /usr/lib /lib /usr/etc /etc /usr/bin /bin /usr/local/bin \
++- /usr/lbin /usr/local/lib /usr/local /usr/.lib /local/bin /sbin
+++IFS=:
+++for a in \$PATH
++ do
++  if test -f "\$a/\$1"
++  then
+diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
+index dafc73925b54..6223209ff841 100644
+--- a/pkgs/applications/misc/procmail/default.nix
++++ b/pkgs/applications/misc/procmail/default.nix
+@@ -1,22 +1,20 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, fetchFromGitHub, msmtp }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "procmail";
+-  version = "3.22";
++  version = "3.24";
+ 
+-  src = fetchurl {
+-    url = "ftp://ftp.fu-berlin.de/pub/unix/mail/procmail/procmail-${version}.tar.gz";
+-    sha256 = "05z1c803n5cppkcq99vkyd5myff904lf9sdgynfqngfk9nrpaz08";
++  src = fetchFromGitHub {
++    owner = "BuGlessRB";
++    repo = "procmail";
++    rev = "v${version}";
++    sha256 = "sha256-z0g+IeSldUSwv/W4pAQhtWiughujxsEPgDcsW9Fx3jY=";
+   };
+ 
+-  patches = [
+-    ./CVE-2014-3618.patch
+-    (fetchurl {
+-      url = "https://sources.debian.org/data/main/p/procmail/3.22-26/debian/patches/30";
+-      sha256 = "11zmz1bj0v9pay3ldmyyg7473b80h89gycrhndsgg9q50yhcqaaq";
+-      name = "CVE-2017-16844";
+-    })
+-  ];
++  patches = [ ./autoconf-bin-lookup-path.patch ];
++
++  # procmail forwarding action relies on a package providing sendmail
++  buildInputs = [ msmtp ];
+ 
+   # getline is defined differently in glibc now. So rename it.
+   # Without the .PHONY target "make install" won't install anything on Darwin.
+@@ -33,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Mail processing and filtering utility";
+-    homepage = "http://www.procmail.org/";
++    homepage = "https://github.com/BuGlessRB/procmail";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ gebner ];
