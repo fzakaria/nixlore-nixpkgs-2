@@ -1,29 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auth0-cli: init at 0.11.10
-Date: Fri, 02 Sep 2022 15:19:34 +0000
-Message-ID: <189335.rc961791699@nixpkgs.nixlore.dev>
-In-Reply-To: <189335.patch.ba5e017463b2@nixpkgs.nixlore.dev>
-References: <189335@nixpkgs.nixlore.dev> <189335.patch.ba5e017463b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Fri, 02 Sep 2022 15:21:46 +0000
+Message-ID: <189318.rc961793524@nixpkgs.nixlore.dev>
+In-Reply-To: <189318.patch.7542c8053577@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev> <189318.patch.7542c8053577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189335#discussion_r961791699
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961793524
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/auth0-cli/default.nix b/pkgs/tools/admin/auth0-cli/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -275,16 +275,16 @@ rec {
 > [...]
-> +    hash = "sha256-1/T2hpSNamorWFuaSBoLsGpe9I06HGew9S3yJsDLmLQ=";
-> +  };
-> +
-> +  vendorHash = "sha256-d9ZwK/LAZGgeagGsg3bGYnVykfQcCLUex0pe/PUCtkA=";
-> +
-> +  meta = with lib; {
-> +    description = "Supercharge your developer workflow";
-> +    homepage = "https://github.com/auth0/auth0-cli/tree/v0.11.10";
+>    */
+>    literalDocBook = text:
+>      if ! isString text then throw "literalDocBook expects a string."
+> -    else { _type = "literalDocBook"; inherit text; };
+> +    else
+> +      lib.warn
+> +        "literalDocBook is deprecated, use literalMD instead"
+> +        { _type = "literalDocBook"; inherit text; };
+
+This will annoy third party module maintainers.
+They'll receive issues and PRs about the warnings, while they need to keep using docbook until 22.05 is EOL.
+You could prepare the deprecation though, with
 
 ```suggestion
-    homepage = "https://auth0.github.io/auth0-cli";
+    else
+      lib.warnIf (lib.isInOldestRelease 2211)
+        "literalDocBook is deprecated, use literalMD instead"
+        { _type = "literalDocBook"; inherit text; };
 ```
