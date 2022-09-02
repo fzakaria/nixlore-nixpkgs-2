@@ -1,41 +1,51 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-git: add tests and make flags
-Date: Fri, 02 Sep 2022 09:38:49 +0000
-Message-ID: <189422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-git: add tests and make flags
+Date: Fri, 02 Sep 2022 09:38:50 +0000
+Message-ID: <189422.patch.5089b022b38e@nixpkgs.nixlore.dev>
+In-Reply-To: <189422@nixpkgs.nixlore.dev>
+References: <189422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189422/commits/5089b022b38e9b17f657b39a8114744881c6f87f
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Similar to #189421, just cleaned up the package a little and also enabled tests while at it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189422
-base-commit: 4d38122a19cc3c415baf04b99906c8caa828a5fc
+ pkgs/development/guile-modules/guile-git/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/guile-modules/guile-git/default.nix b/pkgs/development/guile-modules/guile-git/default.nix
+index 0b3dfefcbe8c..5487116b53af 100644
+--- a/pkgs/development/guile-modules/guile-git/default.nix
++++ b/pkgs/development/guile-modules/guile-git/default.nix
+@@ -20,11 +20,6 @@ stdenv.mkDerivation rec {
+     sha256 = "x6apF9fmwzrkyzAexKjClOTFrbE31+fVhSLyFZkKRYU=";
+   };
+ 
+-  postConfigure = ''
+-    sed -i '/moddir\s*=/s%=.*%=''${out}/share/guile/site%' Makefile;
+-    sed -i '/godir\s*=/s%=.*%=''${out}/share/guile/ccache%' Makefile;
+-  '';
+-
+   nativeBuildInputs = [
+     autoreconfHook pkg-config texinfo
+   ];
+@@ -34,9 +29,16 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [
+     libgit2 scheme-bytestructures
+   ];
++  doCheck = true;
++  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+ 
+   enableParallelBuilding = true;
+ 
++  # Skipping proxy tests since it requires network access.
++  postConfigure = ''
++    sed -i -e '94i (test-skip 1)' ./tests/proxy.scm
++  '';
++
+   meta = with lib; {
+     description = "Bindings to Libgit2 for GNU Guile";
+     homepage = "https://gitlab.com/guile-git/guile-git";
