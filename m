@@ -1,39 +1,62 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 104.0.5112.102 -> 105.0.5195.54
-Date: Fri, 02 Sep 2022 22:11:39 +0000
-Message-ID: <189517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 104.0.5112.102 -> 105.0.5195.54
+Date: Fri, 02 Sep 2022 22:11:40 +0000
+Message-ID: <189517.patch.f9e02fa9452b@nixpkgs.nixlore.dev>
+In-Reply-To: <189517@nixpkgs.nixlore.dev>
+References: <189517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189517/commits/f9e02fa9452babef3c16cbff57a4e6ced2152206
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189517
-base-commit: b0e9b6d3014be35d010e42659d7cad95a8f77dd1
+ .../networking/browsers/chromium/common.nix        |  1 -
+ .../browsers/chromium/upstream-info.json           | 14 +++++++-------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 5a3c92717896..b22a334b64f3 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -160,7 +160,6 @@ let
+       ./patches/no-build-timestamps.patch
+       # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags:
+       ./patches/widevine-79.patch
+-    ] ++ optionals (chromiumVersionAtLeast "105") [
+       # Required to fix the build with a more recent wayland-protocols version
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
+       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 3f9940950e12..be74364cc66d 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "104.0.5112.102",
+-    "sha256": "0sjpmfln6c96c2i83q8c2v1jfii8527951nbnyqi0g4wam5jqrfj",
++    "version": "105.0.5195.54",
++    "sha256": "0hj40scp54hp5xw036vb9v0h951hik4dq8skr52hffw24jqa9d5k",
+     "sha256bin64": null,
+     "deps": {
+       "gn": {
+-        "version": "2022-06-08",
++        "version": "2022-07-11",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "2ecd43a10266bd091c98e6dcde507c64f6a0dad3",
+-        "sha256": "1q06vsz9b4bb764wy1wy8n177z2pgpm97kq3rl1hmq185mz5fhra"
++        "rev": "9ef321772ecc161937db69acb346397e0ccc484d",
++        "sha256": "0j85kgf8c1psys6kfsq5mph8n80hcbzhr7d2blqiiysmjj0wc6ng"
+       },
+       "ungoogled-patches": {
+-        "rev": "104.0.5112.102-1",
+-        "sha256": "06l6af4a6ywjn6x02dgb5ywk057p30rylrvr483iwvrj4jlhqvii"
++        "rev": "105.0.5195.54-1",
++        "sha256": "021y7cm1fdwkakhqrvz3jw5hx30740qn827wcvih0jdc3msfgd97"
+       }
+     }
+   }
