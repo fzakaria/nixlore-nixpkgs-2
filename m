@@ -1,19 +1,26 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Support adding a list of credentials to fido2luks
-Date: Fri, 02 Sep 2022 04:40:18 +0000
-Message-ID: <188009.r1094301807@nixpkgs.nixlore.dev>
-In-Reply-To: <188009@nixpkgs.nixlore.dev>
-References: <188009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [22.05] Miscellaneous security patches/backports
+Date: Fri, 02 Sep 2022 06:15:23 +0000
+Message-ID: <187893.c1235109325@nixpkgs.nixlore.dev>
+In-Reply-To: <187893@nixpkgs.nixlore.dev>
+References: <187893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009#pullrequestreview-1094301807
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187893#issuecomment-1235109325
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`sqlite`: we have this top-level attribute, both in nixpkgs master and 22.05:
+```nix
+{
+  sqlite-replication = sqlite.overrideAttrs (oldAttrs: rec {
+    name = "sqlite-${version}";
+    version = "3.27.2+replication3";
+    src = fetchFromGitHub {
+      owner = "CanonicalLtd";
+  # [...]
+```
 
-LGTM
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+which is now [broken](https://hydra.nixos.org/log/c4vn91kdrllhlzshbvdv7rx3xpsxy2yj-sqlite-3.27.2+replication3.drv) because the patch won't apply (on 22.05).  But as it's much older version, I suspect it's accumulated vulnerabilities, too (same version on both nixpkgs branches).
