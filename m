@@ -1,38 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 0.6.0 -> 0.7.0
-Date: Fri, 02 Sep 2022 19:22:35 +0000
-Message-ID: <189356.c1235829249@nixpkgs.nixlore.dev>
-In-Reply-To: <189356@nixpkgs.nixlore.dev>
-References: <189356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lots of cross fixes
+Date: Fri, 02 Sep 2022 19:28:18 +0000
+Message-ID: <189397.rc961953391@nixpkgs.nixlore.dev>
+In-Reply-To: <189397.rc961858618@nixpkgs.nixlore.dev>
+References: <189397@nixpkgs.nixlore.dev> <189397.rc961858618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189356#issuecomment-1235829249
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961953391
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed update `ngtcp2` and `curl`:
-```diff
-diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
-index 90372cc97a2..b18d9a645ea 100644
---- a/pkgs/development/libraries/ngtcp2/default.nix
-+++ b/pkgs/development/libraries/ngtcp2/default.nix
-@@ -7,13 +7,13 @@
+> diff --git a/pkgs/desktops/gnome/apps/gnome-characters/default.nix b/pkgs/desktops/gnome/apps/gnome-characters/default.nix
+> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+>      python3
+>      desktop-file-utils
+>      wrapGAppsHook4
+> +    gjs
 
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "0.7.0";
-+  version = "0.8.1";
+https://gitlab.gnome.org/GNOME/gnome-characters/-/merge_requests/82
 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-REAN5TW0miWXI3HFxtW3znTKTrhsBbNqu1VfjC2w0no=";
-+    sha256 = "sha256-Sn03nY80UmL5oeoK6ScPye1oSUmEKxgoz2VLHcvor3U=";
-   };
 
-   outputs = [ "out" "dev" "doc" ];
-
-```
+and applied
