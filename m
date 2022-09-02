@@ -1,50 +1,38 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] libgnomekbd: fix cross and build introspection data
-Date: Fri, 02 Sep 2022 02:36:35 +0000
-Message-ID: <189397.patch.a52d95ac10bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] uhttpmock: fix cross
+Date: Fri, 02 Sep 2022 02:36:36 +0000
+Message-ID: <189397.patch.b59f013860ed@nixpkgs.nixlore.dev>
 In-Reply-To: <189397@nixpkgs.nixlore.dev>
 References: <189397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/a52d95ac10bda7b81383bac1c1f69d8ab1d6f842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/b59f013860edef42fbabcb010932d4e2bb63d5f2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they weren't being built before at all
+no idea why this still happens here when this issue was fixed in
+gobject-introspection hook and the fix works for other packages
 ---
- pkgs/development/libraries/libgnomekbd/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/uhttpmock/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgnomekbd/default.nix b/pkgs/development/libraries/libgnomekbd/default.nix
-index 957c21342524..5efd751bbb1e 100644
---- a/pkgs/development/libraries/libgnomekbd/default.nix
-+++ b/pkgs/development/libraries/libgnomekbd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, file, intltool, glib, gtk3, libxklavier, wrapGAppsHook, gnome }:
-+{ lib, stdenv, fetchurl, pkg-config, file, intltool, glib, gtk3, libxklavier, wrapGAppsHook, gnome, gobject-introspection }:
+diff --git a/pkgs/development/libraries/uhttpmock/default.nix b/pkgs/development/libraries/uhttpmock/default.nix
+index 7a27cd1fd678..a5bd2fd36162 100644
+--- a/pkgs/development/libraries/uhttpmock/default.nix
++++ b/pkgs/development/libraries/uhttpmock/default.nix
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libgnomekbd";
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-     intltool
-     pkg-config
-     wrapGAppsHook
-+    glib
-+    gobject-introspection
-   ];
+   preConfigure = "NOCONFIGURE=1 ./autogen.sh";
  
-   # Requires in libgnomekbd.pc
-@@ -25,6 +27,11 @@ stdenv.mkDerivation rec {
-     glib
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace libgnomekbd/Makefile.in \
-+      --replace "shell pkg-config" 'shell $(PKG_CONFIG)'
++  # while cross
++  # /build/source/tmp-introspect3xf43lf3/.libs/Uhm-0.0: error while loading shared libraries: libuhttpmock-0.0.so.0: cannot open shared object file: No such file or directory
++  preBuild = ''
++    mkdir -p ${placeholder "out"}/lib
++    ln -s $PWD/libuhttpmock/.libs/libuhttpmock-0.0.so.0 ${placeholder "out"}/lib/libuhttpmock-0.0.so.0
 +  '';
 +
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+   meta = with lib; {
+     description = "Project for mocking web service APIs which use HTTP or HTTPS";
+     homepage = "https://gitlab.com/groups/uhttpmock/";
