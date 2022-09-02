@@ -1,57 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nss: migrate manual patching into postPatch
-Date: Fri, 02 Sep 2022 22:31:11 +0000
-Message-ID: <189519.patch.40007f53ebcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nss_latest: 3.81 -> 3.82
+Date: Fri, 02 Sep 2022 22:31:12 +0000
+Message-ID: <189519.patch.e9ee8fe5c7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/40007f53ebcca690bf6dc040f72f70b8dff15a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/e9ee8fe5c7e2b5a657a450daf3bacbcbdf5d0b52
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0badc2389af6f730d2acab4cb66554ddab39b57a)
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_82.rst
+(cherry picked from commit 1393dba6109b8ad62a4fc2cbe144f7daff9d642b)
 ---
- pkgs/development/libraries/nss/generic.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 28edb44f1cd6..bcc290dd2076 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -38,16 +38,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 4a793bd7cecc..f313cc328822 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
-   propagatedBuildInputs = [ nspr ];
- 
--  prePatch = ''
--    patchShebangs nss
--
--    for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
--      substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
--    done
--
--    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
--  '';
--
-   patches = [
-     # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
-     (if (lib.versionOlder version "3.77") then
-@@ -60,7 +50,15 @@ stdenv.mkDerivation rec {
- 
-   patchFlags = [ "-p0" ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  postPatch = ''
-+    patchShebangs nss
-+
-+    for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
-+      substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
-+    done
-+
-+    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
-     substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
-   '';
+ import ./generic.nix {
+-  version = "3.81";
+-  hash = "sha256-qL9fO7YXBo1X57FfPZ1SjxCa8NV98uqrBRm2Qj7czKY=";
++  version = "3.82";
++  hash = "sha256-Mr9nO3LC+ZU+07THAzq/WmytMChUokrliMV1plZ8FXM=";
+ }
