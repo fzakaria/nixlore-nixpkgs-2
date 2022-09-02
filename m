@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-cli: 1.21.0 -> 1.21.1
-Date: Fri, 02 Sep 2022 11:40:45 +0000
-Message-ID: <189245.merged.1662118845@nixpkgs.nixlore.dev>
-In-Reply-To: <189245@nixpkgs.nixlore.dev>
-References: <189245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Fri, 02 Sep 2022 11:42:30 +0000
+Message-ID: <189305.rc961587352@nixpkgs.nixlore.dev>
+In-Reply-To: <189305.rc960998487@nixpkgs.nixlore.dev>
+References: <189305@nixpkgs.nixlore.dev> <189305.rc960998487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189245
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305#discussion_r961587352
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae09eeffaec274d5df4617cc7e6c0219fcaf5a11.
+> diff --git a/pkgs/applications/graphics/potreeconverter/default.nix b/pkgs/applications/graphics/potreeconverter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      --replace "find_package(TBB REQUIRED)" ""
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
+> +    mv liblaszip.so $out/lib
+> +    mv PotreeConverter $out/bin
+
+Alright, fair enough.
