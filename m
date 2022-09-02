@@ -1,25 +1,24 @@
-From: "hab25" <hab25@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: below
-Date: Fri, 02 Sep 2022 19:31:35 +0000
-Message-ID: <189498@nixpkgs.nixlore.dev>
+Subject: Nspawn containers: doc recommends option (wantedBy) that doesn't work
+Date: Fri, 02 Sep 2022 19:35:43 +0000
+Message-ID: <189499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189498
-X-GitHub-Login: hab25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189499
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+[systemd.nspawn.<name>.wantedBy](https://search.nixos.org/options?channel=22.05&show=systemd.nspawn.%3Cname%3E.wantedBy&from=0&size=50&sort=relevance&type=packages&query=nspawn) recommends setting it to `[ "multi-user.target" ]` to make the container be launched automatically.
 
-`below` is an interactive tool to view and record historical system data.
+It doesn't work, at least on my machine.
 
-**Metadata**
+However, setting
+`systemd.targets.machines.wants = [ "systemd-nspawn@ubuntu.service" ];`
+does work. I don't remember how/where I found this solution.
 
-* homepage URL: https://github.com/facebookincubator/below
-* source URL: https://github.com/facebookincubator/below#installing-from-source
-* license: Apache License 2.0 https://github.com/facebookincubator/below/blob/main/LICENSE
-* platforms: linux (support for others is unclear)
+@ck3d @ElvishJerricco @devplayer0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189498
+GitHub: https://github.com/NixOS/nixpkgs/issues/189499
