@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix missing meta.mainProgram in swaylock-effects
-Date: Fri, 02 Sep 2022 12:21:15 +0000
-Message-ID: <189448.closed.1662121275@nixpkgs.nixlore.dev>
-In-Reply-To: <189448@nixpkgs.nixlore.dev>
-References: <189448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovmfvartool: use pname rather than name
+Date: Fri, 02 Sep 2022 12:21:51 +0000
+Message-ID: <189450.c1235436194@nixpkgs.nixlore.dev>
+In-Reply-To: <189450@nixpkgs.nixlore.dev>
+References: <189450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189448
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189450#issuecomment-1235436194
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry again. `src.repo` needs fix too.
