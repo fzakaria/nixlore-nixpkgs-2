@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lots of cross fixes
-Date: Fri, 02 Sep 2022 19:07:05 +0000
-Message-ID: <189397.rc961941525@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 19:11:59 +0000
+Message-ID: <189397.rc961944314@nixpkgs.nixlore.dev>
 In-Reply-To: <189397.rc961856746@nixpkgs.nixlore.dev>
 References: <189397@nixpkgs.nixlore.dev> <189397.rc961856746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961941525
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961944314
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # dependency('pkg-config', version : '>= 0.24')
 
-The extraneous mkenums check was removed in https://gitlab.gnome.org/GNOME/gnome-logs/-/merge_requests/37
+pulled both in patches
