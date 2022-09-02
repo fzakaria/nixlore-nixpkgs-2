@@ -1,17 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.19.1 -> 0.20.1
-Date: Fri, 02 Sep 2022 16:50:24 +0000
-Message-ID: <189466.r1095130942@nixpkgs.nixlore.dev>
-In-Reply-To: <189466@nixpkgs.nixlore.dev>
-References: <189466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lots of cross fixes
+Date: Fri, 02 Sep 2022 16:53:40 +0000
+Message-ID: <189397.rc961860906@nixpkgs.nixlore.dev>
+In-Reply-To: <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
+References: <189397@nixpkgs.nixlore.dev> <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189466#pullrequestreview-1095130942
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961860906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+> @@ -45,6 +45,9 @@ stdenv.mkDerivation rec {
+>      desktop-file-utils
+>      libxml2
+>      gobject-introspection # for finding vapi files
+> +    # error: Package `...' not found in specified Vala API directories or GObject-Introspection GIR directories
+> +    # TODO: the vala setuphook should look for vala filess in targetOffset instead of hostOffset
+> +    gsound
 
-nixos test failed
+Then it should be fixed there.
