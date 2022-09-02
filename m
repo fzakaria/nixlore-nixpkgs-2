@@ -1,41 +1,62 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worker-build: 0.10.0 -> 0.11.0
-Date: Fri, 02 Sep 2022 09:18:15 +0000
-Message-ID: <189418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worker-build: 0.10.0 -> 0.11.0
+Date: Fri, 02 Sep 2022 09:18:16 +0000
+Message-ID: <189418.patch.8beaa4682064@nixpkgs.nixlore.dev>
+In-Reply-To: <189418@nixpkgs.nixlore.dev>
+References: <189418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189418/commits/8beaa46820644f51f0a266ac2350a4b5ab2a062b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-simple version update adding a darwin framework as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189418
-base-commit: fca14138cad3ee0a8ee79c389c6d9c20fde0e273
+ pkgs/development/tools/worker-build/default.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix                 |  4 +++-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/worker-build/default.nix b/pkgs/development/tools/worker-build/default.nix
+index 41c92732dcc8..dc6f2e9e9df5 100644
+--- a/pkgs/development/tools/worker-build/default.nix
++++ b/pkgs/development/tools/worker-build/default.nix
+@@ -1,17 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "worker-build";
+-  version = "0.0.10";
++  version = "0.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "workers-rs";
+     rev = "v${version}";
+-    sha256 = "sha256-p19Q/XAOvDKXRvDWeMRo4C1TnvxYg88CAyldN7AhJDM=";
++    sha256 = "sha256-oqnYWrytQ3hCf4T/PNIXTs3tW+W8HvuvIulRhdhzsDU=";
+   };
+ 
+-  cargoSha256 = "sha256-8fnsiWZjxCxhv4NWcRIpKbT8vQyhe27es80ttKX/oPs=";
++  cargoSha256 = "sha256-t35LMyiQl2bsGjNIKqb8sKbrmCLZ0pmoo0qX0buGA+o=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+   buildAndTestSubdir = "worker-build";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c308e39f19e4..3474fd27ee24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5940,7 +5940,9 @@ with pkgs;
+ 
+   wallutils = callPackage ../tools/graphics/wallutils { };
+ 
+-  worker-build = callPackage ../development/tools/worker-build { };
++  worker-build = callPackage ../development/tools/worker-build {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   wrangler = callPackage ../development/tools/wrangler {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Security;
