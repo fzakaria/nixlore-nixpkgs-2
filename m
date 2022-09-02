@@ -1,30 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: create new package
-Date: Sun, 28 Aug 2022 16:17:57 +0000
-Message-ID: <167249.rc956751316@nixpkgs.nixlore.dev>
-In-Reply-To: <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
-References: <167249@nixpkgs.nixlore.dev> <167249.patch.1a6070c96849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctlptl: init at 0.8.6
+Date: Fri, 02 Sep 2022 02:32:02 +0000
+Message-ID: <167427.rc961236847@nixpkgs.nixlore.dev>
+In-Reply-To: <167427.patch.3c28d6ac9bbd@nixpkgs.nixlore.dev>
+References: <167427@nixpkgs.nixlore.dev> <167427.patch.3c28d6ac9bbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167249#discussion_r956751316
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167427#discussion_r961236847
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/whoogle-search/default.nix b/pkgs/applications/networking/whoogle-search/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/tools/ctlptl/default.nix b/pkgs/development/tools/ctlptl/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    hash = "sha256-YaW05CIuwvfzREBKKjTenpSxqz3X/QuDlyenLslTihI=";
-> +  };
+> +    "-X main.version=${version}"
+> +  ];
 > +
-> +  postInstall = ''
-> +    mv $out/${python3.sitePackages}/app/static $out/${python3.sitePackages}/app/static_runtime
-> +
-> +    # FIXME: Is it possible to specify dataDir from service configuration here?
-> +    ln -s /var/lib/whoogle-search/static $out/${python3.sitePackages}/app/static
+> +  meta = with pkgs.lib; {
+> +    description = "CLI for declaratively setting up local Kubernetes clusters";
+> +    homepage = "https://github.com/tilt-dev/ctlptl";
+> +    license = licenses.asl20;
+> +    platforms = platforms.unix;
 
 ```suggestion
 ```
-"The install phase is responsible for installing the package in the Nix store under $out" (nixpkgs manual).
-The package itself should not depend on a particular data or configuration directory (AFAIK).
