@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.223 -> 1.1.248
-Date: Fri, 02 Sep 2022 17:24:38 +0000
-Message-ID: <187942.c1235744700@nixpkgs.nixlore.dev>
-In-Reply-To: <187942@nixpkgs.nixlore.dev>
-References: <187942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: 0.12.0 -> 0.12.1
+Date: Fri, 02 Sep 2022 19:00:19 +0000
+Message-ID: <187836.c1235815190@nixpkgs.nixlore.dev>
+In-Reply-To: <187836@nixpkgs.nixlore.dev>
+References: <187836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187942#issuecomment-1235744700
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187836#issuecomment-1235815190
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or do you mean attributes effecting those phases like `doCheck` and `patches`?
-
-Yes
+cc @teto @SuperSandro2000
