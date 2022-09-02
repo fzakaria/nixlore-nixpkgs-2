@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gobject-introspection: propagate self/targetself to avoid having to add gobject-introspection to buildInputs
-Date: Fri, 02 Sep 2022 02:28:31 +0000
-Message-ID: <189215.merged.1662085711@nixpkgs.nixlore.dev>
-In-Reply-To: <189215@nixpkgs.nixlore.dev>
-References: <189215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf-language-server: init at unstable-2022-08-19
+Date: Fri, 02 Sep 2022 02:30:28 +0000
+Message-ID: <189307.rc961236377@nixpkgs.nixlore.dev>
+In-Reply-To: <189307.patch.868783936a5d@nixpkgs.nixlore.dev>
+References: <189307@nixpkgs.nixlore.dev> <189307.patch.868783936a5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189215
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189307#discussion_r961236377
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab783bb492bc54f86fead66f990a68bedb538bfb.
+> diff --git a/pkgs/development/tools/buf-language-server/default.nix b/pkgs/development/tools/buf-language-server/default.nix
+> @@ -0,0 +1,27 @@
+> +{ pkgs, buildGoModule, fetchFromGitHub }:
+
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub }:
+```
