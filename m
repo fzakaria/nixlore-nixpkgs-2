@@ -1,15 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpacks: 0.3.8 -> 0.3.12
-Date: Fri, 02 Sep 2022 16:59:43 +0000
-Message-ID: <189162.merged.1662137983@nixpkgs.nixlore.dev>
-In-Reply-To: <189162@nixpkgs.nixlore.dev>
-References: <189162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lots of cross fixes
+Date: Fri, 02 Sep 2022 17:01:30 +0000
+Message-ID: <189397.rc961866087@nixpkgs.nixlore.dev>
+In-Reply-To: <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
+References: <189397@nixpkgs.nixlore.dev> <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189162
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961866087
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1bd0ab0b81e32aeba21bd7ce1782346543c2605.
+> diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> -  nativeBuildInputs = [ pkg-config meson ninja python3 ];
+> +  nativeBuildInputs = [ pkg-config meson ninja python3 glib gdk-pixbuf ];
+
+`gdk-pixbuf` is suspect as well.
