@@ -1,45 +1,80 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: enable tests
-Date: Fri, 02 Sep 2022 19:54:21 +0000
-Message-ID: <189503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler: enable tests
+Date: Fri, 02 Sep 2022 19:54:22 +0000
+Message-ID: <189503.patch.e68c8e82f12a@nixpkgs.nixlore.dev>
+In-Reply-To: <189503@nixpkgs.nixlore.dev>
+References: <189503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189503/commits/e68c8e82f12a42bc575ddd05b8a8e62b5924945d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enable the tests for `poppler` by supplying test-data directory.
-
-Was originally going to just enable this in `passthru.tests`, but realized the test-data is actually fairly small, the tests are very quick and I didn't have any trouble with them on any platforms I tested.
-
-Still, care was taken not to depend on the test-data directory if `doCheck = false`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189503
-base-commit: 0f64ae72eae13bff1d1d5d8b50ea6932c172a1ef
+ .../development/libraries/poppler/default.nix | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index b90987899085..cba1af704607 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , fetchpatch
++, fetchFromGitLab
+ , cairo
+ , cmake
+ , pcre
+@@ -32,8 +33,20 @@
+ 
+ let
+   mkFlag = optset: flag: "-DENABLE_${flag}=${if optset then "on" else "off"}";
++
++  # unclear relationship between test data repo versions and poppler
++  # versions, though files don't appear to be updated after they're
++  # added, so it's probably safe to just always use the latest available
++  # version.
++  testData = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "poppler";
++    repo = "test";
++    rev = "920c89f8f43bdfe8966c8e397e7f67f5302e9435";
++    sha256 = "sha256-ySP7zcVI3HW4lk8oqVMPTlFh5pgvBwqcE0EXE71iWos=";
++  };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "poppler-${suffix}";
+   version = "22.08.0"; # beware: updates often break cups-filters build, check texlive and scribus too!
+ 
+@@ -94,7 +107,10 @@ stdenv.mkDerivation rec {
+     (mkFlag utils "UTILS")
+     (mkFlag qt5Support "QT5")
+     (mkFlag qt6Support "QT6")
++  ] ++ lib.optionals finalAttrs.doCheck [
++    "-DTESTDATADIR=${testData}"
+   ];
++  disallowedReferences = lib.optional finalAttrs.doCheck testData;
+ 
+   dontWrapQtApps = true;
+ 
+@@ -103,7 +119,10 @@ stdenv.mkDerivation rec {
+     sed -i -e '1i cmake_policy(SET CMP0025 NEW)' CMakeLists.txt
+   '';
+ 
++  doCheck = true;
++
+   passthru = {
++    inherit testData;
+     tests = {
+       # These depend on internal poppler code that frequently changes.
+       inherit inkscape cups-filters texlive scribus;
+@@ -121,4 +140,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     maintainers = with maintainers; [ ttuegel ] ++ teams.freedesktop.members;
+   };
+-}
++})
