@@ -1,39 +1,15 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] changelogger: 0.5.2 -> 0.5.3
-Date: Fri, 02 Sep 2022 22:32:46 +0000
-Message-ID: <189519.patch.7da1674570d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Merge pull request #188394 from NixOS/backport-188029-to-release-22.05
+Date: Fri, 02 Sep 2022 22:32:47 +0000
+Message-ID: <189519.patch.f11e12ac6af5@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/7da1674570d83e87a6ef1680db39ce8acd017fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/f11e12ac6af528c1ba12426ce83cee26f21ceafd
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec124cda59768b81555f0c13adb16aac81c81f56)
----
- pkgs/tools/misc/changelogger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/changelogger/default.nix b/pkgs/tools/misc/changelogger/default.nix
-index 16968650d3eb..c659aa543595 100644
---- a/pkgs/tools/misc/changelogger/default.nix
-+++ b/pkgs/tools/misc/changelogger/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "changelogger";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "MarkusFreitag";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-r/rnYutjETlE05A/kVQEQ6ICtWXW6kMMfPrv1rw5f3Q=";
-+    sha256 = "sha256-AP5cuXAuh5LX6FTsku38Zh1Y4SVaa4l5XEBTMZnYr6g=";
-   };
- 
-   vendorSha256 = "sha256-RmLSuLZdYpA557xN7fkPZm5ektxvRHil1E2u1qR7EO0=";
+[nixlore: commit f11e12ac6af528c1ba12426ce83cee26f21ceafd is a merge and has no patch of its own.]
