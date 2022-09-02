@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gemstash: init module
-Date: Thu, 01 Sep 2022 22:18:15 +0000
-Message-ID: <186076.r1094121070@nixpkgs.nixlore.dev>
-In-Reply-To: <186076@nixpkgs.nixlore.dev>
-References: <186076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: allow to build without python bindings
+Date: Fri, 02 Sep 2022 04:38:11 +0000
+Message-ID: <186527.merged.1662093491@nixpkgs.nixlore.dev>
+In-Reply-To: <186527@nixpkgs.nixlore.dev>
+References: <186527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186076#pullrequestreview-1094121070
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186527
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for this module, some final polish and I think it is good for shipping. :)
+Merged into master as 7d9947fdb42d0adc76e4e7a12b92e62fc12ae8be.
