@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 2.1.2 -> 2.1.3
-Date: Fri, 02 Sep 2022 12:51:36 +0000
-Message-ID: <189198.c1235468875@nixpkgs.nixlore.dev>
-In-Reply-To: <189198@nixpkgs.nixlore.dev>
-References: <189198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcollab: 0.6.1.1 -> 0.6.2.0
+Date: Fri, 02 Sep 2022 12:57:57 +0000
+Message-ID: <189454.r1094830339@nixpkgs.nixlore.dev>
+In-Reply-To: <189454@nixpkgs.nixlore.dev>
+References: <189454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189198#issuecomment-1235468875
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189454#pullrequestreview-1094830339
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-189198-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-189198-to-staging-22.05
-git checkout -b backport-189198-to-staging-22.05
-ancref=$(git merge-base 034175e4bea4e4b735d35fd06e04213f0777d4ff f79fa1478902aaf4c832a50a1176018d36bb524c)
-git cherry-pick -x $ancref..f79fa1478902aaf4c832a50a1176018d36bb524c
-```
+Result of `nixpkgs-review pr 189454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ptcollab
+
+Launches & plays songs correctly, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
