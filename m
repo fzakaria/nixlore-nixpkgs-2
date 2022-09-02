@@ -1,24 +1,39 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Fri, 02 Sep 2022 13:02:52 +0000
-Message-ID: <189318.rc961657070@nixpkgs.nixlore.dev>
-In-Reply-To: <189318.rc961502799@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev> <189318.rc961502799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuifeed: 0.2.1 -> 0.3.2
+Date: Fri, 02 Sep 2022 13:06:34 +0000
+Message-ID: <189457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961657070
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189457
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -179,6 +181,8 @@ Use `configure.packages` instead.
->  
->  - memtest86+ was updated from 5.00-coreboot-002 to 6.00-beta2. It is now the upstream version from https://www.memtest.org/, as coreboot's fork is no longer available.
->  
-> +- Option descriptions, examples, and defaults writting in DocBook are now deprecated and will generate informational messages during the documentation build. Using CommonMark is preferred and will become the default in 23.05.
+###### Description of changes
 
-as far as we can tell there will be no way for us to do this transition that will not cause pains in third-party tools, waiting longer will only make them worse (cf python 2). anything that wants to support both can either go the trivial route with a `let mdDoc = lib.mdDoc or lib.id; in` prefix and using documentation that works with both renderers, or it can have two texts and switch between them based on `pkgs.version`. considering how much things change between releases it doesn't seem unreasonable to expect third-party things to *add* support quickly, while actually *removing* support for old docbook is a lot less pressing as long as the gates work. maybe we should instead add something to the docs system that reliably tells whether the underlying docs format is docbook or markdown?
+###### Things done
 
-(we also can't make any meaningful improvements to rendering of the options chapter/manpage before docbook is fully disallowed. can't find a way to insert raw roff sequences into a docbook manpage build or raw html into a docbook html build, which would leave us with rendering each docbook option individually and parsing the generated output to insert into what we'd render from markdown directly. :slightly_frowning_face:)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189457
+base-commit: b4ec790ac6e66d2863ba030eb4b03e403af120d9
