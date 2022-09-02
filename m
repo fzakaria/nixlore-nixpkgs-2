@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] weblate: init at 4.13.1, add module
-Date: Fri, 02 Sep 2022 12:18:43 +0000
-Message-ID: <169797.rc961617352@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 12:27:16 +0000
+Message-ID: <169797.rc961624191@nixpkgs.nixlore.dev>
 In-Reply-To: <169797.rc961041926@nixpkgs.nixlore.dev>
 References: <169797@nixpkgs.nixlore.dev> <169797.rc961041926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961617352
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961624191
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  weblate-env = pkgs.writeShellScriptBin
 > +    "weblate-env"
 
-Maybe make `settings.py` in the package load `/etc/weblate/settings.py` or something?
+What would be a nice thing in the future would be to have a "package with a setting", i.e. `cfg.weblate.withSettings (...)` and the settings would be baked into it.
