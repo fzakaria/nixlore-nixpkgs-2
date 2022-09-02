@@ -1,36 +1,24 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.42.88 -> 1.43.89
-Date: Fri, 02 Sep 2022 12:39:29 +0000
-Message-ID: <189455.patch.b5dbb07543e8@nixpkgs.nixlore.dev>
-In-Reply-To: <189455@nixpkgs.nixlore.dev>
-References: <189455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.black: 22.6.0 -> 22.8.0
+Date: Fri, 02 Sep 2022 12:42:27 +0000
+Message-ID: <189433.c1235457655@nixpkgs.nixlore.dev>
+In-Reply-To: <189433@nixpkgs.nixlore.dev>
+References: <189433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189455/commits/b5dbb07543e8ccd6031a7e04d908a26759917cae
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189433#issuecomment-1235457655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/189433
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 932e33026f78..81066a86558e 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.42.88";
-+  version = "1.43.89";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-Or3eTLwap6KFhO7ieLyAXS0NKga5eUbd3KyFq/YNg+c=";
-+    sha256 = "sha256-eqwqn4cvVzoEmh206ybG6PWWg56ct53wYyRBOQ8wN5g=";
-   };
- 
-   dontConfigure = true;
+5 packages failed to build:
+cwltool python310Packages.schema-salad spyder python39Packages.schema-salad python39Packages.spyder
+
+22 packages built:
+black black-macchiato deltachat-desktop noto-fonts-emoji python310Packages.betterproto python310Packages.graphql-server-core python310Packages.mypy-boto3-builder python310Packages.nototools python310Packages.ptpython python310Packages.pytest-black python310Packages.python-lsp-black python39Packages.betterproto python39Packages.black python39Packages.black-macchiato python39Packages.graphql-server-core python39Packages.nototools python39Packages.ptpython python39Packages.pytest-black python39Packages.python-lsp-black tests.testers.nixosTest-example tests.trivial-builders.references twitter-color-emoji
+
+All build failures are because of ``ERROR: No matching distribution found for mistune<0.9,>=0.8.1``.
