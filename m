@@ -1,21 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
-Date: Fri, 02 Sep 2022 16:30:07 +0000
-Message-ID: <188296.c1235697981@nixpkgs.nixlore.dev>
-In-Reply-To: <188296@nixpkgs.nixlore.dev>
-References: <188296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] glib: fix tests
+Date: Fri, 02 Sep 2022 16:34:32 +0000
+Message-ID: <188202.c1235702355@nixpkgs.nixlore.dev>
+In-Reply-To: <188202@nixpkgs.nixlore.dev>
+References: <188202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1235697981
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188202#issuecomment-1235702355
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway as a sanity check I also checked current master at 715fa052ab6a688cf6700fd489b56906fe975ad5
+> Some tests seem to only expected fail on x86_64-linux, not any other platform. Maybe ignore those on other platforms?
 
-```
-# nix-build -A pkgs.pkgsCross.aarch64-multiplatform-musl.pkgsStatic.elmPackages.elm --show-trace
-```
-
-I get the same error as above so I'm not sure if this change is required?
+I'm not sure what you mean, but my goal here is just to make it possible to run the tests at all, not to make them all pass.
