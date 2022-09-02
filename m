@@ -1,16 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "sebras" <sebras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-effects: add meta.mainProgram
-Date: Fri, 02 Sep 2022 12:29:50 +0000
-Message-ID: <189452.c1235443740@nixpkgs.nixlore.dev>
-In-Reply-To: <189452@nixpkgs.nixlore.dev>
-References: <189452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbig2dec: Correct license information.
+Date: Fri, 02 Sep 2022 12:30:45 +0000
+Message-ID: <189453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189452#issuecomment-1235443740
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189453
+X-GitHub-Login: sebras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A better commit message:
-`swaylock-effects: add meta.mainProgram`
+###### Description of changes
+
+Update license information to correspond to information in COPYING file.
+
+###### Things done
+
+I don't use jbig2dec, but I'm the maintainer of the jbig2dec project.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189453
+base-commit: 7c6eac9c88f5e8c00333bf9003a37d5808087afc
