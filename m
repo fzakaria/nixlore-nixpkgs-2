@@ -1,40 +1,62 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salt: 3004.2 -> 3005
-Date: Fri, 02 Sep 2022 23:14:30 +0000
-Message-ID: <189523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salt: 3004.2 -> 3005
+Date: Fri, 02 Sep 2022 23:14:31 +0000
+Message-ID: <189523.patch.e5c65b5f987a@nixpkgs.nixlore.dev>
+In-Reply-To: <189523@nixpkgs.nixlore.dev>
+References: <189523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189523/commits/e5c65b5f987aad9561c1a233b4fc73d130f9c7ff
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Version 3005 got released: https://docs.saltproject.io/en/3005/topics/releases/3005.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189523
-base-commit: 96ff5b58ec922f626d039406914ae4b5caef530f
+ pkgs/tools/admin/salt/default.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 1a30548f3cc4..9d636d0bae61 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -9,11 +9,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3004.2";
++  version = "3005";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    hash = "sha256-L6ZE9iANTja1WEbLNytuZ7bKD77AaX8djXPncbZl7XA=";
++    hash = "sha256-HSAMRbiARheOpW+1p1cm3GIMxeUUEQdqBN+A/1L3nNQ=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -30,10 +30,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   patches = [
+     ./fix-libcrypto-loading.patch
+-    (fetchpatch {
+-      url = "https://github.com/saltstack/salt/commit/6ec8b90e402ff3fa8f27c7da70ece898592416bc.patch";
+-      hash = "sha256-OQCJeG12cp2EZ0BErp6yqsqhv023923rVFDHAFUfF6c=";
+-    })
+   ];
+ 
+   postPatch = ''
+@@ -46,14 +42,6 @@ python3.pkgs.buildPythonApplication rec {
+     # `extraInputs` like on any other platform
+     echo -n > "requirements/darwin.txt"
+ 
+-    # Bug in 3004.1: https://github.com/saltstack/salt/pull/61839
+-    substituteInPlace "salt/utils/entrypoints.py" \
+-      --replace 'if sys.version_info >= (3, 10):' 'if False:'
+-
+-    # Bug in 3004.1: https://github.com/saltstack/salt/issues/61865
+-    substituteInPlace "salt/transport/tcp.py" \
+-      --replace 'payload = self.pack_publish(package)' 'package = self.pack_publish(package)'
+-
+     # 3004.1: requirement of pyzmq was restricted to <22.0.0; looks like that req was incorrect
+     # https://github.com/saltstack/salt/commit/070597e525bb7d56ffadede1aede325dfb1b73a4
+     # https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=259279
