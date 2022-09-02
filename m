@@ -1,34 +1,34 @@
-From: "jcleng" <jcleng@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: about iso \EFI\boot\grub.cfg
-Date: Fri, 02 Sep 2022 15:43:03 +0000
-Message-ID: <185543.c1235650239@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 16:07:36 +0000
+Message-ID: <185543.c1235675234@nixpkgs.nixlore.dev>
 In-Reply-To: <185543@nixpkgs.nixlore.dev>
 References: <185543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185543#issuecomment-1235650239
-X-GitHub-Login: jcleng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185543#issuecomment-1235675234
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the indent is wrong, but the curly braces are ok
-> 
-> grub.cfg is produced by [nixpkgs/nixos/modules/installer/cd-dvd/iso-image.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/iso-image.nix#L370)
-> 
-> with the ISO from https://nixos.org/download.html ...
-> 
-> ```
-> wget https://channels.nixos.org/nixos-22.05/latest-nixos-minimal-x86_64-linux.iso
-> 
-> mkdir mnt
-> 
-> sudo mount -o loop nixos-*.iso mnt
-> 
-> grub-script-check mnt/EFI/boot/grub.cfg && echo ok
-> ok
-> ```
-> 
-> [nixos-minimal-22.05.2818.b82ccafb541-x86_64-linux_EFI_boot_grub.cfg.txt](https://github.com/NixOS/nixpkgs/files/9479212/nixos-minimal-22.05.2818.b82ccafb541-x86_64-linux_EFI_boot_grub.cfg.txt)
+cannot reproduce in qemu + [uefi bios](https://www.ubuntubuzz.com/2021/04/how-to-boot-uefi-on-qemu.html)
 
-If I boot in legy mode, I have no problem. If I boot in uEFI mode, then can't boot. Could this be a compatibility problem
+```
+wget https://channels.nixos.org/nixos-22.05/latest-nixos-minimal-x86_64-linux.iso
+
+nix-shell -p qemu OVMF.fd
+this path will be fetched (0.91 MiB download, 8.00 MiB unpacked):
+  /nix/store/ksch3xpsb8cs5x143zml99gafd8fnl26-OVMF-202202-fd
+copying path '/nix/store/ksch3xpsb8cs5x143zml99gafd8fnl26-OVMF-202202-fd' from 'https://cache.nixos.org'...
+
+qemu-system-x86_64 -bios /nix/store/ksch3xpsb8cs5x143zml99gafd8fnl26-OVMF-202202-fd/FV/OVMF.fd -cdrom nixos-*.iso -m 512
+```
+
+> If I boot in uEFI mode, then can't boot.
+
+whats your error?
+
+> It needs to be manually modified every time.
+
+how do you fix `grub.cfg`?
