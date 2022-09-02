@@ -1,19 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc: 5.64.0 -> 5.65.0
-Date: Fri, 02 Sep 2022 11:36:43 +0000
-Message-ID: <189430.c1235391924@nixpkgs.nixlore.dev>
-In-Reply-To: <189430@nixpkgs.nixlore.dev>
-References: <189430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.166 -> 1.2.167
+Date: Fri, 02 Sep 2022 11:37:56 +0000
+Message-ID: <189323.merged.1662118676@nixpkgs.nixlore.dev>
+In-Reply-To: <189323@nixpkgs.nixlore.dev>
+References: <189323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189430#issuecomment-1235391924
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189323
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189430` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cbmc
+Merged into master as d85925fc35f52a5c07a56c96df68f0c3cb3bdf00.
