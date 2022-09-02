@@ -1,38 +1,22 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legendary-gl: 0.20.27 -> 0.20.28
-Date: Fri, 02 Sep 2022 12:46:51 +0000
-Message-ID: <189456.patch.87b7e89ebfeb@nixpkgs.nixlore.dev>
-In-Reply-To: <189456@nixpkgs.nixlore.dev>
-References: <189456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Fri, 02 Sep 2022 12:47:23 +0000
+Message-ID: <189318.rc961640401@nixpkgs.nixlore.dev>
+In-Reply-To: <189318.rc961499180@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev> <189318.rc961499180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189456/commits/87b7e89ebfeb6d9a6fa1a2f18a900370af3fd32a
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961640401
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/legendary-gl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -118,6 +118,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>  
+>  - The `isPowerPC` predicate, found on `platform` attrsets (`hostPlatform`, `buildPlatform`, `targetPlatform`, etc) has been removed in order to reduce confusion.  The predicate was was defined such that it matches only the 32-bit big-endian members of the POWER/PowerPC family, despite having a name which would imply a broader set of systems.  If you were using this predicate, you can replace `foo.isPowerPC` with `(with foo; isPower && is32bit && isBigEndian)`.
+>  
+> +- `literalExample`, which has been deprecated since 21.11, has been removed.
 
-diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
-index 6b81593c8af1..c04c90b97753 100644
---- a/pkgs/games/legendary-gl/default.nix
-+++ b/pkgs/games/legendary-gl/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonApplication rec {
-   pname = "legendary-gl"; # Name in pypi
--  version = "0.20.27";
-+  version = "0.20.28";
- 
-   src = fetchFromGitHub {
-     owner = "derrod";
-     repo = "legendary";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-h9WmeVONX19/pUBfE1T/OSMI/HkTKJiTfyyEJV/noB8=";
-+    sha256 = "sha256-33EsxwwvgkN9U8kpYywV0wsRnLzjGv87zYJ9jSVi91c=";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+we don't even support 21.11 any more, keeping the *warning* around for another year seems a bit long. turning it into a throw wouldn't be a problem though.
