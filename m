@@ -1,27 +1,24 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkradiant: init at 1.5-2022-07-31
-Date: Fri, 02 Sep 2022 18:35:59 +0000
-Message-ID: <189287.rc961923563@nixpkgs.nixlore.dev>
-In-Reply-To: <189287.rc961469223@nixpkgs.nixlore.dev>
-References: <189287@nixpkgs.nixlore.dev> <189287.rc961469223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lots of cross fixes
+Date: Fri, 02 Sep 2022 18:36:13 +0000
+Message-ID: <189397.rc961923690@nixpkgs.nixlore.dev>
+In-Reply-To: <189397.rc961860906@nixpkgs.nixlore.dev>
+References: <189397@nixpkgs.nixlore.dev> <189397.rc961860906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189287#discussion_r961923563
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961923690
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gtkradiant/default.nix b/pkgs/applications/misc/gtkradiant/default.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,lib}
-> +    cp -ar install $out/lib/gtkradiant
-> +
-> +    ln -s ../lib/gtkradiant/radiant.bin $out/bin/gtkradiant
-> +    ln -s ../lib/gtkradiant/{q3map2,q3map2_urt,q3data} $out/bin/
-> +
-> +    copyDesktopItems
+> diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+> @@ -45,6 +45,9 @@ stdenv.mkDerivation rec {
+>      desktop-file-utils
+>      libxml2
+>      gobject-introspection # for finding vapi files
+> +    # error: Package `...' not found in specified Vala API directories or GObject-Introspection GIR directories
+> +    # TODO: the vala setuphook should look for vala filess in targetOffset instead of hostOffset
+> +    gsound
 
-Ah, thanks!
+yeah im going to do it in a separate pr
