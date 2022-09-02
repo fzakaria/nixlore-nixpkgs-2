@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafkactl: 1.23.1 -> 2.5.0
-Date: Fri, 02 Sep 2022 08:38:24 +0000
-Message-ID: <188860.merged.1662107904@nixpkgs.nixlore.dev>
-In-Reply-To: <188860@nixpkgs.nixlore.dev>
-References: <188860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_valentina:_0.6.1_=E2=86=92_0.7.51?=
+Date: Fri, 02 Sep 2022 09:37:57 +0000
+Message-ID: <188854.c1235287815@nixpkgs.nixlore.dev>
+In-Reply-To: <188854@nixpkgs.nixlore.dev>
+References: <188854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188854#issuecomment-1235287815
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6707ddac03cbea43f892282aa2e7f6ac675b0ace.
+Result of `nixpkgs-review pr 188854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- valentina
