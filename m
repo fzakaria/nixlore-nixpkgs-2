@@ -1,22 +1,20 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Fri, 02 Sep 2022 12:13:28 +0000
-Message-ID: <119132.rc961613435@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 12:28:40 +0000
+Message-ID: <119132.c1235442544@nixpkgs.nixlore.dev>
+In-Reply-To: <119132@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r961613435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1235442544
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-> @@ -7,17 +7,17 @@
->  , git
->  , cmake
->  , nixosTests
-> +, srcOverride ? null
+@RaitoBezarius @SuperSandro2000 Thank you for your interest in the PR. The current blockers are
 
-@SuperSandro2000 `finalAttrs` looks really cool, never heard of it before! I think I'd have to change the definition of `mixRelease` to allow a function as argument. Are you aware of any comparable efforts I could look at? A quick grep didn't lead me to any.
+- The change in `pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix` which is a dirty hack and causes other packages using yarn2nix to break currently. See also https://github.com/NixOS/nixpkgs/pull/119132#discussion_r794741330
+- The change in `pkgs/development/beam-modules/build-mix.nix`. I forgot why it was necessary, but it probably should be solved in a better way to not change existing packages using `mixRelease`.
+
+Besides that (and the outstanding questions ofc) I know of no more problems with this. There are people who are already using this in production.
