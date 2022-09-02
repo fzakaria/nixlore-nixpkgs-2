@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lots of cross fixes
-Date: Fri, 02 Sep 2022 17:01:30 +0000
-Message-ID: <189397.rc961866087@nixpkgs.nixlore.dev>
-In-Reply-To: <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
-References: <189397@nixpkgs.nixlore.dev> <189397.patch.da9a9a440415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 2.2.1 -> 2.3
+Date: Fri, 02 Sep 2022 17:02:57 +0000
+Message-ID: <189141.c1235725986@nixpkgs.nixlore.dev>
+In-Reply-To: <189141@nixpkgs.nixlore.dev>
+References: <189141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#discussion_r961866087
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189141#issuecomment-1235725986
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
-> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkg-config meson ninja python3 ];
-> +  nativeBuildInputs = [ pkg-config meson ninja python3 glib gdk-pixbuf ];
+Result of `nixpkgs-review pr 189141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`gdk-pixbuf` is suspect as well.
+  1 package built:
+
+- p2pool
