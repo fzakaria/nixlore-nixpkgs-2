@@ -1,52 +1,42 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/no-x-libs: use libva-minimal
-Date: Fri, 02 Sep 2022 20:26:48 +0000
-Message-ID: <189507.patch.b4f8379a5576@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/no-x-libs: remove X libs from ffmpeg
+Date: Fri, 02 Sep 2022 20:26:49 +0000
+Message-ID: <189507.patch.d3ea53b5aaef@nixpkgs.nixlore.dev>
 In-Reply-To: <189507@nixpkgs.nixlore.dev>
 References: <189507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189507/commits/b4f8379a55763524d8737eaff492317387ab0f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189507/commits/d3ea53b5aaefe8618df2e73a0a19d4ba2a246fd0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The primary difference between the standard and minimal variants of
-this package is that all the X libraries are removed from the minimal
-variant.
+Prior to this change, ffmpeg couldn't be built for an
+environment.noXlibs system, because it would fail in:
 
-I had to switch the order of the definitions in all-packages.nix to
-avoid an infinite recursion after the overlay was applied.
+	ffmpeg → SDL2 → libdecor
+
+ffmpeg certainly does not need support for SDL2 windowing on a noXlibs
+system.
+
+This fix is important because the minidlna NixOS test, which uses the
+minimal profile (and therefore environment.noXlibs) and ffmpeg, can't
+currently build.
 ---
- nixos/modules/config/no-x-libs.nix | 1 +
- pkgs/top-level/all-packages.nix    | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/config/no-x-libs.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index a11bd8ad9086..96bec4f8d2eb 100644
+index 96bec4f8d2eb..946c9bf38c47 100644
 --- a/nixos/modules/config/no-x-libs.nix
 +++ b/nixos/modules/config/no-x-libs.nix
-@@ -31,6 +31,7 @@ with lib;
+@@ -30,6 +30,8 @@ with lib;
+       beam = super.beam_nox;
        cairo = super.cairo.override { x11Support = false; };
        dbus = super.dbus.override { x11Support = false; };
++      ffmpeg_4 = super.ffmpeg_4.override { sdlSupport = false; vdpauSupport = false; };
++      ffmpeg_5 = super.ffmpeg_5.override { sdlSupport = false; vdpauSupport = false; };
        gobject-introspection = super.gobject-introspection.override { x11Support = false; };
-+      libva = super.libva-minimal;
+       libva = super.libva-minimal;
        networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
-       networkmanager-iodine = super.networkmanager-iodine.override { withGnome = false; };
-       networkmanager-l2tp = super.networkmanager-l2tp.override { withGnome = false; };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c85ae5413403..d9bad8379b2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20150,8 +20150,8 @@ with pkgs;
-     withUtils = false;
-   });
- 
--  libva = callPackage ../development/libraries/libva { };
--  libva-minimal = libva.override { minimal = true; };
-+  libva-minimal = callPackage ../development/libraries/libva { minimal = true; };
-+  libva = libva-minimal.override { minimal = false; };
-   libva-utils = callPackage ../development/libraries/libva/utils.nix { };
- 
-   libva1 = callPackage ../development/libraries/libva/1.nix { };
