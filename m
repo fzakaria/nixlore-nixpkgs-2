@@ -1,39 +1,55 @@
 From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add impl
-Date: Fri, 02 Sep 2022 16:36:49 +0000
-Message-ID: <189487.patch.9b067c31fc4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] jam: fix cross compilation
+Date: Fri, 02 Sep 2022 16:36:50 +0000
+Message-ID: <189487.patch.6f8378e6fa60@nixpkgs.nixlore.dev>
 In-Reply-To: <189487@nixpkgs.nixlore.dev>
 References: <189487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189487/commits/9b067c31fc4a5b9a3a26448bfc98eaa594dba99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189487/commits/6f8378e6fa60209c733703dd25365687217d2581
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This change makes sure that the cross-compiler target prefix gets passed
+to both the Makefile (for bootstrapping) and Jamfile (for the
+second-phase build).
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../tools/build-managers/jam/default.nix            | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3efd6efcefaa..2a4db2937cac 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5625,6 +5625,16 @@
-     githubId = 510202;
-     name = "Ismaël Bouya";
+diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+index c4d73785db49..4d8f82d1a337 100644
+--- a/pkgs/development/tools/build-managers/jam/default.nix
++++ b/pkgs/development/tools/build-managers/jam/default.nix
+@@ -11,17 +11,12 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ bison ];
+ 
++  # Jambase expects ar to have flags.
+   preConfigure = ''
+-    unset AR
++    export AR="$AR rc"
+   '';
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    make jam0
+-
+-    runHook postBuild
+-  '';
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -39,7 +34,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.perforce.com/resources/documentation/jam";
+     license = licenses.free;
+     description = "Just Another Make";
+-    maintainers = with maintainers; [ orivej ];
++    maintainers = with maintainers; [ impl orivej ];
+     platforms = platforms.unix;
    };
-+  impl = {
-+    email = "noah@noahfontes.com";
-+    matrix = "@impl:matrix.org";
-+    github = "impl";
-+    githubId = 41129;
-+    name = "Noah Fontes";
-+    keys = [{
-+      fingerprint = "F5B2 BE1B 9AAD 98FE 2916  5597 3665 FFF7 9D38 7BAA";
-+    }];
-+  };
-   imsofi = {
-     email = "sofi+git@mailbox.org";
-     github = "imsofi";
+ }
