@@ -1,55 +1,66 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] debug: pluginmanager.cpp: always print state
-Date: Fri, 02 Sep 2022 20:01:27 +0000
-Message-ID: <189504.patch.464a9868db7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] debug: welcomeplugin.cpp: print to std::cout
+Date: Fri, 02 Sep 2022 20:01:28 +0000
+Message-ID: <189504.patch.f24b05fbd943@nixpkgs.nixlore.dev>
 In-Reply-To: <189504@nixpkgs.nixlore.dev>
 References: <189504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/464a9868db7fdf53e75be50862f2c5b6160b4504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/f24b05fbd94385174815f9484abf234877a0093e
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/libs/extensionsystem/pluginmanager.cpp           | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../src/plugins/welcome/welcomeplugin.cpp                  | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/libs/extensionsystem/pluginmanager.cpp b/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/libs/extensionsystem/pluginmanager.cpp
-index 8ac3d3b8739c..751d10454fa7 100644
---- a/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/libs/extensionsystem/pluginmanager.cpp
-+++ b/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/libs/extensionsystem/pluginmanager.cpp
-@@ -1359,13 +1359,13 @@ void PluginManagerPrivate::loadPlugins()
-     const QVector<PluginSpec *> queue = loadQueue();
-     Utils::setMimeStartupPhase(MimeStartupPhase::PluginsLoading);
-     for (PluginSpec *spec : queue) {
--        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "loadPlugin Loaded";
-+        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "state" << spec->state() << "loadPlugin Loaded";
-         loadPlugin(spec, PluginSpec::Loaded);
+diff --git a/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/plugins/welcome/welcomeplugin.cpp b/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/plugins/welcome/welcomeplugin.cpp
+index 0bba0af9b47d..8eedf1b75956 100644
+--- a/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/plugins/welcome/welcomeplugin.cpp
++++ b/pkgs/development/tools/qtcreator/src/qt-creator-opensource-src-8.0.1/src/plugins/welcome/welcomeplugin.cpp
+@@ -62,6 +62,7 @@
+ #include <QTimer>
+ #include <QVBoxLayout>
+ #include <QDebug>
++#include <iostream>
+ 
+ using namespace Core;
+ using namespace Core::WelcomePageHelpers;
+@@ -145,6 +146,7 @@ public:
+ 
+     bool initialize(const QStringList &arguments, QString *) final
+     {
++        std::cout << "WelcomePlugin::initialize" << this;
+         qDebug() << "WelcomePlugin::initialize" << this;
+ 
+         m_welcomeMode = new WelcomeMode;
+@@ -171,7 +173,9 @@ public:
+ 
+     void extensionsInitialized() final
+     {
++        std::cout << "WelcomePlugin::extensionsInitialized" << this;
+         qDebug() << "WelcomePlugin::extensionsInitialized" << this;
++
+         m_welcomeMode->initPlugins();
+         ModeManager::activateMode(m_welcomeMode->id());
      }
+@@ -364,6 +368,7 @@ public:
  
-     Utils::setMimeStartupPhase(MimeStartupPhase::PluginsInitializing);
-     for (PluginSpec *spec : queue) {
--        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "loadPlugin Initialized";
-+        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "state" << spec->state() << "loadPlugin Initialized";
-         loadPlugin(spec, PluginSpec::Initialized);
-     }
+ WelcomeMode::WelcomeMode()
+ {
++    std::cout << "WelcomeMode::WelcomeMode" << this;
+     qDebug() << "WelcomeMode::WelcomeMode" << this;
  
-@@ -1383,14 +1383,13 @@ void PluginManagerPrivate::loadPlugins()
+     setDisplayName(tr("Welcome"));
+@@ -432,7 +437,9 @@ WelcomeMode::~WelcomeMode()
  
-     Utils::setMimeStartupPhase(MimeStartupPhase::PluginsDelayedInitializing);
-     Utils::reverseForeach(queue, [this](PluginSpec *spec) {
--        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "loadPlugin Running";
-+        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "state" << spec->state() << "loadPlugin Running";
-         loadPlugin(spec, PluginSpec::Running);
--        qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "state" << spec->state();
-         if (spec->state() == PluginSpec::Running) {
-             delayedInitializeQueue.push(spec);
-         } else {
-             // Plugin initialization failed, so cleanup after it
--            qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "spec->d->kill()";
-+            qDebug() << "PluginManagerPrivate::loadPlugins spec" << spec << spec->name() << spec->version() << "data" << spec->d << "state" << spec->state() << "spec->d->kill()";
-             spec->d->kill();
-         }
-     });
+ void WelcomeMode::initPlugins()
+ {
++    std::cout << "WelcomeMode::initPlugins" << this;
+     qDebug() << "WelcomeMode::initPlugins" << this;
++
+     QSettings *settings = ICore::settings();
+     m_activePage = Id::fromSetting(settings->value(currentPageSettingsKeyC));
+ 
