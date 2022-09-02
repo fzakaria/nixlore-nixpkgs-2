@@ -1,31 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/wordpress: Fix loosing theme and plugin settings on update
-Date: Fri, 02 Sep 2022 14:25:46 +0000
-Message-ID: <188863.rc961741794@nixpkgs.nixlore.dev>
-In-Reply-To: <188863.patch.63c4bd3e07bd@nixpkgs.nixlore.dev>
-References: <188863@nixpkgs.nixlore.dev> <188863.patch.63c4bd3e07bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/listmonk: init module
+Date: Fri, 02 Sep 2022 15:10:35 +0000
+Message-ID: <188949.rc961783846@nixpkgs.nixlore.dev>
+In-Reply-To: <188949.rc961690940@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev> <188949.rc961690940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188863#discussion_r961741794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r961783846
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wordpress/wordpress-core.nix b/pkgs/servers/web-apps/wordpress/wordpress-core.nix
-> @@ -0,0 +1,10 @@
+> diff --git a/nixos/modules/services/mail/listmonk/default.nix b/nixos/modules/services/mail/listmonk/default.nix
+> @@ -0,0 +1,181 @@
 > [...]
+> +            "privacy.domain_blocklist" = mkOption {
+> +              type = listOf str;
+> +              default = [];
+> +              description = lib.mdDoc "E-mail addresses with these domains are disallowed from subscribing.";
+> +            };
 > +
-> +wordpress.overrideAttrs (oldAttrs: {
-> +  pname = "wordpress-core";
-> +
-> +  installPhase = oldAttrs.installPhase + ''
-> +    rm -r $out/share/wordpress/wp-content/plugins/*
-> +    rm -r $out/share/wordpress/wp-content/themes/*
-> +  '';
+> +            smtp = mkOption {
+> +              type = listOf (submodule (import ./smtp.nix));
 
-This works, but I wonder if using `override` and a flag argument is the more sound approach. Then instead of deleting them you could just not install them in the first place.
-
-```
-wordpress-core = wordpress.override { installDefaultThemes = false; installDefaultPlugins = false; };
-```
+Done.
