@@ -1,15 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.8.10 -> 0.8.11
-Date: Fri, 02 Sep 2022 16:41:09 +0000
-Message-ID: <189488.c1235708487@nixpkgs.nixlore.dev>
-In-Reply-To: <189488@nixpkgs.nixlore.dev>
-References: <189488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.22.0 -> 0.22.1
+Date: Fri, 02 Sep 2022 16:41:56 +0000
+Message-ID: <189191.c1235709149@nixpkgs.nixlore.dev>
+In-Reply-To: <189191@nixpkgs.nixlore.dev>
+References: <189191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189488#issuecomment-1235708487
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189191#issuecomment-1235709149
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build netbird netbird-ui
+Result of `nixpkgs-review pr 189191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- step-ca
