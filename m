@@ -1,33 +1,77 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gsettings-desktop-schemas: build gir when cross
-Date: Fri, 02 Sep 2022 02:36:32 +0000
-Message-ID: <189397.patch.24723644acd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gnome-tour: work towards fixing cross
+Date: Fri, 02 Sep 2022 02:36:33 +0000
+Message-ID: <189397.patch.a32cd711efe2@nixpkgs.nixlore.dev>
 In-Reply-To: <189397@nixpkgs.nixlore.dev>
 References: <189397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/24723644acd2d50aa30cd4d6829cc2d8949d5824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/a32cd711efe2b934b7a32b175f15ecba9962ba9b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gsettings-desktop-schemas/default.nix           | 4 ----
- 1 file changed, 4 deletions(-)
+doesn't work yet
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index acc143cd5566..8a26742ce23e 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -30,10 +30,6 @@ stdenv.mkDerivation rec {
-     gobject-introspection
+```
+gnome-tour-aarch64-unknown-linux-gnu> error: linking with `/nix/store/3d9zjv5vaqjxb9kwbdqsd194alwm97x1-gcc-wrapper-11.3.0/bin/cc` failed: exit status: 1
+gnome-tour-aarch64-unknown-linux-gnu>   |
+gnome-tour-aarch64-unknown-linux-gnu>   = note: "/nix/store/3d9zjv5vaqjxb9kwbdqsd194alwm97x1-gcc-wrapper-11.3.0/bin/cc" "-m64" "/build/rustcd8pO0A/symbols.o" "/build/gnome-tour-42.0/build/src/release/deps/gnome_to
+...
+gnome-tour-aarch64-unknown-linux-gnu>           /nix/store/vhf2cr6immz4qdxd83y025fnxim8mmfg-binutils-2.38/bin/ld: skipping incompatible /nix/store/c84gzzifyh10w9m612wxcas04r7fq4h0-glib-aarch64-unknown-linux-gnu-2.
+72.3/lib/libglib-2.0.so when searching for -lglib-2.0
+gnome-tour-aarch64-unknown-linux-gnu>           /nix/store/vhf2cr6immz4qdxd83y025fnxim8mmfg-binutils-2.38/bin/ld: cannot find -lglib-2.0: No such file or directory
+...
+gnome-tour-aarch64-unknown-linux-gnu>           collect2: error: ld returned 1 exit status
+...
+gnome-tour-aarch64-unknown-linux-gnu> FAILED: src/gnome-tour
+gnome-tour-aarch64-unknown-linux-gnu> /nix/store/m5n32vy7rbfrqcxigw1p6wyx3cj7smg9-coreutils-9.1/bin/env CARGO_HOME=/build/gnome-tour-42.0/build/cargo-home /nix/store/76l9r44x1sv323c90j6vi401n4fvims2-cargo-1.62.1/b
+in/cargo build --manifest-path /build/gnome-tour-42.0/Cargo.toml --target-dir /build/gnome-tour-42.0/build/src --release && cp src/release/gnome-tour src/gnome-tour
+gnome-tour-aarch64-unknown-linux-gnu> ninja: build stopped: subcommand failed.
+```
+---
+ pkgs/desktops/gnome/core/gnome-tour/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-tour/default.nix b/pkgs/desktops/gnome/core/gnome-tour/default.nix
+index cbb33c2b2308..a26dcfa0a7b0 100644
+--- a/pkgs/desktops/gnome/core/gnome-tour/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-tour/default.nix
+@@ -17,6 +17,8 @@
+ , libadwaita
+ , librsvg
+ , rustc
++, rust
++, writeText
+ , cargo
+ }:
+ 
+@@ -31,6 +33,10 @@ stdenv.mkDerivation rec {
+ 
+   cargoVendorDir = "vendor";
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     appstream-glib
+     cargo
+@@ -54,6 +60,16 @@ stdenv.mkDerivation rec {
+     librsvg
    ];
  
--  mesonFlags = [
--    "-Dintrospection=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
--  ];
--
-   postPatch = ''
-     chmod +x build-aux/meson/post-install.py
-     patchShebangs build-aux/meson/post-install.py
++  mesonFlags =
++    let
++      # ERROR: 'rust' compiler binary not defined in cross or native file
++      crossFile = writeText "cross-file.conf" ''
++        [binaries]
++        rust = [ 'rustc', '--target', '${rust.toRustTargetSpec stdenv.hostPlatform}' ]
++      '';
++    in
++    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--cross-file=${crossFile}" ];
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
