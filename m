@@ -1,16 +1,19 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netatalk needs an update to 3.1.13_2 in order to fix critical crash
-Date: Fri, 02 Sep 2022 21:17:15 +0000
-Message-ID: <189510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] thunderbird*: 102.2.1 -> 102.2.2
+Date: Fri, 02 Sep 2022 21:18:43 +0000
+Message-ID: <189502.r1095362418@nixpkgs.nixlore.dev>
+In-Reply-To: <189502@nixpkgs.nixlore.dev>
+References: <189502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189510
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189502#pullrequestreview-1095362418
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=263743#c9
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/189510
+Tested running both on 22.05, though only briefly so far.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
