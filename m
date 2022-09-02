@@ -1,41 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.bap: 2.4.0 -> 2.5.0
-Date: Fri, 02 Sep 2022 06:46:50 +0000
-Message-ID: <189407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.bap: 2.4.0 -> 2.5.0
+Date: Fri, 02 Sep 2022 06:46:51 +0000
+Message-ID: <189407.patch.1173354025ca@nixpkgs.nixlore.dev>
+In-Reply-To: <189407@nixpkgs.nixlore.dev>
+References: <189407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189407/commits/1173354025ca60c5b953188ba9422861480d60e1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Extracted from #184394 (cc @bezmuth).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189407
-base-commit: 9ed722436a784856b4ee24c0f26cb8c6d6f22240
+ pkgs/development/ocaml-modules/bap/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/bap/default.nix b/pkgs/development/ocaml-modules/bap/default.nix
+index eaaf621900ad..868300190bb4 100644
+--- a/pkgs/development/ocaml-modules/bap/default.nix
++++ b/pkgs/development/ocaml-modules/bap/default.nix
+@@ -16,12 +16,12 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-bap";
+-  version = "2.4.0";
++  version = "2.5.0";
+   src = fetchFromGitHub {
+     owner = "BinaryAnalysisPlatform";
+     repo = "bap";
+     rev = "v${version}";
+-    sha256 = "1xc8zfcwm40zihs3ajcrh2x32xd08qnygay03qy3qxhybr5hqngr";
++    sha256 = "1c30zxn0zyi0wypvjmik3fd6n6a8xjcb102qfnccn1af052bvsrd";
+   };
+ 
+   sigs = fetchurl {
+@@ -66,10 +66,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./curses_is_ncurses.patch
+-    (fetchpatch {
+-      url = "https://github.com/BinaryAnalysisPlatform/bap/commit/8b1bba30ebb551256a5b15122e70d07f40184039.patch";
+-      sha256 = "0il0ik5f6nyqyrlln3n43mz1zpqq34lfnhmp10wdsah4ck2dy75h";
+-    })
+   ];
+ 
+   preConfigure = ''
