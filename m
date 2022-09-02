@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: init at 2.10.2400
-Date: Fri, 02 Sep 2022 10:25:34 +0000
-Message-ID: <188177.merged.1662114334@nixpkgs.nixlore.dev>
-In-Reply-To: <188177@nixpkgs.nixlore.dev>
-References: <188177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngtcp2-gnutls: init at 0.7.0 and use in knot-dns
+Date: Fri, 02 Sep 2022 10:26:11 +0000
+Message-ID: <188383.rc961532852@nixpkgs.nixlore.dev>
+In-Reply-To: <188383.rc956786830@nixpkgs.nixlore.dev>
+References: <188383@nixpkgs.nixlore.dev> <188383.rc956786830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188383#discussion_r961532852
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ecf103e98d9cc2996725fa4d8d315a7c52c8064.
+> diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  };
+> +}
+> +
+> +/*
+> +  Why split from ./default.nix?
+> +
+> +  ngtcp2 libs contain helpers to plug into various crypto libs (gnutls, patched openssl, ...).
+> +  Building multiple of them while keeping closures separable would be relatively complicated.
+
+The potential blowup in this comment is for the situation that got merged.  That is you maybe need (through different packages) ngtcp2 with both openssl and gnutls, in which case you get the core twice.  And the core is 0.3--0.4 MB.
