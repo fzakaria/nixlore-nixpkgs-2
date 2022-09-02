@@ -1,19 +1,15 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.keid-render-basic: Fix missing build tool
-Date: Fri, 02 Sep 2022 11:34:02 +0000
-Message-ID: <189438.c1235389811@nixpkgs.nixlore.dev>
-In-Reply-To: <189438@nixpkgs.nixlore.dev>
-References: <189438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [haskell-updates]: haskell.packages.ghc924.servant-*: fix with lens 5.2
+Date: Fri, 02 Sep 2022 11:36:25 +0000
+Message-ID: <189437.c1235391678@nixpkgs.nixlore.dev>
+In-Reply-To: <189437@nixpkgs.nixlore.dev>
+References: <189437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189438#issuecomment-1235389811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189437#issuecomment-1235391678
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dpwiz Thanks for sending this!
-
-We generally try to send all Haskell-related PRs to the `haskell-updates` branch.  Would be able to rebase onto there?
-
-Other than that, this LGTM.
+@ofborg build haskell.packages.ghc924.servant-docs haskell.packages.ghc924.servant-foreign haskell.packages.ghc924.servant-auth haskell.packages.ghc924.servant-auth-docs haskell.packages.ghc924.servant-auth-server haskell.packages.ghc924.servant-auth-swagger haskell.packages.ghc924.servant-multipart haskell.packages.ghc924.swagger2
