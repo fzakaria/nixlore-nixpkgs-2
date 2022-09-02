@@ -1,34 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vapoursynth: fix darwin build
-Date: Fri, 02 Sep 2022 12:51:16 +0000
-Message-ID: <189446.c1235468562@nixpkgs.nixlore.dev>
-In-Reply-To: <189446@nixpkgs.nixlore.dev>
-References: <189446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: 2.1.2 -> 2.1.3
+Date: Fri, 02 Sep 2022 12:51:36 +0000
+Message-ID: <189198.c1235468875@nixpkgs.nixlore.dev>
+In-Reply-To: <189198@nixpkgs.nixlore.dev>
+References: <189198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189446#issuecomment-1235468562
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189198#issuecomment-1235468875
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rnhmjoj oh, is this good enough?
+Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
 
-Well, at least the core library is working.
-You can try to see if the plugins machinery works by building something like this:
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.05
+git worktree add -d .worktree/backport-189198-to-staging-22.05 origin/staging-22.05
+cd .worktree/backport-189198-to-staging-22.05
+git checkout -b backport-189198-to-staging-22.05
+ancref=$(git merge-base 034175e4bea4e4b735d35fd06e04213f0777d4ff f79fa1478902aaf4c832a50a1176018d36bb524c)
+git cherry-pick -x $ancref..f79fa1478902aaf4c832a50a1176018d36bb524c
 ```
-(vapoursynth.withPlugins [ ffms ])
-```
-
-If the editor is broken you can also try mpv, I guess it should be working on darwin.
-Try this overlay:
-```
-(self: super: {
-  mpv-unwrapped = super.mpv-unwrapped.override {
-    vapoursynthSupport = true;
-    vapoursynth = with self; vapoursynth.withPlugins
-      [ vapoursynth-mvtools ffms ];
-  };
-})
-```
-You can then try a filter like [this one](https://gist.github.com/phiresky/4bfcfbbd05b3c2ed8645).
