@@ -1,29 +1,39 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Fri, 02 Sep 2022 15:44:13 +0000
-Message-ID: <189318.rc961811767@nixpkgs.nixlore.dev>
-In-Reply-To: <189318.rc961793524@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev> <189318.rc961793524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maple-font: init at 5.5
+Date: Fri, 02 Sep 2022 15:46:14 +0000
+Message-ID: <189482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961811767
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189482
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -275,16 +275,16 @@ rec {
-> [...]
->    */
->    literalDocBook = text:
->      if ! isString text then throw "literalDocBook expects a string."
-> -    else { _type = "literalDocBook"; inherit text; };
-> +    else
-> +      lib.warn
-> +        "literalDocBook is deprecated, use literalMD instead"
-> +        { _type = "literalDocBook"; inherit text; };
+###### Description of changes
 
-wouldn't that only delay the annoyance to third-party modules by one release? if they want to not see warnings during the last release that supports both docbook and markdown they'll still have to write docs twice for that period or work with a common denominator. especially for modules that are rarely or never used with unstable, they'd see the same brick wall of deprecation notices, only later?
+###### Things done
 
-we honestly don't quite follow how moving the warnings into the future will make anything nicer for folks unless every module maintainer reads the complete release notes and acts upon them quickly (which seems rather unlikely)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189482
+base-commit: 89d52414c6bc07f1aecd5ae5651febb7aa1238bb
