@@ -1,43 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] open-vm-tools: 12.0.5 -> 12.1.0
-Date: Fri, 02 Sep 2022 22:32:24 +0000
-Message-ID: <189519.patch.46859851fca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] lib/systems/inspect.nix: add isAarch
+Date: Fri, 02 Sep 2022 22:32:25 +0000
+Message-ID: <189519.patch.9b4eeddef3f4@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/46859851fca70484fe2f4a8601ad6aa206883083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/9b4eeddef3f4930485d089dd385f12d6a58b06c7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.vmware.com/security/advisories/VMSA-2022-0024.html
-https://www.openwall.com/lists/oss-security/2022/08/23/3
-
-Fixes: CVE-2022-31676
-(cherry picked from commit 59d86c1e1b60938b87a947e15aa3c1fa3f35d883)
+(cherry picked from commit c6b0b4d0b1157979322b9a08da9433d5f3b2dfec)
 ---
- pkgs/applications/virtualization/open-vm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/systems/inspect.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 02c25dd86bd4..d62964d10959 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "open-vm-tools";
--  version = "12.0.5";
-+  version = "12.1.0";
- 
-   src = fetchFromGitHub {
-     owner  = "vmware";
-     repo   = "open-vm-tools";
-     rev    = "stable-${version}";
--    sha256 = "sha256-rjYYRh4ZWAd9iELW2/4PZvMOfQfgwtGcrI2icaed2Eg=";
-+    hash = "sha256-PgrLu0Bm9Vom5WNl43312QFWKojdXDAGn3Nvj4hzPrQ=";
-   };
- 
-   sourceRoot = "${src.name}/open-vm-tools";
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 00cbe4f012cb..7ef019845f47 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -17,6 +17,7 @@ rec {
+     isx86          = { cpu = { family = "x86"; }; };
+     isAarch32      = { cpu = { family = "arm"; bits = 32; }; };
+     isAarch64      = { cpu = { family = "arm"; bits = 64; }; };
++    isAarch        = { cpu = { family = "arm"; }; };
+     isMips         = { cpu = { family = "mips"; }; };
+     isMips32       = { cpu = { family = "mips"; bits = 32; }; };
+     isMips64       = { cpu = { family = "mips"; bits = 64; }; };
