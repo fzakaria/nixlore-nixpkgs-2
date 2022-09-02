@@ -1,28 +1,23 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "benjajaja" <benjajaja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokuwiki: 2020-07-29 -> 2022-07-31
-Date: Fri, 02 Sep 2022 08:59:50 +0000
-Message-ID: <184827.c1235251098@nixpkgs.nixlore.dev>
-In-Reply-To: <184827@nixpkgs.nixlore.dev>
-References: <184827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pista: init at 0.1.5-unstable-2023-02-20
+Date: Fri, 02 Sep 2022 09:19:24 +0000
+Message-ID: <184768.rc961475400@nixpkgs.nixlore.dev>
+In-Reply-To: <184768.rc950596721@nixpkgs.nixlore.dev>
+References: <184768@nixpkgs.nixlore.dev> <184768.rc950596721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184827#issuecomment-1235251098
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184768#discussion_r961475400
+X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This modification to dokuwiki module makes the test passing:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36275,4 +36275,6 @@ with pkgs;
+>    swift-corelibs-libdispatch = callPackage ../development/libraries/swift-corelibs-libdispatch { };
+>  
+>    swaysettings = callPackage ../applications/misc/swaysettings { };
+> +
+> +  pista = callPackage ../misc/pista { };
 
-```
---- a/nixos/modules/services/web-apps/dokuwiki.nix
-+++ b/nixos/modules/services/web-apps/dokuwiki.nix
-@@ -318,6 +318,7 @@ in
-       "d ${stateDir hostName}/cache 0750 ${user} ${webserver.group} - -"
-       "d ${stateDir hostName}/index 0750 ${user} ${webserver.group} - -"
-       "d ${stateDir hostName}/locks 0750 ${user} ${webserver.group} - -"
-+      "d ${stateDir hostName}/log 0750 ${user} ${webserver.group} - -"
-       "d ${stateDir hostName}/media 0750 ${user} ${webserver.group} - -"
-       "d ${stateDir hostName}/media_attic 0750 ${user} ${webserver.group} - -"
-       "d ${stateDir hostName}/media_meta 0750 ${user} ${webserver.group} - -"
-```
+It doesn't seem to be alphabetically sorted or grouped :thinking:
