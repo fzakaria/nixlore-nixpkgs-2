@@ -1,33 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nss_latest: 3.81 -> 3.82
-Date: Fri, 02 Sep 2022 22:31:12 +0000
-Message-ID: <189519.patch.e9ee8fe5c7e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge pull request #187930 from NixOS/backport-187357-to-staging-22.05
+Date: Fri, 02 Sep 2022 22:31:13 +0000
+Message-ID: <189519.patch.c5f4d2c43a52@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/e9ee8fe5c7e2b5a657a450daf3bacbcbdf5d0b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/c5f4d2c43a5255cd70f9eaf26f5fa202bfdb2ec0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_82.rst
-(cherry picked from commit 1393dba6109b8ad62a4fc2cbe144f7daff9d642b)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 4a793bd7cecc..f313cc328822 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.81";
--  hash = "sha256-qL9fO7YXBo1X57FfPZ1SjxCa8NV98uqrBRm2Qj7czKY=";
-+  version = "3.82";
-+  hash = "sha256-Mr9nO3LC+ZU+07THAzq/WmytMChUokrliMV1plZ8FXM=";
- }
+[nixlore: commit c5f4d2c43a5255cd70f9eaf26f5fa202bfdb2ec0 is a merge and has no patch of its own.]
