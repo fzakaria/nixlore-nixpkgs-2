@@ -1,32 +1,15 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] kernel: only enable PINCTRL_AMD on 5.19+
-Date: Fri, 02 Sep 2022 22:31:19 +0000
-Message-ID: <189519.patch.1df6238154db@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Merge #187740: thunderbird*-102: 102.0.3 -> 102.1.2
+Date: Fri, 02 Sep 2022 22:31:20 +0000
+Message-ID: <189519.patch.06ac9cdfe43f@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/1df6238154db1edb9da71846b00dbe2cc9148e28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/06ac9cdfe43f3c0fecfe98258996820c6005c6ea
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e901eeae0da1f2a4342e9773021e8131d54319f)
----
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 26edac0cae5d..e1d4cdb83648 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -847,7 +847,7 @@ let
-       MTRR_SANITIZER     = yes;
-       NET_FC             = yes; # Fibre Channel driver support
-       # Needed for touchpads to work on some AMD laptops
--      PINCTRL_AMD        = yes;
-+      PINCTRL_AMD        = whenAtLeast "5.19" yes;
-       # GPIO on Intel Bay Trail, for some Chromebook internal eMMC disks
-       PINCTRL_BAYTRAIL   = yes;
-       # GPIO for Braswell and Cherryview devices
+[nixlore: commit 06ac9cdfe43f3c0fecfe98258996820c6005c6ea is a merge and has no patch of its own.]
