@@ -1,40 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] tig: 2.5.6 -> 2.5.7
-Date: Fri, 02 Sep 2022 22:32:34 +0000
-Message-ID: <189519.patch.fe7dd7398e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] Merge pull request #188374 from NixOS/backport-188355-to-release-22.05
+Date: Fri, 02 Sep 2022 22:32:35 +0000
+Message-ID: <189519.patch.24fa2dcd926c@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/fe7dd7398e7be78560428ff0988850e0132601a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/24fa2dcd926cfd9e07a1aa967ffeaca364916146
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit 219fd334e08c4a48d78a7f3f1e787f96fd779def)
----
- .../version-management/git-and-tools/tig/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-index bf8168b5ca5f..f4416dcc1340 100644
---- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tig";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "jonas";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-WJtva3LbzVqtcAt0kmnti3RZTPg/CBjk6JQYa2VzpSQ=";
-+    sha256 = "sha256-D5NQaxkGhwyBoScI7fZxnSHC0ABmsUeRf8pZCKooV3w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper autoreconfHook asciidoc xmlto docbook_xsl docbook_xml_dtd_45 findXMLCatalogs pkg-config ];
+[nixlore: commit 24fa2dcd926cfd9e07a1aa967ffeaca364916146 is a merge and has no patch of its own.]
