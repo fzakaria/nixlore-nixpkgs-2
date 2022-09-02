@@ -1,39 +1,64 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] lots of cross fixes
-Date: Fri, 02 Sep 2022 02:36:29 +0000
-Message-ID: <189397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gtk4: fix cross
+Date: Fri, 02 Sep 2022 02:36:30 +0000
+Message-ID: <189397.patch.237da4a2c046@nixpkgs.nixlore.dev>
+In-Reply-To: <189397@nixpkgs.nixlore.dev>
+References: <189397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/237da4a2c046b26f20614ae62b2b24fbfa759358
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189397
-base-commit: 84462371ebdff40d6303232a0f7372bcf0886084
+ pkgs/development/libraries/gtk/4.x.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index fc3e39b02261..07472e736e5d 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -42,6 +42,7 @@
+ , vulkan-headers
+ , wayland
+ , wayland-protocols
++, wayland-scanner
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? stdenv.isLinux
+ , cups
+@@ -77,6 +78,10 @@ stdenv.mkDerivation rec {
+     sha256 = "e7/k0TVp98KX7UmDSscmPjGLe/EC0ycctGbVlx9ZrnA=";
+   };
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
+@@ -88,6 +93,7 @@ stdenv.mkDerivation rec {
+     sassc
+     gi-docgen
+     libxml2 # for xmllint
++    wayland-scanner
+   ] ++ setupHooks;
+ 
+   buildInputs = [
+@@ -183,6 +189,14 @@ stdenv.mkDerivation rec {
+ 
+     chmod +x ''${files[@]}
+     patchShebangs ''${files[@]}
++
++  '' +
++  # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
++  # it should be a build-time dep for build
++  # TODO: send upstream
++  ''
++    substituteInPlace meson.build \
++      --replace "'gi-docgen', ver" "'gi-docgen', native:true, ver"
+   '';
+ 
+   preInstall = ''
