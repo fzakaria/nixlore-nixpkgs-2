@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplorer: init at unstable-2022-08-11
-Date: Thu, 01 Sep 2022 23:21:45 +0000
-Message-ID: <187547.c1234895145@nixpkgs.nixlore.dev>
-In-Reply-To: <187547@nixpkgs.nixlore.dev>
-References: <187547@nixpkgs.nixlore.dev>
+Subject: Re: libsoundio fails to build on macOS 12.5.1 (21G83) Mac mini (M1, 2020)
+Date: Fri, 02 Sep 2022 00:05:43 +0000
+Message-ID: <187375.closed.1662077143@nixpkgs.nixlore.dev>
+In-Reply-To: <187375@nixpkgs.nixlore.dev>
+References: <187375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187547#issuecomment-1234895145
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187375
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1164
+Closed.
