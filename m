@@ -1,27 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] arduino-language-server: init at 0.7.1
-Date: Fri, 02 Sep 2022 09:09:55 +0000
-Message-ID: <189368.rc961465757@nixpkgs.nixlore.dev>
-In-Reply-To: <189368@nixpkgs.nixlore.dev>
-References: <189368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkradiant: init at 1.5-2022-07-31
+Date: Fri, 02 Sep 2022 09:13:44 +0000
+Message-ID: <189287.rc961469223@nixpkgs.nixlore.dev>
+In-Reply-To: <189287.patch.024010b18d0f@nixpkgs.nixlore.dev>
+References: <189287@nixpkgs.nixlore.dev> <189287.patch.024010b18d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189368#discussion_r961465757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189287#discussion_r961469223
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/arduino/arduino-language-server/default.nix b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/applications/misc/gtkradiant/default.nix b/pkgs/applications/misc/gtkradiant/default.nix
+> @@ -0,0 +1,161 @@
 > [...]
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,lib}
+> +    cp -ar install $out/lib/gtkradiant
 > +
-> +buildGoModule rec {
-> +  pname = "arduino-language-server";
-> +  version = "0.7.1";
+> +    ln -s ../lib/gtkradiant/radiant.bin $out/bin/gtkradiant
+> +    ln -s ../lib/gtkradiant/{q3map2,q3map2_urt,q3data} $out/bin/
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "arduino";
-> +    repo = pname;
+> +    copyDesktopItems
 
-While widely used, `repo` and `pname` semantically are not equal. For example, we can change `pname` of derivation with `overrideAttrs`, but in such case `repo` will be invalid.
+```suggestion
+```
+That's post install hook.
