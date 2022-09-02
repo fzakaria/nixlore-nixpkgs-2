@@ -1,49 +1,27 @@
-From: "Lukas Epple" <lukas.epple@possehl-analytics.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.packages.ghc924.servant-*: make work with lens 5.2
-Date: Fri, 02 Sep 2022 10:38:53 +0000
-Message-ID: <189437.patch.573045038e32@nixpkgs.nixlore.dev>
-In-Reply-To: <189437@nixpkgs.nixlore.dev>
-References: <189437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Fri, 02 Sep 2022 10:41:50 +0000
+Message-ID: <189305.rc961543716@nixpkgs.nixlore.dev>
+In-Reply-To: <189305.rc960998659@nixpkgs.nixlore.dev>
+References: <189305@nixpkgs.nixlore.dev> <189305.rc960998659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189437/commits/573045038e3276079264ff32b1d044634bd95211
-X-GitHub-Login: l-epple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305#discussion_r961543716
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the linked PR for details, lens 5.2 is still forbidden for the
-servant pkgs that use it, but works with zero code changes.
----
- .../haskell-modules/configuration-ghc-9.2.x.nix  | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/potreeconverter/default.nix b/pkgs/applications/graphics/potreeconverter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Create multi res point cloud to use with potree";
+> +    homepage = "https://github.com/potree/PotreeConverter";
+> +    license = licenses.bsd2;
+> +    maintainers = with maintainers; [ matthewcroughan ];
+> +    platforms = with platforms; linux;
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 53794e9b2561..41228cfb294b 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -130,9 +130,23 @@ self: super: {
-   retrie = doDistribute (dontCheck self.retrie_1_2_0_1);
-   singleton-bool = doJailbreak super.singleton-bool;
-   servant = doJailbreak super.servant;
--  servant-auth = doJailbreak super.servant-auth;
-   servant-swagger = doJailbreak super.servant-swagger;
-+
-+  # 2022-09-02: Too strict bounds on lens
-+  # https://github.com/haskell-servant/servant/pull/1607/files
-+  servant-docs = doJailbreak super.servant-docs;
-+  servant-foreign = doJailbreak super.servant-foreign;
-+  servant-auth = doJailbreak super.servant-auth;
-+  servant-auth-docs = doJailbreak super.servant-auth-docs;
-+  servant-auth-server = doJailbreak super.servant-auth-server;
-   servant-auth-swagger = doJailbreak super.servant-auth-swagger;
-+  # 2022-09-02: Too strict bounds on lens
-+  # https://github.com/haskell-servant/servant-multipart/pull/64
-+  servant-multipart = doJailbreak super.servant-multipart;
-+  # 2022-09-02: Too strict bounds on lens
-+  # https://github.com/GetShopTV/swagger2/pull/242
-+  swagger2 = doJailbreak super.swagger2;
-+
-   shelly = doJailbreak super.shelly;
-   splitmix = doJailbreak super.splitmix;
-   tasty-hspec = doJailbreak super.tasty-hspec;
+Yes, I've made a mistake here as well, my bad.
