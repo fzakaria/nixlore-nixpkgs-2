@@ -1,39 +1,41 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kissat: 2.0.1 -> 3.0.0
-Date: Fri, 02 Sep 2022 08:25:59 +0000
-Message-ID: <189414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kissat: 2.0.1 -> 3.0.0
+Date: Fri, 02 Sep 2022 08:26:00 +0000
+Message-ID: <189414.patch.c8546067ce75@nixpkgs.nixlore.dev>
+In-Reply-To: <189414@nixpkgs.nixlore.dev>
+References: <189414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189414/commits/c8546067ce75a48517dc75d780c87abbd86037e2
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/arminbiere/kissat/releases/tag/rel-3.0.0
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189414
-base-commit: 09e963e41be041ec7b5d4e6778043b17798402b7
+ pkgs/applications/science/logic/kissat/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/kissat/default.nix b/pkgs/applications/science/logic/kissat/default.nix
+index 08be0740117a..772e9c22a59a 100644
+--- a/pkgs/applications/science/logic/kissat/default.nix
++++ b/pkgs/applications/science/logic/kissat/default.nix
+@@ -4,14 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kissat";
+-  version = "2.0.1";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "arminbiere";
+     repo = "kissat";
+-    # https://github.com/arminbiere/kissat/issues/18
+-    rev = "abfa45fb782fa3b7c6e2eb6b939febe74d7270b7";
+-    sha256 = "06pbmkjxgf2idhsrd1yzvbxr2wf8l06pjb38bzbygm6n9ami89b8";
++    rev = "rel-${version}";
++    sha256 = "sha256-C1lvkyYgFNhV7jGVLlrpJ5zZ8SFHg8g+iW1lDczhpBM=";
+   };
+ 
+   outputs = [ "out" "dev" "lib" ];
