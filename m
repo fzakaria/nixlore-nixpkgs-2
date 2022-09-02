@@ -1,17 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorch / pytorch-bin behave diffrently wrt cuda
-Date: Fri, 02 Sep 2022 01:14:40 +0000
-Message-ID: <189372.c1234958705@nixpkgs.nixlore.dev>
-In-Reply-To: <189372@nixpkgs.nixlore.dev>
-References: <189372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovmfvartool: init at unstable-2021-06-16
+Date: Fri, 02 Sep 2022 01:16:24 +0000
+Message-ID: <189216.rc961211556@nixpkgs.nixlore.dev>
+In-Reply-To: <189216.patch.22bedaa70914@nixpkgs.nixlore.dev>
+References: <189216@nixpkgs.nixlore.dev> <189216.patch.22bedaa70914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189372#issuecomment-1234958705
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189216#discussion_r961211556
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure there's much to be done here. The binary Pytorch wheels ship with the redistributable CUDA binaries because that's how upstream has chosen to package them, and evidently Tensorflow's upstream didn't include them. Nixpkgs does not enable CUDA support in source builds by default, both because CUDA is unfree software so Hydra will not cache them anyway, and because CUDA toolkits cannot be redistributed with the source components.
+> diff --git a/pkgs/applications/virtualization/ovmfvartool/default.nix b/pkgs/applications/virtualization/ovmfvartool/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    install -m 755 ovmfvartool $out/bin/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Parse and generate OVMF_VARS.fd from Yaml";
+> +    homepage = "https://github.com/hlandau/ovmfvartool";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ baloo ];
 
-You are welcome to build Pytorch from source with CUDA yourself simply by overriding with `cudaSupport = true;` but be warned this will take a few dozen CPU hours; less if you set the `cudaArchList` to only what you need for your specific card. Alternately, you can use the Nixpkgs CUDA maintainers cache as described [on the wiki](https://nixos.wiki/wiki/CUDA), or just use the binary distribution of Pytorch.
+Can you add me as a maintainer please?
