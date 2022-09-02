@@ -1,41 +1,50 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] [22.05] Prepare for backporting Chromium M105
-Date: Fri, 02 Sep 2022 22:33:05 +0000
-Message-ID: <189520@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] chromium: improve kerberos support
+Date: Fri, 02 Sep 2022 22:33:06 +0000
+Message-ID: <189520.patch.c4bd47953256@nixpkgs.nixlore.dev>
+In-Reply-To: <189520@nixpkgs.nixlore.dev>
+References: <189520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189520/commits/c4bd47953256b19f0f6991f84e17b56dba26a353
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This only changes the wrapper (i.e., no full Chromium rebuilds are required).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit acef4bfe614d4b826015498b9dff2052516523c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189520
-base-commit: 253ccce6afbbe035026ba5bcc099349c9a73d243
+ pkgs/applications/networking/browsers/chromium/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 5bd24faafe40..79a53fbfea47 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -3,7 +3,7 @@
+ , glib, gtk3, gnome, gsettings-desktop-schemas, gn, fetchgit
+ , libva, pipewire, wayland
+ , gcc, nspr, nss, runCommand
+-, lib
++, lib, libkrb5
+ 
+ # package customization
+ # Note: enable* flags should not require full rebuilds (i.e. only affect the wrapper)
+@@ -169,13 +169,16 @@ in stdenv.mkDerivation {
+ 
+     # needed for XDG_ICON_DIRS
+     gnome.adwaita-icon-theme
++
++    # Needed for kerberos at runtime
++    libkrb5
+   ];
+ 
+   outputs = ["out" "sandbox"];
+ 
+   buildCommand = let
+     browserBinary = "${chromiumWV}/libexec/chromium/chromium";
+-    libPath = lib.makeLibraryPath [ libva pipewire wayland gtk3 ];
++    libPath = lib.makeLibraryPath [ libva pipewire wayland gtk3 libkrb5 ];
+ 
+   in with lib; ''
+     mkdir -p "$out/bin"
