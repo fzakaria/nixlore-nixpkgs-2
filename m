@@ -1,36 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Stefan Radziuk" <stefan@radziuk.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] chromiumDev: 106.0.5245.0 -> 106.0.5249.12
-Date: Fri, 02 Sep 2022 22:33:28 +0000
-Message-ID: <189520.patch.1bc63f680d86@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/25] google-chrome: add commandLineArgs after wayland flags (#189199)
+Date: Fri, 02 Sep 2022 22:33:29 +0000
+Message-ID: <189520.patch.dfa1f11a34b7@nixpkgs.nixlore.dev>
 In-Reply-To: <189520@nixpkgs.nixlore.dev>
 References: <189520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189520/commits/1bc63f680d868148f159ba97ccaba13f9d6c3b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189520/commits/dfa1f11a34b7ca8b05310648d511ff3ceee13afa
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50e7538f3e57eaa3ebd8778903204ef39b7d8129)
+(cherry picked from commit 1be806f07f1393fabe37badb3ff66fe17058e7b6)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/google-chrome/default.nix             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index bbdb3b3a9291..ac20f8ae5ccd 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "106.0.5245.0",
--    "sha256": "1hpp5gcajmjf2wvgrnsrfwl879gj8w8b6asn79raqj1qf2pa7wxg",
--    "sha256bin64": "1d4v2mwpbn3h533lkh8270hmj71ag9ivh7ns03qifsqsl9jv4zdv",
-+    "version": "106.0.5249.12",
-+    "sha256": "0brqn9rs3z3fdsnzjq2mr4p5c6d5fjllhfjfg39z3zmijcmd7f5y",
-+    "sha256bin64": "1giay4nfcyczzcgrrdxrizd4pkiy7hqqc4ni6jg4rnbalh72p78n",
-     "deps": {
-       "gn": {
-         "version": "2022-08-11",
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 4d096f46ce08..61c46a25208a 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -147,8 +147,8 @@ in stdenv.mkDerivation {
+       --prefix PATH            : "$binpath" \
+       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
+       --set CHROME_WRAPPER  "google-chrome-$dist" \
+-      --add-flags ${escapeShellArg commandLineArgs} \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}" \
++      --add-flags ${escapeShellArg commandLineArgs}
+ 
+     for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
+       patchelf --set-rpath $rpath $elf
