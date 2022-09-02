@@ -1,15 +1,20 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
-Date: Fri, 02 Sep 2022 11:58:49 +0000
-Message-ID: <189075.c1235414219@nixpkgs.nixlore.dev>
-In-Reply-To: <189075@nixpkgs.nixlore.dev>
-References: <189075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrs: 0.9.7 -> 0.9.9
+Date: Fri, 02 Sep 2022 11:59:41 +0000
+Message-ID: <189440.r1094757163@nixpkgs.nixlore.dev>
+In-Reply-To: <189440@nixpkgs.nixlore.dev>
+References: <189440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#issuecomment-1235414219
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189440#pullrequestreview-1094757163
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the disk encryption unlocking problems I reported at https://github.com/NixOS/nixpkgs/issues/188998#issuecomment-1235372391. :+1:
+Approved.
+
+* [x] Built and run on `x86_64-linux`
+* [x] The VM test succeeds
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
