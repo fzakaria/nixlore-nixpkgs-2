@@ -1,80 +1,72 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vapoursynth: plugins partial fix for darwin
-Date: Fri, 02 Sep 2022 11:52:40 +0000
-Message-ID: <189446.patch.139fef7ba21d@nixpkgs.nixlore.dev>
-In-Reply-To: <189446@nixpkgs.nixlore.dev>
-References: <189446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
+Date: Fri, 02 Sep 2022 11:57:35 +0000
+Message-ID: <189075.c1235413014@nixpkgs.nixlore.dev>
+In-Reply-To: <189075@nixpkgs.nixlore.dev>
+References: <189075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189446/commits/139fef7ba21ddddd025060ad4a5f37cac15d463c
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#issuecomment-1235413014
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vapoursynth/default.nix     |  2 +-
- .../libraries/vapoursynth/plugin-interface.nix         | 10 ++++++----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+As that might be easier to reason about, here's the effective diff of 4d6a9a0ba12c03382940eb3fa7dc086a459423b7 (from #183904) & ef6dd14be4d03a59fe8c67d2b97fda35b9854919 (this PR) combined:
 
-diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index 74d77a18ec0e..a63af5f51219 100644
---- a/pkgs/development/libraries/vapoursynth/default.nix
-+++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+```diff
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 94c1c0514f9..061e144182c 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -8,10 +8,10 @@ let
  
-     withPlugins = import ./plugin-interface.nix {
-       inherit lib python3 buildEnv writeText runCommandCC stdenv runCommand
--        vapoursynth makeWrapper withPlugins;
-+        vapoursynth makeWrapper patchelf withPlugins;
-     };
-   };
+   makeColor = i: concatMapStringsSep "," (x: "0x" + substring (2*i) 2 x);
  
-diff --git a/pkgs/development/libraries/vapoursynth/plugin-interface.nix b/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-index 95df3c97747f..98c17a171d99 100644
---- a/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-+++ b/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-@@ -1,5 +1,5 @@
- { lib, python3, buildEnv, writeText, runCommandCC, stdenv, runCommand
--, vapoursynth, makeWrapper, withPlugins }:
-+, vapoursynth, makeWrapper, patchelf, withPlugins }:
+-  isUnicode = hasSuffix "UTF-8" (toUpper config.i18n.defaultLocale);
++  isUnicode = config.i18n.defaultCharacterSet == "UTF-8";
  
- plugins: let
-   pythonEnvironment = python3.buildEnv.override {
-@@ -39,12 +39,12 @@ plugins: let
-   ext = stdenv.targetPlatform.extensions.sharedLibrary;
- in
- runCommand "${vapoursynth.name}-with-plugins" {
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ] ++ (lib.optionals (!stdenv.isDarwin) [ patchelf ]);
-   passthru = {
-     inherit python3;
-     withPlugins = plugins': withPlugins (plugins ++ plugins');
-   };
--} ''
-+} (''
-   mkdir -p \
-     $out/bin \
-     $out/lib/pkgconfig \
-@@ -69,6 +69,7 @@ runCommand "${vapoursynth.name}-with-plugins" {
-       ln -s $pythonPlugin $out/''${pythonPlugin#"${pythonEnvironment}/"}
-   done
+   optimizedKeymap = pkgs.runCommand "keymap" {
+-    nativeBuildInputs = [ pkgs.buildPackages.kbd ];
++    nativeBuildInputs = with pkgs.buildPackages; [ kbd ];
+     LOADKEYS_KEYMAP_PATH = "${consoleEnv pkgs.kbd}/share/keymaps/**";
+     preferLocalBuild = true;
+   } ''
+@@ -130,7 +130,7 @@ in
+     })
  
-+'' + (lib.optionalString (!stdenv.isDarwin) ''
-   for binaryFile in \
-       lib/libvapoursynth${ext} \
-       lib/libvapoursynth-script${ext}.0.0.0
-@@ -95,6 +96,7 @@ runCommand "${vapoursynth.name}-with-plugins" {
-           --output $out/$binaryFile \
-           ${vapoursynth}/$binaryFile
-   done
-+'') + ''
+     (mkIf setVconsole (mkMerge [
+-      { environment.systemPackages = [ pkgs.kbd ];
++      { environment.systemPackages = with pkgs; [ kbd ];
  
-   ln -s \
-       ${pluginLoader}/lib/libvapoursynth-nix-plugins${ext} \
-@@ -110,4 +112,4 @@ runCommand "${vapoursynth.name}-with-plugins" {
+         # Let systemd-vconsole-setup.service do the work of setting up the
+         # virtual consoles.
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index b78e6784885..42e2b640332 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -40,6 +40,22 @@ with lib;
+         '';
+       };
  
-   makeWrapper $out/bin/.vspipe-wrapped $out/bin/vspipe \
-       --prefix PYTHONPATH : $out/${python3.sitePackages}
--''
-+'')
++      defaultCharacterSet = mkOption {
++        type = types.str;
++        default = lib.last (builtins.split "\\." (
++          builtins.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] config.i18n.defaultLocale
++        ));
++        defaultText = literalExpression ''
++          lib.last (builtins.split "\\." (
++            builtins.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] config.i18n.defaultLocale
++          ))
++        '';
++        example = "UTF-8";
++        description = lib.mdDoc ''
++          The default character set.
++        '';
++      };
++
+       extraLocaleSettings = mkOption {
+         type = types.attrsOf types.str;
+         default = {};
+
+```
