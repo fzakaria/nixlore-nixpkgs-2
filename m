@@ -1,41 +1,70 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] werf: 1.2.167 -> 1.2.168
-Date: Fri, 02 Sep 2022 17:03:32 +0000
-Message-ID: <189489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] werf: 1.2.167 -> 1.2.168
+Date: Fri, 02 Sep 2022 17:03:33 +0000
+Message-ID: <189489.patch.ce71b9689620@nixpkgs.nixlore.dev>
+In-Reply-To: <189489@nixpkgs.nixlore.dev>
+References: <189489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189489/commits/ce71b9689620f3d129ed6e56895993e024abc845
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also enabled unit tests and added build parity with upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189489
-base-commit: d8b1d3e4c407ff2d9b0cf1aa9eeb364cb58047a1
+ .../networking/cluster/werf/default.nix       | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
+index 7d1c1912ee23..d7f9dc7bf89d 100644
+--- a/pkgs/applications/networking/cluster/werf/default.nix
++++ b/pkgs/applications/networking/cluster/werf/default.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "werf";
+-  version = "1.2.167";
++  version = "1.2.168";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     rev = "v${version}";
+-    sha256 = "sha256-ddrNrRRol4x/14AUdmavkpbqXvI4XSWhWXu7MXrJ9D4=";
++    hash = "sha256-/Shmnnpme1ffN7GMTryb4ddPlcAsruyWhFdjr1PJ3HM=";
+   };
+ 
+-  vendorSha256 = "sha256-E5yDk48O7zze8QTeLQ999QmB8XLkpKNZ8JQ2wVRMGCU=";
++  vendorHash = "sha256-E5yDk48O7zze8QTeLQ999QmB8XLkpKNZ8JQ2wVRMGCU=";
+ 
+   proxyVendor = true;
+ 
+@@ -29,6 +29,8 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs glibc.static ];
+ 
++  CGO_ENABLED = if stdenv.isLinux then 1 else 0;
++
+   ldflags = [
+     "-s"
+     "-w"
+@@ -50,8 +52,16 @@ buildGoModule rec {
+     "static_build"
+   ];
+ 
+-  # There are no tests for cmd/werf.
+-  doCheck = false;
++  preCheck = ''
++    # Test all targets.
++    unset subPackages
++
++    # Remove tests that require external services.
++    rm -rf \
++      integration/suites \
++      pkg/true_git/*test.go \
++      test/e2e
++  '';
+ 
+   postInstall = ''
+     installShellCompletion --cmd werf \
