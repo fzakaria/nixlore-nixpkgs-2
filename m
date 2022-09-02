@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] weblate: init at 4.13.1, add module
-Date: Fri, 02 Sep 2022 14:27:18 +0000
-Message-ID: <169797.rc961743338@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 15:01:15 +0000
+Message-ID: <169797.rc961775598@nixpkgs.nixlore.dev>
 In-Reply-To: <169797.rc961041926@nixpkgs.nixlore.dev>
 References: <169797@nixpkgs.nixlore.dev> <169797.rc961041926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961743338
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169797#discussion_r961775598
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  weblate-env = pkgs.writeShellScriptBin
 > +    "weblate-env"
 
-Precisely to be able to do admin tasks when needed, without having to use weird `weblate-env` runner. That is also a thing going out of way of upstream but a one much less convenient to use.
+> But why would one want to run the package outside NixOS in the first place? Upstreams intention seems to be, that you download the git repository on your server, run a few install scripts and then edit the settings.py by hand to your likings. Before you edit the file, their software isn't usable as well. I don't see why we should offer a way to use Weblate outside of a deployment framework, when upstream doesn't.
+
+As said, no strong feeling on this. It helps a lot to manage multi-instances, diagnose existing setups, etc.
+It can be done in a later PR if anyone has a need for it.
