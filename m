@@ -1,31 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxplayer-plparser: 1.0.2 -> 1.0.3
-Date: Fri, 02 Sep 2022 01:24:47 +0000
-Message-ID: <189389.c1234963365@nixpkgs.nixlore.dev>
-In-Reply-To: <189389@nixpkgs.nixlore.dev>
-References: <189389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fox: mark broken on darwin aarch64 only
+Date: Fri, 02 Sep 2022 01:33:10 +0000
+Message-ID: <189390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189389#issuecomment-1234963365
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189390
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### [libxplayer-plparser](https://github.com/linuxmint/xplayer-plparser): [1.0.2 → 1.0.3](https://github.com/linuxmint/xplayer-plparser/compare/1.0.2...1.0.3)
-- [x] [`Remove hadess from MAINTAINERS`](https://github.com/linuxmint/xplayer-plparser/commit/a5380e43340952309f6771bc26de89847798dc8f)
-- [x] [`Add CI configuration`](https://github.com/linuxmint/xplayer-plparser/commit/507b84bd9c0dd7c80a0f7333ce2a859ec138956d)
-  - Keywords: `command`
-- [x] [`Port to meson (#3)`](https://github.com/linuxmint/xplayer-plparser/commit/600ec3dd3705e1968f219ff8ea96aada51ab2f04)
-  - Tags: `master.lmde3` `master.mint18` `master.mint19`
-  - Files: `meson.build` `meson_options.txt` `configure.ac`
-  - Keywords: `bin` `usr` `command` `exec` `dependency`
-- [x] [`CI: Update targets`](https://github.com/linuxmint/xplayer-plparser/commit/58682a70318ee304271b116d6660beb41ed90cc9)
-- [x] [`Bump gmime dependency to version 3.0`](https://github.com/linuxmint/xplayer-plparser/commit/d788d588ad8d383ba82461ca84a52cd7f6e077e5)
-  - Files: `meson.build`
-  - Keywords: `dependency`
-- [x] [`CI: Update targets`](https://github.com/linuxmint/xplayer-plparser/commit/50b11ba676b6cb59197c8694a245d5615df112f3)
-- [x] [`1.0.3`](https://github.com/linuxmint/xplayer-plparser/commit/088731a2d9e92dbe6df3a4f6bc910e41f3676155)
-  - Tags: `1.0.3`
-  - Files: `meson.build`
-  - Keywords: `dependency`
+###### Description of changes
+
+fox compiles just fine on intel darwin and the example apps work.
+It was marked broken in 2018 - marking it not broken anymore.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189390
+base-commit: f75dd677441c1cffa27d6ae33b808f4c0928dc31
