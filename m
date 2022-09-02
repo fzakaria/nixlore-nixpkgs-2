@@ -1,65 +1,38 @@
-From: "dedsm" <dedsm@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 1password gui fails to open file dialog
-Date: Fri, 02 Sep 2022 10:15:50 +0000
-Message-ID: <189429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Fri, 02 Sep 2022 10:16:44 +0000
+Message-ID: <189305.rc961525457@nixpkgs.nixlore.dev>
+In-Reply-To: <189305.rc960998487@nixpkgs.nixlore.dev>
+References: <189305@nixpkgs.nixlore.dev> <189305.rc960998487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189429
-X-GitHub-Login: dedsm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305#discussion_r961525457
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to attach a file to a secret, 1password exits with an error:
-`GLib-GIO-ERROR **: No GSettings schemas are installed on the system`
+> diff --git a/pkgs/applications/graphics/potreeconverter/default.nix b/pkgs/applications/graphics/potreeconverter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      --replace "find_package(TBB REQUIRED)" ""
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
+> +    mv liblaszip.so $out/lib
+> +    mv PotreeConverter $out/bin
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open 1password
-2. Edit a password
-3. Try to attach a file
+One of the primary purposes of the `/nix/store` is that we don't need to care about permissions anymore. By putting it in `/bin`, I thought it was already marked as executable. What is the benefit of using `install -Dm755`? I thought permission bits other than 'execute' don't mean anything, as all the Nix store knows about is `execute`. Even if you set it to `755` or `655`, Nix will normalise it to either `0555` or `0444` according to the thesis.
 
-### Expected behavior
-File dialog opens
+See section `5.2 The Nix store` of https://edolstra.github.io/pubs/phd-thesis.pdf.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+> Also note that we do not keep any meta-information about files other than the executable bit
 
-### Additional context
-I managed to solve it (in a pretty much trial and error, not fully understanding) by overriding the attributes as described here: https://nixos.wiki/wiki/Packaging/Quirks_and_Caveats
+And on page 112
 
-also adding gtk to the buildInputs:
-```
-  programs._1password-gui = {
-    enable = true;
-    polkitPolicyOwners = [ "david" ];
-    gid = 5001;
-    package = unfree._1password-gui.overrideAttrs (oldAttrs: rec {
-      nativeBuildInputs = [ pkgs.wrapGAppsHook ];
-      buildInputs = [ pkgs.gtk3 ];
-    });
-  };
-```
-The file open dialog shows _but_ it's not the same as in the rest of the system
-
-### Notify maintainers
-
-@timstott @savannidgerinel @maxeaubrey @SebTM
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.3, NixOS, 22.05 (Quokka), 22.05.2777.16236dd7e33`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-unstable"`
- - channels(david): `"home-manager-22.05.tar.gz, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/189429
+> The permission on each file is set to octal 0444 or 0555, meaning that the file
+is readable by everyone and writable by nobody, but possibly has execute per-
+mission. Removing write permission prevents the path from being accidentally
+modified when it is used as an input to other derivations.
