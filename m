@@ -1,39 +1,31 @@
-From: "Lorenz Leutgeb" <lorenz@falsum.org>
+From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ulauncher: fix gobject-introspection
-Date: Fri, 02 Sep 2022 20:01:16 +0000
-Message-ID: <189505.patch.3a1054bfd9c4@nixpkgs.nixlore.dev>
-In-Reply-To: <189505@nixpkgs.nixlore.dev>
-References: <189505@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] fix: org.qt-project.qtcreator.desktop: No such file or directory
+Date: Fri, 02 Sep 2022 20:01:17 +0000
+Message-ID: <189504.patch.2310a2d1f331@nixpkgs.nixlore.dev>
+In-Reply-To: <189504@nixpkgs.nixlore.dev>
+References: <189504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189505/commits/3a1054bfd9c472c94587e88bc53985e8a198bbcd
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/2310a2d1f33155b89c9b0e2ddff95ade3999cbb2
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt to fix #188846 by doing the same as in #188350
 ---
- pkgs/applications/misc/ulauncher/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/qtcreator/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-index 63a8b485df53..491dd28435a9 100644
---- a/pkgs/applications/misc/ulauncher/default.nix
-+++ b/pkgs/applications/misc/ulauncher/default.nix
-@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication rec {
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index 6ffaca1c4c86..4717bc92c29f 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -69,8 +69,6 @@ stdenv.mkDerivation rec {
+   qtWrapperArgs = [ "--set-default PERFPROFILER_PARSER_FILEPATH ${lib.getBin perf}/bin" ];
  
-   nativeBuildInputs = with python3Packages; [
-     distutils_extra
-+    gobject-introspection
-     intltool
-     wrapGAppsHook
-     gdk-pixbuf
-@@ -40,7 +41,6 @@ python3Packages.buildPythonApplication rec {
-     gdk-pixbuf
-     glib
-     gnome.adwaita-icon-theme
--    gobject-introspection
-     gtk3
-     keybinder3
-     libappindicator
+   postInstall = ''
+-    mkdir -p $out/share/applications
+-    cp share/applications/org.qt-project.qtcreator.desktop $out/share/applications
+     substituteInPlace $out/share/applications/org.qt-project.qtcreator.desktop \
+       --replace "Exec=qtcreator" "Exec=$out/bin/qtcreator"
+   '';
