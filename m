@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.59.0 -> 1.59.1
-Date: Fri, 02 Sep 2022 13:53:39 +0000
-Message-ID: <189463.patch.8fab1c44c93a@nixpkgs.nixlore.dev>
-In-Reply-To: <189463@nixpkgs.nixlore.dev>
-References: <189463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy-sh: init module
+Date: Fri, 02 Sep 2022 13:57:16 +0000
+Message-ID: <189269.rc961708059@nixpkgs.nixlore.dev>
+In-Reply-To: <189269.rc960635375@nixpkgs.nixlore.dev>
+References: <189269@nixpkgs.nixlore.dev> <189269.rc960635375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189463/commits/8fab1c44c93a5e7d7d73bddbad686931d32857ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189269#discussion_r961708059
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +          type = types.str;
+> +          default = "";
+> +          description = "Public facing base URL of the service.";
+> +          example = "https://ntfy.sh";
+> +        };
+> +      };
+> +
+> +      default = { };
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index cd58c8a72846..4f3caefefa9b 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "exoscale-cli";
--  version = "1.59.0";
-+  version = "1.59.1";
- 
-   src = fetchFromGitHub {
-     owner = "exoscale";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-QLIxoCV+QL+uXmT0IdeztzefiOpW9xNVf0XuZPVpp/Y=";
-+    sha256 = "sha256-dkiUO68NtWU/GOOuJvihlOfnEjF+5sNSkOAttCrQEHI=";
-   };
- 
-   vendorSha256 = null;
+Yes, if no settings are given, the server will simply listen on :80
