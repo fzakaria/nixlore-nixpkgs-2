@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2022-08-26T19-53-15Z -> 2022-09-01T23-53-36Z
-Date: Fri, 02 Sep 2022 18:26:42 +0000
-Message-ID: <189494.patch.e2fc1711016f@nixpkgs.nixlore.dev>
-In-Reply-To: <189494@nixpkgs.nixlore.dev>
-References: <189494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkradiant: init at 1.5-2022-07-31
+Date: Fri, 02 Sep 2022 18:35:59 +0000
+Message-ID: <189287.rc961923563@nixpkgs.nixlore.dev>
+In-Reply-To: <189287.rc961469223@nixpkgs.nixlore.dev>
+References: <189287@nixpkgs.nixlore.dev> <189287.rc961469223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189494/commits/e2fc1711016f075e03f4069d06bb82abd18e7f83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189287#discussion_r961923563
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/gtkradiant/default.nix b/pkgs/applications/misc/gtkradiant/default.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,lib}
+> +    cp -ar install $out/lib/gtkradiant
+> +
+> +    ln -s ../lib/gtkradiant/radiant.bin $out/bin/gtkradiant
+> +    ln -s ../lib/gtkradiant/{q3map2,q3map2_urt,q3data} $out/bin/
+> +
+> +    copyDesktopItems
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 37a35d49fed5..a55b6d1a0e43 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2022-08-26T19-53-15Z";
-+  version = "2022-09-01T23-53-36Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-VZsByVcErl6dts8OlggEFnvA+9ds8ZgQvZkCb53bSac=";
-+    sha256 = "sha256-ceiwLyhpXM6Ia21KPO0nlYMcmLg0aOuCV7Iqb+djJ7o=";
-   };
- 
--  vendorSha256 = "sha256-eAHL8UsRllnZ5frWYxXXYlkvf9QmrcvJHx5wEcbGeM4=";
-+  vendorSha256 = "sha256-ziW1jxlyNiXoYP6z0Uea5XVxV5O094tmZNI0vHYofMk=";
- 
-   doCheck = false;
- 
+Ah, thanks!
