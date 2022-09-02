@@ -1,67 +1,41 @@
-From: "9glenda" <9glenda@users.noreply.github.com>
+From: "l-epple" <l-epple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nuclear error on launch
-Date: Fri, 02 Sep 2022 10:36:08 +0000
-Message-ID: <189436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [haskell-updates]: haskell.packages.ghc924.servant-*: fix with lens 5.2
+Date: Fri, 02 Sep 2022 10:38:50 +0000
+Message-ID: <189437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189436
-X-GitHub-Login: 9glenda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189437
+X-GitHub-Login: l-epple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When openin g nuclear I get an error and no window will open.
-After opening it in wayland (sucessful) I dont get an error anymore in Xorg but no output and no opening window
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p nuclea
-2. nuclear
+###### Description of changes
 
-### Expected behavior
-I expected nuclear to open. Dowloading the appimage from the nuclear website works fine.
+###### Things done
 
-### Screenshots
-my error
-```
-[nix-shell:~]$ nuclear
-      main › Something failed during app bootstrap
-      main › TypeError: Cannot read property 'indexOf' of undefined
-    at Function.t.getFileName (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2256:115456)
-    at t (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2256:114606)
-    at Object../node_modules/abstract-socket/lib/abstract_socket.js (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2250:281268)
-    at r (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:1:118)
-    at /nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2310:16707
-    at e.exports (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2310:17300)
-    at c (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2310:5923)
-    at Object.e.exports.sessionBus (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2310:6125)
-    at er.p.init (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2717:44369)
-    at new p (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2717:44188)
-    at new er (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2849:415211)
-    at Object.t.resolveInstance (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2679:35651)
-    at /nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2679:37852
-    at Array.map (<anonymous>)
-    at Object.t.resolveInstance (/nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2679:35421)
-    at /nix/store/hfm6y8h0bv31jm3yqfs4prndgp6yc950-nuclear-v0.6.6-extracted/resources/app.asar/dist/main.js:2679:37852
-```
-### Additional context
-Add any other context about the problem here.
+Get servant pkgs that use lens to work with GHC 9.2 and lens 5.2 and fix eval errors in 9.2 set.
 
-### Notify maintainers
-@Ivar
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.19, NixOS, 22.11 (Raccoon), 22.11.20220828.a63021a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(glenda): `"home-manager-22.05.tar.gz, nixpkgs"`
- - nixpkgs: `/home/glenda/.nix-defexpr/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189436
+GitHub: https://github.com/NixOS/nixpkgs/pull/189437
+base-commit: 6b17188503645e3fbe48f7dfb31d7c1e814b55ff
