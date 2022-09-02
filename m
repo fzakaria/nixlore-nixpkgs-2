@@ -1,30 +1,27 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuPG regression with YubiKey
-Date: Fri, 02 Sep 2022 01:01:31 +0000
-Message-ID: <188228.c1234952403@nixpkgs.nixlore.dev>
-In-Reply-To: <188228@nixpkgs.nixlore.dev>
-References: <188228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTux: explicitly link X libraries
+Date: Fri, 02 Sep 2022 01:54:18 +0000
+Message-ID: <188056.rc961224334@nixpkgs.nixlore.dev>
+In-Reply-To: <188056.rc960453441@nixpkgs.nixlore.dev>
+References: <188056@nixpkgs.nixlore.dev> <188056.rc960453441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188228#issuecomment-1234952403
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188056#discussion_r961224334
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That patch works for me with the home-manager module by applying the patch with `overrideAttrs`.
-```nix
-  programs.gpg = {
-    enable = true;
-    package = pkgs.gnupg.overrideAttrs (final: prev: {
-      patches = prev.patches ++ [
-        (pkgs.fetchpatch {
-          name = "fix-yubikey.patch";
-          url = "https://files.gnupg.net/file/data/io6l7fvfebflbqm44ll3/PHID-FILE-7ppyegfowo5do2d6izc4/file";
-          sha256 = "sha256-J/PLSz8yiEgtGv+r3BTGTHrikV70AbbHQPo9xbjaHFE=";
-        })
-      ];
-    });
-    # ...
-};
-```
+> diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
+> @@ -1,7 +1,10 @@
+> [...]
+> -}:
+> +{ lib, stdenv, fetchurl, cmake, pkg-config
+> +, boost, curl
+> +, SDL2, SDL2_image
+> +, libSM, libXext
+> +, libpng, freetype
+> +, libGLU, libGL, glew, glm
+> +, openal, libogg, libvorbis }:
+
+For a large number argument, I find grouping by categories much more readable than spreading it almost a-screen tall.
