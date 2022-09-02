@@ -1,1019 +1,446 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] debug icore.cpp
-Date: Fri, 02 Sep 2022 20:01:32 +0000
-Message-ID: <189504.patch.5eb4f6101d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] debug qtc.qbs qtcreator.pri
+Date: Fri, 02 Sep 2022 20:01:33 +0000
+Message-ID: <189504.patch.66ad69f5a34f@nixpkgs.nixlore.dev>
 In-Reply-To: <189504@nixpkgs.nixlore.dev>
 References: <189504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/5eb4f6101d572862a9ce697c6bf78d60b9939d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/66ad69f5a34fc10d2a0850329bf3fad42f8c747a
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/qtcreator/default.nix |   4 +
- pkgs/development/tools/qtcreator/icore.cpp   | 978 +++++++++++++++++++
- 2 files changed, 982 insertions(+)
- create mode 100644 pkgs/development/tools/qtcreator/icore.cpp
+ pkgs/development/tools/qtcreator/default.nix  |   2 +
+ pkgs/development/tools/qtcreator/qtc.qbs      | 108 +++++++
+ .../development/tools/qtcreator/qtcreator.pri | 291 ++++++++++++++++++
+ 3 files changed, 401 insertions(+)
+ create mode 100644 pkgs/development/tools/qtcreator/qtc.qbs
+ create mode 100644 pkgs/development/tools/qtcreator/qtcreator.pri
 
 diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index cb9057d937cb..df478d3becd2 100644
+index df478d3becd2..5e66d662e966 100644
 --- a/pkgs/development/tools/qtcreator/default.nix
 +++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -73,6 +73,10 @@ stdenv.mkDerivation rec {
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     cp -v ${./icore.cpp} src/plugins/coreplugin/icore.cpp
++    cp -v ${./qtc.qbs} qbs/modules/qtc/qtc.qbs
++    cp -v ${./qtcreator.pri} qtcreator.pri
    '';
- */
  
-+  postPatch = ''
-+    cp -v ${./icore.cpp} src/plugins/coreplugin/icore.cpp
-+  '';
-+
    #buildFlags = optional withDocumentation "docs";
- 
-   cmakeBuildType = "Debug";
-diff --git a/pkgs/development/tools/qtcreator/icore.cpp b/pkgs/development/tools/qtcreator/icore.cpp
+diff --git a/pkgs/development/tools/qtcreator/qtc.qbs b/pkgs/development/tools/qtcreator/qtc.qbs
 new file mode 100644
-index 000000000000..6c178092ff76
+index 000000000000..527bfe5e6ddf
 --- /dev/null
-+++ b/pkgs/development/tools/qtcreator/icore.cpp
-@@ -0,0 +1,978 @@
-+// Copyright (C) 2016 The Qt Company Ltd.
-+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0+ OR GPL-3.0 WITH Qt-GPL-exception-1.0
-+
-+#include "icore.h"
-+
-+#include "coreplugintr.h"
-+#include "dialogs/settingsdialog.h"
-+#include "windowsupport.h"
-+
-+#include <app/app_version.h>
-+
-+#include <extensionsystem/pluginmanager.h>
-+
-+#include <utils/algorithm.h>
-+#include <utils/environment.h>
-+#include <utils/fileutils.h>
-+#include <utils/qtcassert.h>
-+
-+#include <QApplication>
-+#include <QDebug>
-+#include <QLibraryInfo>
-+#include <QStandardPaths>
-+#include <QSysInfo>
-+
-+/*!
-+    \namespace Core
-+    \inmodule QtCreator
-+    \brief The Core namespace contains all classes that make up the Core plugin
-+    which constitute the basic functionality of \QC.
-+*/
-+
-+/*!
-+    \enum Core::FindFlag
-+    This enum holds the find flags.
-+
-+    \value FindBackward
-+           Searches backwards.
-+    \value FindCaseSensitively
-+           Considers case when searching.
-+    \value FindWholeWords
-+           Finds only whole words.
-+    \value FindRegularExpression
-+           Uses a regular epression as a search term.
-+    \value FindPreserveCase
-+           Preserves the case when replacing search terms.
-+*/
-+
-+/*!
-+    \enum Core::ICore::ContextPriority
-+
-+    This enum defines the priority of additional contexts.
-+
-+    \value High
-+           Additional contexts that have higher priority than contexts from
-+           Core::IContext instances.
-+    \value Low
-+           Additional contexts that have lower priority than contexts from
-+           Core::IContext instances.
-+
-+    \sa Core::ICore::updateAdditionalContexts()
-+*/
-+
-+/*!
-+    \enum Core::SaveSettingsReason
-+    \internal
-+*/
-+
-+/*!
-+    \namespace Core::Internal
-+    \internal
-+*/
-+
-+/*!
-+    \class Core::ICore
-+    \inheaderfile coreplugin/icore.h
-+    \inmodule QtCreator
-+    \ingroup mainclasses
-+
-+    \brief The ICore class allows access to the different parts that make up
-+    the basic functionality of \QC.
-+
-+    You should never create a subclass of this interface. The one and only
-+    instance is created by the Core plugin. You can access this instance
-+    from your plugin through instance().
-+*/
-+
-+/*!
-+    \fn void Core::ICore::coreAboutToOpen()
-+
-+    Indicates that all plugins have been loaded and the main window is about to
-+    be shown.
-+*/
-+
-+/*!
-+    \fn void Core::ICore::coreOpened()
-+    Indicates that all plugins have been loaded and the main window is shown.
-+*/
-+
-+/*!
-+    \fn void Core::ICore::saveSettingsRequested(Core::ICore::SaveSettingsReason reason)
-+    Signals that the user has requested that the global settings
-+    should be saved to disk for a \a reason.
-+
-+    At the moment that happens when the application is closed, and on \uicontrol{Save All}.
-+*/
-+
-+/*!
-+    \fn void Core::ICore::coreAboutToClose()
-+    Enables plugins to perform some pre-end-of-life actions.
-+
-+    The application is guaranteed to shut down after this signal is emitted.
-+    It is there as an addition to the usual plugin lifecycle functions, namely
-+    \c IPlugin::aboutToShutdown(), just for convenience.
-+*/
-+
-+/*!
-+    \fn void Core::ICore::contextAboutToChange(const QList<Core::IContext *> &context)
-+    Indicates that a new \a context will shortly become the current context
-+    (meaning that its widget got focus).
-+*/
-+
-+/*!
-+    \fn void Core::ICore::contextChanged(const Core::Context &context)
-+    Indicates that a new \a context just became the current context. This includes the context
-+    from the focus object as well as the additional context.
-+*/
-+
-+#include "dialogs/newdialogwidget.h"
-+#include "dialogs/newdialog.h"
-+#include "iwizardfactory.h"
-+#include "mainwindow.h"
-+#include "documentmanager.h"
-+
-+#include <utils/hostosinfo.h>
-+
-+#include <QCoreApplication>
-+#include <QDebug>
-+#include <QDir>
-+#include <QMessageBox>
-+#include <QPushButton>
-+#include <QStatusBar>
-+
-+using namespace Core::Internal;
-+using namespace ExtensionSystem;
-+using namespace Utils;
-+
-+namespace Core {
-+
-+// The Core Singleton
-+static ICore *m_instance = nullptr;
-+static MainWindow *m_mainwindow = nullptr;
-+
-+static NewDialog *defaultDialogFactory(QWidget *parent)
-+{
-+    return new NewDialogWidget(parent);
-+}
-+
-+static std::function<NewDialog *(QWidget *)> m_newDialogFactory = defaultDialogFactory;
-+
-+/*!
-+    Returns the pointer to the instance. Only use for connecting to signals.
-+*/
-+ICore *ICore::instance()
-+{
-+    return m_instance;
-+}
-+
-+/*!
-+    Returns whether the new item dialog is currently open.
-+*/
-+bool ICore::isNewItemDialogRunning()
-+{
-+    return NewDialog::currentDialog() || IWizardFactory::isWizardRunning();
-+}
-+
-+/*!
-+    Returns the currently open new item dialog widget, or \c nullptr if there is none.
-+
-+    \sa isNewItemDialogRunning()
-+    \sa showNewItemDialog()
-+*/
-+QWidget *ICore::newItemDialog()
-+{
-+    if (NewDialog::currentDialog())
-+        return NewDialog::currentDialog();
-+    return IWizardFactory::currentWizard();
-+}
-+
-+/*!
-+    \internal
-+*/
-+ICore::ICore(MainWindow *mainwindow)
-+{
-+    m_instance = this;
-+    m_mainwindow = mainwindow;
-+    // Save settings once after all plugins are initialized:
-+    connect(PluginManager::instance(), &PluginManager::initializationDone,
-+            this, [] { ICore::saveSettings(ICore::InitializationDone); });
-+    connect(PluginManager::instance(), &PluginManager::testsFinished, [this] (int failedTests) {
-+        emit coreAboutToClose();
-+        if (failedTests != 0)
-+            qWarning("Test run was not successful: %d test(s) failed.", failedTests);
-+        QCoreApplication::exit(failedTests);
-+    });
-+    connect(PluginManager::instance(), &PluginManager::scenarioFinished, [this] (int exitCode) {
-+        emit coreAboutToClose();
-+        QCoreApplication::exit(exitCode);
-+    });
-+
-+    FileUtils::setDialogParentGetter(&ICore::dialogParent);
-+}
-+
-+/*!
-+    \internal
-+*/
-+ICore::~ICore()
-+{
-+    m_instance = nullptr;
-+    m_mainwindow = nullptr;
-+}
-+
-+/*!
-+    Opens a dialog where the user can choose from a set of \a factories that
-+    create new files or projects.
-+
-+    The \a title argument is shown as the dialog title. The path where the
-+    files will be created (if the user does not change it) is set
-+    in \a defaultLocation. Defaults to DocumentManager::projectsDirectory()
-+    or DocumentManager::fileDialogLastVisitedDirectory(), depending on wizard
-+    kind.
-+
-+    Additional variables for the wizards are set in \a extraVariables.
-+
-+    \sa Core::DocumentManager
-+    \sa isNewItemDialogRunning()
-+    \sa newItemDialog()
-+*/
-+void ICore::showNewItemDialog(const QString &title,
-+                              const QList<IWizardFactory *> &factories,
-+                              const FilePath &defaultLocation,
-+                              const QVariantMap &extraVariables)
-+{
-+    QTC_ASSERT(!isNewItemDialogRunning(), return);
-+
-+    /* This is a workaround for QDS: In QDS, we currently have a "New Project" dialog box but we do
-+     * not also have a "New file" dialog box (yet). Therefore, when requested to add a new file, we
-+     * need to use QtCreator's dialog box. In QDS, if `factories` contains project wizard factories
-+     * (even though it may contain file wizard factories as well), then we consider it to be a
-+     * request for "New Project". Otherwise, if we only have file wizard factories, we defer to
-+     * QtCreator's dialog and request "New File"
-+     */
-+    auto dialogFactory = m_newDialogFactory;
-+    bool haveProjectWizards = Utils::anyOf(factories, [](IWizardFactory *f) {
-+        return f->kind() == IWizardFactory::ProjectWizard;
-+    });
-+
-+    if (!haveProjectWizards)
-+        dialogFactory = defaultDialogFactory;
-+
-+    NewDialog *newDialog = dialogFactory(dialogParent());
-+    connect(newDialog->widget(), &QObject::destroyed, m_instance, &ICore::updateNewItemDialogState);
-+    newDialog->setWizardFactories(factories, defaultLocation, extraVariables);
-+    newDialog->setWindowTitle(title);
-+    newDialog->showDialog();
-+
-+    updateNewItemDialogState();
-+}
-+
-+/*!
-+    Opens the options dialog on the specified \a page. The dialog's \a parent
-+    defaults to dialogParent(). If the dialog is already shown when this method
-+    is called, it is just switched to the specified \a page.
-+
-+    Returns whether the user accepted the dialog.
-+
-+    \sa msgShowOptionsDialog()
-+    \sa msgShowOptionsDialogToolTip()
-+*/
-+bool ICore::showOptionsDialog(const Id page, QWidget *parent)
-+{
-+    return executeSettingsDialog(parent ? parent : dialogParent(), page);
-+}
-+
-+/*!
-+    Returns the text to use on buttons that open the options dialog.
-+
-+    \sa showOptionsDialog()
-+    \sa msgShowOptionsDialogToolTip()
-+*/
-+QString ICore::msgShowOptionsDialog()
-+{
-+    return Tr::tr("Configure...", "msgShowOptionsDialog");
-+}
-+
-+/*!
-+    Returns the tool tip to use on buttons that open the options dialog.
-+
-+    \sa showOptionsDialog()
-+    \sa msgShowOptionsDialog()
-+*/
-+QString ICore::msgShowOptionsDialogToolTip()
-+{
-+    if (Utils::HostOsInfo::isMacHost())
-+        return Tr::tr("Open Preferences dialog.", "msgShowOptionsDialogToolTip (mac version)");
-+    else
-+        return Tr::tr("Open Options dialog.", "msgShowOptionsDialogToolTip (non-mac version)");
-+}
-+
-+/*!
-+    Creates a message box with \a parent that contains a \uicontrol Configure
-+    button for opening the settings page specified by \a settingsId.
-+
-+    The dialog has \a title and displays the message \a text and detailed
-+    information specified by \a details.
-+
-+    Use this function to display configuration errors and to point users to the
-+    setting they should fix.
-+
-+    Returns \c true if the user accepted the settings dialog.
-+
-+    \sa showOptionsDialog()
-+*/
-+bool ICore::showWarningWithOptions(const QString &title, const QString &text,
-+                                   const QString &details, Id settingsId, QWidget *parent)
-+{
-+    if (!parent)
-+        parent = m_mainwindow;
-+    QMessageBox msgBox(QMessageBox::Warning, title, text,
-+                       QMessageBox::Ok, parent);
-+    msgBox.setEscapeButton(QMessageBox::Ok);
-+    if (!details.isEmpty())
-+        msgBox.setDetailedText(details);
-+    QAbstractButton *settingsButton = nullptr;
-+    if (settingsId.isValid())
-+        settingsButton = msgBox.addButton(msgShowOptionsDialog(), QMessageBox::AcceptRole);
-+    msgBox.exec();
-+    if (settingsButton && msgBox.clickedButton() == settingsButton)
-+        return showOptionsDialog(settingsId);
-+    return false;
-+}
-+
-+/*!
-+    Returns the application's main settings object.
-+
-+    You can use it to retrieve or set application-wide settings
-+    (in contrast to session or project specific settings).
-+
-+    If \a scope is \c QSettings::UserScope (the default), the
-+    settings will be read from the user's settings, with
-+    a fallback to global settings provided with \QC.
-+
-+    If \a scope is \c QSettings::SystemScope, only the installation settings
-+    shipped with the current version of \QC will be read. This
-+    functionality exists for internal purposes only.
-+
-+    \sa settingsDatabase()
-+*/
-+QtcSettings *ICore::settings(QSettings::Scope scope)
-+{
-+    if (scope == QSettings::UserScope)
-+        return PluginManager::settings();
-+    else
-+        return PluginManager::globalSettings();
-+}
-+
-+/*!
-+    Returns the application's settings database.
-+
-+    The settings database is meant as an alternative to the regular settings
-+    object. It is more suitable for storing large amounts of data. The settings
-+    are application wide.
-+
-+    \sa SettingsDatabase
-+    \sa settings()
-+*/
-+SettingsDatabase *ICore::settingsDatabase()
-+{
-+    return m_mainwindow->settingsDatabase();
-+}
-+
-+/*!
-+    Returns the application's printer object.
-+
-+    Always use this printer object for printing, so the different parts of the
-+    application re-use its settings.
-+*/
-+QPrinter *ICore::printer()
-+{
-+    return m_mainwindow->printer();
-+}
-+
-+/*!
-+    Returns the locale string for the user interface language that is currently
-+    configured in \QC. Use this to install your plugin's translation file with
-+    QTranslator.
-+*/
-+QString ICore::userInterfaceLanguage()
-+{
-+    return qApp->property("qtc_locale").toString();
-+}
-+
-+static QString pathHelper(const QString &rel)
-+{
-+    if (rel.isEmpty())
-+        return rel;
-+    if (rel.startsWith('/'))
-+        return rel;
-+    return '/' + rel;
-+}
-+/*!
-+    Returns the absolute path for the relative path \a rel that is used for resources like
-+    project templates and the debugger macros.
-+
-+    This abstraction is needed to avoid platform-specific code all over
-+    the place, since on \macos, for example, the resources are part of the
-+    application bundle.
-+
-+    \sa userResourcePath()
-+*/
-+FilePath ICore::resourcePath(const QString &rel)
-+{
-+    qWarning() << "ICore::resourcePath: QCoreApplication::applicationDirPath() = " << QCoreApplication::applicationDirPath();
-+    qWarning() << "ICore::resourcePath: QDir::cleanPath(QCoreApplication::applicationDirPath()) = " << QDir::cleanPath(QCoreApplication::applicationDirPath());
-+    qWarning() << "ICore::resourcePath: RELATIVE_DATA_PATH = " << RELATIVE_DATA_PATH;
-+    qWarning() << "ICore::resourcePath: rel = " << rel;
-+    return FilePath::fromString(
-+               QDir::cleanPath(QCoreApplication::applicationDirPath() + '/' + RELATIVE_DATA_PATH))
-+           / rel;
-+}
-+
-+/*!
-+    Returns the absolute path for the relative path \a rel in the users directory that is used for
-+    resources like project templates.
-+
-+    Use this function for finding the place for resources that the user may
-+    write to, for example, to allow for custom palettes or templates.
-+
-+    \sa resourcePath()
-+*/
-+
-+FilePath ICore::userResourcePath(const QString &rel)
-+{
-+    // Create qtcreator dir if it doesn't yet exist
-+    const QString configDir = QFileInfo(settings(QSettings::UserScope)->fileName()).path();
-+    const QString urp = configDir + '/' + QLatin1String(Constants::IDE_ID);
-+
-+    if (!QFileInfo::exists(urp + QLatin1Char('/'))) {
-+        QDir dir;
-+        if (!dir.mkpath(urp))
-+            qWarning() << "could not create" << urp;
++++ b/pkgs/development/tools/qtcreator/qtc.qbs
+@@ -0,0 +1,108 @@
++import qbs
++import qbs.Environment
++import qbs.FileInfo
++import qbs.Utilities
++
++Module {
++    Depends { name: "cpp"; required: false }
++
++    property string qtcreator_display_version: '9.0.1'
++    property string ide_version_major: '9'
++    property string ide_version_minor: '0'
++    property string ide_version_release: '1'
++    property string qtcreator_version: ide_version_major + '.' + ide_version_minor + '.'
++                                       + ide_version_release
++
++    property string ide_compat_version_major: '9'
++    property string ide_compat_version_minor: '0'
++    property string ide_compat_version_release: '0'
++    property string qtcreator_compat_version: ide_compat_version_major + '.'
++            + ide_compat_version_minor + '.' + ide_compat_version_release
++
++    property string qtcreator_copyright_year: '2022'
++    property string qtcreator_copyright_string: "(C) " + qtcreator_copyright_year + " The Qt Company Ltd"
++
++    property string ide_display_name: 'Qt Creator'
++    property string ide_id: 'qtcreator'
++    property string ide_cased_id: 'QtCreator'
++    property string ide_bundle_identifier: 'org.qt-project.qtcreator'
++
++    property string libDirName: "lib"
++    property string ide_app_path: qbs.targetOS.contains("macos") ? "" : "bin"
++    property string ide_app_target: qbs.targetOS.contains("macos") ? ide_display_name : ide_id
++    property string ide_library_path: {
++        if (qbs.targetOS.contains("macos"))
++            return ide_app_target + ".app/Contents/Frameworks"
++        else if (qbs.targetOS.contains("windows"))
++            return ide_app_path
++        else
++            return libDirName + "/qtcreator"
 +    }
++    property string ide_plugin_path: {
++        if (qbs.targetOS.contains("macos"))
++            return ide_app_target + ".app/Contents/PlugIns"
++        else if (qbs.targetOS.contains("windows"))
++            return libDirName + "/qtcreator/plugins"
++        else
++            return ide_library_path + "/plugins"
++    }
++    property string ide_data_path: qbs.targetOS.contains("macos")
++            ? ide_app_target + ".app/Contents/Resources"
++            : "share/qtcreator"
++    property string ide_libexec_path: qbs.targetOS.contains("macos")
++            ? ide_data_path + "/libexec" : qbs.targetOS.contains("windows")
++            ? ide_app_path
++            : "libexec/qtcreator"
++    property string ide_bin_path: qbs.targetOS.contains("macos")
++            ? ide_app_target + ".app/Contents/MacOS"
++            : ide_app_path
++    property string ide_doc_path: qbs.targetOS.contains("macos")
++            ? ide_data_path + "/doc"
++            : "share/doc/qtcreator"
++    property string ide_include_path: "include"
++    property string ide_qbs_resources_path: "qbs-resources"
++    property string ide_qbs_modules_path: ide_qbs_resources_path + "/modules"
++    property string ide_qbs_imports_path: ide_qbs_resources_path + "/imports"
++    property string ide_shared_sources_path: "src/shared"
 +
-+    return FilePath::fromString(urp + pathHelper(rel));
-+}
++    property string litehtmlInstallDir: Environment.getEnv("LITEHTML_INSTALL_DIR")
 +
-+/*!
-+    Returns a writable path for the relative path \a rel that can be used for persistent cache files.
-+*/
-+FilePath ICore::cacheResourcePath(const QString &rel)
-+{
-+    return FilePath::fromString(QStandardPaths::writableLocation(QStandardPaths::CacheLocation)
-+                                + pathHelper(rel));
-+}
++    property bool enableAddressSanitizer: false
++    property bool enableUbSanitizer: false
++    property bool enableThreadSanitizer: false
 +
-+/*!
-+    Returns the path, based on the relative path \a rel, to resources written by the installer,
-+    for example pre-defined kits and toolchains.
-+*/
-+FilePath ICore::installerResourcePath(const QString &rel)
-+{
-+    return FilePath::fromString(settings(QSettings::SystemScope)->fileName()).parentDir()
-+                                / Constants::IDE_ID / rel;
-+}
++    property bool preferSystemSyntaxHighlighting: true
 +
-+/*!
-+    Returns the path to the plugins that are included in the \QC installation.
++    property bool make_dev_package: false
 +
-+    \internal
-+*/
-+QString ICore::pluginPath()
-+{
-+    qWarning() << "ICore::pluginPath: QCoreApplication::applicationDirPath() = " << QCoreApplication::applicationDirPath();
-+    qWarning() << "ICore::pluginPath: QDir::cleanPath(QCoreApplication::applicationDirPath()) = " << QDir::cleanPath(QCoreApplication::applicationDirPath());
-+    qWarning() << "ICore::pluginPath: RELATIVE_PLUGIN_PATH = " << RELATIVE_PLUGIN_PATH;
-+    return QDir::cleanPath(QCoreApplication::applicationDirPath() + '/' + RELATIVE_PLUGIN_PATH);
-+}
++    // Will be replaced when creating modules from products
++    property string export_data_base: project.ide_source_tree + "/share/qtcreator"
 +
-+/*!
-+    Returns the path where user-specific plugins should be written.
++    property bool testsEnabled: Environment.getEnv("TEST") || qbs.buildVariant === "debug"
++    property stringList generalDefines: [
++        "QT_CREATOR",
++        'IDE_LIBRARY_BASENAME="' + libDirName + '"',
++        'RELATIVE_PLUGIN_PATH="' + FileInfo.relativePath('/' + ide_bin_path,
++                                                         '/' + ide_plugin_path) + '"',
++        'RELATIVE_LIBEXEC_PATH="' + FileInfo.relativePath('/' + ide_bin_path,
++                                                          '/' + ide_libexec_path) + '"',
++        'RELATIVE_DATA_PATH="' + FileInfo.relativePath('/' + ide_bin_path,
++                                                       '/' + ide_data_path) + '"',
++        'RELATIVE_DOC_PATH="' + FileInfo.relativePath('/' + ide_bin_path, '/' + ide_doc_path) + '"',
++        "QT_NO_CAST_TO_ASCII",
++        "QT_RESTRICTED_CAST_FROM_ASCII",
++        "QT_DISABLE_DEPRECATED_BEFORE=0x050900",
++        "QT_USE_QSTRINGBUILDER",
++    ].concat(testsEnabled ? ["WITH_TESTS"] : [])
++     .concat(qbs.toolchain.contains("msvc") ? ["_CRT_SECURE_NO_WARNINGS"] : [])
++     .concat((qbs.toolchain.contains("msvc") && Utilities.versionCompare(qbs.version, "1.23.2") < 0)
++        ? ["_ENABLE_EXTENDED_ALIGNED_STORAGE"] : [])
 +
-+    \internal
-+*/
-+QString ICore::userPluginPath()
-+{
-+    QString pluginPath = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
-+    if (Utils::HostOsInfo::isAnyUnixHost() && !Utils::HostOsInfo::isMacHost())
-+        pluginPath += "/data";
-+    pluginPath += '/' + QLatin1String(Core::Constants::IDE_SETTINGSVARIANT_STR) + '/';
-+    pluginPath += QLatin1String(Utils::HostOsInfo::isMacHost() ? Core::Constants::IDE_DISPLAY_NAME
-+                                                               : Core::Constants::IDE_ID);
-+    pluginPath += "/plugins/";
-+    pluginPath += QString::number(IDE_VERSION_MAJOR) + '.' + QString::number(IDE_VERSION_MINOR)
-+                  + '.' + QString::number(IDE_VERSION_RELEASE);
-+    return pluginPath;
-+}
-+
-+/*!
-+    Returns the path, based on the relative path \a rel, to the command line tools that are
-+    included in the \QC installation.
-+ */
-+FilePath ICore::libexecPath(const QString &rel)
-+{
-+    return FilePath::fromString(QDir::cleanPath(QApplication::applicationDirPath()
-+                                                + pathHelper(RELATIVE_LIBEXEC_PATH)))
-+           / rel;
-+}
-+
-+FilePath ICore::crashReportsPath()
-+{
-+    if (Utils::HostOsInfo::isMacHost())
-+        return libexecPath("crashpad_reports/completed");
-+    else
-+        return libexecPath("crashpad_reports/reports");
-+}
-+
-+QString ICore::ideDisplayName()
-+{
-+    return Constants::IDE_DISPLAY_NAME;
-+}
-+
-+static QString clangIncludePath(const QString &clangVersion)
-+{
-+    return "/lib/clang/" + clangVersion + "/include";
-+}
-+
-+/*!
-+    \internal
-+*/
-+FilePath ICore::clangIncludeDirectory(const QString &clangVersion,
-+                                      const FilePath &clangFallbackIncludeDir)
-+{
-+    FilePath dir = libexecPath("clang" + clangIncludePath(clangVersion));
-+    if (!dir.exists() || !dir.pathAppended("stdint.h").exists())
-+        dir = clangFallbackIncludeDir;
-+    return dir.canonicalPath();
-+}
-+
-+/*!
-+    \internal
-+*/
-+static FilePath clangBinary(const QString &binaryBaseName, const FilePath &clangBinDirectory)
-+{
-+    FilePath executable =
-+        ICore::libexecPath("clang/bin").pathAppended(binaryBaseName).withExecutableSuffix();
-+    if (!executable.exists())
-+        executable = clangBinDirectory.pathAppended(binaryBaseName).withExecutableSuffix();
-+    return executable.canonicalPath();
-+}
-+
-+/*!
-+    \internal
-+*/
-+FilePath ICore::clangExecutable(const FilePath &clangBinDirectory)
-+{
-+    return clangBinary("clang", clangBinDirectory);
-+}
-+
-+/*!
-+    \internal
-+*/
-+FilePath ICore::clangdExecutable(const FilePath &clangBinDirectory)
-+{
-+    return clangBinary("clangd", clangBinDirectory);
-+}
-+
-+/*!
-+    \internal
-+*/
-+FilePath ICore::clangTidyExecutable(const FilePath &clangBinDirectory)
-+{
-+    return clangBinary("clang-tidy", clangBinDirectory);
-+}
-+
-+/*!
-+    \internal
-+*/
-+FilePath ICore::clazyStandaloneExecutable(const FilePath &clangBinDirectory)
-+{
-+    return clangBinary("clazy-standalone", clangBinDirectory);
-+}
-+
-+static QString compilerString()
-+{
-+#if defined(Q_CC_CLANG) // must be before GNU, because clang claims to be GNU too
-+    QString platformSpecific;
-+#if defined(__apple_build_version__) // Apple clang has other version numbers
-+    platformSpecific = QLatin1String(" (Apple)");
-+#elif defined(Q_CC_MSVC)
-+    platformSpecific = QLatin1String(" (clang-cl)");
-+#endif
-+    return QLatin1String("Clang " ) + QString::number(__clang_major__) + QLatin1Char('.')
-+            + QString::number(__clang_minor__) + platformSpecific;
-+#elif defined(Q_CC_GNU)
-+    return QLatin1String("GCC " ) + QLatin1String(__VERSION__);
-+#elif defined(Q_CC_MSVC)
-+    if (_MSC_VER > 1999)
-+        return QLatin1String("MSVC <unknown>");
-+    if (_MSC_VER >= 1930)
-+        return QLatin1String("MSVC 2022");
-+    if (_MSC_VER >= 1920)
-+        return QLatin1String("MSVC 2019");
-+    if (_MSC_VER >= 1910)
-+        return QLatin1String("MSVC 2017");
-+    if (_MSC_VER >= 1900)
-+        return QLatin1String("MSVC 2015");
-+#endif
-+    return QLatin1String("<unknown compiler>");
-+}
-+
-+/*!
-+    Returns a string with the IDE's name and version, in the form "\QC X.Y.Z".
-+    Use this for "Generated by" strings and similar tasks.
-+*/
-+QString ICore::versionString()
-+{
-+    QString ideVersionDescription;
-+    if (QLatin1String(Constants::IDE_VERSION_LONG) != QLatin1String(Constants::IDE_VERSION_DISPLAY))
-+        ideVersionDescription = tr(" (%1)").arg(QLatin1String(Constants::IDE_VERSION_LONG));
-+    return tr("%1 %2%3").arg(QLatin1String(Constants::IDE_DISPLAY_NAME),
-+                             QLatin1String(Constants::IDE_VERSION_DISPLAY),
-+                             ideVersionDescription);
-+}
-+
-+/*!
-+    \internal
-+*/
-+QString ICore::buildCompatibilityString()
-+{
-+    return tr("Based on Qt %1 (%2, %3)").arg(QLatin1String(qVersion()),
-+                                                 compilerString(),
-+                                                 QSysInfo::buildCpuArchitecture());
-+}
-+
-+/*!
-+    Returns the top level IContext of the current context, or \c nullptr if
-+    there is none.
-+
-+    \sa updateAdditionalContexts()
-+    \sa addContextObject()
-+    \sa {The Action Manager and Commands}
-+*/
-+IContext *ICore::currentContextObject()
-+{
-+    return m_mainwindow->currentContextObject();
-+}
-+
-+/*!
-+    Returns the widget of the top level IContext of the current context, or \c
-+    nullptr if there is none.
-+
-+    \sa currentContextObject()
-+*/
-+QWidget *ICore::currentContextWidget()
-+{
-+    IContext *context = currentContextObject();
-+    return context ? context->widget() : nullptr;
-+}
-+
-+/*!
-+    Returns the registered IContext instance for the specified \a widget,
-+    if any.
-+*/
-+IContext *ICore::contextObject(QWidget *widget)
-+{
-+    return m_mainwindow->contextObject(widget);
-+}
-+
-+/*!
-+    Returns the main window of the application.
-+
-+    For dialog parents use dialogParent().
-+
-+    \sa dialogParent()
-+*/
-+QMainWindow *ICore::mainWindow()
-+{
-+    return m_mainwindow;
-+}
-+
-+/*!
-+    Returns a widget pointer suitable to use as parent for QDialogs.
-+*/
-+QWidget *ICore::dialogParent()
-+{
-+    QWidget *active = QApplication::activeModalWidget();
-+    if (!active)
-+        active = QApplication::activeWindow();
-+    if (!active || (active && active->windowFlags().testAnyFlags(Qt::SplashScreen | Qt::Popup)))
-+        active = m_mainwindow;
-+    return active;
-+}
-+
-+/*!
-+    \internal
-+*/
-+QStatusBar *ICore::statusBar()
-+{
-+    return m_mainwindow->statusBar();
-+}
-+
-+/*!
-+    Returns a central InfoBar that is shown in \QC's main window.
-+    Use for notifying the user of something without interrupting with
-+    dialog. Use sparingly.
-+*/
-+Utils::InfoBar *ICore::infoBar()
-+{
-+    return m_mainwindow->infoBar();
-+}
-+
-+/*!
-+    Raises and activates the window for \a widget. This contains workarounds
-+    for X11.
-+*/
-+void ICore::raiseWindow(QWidget *widget)
-+{
-+    if (!widget)
-+        return;
-+    QWidget *window = widget->window();
-+    if (!window)
-+        return;
-+    if (window == m_mainwindow) {
-+        m_mainwindow->raiseWindow();
-+    } else {
-+        window->raise();
-+        window->activateWindow();
++    Properties {
++        condition: cpp.present && qbs.toolchain.contains("msvc") && product.Qt
++                   && Utilities.versionCompare(Qt.core.version, "6.3") >= 0
++                   && Utilities.versionCompare(cpp.compilerVersion, "19.10") >= 0
++                   && Utilities.versionCompare(qbs.version, "1.23") < 0
++        cpp.cxxFlags: "/permissive-"
 +    }
 +}
+diff --git a/pkgs/development/tools/qtcreator/qtcreator.pri b/pkgs/development/tools/qtcreator/qtcreator.pri
+new file mode 100644
+index 000000000000..a03d88ad310c
+--- /dev/null
++++ b/pkgs/development/tools/qtcreator/qtcreator.pri
+@@ -0,0 +1,291 @@
++!isEmpty(QTCREATOR_PRI_INCLUDED):error("qtcreator.pri already included")
++QTCREATOR_PRI_INCLUDED = 1
 +
-+/*!
-+    Removes the contexts specified by \a remove from the list of active
-+    additional contexts, and adds the contexts specified by \a add with \a
-+    priority.
++include($$PWD/qtcreator_ide_branding.pri)
++!isEmpty(IDE_BRANDING_PRI): include($$IDE_BRANDING_PRI)
 +
-+    The additional contexts are not associated with an IContext instance.
++include(qtcreator_testvars.pri)
 +
-+    High priority additional contexts have higher priority than the contexts
-+    added by IContext instances, low priority additional contexts have lower
-+    priority than the contexts added by IContext instances.
++PRODUCT_BUNDLE_IDENTIFIER=$${PRODUCT_BUNDLE_ORGANIZATION}.$${IDE_ID}
++VERSION = $$QTCREATOR_VERSION
 +
-+    \sa addContextObject()
-+    \sa {The Action Manager and Commands}
-+*/
-+void ICore::updateAdditionalContexts(const Context &remove, const Context &add,
-+                                     ContextPriority priority)
-+{
-+    m_mainwindow->updateAdditionalContexts(remove, add, priority);
++# include c++1z as an alias for c++17 for compatibility for older Qt versions
++# that we use for sdktool
++CONFIG += c++17 c++1z
++
++defineReplace(qtLibraryTargetName) {
++   unset(LIBRARY_NAME)
++   LIBRARY_NAME = $$1
++   CONFIG(debug, debug|release) {
++      !debug_and_release|build_pass {
++          mac:RET = $$member(LIBRARY_NAME, 0)_debug
++              else:win32:RET = $$member(LIBRARY_NAME, 0)d
++      }
++   }
++   isEmpty(RET):RET = $$LIBRARY_NAME
++   return($$RET)
 +}
 +
-+/*!
-+    Adds \a context with \a priority to the list of active additional contexts.
-+
-+    \sa updateAdditionalContexts()
-+*/
-+void ICore::addAdditionalContext(const Context &context, ContextPriority priority)
-+{
-+    m_mainwindow->updateAdditionalContexts(Context(), context, priority);
++defineReplace(qtLibraryName) {
++   RET = $$qtLibraryTargetName($$1)
++   win32 {
++      VERSION_LIST = $$split(QTCREATOR_VERSION, .)
++      RET = $$RET$$first(VERSION_LIST)
++   }
++   return($$RET)
 +}
 +
-+/*!
-+    Removes \a context from the list of active additional contexts.
-+
-+    \sa updateAdditionalContexts()
-+*/
-+void ICore::removeAdditionalContext(const Context &context)
-+{
-+    m_mainwindow->updateAdditionalContexts(context, Context(), ContextPriority::Low);
-+}
-+
-+/*!
-+    Adds \a context to the list of registered IContext instances.
-+    Whenever the IContext's \l{IContext::widget()}{widget} is in the application
-+    focus widget's parent hierarchy, its \l{IContext::context()}{context} is
-+    added to the list of active contexts.
-+
-+    \sa removeContextObject()
-+    \sa updateAdditionalContexts()
-+    \sa currentContextObject()
-+    \sa {The Action Manager and Commands}
-+*/
-+void ICore::addContextObject(IContext *context)
-+{
-+    m_mainwindow->addContextObject(context);
-+}
-+
-+/*!
-+    Unregisters a \a context object from the list of registered IContext
-+    instances. IContext instances are automatically removed when they are
-+    deleted.
-+
-+    \sa addContextObject()
-+    \sa updateAdditionalContexts()
-+    \sa currentContextObject()
-+*/
-+void ICore::removeContextObject(IContext *context)
-+{
-+    m_mainwindow->removeContextObject(context);
-+}
-+
-+/*!
-+    Registers a \a window with the specified \a context. Registered windows are
-+    shown in the \uicontrol Window menu and get registered for the various
-+    window related actions, like the minimize, zoom, fullscreen and close
-+    actions.
-+
-+    Whenever the application focus is in \a window, its \a context is made
-+    active.
-+*/
-+void ICore::registerWindow(QWidget *window, const Context &context)
-+{
-+    new WindowSupport(window, context); // deletes itself when widget is destroyed
-+}
-+
-+void ICore::restartTrimmer()
-+{
-+    m_mainwindow->restartTrimmer();
-+}
-+
-+/*!
-+    Opens files using \a filePaths and \a flags like it would be
-+    done if they were given to \QC on the command line, or
-+    they were opened via \uicontrol File > \uicontrol Open.
-+*/
-+
-+void ICore::openFiles(const FilePaths &filePaths, ICore::OpenFilesFlags flags)
-+{
-+    MainWindow::openFiles(filePaths, flags);
-+}
-+
-+/*!
-+    Provides a hook for plugins to veto on closing the application.
-+
-+    When the application window requests a close, all listeners are called. If
-+    one of the \a listener calls returns \c false, the process is aborted and
-+    the event is ignored. If all calls return \c true, coreAboutToClose()
-+    is emitted and the event is accepted or performed.
-+*/
-+void ICore::addPreCloseListener(const std::function<bool ()> &listener)
-+{
-+    m_mainwindow->addPreCloseListener(listener);
-+}
-+
-+/*!
-+    \internal
-+*/
-+QString ICore::systemInformation()
-+{
-+    QString result = PluginManager::systemInformation() + '\n';
-+    result += versionString() + '\n';
-+    result += buildCompatibilityString() + '\n';
-+#ifdef IDE_REVISION
-+    result += QString("From revision %1\n").arg(QString::fromLatin1(Constants::IDE_REVISION_STR).left(10));
-+#endif
-+#ifdef QTC_SHOW_BUILD_DATE
-+     result += QString("Built on %1 %2\n").arg(QLatin1String(__DATE__), QLatin1String(__TIME__));
-+#endif
-+     return result;
-+}
-+
-+static const QString &screenShotsPath()
-+{
-+    static const QString path = qtcEnvironmentVariable("QTC_SCREENSHOTS_PATH");
-+    return path;
-+}
-+
-+class ScreenShooter : public QObject
-+{
-+public:
-+    ScreenShooter(QWidget *widget, const QString &name, const QRect &rc)
-+        : m_widget(widget), m_name(name), m_rc(rc)
-+    {
-+        m_widget->installEventFilter(this);
-+    }
-+
-+    bool eventFilter(QObject *watched, QEvent *event) override
-+    {
-+        QTC_ASSERT(watched == m_widget, return false);
-+        if (event->type() == QEvent::Show)
-+            QMetaObject::invokeMethod(this, &ScreenShooter::helper, Qt::QueuedConnection);
-+        return false;
-+    }
-+
-+    void helper()
-+    {
-+        if (m_widget) {
-+            QRect rc = m_rc.isValid() ? m_rc : m_widget->rect();
-+            QPixmap pm = m_widget->grab(rc);
-+            for (int i = 0; ; ++i) {
-+                QString fileName = screenShotsPath() + '/' + m_name + QString("-%1.png").arg(i);
-+                if (!QFileInfo::exists(fileName)) {
-+                    pm.save(fileName);
-+                    break;
-+                }
++defineTest(minQtVersion) {
++    maj = $$1
++    min = $$2
++    patch = $$3
++    isEqual(QT_MAJOR_VERSION, $$maj) {
++        isEqual(QT_MINOR_VERSION, $$min) {
++            isEqual(QT_PATCH_VERSION, $$patch) {
++                return(true)
++            }
++            greaterThan(QT_PATCH_VERSION, $$patch) {
++                return(true)
 +            }
 +        }
-+        deleteLater();
++        greaterThan(QT_MINOR_VERSION, $$min) {
++            return(true)
++        }
 +    }
-+
-+    QPointer<QWidget> m_widget;
-+    QString m_name;
-+    QRect m_rc;
-+};
-+
-+/*!
-+    \internal
-+*/
-+void ICore::setupScreenShooter(const QString &name, QWidget *w, const QRect &rc)
-+{
-+    if (!screenShotsPath().isEmpty())
-+        new ScreenShooter(w, name, rc);
++    greaterThan(QT_MAJOR_VERSION, $$maj) {
++        return(true)
++    }
++    return(false)
 +}
 +
-+/*!
-+    Restarts \QC and restores the last session.
-+*/
-+void ICore::restart()
-+{
-+    m_mainwindow->restart();
++# For use in custom compilers which just copy files
++defineReplace(stripSrcDir) {
++    return($$relative_path($$absolute_path($$1, $$OUT_PWD), $$_PRO_FILE_PWD_))
 +}
 +
-+/*!
-+    \internal
-+*/
-+void ICore::saveSettings(SaveSettingsReason reason)
-+{
-+    emit m_instance->saveSettingsRequested(reason);
-+    m_mainwindow->saveSettings();
-+
-+    ICore::settings(QSettings::SystemScope)->sync();
-+    ICore::settings(QSettings::UserScope)->sync();
++darwin:!minQtVersion(5, 7, 0) {
++    # Qt 5.6 still sets deployment target 10.7, which does not work
++    # with all C++11/14 features (e.g. std::future)
++    QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.8
 +}
 +
-+/*!
-+    \internal
-+*/
-+QStringList ICore::additionalAboutInformation()
-+{
-+    return m_mainwindow->additionalAboutInformation();
++isEmpty(IDE_LIBRARY_BASENAME) {
++    IDE_LIBRARY_BASENAME = lib
 +}
 +
-+/*!
-+    \internal
-+*/
-+void ICore::appendAboutInformation(const QString &line)
-+{
-+    m_mainwindow->appendAboutInformation(line);
++equals(TEST, 1) {
++    QT +=testlib
++    DEFINES += WITH_TESTS
 +}
 +
-+void ICore::updateNewItemDialogState()
-+{
-+    static bool wasRunning = false;
-+    static QWidget *previousDialog = nullptr;
-+    if (wasRunning == isNewItemDialogRunning() && previousDialog == newItemDialog())
-+        return;
-+    wasRunning = isNewItemDialogRunning();
-+    previousDialog = newItemDialog();
-+    emit instance()->newItemDialogStateChanged();
++IDE_SOURCE_TREE = $$PWD
++isEmpty(IDE_BUILD_TREE) {
++    sub_dir = $$_PRO_FILE_PWD_
++    sub_dir ~= s,^$$re_escape($$PWD),,
++    IDE_BUILD_TREE = $$clean_path($$OUT_PWD)
++    IDE_BUILD_TREE ~= s,$$re_escape($$sub_dir)$,,
 +}
 +
-+/*!
-+    \internal
-+*/
-+void ICore::setNewDialogFactory(const std::function<NewDialog *(QWidget *)> &newFactory)
-+{
-+    m_newDialogFactory = newFactory;
++IDE_APP_PATH = $$IDE_BUILD_TREE/bin
++osx {
++    IDE_APP_TARGET   = "$$IDE_DISPLAY_NAME"
++
++    # check if IDE_BUILD_TREE is actually an existing Qt Creator.app,
++    # for building against a binary package
++    exists($$IDE_BUILD_TREE/Contents/MacOS/$$IDE_APP_TARGET): IDE_APP_BUNDLE = $$IDE_BUILD_TREE
++    else: IDE_APP_BUNDLE = $$IDE_APP_PATH/$${IDE_APP_TARGET}.app
++
++    # set output path if not set manually
++    isEmpty(IDE_OUTPUT_PATH): IDE_OUTPUT_PATH = $$IDE_APP_BUNDLE/Contents
++
++    IDE_LIBRARY_PATH = $$IDE_OUTPUT_PATH/Frameworks
++    IDE_PLUGIN_PATH  = $$IDE_OUTPUT_PATH/PlugIns
++    IDE_LIBEXEC_PATH = $$IDE_OUTPUT_PATH/Resources/libexec
++    IDE_DATA_PATH    = $$IDE_OUTPUT_PATH/Resources
++    IDE_DOC_PATH     = $$IDE_DATA_PATH/doc
++    IDE_BIN_PATH     = $$IDE_OUTPUT_PATH/MacOS
++    copydata = 1
++
++    LINK_LIBRARY_PATH = $$IDE_APP_BUNDLE/Contents/Frameworks
++    LINK_PLUGIN_PATH  = $$IDE_APP_BUNDLE/Contents/PlugIns
++
++    INSTALL_LIBRARY_PATH = $$QTC_PREFIX/$${IDE_APP_TARGET}.app/Contents/Frameworks
++    INSTALL_PLUGIN_PATH  = $$QTC_PREFIX/$${IDE_APP_TARGET}.app/Contents/PlugIns
++    INSTALL_LIBEXEC_PATH = $$QTC_PREFIX/$${IDE_APP_TARGET}.app/Contents/Resources/libexec
++    INSTALL_DATA_PATH    = $$QTC_PREFIX/$${IDE_APP_TARGET}.app/Contents/Resources
++    INSTALL_DOC_PATH     = $$INSTALL_DATA_PATH/doc
++    INSTALL_BIN_PATH     = $$QTC_PREFIX/$${IDE_APP_TARGET}.app/Contents/MacOS
++    INSTALL_APP_PATH     = $$QTC_PREFIX/
++} else {
++    contains(TEMPLATE, vc.*):vcproj = 1
++    IDE_APP_TARGET   = $$IDE_ID
++
++    # target output path if not set manually
++    isEmpty(IDE_OUTPUT_PATH): IDE_OUTPUT_PATH = $$IDE_BUILD_TREE
++
++    IDE_LIBRARY_PATH = $$IDE_OUTPUT_PATH/$$IDE_LIBRARY_BASENAME/qtcreator
++    IDE_PLUGIN_PATH  = $$IDE_LIBRARY_PATH/plugins
++    IDE_DATA_PATH    = $$IDE_OUTPUT_PATH/share/qtcreator
++    IDE_DOC_PATH     = $$IDE_OUTPUT_PATH/share/doc/qtcreator
++    IDE_BIN_PATH     = $$IDE_OUTPUT_PATH/bin
++    win32: \
++        IDE_LIBEXEC_PATH = $$IDE_OUTPUT_PATH/bin
++    else: \
++        IDE_LIBEXEC_PATH = $$IDE_OUTPUT_PATH/libexec/qtcreator
++    !isEqual(IDE_SOURCE_TREE, $$IDE_OUTPUT_PATH):copydata = 1
++
++    LINK_LIBRARY_PATH = $$IDE_BUILD_TREE/$$IDE_LIBRARY_BASENAME/qtcreator
++    LINK_PLUGIN_PATH  = $$LINK_LIBRARY_PATH/plugins
++
++    INSTALL_LIBRARY_PATH = $$QTC_PREFIX/$$IDE_LIBRARY_BASENAME/qtcreator
++    INSTALL_PLUGIN_PATH  = $$INSTALL_LIBRARY_PATH/plugins
++    win32: \
++        INSTALL_LIBEXEC_PATH = $$QTC_PREFIX/bin
++    else: \
++        INSTALL_LIBEXEC_PATH = $$QTC_PREFIX/libexec/qtcreator
++    INSTALL_DATA_PATH    = $$QTC_PREFIX/share/qtcreator
++    INSTALL_DOC_PATH     = $$QTC_PREFIX/share/doc/qtcreator
++    INSTALL_BIN_PATH     = $$QTC_PREFIX/bin
++    INSTALL_APP_PATH     = $$QTC_PREFIX/bin
 +}
 +
-+} // namespace Core
++gcc:!clang: QMAKE_CXXFLAGS += -Wno-noexcept-type
++
++RELATIVE_PLUGIN_PATH = $$relative_path($$IDE_PLUGIN_PATH, $$IDE_BIN_PATH)
++RELATIVE_LIBEXEC_PATH = $$relative_path($$IDE_LIBEXEC_PATH, $$IDE_BIN_PATH)
++RELATIVE_DATA_PATH = $$relative_path($$IDE_DATA_PATH, $$IDE_BIN_PATH)
++RELATIVE_DOC_PATH = $$relative_path($$IDE_DOC_PATH, $$IDE_BIN_PATH)
++DEFINES += $$shell_quote(RELATIVE_PLUGIN_PATH=\"$$RELATIVE_PLUGIN_PATH\")
++DEFINES += $$shell_quote(RELATIVE_LIBEXEC_PATH=\"$$RELATIVE_LIBEXEC_PATH\")
++DEFINES += $$shell_quote(RELATIVE_DATA_PATH=\"$$RELATIVE_DATA_PATH\")
++DEFINES += $$shell_quote(RELATIVE_DOC_PATH=\"$$RELATIVE_DOC_PATH\")
++
++INCLUDEPATH += \
++    $$IDE_BUILD_TREE/src \ # for <app/app_version.h> in case of actual build directory
++    $$IDE_SOURCE_TREE/src \ # for <app/app_version.h> in case of binary package with dev package
++    $$IDE_SOURCE_TREE/src/libs \
++    $$IDE_SOURCE_TREE/tools
++
++win32:exists($$IDE_SOURCE_TREE/lib/qtcreator) {
++    # for .lib in case of binary package with dev package
++    LIBS *= -L$$IDE_SOURCE_TREE/lib/qtcreator
++    LIBS *= -L$$IDE_SOURCE_TREE/lib/qtcreator/plugins
++}
++
++QTC_PLUGIN_DIRS_FROM_ENVIRONMENT = $$(QTC_PLUGIN_DIRS)
++QTC_PLUGIN_DIRS += $$split(QTC_PLUGIN_DIRS_FROM_ENVIRONMENT, $$QMAKE_DIRLIST_SEP)
++QTC_PLUGIN_DIRS += $$IDE_SOURCE_TREE/src/plugins
++for(dir, QTC_PLUGIN_DIRS) {
++    INCLUDEPATH += $$dir
++}
++
++QTC_LIB_DIRS_FROM_ENVIRONMENT = $$(QTC_LIB_DIRS)
++QTC_LIB_DIRS += $$split(QTC_LIB_DIRS_FROM_ENVIRONMENT, $$QMAKE_DIRLIST_SEP)
++QTC_LIB_DIRS += $$IDE_SOURCE_TREE/src/libs
++QTC_LIB_DIRS += $$IDE_SOURCE_TREE/src/libs/3rdparty
++for(dir, QTC_LIB_DIRS) {
++    INCLUDEPATH += $$dir
++}
++
++CONFIG += \
++    depend_includepath \
++    no_include_pwd
++
++LIBS *= -L$$LINK_LIBRARY_PATH  # Qt Creator libraries
++exists($$IDE_LIBRARY_PATH): LIBS *= -L$$IDE_LIBRARY_PATH  # library path from output path
++# linking against Qt Creator built with CMake
++win32: LIBS *= -L$$IDE_BUILD_TREE/bin
++
++!isEmpty(vcproj) {
++    DEFINES += IDE_LIBRARY_BASENAME=\"$$IDE_LIBRARY_BASENAME\"
++} else {
++    DEFINES += IDE_LIBRARY_BASENAME=\\\"$$IDE_LIBRARY_BASENAME\\\"
++}
++
++DEFINES += \
++    QT_CREATOR \
++    QT_NO_JAVA_STYLE_ITERATORS \
++    QT_NO_CAST_TO_ASCII \
++    QT_RESTRICTED_CAST_FROM_ASCII \
++    QT_DISABLE_DEPRECATED_BEFORE=0x050900 \
++    QT_USE_QSTRINGBUILDER
++
++unix {
++    CONFIG(debug, debug|release):OBJECTS_DIR = $${OUT_PWD}/.obj/debug-shared
++    CONFIG(release, debug|release):OBJECTS_DIR = $${OUT_PWD}/.obj/release-shared
++
++    CONFIG(debug, debug|release):MOC_DIR = $${OUT_PWD}/.moc/debug-shared
++    CONFIG(release, debug|release):MOC_DIR = $${OUT_PWD}/.moc/release-shared
++
++    RCC_DIR = $${OUT_PWD}/.rcc
++    UI_DIR = $${OUT_PWD}/.uic
++}
++
++msvc {
++    #Don't warn about sprintf, fopen etc being 'unsafe'
++    DEFINES += _CRT_SECURE_NO_WARNINGS
++    QMAKE_CXXFLAGS_WARN_ON *= -w44996
++    # Speed up startup time when debugging with cdb
++    QMAKE_LFLAGS_DEBUG += /INCREMENTAL:NO
++}
++
++qt {
++    contains(QT, core): QT += concurrent
++    contains(QT, core): greaterThan(QT_MAJOR_VERSION, 5): QT += core5compat
++    contains(QT, gui): QT += widgets
++}
++
++QBSFILE = $$replace(_PRO_FILE_, \\.pro$, .qbs)
++exists($$QBSFILE):DISTFILES += $$QBSFILE
++DISTFILES += $$_PRO_FILE_PWD_/CMakeLists.txt
++
++!isEmpty(QTC_PLUGIN_DEPENDS) {
++    LIBS *= -L$$IDE_PLUGIN_PATH  # plugin path from output directory
++    LIBS *= -L$$LINK_PLUGIN_PATH  # when output path is different from Qt Creator build directory
++}
++
++# recursively resolve plugin deps
++done_plugins =
++for(ever) {
++    isEmpty(QTC_PLUGIN_DEPENDS): \
++        break()
++    done_plugins += $$QTC_PLUGIN_DEPENDS
++    for(dep, QTC_PLUGIN_DEPENDS) {
++        dependencies_file =
++        for(dir, QTC_PLUGIN_DIRS) {
++            exists($$dir/$$dep/$${dep}_dependencies.pri) {
++                dependencies_file = $$dir/$$dep/$${dep}_dependencies.pri
++                break()
++            }
++        }
++        isEmpty(dependencies_file): \
++            error("Plugin dependency $$dep not found")
++        include($$dependencies_file)
++        LIBS += -l$$qtLibraryName($$QTC_PLUGIN_NAME)
++    }
++    QTC_PLUGIN_DEPENDS = $$unique(QTC_PLUGIN_DEPENDS)
++    QTC_PLUGIN_DEPENDS -= $$unique(done_plugins)
++}
++
++# recursively resolve library deps
++done_libs =
++for(ever) {
++    isEmpty(QTC_LIB_DEPENDS): \
++        break()
++    done_libs += $$QTC_LIB_DEPENDS
++    for(dep, QTC_LIB_DEPENDS) {
++        dependencies_file =
++        for(dir, QTC_LIB_DIRS) {
++            exists($$dir/$$dep/$${dep}_dependencies.pri) {
++                dependencies_file = $$dir/$$dep/$${dep}_dependencies.pri
++                break()
++            }
++        }
++        isEmpty(dependencies_file): \
++            error("Library dependency $$dep not found")
++        include($$dependencies_file)
++        LIBS += -l$$qtLibraryName($$QTC_LIB_NAME)
++    }
++    QTC_LIB_DEPENDS = $$unique(QTC_LIB_DEPENDS)
++    QTC_LIB_DEPENDS -= $$unique(done_libs)
++}
