@@ -1,38 +1,27 @@
-From: "Milan Hauth" <milahu@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] disable patches
-Date: Fri, 02 Sep 2022 20:01:40 +0000
-Message-ID: <189504.patch.8a682311e6f8@nixpkgs.nixlore.dev>
-In-Reply-To: <189504@nixpkgs.nixlore.dev>
-References: <189504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] arduino-language-server: init at 0.7.1
+Date: Fri, 02 Sep 2022 20:07:28 +0000
+Message-ID: <189368.rc961974019@nixpkgs.nixlore.dev>
+In-Reply-To: <189368.rc961450330@nixpkgs.nixlore.dev>
+References: <189368@nixpkgs.nixlore.dev> <189368.rc961450330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189504/commits/8a682311e6f839396723e17392eef7bf461bc914
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189368#discussion_r961974019
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/qtcreator/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/embedded/arduino/arduino-language-server/default.nix b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  pname = "arduino-language-server";
+> +  version = "0.7.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "arduino";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-FnkXtjktj22LCkmFPxzQ72qiVBC1WR/ZiwMsmZPL578=";
 
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 5467b7fdcd24..5274e2747f03 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
-   '';
- */
- 
-+/*
-   postPatch = ''
-     cp -v ${./icore.cpp} src/plugins/coreplugin/icore.cpp
-     cp -v ${./qtc.qbs} qbs/modules/qtc/qtc.qbs
-@@ -80,6 +81,7 @@ stdenv.mkDerivation rec {
-     cp -v ${./QtCreatorAPI.cmake} cmake/QtCreatorAPI.cmake
-     cp -v ${./QtCreatorAPIInternal.cmake} cmake/QtCreatorAPIInternal.cmake
-   '';
-+*/
- 
-   cmakeFlags = [
-     # workaround for missing CMAKE_INSTALL_DATAROOTDIR
+Look at https://github.com/NixOS/nixpkgs/blob/162b38410d85a3135c436e1e9ed44cb5ee6bd549/pkgs/build-support/fetchurl/default.nix#L60-L69
