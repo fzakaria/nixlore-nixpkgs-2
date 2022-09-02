@@ -1,27 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Thu, 01 Sep 2022 23:12:13 +0000
-Message-ID: <119132.rc961169479@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.rc961128389@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.rc961128389@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 12:13:28 +0000
+Message-ID: <119132.rc961613435@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r961169479
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r961613435
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-> @@ -0,0 +1,438 @@
-> [...]
-> +
-> +      # Taken from here:
-> +      # https://framagit.org/framasoft/mobilizon/-/blob/1.1.0/priv/templates/setup_db.eex
-> +      script =
-> +        let
-> +          pgSu = "${pkgs.util-linux}/bin/runuser -u ${config.services.postgresql.superUser}";
-> +          psql = "${pgSu} -- ${postgresql}/bin/psql";
-> +        in
+> diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
+> @@ -7,17 +7,17 @@
+>  , git
+>  , cmake
+>  , nixosTests
+> +, srcOverride ? null
 
-Also, I think we can use sudo rather than `runuser`
+@SuperSandro2000 `finalAttrs` looks really cool, never heard of it before! I think I'd have to change the definition of `mixRelease` to allow a function as argument. Are you aware of any comparable efforts I could look at? A quick grep didn't lead me to any.
