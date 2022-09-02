@@ -1,41 +1,53 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_068/100]_deja-dup:_43.3_=E2=86=92_43.4?=
-Date: Fri, 02 Sep 2022 22:32:17 +0000
-Message-ID: <189519.patch.7af7f8932db5@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] djvulibre: move librsvg to nativeBuildInputs
+Date: Fri, 02 Sep 2022 22:32:18 +0000
+Message-ID: <189519.patch.69d442ffc103@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/7af7f8932db5f9184ed97c87b46f2cda7608424e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/69d442ffc103f2b343edbb917bdf522416d5b635
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/deja-dup/-/compare/43.3...43.4
-(cherry picked from commit e2d48d0ece7aa3033c670f2bcae727e0ed0ae0d7)
----
- pkgs/applications/backup/deja-dup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+librsvg is only at build time, for generating icons with
+rsvg-convert.  Previously, when cross compiling, rsvg-convert wouldn't
+be found, and icon generation would be disabled.
 
-diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
-index 6770f1201d68..413071958f5f 100644
---- a/pkgs/applications/backup/deja-dup/default.nix
-+++ b/pkgs/applications/backup/deja-dup/default.nix
-@@ -22,14 +22,14 @@
+(cherry picked from commit 75d86f0e79ded9fcc28ee8b62a08fbc170e06469)
+---
+ pkgs/applications/misc/djvulibre/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/djvulibre/default.nix b/pkgs/applications/misc/djvulibre/default.nix
+index 5119dd48e0da..e0057693a3be 100644
+--- a/pkgs/applications/misc/djvulibre/default.nix
++++ b/pkgs/applications/misc/djvulibre/default.nix
+@@ -4,6 +4,7 @@
+ , libtiff
+ , librsvg
+ , libiconv
++, bash
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "deja-dup";
--  version = "43.3";
-+  version = "43.4";
+@@ -17,11 +18,16 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-HOIBAzR+7OZ1RO+MSpCQKShcikdtWCjdMUO2rE2TxiM=";
-+    sha256 = "sha256-8eqrBQrMvS4cta5RP0ibo4Zc3B8hlkftxaRyvb6JuEY=";
-   };
+   outputs = [ "bin" "dev" "out" ];
  
-   patches = [
++  strictDeps = true;
++  nativeBuildInputs = [
++    librsvg
++  ];
++
+   buildInputs = [
+     libjpeg
+     libtiff
+-    librsvg
+     libiconv
++    bash
+   ];
+ 
+   meta = with lib; {
