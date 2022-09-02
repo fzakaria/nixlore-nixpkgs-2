@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.05] gamescope: 3.11.33-jupiter-3.3-2 -> 3.11.39
-Date: Fri, 02 Sep 2022 14:27:13 +0000
-Message-ID: <189467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libliftoff: 0.2.0 -> 0.3.0
+Date: Fri, 02 Sep 2022 14:27:14 +0000
+Message-ID: <189467.patch.d549290eeec8@nixpkgs.nixlore.dev>
+In-Reply-To: <189467@nixpkgs.nixlore.dev>
+References: <189467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189467/commits/d549290eeec8ce962ccb9d3444a57ff525237cdf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #187478.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 508b6b66575af5161755a9abbbf207a8edda562a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189467
-base-commit: 3321eea12a97a31a04b419108564ca1b8cca193c
+ pkgs/development/libraries/libliftoff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libliftoff/default.nix b/pkgs/development/libraries/libliftoff/default.nix
+index 88588a9fee75..fa0bc6d3d999 100644
+--- a/pkgs/development/libraries/libliftoff/default.nix
++++ b/pkgs/development/libraries/libliftoff/default.nix
+@@ -5,14 +5,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libliftoff";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ysxm7kg1gwrsn29lw8kngvkxp46g4m2pvbwcvscgvr54ikirn4q";
++    sha256 = "sha256-MbXDUkAA9gY6Qb6Ok33MNuqIfb4bPIEHd1IVH/UmH10=";
+   };
+ 
+   nativeBuildInputs = [ meson pkg-config ninja ];
