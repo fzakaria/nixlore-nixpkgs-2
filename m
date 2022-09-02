@@ -1,44 +1,109 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trdl-client: init at 0.5.0
-Date: Fri, 02 Sep 2022 20:43:40 +0000
-Message-ID: <189508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trdl-client: init at 0.5.0
+Date: Fri, 02 Sep 2022 20:43:41 +0000
+Message-ID: <189508.patch.e2840c584041@nixpkgs.nixlore.dev>
+In-Reply-To: <189508@nixpkgs.nixlore.dev>
+References: <189508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189508/commits/e2840c584041c7d41ae7abeffd875a28baa35f98
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://trdl.dev
-https://github.com/werf/trdl
-
-trdl is an Open Source solution providing a secure channel for delivering updates from the Git repository to the end user.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189508
-base-commit: e54719197362b67107c13262ad3194543974f40f
+ pkgs/tools/misc/trdl-client/default.nix | 70 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/tools/misc/trdl-client/default.nix
+
+diff --git a/pkgs/tools/misc/trdl-client/default.nix b/pkgs/tools/misc/trdl-client/default.nix
+new file mode 100644
+index 000000000000..5a683ef20204
+--- /dev/null
++++ b/pkgs/tools/misc/trdl-client/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, trdl-client
++}:
++
++buildGoModule rec {
++  pname = "trdl-client";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "werf";
++    repo = "trdl";
++    rev = "v${version}";
++    hash = "sha256-6bJoM0s0lIZewERCNnm5+J5O+Tkzp+Pv2l4vvOSxIz8=";
++  };
++
++  sourceRoot = "source/client";
++
++  vendorHash = "sha256-j3WekQpnwbh+XiFgJlEr/Cw+2WloIw+iELsqk5Cy69g=";
++
++  subPackages = [ "cmd/trdl" ];
++
++  CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/werf/trdl/client/pkg/trdl.Version=${src.rev}"
++  ];
++
++  tags = [
++    "dfrunmount"
++    "dfssh"
++  ];
++
++  # There are no tests for cmd/trdl.
++  doCheck = false;
++
++  passthru.tests.version = testers.testVersion {
++    package = trdl-client;
++    command = "trdl version";
++    version = "v${version}";
++  };
++
++  meta = with lib; {
++    description = ''
++      The universal solution for delivering your software updates securely from
++      a trusted The Update Framework (TUF) repository
++    '';
++    longDescription = ''
++      trdl is an Open Source solution providing a secure channel for delivering
++      updates from the Git repository to the end user.
++
++      The project team releases new versions of the software and switches them
++      in the release channels. Git acts as the single source of truth while
++      Vault is used as a tool to verify operations as well as populate and
++      maintain the TUF repository.
++
++      The user selects a release channel, continuously receives the latest
++      software version from the TUF repository, and uses it.
++    '';
++    homepage = "https://trdl.dev";
++    changelog = "https://github.com/werf/trdl/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ azahi ];
++    mainProgram = "trdl";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c85ae5413403..8aebb4b118ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11626,6 +11626,8 @@ with pkgs;
+ 
+   trashy = callPackage ../tools/misc/trashy { };
+ 
++  trdl-client = callPackage ../tools/misc/trdl-client { };
++
+   trenchbroom = libsForQt5.callPackage ../applications/misc/trenchbroom {
+     inherit (xorg) libXxf86vm;
+   };
