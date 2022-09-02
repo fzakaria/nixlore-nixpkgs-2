@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-workspaces: init at 0.2.35
-Date: Fri, 02 Sep 2022 09:55:12 +0000
-Message-ID: <188651.closed.1662112512@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 09:55:14 +0000
+Message-ID: <188651.reopened.1662112514@nixpkgs.nixlore.dev>
 In-Reply-To: <188651@nixpkgs.nixlore.dev>
 References: <188651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
