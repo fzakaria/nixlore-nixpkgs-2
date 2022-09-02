@@ -1,29 +1,25 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auth0-cli: init at 0.11.10
-Date: Fri, 02 Sep 2022 15:23:52 +0000
-Message-ID: <189335.rc961795296@nixpkgs.nixlore.dev>
-In-Reply-To: <189335.patch.ba5e017463b2@nixpkgs.nixlore.dev>
-References: <189335@nixpkgs.nixlore.dev> <189335.patch.ba5e017463b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Fri, 02 Sep 2022 15:23:59 +0000
+Message-ID: <189318.rc961795415@nixpkgs.nixlore.dev>
+In-Reply-To: <189318.rc961499180@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev> <189318.rc961499180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189335#discussion_r961795296
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961795415
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/auth0-cli/default.nix b/pkgs/tools/admin/auth0-cli/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    hash = "sha256-1/T2hpSNamorWFuaSBoLsGpe9I06HGew9S3yJsDLmLQ=";
-> +  };
-> +
-> +  vendorHash = "sha256-d9ZwK/LAZGgeagGsg3bGYnVykfQcCLUex0pe/PUCtkA=";
-> +
-> +  meta = with lib; {
-> +    description = "Supercharge your developer workflow";
-> +    homepage = "https://github.com/auth0/auth0-cli/tree/v0.11.10";
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -118,6 +118,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>  
+>  - The `isPowerPC` predicate, found on `platform` attrsets (`hostPlatform`, `buildPlatform`, `targetPlatform`, etc) has been removed in order to reduce confusion.  The predicate was was defined such that it matches only the 32-bit big-endian members of the POWER/PowerPC family, despite having a name which would imply a broader set of systems.  If you were using this predicate, you can replace `foo.isPowerPC` with `(with foo; isPower && is32bit && isBigEndian)`.
+>  
+> +- `literalExample`, which has been deprecated since 21.11, has been removed.
 
-```suggestion
-    homepage = "https://auth0.github.io/auth0-cli";
-```
+> keeping the _warning_ around for another year seems a bit long.
+
+Can we put users first? An alias has basically 0 cost.
+Why not keep it around so that even the slowest moving users know what happened?
