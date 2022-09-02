@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tinycss2: 1.1.0 -> 1.1.1
-Date: Fri, 02 Sep 2022 09:54:26 +0000
-Message-ID: <187581.merged.1662112466@nixpkgs.nixlore.dev>
-In-Reply-To: <187581@nixpkgs.nixlore.dev>
-References: <187581@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: assert a machine cannot boot
+Date: Fri, 02 Sep 2022 15:06:48 +0000
+Message-ID: <187920.c1235612394@nixpkgs.nixlore.dev>
+In-Reply-To: <187920@nixpkgs.nixlore.dev>
+References: <187920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187581
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187920#issuecomment-1235612394
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cedcf40e7dd49748c0a4cc7e9df12dd19691e4f.
+With `ovmfvartool`, we have a solution forward for `machine.set_efi_variable` offline and for online, we can use EFI APIs I assume.
