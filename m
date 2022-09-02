@@ -1,64 +1,69 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] gtk4: fix cross
-Date: Fri, 02 Sep 2022 02:36:30 +0000
-Message-ID: <189397.patch.237da4a2c046@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] graphene: build gir when cross
+Date: Fri, 02 Sep 2022 02:36:31 +0000
+Message-ID: <189397.patch.322e4d8fa39a@nixpkgs.nixlore.dev>
 In-Reply-To: <189397@nixpkgs.nixlore.dev>
 References: <189397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/237da4a2c046b26f20614ae62b2b24fbfa759358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397/commits/322e4d8fa39af8fdd3f085313a4f2bec7b2bd6c0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk/4.x.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/libraries/graphene/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index fc3e39b02261..07472e736e5d 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -42,6 +42,7 @@
- , vulkan-headers
- , wayland
- , wayland-protocols
-+, wayland-scanner
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux
- , cups
-@@ -77,6 +78,10 @@ stdenv.mkDerivation rec {
-     sha256 = "e7/k0TVp98KX7UmDSscmPjGLe/EC0ycctGbVlx9ZrnA=";
-   };
+diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
+index b883c549da54..baf42430c299 100644
+--- a/pkgs/development/libraries/graphene/default.nix
++++ b/pkgs/development/libraries/graphene/default.nix
+@@ -5,6 +5,7 @@
+ , nix-update-script
+ , pkg-config
+ , meson
++, mesonEmulatorHook
+ , ninja
+ , python3
+ , mutest
+@@ -21,8 +22,8 @@ stdenv.mkDerivation rec {
+   pname = "graphene";
+   version = "1.10.8";
  
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     gettext
+-  outputs = [ "out" ]
+-    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" "installedTests" ];
++  outputs = [ "out" "dev" "devdoc" ]
++    ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "installedTests" ];
+ 
+   src = fetchFromGitHub {
+     owner = "ebassi";
+@@ -59,6 +60,8 @@ stdenv.mkDerivation rec {
      gobject-introspection
-@@ -88,6 +93,7 @@ stdenv.mkDerivation rec {
-     sassc
-     gi-docgen
-     libxml2 # for xmllint
-+    wayland-scanner
-   ] ++ setupHooks;
+     python3
+     makeWrapper
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
+   ];
  
    buildInputs = [
-@@ -183,6 +189,14 @@ stdenv.mkDerivation rec {
+@@ -70,8 +73,8 @@ stdenv.mkDerivation rec {
+   ];
  
-     chmod +x ''${files[@]}
-     patchShebangs ''${files[@]}
-+
-+  '' +
-+  # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
-+  # it should be a build-time dep for build
-+  # TODO: send upstream
-+  ''
-+    substituteInPlace meson.build \
-+      --replace "'gi-docgen', ver" "'gi-docgen', native:true, ver"
+   mesonFlags = [
+-    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+-    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
++    "-Dgtk_doc=true"
++    "-Dintrospection=enabled"
+     "-Dinstalled_test_datadir=${placeholder "installedTests"}/share"
+     "-Dinstalled_test_bindir=${placeholder "installedTests"}/libexec"
+   ];
+@@ -80,7 +83,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs tests/gen-installed-test.py
+-  '' + lib.optionalString (stdenv.buildPlatform == stdenv.hostPlatform) ''
+     PATH=${python3.withPackages (pp: [ pp.pygobject3 pp.tappy ])}/bin:$PATH patchShebangs tests/introspection.py
    '';
  
-   preInstall = ''
