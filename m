@@ -1,17 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `interception-tools` service no longer working
-Date: Thu, 25 Aug 2022 20:01:37 +0000
-Message-ID: <126681.c1227702386@nixpkgs.nixlore.dev>
-In-Reply-To: <126681@nixpkgs.nixlore.dev>
-References: <126681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: present how to create a vim-plugin overlay
+Date: Fri, 02 Sep 2022 12:26:15 +0000
+Message-ID: <126633.c1235440311@nixpkgs.nixlore.dev>
+In-Reply-To: <126633@nixpkgs.nixlore.dev>
+References: <126633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126681#issuecomment-1227702386
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126633#issuecomment-1235440311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quite like the plugins+PATH approach, it makes the config a lot easier to read and doesn't prevent use of explicit paths if you prefer those.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've started RFC42-ising this and will submit a PR along with a patch fixing the PATH issue, soon :)
+https://discourse.nixos.org/t/how-to-patch-files-downloaded-by-vim-plugins/21248/5
