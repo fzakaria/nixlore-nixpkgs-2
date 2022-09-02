@@ -1,41 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] linux/hardened/patches/5.18: 5.18.17-hardened1 -> 5.18.19-hardened1
-Date: Fri, 02 Sep 2022 22:31:56 +0000
-Message-ID: <189519.patch.0398d2f56d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge pull request #188142 from NixOS/backport-188027-to-release-22.05
+Date: Fri, 02 Sep 2022 22:31:57 +0000
+Message-ID: <189519.patch.fd1e5261eba2@nixpkgs.nixlore.dev>
 In-Reply-To: <189519@nixpkgs.nixlore.dev>
 References: <189519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/0398d2f56d3a9be68585030362645ea8d147ecce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189519/commits/fd1e5261eba2dd2c16aa6bd5b467711bb25476b8
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c8322d761ed021f12bad4e9bec064c6e17e0dfb6)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 8498499c7178..861519758f03 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,12 +42,12 @@
-     "5.18": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.18.17-hardened1.patch",
--            "sha256": "0vic9y72d3vfw66y32yrgh7q2wgjk902780ik2viylwr3f5xq1yq",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.18.17-hardened1/linux-hardened-5.18.17-hardened1.patch"
-+            "name": "linux-hardened-5.18.19-hardened1.patch",
-+            "sha256": "1q61641b8lr87h04kjpd7izgi4kxdvknsn8ssmcs8n6fk6cswv8c",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.18.19-hardened1/linux-hardened-5.18.19-hardened1.patch"
-         },
--        "sha256": "0i7yms65b8kxjm92ahic0787vb9h7xblbwp1v6cq8zpns3ivv0ih",
--        "version": "5.18.17"
-+        "sha256": "1mc8zhiw0v7fka64mydpdrxkrvy0jyqggq5lghw3pyqj2wjrpw6z",
-+        "version": "5.18.19"
-     },
-     "5.4": {
-         "patch": {
+[nixlore: commit fd1e5261eba2dd2c16aa6bd5b467711bb25476b8 is a merge and has no patch of its own.]
