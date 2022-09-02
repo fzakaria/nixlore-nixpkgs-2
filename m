@@ -1,18 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Avoid hardcoding toolchains in build tools / compilers
-Date: Fri, 02 Sep 2022 11:14:00 +0000
-Message-ID: <185742.c1235373223@nixpkgs.nixlore.dev>
+Date: Fri, 02 Sep 2022 14:40:31 +0000
+Message-ID: <185742.c1235585664@nixpkgs.nixlore.dev>
 In-Reply-To: <185742@nixpkgs.nixlore.dev>
 References: <185742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185742#issuecomment-1235373223
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185742#issuecomment-1235585664
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is an extremely valuable goal to pursue. I am currently cross-compiling packages for embedded platforms that do not use nix at all. The hassle resides in 1. coaxing upstream binary toolchain into a valid stdenv, and 2. fixing all the nixpkgs pacakges that do not compile correctly with --rootfs.
-Coaxing the stdenv means splitting the toolchain into a libc, a cc and the bintools that work together.
-
-Do I understand correctly that what you wnat is introduce flexibility to specify these tools dynamically at runtime. Any idea on how to implement this in practice so that we can still specify the tools inside nix when it makes sense ?
+Yes, that's what I have in mind. When using those binaries within nix we could either:
+1. Wrap the tools with wrapper that provide the appropriate default configuration either through environment variables or command line flags. For example the wrapper could set `CC` etc if it isn't set.
+2. Pass the appropriate default configuration via the functions you'd normally use in nixpkgs. For example `bazel` would not be very usable from within nixpkgs, but `buildBazelPackage` would take care of calling `bazel` in the right way.
