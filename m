@@ -1,41 +1,77 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] entwine: init at unstable-2022-08-03
-Date: Fri, 02 Sep 2022 15:18:47 +0000
-Message-ID: <189479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] entwine: init at unstable-2022-08-03
+Date: Fri, 02 Sep 2022 15:18:48 +0000
+Message-ID: <189479.patch.dcd536f6005b@nixpkgs.nixlore.dev>
+In-Reply-To: <189479@nixpkgs.nixlore.dev>
+References: <189479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189479/commits/dcd536f6005b72ccb7a1f2879384380e036d50e8
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the Entwine data organization library to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189479
-base-commit: 98423bcda17f36986877f989ae5085f35144c3b4
+ .../applications/graphics/entwine/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/graphics/entwine/default.nix
+
+diff --git a/pkgs/applications/graphics/entwine/default.nix b/pkgs/applications/graphics/entwine/default.nix
+new file mode 100644
+index 000000000000..f9378c06ea4c
+--- /dev/null
++++ b/pkgs/applications/graphics/entwine/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pdal
++, curl
++, openssl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "entwine";
++  version = "unstable-2022-08-03";
++
++  src = fetchFromGitHub {
++    owner = "connormanning";
++    repo = "entwine";
++    rev = "c776d51fd6ab94705b74f78b26de7f853e6ceeae";
++    sha256 = "sha256-dhYJhXtfMmqQLWuV3Dux/sGTsVxCI7RXR2sPlwIry0g=";
++  };
++
++  buildInputs = [
++    openssl
++    pdal
++    curl
++  ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    description = "Point cloud organization for massive datasets";
++    homepage = "https://entwine.io/";
++    license = licenses.lgpl2Only;
++    maintainers = with maintainers; [ matthewcroughan ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82f2c598389e..fb32a6398411 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3744,6 +3744,8 @@ with pkgs;
+ 
+   ent = callPackage ../tools/misc/ent { };
+ 
++  entwine = callPackage ../applications/graphics/entwine { };
++
+   envconsul = callPackage ../tools/system/envconsul { };
+ 
+   envsubst = callPackage ../tools/misc/envsubst { };
