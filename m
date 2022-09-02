@@ -1,22 +1,34 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Fri, 02 Sep 2022 12:47:23 +0000
-Message-ID: <189318.rc961640401@nixpkgs.nixlore.dev>
-In-Reply-To: <189318.rc961499180@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev> <189318.rc961499180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vapoursynth: fix darwin build
+Date: Fri, 02 Sep 2022 12:51:16 +0000
+Message-ID: <189446.c1235468562@nixpkgs.nixlore.dev>
+In-Reply-To: <189446@nixpkgs.nixlore.dev>
+References: <189446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r961640401
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189446#issuecomment-1235468562
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -118,6 +118,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
->  
->  - The `isPowerPC` predicate, found on `platform` attrsets (`hostPlatform`, `buildPlatform`, `targetPlatform`, etc) has been removed in order to reduce confusion.  The predicate was was defined such that it matches only the 32-bit big-endian members of the POWER/PowerPC family, despite having a name which would imply a broader set of systems.  If you were using this predicate, you can replace `foo.isPowerPC` with `(with foo; isPower && is32bit && isBigEndian)`.
->  
-> +- `literalExample`, which has been deprecated since 21.11, has been removed.
+> @rnhmjoj oh, is this good enough?
 
-we don't even support 21.11 any more, keeping the *warning* around for another year seems a bit long. turning it into a throw wouldn't be a problem though.
+Well, at least the core library is working.
+You can try to see if the plugins machinery works by building something like this:
+```
+(vapoursynth.withPlugins [ ffms ])
+```
+
+If the editor is broken you can also try mpv, I guess it should be working on darwin.
+Try this overlay:
+```
+(self: super: {
+  mpv-unwrapped = super.mpv-unwrapped.override {
+    vapoursynthSupport = true;
+    vapoursynth = with self; vapoursynth.withPlugins
+      [ vapoursynth-mvtools ffms ];
+  };
+})
+```
+You can then try a filter like [this one](https://gist.github.com/phiresky/4bfcfbbd05b3c2ed8645).
