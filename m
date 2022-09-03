@@ -1,50 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] proxysql: don't reference openssl_3 explicitly
-Date: Sat, 03 Sep 2022 12:16:52 +0000
-Message-ID: <189590.patch.0df0cbff9482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pipewire 0.3.57
+Date: Sat, 03 Sep 2022 12:16:53 +0000
+Message-ID: <189590.closed.1662207413@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/0df0cbff9482893c5db2d6c98c372c9973ed4d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's the default now
----
- pkgs/servers/sql/proxysql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-index f4c244e6632a..94d6e28c569b 100644
---- a/pkgs/servers/sql/proxysql/default.nix
-+++ b/pkgs/servers/sql/proxysql/default.nix
-@@ -20,7 +20,7 @@
- , libuuid
- , lz4
- , nlohmann_json
--, openssl_3
-+, openssl
- , pcre
- , perl
- , python2
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     bison
--    (curl.override { openssl = openssl_3; })
-+    curl
-     flex
-     gnutls
-     libgcrypt
-@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
-         { f = "libev"; p = libev; }
-         { f = "libinjection"; p = libinjection; }
-         { f = "libmicrohttpd"; p = libmicrohttpd_0_9_70; }
--        { f = "libssl"; p = openssl_3; }
-+        { f = "libssl"; p = openssl; }
-         { f = "lz4"; p = lz4; }
-         { f = "pcre"; p = pcre; }
-         { f = "re2"; p = re2; }
+Closed without merging.
