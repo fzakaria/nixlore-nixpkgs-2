@@ -1,20 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.70.2.22230 -> 1.71.0.22245
-Date: Sat, 03 Sep 2022 22:51:34 +0000
-Message-ID: <189529.c1236209636@nixpkgs.nixlore.dev>
-In-Reply-To: <189529@nixpkgs.nixlore.dev>
-References: <189529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-gtk-theme: 2022-03-22 -> 2022-09-02
+Date: Sat, 03 Sep 2022 23:03:44 +0000
+Message-ID: <189417.c1236210854@nixpkgs.nixlore.dev>
+In-Reply-To: <189417@nixpkgs.nixlore.dev>
+References: <189417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189529#issuecomment-1236209636
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189417#issuecomment-1236210854
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- vscodium
-- vscodium-fhs
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1170
