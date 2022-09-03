@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: 0.42.1 -> 0.44.1
-Date: Sat, 03 Sep 2022 07:35:04 +0000
-Message-ID: <189238.merged.1662190504@nixpkgs.nixlore.dev>
-In-Reply-To: <189238@nixpkgs.nixlore.dev>
-References: <189238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.40.0 -> 2.41.0
+Date: Sat, 03 Sep 2022 07:36:35 +0000
+Message-ID: <189431.r1095476046@nixpkgs.nixlore.dev>
+In-Reply-To: <189431@nixpkgs.nixlore.dev>
+References: <189431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189238
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189431#pullrequestreview-1095476046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b4772d28439ec29c6f1de71d4c8c50c7b4dbee1.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
