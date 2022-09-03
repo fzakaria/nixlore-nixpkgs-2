@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.169.2_=E2=86=92_1.170.5,_fix_build?=
-Date: Sat, 03 Sep 2022 10:01:46 +0000
-Message-ID: <189229.c1236087806@nixpkgs.nixlore.dev>
-In-Reply-To: <189229@nixpkgs.nixlore.dev>
-References: <189229@nixpkgs.nixlore.dev>
+Subject: Re: Systemd-nspawn: NixOS conf only allows to map a single port
+Date: Sat, 03 Sep 2022 10:05:38 +0000
+Message-ID: <189506.c1236088314@nixpkgs.nixlore.dev>
+In-Reply-To: <189506@nixpkgs.nixlore.dev>
+References: <189506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229#issuecomment-1236087806
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189506#issuecomment-1236088314
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.170.0 is just released.
+I agree that the documentation on systemd options is very lacking
