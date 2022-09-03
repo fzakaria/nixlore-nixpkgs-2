@@ -1,18 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "unkn" <unkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make escapeSystemdPath implement the correct systemd escaping algorithm
-Date: Sat, 03 Sep 2022 16:07:24 +0000
-Message-ID: <177273.r1095531478@nixpkgs.nixlore.dev>
-In-Reply-To: <177273@nixpkgs.nixlore.dev>
-References: <177273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdepim-runtime: use XOAUTH2 SASL plugin from libkgapi
+Date: Sat, 03 Sep 2022 21:50:51 +0000
+Message-ID: <177410.rc962205634@nixpkgs.nixlore.dev>
+In-Reply-To: <177410.patch.2ce44bee92bb@nixpkgs.nixlore.dev>
+References: <177410@nixpkgs.nixlore.dev> <177410.patch.2ce44bee92bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177273#pullrequestreview-1095531478
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410#discussion_r962205634
+X-GitHub-Login: unkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/kde/kdepim-runtime/default.nix b/pkgs/applications/kde/kdepim-runtime/default.nix
+> @@ -23,4 +23,7 @@ mkDerivation {
+>      pimcommon libkgapi libsecret
+>      qca-qt5 qtkeychain qtnetworkauth qtspeech qtxmlpatterns
+>    ];
+> +  qtWrapperArgs = [
+> +    "--prefix SASL_PATH : ${lib.makeSearchPath "lib/sasl2" [ cyrus_sasl libkgapi ]}"
 
-this breaks nixosTest.systemd (it looks "currently building" but the test vm is just stuck failing to boot)
-problem is: the vm uses the autoformat feature, but the unit running mkfs does not run, I don't know why.
+you probably want `cyrus_sasl.out` here, `cyrus_sasl` uses the bin output (there's no lib/sasl2 there), which makes all plugins unavailable.
