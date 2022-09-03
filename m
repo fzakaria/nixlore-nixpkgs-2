@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 496 -> 497
-Date: Sat, 03 Sep 2022 16:39:15 +0000
-Message-ID: <188508.c1236161274@nixpkgs.nixlore.dev>
-In-Reply-To: <188508@nixpkgs.nixlore.dev>
-References: <188508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holochain-launcher: init at 0.6.0
+Date: Sat, 03 Sep 2022 16:59:14 +0000
+Message-ID: <188265.rc962181247@nixpkgs.nixlore.dev>
+In-Reply-To: <188265.rc956000925@nixpkgs.nixlore.dev>
+References: <188265@nixpkgs.nixlore.dev> <188265.rc956000925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188508#issuecomment-1236161274
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#discussion_r962181247
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7063,6 +7063,8 @@ with pkgs;
+>  
+>    hockeypuck-web = callPackage ../servers/hockeypuck/web.nix { };
+>  
+> +  holochain-launcher-bin = callPackage ../applications/misc/holochain-launcher-bin { };
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-188508-to-release-22.05 origin/release-22.05
-cd .worktree/backport-188508-to-release-22.05
-git checkout -b backport-188508-to-release-22.05
-ancref=$(git merge-base 7d2f19cb709841de4e403f7fb0abacc4f31aeb74 5ac6f87f64aae63b5074f31346b72bc6880c537c)
-git cherry-pick -x $ancref..5ac6f87f64aae63b5074f31346b72bc6880c537c
-```
+My question would be what is the difference between the source and the binary version? This is to understand why having both versions on Nixpkgs. I know this is common practice on AUR, but I don't know any similar case here.
