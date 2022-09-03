@@ -1,31 +1,36 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nose: fix cross-compiling
-Date: Sat, 03 Sep 2022 13:30:16 +0000
-Message-ID: <189601.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
-In-Reply-To: <189601@nixpkgs.nixlore.dev>
-References: <189601@nixpkgs.nixlore.dev>
+Subject: xivlauncher: out of date
+Date: Sat, 03 Sep 2022 13:31:06 +0000
+Message-ID: <189602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189601/commits/27ff1af1cbf21eb4e24f6d4ac3598bb3c986ba45
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189602
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nose/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/goatcorp/FFXIVQuickLauncher/pull/1066 is not included in the version of xivlauncher in nixpkgs, meaning that xivlauncher is currently broken. The update will need a backport to 22.05.
 
-diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
-index 31fd824ee3da..961de55f5dad 100644
---- a/pkgs/development/python-modules/nose/default.nix
-+++ b/pkgs/development/python-modules/nose/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   preBuild = lib.optionalString
-       ((python.isPy3k or false) && (python.pname != "pypy3"))
-   ''
--    2to3 -wn nose functional_tests unit_tests
-+    ${python.pythonForBuild}/bin/2to3 -wn nose functional_tests unit_tests
-   '';
- 
-   propagatedBuildInputs = [ coverage ];
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: xivlauncher
+
+current version: xlcore 1.0.0.9 (upstream release 6.2.33, which I think is probably a more useful version number to use, since xlcore remains at 1.0.0.9 in the most recent release)
+desired version: 6.2.44
+
+###### Notify maintainers
+
+maintainers: @ashkitten
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/189602
