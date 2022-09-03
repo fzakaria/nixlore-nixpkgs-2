@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] liburcu: 0.13.1 -> 0.13.2
-Date: Sat, 03 Sep 2022 12:17:59 +0000
-Message-ID: <189590.patch.e54978395b37@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_080/100]_Merge_pull_request_#187783_from_helsinki-system?= =?utf-8?q?s/fix/element-desktop-=E2=80=A6?=
+Date: Sat, 03 Sep 2022 12:18:00 +0000
+Message-ID: <189590.patch.eb9bbb85b329@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/e54978395b37826a27bc8bba9f0cecf3794d1003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/eb9bbb85b3299c6be84a9020e2e7d20ee13bd5ff
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liburcu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/liburcu/default.nix b/pkgs/development/libraries/liburcu/default.nix
-index e2dc63609c41..120b5d9c61ae 100644
---- a/pkgs/development/libraries/liburcu/default.nix
-+++ b/pkgs/development/libraries/liburcu/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, perl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.13.1";
-+  version = "0.13.2";
-   pname = "liburcu";
- 
-   src = fetchurl {
-     url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
--    sha256 = "sha256-MhPzPSuPcQ65IOsauyeewEv4rmNh9E8lE8KMINM2MIM=";
-+    sha256 = "sha256-EhP9nxsLdNp94rt0M1t2CY25c4/sXTzcB8DFJPNPwDI=";
-   };
- 
-   checkInputs = [ perl ];
+[nixlore: commit eb9bbb85b3299c6be84a9020e2e7d20ee13bd5ff is a merge and has no patch of its own.]
