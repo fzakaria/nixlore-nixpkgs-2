@@ -1,67 +1,119 @@
 From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] material-color-utilities-python: init at 0.1.5
-Date: Sat, 03 Sep 2022 02:58:04 +0000
-Message-ID: <189542.patch.b34aec224d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gradience: init at 0.4.1
+Date: Sat, 03 Sep 2022 02:58:05 +0000
+Message-ID: <189542.patch.a14f65e9c2fb@nixpkgs.nixlore.dev>
 In-Reply-To: <189542@nixpkgs.nixlore.dev>
 References: <189542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542/commits/b34aec224d234a75adada4afd29326ac71842b97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542/commits/a14f65e9c2fb5b1539ea3ee73e464dcca1aade1d
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../material-color-utilities/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/material-color-utilities/default.nix
+ pkgs/applications/misc/gradience/default.nix | 80 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/misc/gradience/default.nix
 
-diff --git a/pkgs/development/python-modules/material-color-utilities/default.nix b/pkgs/development/python-modules/material-color-utilities/default.nix
+diff --git a/pkgs/applications/misc/gradience/default.nix b/pkgs/applications/misc/gradience/default.nix
 new file mode 100644
-index 000000000000..ed224b244f4b
+index 000000000000..762408097108
 --- /dev/null
-+++ b/pkgs/development/python-modules/material-color-utilities/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, pillow, regex }:
++++ b/pkgs/applications/misc/gradience/default.nix
+@@ -0,0 +1,80 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, wrapGAppsHook4
++, meson
++, ninja
++, pkg-config
++, glib
++, desktop-file-utils
++, gettext
++, librsvg
++, blueprint-compiler
++, python3Packages
++, sassc
++, appstream-glib
++, libadwaita
++, libportal
++, libportal-gtk4
++, libsoup_3
++, gobject-introspection
++}:
 +
-+buildPythonPackage rec {
-+  pname = "material-color-utilities-python";
-+  version = "0.1.5";
++python3Packages.buildPythonApplication rec {
++  pname = "gradience";
++  version = "0.4.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-PG8C585wWViFRHve83z3b9NijHyV+iGY2BdMJpyVH64=";
++  src = fetchFromGitHub {
++    owner = "GradienceTeam";
++    repo = "Gradience";
++    # See https://github.com/GradienceTeam/Gradience/releases/tag/0.4.1-patch1
++    rev = "0.4.1-patch1";
++    sha256 = "sha256-5jloFbimJC4jP1C1uS8a9VlqyR5qqDuqcKvUXwr9SjY=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pillow
-+    regex
++  format = "other";
++  dontWrapGApps = true;
++
++  nativeBuildInputs = [
++    appstream-glib
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++    glib
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    sassc
 +  ];
 +
-+  # No tests implemented.
-+  doCheck = false;
++  buildInputs = [
++    libadwaita
++    libportal
++    libportal-gtk4
++    librsvg
++    libsoup_3
++  ];
 +
-+  pythonImportsCheck = [ "material_color_utilities_python" ];
++  propagatedBuildInputs = with python3Packages; [
++    anyascii
++    jinja2
++    lxml
++    material-color-utilities
++    pygobject3
++    svglib
++    yapsy
++  ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://pypi.org/project/material_color_utilities_python";
-+    description = "Python port of material_color_utilities used for Material You colors";
-+    license = licenses.asl20;
++    homepage = "https://github.com/GradienceTeam/Gradience";
++    description = "Customize libadwaita and GTK3 apps (with adw-gtk3)";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ foo-dogsquared ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f24f353537b6..879c9d5fbb75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5832,6 +5832,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b12bcb93d7d9..84c238af573f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8039,6 +8039,8 @@ with pkgs;
  
-   mat2 = callPackage ../development/python-modules/mat2 { };
+   grafterm = callPackage ../tools/misc/grafterm { };
  
-+  material-color-utilities = callPackage ../development/python-modules/material-color-utilities { };
++  gradience = callPackage ../applications/misc/gradience { };
 +
-   matchpy = callPackage ../development/python-modules/matchpy { };
+   grafx2 = callPackage ../applications/graphics/grafx2 { };
  
-   mathlibtools = callPackage ../development/python-modules/mathlibtools { };
+   grails = callPackage ../development/web/grails { jdk = null; };
