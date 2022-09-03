@@ -1,17 +1,27 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Switch to lucid as the default toolkit
-Date: Sat, 03 Sep 2022 18:17:59 +0000
-Message-ID: <189543.c1236176446@nixpkgs.nixlore.dev>
-In-Reply-To: <189543@nixpkgs.nixlore.dev>
-References: <189543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Sat, 03 Sep 2022 18:23:28 +0000
+Message-ID: <189539.rc962188750@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc962184188@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc962184188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236176446
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r962188750
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't expect us switching to PGTK by default in 29, I can see PGTK becoming stable enough in the future that it will be recommended by upstream
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+> @@ -0,0 +1,80 @@
+> [...]
+> +    while IFS= read -r f; do
+> +        cd "$f" || continue
+> +
+> +        echo "$f"
+> +
+> +        scripts=("preinstall" "install" "postinstall")
+> +
+> +        for script in "${scripts[@]}"; do
 
-@thiagokokada i see. my experience with PGTK on X always awful regarding issues with system clipboard. so as long such issues are sorted out I'm all for it.
+No, these are npm scripts -- they must be these exact names.
