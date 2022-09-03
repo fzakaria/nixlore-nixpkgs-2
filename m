@@ -1,18 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-hyperion: init at 1.0.1
-Date: Sat, 03 Sep 2022 23:49:36 +0000
-Message-ID: <189521.c1236214640@nixpkgs.nixlore.dev>
-In-Reply-To: <189521@nixpkgs.nixlore.dev>
-References: <189521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.black: 22.6.0 -> 22.8.0
+Date: Sat, 03 Sep 2022 23:49:56 +0000
+Message-ID: <189433.merged.1662248996@nixpkgs.nixlore.dev>
+In-Reply-To: <189433@nixpkgs.nixlore.dev>
+References: <189433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189521#issuecomment-1236214640
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add plugin to it's own folder?
-`pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix`
-
-I plan doing a refactor of plugins eventually. Because when plugins have patches, things get messy.
+Merged into master as 45daf539bda4f04e22082745deee37792963c2f8.
