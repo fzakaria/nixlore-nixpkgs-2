@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p3x-onenote: 2020.10.111 -> 2022.4.127
-Date: Tue, 30 Aug 2022 20:18:22 +0000
-Message-ID: <177228.c1232123467@nixpkgs.nixlore.dev>
-In-Reply-To: <177228@nixpkgs.nixlore.dev>
-References: <177228@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use `~/.xsession` unless some other session type is explicitly enabled in `configuration.nix`
+Date: Sat, 03 Sep 2022 05:35:44 +0000
+Message-ID: <177555.c1236053439@nixpkgs.nixlore.dev>
+In-Reply-To: <177555@nixpkgs.nixlore.dev>
+References: <177555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177228#issuecomment-1232123467
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177555#issuecomment-1236053439
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, if it works for others, I'm happy with that
+Is there a hack or fix?
