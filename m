@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [22.05] chromium: 104.0.5112.101 -> 105.0.5195.102 + ungoogled-chromium
-Date: Sat, 03 Sep 2022 08:53:13 +0000
-Message-ID: <189524.merged.1662195193@nixpkgs.nixlore.dev>
-In-Reply-To: <189524@nixpkgs.nixlore.dev>
-References: <189524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 3.5.0 -> 3.6.0
+Date: Sat, 03 Sep 2022 08:54:04 +0000
+Message-ID: <189470.merged.1662195244@nixpkgs.nixlore.dev>
+In-Reply-To: <189470@nixpkgs.nixlore.dev>
+References: <189470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189524
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189470
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c49f56694457740131b5cc3f60f6f4da9b895616.
+Merged into master as 408980fc1d37e283fecb6a0b78bc3b8f24713a94.
