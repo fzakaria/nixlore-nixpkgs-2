@@ -1,15 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundletool: 1.11.0 -> 1.11.1
-Date: Sat, 03 Sep 2022 18:44:01 +0000
-Message-ID: <189628.merged.1662230641@nixpkgs.nixlore.dev>
-In-Reply-To: <189628@nixpkgs.nixlore.dev>
-References: <189628@nixpkgs.nixlore.dev>
+Subject: `chocolateDoom` lacks man pages
+Date: Sat, 03 Sep 2022 18:44:52 +0000
+Message-ID: <189632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189628
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189632
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f859b978d5c2a672a2ee30939ae6b51750c6f78.
+### Describe the bug
+[The upstream Chocolate Doom project provides man pages](https://github.com/chocolate-doom/chocolate-doom/tree/master/man), but the `chocolateDoom` package doesn’t install them.
+
+### Steps To Reproduce
+1. `nix-shell -p chocolateDoom.all`
+2. `man chocolate-doom`
+
+### Expected behavior
+A man page that was generated from [this template](https://github.com/chocolate-doom/chocolate-doom/blob/chocolate-doom-3.0.1/man/doom.template) appears.
+
+### Screenshots
+`No manual entry for chocolate-doom`
+
+### Notify maintainers
+
+@MP2E
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.64, NixOS, 22.05 (Quokka), 22.05.2889.67e45078141`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+$
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/189632
