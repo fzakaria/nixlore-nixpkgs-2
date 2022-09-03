@@ -1,25 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Sat, 03 Sep 2022 10:38:19 +0000
-Message-ID: <189318.c1236092992@nixpkgs.nixlore.dev>
-In-Reply-To: <189318@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Switch to lucid as the default toolkit
+Date: Sat, 03 Sep 2022 10:48:50 +0000
+Message-ID: <189543.c1236094341@nixpkgs.nixlore.dev>
+In-Reply-To: <189543@nixpkgs.nixlore.dev>
+References: <189543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#issuecomment-1236092992
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236094341
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> add a temporary option to be removed together with docbook, eg `documentation.nixos.options.renderFromMD` that defaults to `false` and allows opting in to the fully docbook-less option docs world as soon as the option comes around.
+> Given the choices "looks worse but much better stability" and "looks better but crashes" I think the choice should clearly be the former.
 
-sgtm
+Well, I never had Emacs-GTK crash with me, at least not because GTK itself (most of my crashes that I had with Emacs I remember that I could reproduce in other toolkits too). But I will take your word here.
 
-> the unstabe manual should be built with both values for this option for time being, deprecation notices in the build should count as errors, and differences between the two build should count as errors as well.
+> The daemon mode is a core feature of Emacs, GTK is not (and I'd like to point out that I don't use this myself so I'm not arguing in my own self interest here).
 
-Yes, for Nixpkgs' own CI we can and should be strict. I can think of two ways we should probably both implement
- - add `renderFromMD = true` to the `nixosTests`; perhaps even as a channel blocker(?)
- - configure the github action that builds the manual to set the option, or duplicate the action
+I could also argue that GTK is a core feature. Most users expect for all of their applications to respect their theme settings (I am talking about the Desktop here, not theming inside Emacs), and the GTK port does (for the vast majority of users at least, since most people have a GTK theme setup) while the Lucid port doesn't.
 
-These changes won't affect users, but keep nixpkgs prepared for the final change.
+> I on the other hand do not expect to switch defaults to the pgtk build any time soon, certainly not within the next couple of years and given how reluctant the GTK upstream is to fix X11 related bugs.
+
+This is what I meant actually (this is why I said that we will not do this on Emacs 29). I think this will be probably on Emacs 30 or 31 (so from 2 to 4 years), hopefully.
+
+===
+
+To make it clear, I am not completely against this change, but I still think this is premature. I would prefer that we either:
+- Follow what other distros are doing
+- Follow upstream
+
+And why? Because I think familiarity matters too, and if you're switching from other distro and them you found out that the `emacs` from distro X is different from `emacs` in nixpkgs, this is one more thing to get confused when you're starting. And I think both other distros and upstream still use the GTK port as the default one.
