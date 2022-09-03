@@ -1,57 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libcamera: unstable-2022-07-15 -> unstable-2022-09-03
-Date: Sat, 03 Sep 2022 12:17:48 +0000
-Message-ID: <189591.patch.851e74a2f13a@nixpkgs.nixlore.dev>
-In-Reply-To: <189591@nixpkgs.nixlore.dev>
-References: <189591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_069/100]_Merge_pull_request_#186947_from_SuperSandro2000?= =?utf-8?q?/python310Packages.jso=E2=80=A6?=
+Date: Sat, 03 Sep 2022 12:17:49 +0000
+Message-ID: <189590.patch.84d30b170ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <189590@nixpkgs.nixlore.dev>
+References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189591/commits/851e74a2f13aaceb448cf47aa0146ef993ebd202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/84d30b170ec5f746aff57741384673ccfd4d255e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcamera/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
-index 3841c205b7b9..7e6185308412 100644
---- a/pkgs/development/libraries/libcamera/default.nix
-+++ b/pkgs/development/libraries/libcamera/default.nix
-@@ -5,8 +5,6 @@
- , ninja
- , pkg-config
- , makeFontsConf
--, boost
--, gnutls
- , openssl
- , libdrm
- , libevent
-@@ -23,12 +21,12 @@
- 
- stdenv.mkDerivation {
-   pname = "libcamera";
--  version = "unstable-2022-07-15";
-+  version = "unstable-2022-09-03";
- 
-   src = fetchgit {
-     url = "https://git.libcamera.org/libcamera/libcamera.git";
--    rev = "e9b6b362820338d0546563444e7b1767f5c7044c";
--    hash = "sha256-geqFcMBHcVe7dPdVOal8V2pVItYUdoC+5isISqRG4Wc=";
-+    rev = "f1776100f55e70320a8938586bc8bf2f242addd4";
-+    hash = "sha256-96AMemH+mSyPE26eiucwqUGYbK5uWNDNDgwAyeIAg6g=";
-   };
- 
-   postPatch = ''
-@@ -39,8 +37,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     # IPA and signing
--    gnutls
--    boost
-+    openssl
- 
-     # gstreamer integration
-     gst_all_1.gstreamer
+[nixlore: commit 84d30b170ec5f746aff57741384673ccfd4d255e is a merge and has no patch of its own.]
