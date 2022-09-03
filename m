@@ -1,15 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal-install can't link pandoc-types
-Date: Sat, 03 Sep 2022 15:47:22 +0000
-Message-ID: <189336.c1236147357@nixpkgs.nixlore.dev>
-In-Reply-To: <189336@nixpkgs.nixlore.dev>
-References: <189336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] thunderbird*: 102.2.1 -> 102.2.2
+Date: Sat, 03 Sep 2022 16:15:33 +0000
+Message-ID: <189502.merged.1662221733@nixpkgs.nixlore.dev>
+In-Reply-To: <189502@nixpkgs.nixlore.dev>
+References: <189502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189336#issuecomment-1236147357
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189502
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, other programs I've written in Haskell (that don't use pandoc) are compiling without problems, so this doesn't seem to be a global issue.
+Merged into release-22.05 as 013e8d86d9a3f33074c903c8ffcab0d34087b1ed.
