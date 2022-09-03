@@ -1,15 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_080/100]_Merge_pull_request_#187783_from_helsinki-system?= =?utf-8?q?s/fix/element-desktop-=E2=80=A6?=
-Date: Sat, 03 Sep 2022 12:18:00 +0000
-Message-ID: <189590.patch.eb9bbb85b329@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] mesa: 22.1.6 -> 22.1.7
+Date: Sat, 03 Sep 2022 12:18:01 +0000
+Message-ID: <189590.patch.28dd75158d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/eb9bbb85b3299c6be84a9020e2e7d20ee13bd5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/28dd75158d0a9c25814dd2496d430053a12610d0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb9bbb85b3299c6be84a9020e2e7d20ee13bd5ff is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index c851c196f184..6b78a570cccb 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -34,7 +34,7 @@ with lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "22.1.6";
++  version = "22.1.7";
+   branch  = versions.major version;
+ 
+ self = stdenv.mkDerivation {
+@@ -48,7 +48,7 @@ self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "22ced061eb9adab8ea35368246c1995c09723f3f71653cd5050c5cec376e671a";
++    sha256 = "da838eb2cf11d0e08d0e9944f6bd4d96987fdc59ea2856f8c70a31a82b355d89";
+   };
+ 
+   # TODO:
