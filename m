@@ -1,15 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_069/100]_Merge_pull_request_#186947_from_SuperSandro2000?= =?utf-8?q?/python310Packages.jso=E2=80=A6?=
+Subject: [PATCH 2/2] pipewire: 0.3.56 -> 0.3.57
 Date: Sat, 03 Sep 2022 12:17:49 +0000
-Message-ID: <189590.patch.84d30b170ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <189590@nixpkgs.nixlore.dev>
-References: <189590@nixpkgs.nixlore.dev>
+Message-ID: <189591.patch.092f4eb681a6@nixpkgs.nixlore.dev>
+In-Reply-To: <189591@nixpkgs.nixlore.dev>
+References: <189591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/84d30b170ec5f746aff57741384673ccfd4d255e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189591/commits/092f4eb681a6aee6b50614eedac74629cb48db23
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 84d30b170ec5f746aff57741384673ccfd4d255e is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/pipewire/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 991ac1ad594c..7b007ed9a1c9 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -46,6 +46,7 @@
+ , libfreeaptx
+ , ldacbt
+ , fdk_aac
++, libopus
+ , nativeHspSupport ? true
+ , nativeHfpSupport ? true
+ , ofonoSupport ? true
+@@ -69,7 +70,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.56";
++    version = "0.3.57";
+ 
+     outputs = [
+       "out"
+@@ -87,7 +88,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-wbHHr7BW8Gdj9D1IjzOuD6VuXApJ5E0Zde2iKWImzxg=";
++      sha256 = "sha256-s38ob78XsPwQVUQ/8y8JOJTbGaceBHeL5v7oryAQhuY=";
+     };
+ 
+     patches = [
+@@ -133,7 +134,7 @@ let
+     ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
+     ++ lib.optionals libcameraSupport [ libcamera libdrm ]
+     ++ lib.optional ffmpegSupport ffmpeg
+-    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac ]
++    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac libopus ]
+     ++ lib.optional pulseTunnelSupport libpulseaudio
+     ++ lib.optional zeroconfSupport avahi
+     ++ lib.optional raopSupport openssl
