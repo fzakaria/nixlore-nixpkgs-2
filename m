@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-sdk-cpp: 1.9.294 -> 1.9.338
-Date: Sat, 03 Sep 2022 01:48:02 +0000
-Message-ID: <189537.patch.335c03339700@nixpkgs.nixlore.dev>
-In-Reply-To: <189537@nixpkgs.nixlore.dev>
-References: <189537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] (llpp): (v33 -> v35)
+Date: Sat, 03 Sep 2022 01:58:56 +0000
+Message-ID: <189538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189537/commits/335c03339700a556cdd068f62e73a90dee19efd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189538
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+Attempting to update to next version
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 7ae09460adda..ebc96cffc598 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -31,13 +31,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
--  version = "1.9.294";
-+  version = "1.9.338";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-sdk-cpp";
-     rev = version;
--    sha256 = "sha256-Z1eRKW+8nVD53GkNyYlZjCcT74MqFqqRMeMc33eIQ9g=";
-+    sha256 = "sha256-i310oFZ+vZzkI4td6tzGX3R/5cmqiAu6XqSpXIanV/Y=";
-   };
- 
-   patches = [
+Changes:
+- Started work on fix-build-bash.patch
+- Updated version number
+- Added myself to maintainers (if that's okay?)
+- Changed checksum
+
+Seems to be getting close but I don't know enough about ocaml
+yet to fix the current issue.
+
+Build still fails with:
+> Options -c and -o are incompatible when compiling C files
+> ocamlc -ccopt " -MMD -MF build/link.o.dep -MT_" -o build/link.o -c ./link.c failed
+
+NOTICE: Recent upstream commits (after v35) deleted everything
+and replaced it with various files (including videos and such).
+
+https://repo.or.cz/llpp.git/shortlog
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189538
+base-commit: fd66073cf3e5ae6c845682e7f0d1aa749995d940
