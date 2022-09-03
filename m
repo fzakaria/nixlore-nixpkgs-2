@@ -1,234 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] pipewire 0.3.57
-Date: Sat, 03 Sep 2022 12:16:40 +0000
-Message-ID: <189590@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] percona-xtrabackup_*: pin to openssl_1_1
+Date: Sat, 03 Sep 2022 12:16:41 +0000
+Message-ID: <189590.patch.5cc75bbb98cd@nixpkgs.nixlore.dev>
+In-Reply-To: <189590@nixpkgs.nixlore.dev>
+References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/5cc75bbb98cd5dc94be1dee3aba10547b62dbdd1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mingw-w64: 9.0.0 -> 10.0.0
-- waf: 2.0.23 -> 2.0.24
-- util-linux: 2.38 -> 2.38.1
-- xz: 5.2.5 -> 5.2.6
-- python310Packages.setuptools-rust: 1.5.0 -> 1.5.1
-- python310Packages.pygments: 2.12.0 -> 2.13.0
-- tzdata: 2022b -> 2022c
-- lz4: 1.9.3 -> 1.9.4
-- python310Packages.requests-wsgi-adapter: init at 0.4.1
-- python310Packages.unearth: init at 0.6.1
-- python310Packages.pdm-pep517: 1.0.2 -> 1.0.4
-- python310Packages.markdown: 3.3.7 -> 3.4.1
-- python310Packages.Nikola: 8.2.2 -> 8.2.3
-- pkgsMusl.colord: enable the daemon
-- bluez: 5.64 -> 5.65
-- gcc/: correct gnused conditionals and move to nativeBuildInputs
-- openssl: Default version to 3.0
-- openssl: fix static build
-- openssl: versionAtLeast 1.1.0 -> 1.1.1
-- oven-media-engine: openssl_3_0 -> openssl
-- ibm-sw-tpm2: Pin OpenSSL 1.1.1
-- python3.pkgs.cryptography: use openssl_1_1
-- openvpn*: use matching openssl version for each release
-- ruby*: use matching openssl version for each release
-- krb5: use openssl_1_1
-- coturn: use openssl_1_1
-- lighttpd: pin to openssl_1_1
-- nodejs-14_x: pin to openssl_1_1
-- qca2: remove
-- freeswitch: pin to openssl_1_1
-- libsForQt.qca-qt5_2_3_2: pin to openssl_1_1
-- mysql57: pin to openssl_1_1
-- mysql80: pin to openssl_1_1
-- cyrus_sasl: pin to openssl_1_1
-- openldap: pin to openssl_1_1
-- python3.pkgs.m2crypto: pin to openssl_1_1
-- perlPackages.CryptOpenSSLRSA: pin to openssl_1_1
-- lua-modules: pin to openssl_1_1
-- libs3: update and fix build against openssl3
-- apk-tools: pin to openssl_1_1
-- haskellPackages.hopenssl: use openssl_1_1
-- serf: pin to openssl_1_1
-- dovecot: pin to openssl_1_1
-- libewf: fix build with OpenSSL 3.0
-- thrift: pin to openssl_1_1
-- mariadb: use openssl_1_1 for older releases
-- erlang*: use matching openssl version for each release
-- php80Extensions.openssl: pin to openssl_1_1
-- sbsigntool: pin to openssl_1_1
-- sbsigntool: clean up a bit
-- dot-http: pin to openssl_1_1
-- dogdns: pin to openssl_1_1
-- freeradius: pin to openssl_1_1
-- qt5_openssl_1_1: init
-- mumble: fix build by using qt5_openssl_1_1
-- amarok: pin to openssl 1.1
-- hurl: pin to openssl 1.1
-- nodejs-16_x-openssl_1_1 & yarn2nix-moretea-openssl_1_1: init
-- element-web: use openssl 1.1
-- google-cloud-cpp: pin to openssl 1.1
-- tqsl: pin to openssl_1_1
-- odp-dpdk: pin to openssl_1_1
-- rustup: pin to openssl_1_1
-- s3rs: pin to openssl_1_1
-- simple-http-server: pin to openssl_1_1
-- python3.pkgs.uamqp: pin to openssl_1_1
-- nginx: remove openssl_3 override
-- tengine: pin to openssl_1_1
-- gemConfig/openssl: pin to openssl_1_1
-- gitlab: pin to openssl_1_1
-- sysdig: pin to openssl_1_1
-- swiProlog: pin to openssl_1_1
-- percona-server56: pin to openssl_1_1
-- pam_p11: pin to openssl_1_1
-- umurmur: pin to openssl_1_1
-- libstrophe: pin to openssl_1_1
-- zookeeper_mt: pin to openssl_1_1
-- python3: pin to openssl_1_1
-- fractal: pin to openssl_1_1
-- ceph: pin to openssl_1_1
-- git-crypt: fix build with openssl_3
-- git-backup: pin to openssl_1_1
-- firmware-manager: pin to openssl_1_1
-- meli: pin to openssl_1_1
-- squid: pin to openssl_1_1
-- percona-xtrabackup_*: pin to openssl_1_1
-- ipfs: pin to openssl_1_1
-- nzbget: pin to openssl_1_1
-- libmysqlconnectorcpp: pin to openssl_1_1
-- git-trim: pin to openssl_1_1
-- git-subset: pin to openssl_1_1
-- perlPackages.CryptOpenSSLGuess: 0.11 -> 0.15
-- perlPackages.CryptOpenSSLX509: 1.813 -> 1.914
-- wraith: pin to openssl_1_1
-- sgx/sdk/ipp-crypto: pin to openssl_1_1
-- nixos/changelog: Mention openssl3 update
-- proxysql: don't reference openssl_3 explicitly
-- llvmPackages*.libunwind: Don't redo install phase from scratch
-- gcc: drop unused libelf dependency
-- gpgme: respect the doCheck parameter
-- python3Packages.werkzeug: 2.1.2 -> 2.2.2
-- python3Packages.flask: 2.1.3 -> 2.2.2
-- nss: Drop nss-pem patchset
-- nss: Drop ckpem patch
-- pythonPackages.twisted: fix sandboxed build on Darwin
-- bluez: remove unused fetchpatch import
-- nettle: 3.8 -> 3.8.1
-- python3Packages.django_3: patch in zoneinfo directory
-- nss: migrate manual patching into postPatch
-- perl: `verify_SSL=>1` by default in HTTP::Tiny
-- buildGo{Module,Package}: don't run vet linter
-- cc-wrapper: fortran: enable stackprotector on M1
-- Re-Revert Merge #184360: json-glib: add installed tests
-- gnupg: Fix regression when using YubiKey devices
-- cmake: 3.24.0 -> 3.24.1
-- rsync: 3.2.4 -> 3.2.5
-- libtool: fix shebang-fixing from 2.4.7 version bump
-- nodejs_18: fix eval
-- python310Packages.jsonschema: 4.9.1 -> 4.13.0
-- python310Packages.hatchling: 1.6.0 -> 1.8.0
-- systemd: enable `BPF_FRAMEWORK` by default (`withLibBPF=true`)
-- soundtouch: 2.2 -> 2.3.1 and update the repo URL
-- cmake: fix crash on CC without libc support
-- Revert "nodejs_18: fix eval"
-- Revert "element-web: use openssl 1.1"
-- python310Packages.cryptography: remove empty dev output
-- libtirpc: remove no longer required postPatch
-- Set inherit_errexit after bash version check
-- libstemmer: unstable-2017-03-02 -> 2.2.0
-- jemalloc: support page size up to 64KB on AArch64
-- liburcu: 0.13.1 -> 0.13.2
-- mesa: 22.1.6 -> 22.1.7
-- vim: 9.0.0180 -> 9.0.0244
-- Vulkan: 1.3.216.0 -> 1.3.224.0
-- SDL2_ttf: 2.0.18 -> 2.20.1
-- graphviz: 5.0.0 -> 5.0.1
-- libtasn1: 4.18.0 -> 4.19.0
-- libglvnd: 1.4.0 -> 1.5.0
-- Imlib2: Add JPEGXL and Postscript support, make webp support optional (#186492)
-- python3Packages.requests: Fix sandboxed build on Darwin
-- python3Packages.responses: Fix sandboxed build on Darwin
-- python3Packages.cffi: drop empty dev output
-- python3Packages.pytest-aiohttp: Fix sandboxed build on Darwin
-- python3Packages.python-socks: Fix sandboxed build on Darwin
-- ethtool: 5.18 -> 5.19
-- systemd: fix cross compilation with libbpf enabled
-- removeReferencesTo: kill lone hashes
-- w3m: 0.5.3+git20190105 -> 0.5.3+git20220429
-- w3m: add anthonyroussel to maintainers
-- boost: allow enablePython in cross compilation
-- python3Packages.flask-restx: fix build with werkzeug>=2.2.0
-- python3Packages.limits: fix package version
-- python3Packages.flask-limiter: 1.4 -> 2.6.2
-- python3Packages.limits: update meta
-- python3Packages.flask-restful: disable failing test
-- python3Packages.flask-sqlalchemy: disable failing test
-- python3Packages.mdx_truly_sane_lists: 1.2 -> 1.3
-- lua-packages.nix: run nixpkgs-fmt
-- lua-packages.nix: remove unused args
-- lua-modules: use composeManyExtensions
-- lua-packages: try splicing
-- lua.pkgs.luarocks: fix usage in cross-compilation
-- lua-modules/overrides.nix: run nixpkgs-fmt
-- lua-modules/overrides.nix: using pkgs. messes up splicing, dont use it
-- build-lua-package: remove unnecessary adding of buildInputs to nativeBuildInputs
-- libmpack: fix cross
-- luaPackages.lgi: fix cross
-- luaPackages: copy passthruFun from python
-- luaPackages.luarocks: don't refer to luaOnBuild
-- libssh: 0.9.6 -> 0.10.0
-- python3Packages.pybind11: use python interpreter from pythonForBuild
-- pythonPackages: fix cross compilation
-- mpv: fix cross compilation
-- mpv: fix build with wayland support
-- python3Packages.flask-login: 0.6.1 -> 0.6.2
-- boehmgc: 8.0.6 -> 8.2.2
-- gobject-introspection: wrapper: add .libs to LD_LIBRARY_PATH for emulator
-- python310Packages.moto: disable failing tests after werkzeug update
-- nix/boehmgc: Rebase patch
-- gobject-introspection: enable building doctool
-- libstemmer: install and use snowball binary from buildPackages
-- perlPackages.IOAsyncSSL: fix test
-- aws-sdk-cpp: ignore openssl 3 deprecation warnings
-- ninja: 1.11.0 -> 1.11.1
-- gobject-introspection: enable strictDeps and improve cross conditional
-- python310Packages.jsonschema: 4.13.0 -> 4.15.0
-- gobject-introspection: propagate self/targetself to avoid having to add gobject-introspection to buildInputs
-- pdm: 1.14.0 -> 2.1.2
-- git: 2.37.2 -> 2.37.3
-- Re-Revert "Merge #188995: bundler: 2.3.20 -> 2.3.21"
-- binutils: 2.38 -> 2.39
-- curl: 7.84.0 -> 7.85.0
-- libcamera: unstable-2022-07-15 -> unstable-2022-09-03
-- pipewire: 0.3.56 -> 0.3.57
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189590
-base-commit: e77f54ea0b69c457f1ac4ca994db4bb4d9e0d9c1
+ pkgs/tools/backup/percona-xtrabackup/generic.nix |  2 +-
+ pkgs/top-level/all-packages.nix                  | 14 ++++++++++----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
+index 4caafcae679b..2ea2088645e4 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ bison boost cmake makeWrapper pkg-config ];
+ 
+   buildInputs = [
+-    curl cyrus_sasl libaio libedit libev libevent libgcrypt libgpg-error lz4
++    (curl.override { inherit openssl; }) cyrus_sasl libaio libedit libev libevent libgcrypt libgpg-error lz4
+     ncurses numactl openssl protobuf valgrind xxd zlib
+   ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbcff8972bae..6d9583ea3018 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9645,10 +9645,16 @@ with pkgs;
+   perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
+ 
+   percona-xtrabackup = percona-xtrabackup_8_0;
+-  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix
+-    { stdenv = gcc10StdenvCompat; boost = boost159; };
+-  percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix
+-    { stdenv = gcc10StdenvCompat; boost = boost170; };
++  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix {
++    stdenv = gcc10StdenvCompat;
++    boost = boost159;
++    openssl = openssl_1_1;
++  };
++  percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix {
++    stdenv = gcc10StdenvCompat;
++    boost = boost170;
++    openssl = openssl_1_1;
++  };
+ 
+   pick = callPackage ../tools/misc/pick { };
+ 
