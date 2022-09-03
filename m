@@ -1,43 +1,75 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: 22.3.2.2 -> 22.8.4.7
-Date: Sat, 03 Sep 2022 09:34:21 +0000
-Message-ID: <189570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 22.3.2.2 -> 22.8.5.29
+Date: Sat, 03 Sep 2022 09:34:22 +0000
+Message-ID: <189570.patch.727126a6f0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <189570@nixpkgs.nixlore.dev>
+References: <189570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189570/commits/727126a6f0a153268d6fd17360ae73de1e1aa545
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump clickhouse.
-
-I'm still waiting on this thing to build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189570
-base-commit: 7e52b35fe98481a279d89f9c145f8076d049d2b9
+ pkgs/servers/clickhouse/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix     | 6 +++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 793ee917966c..b797951e4112 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "22.3.2.2";
++  version = "22.8.5.29";
+ 
+   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     repo   = "ClickHouse";
+     rev    = "v${version}-lts";
+     fetchSubmodules = true;
+-    sha256 = "0rhzgm0gvwpx4h5xyr7y393y7s9slcr4a7grw9316f5m70frxg2v";
++    sha256 = "sha256-JRdZb5YgaumTnjJEYIXh9o3NSv67DAdl9gizVKvGTJI=";
+   };
+ 
+   nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DENABLE_TESTS=OFF"
++    "-DENABLE_CCACHE=0"
+     "-DENABLE_EMBEDDED_COMPILER=ON"
+     "-USE_INTERNAL_LLVM_LIBRARY=OFF"
+   ];
+@@ -66,7 +67,7 @@ stdenv.mkDerivation rec {
+   passthru.tests.clickhouse = nixosTests.clickhouse;
+ 
+   meta = with lib; {
+-    homepage = "https://clickhouse.tech/";
++    homepage = "https://clickhouse.com";
+     description = "Column-oriented database management system";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ orivej ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d1d7a0cabe6..54e7778c41c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22948,9 +22948,9 @@ with pkgs;
+ 
+   clickhouse = callPackage ../servers/clickhouse {
+     # upstream requires llvm12 as of v22.3.2.2
+-    inherit (llvmPackages_12) clang-unwrapped lld llvm;
+-    llvm-bintools = llvmPackages_12.bintools;
+-    stdenv = llvmPackages_12.stdenv;
++    inherit (llvmPackages_13) clang-unwrapped lld llvm;
++    llvm-bintools = llvmPackages_13.bintools;
++    stdenv = llvmPackages_13.stdenv;
+   };
+ 
+   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
