@@ -1,48 +1,50 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] nixos/changelog: Mention openssl3 update
-Date: Sat, 03 Sep 2022 12:16:51 +0000
-Message-ID: <189590.patch.63adbbdb6611@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] proxysql: don't reference openssl_3 explicitly
+Date: Sat, 03 Sep 2022 12:16:52 +0000
+Message-ID: <189590.patch.0df0cbff9482@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/63adbbdb6611e0eb7f4db06ea862052cd799d7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/0df0cbff9482893c5db2d6c98c372c9973ed4d8c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+it's the default now
 ---
- nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 5 +++++
- nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
- 2 files changed, 7 insertions(+)
+ pkgs/servers/sql/proxysql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 47f8fbb3abc5..1930184a50e9 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -100,6 +100,11 @@
-           Cinnamon has been updated to 5.4.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>hardware.nvidia</literal> has a new option
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 2fd8b1bbe753..09c6b767de9b 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -48,6 +48,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+index f4c244e6632a..94d6e28c569b 100644
+--- a/pkgs/servers/sql/proxysql/default.nix
++++ b/pkgs/servers/sql/proxysql/default.nix
+@@ -20,7 +20,7 @@
+ , libuuid
+ , lz4
+ , nlohmann_json
+-, openssl_3
++, openssl
+ , pcre
+ , perl
+ , python2
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
  
- - Cinnamon has been updated to 5.4.
- 
-+- OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+
- - `hardware.nvidia` has a new option `open` that can be used to opt in the opensource version of NVIDIA kernel driver. Note that the driver's support for GeForce and Workstation GPUs is still alpha quality, see [NVIDIA Releases Open-Source GPU Kernel Modules](https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/) for the official announcement.
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+   buildInputs = [
+     bison
+-    (curl.override { openssl = openssl_3; })
++    curl
+     flex
+     gnutls
+     libgcrypt
+@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
+         { f = "libev"; p = libev; }
+         { f = "libinjection"; p = libinjection; }
+         { f = "libmicrohttpd"; p = libmicrohttpd_0_9_70; }
+-        { f = "libssl"; p = openssl_3; }
++        { f = "libssl"; p = openssl; }
+         { f = "lz4"; p = lz4; }
+         { f = "pcre"; p = pcre; }
+         { f = "re2"; p = re2; }
