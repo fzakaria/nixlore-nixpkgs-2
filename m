@@ -1,27 +1,27 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: use FHS env
-Date: Sat, 03 Sep 2022 20:08:59 +0000
-Message-ID: <189546.rc962197332@nixpkgs.nixlore.dev>
-In-Reply-To: <189546.rc962190791@nixpkgs.nixlore.dev>
-References: <189546@nixpkgs.nixlore.dev> <189546.rc962190791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hickle: 4.0.4 -> 5.0.2; unbreak
+Date: Sat, 03 Sep 2022 20:27:09 +0000
+Message-ID: <189209.rc962198798@nixpkgs.nixlore.dev>
+In-Reply-To: <189209.patch.6c781154aa6b@nixpkgs.nixlore.dev>
+References: <189209@nixpkgs.nixlore.dev> <189209.patch.6c781154aa6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189546#discussion_r962197332
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189209#discussion_r962198798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -1,52 +1,60 @@
+> diff --git a/pkgs/development/python-modules/pywick/default.nix b/pkgs/development/python-modules/pywick/default.nix
+> @@ -28,18 +31,13 @@ buildPythonPackage rec {
 > [...]
-> -  src = fetchurl {
-> -    url = "https://web.archive.org/web/20220305095926/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
-> -    sha256 = "sha256-3j0WmmamE9KUNwjOVZvrdFH5dS/9FHSdbLfcAsOzQOo=";
-> -  };
-> -
-> -  unpackPhase = "tar xvf $src";
-> +    src = fetchurl {
-> +      url = "https://web.archive.org/web/20220305095926/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
+> -    runHook preCheck
+> -    pytest tests/
+> -    runHook postCheck
+> -  '';
+> +  checkInputs = [ pytestCheckHook ];
+>  
+>    meta = {
+> +    broken = true;  # requires albumentations (stalled PR: https://github.com/NixOS/nixpkgs/pull/165715)
 
-This is from https://github.com/NixOS/nixpkgs/pull/122219. They seem to occasionally change the tarball without bumping the version number.
+You can just cherry-pick the commit if you like. Also meta.broken should be last.
