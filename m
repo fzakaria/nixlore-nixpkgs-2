@@ -1,19 +1,22 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: CEMU
-Date: Sat, 03 Sep 2022 14:09:16 +0000
-Message-ID: <188187.c1236127556@nixpkgs.nixlore.dev>
-In-Reply-To: <188187@nixpkgs.nixlore.dev>
-References: <188187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holochain-launcher: init at 0.6.0
+Date: Sat, 03 Sep 2022 14:26:14 +0000
+Message-ID: <188265.rc962160246@nixpkgs.nixlore.dev>
+In-Reply-To: <188265.rc956000925@nixpkgs.nixlore.dev>
+References: <188265@nixpkgs.nixlore.dev> <188265.rc956000925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1236127556
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#discussion_r962160246
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leiserfg AFAIU:
-- Regarding the `IMGUI_*_BINDING` conditions, [it might be looking for these files here](https://github.com/ocornut/imgui/tree/master/backends) and. In the `imgui` [configuration](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/development/libraries/imgui/default.nix#L26), you would be able to find them at `$out/include/imgui/backends`.
-- Regarding the `IMGUI_FREETYPE`, it might be looking for the ones at `$out/include/imgui/misc/freetype`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7063,6 +7063,8 @@ with pkgs;
+>  
+>    hockeypuck-web = callPackage ../servers/hockeypuck/web.nix { };
+>  
+> +  holochain-launcher-bin = callPackage ../applications/misc/holochain-launcher-bin { };
 
-Not sure what else to provide.
+@WolfangAukang curious for your feedback on the above
