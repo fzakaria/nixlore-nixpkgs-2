@@ -1,41 +1,84 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tezos-base58: init at 1.0.0; ocamlPackages.ctypes_stubs_js: init at 0.1
-Date: Sat, 03 Sep 2022 07:23:04 +0000
-Message-ID: <189556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tezos-base58: init at 1.0.0
+Date: Sat, 03 Sep 2022 07:23:05 +0000
+Message-ID: <189556.patch.ce183be6a26a@nixpkgs.nixlore.dev>
+In-Reply-To: <189556@nixpkgs.nixlore.dev>
+References: <189556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189556/commits/ce183be6a26a2dae01363cabca3d567d75426b1e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Extract (and review) a few commits from https://github.com/NixOS/nixpkgs/pull/184394 (cc @bezmuth).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189556
-base-commit: 98eb447a5320ea4a93ebb92f5d7367e18c3dbbee
+ maintainers/maintainer-list.nix               |  6 +++++
+ .../ocaml-modules/tezos-base58/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tezos-base58/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c429c50b9853..4932f21ba9aa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15268,6 +15268,12 @@
+       fingerprint = "4384 B8E1 299F C028 1641  7B8F EC30 EFBE FA7E 84A4";
+     }];
+   };
++  bezmuth = {
++    email = "benkel97@protonmail.com";
++    name = "Ben Kelly";
++    github = "bezmuth";
++    githubId = 31394095;
++  };
+   cafkafk = {
+     email = "cafkafk@cafkafk.com";
+     matrix = "@cafkafk:matrix.cafkafk.com";
+diff --git a/pkgs/development/ocaml-modules/tezos-base58/default.nix b/pkgs/development/ocaml-modules/tezos-base58/default.nix
+new file mode 100644
+index 000000000000..9a3079fc0e7f
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/tezos-base58/default.nix
+@@ -0,0 +1,27 @@
++{ buildDunePackage, fetchurl, lib
++, zarith, digestif, fmt
++}:
++
++buildDunePackage rec {
++  pname = "tezos-base58";
++  version = "1.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/tarides/tezos-base58/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "14w2pff5dy6mxnz588pxaf2k8xpkd51sbsys065wr51kbv1f36da";
++  };
++
++  minimalOCamlVersion = "4.08";
++
++  propagatedBuildInputs = [
++    zarith digestif fmt
++  ];
++
++  meta = with lib; {
++    description = "Base58 encoding for Tezos";
++    homepage = "https://github.com/tarides/tezos-base58/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bezmuth ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 04dfa7365dc8..19bef0b7c05b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1421,6 +1421,8 @@ let
+ 
+     terminal_size = callPackage ../development/ocaml-modules/terminal_size { };
+ 
++    tezos-base58 = callPackage ../development/ocaml-modules/tezos-base58 { };
++
+     theora = callPackage ../development/ocaml-modules/theora { };
+ 
+     toml = callPackage ../development/ocaml-modules/toml { };
