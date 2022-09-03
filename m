@@ -1,23 +1,21 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: 5.4.2753.37 -> 5.4.2753.47
-Date: Sat, 03 Sep 2022 19:17:16 +0000
-Message-ID: <188192.rc962193341@nixpkgs.nixlore.dev>
-In-Reply-To: <188192.rc962192207@nixpkgs.nixlore.dev>
-References: <188192@nixpkgs.nixlore.dev> <188192.rc962192207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm*: Fix core usage & remove progress bar in tests
+Date: Sat, 03 Sep 2022 19:18:24 +0000
+Message-ID: <188540.r1095551909@nixpkgs.nixlore.dev>
+In-Reply-To: <188540@nixpkgs.nixlore.dev>
+References: <188540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188192#discussion_r962193341
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188540#pullrequestreview-1095551909
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -20,11 +20,11 @@ let
->    vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
->  in stdenv.mkDerivation rec {
->    pname = "vivaldi";
-> -  version = "5.4.2753.37-1";
-> +  version = "5.4.2753.47-1";
+Approved.
 
-It does appear to be unused, if the past PRs are anything to go by. I'll fix the update script.
+Regarding `--no-progress-bar`: My bad, this does alter the output behaviour on Linux then but IMO it's still fine and likely even still desirable (the disadvantage is that watching the build output doesn't indicate the progress anymore but that information is only relevant when watching builds and AFAIK such output is often disabled in other places in Nixpkgs).
+
+Anyway, LGTM now, thanks :)
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
