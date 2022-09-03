@@ -1,31 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.galois: 0.0.32 -> 0.1.1
-Date: Sat, 03 Sep 2022 13:45:22 +0000
-Message-ID: <189497.rc962155845@nixpkgs.nixlore.dev>
-In-Reply-To: <189497.patch.eb5b565bae5e@nixpkgs.nixlore.dev>
-References: <189497@nixpkgs.nixlore.dev> <189497.patch.eb5b565bae5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Switch to lucid as the default toolkit
+Date: Sat, 03 Sep 2022 13:49:41 +0000
+Message-ID: <189543.c1236124178@nixpkgs.nixlore.dev>
+In-Reply-To: <189543@nixpkgs.nixlore.dev>
+References: <189543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962155845
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236124178
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-> @@ -11,18 +12,24 @@
-> [...]
->      rev = "refs/tags/v${version}";
-> -    sha256 = "sha256-+cxRLrfqk3N9pWKCVsTxruZwMYZ5dQyKJRnrb8y+ECM=";
-> +    sha256 = "sha256-ekbebwsdGkINdOFI+LLdwTRBN6d8mlNmftkj5SNRKNI=";
->    };
->  
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  buildInputs = [
+> I eventually expect that we switch to the PGTK port as default because even on X11 I find that it works much better than the old GTK2/3 port. Yeah, this may not happen once Emacs 29 is released since it seems that the port is really bug right now, but I expect most of the bugs to be ironed out once a stable release is made and this port has more attention from users (or maybe not, someone can dream)
 
-```suggestion
-  nativeBuildInputs = [
-```
+@thiagokokada 
 
-buildInputs are runtime dependencies, nativeBuildInputs are build time dependencies.
+> People running X should not use the PGTK port. The only use it has is
+to support Wayland and Broadway.
+>
+> And it's not intentional. Rather, it's a bug in the various GTK input
+modules out there that isn't likely to ever be fixed. Just treat it as
+a limitation of the PGTK port and don't use it unless you have to.
+>
+> ---Po Lu, https://lists.gnu.org/archive/html/emacs-devel/2022-02/msg00596.html
