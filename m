@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 496 -> 497
-Date: Sat, 03 Sep 2022 16:32:10 +0000
-Message-ID: <188508.merged.1662222730@nixpkgs.nixlore.dev>
-In-Reply-To: <188508@nixpkgs.nixlore.dev>
-References: <188508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: unstable-2022-07-24 -> unstable-2022-08-15
+Date: Sat, 03 Sep 2022 16:33:11 +0000
+Message-ID: <188512.merged.1662222791@nixpkgs.nixlore.dev>
+In-Reply-To: <188512@nixpkgs.nixlore.dev>
+References: <188512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188512
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c756f94bb4bfbcf8a07c723ef2f9496ca3c57d8b.
+Merged into master as ed2b866cf7193ed0b705f73e7f0a440bcde0c516.
