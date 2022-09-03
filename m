@@ -1,28 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: fix initrd in menu entries for probed systems
-Date: Sat, 03 Sep 2022 22:57:41 +0000
-Message-ID: <189657.c1236210332@nixpkgs.nixlore.dev>
-In-Reply-To: <189657@nixpkgs.nixlore.dev>
-References: <189657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolibarr: init at 15.0.3, nixos/dolibarr: init
+Date: Sat, 03 Sep 2022 22:58:30 +0000
+Message-ID: <189635.rc962210228@nixpkgs.nixlore.dev>
+In-Reply-To: <189635.patch.c2563fe47629@nixpkgs.nixlore.dev>
+References: <189635@nixpkgs.nixlore.dev> <189635.patch.c2563fe47629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189657#issuecomment-1236210332
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189635#discussion_r962210228
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
+> @@ -0,0 +1,315 @@
+> [...]
+> +      dolibarr_main_db_collation = mkDefault "utf8_unicode_ci";
+> +
+> +      # Authentication settings
+> +      dolibarr_main_authentication = mkDefault "dolibarr";
+> +
+> +      # Security settings
+> +      dolibarr_main_prod = true;
+> +      dolibarr_main_force_https = false;
 
-  10 packages built:
-
-- grub2 (grub2_full ,grub2_light)
-- grub2_efi
-- grub2_pvgrub_image
-- grub2_xen
-- os-prober
-- tests.testers.nixosTest-example
-- tests.trivial-builders.references
-- timeshift
-- woeusb
-- woeusb-ng
+Maybe we can infer the value from the `nginx` configuration.
