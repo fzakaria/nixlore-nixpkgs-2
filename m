@@ -1,25 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dealii: init at 9.4.0
-Date: Sat, 03 Sep 2022 13:23:13 +0000
-Message-ID: <181948.rc962153742@nixpkgs.nixlore.dev>
-In-Reply-To: <181948.rc933809188@nixpkgs.nixlore.dev>
-References: <181948@nixpkgs.nixlore.dev> <181948.rc933809188@nixpkgs.nixlore.dev>
+Subject: Re: @volar/vue-language-server
+Date: Sat, 03 Sep 2022 17:39:20 +0000
+Message-ID: <181842.c1236170028@nixpkgs.nixlore.dev>
+In-Reply-To: <181842@nixpkgs.nixlore.dev>
+References: <181842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181948#discussion_r962153742
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181842#issuecomment-1236170028
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/dealii/default.nix b/pkgs/development/libraries/science/math/dealii/default.nix
-> @@ -0,0 +1,183 @@
-> +{ lib
-> +, stdenv
-> +, fetchzip
-> +, symlinkJoin
-> +, withDebug ? false
-> +, commonCxxFlags ? ""
-> +, debugCxxFlags ? ""
-
-After some thinking, it's best to leave all custom build flag stuff out of the derivation and document overriding elsewhere, like on the wiki.
+@re-kaptcha  I don't think anyone has added it
