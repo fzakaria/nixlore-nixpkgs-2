@@ -1,34 +1,19 @@
-From: "thistechguy" <thistechguy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Google-Chrome: 104.0.5112.101 -> 106.0.5249.21
-Date: Sat, 03 Sep 2022 18:45:16 +0000
-Message-ID: <189633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.transitions: 0.8.11 -> 0.9.0
+Date: Sat, 03 Sep 2022 18:49:41 +0000
+Message-ID: <189575.c1236181154@nixpkgs.nixlore.dev>
+In-Reply-To: <189575@nixpkgs.nixlore.dev>
+References: <189575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189633
-X-GitHub-Login: thistechguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189575#issuecomment-1236181154
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: google-chrome
-
-current version: 104.0.5112.101
-desired version: 106.0.5249.21
-
-###### Notify maintainers
-
-maintainers: @primeos
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/189633
+This causes `amqtt` to fail.
+```
+> ERROR: Could not find a version that satisfies the requirement transitions<0.9.0,>=0.8.0 (from amqtt) (from versions: none)
+> ERROR: No matching distribution found for transitions<0.9.0,>=0.8.0
+```
