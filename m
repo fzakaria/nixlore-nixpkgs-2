@@ -1,45 +1,37 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "cafkafk" <christinaafk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wpgtk: 6.5.0 -> 6.5.5 + fixed runtime error
-Date: Sat, 03 Sep 2022 13:59:07 +0000
-Message-ID: <189606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Added cafkafk to maintainer-list.nix
+Date: Sat, 03 Sep 2022 13:59:08 +0000
+Message-ID: <189606.patch.eecd59dd5635@nixpkgs.nixlore.dev>
+In-Reply-To: <189606@nixpkgs.nixlore.dev>
+References: <189606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189606/commits/eecd59dd5635d7f9ecb975476c6606cb87d932fe
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixed wgptk + v6.5.0 -> 6.5.5
-
-- Added cafkafk as maintaienr
-- Moved gobject-introspection to nativeBuildInputs
-- Bumped version og wpgtk
-- Fixed spelling mistake in maintainer-list.nix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189606
-base-commit: 3c7e394ccda1d0f4bfebd45534ce1f0b598d6a96
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3efd6efcefaa..34e27d00d136 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15146,4 +15146,14 @@
+       fingerprint = "4384 B8E1 299F C028 1641  7B8F EC30 EFBE FA7E 84A4";
+     }];
+   };
++  cafkafk = {
++    email = "cafkafk@cafkafk.com";
++    matrix = "@cafkafk:matrix.cafkafk.com";
++    name = "Christina Sørensen";
++    github = "cafkafk";
++    githubId = 89321978;
++    keys [{
++      fingerprint = "7B9E E848 D074 AE03 7A0C  651A 8ED4 DEF7 375A 30C8";
++    }];
++  };
+ }
