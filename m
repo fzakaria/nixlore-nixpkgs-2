@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops_1_24: 1.24.1 -> 1.24.2
-Date: Sat, 03 Sep 2022 16:58:01 +0000
-Message-ID: <189598.closed.1662224281@nixpkgs.nixlore.dev>
-In-Reply-To: <189598@nixpkgs.nixlore.dev>
-References: <189598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpgtk: 6.5.0 -> 6.5.5 + fixed runtime error
+Date: Sat, 03 Sep 2022 17:17:17 +0000
+Message-ID: <189606.c1236166982@nixpkgs.nixlore.dev>
+In-Reply-To: <189606@nixpkgs.nixlore.dev>
+References: <189606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189598
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189606#issuecomment-1236166982
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cafkafk thanks for adding yourself as maintainer :)
