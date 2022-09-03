@@ -1,35 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-trimmer: Handle post-merge reviews
-Date: Sat, 03 Sep 2022 11:29:50 +0000
-Message-ID: <189562.rc962141963@nixpkgs.nixlore.dev>
-In-Reply-To: <189562.rc962131135@nixpkgs.nixlore.dev>
-References: <189562@nixpkgs.nixlore.dev> <189562.rc962131135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ffmpeg-headless: init at 4.4.2
+Date: Sat, 03 Sep 2022 11:34:13 +0000
+Message-ID: <189585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189562#discussion_r962141963
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189585
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
-> @@ -37,39 +34,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +    gobject-introspection
->      desktop-file-utils
->      blueprint-compiler
->      ninja
-> -    # For post-install.py
-> -    python3
-> -    gtk3-x11 # For gtk-update-icon-cache
-> -    glib # For glib-compile-schemas
+###### Description of changes
 
-But even without these deps, I see in the build log:
+**probably not needed:** #179938 seems to be a config error
 
-```
-video-trimmer> Running custom install script '/nix/store/nyh250f91cc587q88k9ib0zacnaz00pw-glib-2.72.3-dev/bin/glib-compile-schemas /nix/store/5piym5m42r189fbmm0ilx5pm90mf5djl-video-trimmer-0.7.1/share/glib-2.0/schemas'
-video-trimmer> Running custom install script '/nix/store/23vzqmbckdp67m9dfs99fph7n04s5zl1-gtk4-4.6.6/bin/gtk4-update-icon-cache -q -t -f /nix/store/5piym5m42r189fbmm0ilx5pm90mf5djl-video-trimmer-0.7.1/share/icons/hicolor'
-video-trimmer> Running custom install script '/nix/store/bd0kq754x419z6mh0z9w3rxyy4s88k4n-desktop-file-utils-0.26/bin/update-desktop-database -q /nix/store/5piym5m42r189fbmm0ilx5pm90mf5djl-video-trimmer-0.7.1/share/applications'
-```
+add a headless version of ffmpeg
 
-Is it because `gtk4` is in the `buildInputs`? Do you wish to put `gtk4` in both `nativeBuildInputs` and `buildInputs`?
+fix #179938
+
+related: https://aur.archlinux.org/packages/ffmpeg-headless
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189585
+base-commit: cb28e87cd7e833f38ab431dbebf1d8ed00d952ee
