@@ -1,15 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Merge pull request #187234 from trofi/drop-libelf-from-gcc
-Date: Sat, 03 Sep 2022 12:17:25 +0000
-Message-ID: <189590.patch.7f458e5c509e@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] buildGo{Module,Package}: don't run vet linter
+Date: Sat, 03 Sep 2022 12:17:26 +0000
+Message-ID: <189590.patch.5b76f42372dd@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/7f458e5c509e5165cf71f3871c4f0df63dc77835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/5b76f42372dd0784d5661626c8ce23a7bea9ccfd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7f458e5c509e5165cf71f3871c4f0df63dc77835 is a merge and has no patch of its own.]
+---
+ pkgs/build-support/go/module.nix  | 1 +
+ pkgs/build-support/go/package.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 8b5185979e45..84d9023209d3 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -212,6 +212,7 @@ let
+         flags+=("-v" "-p" "$NIX_BUILD_CORES")
+ 
+         if [ "$cmd" = "test" ]; then
++          flags+=(-vet=off)
+           flags+=($checkFlags)
+         fi
+ 
+diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
+index 56c8ceeca15f..957a65572b85 100644
+--- a/pkgs/build-support/go/package.nix
++++ b/pkgs/build-support/go/package.nix
+@@ -171,6 +171,7 @@ let
+         flags+=("-v" "-p" "$NIX_BUILD_CORES")
+ 
+         if [ "$cmd" = "test" ]; then
++          flags+=(-vet=off)
+           flags+=($checkFlags)
+         fi
+ 
