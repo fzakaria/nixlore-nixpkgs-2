@@ -1,21 +1,39 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
-Date: Sat, 03 Sep 2022 18:55:06 +0000
-Message-ID: <189582.c1236181883@nixpkgs.nixlore.dev>
-In-Reply-To: <189582@nixpkgs.nixlore.dev>
-References: <189582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.3.5 -> 0.3.6
+Date: Sat, 03 Sep 2022 18:58:03 +0000
+Message-ID: <189634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1236181883
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189634
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the output @Mic92, that's quite helpful since I don't have access to anything Darwin to actually test. However without access it's hard to find a fix!
+###### Description of changes
 
-Notably this error is from the `make selfcheck` step that runs after it thinks it has already built everything successfully. So no errors from the build, it just turns out the shared library it built is not usable.
+###### Things done
 
-The error is not that it couldn't *find* the `justenoughlibtexpdfo.so` module, but for some reason it can't load. It might be looking for something called `lib/libtexpdf.0.dylib`, but that isn't a build artifact I'm familiar with. Platform specific output from autotools? Maybe. But also broken.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Looking around the web the most similar error I can find (e.g. [this SO question](https://stackoverflow.com/questions/36530699/error-importing-packages-into-torch) are about *torch* in Luajit. Some people used to have similar issues on Mac OSX with that project. Unfortunately their solution seems to be scrubbing Python/Anaconda related stuff from their paths before trying to build. That doesn't sound so promising for us.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189634
+base-commit: c0e28b268cf344a81c5daef97f1691aae2d83452
