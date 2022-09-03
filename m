@@ -1,31 +1,20 @@
-From: "Yorick" <yorickvanpelt@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python/hooks: add `deps` attr for `pythonNamespacesHook`
-Date: Sat, 03 Sep 2022 13:32:27 +0000
-Message-ID: <189603.patch.3a8f792b3f31@nixpkgs.nixlore.dev>
-In-Reply-To: <189603@nixpkgs.nixlore.dev>
-References: <189603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 105.0.5195.54 -> 105.0.5195.102
+Date: Sat, 03 Sep 2022 13:34:38 +0000
+Message-ID: <189604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189603/commits/3a8f792b3f31577c67bba43639654382dd720b1d
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189604
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/interpreters/python/hooks/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.05`, triggered by a label in #189592.
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index ca445afce3c1..37221990d8fa 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -109,6 +109,7 @@ in rec {
-   pythonNamespacesHook = callPackage ({ findutils }:
-     makeSetupHook {
-       name = "python-namespaces-hook.sh";
-+      deps = [ findutils ];
-       substitutions = {
-         inherit pythonSitePackages findutils;
-       };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189604
+base-commit: a69918f60e882d7cb685e502d8260af68933c853
