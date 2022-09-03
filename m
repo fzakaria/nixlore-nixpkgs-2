@@ -1,39 +1,62 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wasmedge: fix build on darwin
-Date: Sat, 03 Sep 2022 09:27:52 +0000
-Message-ID: <189568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wasmedge: fix build on darwin
+Date: Sat, 03 Sep 2022 09:27:53 +0000
+Message-ID: <189568.patch.753308d14b75@nixpkgs.nixlore.dev>
+In-Reply-To: <189568@nixpkgs.nixlore.dev>
+References: <189568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189568/commits/753308d14b756c21f009aada7564878099cc61f1
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189568
-base-commit: bef7a8c36fa01d4427f1854bf2ae09a2368ca1f3
+ pkgs/development/tools/wasmedge/default.nix | 13 ++++++++-----
+ pkgs/top-level/all-packages.nix             |  1 +
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
+index f2a4863ecbca..fb76025e5d44 100644
+--- a/pkgs/development/tools/wasmedge/default.nix
++++ b/pkgs/development/tools/wasmedge/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , gtest
+ , spdlog
++, CoreServices
+ }:
+ 
+ llvmPackages.stdenv.mkDerivation rec {
+@@ -18,11 +19,13 @@ llvmPackages.stdenv.mkDerivation rec {
+     sha256 = "sha256-SJi8CV0sa+g+Ngvdw8+SxV3kHqoiKBhYUwDLZM4+jX0=";
+   };
+ 
+-  buildInputs = [
+-    boost
+-    spdlog
+-    llvmPackages.llvm
+-  ];
++  buildInputs =
++    [
++      boost
++      spdlog
++      llvmPackages.llvm
++    ]
++    ++ lib.optionals llvmPackages.stdenv.isDarwin [ CoreServices ];
+ 
+   nativeBuildInputs = [ cmake llvmPackages.lld ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82f2c598389e..8d18bac28fc4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11999,6 +11999,7 @@ with pkgs;
+ 
+   wasmedge = callPackage ../development/tools/wasmedge {
+     llvmPackages = llvmPackages_12;
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
+   welkin = callPackage ../tools/graphics/welkin {};
