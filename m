@@ -1,15 +1,20 @@
-From: "nash-pillai" <nash-pillai@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge pull request #1 from nash-pillai/master
-Date: Sat, 03 Sep 2022 06:21:05 +0000
-Message-ID: <189551.patch.dc5003a0f98f@nixpkgs.nixlore.dev>
-In-Reply-To: <189551@nixpkgs.nixlore.dev>
-References: <189551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librem: 2.6.0 -> 2.7.0
+Date: Sat, 03 Sep 2022 06:33:13 +0000
+Message-ID: <189273.c1236060102@nixpkgs.nixlore.dev>
+In-Reply-To: <189273@nixpkgs.nixlore.dev>
+References: <189273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189551/commits/dc5003a0f98fd519ddfac3fda5ac40b07b5975ff
-X-GitHub-Login: nash-pillai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189273#issuecomment-1236060102
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dc5003a0f98fd519ddfac3fda5ac40b07b5975ff is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 189273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- baresip
+- librem
