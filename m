@@ -1,41 +1,86 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "Frank Moda" <fmoda3@mac.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jsons: init at 1.6.3
-Date: Sat, 03 Sep 2022 21:15:36 +0000
-Message-ID: <189651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jsons: init at 1.6.3
+Date: Sat, 03 Sep 2022 21:15:37 +0000
+Message-ID: <189651.patch.83fa3783c5a2@nixpkgs.nixlore.dev>
+In-Reply-To: <189651@nixpkgs.nixlore.dev>
+References: <189651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189651/commits/83fa3783c5a256eca23a0a747204de34a841c5ae
 X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [jsons](https://pypi.org/project/jsons/), a library for serializing and deserializing python objects to and from json
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189651
-base-commit: 5518e6aba11f50f0953fa21c7ad6a283c4741b95
+ .../python-modules/jsons/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsons/default.nix
+
+diff --git a/pkgs/development/python-modules/jsons/default.nix b/pkgs/development/python-modules/jsons/default.nix
+new file mode 100644
+index 000000000000..9d1083bb47c3
+--- /dev/null
++++ b/pkgs/development/python-modules/jsons/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, attrs
++, pytestCheckHook
++, typish
++, tzdata
++}:
++
++buildPythonPackage rec {
++  pname = "jsons";
++  version = "1.6.3";
++
++  src = fetchFromGitHub {
++    owner = "ramonhagenaars";
++    repo = "jsons";
++    rev = "v${version}";
++    sha256 = "0sdwc57f3lwzhbcapjdbay9f8rn65rlspxa67a2i5apcgg403qpc";
++  };
++
++  propagatedBuildInputs = [
++    typish
++  ];
++
++  checkInputs = [
++    attrs
++    pytestCheckHook
++    tzdata
++  ];
++
++  disabledTestPaths = [
++    # These tests are based on timings, which fail
++    # on slow or overloaded machines.
++    "tests/test_performance.py"
++  ];
++
++  pythonImportsCheck = [
++    "jsons"
++  ];
++
++  meta = with lib; {
++    description = "Turn Python objects into dicts or json strings and back";
++    homepage = "https://github.com/ramonhagenaars/jsons";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fmoda3 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ec711739e657..f5890a68b0e0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4786,6 +4786,8 @@ in {
+ 
+   jsonrpc-websocket = callPackage ../development/python-modules/jsonrpc-websocket { };
+ 
++  jsons = callPackage ../development/python-modules/jsons { };
++
+   jsonschema = callPackage ../development/python-modules/jsonschema { };
+ 
+   jsonstreams = callPackage ../development/python-modules/jsonstreams { };
