@@ -1,21 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BIOS interface looks strange when using QXL in QEMU/KVM
-Date: Fri, 02 Sep 2022 17:14:12 +0000
-Message-ID: <180838.c1235735850@nixpkgs.nixlore.dev>
-In-Reply-To: <180838@nixpkgs.nixlore.dev>
-References: <180838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pulseaudioFull: fix wrapGApp wrapping, fix vm tests
+Date: Sat, 03 Sep 2022 19:52:39 +0000
+Message-ID: <180976.c1236189558@nixpkgs.nixlore.dev>
+In-Reply-To: <180976@nixpkgs.nixlore.dev>
+References: <180976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180838#issuecomment-1235735850
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180976#issuecomment-1236189558
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"tianocore" is from the uefi bios in OVMF ...
-is this different?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```diff
--virtualisation.libvirtd.qemu.ovmf.packages = [ pkgs.OVMFFull.fd ];
-+virtualisation.libvirtd.qemu.ovmf.packages = [ pkgs.OVMF.fd ];
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/596
