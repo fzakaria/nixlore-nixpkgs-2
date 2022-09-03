@@ -1,21 +1,26 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Sat, 03 Sep 2022 18:30:32 +0000
-Message-ID: <189539.rc962189286@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc962185458@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc962185458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: Add cuda option
+Date: Sat, 03 Sep 2022 18:31:19 +0000
+Message-ID: <189321.rc962189347@nixpkgs.nixlore.dev>
+In-Reply-To: <189321.patch.1cccf95b61af@nixpkgs.nixlore.dev>
+References: <189321@nixpkgs.nixlore.dev> <189321.patch.1cccf95b61af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r962189286
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189321#discussion_r962189347
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/get-deps.py b/pkgs/build-support/node/build-npm-package/hooks/get-deps.py
-> @@ -0,0 +1,14 @@
-> +from glob import glob
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -37,6 +37,22 @@ in
+>      ];
+>  
+>    options = {
+> +    hardware.nvidia.cuda.enable = lib.mkOption {
+> +      type = types.bool;
+> +      default = enabled;
+> +      defaultText = literalExpression ''elem "nvidia" config.services.xserver.videoDrivers'';
+> +      description = lib.mdDoc "Whether to enable cuda.";
 
-> I think it would be a lot more consistent to do this in bash with `jq`, we really dont need to depend on python for this.
-
-I found this to be much saner, especially because of the differing types for one key name -- I don't even want to think how you'd do that with `jq`.
+I'm not sure I, as a user, would understand this text. "Enable CUDA" in which sense? From the rest of the diff I see that this option adds some particular version of cuda shared libraries (in addition to `libcuda.so`, the userspace driver) into `/run/opengl-driver/lib` but then I'm not sure which use-case this is meant to address
