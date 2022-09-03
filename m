@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.137 -> 0.0.138
-Date: Sat, 03 Sep 2022 13:57:44 +0000
-Message-ID: <189549.merged.1662213464@nixpkgs.nixlore.dev>
-In-Reply-To: <189549@nixpkgs.nixlore.dev>
-References: <189549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
+Date: Sat, 03 Sep 2022 13:59:02 +0000
+Message-ID: <189075.c1236125792@nixpkgs.nixlore.dev>
+In-Reply-To: <189075@nixpkgs.nixlore.dev>
+References: <189075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189549
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#issuecomment-1236125792
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c7e394ccda1d0f4bfebd45534ce1f0b598d6a96.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1168
