@@ -1,16 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coqPackages.mkCoqDerivation: add a lib.overrideCoqDerivation function
-Date: Sat, 03 Sep 2022 05:31:09 +0000
-Message-ID: <188766.c1236052928@nixpkgs.nixlore.dev>
-In-Reply-To: <188766@nixpkgs.nixlore.dev>
-References: <188766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20211016 -> 20220823
+Date: Sat, 03 Sep 2022 08:49:11 +0000
+Message-ID: <188874.c1236077581@nixpkgs.nixlore.dev>
+In-Reply-To: <188874@nixpkgs.nixlore.dev>
+References: <188874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188766#issuecomment-1236052928
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188874#issuecomment-1236077581
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t see any use case yet, but it certainly causes no harm.
-Ping coq-derivation experts @Zimmi48 @CohenCyril.
+> @onny This program will not be updated, upstream, to Python 3 unless the original upstream maintainers decide to update it. Why does this mean we cannot bump the version in nixpkgs? Does it mean this program will be removed from nixpkgs altogether? I do not think this is reasonable.
+
+Could you open an issue upstream for Python 3 support and link it in your PR?
+
+Yeah we can do the version bump but Python 2 will soon be dropped because it is EOF
