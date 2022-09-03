@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: use FHS env
-Date: Sat, 03 Sep 2022 18:47:35 +0000
-Message-ID: <189546.rc962190791@nixpkgs.nixlore.dev>
-In-Reply-To: <189546.patch.867c189ae21f@nixpkgs.nixlore.dev>
-References: <189546@nixpkgs.nixlore.dev> <189546.patch.867c189ae21f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2022.03.4 -> 2022.03.5
+Date: Sat, 03 Sep 2022 18:47:49 +0000
+Message-ID: <189408.merged.1662230869@nixpkgs.nixlore.dev>
+In-Reply-To: <189408@nixpkgs.nixlore.dev>
+References: <189408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189546#discussion_r962190791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189408
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -1,52 +1,60 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://web.archive.org/web/20220305095926/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
-> -    sha256 = "sha256-3j0WmmamE9KUNwjOVZvrdFH5dS/9FHSdbLfcAsOzQOo=";
-> -  };
-> -
-> -  unpackPhase = "tar xvf $src";
-> +    src = fetchurl {
-> +      url = "https://web.archive.org/web/20220305095926/https://get.filebot.net/filebot/FileBot_${version}/FileBot_${version}-portable.tar.xz";
-
-The URL seems to be versioned. Do they delete old version or why to we se archive.org?
+Merged into master as 0fa1b9fc501650f84454145d53c2396aac76eeac.
