@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lots of cross fixes
-Date: Sat, 03 Sep 2022 10:32:35 +0000
-Message-ID: <189397.c1236092154@nixpkgs.nixlore.dev>
-In-Reply-To: <189397@nixpkgs.nixlore.dev>
-References: <189397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libspatialindex:_1.8.5_=E2=86=92_1.9.3?=
+Date: Sat, 03 Sep 2022 10:32:43 +0000
+Message-ID: <189409.r1095489388@nixpkgs.nixlore.dev>
+In-Reply-To: <189409@nixpkgs.nixlore.dev>
+References: <189409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189397#issuecomment-1236092154
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189409#pullrequestreview-1095489388
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't/can't comment on the technical side but @Artturin I wonder what's your motivation for all these cross-building fixes ? It is great, just curious :)
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64. `pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build happily.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
