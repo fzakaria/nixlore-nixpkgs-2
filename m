@@ -1,41 +1,89 @@
 From: "i-like-noodles" <i-like-noodles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmfakecloud: build the web ui
-Date: Sat, 03 Sep 2022 19:33:53 +0000
-Message-ID: <189639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmfakecloud: build the web ui
+Date: Sat, 03 Sep 2022 19:33:54 +0000
+Message-ID: <189639.patch.b3b5eced13b0@nixpkgs.nixlore.dev>
+In-Reply-To: <189639@nixpkgs.nixlore.dev>
+References: <189639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189639/commits/b3b5eced13b0366363af63491fe45b7c03e9c492
 X-GitHub-Login: i-like-noodles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previously rmfakecloud was built without the web ui making it show 404 when attempting to use it. Build it similar to how other projects using yarn are built.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously rmfakecloud was built without the web ui making it show 404 when attempting to use it. Build it similar to how other projects using yarn are built in a separate package and make it optional.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189639
-base-commit: 38a99b8379236f22c3573b145ff9f1542b06e8ab
+ pkgs/servers/rmfakecloud/default.nix | 10 +++++---
+ pkgs/servers/rmfakecloud/webui.nix   | 37 ++++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/servers/rmfakecloud/webui.nix
+
+diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
+index db4b335e666f..4b84ca3e3567 100644
+--- a/pkgs/servers/rmfakecloud/default.nix
++++ b/pkgs/servers/rmfakecloud/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, callPackage, enableWebui ? true }:
+ 
+ buildGoModule rec {
+   pname = "rmfakecloud";
+@@ -13,8 +13,12 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-NwDaPpjkQogXE37RGS3zEALlp3NuXP9RW//vbwM6y0A=";
+ 
+-  postPatch = ''
+-    # skip including the JS SPA, which is difficult to build
++  ui = callPackage ./webui.nix { inherit version src; };
++
++  postPatch = if enableWebui then ''
++    mkdir -p ui/build
++    cp -r ${ui}/* ui/build
++  '' else ''
+     sed -i '/go:/d' ui/assets.go
+   '';
+ 
+diff --git a/pkgs/servers/rmfakecloud/webui.nix b/pkgs/servers/rmfakecloud/webui.nix
+new file mode 100644
+index 000000000000..8b636baec115
+--- /dev/null
++++ b/pkgs/servers/rmfakecloud/webui.nix
+@@ -0,0 +1,37 @@
++{ version, src, stdenv, lib, fetchFromGitHub, fetchYarnDeps, fixup_yarn_lock, yarn, nodejs }:
++
++stdenv.mkDerivation rec {
++  inherit version src;
++
++  pname = "rmfakecloud-webui";
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${src}/ui/yarn.lock";
++    sha256 = "sha256-lKA3W7gXT2Dnux+sIXCluG5HxkGQgHPnCjgV/a4pjY0=";
++  };
++
++  nativeBuildInputs = [ fixup_yarn_lock yarn nodejs ];
++
++  buildPhase = ''
++    export HOME=$(mktemp -d)
++    cd ui
++    fixup_yarn_lock yarn.lock
++    yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
++    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
++    patchShebangs node_modules
++    export PATH=$PWD/node_modules/.bin:$PATH
++    ./node_modules/.bin/react-scripts build
++    mkdir -p $out
++    cd ..
++  '';
++
++  installPhase = ''
++    cp -r ui/build/* $out
++  '';
++
++  meta = with lib; {
++    description = "Only the webui files for rmfakecloud";
++    homepage = "https://ddvk.github.io/rmfakecloud/";
++    license = licenses.agpl3Only;
++  };
++}
