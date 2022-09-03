@@ -1,42 +1,66 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] Set inherit_errexit after bash version check
-Date: Sat, 03 Sep 2022 12:17:56 +0000
-Message-ID: <189590.patch.ec4019f6dcec@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] libstemmer: unstable-2017-03-02 -> 2.2.0
+Date: Sat, 03 Sep 2022 12:17:57 +0000
+Message-ID: <189590.patch.0a32d87be64f@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/ec4019f6dcecbacb1c07882d8bb1fac021e8873b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/0a32d87be64f16f14108ca81f481683691698912
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inherit_errexit wasn’t available in bash 3. We have a check to show a
-nice error message, but that check is after we set inherit_errexit in
-setup.sh. So we can just move this to below the BASH_VERSINFO check.
 ---
- pkgs/stdenv/generic/setup.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../libraries/libstemmer/default.nix          | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 0ba8d1018233..f0fcb30451dd 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -2,7 +2,6 @@
- __nixpkgs_setup_set_original=$-
- set -eu
- set -o pipefail
--shopt -s inherit_errexit
+diff --git a/pkgs/development/libraries/libstemmer/default.nix b/pkgs/development/libraries/libstemmer/default.nix
+index 835d13d51b4f..b0beafbcee26 100644
+--- a/pkgs/development/libraries/libstemmer/default.nix
++++ b/pkgs/development/libraries/libstemmer/default.nix
+@@ -1,21 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, perl }:
  
- if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
-     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
-@@ -10,6 +9,8 @@ if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
-     exit 1
- fi
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "libstemmer";
+-  version = "unstable-2017-03-02";
++  version = "2.2.0";
  
-+shopt -s inherit_errexit
+   src = fetchFromGitHub {
+-    owner = "zvelo";
+-    repo = "libstemmer";
+-    rev = "78c149a3a6f262a35c7f7351d3f77b725fc646cf";
+-    sha256 = "06md6n6h1f2zvnjrpfrq7ng46l1x12c14cacbrzmh5n0j98crpq7";
++    owner = "snowballstem";
++    repo = "snowball";
++    rev = "v${version}";
++    sha256 = "sha256-qXrypwv/I+5npvGHGsHveijoui0ZnoGYhskCfLkewVE=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ perl ];
 +
- if (( "${NIX_DEBUG:-0}" >= 6 )); then
-     set -x
- fi
++  prePatch = ''
++    patchShebangs .
++  '';
++
++  makeTarget = "libstemmer.a";
++
++  installPhase = ''
++    runHook preInstall
++    install -Dt $out/lib libstemmer.a
++    install -Dt $out/include include/libstemmer.h
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Snowball Stemming Algorithms";
+-    homepage = "http://snowball.tartarus.org/";
++    homepage = "https://snowballstem.org/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fpletz ];
+     platforms = platforms.all;
