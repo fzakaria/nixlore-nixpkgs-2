@@ -1,44 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] libtirpc: remove no longer required postPatch
-Date: Sat, 03 Sep 2022 12:17:55 +0000
-Message-ID: <189590.patch.37a436591323@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Set inherit_errexit after bash version check
+Date: Sat, 03 Sep 2022 12:17:56 +0000
+Message-ID: <189590.patch.ec4019f6dcec@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/37a4365913235e405575a02d6e1765887f38527a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/ec4019f6dcecbacb1c07882d8bb1fac021e8873b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+inherit_errexit wasn’t available in bash 3. We have a check to show a
+nice error message, but that check is after we set inherit_errexit in
+setup.sh. So we can just move this to below the BASH_VERSINFO check.
 ---
- pkgs/development/libraries/ti-rpc/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ti-rpc/default.nix b/pkgs/development/libraries/ti-rpc/default.nix
-index fa4782b5524f..0e67ce8adea8 100644
---- a/pkgs/development/libraries/ti-rpc/default.nix
-+++ b/pkgs/development/libraries/ti-rpc/default.nix
-@@ -12,10 +12,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 0ba8d1018233..f0fcb30451dd 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -2,7 +2,6 @@
+ __nixpkgs_setup_set_original=$-
+ set -eu
+ set -o pipefail
+-shopt -s inherit_errexit
  
-   outputs = [ "out" "dev" ];
+ if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
+     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
+@@ -10,6 +9,8 @@ if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
+     exit 1
+ fi
  
--  postPatch = ''
--    sed '1i#include <stdint.h>' -i src/xdr_sizeof.c
--  '';
--
-   KRB5_CONFIG = "${libkrb5.dev}/bin/krb5-config";
-   nativeBuildInputs = [ autoreconfHook ];
-   propagatedBuildInputs = [ libkrb5 ];
-@@ -24,7 +20,9 @@ stdenv.mkDerivation rec {
-     sed -es"|/etc/netconfig|$out/etc/netconfig|g" -i doc/Makefile.in tirpc/netconfig.h
-   '';
- 
--  preInstall = "mkdir -p $out/etc";
-+  preInstall = ''
-+    mkdir -p $out/etc
-+  '';
- 
-   doCheck = true;
- 
++shopt -s inherit_errexit
++
+ if (( "${NIX_DEBUG:-0}" >= 6 )); then
+     set -x
+ fi
