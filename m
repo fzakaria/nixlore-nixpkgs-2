@@ -1,53 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nss: Drop nss-pem patchset
-Date: Sat, 03 Sep 2022 12:17:07 +0000
-Message-ID: <189590.patch.7f01443ef1cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nss: Drop ckpem patch
+Date: Sat, 03 Sep 2022 12:17:08 +0000
+Message-ID: <189590.patch.df214678dcf8@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/7f01443ef1cf09be0dd772af0a58409a4a02ccb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/df214678dcf8444d290e835c6039a48cefed65b9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch url went 404 and other distros¹ have discarded it as well in
-favor of packaging nss-pem²
-
-[1] https://gitweb.gentoo.org/repo/gentoo.git/commit/dev-libs/nss?id=5eca3e02c87163b3c541cdee893830d201abfb86
-[2] https://github.com/kdudka/nss-pem
+It's usefulness is not clear to us maintainers.
 ---
- pkgs/development/libraries/nss/generic.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/development/libraries/nss/ckpem.patch | 11 -----------
+ pkgs/development/libraries/nss/generic.nix |  1 -
+ 2 files changed, 12 deletions(-)
+ delete mode 100644 pkgs/development/libraries/nss/ckpem.patch
 
+diff --git a/pkgs/development/libraries/nss/ckpem.patch b/pkgs/development/libraries/nss/ckpem.patch
+deleted file mode 100644
+index c1a65a6c0b28..000000000000
+--- a/pkgs/development/libraries/nss/ckpem.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- nss/lib/ckfw/pem/ckpem.h	2018-01-03 13:36:12.000000000 -0800
+-+++ nss/lib/ckfw/pem/ckpem.h	2018-01-03 13:36:20.000000000 -0800
+-@@ -156,8 +156,6 @@
+- NSS_EXTERN_DATA pemInternalObject nss_pem_data[];
+- NSS_EXTERN_DATA const PRUint32               nss_pem_nObjects;
+- 
+--  PRBool          logged_in;
+--
+- /* our raw object data array */
+- NSS_EXTERN_DATA pemInternalObject nss_pem_data[];
+- NSS_EXTERN_DATA const PRUint32               nss_pem_nObjects;
 diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index febc2423388e..c0d07cd382c6 100644
+index c0d07cd382c6..c2d9518c9023 100644
 --- a/pkgs/development/libraries/nss/generic.nix
 +++ b/pkgs/development/libraries/nss/generic.nix
-@@ -19,11 +19,6 @@
- }:
+@@ -56,7 +56,6 @@ stdenv.mkDerivation rec {
+     else
+       ./85_security_load_3.77+.patch
+     )
+-    ./ckpem.patch
+     ./fix-cross-compilation.patch
+   ];
  
- let
--  nssPEM = fetchurl {
--    url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
--    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
--  };
--
-   underscoreVersion = lib.replaceStrings [ "." ] [ "_" ] version;
- in
- stdenv.mkDerivation rec {
-@@ -45,13 +40,6 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ nspr ];
- 
-   prePatch = ''
--    # strip the trailing whitespace from the patch line and the renamed CKO_NETSCAPE_ enum to CKO_NSS_
--    xz -d < ${nssPEM} | sed \
--       -e 's/-DIRS = builtins $/-DIRS = . builtins/g' \
--       -e 's/CKO_NETSCAPE_/CKO_NSS_/g' \
--       -e 's/CKT_NETSCAPE_/CKT_NSS_/g' \
--       | patch -p1
--
-     patchShebangs nss
- 
-     for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
