@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: Switch to lucid as the default toolkit
-Date: Sat, 03 Sep 2022 10:17:51 +0000
-Message-ID: <189543.c1236090202@nixpkgs.nixlore.dev>
+Date: Sat, 03 Sep 2022 10:18:37 +0000
+Message-ID: <189543.c1236090325@nixpkgs.nixlore.dev>
 In-Reply-To: <189543@nixpkgs.nixlore.dev>
 References: <189543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236090202
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236090325
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fact is that GTK support for X11 is degrading and upstream no longer cares about X11 [and has even gone so far as to suggest to drop X11 entirely](https://gitlab.gnome.org/GNOME/gtk/-/issues/5004).
+> Is the regression you're talking about a general problem with Emacs from Nixpkgs or is it specific to this PR?
 
-BTW, reading the issue it seems that this is being considered on GTK5, and PGTK is a strict GTK3 port no?
+Hard to say. Strictly speaking, it's a general problem with Emacs from Nixpkgs when built with the Lucid toolkit. However, given that previously, Lucid Emacs was not built by default (was not present in the binary cache), I'd say it's also related to this PR.
