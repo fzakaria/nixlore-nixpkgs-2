@@ -1,84 +1,67 @@
 From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tezos-base58: init at 1.0.0
-Date: Sat, 03 Sep 2022 07:23:05 +0000
-Message-ID: <189556.patch.ce183be6a26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.integers_stubs_js: init at 1.0
+Date: Sat, 03 Sep 2022 07:23:06 +0000
+Message-ID: <189556.patch.9b4222300672@nixpkgs.nixlore.dev>
 In-Reply-To: <189556@nixpkgs.nixlore.dev>
 References: <189556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189556/commits/ce183be6a26a2dae01363cabca3d567d75426b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189556/commits/9b4222300672747e745860f6fd6d5533f66e68c9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++++
- .../ocaml-modules/tezos-base58/default.nix    | 27 +++++++++++++++++++
+ .../integers_stubs_js/default.nix             | 28 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/tezos-base58/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/integers_stubs_js/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c429c50b9853..4932f21ba9aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15268,6 +15268,12 @@
-       fingerprint = "4384 B8E1 299F C028 1641  7B8F EC30 EFBE FA7E 84A4";
-     }];
-   };
-+  bezmuth = {
-+    email = "benkel97@protonmail.com";
-+    name = "Ben Kelly";
-+    github = "bezmuth";
-+    githubId = 31394095;
-+  };
-   cafkafk = {
-     email = "cafkafk@cafkafk.com";
-     matrix = "@cafkafk:matrix.cafkafk.com";
-diff --git a/pkgs/development/ocaml-modules/tezos-base58/default.nix b/pkgs/development/ocaml-modules/tezos-base58/default.nix
+diff --git a/pkgs/development/ocaml-modules/integers_stubs_js/default.nix b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
 new file mode 100644
-index 000000000000..9a3079fc0e7f
+index 000000000000..fc06efae7e04
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/tezos-base58/default.nix
-@@ -0,0 +1,27 @@
-+{ buildDunePackage, fetchurl, lib
-+, zarith, digestif, fmt
++++ b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib, fetchFromGitHub, buildDunePackage
++, zarith_stubs_js
 +}:
 +
 +buildDunePackage rec {
-+  pname = "tezos-base58";
-+  version = "1.0.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/tarides/tezos-base58/releases/download/${version}/${pname}-${version}.tbz";
-+    sha256 = "14w2pff5dy6mxnz588pxaf2k8xpkd51sbsys065wr51kbv1f36da";
-+  };
++  pname = "integers_stubs_js";
++  version = "1.0";
 +
 +  minimalOCamlVersion = "4.08";
 +
-+  propagatedBuildInputs = [
-+    zarith digestif fmt
-+  ];
-+
-+  meta = with lib; {
-+    description = "Base58 encoding for Tezos";
-+    homepage = "https://github.com/tarides/tezos-base58/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bezmuth ];
++  src = fetchFromGitHub {
++    owner = "o1-labs";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-lg5cX9/LQlVmR42XcI17b6KaatnFO2L9A9ZXfID8mTY=";
 +  };
 +
++  propagatedBuildInputs = [ zarith_stubs_js ];
++  doCheck = true;
++
++  meta = {
++    description = "Javascript stubs for the integers library in js_of_ocaml";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bezmuth ];
++    inherit (src.meta) homepage;
++  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 04dfa7365dc8..19bef0b7c05b 100644
+index 19bef0b7c05b..30437fb92cfb 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1421,6 +1421,8 @@ let
+@@ -533,6 +533,8 @@ let
  
-     terminal_size = callPackage ../development/ocaml-modules/terminal_size { };
+     integers = callPackage ../development/ocaml-modules/integers { };
  
-+    tezos-base58 = callPackage ../development/ocaml-modules/tezos-base58 { };
++    integers_stubs_js = callPackage ../development/ocaml-modules/integers_stubs_js { };
 +
-     theora = callPackage ../development/ocaml-modules/theora { };
+     io-page = callPackage ../development/ocaml-modules/io-page { };
  
-     toml = callPackage ../development/ocaml-modules/toml { };
+     ipaddr = callPackage ../development/ocaml-modules/ipaddr { };
