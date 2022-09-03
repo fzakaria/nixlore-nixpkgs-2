@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-gtk-theme: 2022-03-22 -> 2022-09-02
-Date: Sat, 03 Sep 2022 23:03:44 +0000
-Message-ID: <189417.c1236210854@nixpkgs.nixlore.dev>
-In-Reply-To: <189417@nixpkgs.nixlore.dev>
-References: <189417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memray: 1.3.0 -> 1.3.1
+Date: Sat, 03 Sep 2022 23:11:01 +0000
+Message-ID: <189554.merged.1662246661@nixpkgs.nixlore.dev>
+In-Reply-To: <189554@nixpkgs.nixlore.dev>
+References: <189554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189417#issuecomment-1236210854
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189554
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1170
+Merged into master as d6b9c7b2f1df7e38560b5db3af1f1bb2d7929394.
