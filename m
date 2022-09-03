@@ -1,36 +1,42 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] perlPackages.CryptOpenSSLGuess: 0.11 -> 0.15
-Date: Sat, 03 Sep 2022 12:16:47 +0000
-Message-ID: <189590.patch.424885f5f8f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] perlPackages.CryptOpenSSLX509: 1.813 -> 1.914
+Date: Sat, 03 Sep 2022 12:16:48 +0000
+Message-ID: <189590.patch.1a75cc1f1f77@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/424885f5f8f1db8df2991d5ddfbc579bc4719c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/1a75cc1f1f77a0842e8b6c2d5d462c03f9e14bec
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+for openssl 3.x support
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 55f09410856c..72449e9d5a03 100644
+index 72449e9d5a03..5bfa31154e1a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4826,10 +4826,10 @@ let
+@@ -4869,13 +4869,15 @@ let
  
-   CryptOpenSSLGuess = buildPerlPackage {
-     pname = "Crypt-OpenSSL-Guess";
--    version = "0.11";
-+    version = "0.15";
+   CryptOpenSSLX509 = buildPerlPackage rec {
+     pname = "Crypt-OpenSSL-X509";
+-    version = "1.813";
++    version = "1.914";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AK/AKIYM/Crypt-OpenSSL-Guess-0.11.tar.gz";
--      sha256 = "0rvi9l4ljcbhwwvspq019nfq2h2v746dk355h2nwnlmqikiihsxa";
-+      url = "mirror://cpan/authors/id/A/AK/AKIYM/Crypt-OpenSSL-Guess-0.15.tar.gz";
-+      sha256 = "1c5033381819fdb4c9087dd291b90ec70e7810d31d57eade9b388eccfd70386d";
+-      url = "mirror://cpan/authors/id/J/JO/JONASBN/Crypt-OpenSSL-X509-1.813.tar.gz";
+-      sha256 = "684bd888d2ed4c748f8f6dd8e87c14afa2974b12ee01faa082ad9cfa1e321e62";
++      url = "mirror://cpan/authors/id/J/JO/JONASBN/Crypt-OpenSSL-X509-1.914.tar.gz";
++      sha256 = "49c575257e6408ad5a89011e5b5800d598f9ccafdf42e71004ed81cb2f44ee7a";
      };
+     NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include";
+     NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -lcrypto";
++    buildInputs = [ CryptOpenSSLGuess ];
++    propagatedBuildInputs = [ ConvertASN1 ];
      meta = {
-       description = "Guess OpenSSL include path";
+       homepage = "https://github.com/dsully/perl-crypt-openssl-x509";
+       description = "Perl extension to OpenSSL's X509 API";
