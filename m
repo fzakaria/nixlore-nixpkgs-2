@@ -1,45 +1,56 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pipewire: 0.3.56 -> 0.3.57
-Date: Sat, 03 Sep 2022 12:17:47 +0000
-Message-ID: <189591@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] cmake: fix crash on CC without libc support
+Date: Sat, 03 Sep 2022 12:17:48 +0000
+Message-ID: <189590.patch.da0a5e5f3b88@nixpkgs.nixlore.dev>
+In-Reply-To: <189590@nixpkgs.nixlore.dev>
+References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/da0a5e5f3b88ce34314f1c4b29fd7c9526263ca6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- libcamera: unstable-2022-07-15 -> unstable-2022-09-03
-  - https://github.com/libcamera-org/libcamera/compare/e9b6b362820338d0546563444e7b1767f5c7044c...f1776100f55e70320a8938586bc8bf2f242addd4
-- pipewire: 0.3.56 -> 0.3.57
-  - https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.57
-  - https://github.com/pipewire/pipewire/compare/0.3.56...0.3.57
+Without this change pkgsLLVM fails to build any packages
+as compiler-rt fails early in cmake:
 
-###### Description of changes
+    CMake Error at ...-cmake-3.24.0/share/cmake-3.24/Modules/Platform/UnixPaths.cmake:53 (file):
+      file STRINGS file
+      "...-x86_64-unknown-linux-gnu-clang-wrapper-11.1.0/nix-support/orig-libc-dev"
+      cannot be read.
 
-###### Things done
+It's a regression caused by 871cf9f7b3e5a "cmake: detect libc location
+at runtime #181431" where we started using `orig-libc-dev` as a libc pointer.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+During pkgsLLVM pootstrap first compiler has no libc support yet.
 
+The change skips runtime detection if there are no libc signs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189591
-base-commit: 16a848885ebc8bdb02f0816df7c7d09d0457364a
+ .../tools/build-managers/cmake/001-search-path.diff         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/001-search-path.diff b/pkgs/development/tools/build-managers/cmake/001-search-path.diff
+index c059bf5bffc3..607668b13155 100644
+--- a/pkgs/development/tools/build-managers/cmake/001-search-path.diff
++++ b/pkgs/development/tools/build-managers/cmake/001-search-path.diff
+@@ -12,7 +12,7 @@ index b9381c3d7d..5e944640b5 100644
+    # CMake install location
+    "${_CMAKE_INSTALL_DIR}"
+    )
+-@@ -47,48 +44,46 @@ endif()
++@@ -47,48 +44,48 @@ endif()
+  
+  # Non "standard" but common install prefixes
+  list(APPEND CMAKE_SYSTEM_PREFIX_PATH
+@@ -22,7 +22,9 @@ index b9381c3d7d..5e944640b5 100644
+    )
+  
+  # List common include file locations not under the common prefixes.
+-+if(IS_DIRECTORY $ENV{NIX_CC})
+++if(IS_DIRECTORY $ENV{NIX_CC}
+++  AND EXISTS $ENV{NIX_CC}/nix-support/orig-libc
+++  AND EXISTS $ENV{NIX_CC}/nix-support/orig-libc-dev)
+ +  file(STRINGS "$ENV{NIX_CC}/nix-support/orig-libc" _nix_cmake_libc)
+ +  file(STRINGS "$ENV{NIX_CC}/nix-support/orig-libc-dev" _nix_cmake_libc_dev)
+ +else()
