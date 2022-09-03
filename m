@@ -1,40 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python310Packages.hatchling: 1.6.0 -> 1.8.0
-Date: Sat, 03 Sep 2022 12:17:43 +0000
-Message-ID: <189590.patch.44b594e6192f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #187694 from amjoseph-nixpkgs/pr/libtool/fixshebangs2
+Date: Sat, 03 Sep 2022 12:17:44 +0000
+Message-ID: <189590.patch.f07e45255748@nixpkgs.nixlore.dev>
 In-Reply-To: <189590@nixpkgs.nixlore.dev>
 References: <189590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/44b594e6192fdab87a3019818be797967fbe7950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189590/commits/f07e4525574804ac3ecee58eee22a8773e9489d9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatchling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index eedebeff3108..636d46dfdd7f 100644
---- a/pkgs/development/python-modules/hatchling/default.nix
-+++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -20,7 +20,7 @@
- 
- let
-   pname = "hatchling";
--  version = "1.6.0";
-+  version = "1.8.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -28,7 +28,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-vW6FBd5RGsQhf/UJJ/bRhFSUYI5AHmOmK4MMMfthNUQ=";
-+    sha256 = "sha256-pPmC/coHF9jEa/57UBMC+QqvKlMChF1VC0nIc5aB/rI=";
-   };
- 
-   # listed in backend/src/hatchling/ouroboros.py
+[nixlore: commit f07e4525574804ac3ecee58eee22a8773e9489d9 is a merge and has no patch of its own.]
