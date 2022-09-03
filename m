@@ -1,26 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Switch to lucid as the default toolkit
-Date: Sat, 03 Sep 2022 13:49:41 +0000
-Message-ID: <189543.c1236124178@nixpkgs.nixlore.dev>
-In-Reply-To: <189543@nixpkgs.nixlore.dev>
-References: <189543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.137 -> 0.0.138
+Date: Sat, 03 Sep 2022 13:57:44 +0000
+Message-ID: <189549.merged.1662213464@nixpkgs.nixlore.dev>
+In-Reply-To: <189549@nixpkgs.nixlore.dev>
+References: <189549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189543#issuecomment-1236124178
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189549
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I eventually expect that we switch to the PGTK port as default because even on X11 I find that it works much better than the old GTK2/3 port. Yeah, this may not happen once Emacs 29 is released since it seems that the port is really bug right now, but I expect most of the bugs to be ironed out once a stable release is made and this port has more attention from users (or maybe not, someone can dream)
-
-@thiagokokada 
-
-> People running X should not use the PGTK port. The only use it has is
-to support Wayland and Broadway.
->
-> And it's not intentional. Rather, it's a bug in the various GTK input
-modules out there that isn't likely to ever be fixed. Just treat it as
-a limitation of the PGTK port and don't use it unless you have to.
->
-> ---Po Lu, https://lists.gnu.org/archive/html/emacs-devel/2022-02/msg00596.html
+Merged into master as 3c7e394ccda1d0f4bfebd45534ce1f0b598d6a96.
