@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4c: 1.2.3.0 -> 1.2.3.1
-Date: Sat, 03 Sep 2022 08:39:10 +0000
-Message-ID: <189512.merged.1662194350@nixpkgs.nixlore.dev>
-In-Reply-To: <189512@nixpkgs.nixlore.dev>
-References: <189512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: 3.0.15 -> 3.0.17
+Date: Sat, 03 Sep 2022 08:43:05 +0000
+Message-ID: <189134.c1236076683@nixpkgs.nixlore.dev>
+In-Reply-To: <189134@nixpkgs.nixlore.dev>
+References: <189134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189512
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189134#issuecomment-1236076683
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8221d38e69b10ce75b93d27722d24a0f5d097a.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-189134-1]$ ./results/gdcm/bin/gdcmviewer 
+./results/gdcm/bin/gdcmviewer: error while loading shared libraries: libpng16.so.16: cannot open shared object file: No such file or directory
+```
