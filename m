@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Fri, 02 Sep 2022 17:13:00 +0000
-Message-ID: <186917.c1235734788@nixpkgs.nixlore.dev>
-In-Reply-To: <186917@nixpkgs.nixlore.dev>
-References: <186917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [22.05] monero-{cli,gui}: 0.17.3.2 -> 0.18.1.0
+Date: Sat, 03 Sep 2022 09:23:25 +0000
+Message-ID: <186792.merged.1662197005@nixpkgs.nixlore.dev>
+In-Reply-To: <186792@nixpkgs.nixlore.dev>
+References: <186792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#issuecomment-1235734788
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186792
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking forward to this! A working offline ASR opens up so many possibilities.
+Merged into release-22.05 as a69918f60e882d7cb685e502d8260af68933c853.
