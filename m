@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] javacc: 7.0.10 -> 7.0.12
-Date: Sun, 04 Sep 2022 00:16:34 +0000
-Message-ID: <187867.merged.1662250594@nixpkgs.nixlore.dev>
-In-Reply-To: <187867@nixpkgs.nixlore.dev>
-References: <187867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
+Date: Sun, 04 Sep 2022 00:21:07 +0000
+Message-ID: <188038.merged.1662250867@nixpkgs.nixlore.dev>
+In-Reply-To: <188038@nixpkgs.nixlore.dev>
+References: <188038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188038
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6952cab0299a21091f387f21acf904a2a5e97f56.
+Merged into master as a567e6bda5a221f42ac1740a444b46904a0ec17a.
