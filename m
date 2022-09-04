@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.11.6 -> 4.0.1
-Date: Fri, 02 Sep 2022 18:08:11 +0000
-Message-ID: <177052.closed.1662142091@nixpkgs.nixlore.dev>
-In-Reply-To: <177052@nixpkgs.nixlore.dev>
-References: <177052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amuled: add option to only build web, add top-level amule-web
+Date: Sun, 04 Sep 2022 12:39:19 +0000
+Message-ID: <176775.merged.1662295159@nixpkgs.nixlore.dev>
+In-Reply-To: <176775@nixpkgs.nixlore.dev>
+References: <176775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177052
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176775
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8c35bc9e14c01f40890aff62178fb683f7a02d22.
