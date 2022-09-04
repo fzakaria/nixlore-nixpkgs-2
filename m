@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/paperless: Allow mbind syscall in paperless-web.services
-Date: Sun, 04 Sep 2022 11:59:39 +0000
-Message-ID: <189717.patch.94f00041f0cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/paperless: Use system timezone by default, if set
+Date: Sun, 04 Sep 2022 11:59:40 +0000
+Message-ID: <189717.patch.81a17f7352bd@nixpkgs.nixlore.dev>
 In-Reply-To: <189717@nixpkgs.nixlore.dev>
 References: <189717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717/commits/94f00041f0cd3916be55bc90367a3e160717533f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717/commits/81a17f7352bd7acc438c298f317c190d2fbdcc35
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After uploading a document through the webinterface I started seeing
-it killed through the SYSBUS signal. Inspecting the call trace led me to
-liblapack's memory allocator, that uses the mbind syscall on Linux.
 ---
- nixos/modules/services/misc/paperless.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/paperless.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index fbf1338a0dff..c17bde0da33c 100644
+index c17bde0da33c..8750770cea20 100644
 --- a/nixos/modules/services/misc/paperless.nix
 +++ b/nixos/modules/services/misc/paperless.nix
-@@ -287,8 +287,8 @@ in
+@@ -17,9 +17,11 @@ let
+     GUNICORN_CMD_ARGS = "--bind=${cfg.address}:${toString cfg.port}";
+   } // (
+     lib.mapAttrs (_: toString) cfg.extraConfig
+-  ) // (optionalAttrs enableRedis {
++  ) // optionalAttrs (config.time.timeZone != null) {
++    PAPERLESS_TIME_ZONE = lib.mkDefault config.time.timeZone;
++  } // optionalAttrs enableRedis {
+     PAPERLESS_REDIS = "unix://${redisServer.unixSocket}";
+-  });
++  };
  
-         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-         CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
--        # gunicorn needs setuid
--        SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "@setuid" ];
-+        # gunicorn needs setuid, liblapack needs mbind
-+        SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "@setuid mbind" ];
-         # Needs to serve web page
-         PrivateNetwork = false;
-       };
+   manage = let
+     setupEnv = lib.concatStringsSep "\n" (mapAttrsToList (name: val: "export ${name}=\"${val}\"") env);
