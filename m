@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus: 1.5.26 -> 1.5.27
-Date: Sun, 04 Sep 2022 16:49:56 +0000
-Message-ID: <187913.rc962341904@nixpkgs.nixlore.dev>
-In-Reply-To: <187913.patch.40fede29e34a@nixpkgs.nixlore.dev>
-References: <187913@nixpkgs.nixlore.dev> <187913.patch.40fede29e34a@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 16:54:06 +0000
+Message-ID: <187913.rc962342329@nixpkgs.nixlore.dev>
+In-Reply-To: <187913.rc962341904@nixpkgs.nixlore.dev>
+References: <187913@nixpkgs.nixlore.dev> <187913.rc962341904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187913#discussion_r962341904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187913#discussion_r962342329
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # Fixes systemd unit installation path https://github.com/ibus/ibus/pull/2388
 > -    (fetchpatch {
 
-Please remove the unused fetchpatch from inputs.
+Done
