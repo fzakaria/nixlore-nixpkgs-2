@@ -1,27 +1,27 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.atomman: 1.4.4 -> 1.4.5
-Date: Sun, 04 Sep 2022 16:59:24 +0000
-Message-ID: <188085.rc962342854@nixpkgs.nixlore.dev>
-In-Reply-To: <188085.rc962277315@nixpkgs.nixlore.dev>
-References: <188085@nixpkgs.nixlore.dev> <188085.rc962277315@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 17:00:04 +0000
+Message-ID: <188085.rc962342935@nixpkgs.nixlore.dev>
+In-Reply-To: <188085.rc962277086@nixpkgs.nixlore.dev>
+References: <188085@nixpkgs.nixlore.dev> <188085.rc962277086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188085#discussion_r962342854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188085#discussion_r962342935
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
-> @@ -21,19 +22,27 @@
+> @@ -56,13 +65,18 @@ buildPythonPackage rec {
 > [...]
-> -    hash = "sha256-iLAB0KMtrTCyGpx+81QfHDPVDhq8OA6CDL/ipVRpyo0=";
-> +    hash = "sha256-wXz/uHjXKHVKJu/HoFF2mADSBLp6UGF9ivOp2ZOz/Ys=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "fix-tests.patch";
-> +      url = "https://github.com/usnistgov/atomman/pull/9.patch";
+> -      and not test_build_unit and not test_set_and_get_in_units \
+> -      and not test_set_literal and not test_scalar_model " \
+> -      --ignore tests/plot/test_interpolate.py \
+> -      --ignore tests/tools/test_vect_angle.py
+> +    runHook preCheck
+> +
+> +    # pytestCheckHook doesn't work because it imports atomman from the current
+> +    # directory instead of from where `pip` installs it, and it cannot import
 
-Good catch. Fixed.
+I got it to work by removing the directory. Thank you for the suggestion and, as always, your hard work.
