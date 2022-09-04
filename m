@@ -1,17 +1,21 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.84.0 -> 0.85.0
-Date: Sun, 04 Sep 2022 14:48:39 +0000
-Message-ID: <189716.r1095679367@nixpkgs.nixlore.dev>
-In-Reply-To: <189716@nixpkgs.nixlore.dev>
-References: <189716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: 1.7.3 -> 1.8.0
+Date: Sun, 04 Sep 2022 14:54:57 +0000
+Message-ID: <189656.c1236358663@nixpkgs.nixlore.dev>
+In-Reply-To: <189656@nixpkgs.nixlore.dev>
+References: <189656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189716#pullrequestreview-1095679367
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189656#issuecomment-1236358663
+X-GitHub-Login: rikhuijzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for working on this, @wentasah! Much appreciated. I'm currently running binaries from Julia by just downloading them and running those. I did it by adding a symlink for `/lib64/ld-linux-x86-64.so.2` on my system, see https://discourse.nixos.org/t/making-lib64-ld-linux-x86-64-so-2-available/19679/3 for details. I say this for people who run into this issue later and want to run Julia but do not have the right binary available. It's still good to get it in nixpkgs!
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+> I only get the following warning from time to time when using Pkg:
+
+~I'm running with that error for months already. Everything works fine. The risk is probably that sophisticated attackers could alter code sent from the package servers. We probably need to teach [`NetworkOptions.jl`](https://github.com/JuliaLang/NetworkOptions.jl) where the certificates are on NixOS or symlink the certificates to one of the paths that `NetworkOptions.jl` knows. I would say that this is outside the scope of this PR.~
+
+You're halfway a patch already I see. Would be nice to fix it, but I do think that it's outside the scope of this PR. I fear that it will take long to fix and thus cause Julia 1.8 to not become available as a nixpkg
