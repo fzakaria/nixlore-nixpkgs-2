@@ -1,41 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rl-2211: Mention new paperless timezone default
-Date: Sun, 04 Sep 2022 14:39:27 +0000
-Message-ID: <189730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rl-2211: Mention new paperless timezone default
+Date: Sun, 04 Sep 2022 14:39:28 +0000
+Message-ID: <189730.patch.b36cd65ad166@nixpkgs.nixlore.dev>
+In-Reply-To: <189730@nixpkgs.nixlore.dev>
+References: <189730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189730/commits/b36cd65ad16698e58d5a1a76d44237e903c8b262
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mention new timezone default that was merged in #189717.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189730
-base-commit: 2f8b455b00866a121bf075bb9c61908a118ec63a
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 252f727b7fc1..fe5a4f34a9e4 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -445,6 +445,13 @@
+           <literal>&quot;wine64&quot;</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>paperless</literal> module now defaults
++          <literal>PAPERLESS_TIME_ZONE</literal> to your configured
++          system timezone.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           (Neo)Vim can not be configured with
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 2e7b734b348e..e5b4ffb7938e 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -155,6 +155,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - The `meta.mainProgram` attribute of packages in `wineWowPackages` now defaults to `"wine64"`.
+ 
++- The `paperless` module now defaults `PAPERLESS_TIME_ZONE` to your configured system timezone.
++
+ - (Neo)Vim can not be configured with `configure.pathogen` anymore to reduce maintainance burden.
+ Use `configure.packages` instead.
+ 
