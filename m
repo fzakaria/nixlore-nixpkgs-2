@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cimg: 3.1.4 -> 3.1.6
-Date: Sun, 04 Sep 2022 12:53:21 +0000
-Message-ID: <189694.c1236335039@nixpkgs.nixlore.dev>
-In-Reply-To: <189694@nixpkgs.nixlore.dev>
-References: <189694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnupg: void error messages when using nix remote builders
+Date: Sun, 04 Sep 2022 12:53:34 +0000
+Message-ID: <189711.merged.1662296014@nixpkgs.nixlore.dev>
+In-Reply-To: <189711@nixpkgs.nixlore.dev>
+References: <189711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189694#issuecomment-1236335039
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189711
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let's not get into the habit of merging things without saying what (if anything) we've tested.
+Merged into master as 68065dc56147ecab5ec78a546fae13c04b654ad3.
