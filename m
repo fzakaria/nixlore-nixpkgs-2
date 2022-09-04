@@ -1,15 +1,25 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wfdb: init at 10.6.2
-Date: Sun, 04 Sep 2022 21:36:26 +0000
-Message-ID: <176334.c1236419628@nixpkgs.nixlore.dev>
-In-Reply-To: <176334@nixpkgs.nixlore.dev>
-References: <176334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tym: init at 3.3.0
+Date: Sun, 04 Sep 2022 21:40:37 +0000
+Message-ID: <176276.rc962372810@nixpkgs.nixlore.dev>
+In-Reply-To: <176276.patch.08e983e720d6@nixpkgs.nixlore.dev>
+References: <176276@nixpkgs.nixlore.dev> <176276.patch.08e983e720d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176334#issuecomment-1236419628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276#discussion_r962372810
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase with master
+> diff --git a/pkgs/applications/terminal-emulators/tym/default.nix b/pkgs/applications/terminal-emulators/tym/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchurl, pkg-config, gtk3, vte, lua5_3, pcre2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "tym";
+> +  version = "3.3.0";
+> +
+> +  src = fetchurl {
+
+Is it possible to use `fetchFromGitHub` here instead?
