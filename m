@@ -1,53 +1,54 @@
 From: "Softsun2" <Softsun2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] vimPlugins: resolve github repository redirects
-Date: Sun, 04 Sep 2022 21:42:44 +0000
-Message-ID: <189775.patch.04abf899fc7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] vimPlugins.substrata-nvim: init at 2022-06-21
+Date: Sun, 04 Sep 2022 21:42:45 +0000
+Message-ID: <189775.patch.efcf12abd705@nixpkgs.nixlore.dev>
 In-Reply-To: <189775@nixpkgs.nixlore.dev>
 References: <189775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189775/commits/04abf899fc7baf4b8f4cb3a9ea3c5c3c7b093f65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189775/commits/efcf12abd7055be42da634cff447e806cd452918
 X-GitHub-Login: Softsun2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/deprecated.json  | 4 ++++
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 3 +--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
-index b185aa7483d8..fead2ff4c55c 100644
---- a/pkgs/applications/editors/vim/plugins/deprecated.json
-+++ b/pkgs/applications/editors/vim/plugins/deprecated.json
-@@ -1,4 +1,8 @@
- {
-+    "TrueZen-nvim": {
-+        "date": "2022-09-04",
-+        "new": "true-zen-nvim"
-+    },
-     "compe-tmux": {
-         "date": "2021-12-21",
-         "new": "cmp-tmux"
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5c5d750d2792..190e35b55da7 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6350,6 +6350,18 @@ final: prev:
+     meta.homepage = "https://github.com/teto/stylish.nvim/";
+   };
+ 
++  substrata-nvim = buildVimPluginFrom2Nix {
++    pname = "substrata.nvim";
++    version = "2022-06-21";
++    src = fetchFromGitHub {
++      owner = "kvrohit";
++      repo = "substrata.nvim";
++      rev = "aea8143ceab98ffcb02934773cc3b4249425f76c";
++      sha256 = "07jjywqmcnll82hnibdrs42i148whn1x6l9dp2wr52kskq1419l2";
++    };
++    meta.homepage = "https://github.com/kvrohit/substrata.nvim/";
++  };
++
+   suda-vim = buildVimPluginFrom2Nix {
+     pname = "suda.vim";
+     version = "2022-02-10";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e3806c71a2f6..ba1389c81f04 100644
+index ba1389c81f04..18fdde207c04 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -123,7 +123,6 @@ https://github.com/lilydjwg/colorizer/,,
- https://github.com/wincent/command-t/,,
- https://github.com/numtostr/comment.nvim/,,
- https://github.com/rhysd/committia.vim/,,
--https://github.com/tami5/compe-conjure/,,
- https://github.com/GoldsteinE/compe-latex-symbols/,,
- https://github.com/tzachar/compe-tabnine/,,
- https://github.com/tamago324/compe-zsh/,,
-@@ -381,7 +380,7 @@ https://github.com/EdenEast/nightfox.nvim/,,
- https://github.com/zah/nim.vim/,,
- https://github.com/tjdevries/nlua.nvim/,,
- https://github.com/mcchrish/nnn.vim/,,
--https://github.com/arcticicestudio/nord-vim/,master,
-+https://github.com/arcticicestudio/nord-vim/,main,
- https://github.com/shaunsingh/nord.nvim/,,
- https://github.com/andersevenrud/nordic.nvim/,,
- https://github.com/jlesquembre/nterm.nvim/,,
+@@ -533,6 +533,7 @@ https://github.com/luukvbaal/stabilize.nvim/,,
+ https://github.com/eigenfoo/stan-vim/,,
+ https://github.com/darfink/starsearch.vim/,,
+ https://github.com/teto/stylish.nvim/,HEAD,
++https://github.com/kvrohit/substrata.nvim/,HEAD,
+ https://github.com/lambdalisue/suda.vim/,,
+ https://github.com/ervandew/supertab/,,
+ https://github.com/ur4ltz/surround.nvim/,,
