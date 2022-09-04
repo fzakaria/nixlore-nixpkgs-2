@@ -1,15 +1,27 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: O3DE
-Date: Wed, 10 Aug 2022 10:27:17 +0000
-Message-ID: <150621.c1210477746@nixpkgs.nixlore.dev>
-In-Reply-To: <150621@nixpkgs.nixlore.dev>
-References: <150621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 17.40 -> 21.30
+Date: Sun, 04 Sep 2022 20:45:23 +0000
+Message-ID: <151019.rc962367251@nixpkgs.nixlore.dev>
+In-Reply-To: <151019.patch.9e47e6097156@nixpkgs.nixlore.dev>
+References: <151019@nixpkgs.nixlore.dev> <151019.patch.9e47e6097156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150621#issuecomment-1210477746
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#discussion_r962367251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to package this by only relying on the .deb that's provided here? https://o3debinaries.org/download/linux.html
+> diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
+> @@ -1,167 +1,206 @@
+> [...]
+> +  build = "${version}-1290604";
+>  
+>    src = fetchurl {
+> -    url =
+> -    "https://www2.ati.com/drivers/linux/ubuntu/amdgpu-pro-${build}.tar.xz";
+> -    sha256 = "1c073lp9cq1rc2mddky2r0j2dv9dd167qj02visz37vwaxbm2r5h";
+> -    curlOpts = "--referer http://support.amd.com/en-us/kb-articles/Pages/AMD-Radeon-GPU-PRO-Linux-Beta-Driver%e2%80%93Release-Notes.aspx";
+> +    url = "https://drivers.amd.com/drivers/linux/amdgpu-pro-${build}-ubuntu-20.04.tar.xz";
+
+How did you find that link?
