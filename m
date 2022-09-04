@@ -1,23 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wasmtime: backport to release-22.05
-Date: Sun, 04 Sep 2022 09:42:25 +0000
-Message-ID: <187902.c1236299734@nixpkgs.nixlore.dev>
-In-Reply-To: <187902@nixpkgs.nixlore.dev>
-References: <187902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-hall: init at 0.4.1
+Date: Sun, 04 Sep 2022 15:26:31 +0000
+Message-ID: <187569.c1236364409@nixpkgs.nixlore.dev>
+In-Reply-To: <187569@nixpkgs.nixlore.dev>
+References: <187569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187902#issuecomment-1236299734
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187569#issuecomment-1236364409
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The manual requires you to use git cherry-pick -x in backports.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Missed that, first time backporting. Thank you. Done :)
-
-> constitute a breaking change?
-
-We briefly discussed this on the chat; given rust is vendored in nixpkgs this should not constitute an issue. Being completely strict it would be a breaking change, but I think it does not apply strictly given rust dependencies are vendored.
-
-cc/ @symphorien
+https://discourse.nixos.org/t/prs-ready-for-review/1016/18
