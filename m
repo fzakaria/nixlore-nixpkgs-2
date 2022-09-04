@@ -1,46 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless: Fix a few papercuts
-Date: Sun, 04 Sep 2022 12:26:07 +0000
-Message-ID: <189717.c1236327515@nixpkgs.nixlore.dev>
-In-Reply-To: <189717@nixpkgs.nixlore.dev>
-References: <189717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq: document CoqIDE split
+Date: Sun, 04 Sep 2022 12:28:29 +0000
+Message-ID: <189721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717#issuecomment-1236327515
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189721
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is still the following error visible in the NixOS tests.
 
-```
-vm-test-run-paperless> subtest: Documents are consumed
-vm-test-run-paperless> machine: waiting for success: (($(curl -u admin:admin -fs localhost:28981/api/documents/ | jq .count) == 2))
-[   29.821756] paperless-ngx[1071]: [2022-09-04 12:21:28,810] [INFO] [paperless.consumer] Consuming doc.png
-[   30.666513] paperless-ngx[1071]: [2022-09-04 12:21:29,655] [WARNING] [paperless.parsing.tesseract] Error while getting DPI from image /var/lib/paperless'
-[   33.225031] paperless-ngx[1071]: [2022-09-04 12:21:32,213] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning: Invalid resolution 48 dpi. Using 70.
-[   33.226829] paperless-ngx[1071]: [2022-09-04 12:21:32,213] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning. Invalid resolution 48 dpi. Using 70.
-[   33.229178] paperless-ngx[1071]: [2022-09-04 12:21:32,213] [ERROR] [ocrmypdf._exec.tesseract] [tesseract] Error during processing.
-[   34.208424] paperless-ngx[1071]: [2022-09-04 12:21:33,197] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning: Invalid resolution 48 dpi. Using 70.
-[   34.633477] paperless-ngx[1153]: convert: FailedToExecuteCommand `'gs' -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=5000000.
-[   34.638537] paperless-ngx[1153]: convert: no images defined `/tmp/paperless/paperless-aid36n32/convert.webp' @ error/convert.c/ConvertImageCommand/3342.
-[   34.656765] paperless-ngx[1071]: [2022-09-04 12:21:33,645] [WARNING] [paperless.parsing] Thumbnail generation with ImageMagick failed, falling back to g!
-[   35.650601] paperless-ngx[1071]: [2022-09-04 12:21:34,639] [INFO] [paperless.consumer] Document 2005-10-16 doc consumption finished
-[   35.653660] paperless-ngx[1071]: 12:21:34 [Q] INFO Process-1:1 stopped doing work
-[   35.671751] paperless-ngx[1073]: 12:21:34 [Q] INFO Processed [doc.png]
-[   38.267439] paperless-ngx[1070]: 12:21:37 [Q] INFO recycled worker Process-1:1
-[   38.270700] paperless-ngx[1180]: 12:21:37 [Q] INFO Process-1:4 ready for work at 1180
-[   38.271560] paperless-ngx[1180]: 12:21:37 [Q] INFO Process-1:4 processing [webdoc.png]
-[   38.890814] paperless-ngx[1180]: [2022-09-04 12:21:37,879] [INFO] [paperless.consumer] Consuming webdoc.png
-[   39.224800] paperless-ngx[1180]: [2022-09-04 12:21:38,213] [WARNING] [paperless.parsing.tesseract] Error while getting DPI from image /tmp/paperless/pap'
-[   40.001992] paperless-ngx[1180]: [2022-09-04 12:21:38,990] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning: Invalid resolution 48 dpi. Using 70.
-[   40.002783] paperless-ngx[1180]: [2022-09-04 12:21:38,990] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning. Invalid resolution 48 dpi. Using 70.
-[   40.004080] paperless-ngx[1180]: [2022-09-04 12:21:38,990] [ERROR] [ocrmypdf._exec.tesseract] [tesseract] Error during processing.
-[   40.756717] paperless-ngx[1180]: [2022-09-04 12:21:39,745] [WARNING] [ocrmypdf._exec.tesseract] [tesseract] Warning: Invalid resolution 48 dpi. Using 70.
-[   41.041213] paperless-ngx[1224]: convert: FailedToExecuteCommand `'gs' -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=5000000.
-[   41.044443] paperless-ngx[1224]: convert: no images defined `/tmp/paperless/paperless-h13cqq46/convert.webp' @ error/convert.c/ConvertImageCommand/3342.
-[   41.066114] paperless-ngx[1180]: [2022-09-04 12:21:40,054] [WARNING] [paperless.parsing] Thumbnail generation with ImageMagick failed, falling back to g!
-[   41.985678] paperless-ngx[1180]: [2022-09-04 12:21:40,974] [INFO] [paperless.consumer] Document 2005-10-16 webdoc consumption finished
-[   41.988824] paperless-ngx[1180]: 12:21:40 [Q] INFO Process-1:4 stopped doing work
-[   41.998447] paperless-ngx[1073]: 12:21:40 [Q] INFO Processed [webdoc.png]
+###### Description of changes
+
+Changelog for #180385.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189721
+base-commit: b03c796395a3709e1e02b4b1629370257f010ba2
