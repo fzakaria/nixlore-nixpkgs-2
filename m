@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftdefaultapps: init at 2.0.1
-Date: Sun, 04 Sep 2022 18:11:21 +0000
-Message-ID: <189530.merged.1662315081@nixpkgs.nixlore.dev>
-In-Reply-To: <189530@nixpkgs.nixlore.dev>
-References: <189530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fwupd:_1.8.3_=E2=86=92_1.8.4?=
+Date: Sun, 04 Sep 2022 18:20:00 +0000
+Message-ID: <189056.c1236391146@nixpkgs.nixlore.dev>
+In-Reply-To: <189056@nixpkgs.nixlore.dev>
+References: <189056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189056#issuecomment-1236391146
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c70c7420ad9db953dde576e238918322636f93.
+Bisected the failure to f7637100655127dffbe14011b45be6a71f0e203d. **Edit:** fixed.
