@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wofi-emoji: fix postPatch
-Date: Sun, 04 Sep 2022 13:15:06 +0000
-Message-ID: <189693.merged.1662297306@nixpkgs.nixlore.dev>
-In-Reply-To: <189693@nixpkgs.nixlore.dev>
-References: <189693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] paperless: Fix a few papercuts
+Date: Sun, 04 Sep 2022 13:16:07 +0000
+Message-ID: <189717.c1236339540@nixpkgs.nixlore.dev>
+In-Reply-To: <189717@nixpkgs.nixlore.dev>
+References: <189717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717#issuecomment-1236339540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8da59ca2a25ee6c65089dd7250d1b3322699665c.
+The documentation suggests that it is by default set to `/usr/bin/convert` and `/usr/bin/gs` respectively and thereby non-empty, so I guess it should be clarified if that is the case.
+
+https://paperless-ngx.readthedocs.io/en/latest/configuration.html#binaries
