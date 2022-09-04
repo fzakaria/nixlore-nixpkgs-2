@@ -1,29 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Sun, 04 Sep 2022 09:41:14 +0000
-Message-ID: <189318.rc962282999@nixpkgs.nixlore.dev>
-In-Reply-To: <189318.patch.ebc3078e2f08@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev> <189318.patch.ebc3078e2f08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Sun, 04 Sep 2022 09:47:34 +0000
+Message-ID: <189539.c1236300484@nixpkgs.nixlore.dev>
+In-Reply-To: <189539@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r962282999
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1236300484
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-> @@ -29,3 +29,18 @@ jobs:
-> [...]
-> +          nix-build \
-> +            --option restrict-eval true \
-> +            --arg configuration '{ documentation.nixos.options.renderFromMD = true; }'
-> +            -o md nixos/release.nix \
-> +            -A manual.x86_64-linux
-> +          .github/workflows/compare-manuals.sh \
-> +            docbook/share/doc/nixos/options.html \
-> +            md/share/doc/nixos/options.html
+Oh, there is a critical feature for helping debug FOD issues that we have in fetchYarnDeps, and I'd also like to see here:
 
-Could you add explanatory messages to these commands when they fail?
-That way, the average contributor will know what to do in either of the three circumstances.
-Would a failure in the last command only be caused by a programming error in the python script?
+Copy the package-lock.json to the FOD output.
+In npmInstallHook, compare the package-lock.json from the cache FOD to the package-lock.json present in the working directory.
+If it doesn't match, warn the user that they might have forgotten to update the FOD hash and don't even attempt to use the cache.
