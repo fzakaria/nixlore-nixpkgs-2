@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbuculum: init at 2.0.0
-Date: Sun, 04 Sep 2022 15:16:15 +0000
-Message-ID: <186039.merged.1662304575@nixpkgs.nixlore.dev>
-In-Reply-To: <186039@nixpkgs.nixlore.dev>
-References: <186039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xdp-tools: init at 1.2.5
+Date: Sun, 04 Sep 2022 18:28:17 +0000
+Message-ID: <185559.c1236392428@nixpkgs.nixlore.dev>
+In-Reply-To: <185559@nixpkgs.nixlore.dev>
+References: <185559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185559#issuecomment-1236392428
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74195cb6cad4992521bde2fd3ee364e58a6b1669.
+So, I dared to "suggest" changes by pushing into your branch (fast-forward).
+
+I'll be needing `libxdp` for `knot-dns` after `libbpf` gets updated in PR #187978, which is why I looked at the expression carefully and added myself as (another) maintainer.  (I had some local WIP version even before you submitted this PR.)
