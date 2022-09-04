@@ -1,23 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nose: fix cross-compiling
-Date: Sun, 04 Sep 2022 16:52:34 +0000
-Message-ID: <189601.rc962342179@nixpkgs.nixlore.dev>
-In-Reply-To: <189601.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
-References: <189601@nixpkgs.nixlore.dev> <189601.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: add patch for CVE-2022-39028
+Date: Sun, 04 Sep 2022 16:54:26 +0000
+Message-ID: <189586.rc962342359@nixpkgs.nixlore.dev>
+In-Reply-To: <189586.patch.72d2cd3208e8@nixpkgs.nixlore.dev>
+References: <189586@nixpkgs.nixlore.dev> <189586.patch.72d2cd3208e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189601#discussion_r962342179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189586#discussion_r962342359
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
-> @@ -26,7 +26,7 @@ buildPythonPackage rec {
->    preBuild = lib.optionalString
->        ((python.isPy3k or false) && (python.pname != "pypy3"))
->    ''
-> -    2to3 -wn nose functional_tests unit_tests
-> +    ${python.pythonForBuild}/bin/2to3 -wn nose functional_tests unit_tests
+> diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+>      ./inetutils-1_9-PATH_PROCNET_DEV.patch
+> +    # https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch
 
-Wasn't 2to3 removed or was this only in setuptools?
+This isn't in stdenv or the bootstrap path of fetchurl or fetchpatch? Then lets use those.
