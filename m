@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: init at 0.8.11
-Date: Sun, 04 Sep 2022 15:15:31 +0000
-Message-ID: <188987.rc962330378@nixpkgs.nixlore.dev>
-In-Reply-To: <188987.patch.67298efa04ff@nixpkgs.nixlore.dev>
-References: <188987@nixpkgs.nixlore.dev> <188987.patch.67298efa04ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/wordpress: Fix loosing theme and plugin settings on update
+Date: Sun, 04 Sep 2022 15:25:53 +0000
+Message-ID: <188863.rc962331894@nixpkgs.nixlore.dev>
+In-Reply-To: <188863.patch.58a4f0b116a9@nixpkgs.nixlore.dev>
+References: <188863@nixpkgs.nixlore.dev> <188863.patch.58a4f0b116a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#discussion_r962330378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188863#discussion_r962331894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14593,9 +14593,10 @@ with pkgs;
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -148,6 +148,24 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
 > [...]
->    smlpkg = callPackage ../tools/package-management/smlpkg { };
+>  Use `configure.packages` instead.
 >  
-> -  solc = callPackage ../development/compilers/solc {
-> +  inherit (callPackages ../development/compilers/solc {
->      boost = boost172;
-> -  };
-> +  }) solc_0_8_11 solc_0_8_13;
-> +  solc = solc_0_8_13;
+> +- The WordPress module now stores themes and plugins in a directory name without appending the current version. This avoids loosing settings when upgrading themes and plugins as some of them use the directory name to store the settings in the database. This needs manual intervention in case of using such a broken plugin or theme which is rare.
+> +  ```bash
+> +  nix-shell -p wp-cli
+> +  cat /etc/httpd/httpd.conf  | grep "\-wordpress-"
+> +  cd /nix/store/xxx-wordpress-xxx/share/wordpress
+> +  sudo -u wordpress wp maintenance-mode activate
 
-Do we really need both versions?
+We can't automate this?
