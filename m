@@ -1,61 +1,39 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gambit: reenable stackprotector on aarch64-darwin
-Date: Sun, 04 Sep 2022 17:22:26 +0000
-Message-ID: <189747.patch.98bd1d651d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <189747@nixpkgs.nixlore.dev>
-References: <189747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.prodict: init at 0.8.6
+Date: Sun, 04 Sep 2022 17:24:05 +0000
+Message-ID: <189748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189747/commits/98bd1d651d1d6d23aae4c6a1a400713c1a9b4f48
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189748
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original error that required disabling the stack protector on
-aarch64-darwin has been fixed in GCC.
----
- pkgs/development/compilers/gambit/bootstrap.nix | 9 ---------
- pkgs/development/compilers/gambit/build.nix     | 9 ---------
- 2 files changed, 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-index b81e64eaac32..a29f45a4e7a5 100644
---- a/pkgs/development/compilers/gambit/bootstrap.nix
-+++ b/pkgs/development/compilers/gambit/bootstrap.nix
-@@ -15,15 +15,6 @@ gccStdenv.mkDerivation {
- 
-   buildInputs = [ autoconf ];
- 
--  # disable stackprotector on aarch64-darwin for now
--  # build error:
--  # ```
--  # /private/tmp/nix-build-gambit-bootstrap-4.9.3.drv-0/ccbOVwnF.s:207:15: error: index must be an integer in range [-256, 255].
--  #         ldr     x2, [x2, ___stack_chk_guard];momd
--  #                          ^
--  # ```
--  hardeningDisable = lib.optionals (gccStdenv.isAarch64 && gccStdenv.isDarwin) [ "stackprotector" ];
--
-   configurePhase = ''
-     export CC=${gcc}/bin/gcc CXX=${gcc}/bin/g++ \
-            CPP=${gcc}/bin/cpp CXXCPP=${gcc}/bin/cpp LD=${gcc}/bin/ld \
-diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-index 9f2907057183..029225629154 100644
---- a/pkgs/development/compilers/gambit/build.nix
-+++ b/pkgs/development/compilers/gambit/build.nix
-@@ -35,15 +35,6 @@ gccStdenv.mkDerivation rec {
-   # Or wrap relevant programs to add a suitable PATH ?
-   #runtimeDeps = [ gnused gnugrep ];
- 
--  # disable stackprotector on aarch64-darwin for now
--  # build error:
--  # ```
--  # /private/tmp/nix-build-gambit-unstable-2020-09-20.drv-0/ccIjyeeb.s:207:15: error: index must be an integer in range [-256, 255].
--  #         ldr     x2, [x2, ___stack_chk_guard];momd
--  #                          ^
--  # ```
--  hardeningDisable = lib.optionals (gccStdenv.isAarch64 && gccStdenv.isDarwin) [ "stackprotector" ];
--
-   configureFlags = [
-     "--enable-targets=${gambit-params.targets}"
-     "--enable-single-host"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [NA] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [NA] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189748
+base-commit: a14e29ab8186fa133e0e9923eab7cb29b3dc3c99
