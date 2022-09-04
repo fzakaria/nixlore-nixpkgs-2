@@ -1,24 +1,26 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.pymysensors: 0.23.0 -> 0.24.1
-Date: Sun, 04 Sep 2022 16:05:30 +0000
-Message-ID: <188063.c1236370789@nixpkgs.nixlore.dev>
-In-Reply-To: <188063@nixpkgs.nixlore.dev>
-References: <188063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: 3.3.10 -> 4.0.4
+Date: Sun, 04 Sep 2022 16:52:20 +0000
+Message-ID: <188322.rc962342148@nixpkgs.nixlore.dev>
+In-Reply-To: <188322.rc962298951@nixpkgs.nixlore.dev>
+References: <188322@nixpkgs.nixlore.dev> <188322.rc962298951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188063#issuecomment-1236370789
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188322#discussion_r962342148
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 188063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36238,7 +36238,10 @@ with pkgs;
+>  
+>    xzoom = callPackage ../tools/X11/xzoom {};
+>  
+> -  yabai = callPackage ../os-specific/darwin/yabai { };
+> +  yabai = callPackage ../os-specific/darwin/yabai {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa Carbon ScriptingBridge;
+> +    inherit (darwin.apple_sdk_11_0.frameworks) SkyLight;
+> +  };
 
-  1 package failed to build:
-
-- home-assistant-component-tests.mysensors
-
-  2 packages built:
-
-- python310Packages.pymysensors
-- python39Packages.pymysensors
+What is the point of `apple_sdk_11.callPackage` if we still end up inheriting all the frameworks manually? I'm assuming it should bring all frameworks into scope already.
