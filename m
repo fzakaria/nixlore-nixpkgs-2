@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: 0.28.0 -> 0.29.0
-Date: Sun, 04 Sep 2022 11:57:02 +0000
-Message-ID: <188148.merged.1662292622@nixpkgs.nixlore.dev>
-In-Reply-To: <188148@nixpkgs.nixlore.dev>
-References: <188148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tdfgo: init at git commit 9f0b3325eed3
+Date: Sun, 04 Sep 2022 12:01:34 +0000
+Message-ID: <188351.c1236322088@nixpkgs.nixlore.dev>
+In-Reply-To: <188351@nixpkgs.nixlore.dev>
+References: <188351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188148
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188351#issuecomment-1236322088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39bce34f6ee0f4102bf1e71a95424943d1653171.
+This is still missing a top-level entry.
