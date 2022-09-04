@@ -1,43 +1,20 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xfce.xfce4-notifyd: 0.6.3 -> 0.6.4
-Date: Sun, 04 Sep 2022 16:09:12 +0000
-Message-ID: <189738.patch.da59921cc0f6@nixpkgs.nixlore.dev>
-In-Reply-To: <189738@nixpkgs.nixlore.dev>
-References: <189738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] gnome.sushi: Fix video previews
+Date: Sun, 04 Sep 2022 16:14:47 +0000
+Message-ID: <189739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189738/commits/da59921cc0f6973d492f31a9fd5b66f6b4b56c6c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189739
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #182572.
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-index 7f1197322dd8..8a376862d9c9 100644
---- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-@@ -12,9 +12,9 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-notifyd";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
--  sha256 = "sha256-JcHxqKLl4F4FQv7lE64gWUorCvl5g5mSD+jEmj1ORfY=";
-+  sha256 = "sha256-H/qAfgwM0qaIxpVlSAUJJ4/Z3WtvYxJb2TtjKHK6AjE=";
- 
-   buildInputs = [
-     gtk3
-@@ -26,6 +26,8 @@ mkXfceDerivation {
-     xfconf
-   ];
- 
-+  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
-+
-   configureFlags = [
-     "--enable-dbus-start-daemon"
-   ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189739
+base-commit: b5e7357fa6890daf03811c3e1a6fd53dbc4184de
