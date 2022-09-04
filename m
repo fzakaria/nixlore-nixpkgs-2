@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/wordpress: Fix loosing theme and plugin settings on update
-Date: Sun, 04 Sep 2022 15:25:53 +0000
-Message-ID: <188863.rc962331894@nixpkgs.nixlore.dev>
-In-Reply-To: <188863.patch.58a4f0b116a9@nixpkgs.nixlore.dev>
-References: <188863@nixpkgs.nixlore.dev> <188863.patch.58a4f0b116a9@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 15:28:59 +0000
+Message-ID: <188863.rc962332273@nixpkgs.nixlore.dev>
+In-Reply-To: <188863.rc962331894@nixpkgs.nixlore.dev>
+References: <188863@nixpkgs.nixlore.dev> <188863.rc962331894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188863#discussion_r962331894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188863#discussion_r962332273
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cd /nix/store/xxx-wordpress-xxx/share/wordpress
 > +  sudo -u wordpress wp maintenance-mode activate
 
-We can't automate this?
+I don't think so as there *may* be strings that should not be replaced or that need further action. On the other side the theme that *was* broken in the past doesn't seem to be broken any more and I don't know of any other themes or plugins that are broken (though I didn't use many). So I would expect that most people don't need to take any actions and the search there should return empty results.
