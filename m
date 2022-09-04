@@ -1,49 +1,54 @@
 From: "softsun2" <peyton.okubo13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] vimPlugins: update
-Date: Sun, 04 Sep 2022 21:42:47 +0000
-Message-ID: <189775.patch.266d6d7fcd13@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] vimPlugins.aquarium-vim: init at 2022-06-22
+Date: Sun, 04 Sep 2022 21:42:48 +0000
+Message-ID: <189775.patch.a4d4f47884d3@nixpkgs.nixlore.dev>
 In-Reply-To: <189775@nixpkgs.nixlore.dev>
 References: <189775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189775/commits/266d6d7fcd1374f31300e65c2529d114d4740022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189775/commits/a4d4f47884d3fb59082d79f56b1f2b2d014c419b
 X-GitHub-Login: Softsun2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 190e35b55da7..30a40491065f 100644
+index 30a40491065f..e082d1f55500 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4588,8 +4588,8 @@ final: prev:
-     src = fetchFromGitHub {
-       owner = "jose-elias-alvarez";
-       repo = "null-ls.nvim";
--      rev = "8ab5b579828693bb4dc206db34de51238dbd9d84";
--      sha256 = "15ccyswyparl4vgv691ki2kiz93r5if7fj1fflpj64dkv1jj0bi3";
-+      rev = "08da35a3d1a1a0a626c63c0f6dd5c2e58a61373e";
-+      sha256 = "0hsx9ddc6dyb78hnqffvvarjsi85psdc9kckrgk1644rfvn1m40c";
-     };
-     meta.homepage = "https://github.com/jose-elias-alvarez/null-ls.nvim/";
+@@ -580,6 +580,18 @@ final: prev:
+     meta.homepage = "https://github.com/ckarnell/antonys-macro-repeater/";
    };
-@@ -7244,12 +7244,12 @@ final: prev:
  
-   vifm-vim = buildVimPluginFrom2Nix {
-     pname = "vifm.vim";
--    version = "2022-08-29";
-+    version = "2022-09-04";
-     src = fetchFromGitHub {
-       owner = "vifm";
-       repo = "vifm.vim";
--      rev = "9f1e597cefaba008474a03b57595eb895b5f0095";
--      sha256 = "0vb2l7sh9zjhny7vrg453b6msm50v2cs1l76qqpf5kdfzqcnglcm";
-+      rev = "2c553b3e75393c1c7fed833106c7cbe4d744a24d";
-+      sha256 = "1b8z6y2g946d2v9w1f7wxssf0yi25fz6m2s55ag1kx52jfld02ld";
-     };
-     meta.homepage = "https://github.com/vifm/vifm.vim/";
-   };
++  aquarium-vim = buildVimPluginFrom2Nix {
++    pname = "aquarium-vim";
++    version = "2022-06-22";
++    src = fetchFromGitHub {
++      owner = "FrenzyExists";
++      repo = "aquarium-vim";
++      rev = "1f9417b11146580b47f2ecae26b9f3a75bf5e526";
++      sha256 = "1jihpz43gyp52g7i63wlg5k03sgjcrqr241iks0q2q3c73n2jjgf";
++    };
++    meta.homepage = "https://github.com/FrenzyExists/aquarium-vim/";
++  };
++
+   arcanist-vim = buildVimPluginFrom2Nix {
+     pname = "arcanist.vim";
+     version = "2016-05-27";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 18fdde207c04..a3e5f6d99c70 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -47,6 +47,7 @@ https://github.com/vim-scripts/align/,,
+ https://github.com/Olical/aniseed/,,
+ https://github.com/pearofducks/ansible-vim/,,
+ https://github.com/ckarnell/antonys-macro-repeater/,,
++https://github.com/FrenzyExists/aquarium-vim/,HEAD,
+ https://github.com/solarnz/arcanist.vim/,,
+ https://github.com/vim-scripts/argtextobj.vim/,,
+ https://github.com/prabirshrestha/async.vim/,,
