@@ -1,64 +1,168 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] coccinelle: backport some useful patches
-Date: Sun, 04 Sep 2022 23:36:03 +0000
-Message-ID: <189779.patch.33e3e60c0343@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] update-script-combinators: experimental init
+Date: Sun, 04 Sep 2022 23:36:04 +0000
+Message-ID: <189779.patch.b690b4b82c81@nixpkgs.nixlore.dev>
 In-Reply-To: <189779@nixpkgs.nixlore.dev>
 References: <189779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189779/commits/33e3e60c03436e807ee55b8b7029f0c1543c04b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189779/commits/b690b4b82c8171a389211b5f18d2cf93ef3d99bb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The sequence combinator will be useful for updating packages consisting of multiple sources.
 ---
- .../tools/misc/coccinelle/default.nix         | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ pkgs/common-updater/combinators.nix | 128 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |   2 +
+ 2 files changed, 130 insertions(+)
+ create mode 100644 pkgs/common-updater/combinators.nix
 
-diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
-index 66424e439684..6eca9b7f8fa9 100644
---- a/pkgs/development/tools/misc/coccinelle/default.nix
-+++ b/pkgs/development/tools/misc/coccinelle/default.nix
-@@ -25,6 +25,41 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/coccinelle/coccinelle/commit/540888ff426e0b1f7907b63ce26e712d1fc172cc.patch";
-       sha256 = "sha256-W8RNIWDAC3lQ5bG+gD50r7x919JIcZRpt3QSOSMWpW4=";
-     })
+diff --git a/pkgs/common-updater/combinators.nix b/pkgs/common-updater/combinators.nix
+new file mode 100644
+index 000000000000..93fdac52f7c4
+--- /dev/null
++++ b/pkgs/common-updater/combinators.nix
+@@ -0,0 +1,128 @@
++{ lib
++}:
 +
-+    # Fix attaching code before declarations.
-+    # https://github.com/coccinelle/coccinelle/issues/282
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/cd33db143416d820f547bf5869482cfcfc0ea9d0.patch";
-+      sha256 = "q7wbxbB9Ob0fSJwCjRtDPO3Xg4RO9yrQZG9G0/LGunI=";
-+    })
++/*
++  This is a set of tools to manipulate update scripts as recognized by update.nix.
++  It is still very experimental with **instability** almost guaranteed so any use
++  outside Nixpkgs is discouraged.
 +
-+    # Fix attaching declaration metavariables.
-+    # https://github.com/coccinelle/coccinelle/issues/281
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/df71c5c0fe2a73c7358f73f45a550b57a7e30d85.patch";
-+      sha256 = "qrYfligJnXP7J5G/hfzyaKg9aFn74VExtc/Rs/DI2gc=";
-+    })
++  update.nix currently accepts the following type:
 +
-+    # Support GLib’s autocleanup macros.
-+    # https://github.com/coccinelle/coccinelle/issues/275
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/6d5602aca8775c3c5c503939c3dcf0637649d09b.patch";
-+      sha256 = "NACf8joOOvN32H/sIfI+oqiT3289zXXQVVfXbRfbIe8=";
-+    })
++  type UpdateScript
++    // Simple path to script to execute script
++    = FilePath
++    // Path to execute plus arguments to pass it
++    | [ (FilePath | String) ]
++    // Advanced attribue set (experimental)
++    | {
++      // Script to execute (same as basic update script above)
++      command : (FilePath | [ (FilePath | String) ])
++      // Features that the script supports
++      // - commit: (experimental) returns commit message in stdout
++      supportedFeatures : ?[ "commit" ]
++      // Override attribute path detected by update.nix
++      attrPath : ?String
++    }
++*/
 +
-+    # Exit with non-zero status on failure.
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/6c0a855af14d41864e1e522b93dc39646a3b83c7.patch";
-+      sha256 = "6yfK8arB0GDW7o4cXsv0Y9TMvqgGf3/P1ebXrFFUC80=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/5448bb2bd03491ffec356bf7bd6ddcdbf4d36bc9.patch";
-+      sha256 = "fyyxw2BNZUpyLBieIhOKeWbLFGP1tjULH70w/hU+jKw=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/coccinelle/coccinelle/commit/b8b1937657765e991195a10fcd7b8f7a300fc60b.patch";
-+      sha256 = "ergWJF6BKrhmJhx1aiVYDHztgjaQvaJ5iZRAmC9i22s=";
-+    })
-   ];
++let
++  /*
++    type ShellArg = String | { __rawShell : String }
++  */
++
++  /*
++    Quotes all arguments to be safely passed to the Bourne shell.
++
++    escapeShellArgs' : [ShellArg] -> String
++  */
++  escapeShellArgs' = lib.concatMapStringsSep " " (arg: if arg ? __rawShell then arg.__rawShell else lib.escapeShellArg arg);
++
++  /*
++    processArg : { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] } → (String|FilePath) → { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] }
++    Helper reducer function for building a command arguments where file paths are replaced with argv[x] reference.
++  */
++  processArg =
++    { maxArgIndex, args, paths }:
++    arg:
++    if builtins.isPath arg then {
++      args = args ++ [ { __rawShell = "\"\$${builtins.toString maxArgIndex}\""; } ];
++      maxArgIndex = maxArgIndex + 1;
++      paths = paths ++ [ arg ];
++    } else {
++      args = args ++ [ arg ];
++      inherit maxArgIndex paths;
++    };
++  /*
++    extractPaths : Int → [ (String|FilePath) ] → { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] }
++    Helper function that extracts file paths from command arguments and replaces them with argv[x] references.
++  */
++  extractPaths = maxArgIndex: command: builtins.foldl' processArg { inherit maxArgIndex; args = [ ]; paths = [ ]; } command;
++  /*
++    processCommand : { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] } → [ (String|FilePath) ] → { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] }
++    Helper reducer function for extracting file paths from individual commands.
++  */
++  processCommand =
++    { maxArgIndex, commands, paths }:
++    command:
++    let
++      new = extractPaths maxArgIndex command;
++    in
++    {
++      commands = commands ++ [ new.args ];
++      paths = paths ++ new.paths;
++      maxArgIndex = new.maxArgIndex;
++    };
++  /*
++    extractCommands : Int → [[ (String|FilePath) ]] → { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] }
++    Helper function for extracting file paths from a list of commands and replacing them with argv[x] references.
++  */
++  extractCommands = maxArgIndex: commands: builtins.foldl' processCommand { inherit maxArgIndex; commands = [ ]; paths = [ ]; } commands;
++
++  /*
++    commandsToShellInvocation : [[ (String|FilePath) ]] → [ (String|FilePath) ]
++    Converts a list of commands into a single command by turning them into a shell script and passing them to `sh -c`.
++  */
++  commandsToShellInvocation = commands:
++    let
++      extracted = extractCommands 0 commands;
++    in
++    [
++      "sh"
++      "-c"
++      (lib.concatMapStringsSep ";" escapeShellArgs' extracted.commands)
++      # We need paths as separate arguments so that update.nix can ensure they refer to the local directory
++      # rather than a store path.
++    ] ++ extracted.paths;
++in
++rec {
++  /*
++    normalize : UpdateScript → UpdateScript
++    EXPERIMENTAL! Converts a basic update script to the experimental attribute set form.
++  */
++  normalize = updateScript: {
++    command = lib.toList (updateScript.command or updateScript);
++    supportedFeatures = updateScript.supportedFeatures or [ ];
++  } // lib.optionalAttrs (updateScript ? attrPath) {
++    inherit (updateScript) attrPath;
++  };
++
++  /*
++    sequence : [UpdateScript] → UpdateScript
++    EXPERIMENTAL! Combines multiple update scripts to run in sequence.
++  */
++  sequence =
++    scripts:
++
++    let
++      scriptsNormalized = builtins.map normalize scripts;
++    in
++    let
++      scripts = scriptsNormalized;
++      validateFeatures = ({ supportedFeatures, ... }: supportedFeatures == [ ]);
++    in
++
++    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled is currently unsupported.";
++    assert lib.assertMsg (builtins.length (lib.unique (builtins.map ({ attrPath ? null, ... }: attrPath) scripts)) == 1) "Combining update scripts with different attr paths is currently unsupported.";
++
++    commandsToShellInvocation (builtins.map ({ command, ... }: command) scripts);
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0106424aa8eb..1251cc5694ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -124,6 +124,8 @@ with pkgs;
  
-   nativeBuildInputs = with ocamlPackages; [
+   genericUpdater = callPackage ../common-updater/generic-updater.nix { };
+ 
++  update-script-combinators = callPackage ../common-updater/combinators.nix { };
++
+   gitUpdater = callPackage ../common-updater/git-updater.nix { };
+ 
+   httpTwoLevelsUpdater = callPackage ../common-updater/http-two-levels-updater.nix { };
