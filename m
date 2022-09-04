@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scheme-bytestructures: add tests and make flags
-Date: Sun, 04 Sep 2022 13:23:46 +0000
-Message-ID: <189428.rc962313801@nixpkgs.nixlore.dev>
-In-Reply-To: <189428.patch.cd06fdc327e0@nixpkgs.nixlore.dev>
-References: <189428@nixpkgs.nixlore.dev> <189428.patch.cd06fdc327e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Sun, 04 Sep 2022 13:25:25 +0000
+Message-ID: <189318.rc962314038@nixpkgs.nixlore.dev>
+In-Reply-To: <189318.rc962312048@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev> <189318.rc962312048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189428#discussion_r962313801
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r962314038
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/scheme-modules/scheme-bytestructures/default.nix b/pkgs/development/scheme-modules/scheme-bytestructures/default.nix
-> @@ -17,18 +17,16 @@ stdenv.mkDerivation rec {
-> [...]
->      autoreconfHook pkg-config
->    ];
->    buildInputs = [
->      guile
->    ];
->  
-> +  doCheck = true;
-> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+> diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+> @@ -29,3 +29,25 @@ jobs:
+>            signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
+>        - name: Building NixOS manual
+>          run: NIX_PATH=nixpkgs=$(pwd) nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux
+> +      - name: Compare DocBook and MD manuals
 
-I couldn't find why we want to set this or what this does.
+> neither of those need to be done in an action ... and they can still be merged regardless if they're important enough
+
+Then I don't understand why it's being added here. This is intentionally a very simple check, i don't want people to ignore it.
+
+> for either problem to be resolved before they are merged 
+
+What problems? I don't see how anything from this is actionable by a contributor.  "open a issue" means it shouldn't be in this check.
