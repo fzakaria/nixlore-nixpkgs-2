@@ -1,45 +1,67 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tauon: 7.3.1 -> 7.4.1
-Date: Sun, 04 Sep 2022 18:36:48 +0000
-Message-ID: <189759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] miniaudio: init at unstable-2020-04-20
+Date: Sun, 04 Sep 2022 18:36:49 +0000
+Message-ID: <189759.patch.95b219472566@nixpkgs.nixlore.dev>
+In-Reply-To: <189759@nixpkgs.nixlore.dev>
+References: <189759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759/commits/95b21947256640b4ac625e1650d0d7ff8be881fb
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Now with Wayland by default! (if running within a wayland session)
-
-https://github.com/Taiko2k/TauonMusicBox/releases/tag/v7.4.1
-https://github.com/Taiko2k/TauonMusicBox/releases/tag/v7.4.0
-https://github.com/Taiko2k/TauonMusicBox/releases/tag/v7.3.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189759
-base-commit: 53da92fddac018c7e7255528fc5f4e2e85de8d56
+ .../libraries/miniaudio/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/miniaudio/default.nix
+
+diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
+new file mode 100644
+index 000000000000..3b8be7b149c6
+--- /dev/null
++++ b/pkgs/development/libraries/miniaudio/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++stdenv.mkDerivation rec {
++  pname = "miniaudio";
++  version = "unstable-2020-04-20";
++
++  src = fetchFromGitHub {
++    owner = "mackron";
++    repo = "miniaudio";
++    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
++    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
++  };
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r $src/* $out/
++  '';
++
++  meta = with lib; {
++    description = "Single header audio playback and capture library written in C.";
++    homepage = "https://github.com/mackron/miniaudio";
++    license = licenses.unlicense;
++    maintainers = [ maintainers.jansol ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b104897a0f1b..34f0ba954b45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20727,6 +20727,8 @@ with pkgs;
+ 
+   mimalloc = callPackage ../development/libraries/mimalloc { };
+ 
++  miniaudio = callPackage ../development/libraries/miniaudio { };
++
+   miniz = callPackage ../development/libraries/miniz { };
+ 
+   minizip = callPackage ../development/libraries/minizip { };
