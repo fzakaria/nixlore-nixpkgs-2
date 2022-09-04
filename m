@@ -1,21 +1,15 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.galois: 0.0.32 -> 0.1.1
-Date: Sun, 04 Sep 2022 18:42:40 +0000
-Message-ID: <189497.rc962353605@nixpkgs.nixlore.dev>
-In-Reply-To: <189497.rc962301894@nixpkgs.nixlore.dev>
-References: <189497@nixpkgs.nixlore.dev> <189497.rc962301894@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 18:48:08 +0000
+Message-ID: <189497.merged.1662317288@nixpkgs.nixlore.dev>
+In-Reply-To: <189497@nixpkgs.nixlore.dev>
+References: <189497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962353605
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-> @@ -1,5 +1,6 @@
->  { lib
->  , buildPythonPackage
-> +, setuptools_scm
-
-I would have thought ofborg would have caught that error? Definitely a lesson learned. Sorry about that
+Merged into master as bba1297908ec71ec9546c35c1fae5ef1af7ba98f.
