@@ -1,33 +1,22 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/console: add format check to `console.colors`
-Date: Sun, 04 Sep 2022 17:31:37 +0000
-Message-ID: <189749.patch.cb406199968f@nixpkgs.nixlore.dev>
-In-Reply-To: <189749@nixpkgs.nixlore.dev>
-References: <189749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: add patch for CVE-2022-39028
+Date: Sun, 04 Sep 2022 17:34:13 +0000
+Message-ID: <189586.rc962346292@nixpkgs.nixlore.dev>
+In-Reply-To: <189586.rc962342359@nixpkgs.nixlore.dev>
+References: <189586@nixpkgs.nixlore.dev> <189586.rc962342359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189749/commits/cb406199968f9ee676a7e2cd889f34186764a2a9
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189586#discussion_r962346292
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/console.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+>      ./inetutils-1_9-PATH_PROCNET_DEV.patch
+> +    # https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch
 
-diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-index 493411d61836..89b75184c5d6 100644
---- a/nixos/modules/config/console.nix
-+++ b/nixos/modules/config/console.nix
-@@ -73,8 +73,8 @@ in
-     };
- 
-     colors = mkOption {
--      type = types.listOf types.str;
--      default = [];
-+      type = with types; listOf (strMatching "[[:xdigit:]]{6}");
-+      default = [ ];
-       example = [
-         "002b36" "dc322f" "859900" "b58900"
-         "268bd2" "d33682" "2aa198" "eee8d5"
+:thinking: Quite so. I think I simply assumed it was because of the existence of the previous patch...
