@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mautrix-telegram: 0.11.3 -> 0.12.0 and rework packaging
-Date: Sun, 04 Sep 2022 10:03:39 +0000
-Message-ID: <183261.rc962285918@nixpkgs.nixlore.dev>
-In-Reply-To: <183261.patch.cb46b008b626@nixpkgs.nixlore.dev>
-References: <183261@nixpkgs.nixlore.dev> <183261.patch.cb46b008b626@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 10:33:54 +0000
+Message-ID: <183261.rc962289823@nixpkgs.nixlore.dev>
+In-Reply-To: <183261.rc962285792@nixpkgs.nixlore.dev>
+References: <183261@nixpkgs.nixlore.dev> <183261.rc962285792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183261#discussion_r962285918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183261#discussion_r962289823
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptg/default.nix b/pkgs/development/python-modules/cryptg/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+> @@ -1,95 +1,73 @@
 > [...]
-> +
-> +  nativeBuildInputs = with rustPlatform;[
-> +    setuptools-rust
-> +    cargoSetupHook
-> +    rust.rustc
-> +    rust.cargo
-> +  ];
-> +
+> -  ]) ++ dbDrivers;
+> +  ]);
+>  
+> -  # Tests are broken and throw the following for every test:
+> -  #   TypeError: 'Mock' object is not subscriptable
+> -  #
+> -  # The tests were touched the last time in 2019 and upstream CI doesn't even build
+> -  # those, so it's safe to assume that this part of the software is abandoned.
 
-```suggestion
-
-  # has no tests
-  doCheck = false;
-
-```
+The tests just do not exists now, they were completely removed.
