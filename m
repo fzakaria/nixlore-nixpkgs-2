@@ -1,26 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediastreamer: 5.1.20 -> 5.1.55
-Date: Sun, 04 Sep 2022 17:02:02 +0000
-Message-ID: <187951.c1236379878@nixpkgs.nixlore.dev>
-In-Reply-To: <187951@nixpkgs.nixlore.dev>
-References: <187951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depotdownloader: 2.4.5 -> 2.4.7
+Date: Sun, 04 Sep 2022 17:02:47 +0000
+Message-ID: <188039.c1236380007@nixpkgs.nixlore.dev>
+In-Reply-To: <188039@nixpkgs.nixlore.dev>
+References: <188039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187951#issuecomment-1236379878
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188039#issuecomment-1236380007
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 187951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Great work! Don't you have to reference the update script in the main file with `passthru.updateScript`?
 
-  2 packages failed to build:
+You're right, i completely forgot about that 😅
 
-- liblinphone
-- linphone
-
-  3 packages built:
-
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
+I'll get to that soon :)
