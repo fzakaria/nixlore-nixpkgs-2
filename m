@@ -1,43 +1,43 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "Gauvain 'GovanifY' Roussel-Tarbouriech" <gauvain@govanify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcitx5-mozc: package ut dictionary
-Date: Sun, 04 Sep 2022 14:02:35 +0000
-Message-ID: <189728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcitx5-mozc: package ut dictionary
+Date: Sun, 04 Sep 2022 14:02:36 +0000
+Message-ID: <189728.patch.dca639f37fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <189728@nixpkgs.nixlore.dev>
+References: <189728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189728/commits/dca639f37fc3d01c0886cc2b5e5efba1180309fb
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds the [UT dictionnary](http://linuxplayers.g1.xrea.com/mozc-ut.html) to fcitx5-mozc, on top of the current usage dictionaries we have.
-mozc's internal dictionary is lackluster at best and as we already package by default dictionaries, might as well make sane defaults. [See here for additional context](https://wiki.archlinux.org/title/Mozc#The_UT_Dictionary) .
-This fixes https://github.com/NixOS/nixpkgs/issues/142250 .
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189728
-base-commit: 5518e6aba11f50f0953fa21c7ad6a283c4741b95
+ pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+index 57bb0220b312..5d9d567790d0 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+@@ -3,6 +3,10 @@
+ , jsoncpp, gtest, which, gtk2, unzip, abseil-cpp, breakpad }:
+ let
+   inherit (python3Packages) python gyp six;
++  utdic = fetchurl {
++    url = "https://osdn.net/downloads/users/39/39056/mozcdic-ut-20220904.tar.bz2";
++    sha256 = "sha256-pmLBCcw2Zsirzl1PjYkviRIZoyfUz5rpESeABDxuhtU=";
++  };
+   japanese_usage_dictionary = fetchFromGitHub {
+     owner = "hiroyuki-komatsu";
+     repo = "japanese-usage-dictionary";
+@@ -47,6 +51,9 @@ in clangStdenv.mkDerivation rec {
+   postUnpack = ''
+     unzip ${x-ken-all} -d $sourceRoot/src/
+     unzip ${jigyosyo} -d $sourceRoot/src/
++    mkdir $TMPDIR/unpack
++    tar xf ${utdic} -C $TMPDIR/unpack
++    cat $TMPDIR/unpack/mozcdic-ut-20220904/mozcdic-ut-20220904.txt >> $sourceRoot/src/data/dictionary_oss/dictionary00.txt
+ 
+     rmdir $sourceRoot/src/third_party/breakpad/
+     ln -s ${breakpad} $sourceRoot/src/third_party/breakpad
