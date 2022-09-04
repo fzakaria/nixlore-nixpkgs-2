@@ -1,37 +1,21 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muse: don't use $NIX_BUILD_TOP
-Date: Sun, 04 Sep 2022 06:42:23 +0000
-Message-ID: <189690.patch.d6c61a34bf9c@nixpkgs.nixlore.dev>
-In-Reply-To: <189690@nixpkgs.nixlore.dev>
-References: <189690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
+Date: Sun, 04 Sep 2022 06:56:21 +0000
+Message-ID: <189676.rc962261299@nixpkgs.nixlore.dev>
+In-Reply-To: <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
+References: <189676@nixpkgs.nixlore.dev> <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189690/commits/d6c61a34bf9c0ae17671f3080d5005e588c28c8f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#discussion_r962261299
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was added in d5b27c6c749d533d5d8699e57a50803d29ad6f68
-("muse: fix parallel building"), but was never needed. Removing because
-liberal use of $NIX_BUILD_TOP can break `nix-shell` and `keepBuildTree`
-(https://github.com/NixOS/nixpkgs/issues/138554).
----
- pkgs/applications/audio/muse/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+> @@ -0,0 +1,18 @@
+> +diff --git a/lib/luks2/luks2_token.c b/lib/luks2/luks2_token.c
 
-diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
-index f5a6bafe792c..89ccf00c6d38 100644
---- a/pkgs/applications/audio/muse/default.nix
-+++ b/pkgs/applications/audio/muse/default.nix
-@@ -16,10 +16,6 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "source/muse3";
- 
--  prePatch = ''
--    chmod u+w $NIX_BUILD_TOP
--  '';
--
-   patches = [ ./fix-parallel-building.patch ];
- 
-   nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+https://github.com/NixOS/nixpkgs/pull/179823#discussion_r927352181
+
+> please make `relative-token-path.patch` `git format-patch`-style, and add the explanation in the "commit message". That way it won't need to be explained over and over again, but lives alongside the patch.
