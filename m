@@ -1,73 +1,45 @@
-From: "jmoh932" <jmoh932@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lua5_1, luajit and original luajit behave differently
-Date: Sun, 04 Sep 2022 06:31:12 +0000
-Message-ID: <189689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muse: remove unecessary chmod u+w over all files
+Date: Sun, 04 Sep 2022 06:42:22 +0000
+Message-ID: <189690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189689
-X-GitHub-Login: jmoh932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189690
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+It was added in d5b27c6c749d533d5d8699e57a50803d29ad6f68
+("muse: fix parallel building"), but was never needed. Removing because
+liberal use of $NIX_BUILD_TOP can break `nix-shell` and `keepBuildTree`
+(https://github.com/NixOS/nixpkgs/issues/138554).
 
-```lua
--- "tasting.lua"
-print(string.gsub(package.path, ";", "\n").."\n")
-```
+CC @orivej .
 
-Will behave differently on host luajit, nixpkg luajit and nixpkg lua5_1.
+###### Things done
 
-### Expected behavior
-
-1. From `LUA_PATH_DEFAULT` of `luaconf.h`, there is not way lua runtime will automatically defaultly load something like `./myPkg/init.lua`, but lua5_1 of nixpkg 22.05 will do this. I'm new to nix, can't see why?
-2. luajit and lua5_1 of nixpkg 22.05 behave differently. luajit will load all lua module from system path, lua5_1 will load all package from working directory. And both differently with my host luajit, which load module from both working directory and system path.
-3. Anyway, seems same patch both in lua5_1 and luajit, https://github.com/NixOS/nixpkgs/blob/22.05/pkgs/development/interpreters/luajit/default.nix#L62-L69, but luajit doesn't work expectly, so the default luajit from nixpkg 22.05 can't do anything as a standalone lua interpreter.
-
-### Screenshots
-
-On macOS 12.5.1, LuaJIT 2.1.0-beta3
-```
-./?.lua
-/usr/local/share/luajit-2.1.0-beta3/?.lua
-/usr/local/share/lua/5.1/?.lua
-/usr/local/share/lua/5.1/?/init.lua
-/usr/local/share/lua/5.1/?.lua
-/usr/local/share/lua/5.1/?/init.lua
-```
-
-On luajit of nixpkgs 22.05 with helping of shell.nix
-```
-/nix/store/db6sp8wgr97zn4qyyb7g42yhr00pqjiy-luajit-2.1.0-2022-04-05/share/lua/5.1/?.lua
-/nix/store/db6sp8wgr97zn4qyyb7g42yhr00pqjiy-luajit-2.1.0-2022-04-05/share/lua/5.1/?/init.lua
-```
-
-On lua5_1 of nixpkgs 22.05 with helping of shell.nix
-```
-./share/lua/5.1/?.lua
-./?.lua
-./?/init.lua
-```
-
-### Notify maintainers
-@teto, https://github.com/NixOS/nixpkgs/commit/88842910b52c146bc5ef9c78eed34e5e570ef76c
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-blabla...
-blabla...
-...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.15`
- - channels(jack): `"nixpkgs-21.11pre306870.67c80531be6"`
- - nixpkgs: `/Users/jack/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189689
+GitHub: https://github.com/NixOS/nixpkgs/pull/189690
+base-commit: 5b02da27359f23d37f30ee448f1fded3d2b9610f
