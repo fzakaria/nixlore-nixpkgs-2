@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolibarr: init at 15.0.3, nixos/dolibarr: init
-Date: Sun, 04 Sep 2022 03:29:04 +0000
-Message-ID: <189635.rc962237449@nixpkgs.nixlore.dev>
-In-Reply-To: <189635.rc962233421@nixpkgs.nixlore.dev>
-References: <189635@nixpkgs.nixlore.dev> <189635.rc962233421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasmedge: fix build on darwin
+Date: Sun, 04 Sep 2022 03:31:08 +0000
+Message-ID: <189568.closed.1662262268@nixpkgs.nixlore.dev>
+In-Reply-To: <189568@nixpkgs.nixlore.dev>
+References: <189568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189635#discussion_r962237449
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189568
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +        description = "Create the database and database user locally.";
-> +      };
-> +    };
-> +
-> +    settings = mkOption {
-> +      type = with types; (attrsOf (oneOf [ bool int str ]));
-> +      default = { };
-> +      description = lib.mdDoc "Dolibarr settings, see <> for details.";
-
-Fixed
+Closed without merging.
