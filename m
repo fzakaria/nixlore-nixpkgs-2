@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcmu-runner: init at unstable-2022-02-21
-Date: Sun, 04 Sep 2022 19:07:48 +0000
-Message-ID: <189734.r1095700337@nixpkgs.nixlore.dev>
-In-Reply-To: <189734@nixpkgs.nixlore.dev>
-References: <189734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: add format check to `console.colors`
+Date: Sun, 04 Sep 2022 19:09:27 +0000
+Message-ID: <189749.rc962356662@nixpkgs.nixlore.dev>
+In-Reply-To: <189749.rc962354485@nixpkgs.nixlore.dev>
+References: <189749@nixpkgs.nixlore.dev> <189749.rc962354485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189734#pullrequestreview-1095700337
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189749#discussion_r962356662
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+> @@ -73,8 +73,8 @@ in
+>      };
+>  
+>      colors = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> +      type = with types; listOf (strMatching "[a-zA-Z0-9]{6}");
+
+:+1:
