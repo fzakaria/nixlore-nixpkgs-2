@@ -1,15 +1,21 @@
-From: "tars0x9752" <tars0x9752@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blesh: unstable-2022-07-24 -> unstable-2022-07-29, refactor
-Date: Sun, 04 Sep 2022 13:27:16 +0000
-Message-ID: <185866.c1236341958@nixpkgs.nixlore.dev>
-In-Reply-To: <185866@nixpkgs.nixlore.dev>
-References: <185866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moonraker: update forcedConfig
+Date: Sun, 04 Sep 2022 15:08:50 +0000
+Message-ID: <185599.r1095681962@nixpkgs.nixlore.dev>
+In-Reply-To: <185599@nixpkgs.nixlore.dev>
+References: <185599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185866#issuecomment-1236341958
-X-GitHub-Login: tars0x9752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185599#pullrequestreview-1095681962
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking!
+Approved.
+
+LGTM 👌
+
+By the way, @vtuan10 in case you missed the automatic invite to the GitHub org, you should ask for a new one [here](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org?via=zhaofeng.li&via=matrix.org&via=nixos.dev) so you can assign reviewers.
+
+Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
