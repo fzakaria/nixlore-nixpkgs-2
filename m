@@ -1,41 +1,41 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumble,murmur: 1.4.231 -> 1.4.274
-Date: Sun, 04 Sep 2022 04:32:08 +0000
-Message-ID: <189681.patch.40f7da2e5ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <189681@nixpkgs.nixlore.dev>
-References: <189681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vapoursynth: comment with darwin fix attempt
+Date: Sun, 04 Sep 2022 04:32:31 +0000
+Message-ID: <189682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189681/commits/40f7da2e5ecd64e93b5607ea1691d74c2141e508
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189682
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/applications/networking/mumble/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 1604188773d1..d3a02cacfb60 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -98,14 +98,14 @@ let
-   } source;
- 
-   source = rec {
--    version = "unstable-1.4.231";
-+    version = "1.4.274";
- 
-     # Needs submodules
-     src = fetchFromGitHub {
-       owner = "mumble-voip";
-       repo = "mumble";
--      rev = "9e0e274d6a9d8a9919267e747d05d0500d150560";
--      sha256 = "0whvb4nlf7gjf2v7wsaq0ir18mshhw5wi8c9q9qz43wnh42nn2qi";
-+      rev = "cc73c7679b08158f91b02272efbb0e3e5dd9c9e4";
-+      sha256 = "sha256-QXczSLDhWLE4CDvBJ7NtqfL52bZJDisFo04AMHnMuN8=";
-       fetchSubmodules = true;
-     };
-   };
+I made some progress with darwin fix. Leaving a comment for someone motivated to finish it in the future.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189682
+base-commit: 187f55926cca9f3c3b73e5c11f98b010cbf6f884
