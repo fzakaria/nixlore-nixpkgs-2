@@ -1,15 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.84.0 -> 0.85.0
-Date: Sun, 04 Sep 2022 14:59:26 +0000
-Message-ID: <189716.merged.1662303566@nixpkgs.nixlore.dev>
-In-Reply-To: <189716@nixpkgs.nixlore.dev>
-References: <189716@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.index:_1.6.0_=E2=86=92_1.6.1?=
+Date: Sun, 04 Sep 2022 15:00:09 +0000
+Message-ID: <189705.c1236359613@nixpkgs.nixlore.dev>
+In-Reply-To: <189705@nixpkgs.nixlore.dev>
+References: <189705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189705#issuecomment-1236359613
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4550c317a06851b1731d0263b07383faa6f4d688.
+Result of `nixpkgs-review pr 189705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ligo
