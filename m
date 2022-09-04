@@ -1,34 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: switch to ffmpeg_5
-Date: Sat, 03 Sep 2022 11:43:34 +0000
-Message-ID: <156705.c1236103208@nixpkgs.nixlore.dev>
-In-Reply-To: <156705@nixpkgs.nixlore.dev>
-References: <156705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-v2ray-exporter: init at 0.6.0
+Date: Sun, 04 Sep 2022 12:32:13 +0000
+Message-ID: <156813.merged.1662294733@nixpkgs.nixlore.dev>
+In-Reply-To: <156813@nixpkgs.nixlore.dev>
+References: <156813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156705#issuecomment-1236103208
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect that it's a bit early to switch the default to 5, meaning that it might need lots of work to fix everything.
-
-can we document this in `pkgs/top-level/all-packages.nix`?
-
-```nix
-{
-  ffmpeg_4 = callPackage ../development/libraries/ffmpeg/4.nix {
-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia VideoToolbox;
-  };
-  ffmpeg_5 = callPackage ../development/libraries/ffmpeg/5.nix {
-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia VideoToolbox;
-  };
-
-  # Aliases
-  # Please make sure this is updated to the latest version on the next major
-  # update to ffmpeg
-  # Packages which use ffmpeg as a library, should pin to the relevant major
-  # version number which the upstream support.
-  ffmpeg = ffmpeg_4;
-```
+Merged into master as 2f54aad5e67454db9d130b876e6ce53f991c42ee.
