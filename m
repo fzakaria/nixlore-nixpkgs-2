@@ -1,17 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
-Date: Sun, 04 Sep 2022 12:53:56 +0000
-Message-ID: <189075.c1236335130@nixpkgs.nixlore.dev>
-In-Reply-To: <189075@nixpkgs.nixlore.dev>
-References: <189075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Sun, 04 Sep 2022 13:11:19 +0000
+Message-ID: <189318.rc962312048@nixpkgs.nixlore.dev>
+In-Reply-To: <189318.patch.ebc3078e2f08@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev> <189318.patch.ebc3078e2f08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#issuecomment-1236335130
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r962312048
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there will be an `initrd` copy for every system generation in `/boot`
+> diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+> @@ -29,3 +29,25 @@ jobs:
+>            signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
+>        - name: Building NixOS manual
+>          run: NIX_PATH=nixpkgs=$(pwd) nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux
+> +      - name: Compare DocBook and MD manuals
 
-Not quite — if the initrd is the same between generations it's not copied.
+I don't think this should be added here. 
+
+This is a contributor facing check avoid the manual failing to build and then blocking nixos channels. 
+
+I don't see that comparing docbook and md is relevant to this check, or why it even needs to be a github action?
