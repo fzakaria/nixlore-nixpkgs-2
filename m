@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mavproxy: add lxml dependency
-Date: Sun, 04 Sep 2022 21:38:11 +0000
-Message-ID: <186868.c1236419830@nixpkgs.nixlore.dev>
-In-Reply-To: <186868@nixpkgs.nixlore.dev>
-References: <186868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Sun, 04 Sep 2022 21:52:08 +0000
+Message-ID: <187032.rc962373902@nixpkgs.nixlore.dev>
+In-Reply-To: <187032.rc950769436@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev> <187032.rc950769436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186868#issuecomment-1236419830
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r962373902
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mavproxy
+> diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+> @@ -27,19 +28,31 @@ buildPythonPackage rec {
+> [...]
+> +    # This only affects projects that depend on 'markdown-it-py[linkify]'
+> +    (fetchpatch {
+> +      # https://github.com/executablebooks/markdown-it-py/pull/218
+> +      url = "https://github.com/executablebooks/markdown-it-py/commit/96931bbc2afa4aafb321e24e64af20ec14a7187f.patch";
+> +      name = "hukkin-allow-linkify-v2.patch";
+> +      sha256 = "SqOtM0PXd8ZtSurqCqNEbJd9XoEAKl8B4D7kSC3Fq/Q=";
+> +    })
+>    ];
+
+It will also error?
