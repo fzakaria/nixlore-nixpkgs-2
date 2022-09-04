@@ -1,35 +1,43 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polkit: mark as linux-only
-Date: Sun, 04 Sep 2022 12:00:34 +0000
-Message-ID: <189718.patch.56aaee0ad976@nixpkgs.nixlore.dev>
-In-Reply-To: <189718@nixpkgs.nixlore.dev>
-References: <189718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [22.05] xivlauncher: 1.0.0.9 -> 1.0.1.0
+Date: Sun, 04 Sep 2022 12:02:15 +0000
+Message-ID: <189719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718/commits/56aaee0ad9767359689a1c25950fc62c7751a81e
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189719
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While polkit is supposedly cross-platform, the test suite requires
-a Linux-specific package (to test the D-Bus functionality). Since the
-build fails when disabling the test, this effectively limits the
-platform to just Linux.
----
- pkgs/development/libraries/polkit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(cherry picked from commit 92354582ddf5040015a785aba867ed92c65afdea)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index b035df88e66d..32571d9e9abc 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.freedesktop.org/wiki/Software/polkit";
-     description = "A toolkit for defining and handling the policy that allows unprivileged processes to speak to privileged processes";
-     license = licenses.lgpl2Plus;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     maintainers = teams.freedesktop.members ++ (with maintainers; [ ]);
-   };
- }
+backport of #189610
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189719
+base-commit: b5e7357fa6890daf03811c3e1a6fd53dbc4184de
