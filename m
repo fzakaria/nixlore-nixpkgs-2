@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-swiftclient: 4.0.1 -> 4.1.0
-Date: Sun, 04 Sep 2022 00:07:57 +0000
-Message-ID: <189669.merged.1662250077@nixpkgs.nixlore.dev>
-In-Reply-To: <189669@nixpkgs.nixlore.dev>
-References: <189669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubeone: fix version
+Date: Sun, 04 Sep 2022 00:08:16 +0000
+Message-ID: <189670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189669
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189670
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07e5eab0162bd874c0fa7abb5858840d8a5c6951.
+kubeone: fix version
+* Add flags
+
+Upstream is using: 
+* "-extldflags=-zrelro"
+* "-extldflags=-znow"
+
+I'm not sure what it does.
+@SuperSandro2000 Any idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189670
+base-commit: a567e6bda5a221f42ac1740a444b46904a0ec17a
