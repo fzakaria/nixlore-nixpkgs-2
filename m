@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppreference-doc: init at 2022.07.30
-Date: Sun, 04 Sep 2022 10:43:58 +0000
-Message-ID: <188549.merged.1662288238@nixpkgs.nixlore.dev>
-In-Reply-To: <188549@nixpkgs.nixlore.dev>
-References: <188549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: 1.36.0 -> 1.39.0
+Date: Sun, 04 Sep 2022 10:45:04 +0000
+Message-ID: <188164.c1236309418@nixpkgs.nixlore.dev>
+In-Reply-To: <188164@nixpkgs.nixlore.dev>
+References: <188164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188164#issuecomment-1236309418
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b29c01b98abf0df05a568c115420a9b0b7f4a6f.
+Result of `nixpkgs-review pr 188164` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- binance
