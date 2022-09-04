@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-hall: init at 0.4.1
-Date: Sun, 04 Sep 2022 15:26:31 +0000
-Message-ID: <187569.c1236364409@nixpkgs.nixlore.dev>
-In-Reply-To: <187569@nixpkgs.nixlore.dev>
-References: <187569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: Fix kdialog not found
+Date: Sun, 04 Sep 2022 15:42:49 +0000
+Message-ID: <187713.c1236367004@nixpkgs.nixlore.dev>
+In-Reply-To: <187713@nixpkgs.nixlore.dev>
+References: <187713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187569#issuecomment-1236364409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187713#issuecomment-1236367004
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It works, but falls back to an SDL window.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/18
+I failed to apply @Lassulus' suggestion to expose the current system. Adding
+
+```nix
+postInstall = ''
+      wrapProgram $out/lib/gzdoom/gzdoom --prefix PATH ":" /run/current-system/sw/bin/
+    '';
+```
+
+still starts an SDL window.
