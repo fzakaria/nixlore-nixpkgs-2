@@ -1,19 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Sun, 04 Sep 2022 09:47:34 +0000
-Message-ID: <189539.c1236300484@nixpkgs.nixlore.dev>
-In-Reply-To: <189539@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
+Date: Sun, 04 Sep 2022 09:49:33 +0000
+Message-ID: <189075.c1236300769@nixpkgs.nixlore.dev>
+In-Reply-To: <189075@nixpkgs.nixlore.dev>
+References: <189075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1236300484
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#issuecomment-1236300769
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, there is a critical feature for helping debug FOD issues that we have in fetchYarnDeps, and I'd also like to see here:
-
-Copy the package-lock.json to the FOD output.
-In npmInstallHook, compare the package-lock.json from the cache FOD to the package-lock.json present in the working directory.
-If it doesn't match, warn the user that they might have forgotten to update the FOD hash and don't even attempt to use the cache.
+Why can't we just add the locale program to initrd?  It's very unintuitive that people should have to manually set a character set.
