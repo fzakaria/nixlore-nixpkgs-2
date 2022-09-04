@@ -1,168 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] update-script-combinators: experimental init
-Date: Sun, 04 Sep 2022 23:36:04 +0000
-Message-ID: <189779.patch.b690b4b82c81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] update-script-combinators.copyAttrOutputToFile: init
+Date: Sun, 04 Sep 2022 23:36:05 +0000
+Message-ID: <189779.patch.e75d707798f7@nixpkgs.nixlore.dev>
 In-Reply-To: <189779@nixpkgs.nixlore.dev>
 References: <189779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189779/commits/b690b4b82c8171a389211b5f18d2cf93ef3d99bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189779/commits/e75d707798f7fc694043218f9930d21574ad9c67
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sequence combinator will be useful for updating packages consisting of multiple sources.
+Useful for storing generated files into Nixpkgs repo as a part of an update script to avoid a build time dependency.
 ---
- pkgs/common-updater/combinators.nix | 128 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |   2 +
- 2 files changed, 130 insertions(+)
- create mode 100644 pkgs/common-updater/combinators.nix
+ pkgs/common-updater/combinators.nix | 38 ++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/common-updater/combinators.nix b/pkgs/common-updater/combinators.nix
-new file mode 100644
-index 000000000000..93fdac52f7c4
---- /dev/null
+index 93fdac52f7c4..d60a6e742715 100644
+--- a/pkgs/common-updater/combinators.nix
 +++ b/pkgs/common-updater/combinators.nix
-@@ -0,0 +1,128 @@
-+{ lib
-+}:
-+
-+/*
-+  This is a set of tools to manipulate update scripts as recognized by update.nix.
-+  It is still very experimental with **instability** almost guaranteed so any use
-+  outside Nixpkgs is discouraged.
-+
-+  update.nix currently accepts the following type:
-+
-+  type UpdateScript
-+    // Simple path to script to execute script
-+    = FilePath
-+    // Path to execute plus arguments to pass it
-+    | [ (FilePath | String) ]
-+    // Advanced attribue set (experimental)
-+    | {
-+      // Script to execute (same as basic update script above)
-+      command : (FilePath | [ (FilePath | String) ])
-+      // Features that the script supports
-+      // - commit: (experimental) returns commit message in stdout
-+      supportedFeatures : ?[ "commit" ]
-+      // Override attribute path detected by update.nix
-+      attrPath : ?String
-+    }
-+*/
-+
-+let
-+  /*
-+    type ShellArg = String | { __rawShell : String }
-+  */
-+
-+  /*
-+    Quotes all arguments to be safely passed to the Bourne shell.
-+
-+    escapeShellArgs' : [ShellArg] -> String
-+  */
-+  escapeShellArgs' = lib.concatMapStringsSep " " (arg: if arg ? __rawShell then arg.__rawShell else lib.escapeShellArg arg);
-+
-+  /*
-+    processArg : { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] } → (String|FilePath) → { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] }
-+    Helper reducer function for building a command arguments where file paths are replaced with argv[x] reference.
-+  */
-+  processArg =
-+    { maxArgIndex, args, paths }:
-+    arg:
-+    if builtins.isPath arg then {
-+      args = args ++ [ { __rawShell = "\"\$${builtins.toString maxArgIndex}\""; } ];
-+      maxArgIndex = maxArgIndex + 1;
-+      paths = paths ++ [ arg ];
-+    } else {
-+      args = args ++ [ arg ];
-+      inherit maxArgIndex paths;
-+    };
-+  /*
-+    extractPaths : Int → [ (String|FilePath) ] → { maxArgIndex : Int, args : [ShellArg], paths : [FilePath] }
-+    Helper function that extracts file paths from command arguments and replaces them with argv[x] references.
-+  */
-+  extractPaths = maxArgIndex: command: builtins.foldl' processArg { inherit maxArgIndex; args = [ ]; paths = [ ]; } command;
-+  /*
-+    processCommand : { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] } → [ (String|FilePath) ] → { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] }
-+    Helper reducer function for extracting file paths from individual commands.
-+  */
-+  processCommand =
-+    { maxArgIndex, commands, paths }:
-+    command:
-+    let
-+      new = extractPaths maxArgIndex command;
-+    in
+@@ -19,7 +19,8 @@
+       command : (FilePath | [ (FilePath | String) ])
+       // Features that the script supports
+       // - commit: (experimental) returns commit message in stdout
+-      supportedFeatures : ?[ "commit" ]
++      // - silent: (experimental) returns no stdout
++      supportedFeatures : ?[ ("commit" | "silent") ]
+       // Override attribute path detected by update.nix
+       attrPath : ?String
+     }
+@@ -118,11 +119,40 @@ rec {
+     in
+     let
+       scripts = scriptsNormalized;
+-      validateFeatures = ({ supportedFeatures, ... }: supportedFeatures == [ ]);
++      hasCommitSupport = lib.findSingle ({ supportedFeatures, ... }: supportedFeatures == [ "commit" ]) null null scripts != null;
++      validateFeatures =
++        if hasCommitSupport then
++          ({ supportedFeatures, ... }: supportedFeatures == [ "commit" ] || supportedFeatures == [ "silent" ])
++        else
++          ({ supportedFeatures, ... }: supportedFeatures == [ ]);
+     in
+ 
+-    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled is currently unsupported.";
++    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled (other than a single script with “commit” and all other with “silent”) is currently unsupported.";
+     assert lib.assertMsg (builtins.length (lib.unique (builtins.map ({ attrPath ? null, ... }: attrPath) scripts)) == 1) "Combining update scripts with different attr paths is currently unsupported.";
+ 
+-    commandsToShellInvocation (builtins.map ({ command, ... }: command) scripts);
 +    {
-+      commands = commands ++ [ new.args ];
-+      paths = paths ++ new.paths;
-+      maxArgIndex = new.maxArgIndex;
++      command = commandsToShellInvocation (builtins.map ({ command, ... }: command) scripts);
++      supportedFeatures = lib.optionals hasCommitSupport [
++        "commit"
++      ];
 +    };
-+  /*
-+    extractCommands : Int → [[ (String|FilePath) ]] → { maxArgIndex : Int, commands : [[ShellArg]], paths : [FilePath] }
-+    Helper function for extracting file paths from a list of commands and replacing them with argv[x] references.
-+  */
-+  extractCommands = maxArgIndex: commands: builtins.foldl' processCommand { inherit maxArgIndex; commands = [ ]; paths = [ ]; } commands;
 +
 +  /*
-+    commandsToShellInvocation : [[ (String|FilePath) ]] → [ (String|FilePath) ]
-+    Converts a list of commands into a single command by turning them into a shell script and passing them to `sh -c`.
++    copyAttrOutputToFile : String → FilePath → UpdateScript
++    EXPERIMENTAL! Simple update script that copies the output of Nix derivation built by `attr` to `path`.
 +  */
-+  commandsToShellInvocation = commands:
-+    let
-+      extracted = extractCommands 0 commands;
-+    in
-+    [
-+      "sh"
-+      "-c"
-+      (lib.concatMapStringsSep ";" escapeShellArgs' extracted.commands)
-+      # We need paths as separate arguments so that update.nix can ensure they refer to the local directory
-+      # rather than a store path.
-+    ] ++ extracted.paths;
-+in
-+rec {
-+  /*
-+    normalize : UpdateScript → UpdateScript
-+    EXPERIMENTAL! Converts a basic update script to the experimental attribute set form.
-+  */
-+  normalize = updateScript: {
-+    command = lib.toList (updateScript.command or updateScript);
-+    supportedFeatures = updateScript.supportedFeatures or [ ];
-+  } // lib.optionalAttrs (updateScript ? attrPath) {
-+    inherit (updateScript) attrPath;
-+  };
++  copyAttrOutputToFile =
++    attr:
++    path:
 +
-+  /*
-+    sequence : [UpdateScript] → UpdateScript
-+    EXPERIMENTAL! Combines multiple update scripts to run in sequence.
-+  */
-+  sequence =
-+    scripts:
++    {
++      command = [
++        "sh"
++        "-c"
++        "cp --no-preserve=all \"$(nix-build -A ${attr})\" \"$0\" > /dev/null"
++        path
++      ];
++      supportedFeatures = [ "silent" ];
++    };
 +
-+    let
-+      scriptsNormalized = builtins.map normalize scripts;
-+    in
-+    let
-+      scripts = scriptsNormalized;
-+      validateFeatures = ({ supportedFeatures, ... }: supportedFeatures == [ ]);
-+    in
-+
-+    assert lib.assertMsg (lib.all validateFeatures scripts) "Combining update scripts with features enabled is currently unsupported.";
-+    assert lib.assertMsg (builtins.length (lib.unique (builtins.map ({ attrPath ? null, ... }: attrPath) scripts)) == 1) "Combining update scripts with different attr paths is currently unsupported.";
-+
-+    commandsToShellInvocation (builtins.map ({ command, ... }: command) scripts);
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0106424aa8eb..1251cc5694ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -124,6 +124,8 @@ with pkgs;
- 
-   genericUpdater = callPackage ../common-updater/generic-updater.nix { };
- 
-+  update-script-combinators = callPackage ../common-updater/combinators.nix { };
-+
-   gitUpdater = callPackage ../common-updater/git-updater.nix { };
- 
-   httpTwoLevelsUpdater = callPackage ../common-updater/http-two-levels-updater.nix { };
+ }
