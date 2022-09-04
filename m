@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_elmerfem:_9.0_=E2=86=92_unstable-2022-08-30?=
-Date: Sun, 04 Sep 2022 16:10:56 +0000
-Message-ID: <189014.rc962337598@nixpkgs.nixlore.dev>
-In-Reply-To: <189014.patch.004d22dc80f5@nixpkgs.nixlore.dev>
-References: <189014@nixpkgs.nixlore.dev> <189014.patch.004d22dc80f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfp: 0.5.5 -> 1.0.0
+Date: Sun, 04 Sep 2022 17:03:55 +0000
+Message-ID: <188847.c1236380210@nixpkgs.nixlore.dev>
+In-Reply-To: <188847@nixpkgs.nixlore.dev>
+References: <188847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189014#discussion_r962337598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188847#issuecomment-1236380210
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/elmerfem/default.nix b/pkgs/applications/science/physics/elmerfem/default.nix
-> @@ -1,68 +1,78 @@
-> [...]
-> +    "-DCMAKE_OpenGL_GL_PREFERENCE=GLVND"
-> +  ];
-> +
-> +  preConfigure = ''
-> +    patchShebangs ./
-> +  '';
-> +
->    hardeningDisable = [ "format" ];
-
-Is this still true?
+x86_64-darwin still fails to build. It should be marked broken.
