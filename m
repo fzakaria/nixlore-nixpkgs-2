@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsons: init at 1.6.3
-Date: Sun, 04 Sep 2022 13:01:21 +0000
-Message-ID: <189651.r1095665375@nixpkgs.nixlore.dev>
-In-Reply-To: <189651@nixpkgs.nixlore.dev>
-References: <189651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seqtk: init at 1.3
+Date: Sun, 04 Sep 2022 13:02:25 +0000
+Message-ID: <189674.rc962310715@nixpkgs.nixlore.dev>
+In-Reply-To: <189674.rc962287640@nixpkgs.nixlore.dev>
+References: <189674@nixpkgs.nixlore.dev> <189674.rc962287640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189651#pullrequestreview-1095665375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189674#discussion_r962310715
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/biology/seqtk/default.nix b/pkgs/applications/science/biology/seqtk/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    cp $pname $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Toolkit for processing sequences in FASTA/Q formats";
+> +    license = licenses.mit;
+> +    homepage = "https://github.com/lh3/seqtk";
+> +    platforms = platforms.x86_64;
+
+This should probably include at least linux or unix.
