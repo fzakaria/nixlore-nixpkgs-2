@@ -1,15 +1,19 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PageEdit: 1.9.10 -> 1.9.20
-Date: Sun, 04 Sep 2022 19:59:57 +0000
-Message-ID: <189706.c1236405562@nixpkgs.nixlore.dev>
-In-Reply-To: <189706@nixpkgs.nixlore.dev>
-References: <189706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virglrenderer: 0.9.1 -> 0.10.0
+Date: Sun, 04 Sep 2022 20:01:26 +0000
+Message-ID: <189768.r1095708705@nixpkgs.nixlore.dev>
+In-Reply-To: <189768@nixpkgs.nixlore.dev>
+References: <189768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189706#issuecomment-1236405562
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189768#pullrequestreview-1095708705
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and LGTM
+Approved.
+
+works for me
+
+Reviewed-by: astro <astro@users.noreply.github.com>
