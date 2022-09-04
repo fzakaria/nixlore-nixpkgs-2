@@ -1,17 +1,35 @@
-From: "mveytsman" <mveytsman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_14: init at 1.14.0
-Date: Sun, 04 Sep 2022 16:21:39 +0000
-Message-ID: <189355.c1236373488@nixpkgs.nixlore.dev>
-In-Reply-To: <189355@nixpkgs.nixlore.dev>
-References: <189355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mepo: 0.4.2 -> 0.5
+Date: Sun, 04 Sep 2022 16:21:54 +0000
+Message-ID: <189344.rc962338824@nixpkgs.nixlore.dev>
+In-Reply-To: <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
+References: <189344@nixpkgs.nixlore.dev> <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189355#issuecomment-1236373488
-X-GitHub-Login: mveytsman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344#discussion_r962338824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW plemora is depending on their own [fork](https://git.pleroma.social/pleroma/elixir-libraries/prometheus.ex/) of `prometheus_ex`. The mainline repo compiles fine in Elixir 1.14.0. 
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -16,26 +16,53 @@
+> [...]
+> +
+> +# transmits user's location without asking first
+> +, geoclueSupport ? false , geoclue2
+> +
+> +# transmits user's location without asking first
+> +, reportLocationToMozilla ? false
+> +
+> +, gpsdSupport ? true , gpsd
 
-I tried pinging someone who I think is a maintainer of the fork here: https://github.com/deadtrickster/prometheus.ex/issues/48
+```suggestion
+, geoclueSupport ? false, geoclue2
+
+# transmits user's location without asking first
+, reportLocationToMozilla ? false
+
+, gpsdSupport ? true, gpsd
+```
+Shouldn't we assert something here? not sure what tbh
