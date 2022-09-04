@@ -1,21 +1,29 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Sun, 04 Sep 2022 22:23:45 +0000
-Message-ID: <189676.c1236425899@nixpkgs.nixlore.dev>
-In-Reply-To: <189676@nixpkgs.nixlore.dev>
-References: <189676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcmu-runner: init at unstable-2022-02-21
+Date: Sun, 04 Sep 2022 22:34:15 +0000
+Message-ID: <189734.rc962378208@nixpkgs.nixlore.dev>
+In-Reply-To: <189734.patch.4572118db03a@nixpkgs.nixlore.dev>
+References: <189734@nixpkgs.nixlore.dev> <189734.patch.4572118db03a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#issuecomment-1236425899
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189734#discussion_r962378208
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we add to `storePaths` only the stuff we need fro pkgs.tpm2-tss and pkgs.libfido2?
+> diff --git a/pkgs/os-specific/linux/tcmu-runner/default.nix b/pkgs/os-specific/linux/tcmu-runner/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +      --replace " /usr/" " \''${CMAKE_INSTALL_PREFIX}/"
+> +    for i in *.conf_install.cmake.in; do
+> +      substituteInPlace "$i" \
+> +        --replace " \"/etc" " \"\''${CMAKE_INSTALL_PREFIX}/etc"
+> +    done
+> +    for i in *.service; do
+> +      substituteInPlace "$i" \
+> +        --replace "=/usr/bin/" "=/$out/bin/"
 
-We could, but I'd prefer not to do that to make it less fragile and reduce work in the future in case tpm2-tss/libfido2 change their dependencies.
+Why not to change it to the same `CMAKE_INSTALL_*`-style vars here too?
 
-> Here's another minor patch that will make the additional store paths optional.
-
-Thanks, applied.
+Even better: what about patch it and send the patch to upstream developers?
