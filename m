@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
-Date: Sun, 04 Sep 2022 12:30:41 +0000
-Message-ID: <186112.rc962306008@nixpkgs.nixlore.dev>
-In-Reply-To: <186112.patch.f948d14139f4@nixpkgs.nixlore.dev>
-References: <186112@nixpkgs.nixlore.dev> <186112.patch.f948d14139f4@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 15:59:45 +0000
+Message-ID: <186112.rc962336073@nixpkgs.nixlore.dev>
+In-Reply-To: <186112.rc962306008@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev> <186112.rc962306008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#discussion_r962306008
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#discussion_r962336073
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,9 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +  mariadb, mariadb-connector-c,
 > +  boost, cmake, bison, flex, }:
 
-```suggestion
-{ stdenv, fetchFromGitHub, fetchurl, lib,
-, mariadb, mariadb-connector-c
-, boost, cmake, bison, flex
-}:
-```
+Thanks, updated. Is there a linter or formatting guide I should use for these sort of things?
