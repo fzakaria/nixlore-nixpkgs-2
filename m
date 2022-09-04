@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] uarmsolver: init at 0.2.4
-Date: Sun, 04 Sep 2022 11:26:04 +0000
-Message-ID: <188274.rc962296936@nixpkgs.nixlore.dev>
-In-Reply-To: <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
-References: <188274@nixpkgs.nixlore.dev> <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: 3.3.10 -> 4.0.4
+Date: Sun, 04 Sep 2022 11:29:51 +0000
+Message-ID: <188322.rc962297408@nixpkgs.nixlore.dev>
+In-Reply-To: <188322.patch.1b8e3d4dbced@nixpkgs.nixlore.dev>
+References: <188322@nixpkgs.nixlore.dev> <188322.patch.1b8e3d4dbced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274#discussion_r962296936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188322#discussion_r962297408
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/uarmsolver/default.nix b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +}:
+> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+> @@ -1,39 +1,127 @@
+> [...]
+> -    mkdir -p $out/share/man/man1/
+> +    runHook preInstall
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "uarmsolver";
+> +    mkdir -p $out/{bin,share/{man/man1,icons/hicolor/scalable/apps}}
+> +
+>      cp ./bin/yabai $out/bin/yabai
+> +    ln -s ${loadScriptingAddition} $out/bin/yabai-load-sa
+>      cp ./doc/yabai.1 $out/share/man/man1/yabai.1
 
-```suggestion
-  pname = "uarmsolver";
-```
+We should use installManPage instead.
