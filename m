@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnupg: void error messages when using nix remote builders
-Date: Sun, 04 Sep 2022 12:53:34 +0000
-Message-ID: <189711.merged.1662296014@nixpkgs.nixlore.dev>
-In-Reply-To: <189711@nixpkgs.nixlore.dev>
-References: <189711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Zoned Storage libraries + helper executables
+Date: Sun, 04 Sep 2022 12:53:40 +0000
+Message-ID: <189672.rc962309296@nixpkgs.nixlore.dev>
+In-Reply-To: <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
+References: <189672@nixpkgs.nixlore.dev> <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189711
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189672#discussion_r962309296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68065dc56147ecab5ec78a546fae13c04b654ad3.
+> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    "-Ddocs=man"
+> +    "-Ddocs-build=true"
+> +  ];
+> +
+> +  postPatch = ''
+> +    chmod +x doc/kernel-doc-check
+> +    patchShebangs .
+> +  '';
+
+Canonically we write postPatch after src. Also be more specific about the files that need patching.
