@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.galois: 0.0.32 -> 0.1.1
-Date: Sun, 04 Sep 2022 18:22:23 +0000
-Message-ID: <189497.rc962351369@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 18:23:22 +0000
+Message-ID: <189497.rc962351467@nixpkgs.nixlore.dev>
 In-Reply-To: <189497.rc962301894@nixpkgs.nixlore.dev>
 References: <189497@nixpkgs.nixlore.dev> <189497.rc962301894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962351369
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962351467
+X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  , buildPythonPackage
 > +, setuptools_scm
 
-Yes, aliases are the way to deprecate attributes. There is an `allowAliases` switch in `nixpkgs.config` that one can use to disallow aliases and notice these breakages earlier.
+Awesome, I will use that in the future
