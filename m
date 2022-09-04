@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aikrahguzar" <aikrahguzar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.11.1 -> 2.13.0
-Date: Sun, 04 Sep 2022 13:41:24 +0000
-Message-ID: <189660.merged.1662298884@nixpkgs.nixlore.dev>
-In-Reply-To: <189660@nixpkgs.nixlore.dev>
-References: <189660@nixpkgs.nixlore.dev>
+Subject: Re: Sage docs don't have a complete index
+Date: Sun, 04 Sep 2022 13:48:00 +0000
+Message-ID: <189607.c1236345999@nixpkgs.nixlore.dev>
+In-Reply-To: <189607@nixpkgs.nixlore.dev>
+References: <189607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189607#issuecomment-1236345999
+X-GitHub-Login: aikrahguzar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06e5bce80937affb1be5210ccb763e39e53628be.
+> Thanks for the report! Will take a look today.
+
+Thanks a lot!
