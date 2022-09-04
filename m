@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Dolibarr
-Date: Sun, 04 Sep 2022 16:42:03 +0000
-Message-ID: <185258.rc962341055@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 16:46:22 +0000
+Message-ID: <185258.rc962341514@nixpkgs.nixlore.dev>
 In-Reply-To: <185258.patch.2f7aa11e634d@nixpkgs.nixlore.dev>
 References: <185258@nixpkgs.nixlore.dev> <185258.patch.2f7aa11e634d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185258#discussion_r962341055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185258#discussion_r962341514
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/dolibarr/default.nix b/nixos/modules/services/web-apps/dolibarr/default.nix
 > @@ -0,0 +1,237 @@
 > [...]
-> +    services.nginx = {
-> +      enable = true;
-> +      virtualHosts."${app}.com" = {
-> +        listen = [{
-> +          addr = "0.0.0.0";
-> +          port = 80;
-> +        }];
-> +        root = "${webroot}";
+> +
+> +
+> +          <itemizedlist>
+> +            <listitem><para>login is <literal>dolibarrlogin</literal></para></listitem>
+> +            <listitem><para>password is <literal>123dolibarrlogin_pass</literal></para></listitem>
+> +          </itemizedlist>
+> +        </para></note>
+> +      '';
 
-```suggestion
-        root = webroot;
-```
+This should use mkDoc
