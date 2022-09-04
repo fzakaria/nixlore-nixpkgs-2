@@ -1,15 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.versioneer: 0.24 -> 0.25
-Date: Sun, 04 Sep 2022 12:51:58 +0000
-Message-ID: <189679.merged.1662295918@nixpkgs.nixlore.dev>
-In-Reply-To: <189679@nixpkgs.nixlore.dev>
-References: <189679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Zoned Storage libraries + helper executables
+Date: Sun, 04 Sep 2022 12:53:10 +0000
+Message-ID: <189672.rc962309237@nixpkgs.nixlore.dev>
+In-Reply-To: <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
+References: <189672@nixpkgs.nixlore.dev> <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189679
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189672#discussion_r962309237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e7e6e6ee88cff92990917d1d03d85e8703a2991.
+> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  ninja,
+> +  openssl,
+> +  perl,
+> +  pkg-config,
+> +  python3,
+> +  stdenv,
+> +  systemd,
+> +}:
+
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+, json_c
+, libuuid
+, meson
+, ninja
+, openssl
+, perl
+, pkg-config
+, python3
+, systemd
+}:
+
+```
