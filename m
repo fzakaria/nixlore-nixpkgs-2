@@ -1,27 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libspatialindex:_1.8.5_=E2=86=92_1.9.3?=
-Date: Sun, 04 Sep 2022 09:56:19 +0000
-Message-ID: <189409.rc962285011@nixpkgs.nixlore.dev>
-In-Reply-To: <189409.rc962135429@nixpkgs.nixlore.dev>
-References: <189409@nixpkgs.nixlore.dev> <189409.rc962135429@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install packages in user environment anymore on NixOS (22.05) `error: this derivation has bad 'meta.outputsToInstall' `
+Date: Sun, 04 Sep 2022 10:28:21 +0000
+Message-ID: <189555.c1236306725@nixpkgs.nixlore.dev>
+In-Reply-To: <189555@nixpkgs.nixlore.dev>
+References: <189555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189409#discussion_r962285011
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189555#issuecomment-1236306725
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspatialindex/default.nix b/pkgs/development/libraries/libspatialindex/default.nix
-> @@ -1,20 +1,26 @@
-> [...]
-> +    hash = "sha256-zsvS0IkCXyuNLCQpccKdAsFKoq0l+y66ifXlTHLNTkc=";
->    };
->  
-> -  enableParallelBuilding = true;
-> +  nativeBuildInputs = [ cmake ];
->  
-> -  meta = {
-> +  cmakeFlags = lib.optional doCheck "-DSIDX_BUILD_TESTS=ON";
+This might be relevant
+https://discourse.nixos.org/t/error-this-derivation-has-bad-meta-outputstoinstall/20019/2
 
-It's moderately new but also under-advertized. It is documented though: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+Also, just in case, have you tried:
+```shell
+nix-env --rollback
+```
