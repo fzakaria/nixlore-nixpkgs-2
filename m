@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.domeneshop: init at 0.4.2
-Date: Sun, 04 Sep 2022 20:52:01 +0000
-Message-ID: <185494.c1236413273@nixpkgs.nixlore.dev>
-In-Reply-To: <185494@nixpkgs.nixlore.dev>
-References: <185494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.38 -> 2.39
+Date: Sun, 04 Sep 2022 21:29:36 +0000
+Message-ID: <185297.c1236418747@nixpkgs.nixlore.dev>
+In-Reply-To: <185297@nixpkgs.nixlore.dev>
+References: <185297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185494#issuecomment-1236413273
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185297#issuecomment-1236418747
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+Aha, `checking the name lister (/nix/store/2z3fkfy273yqg2ylxyybvly0dks1nlby-bootstrap-stage0-clang-wrapper-11.1.0/bin/nm -B) interface... yes`, but that `nm` does not support `-B` option. That's a `binutils`'s configure bug. I'll stare at it a bit more to see where `-B` slips in.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-185494-to-release-22.05 origin/release-22.05
-cd .worktree/backport-185494-to-release-22.05
-git checkout -b backport-185494-to-release-22.05
-ancref=$(git merge-base 055fc94e8126ecbedf1baef9dd044ccfd6e13eb4 0acdbd8c6b617d8c6f65dece034f5633920d0331)
-git cherry-pick -x $ancref..0acdbd8c6b617d8c6f65dece034f5633920d0331
-```
+Do you know where `nm` comes from in `bootstrap-stage0` on darwin? At least on Linux `llvmPackages_11.llvm` does have `nm -B` flag support. In my environment `ld -v` from bootstrap tools says it's something called `ld64-530`.  ttps://opensource.apple.com/source/ld64/ld64-530/src/ld/ld.cpp.auto.html says it's from 2011.
+
+Could it be that it's an ancient `llvm` version?
