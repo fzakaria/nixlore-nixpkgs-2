@@ -1,38 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.bcrypt: 3.2.2 -> 4.0.0
-Date: Sun, 04 Sep 2022 12:20:06 +0000
-Message-ID: <188700.c1236326017@nixpkgs.nixlore.dev>
-In-Reply-To: <188700@nixpkgs.nixlore.dev>
-References: <188700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/listmonk: init module
+Date: Sun, 04 Sep 2022 12:23:30 +0000
+Message-ID: <188949.rc962305007@nixpkgs.nixlore.dev>
+In-Reply-To: <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev> <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188700#issuecomment-1236326017
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r962305007
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to master for testing, on macos 10.15 `passlib` fails with:
-```
-______________________ CryptContextTest.test_dummy_verify ______________________
+> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +      # Default parameters from https://github.com/knadh/listmonk/blob/master/config.toml.sample
+> +      services.listmonk.settings = {
+> +        "db".max_open = mkDefault 25;
+> +        "db".max_idle = mkDefault 25;
+> +        "db".max_lifetime = mkDefault "300s";
+> +      };
+> +
+> +      users.users."listmonk" = {
 
-self = <passlib.tests.test_context.CryptContextTest testMethod=test_dummy_verify>
+This doesn't make sense with `DynamicUser`. I understand what you're doing here... you shouldn't muck with user accounts this way. Aside from this likely causing issues down the road I wouldn't feel confident this is entirely secure without thinking it through.
 
-    def test_dummy_verify(self):
-        """
-        dummy_verify() method
-        """
-        # check dummy_verify() takes expected time
-        expected = 0.05
-        accuracy = 0.2
-        handler = DelayHash.using()
-        handler.delay = expected
-        ctx = CryptContext(schemes=[handler])
-        ctx.dummy_verify()  # prime the memoized helpers
-        elapsed, _ = time_call(ctx.dummy_verify)
->       self.assertAlmostEqual(elapsed, expected, delta=expected * accuracy)
-E       AssertionError: 0.06496206690000009 != 0.05 within 0.010000000000000002 delta (0.014962066900000084 difference)
-
-passlib/tests/test_context.py:1605: AssertionError
-```
-Looks like a timing-based test to me.
+Drop `DynamicUser` please.
