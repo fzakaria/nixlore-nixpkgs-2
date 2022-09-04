@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/no-x-libs: remove X libs from ffmpeg
-Date: Sun, 04 Sep 2022 08:44:19 +0000
-Message-ID: <189507.merged.1662281059@nixpkgs.nixlore.dev>
-In-Reply-To: <189507@nixpkgs.nixlore.dev>
-References: <189507@nixpkgs.nixlore.dev>
+Subject: Re: Nspawn containers: doc recommends option (wantedBy) that doesn't work
+Date: Sun, 04 Sep 2022 09:09:54 +0000
+Message-ID: <189499.c1236294388@nixpkgs.nixlore.dev>
+In-Reply-To: <189499@nixpkgs.nixlore.dev>
+References: <189499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189507
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189499#issuecomment-1236294388
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16591184b42917969cf1d03afba950dbc571d1cb.
+You are right, wantedBy is not a valid option for nspawn files. It was introduced with following commit by adding `sharedOptions`:
+https://github.com/NixOS/nixpkgs/commit/522c16bd8669dd2d71fd4c01b2b2fe02a0a7a02c
