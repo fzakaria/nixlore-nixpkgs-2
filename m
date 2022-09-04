@@ -1,19 +1,29 @@
-From: "aikrahguzar" <aikrahguzar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sage docs don't have a complete index
+Subject: Re: [PATCH 0/2] gvisor: 20210518.0 -> 20220905.0
 Date: Sun, 04 Sep 2022 13:05:48 +0000
-Message-ID: <189607.c1236337292@nixpkgs.nixlore.dev>
-In-Reply-To: <189607@nixpkgs.nixlore.dev>
-References: <189607@nixpkgs.nixlore.dev>
+Message-ID: <189698.rc962311257@nixpkgs.nixlore.dev>
+In-Reply-To: <189698.patch.f548decfff50@nixpkgs.nixlore.dev>
+References: <189698@nixpkgs.nixlore.dev> <189698.patch.f548decfff50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189607#issuecomment-1236337292
-X-GitHub-Login: aikrahguzar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189698#discussion_r962311257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not very involved in sage maintenance these days, I mostly contribute by reviewing @collares and @omasanori's PRs every now and then. They are probably better qualified to help you :)
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -1,127 +1,35 @@
+> [...]
 > 
-> Maybe we should drop me from the maintainers list, or at least change the order to reflect reality?
+>    src = fetchFromGitHub {
+>      owner = "google";
+> -    repo  = "gvisor";
+> -    rev   = "release-${version}";
+> -    sha256 = "15a6mlclnyfc9mx3bjksnnf4vla0xh0rv9kxdp34la4gw3c4hksn";
+> +    repo = "gvisor";
+> +    rev = "6ca97ef2ce1c668df98b8d25293ad58f699116a4";
 
-Sorry for the bother then! I was actually going by the information here https://trac.sagemath.org/wiki/Distribution#Nix which looked outdated but I didn't have any better idea.
+```suggestion
+    rev = "release-${version}";
+```
