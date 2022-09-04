@@ -1,29 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] holochain-launcher: init at 0.6.0
-Date: Sun, 04 Sep 2022 14:32:50 +0000
-Message-ID: <188265.rc962323964@nixpkgs.nixlore.dev>
-In-Reply-To: <188265@nixpkgs.nixlore.dev>
-References: <188265@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 14:33:00 +0000
+Message-ID: <188265.rc962323984@nixpkgs.nixlore.dev>
+In-Reply-To: <188265.patch.11f978d53355@nixpkgs.nixlore.dev>
+References: <188265@nixpkgs.nixlore.dev> <188265.patch.11f978d53355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#discussion_r962323964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#discussion_r962323984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/holochain-launcher-bin/default.nix b/pkgs/applications/misc/holochain-launcher-bin/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "A cross-platform executable that launches a local Holochain conductor, and installs and opens apps";
-> +    homepage = "https://github.com/holochain/launcher";
-> +    maintainers = [ maintainers.steveej ];
-> +    license = licenses.cal10;
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    platforms = platforms.linux;
-> +    mainProgram = "holochain-launcher";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7395,6 +7395,8 @@ with pkgs;
+>  
+>    hockeypuck-web = callPackage ../servers/hockeypuck/web.nix { };
+>  
+> +  holochain-launcher-bin = callPackage ../applications/misc/holochain-launcher-bin { };
 
 ```suggestion
+  holochain-launcher = callPackage ../applications/misc/holochain-launcher { };
 ```
-when not having -bin suffix in pname we don't need this.
