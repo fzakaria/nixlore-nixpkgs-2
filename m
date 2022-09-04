@@ -1,24 +1,35 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Sun, 04 Sep 2022 13:39:20 +0000
-Message-ID: <189318.rc962316071@nixpkgs.nixlore.dev>
-In-Reply-To: <189318.rc962312048@nixpkgs.nixlore.dev>
-References: <189318@nixpkgs.nixlore.dev> <189318.rc962312048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: 6.2.1 -> 6.2.2
+Date: Sun, 04 Sep 2022 13:44:24 +0000
+Message-ID: <189379.c1236345368@nixpkgs.nixlore.dev>
+In-Reply-To: <189379@nixpkgs.nixlore.dev>
+References: <189379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r962316071
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189379#issuecomment-1236345368
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
-> @@ -29,3 +29,25 @@ jobs:
->            signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
->        - name: Building NixOS manual
->          run: NIX_PATH=nixpkgs=$(pwd) nix-build --option restrict-eval true nixos/release.nix -A manual.x86_64-linux
-> +      - name: Compare DocBook and MD manuals
+Quoting Sandro (2022-09-04 15:32:38)
+> Can you take a look at the failing tests?
 
-it checks for consistency of the nixpkgs documentation with the proposed policy ("don't use docbook in nixpkgs"), that seems like a pretty reasonable thing to put in an action. the other check ("docbook manual and md manual render the same") extends that to make sure the two options to produce the manual don't produce wildly different results, which could no doubt be upsetting to people.
+Failing tests:
 
-is there a better place to put that? a nixos test could also check that, but if it's not a channel blocker it'll be routinely forgotten and thus not very useful.
+- test-http-bad-server.t:
+  - failing because of a formatting discrepancy between python versions
+  - Upstream issue: https://bz.mercurial-scm.org/show_bug.cgi?id=6643
+
+- test-hghave.t:
+  - failing because of Python 3.12 deprecation messages
+  - Upstream issue: https://bz.mercurial-scm.org/show_bug.cgi?id=6729
+
+- test-patchbomb-tls.t:
+  - failing because of Python 3.12 deprecation messages
+  - Upstream issue: https://bz.mercurial-scm.org/show_bug.cgi?id=6727
+
+Those concern only the tests (which are based on the console outputs).
+They are not problematic otherwise.
+
+We could temporarily disable those tests though.
