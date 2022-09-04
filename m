@@ -1,21 +1,27 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.galois: 0.0.32 -> 0.1.1
-Date: Sun, 04 Sep 2022 17:56:44 +0000
-Message-ID: <189497.rc962348687@nixpkgs.nixlore.dev>
-In-Reply-To: <189497.rc962301894@nixpkgs.nixlore.dev>
-References: <189497@nixpkgs.nixlore.dev> <189497.rc962301894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wireguard: add option to set firewall mark and mtu
+Date: Sun, 04 Sep 2022 18:07:56 +0000
+Message-ID: <189176.rc962349867@nixpkgs.nixlore.dev>
+In-Reply-To: <189176.rc962332283@nixpkgs.nixlore.dev>
+References: <189176@nixpkgs.nixlore.dev> <189176.rc962332283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962348687
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176#discussion_r962349867
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-> @@ -1,5 +1,6 @@
->  { lib
->  , buildPythonPackage
-> +, setuptools_scm
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -137,6 +137,32 @@ let
+> [...]
+>          '';
+>        };
+> +
+> +      fwMark = mkOption {
+> +        default = null;
+> +        type = with types; nullOr string;
+> +        example = "0x6e6978";
+> +        description = lib.mdDoc ''Mark all wireguard packets originating from
 
-Both `setuptools-scm` and `setuptools_scm` work. Is this something that will be deprecated in the future? I renamed it here
+yeah sounds good, should I redo the commits or just press "commit changes" in the github ui?
