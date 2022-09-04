@@ -1,21 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.bcrypt: 3.2.2 -> 4.0.0
-Date: Sun, 04 Sep 2022 13:49:54 +0000
-Message-ID: <188700.r1095671772@nixpkgs.nixlore.dev>
-In-Reply-To: <188700@nixpkgs.nixlore.dev>
-References: <188700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ferretdb: init at 0.5.2
+Date: Sun, 04 Sep 2022 13:53:06 +0000
+Message-ID: <188584.merged.1662299586@nixpkgs.nixlore.dev>
+In-Reply-To: <188584@nixpkgs.nixlore.dev>
+References: <188584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188700#pullrequestreview-1095671772
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`passthru.tests` build for me, macos 10.15 (cherry-picked to master)
-
-Worth trying I think.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 5518e6aba11f50f0953fa21c7ad6a283c4741b95.
