@@ -1,37 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ferretdb: init at 0.5.2
-Date: Sun, 04 Sep 2022 12:50:38 +0000
-Message-ID: <188584.rc962308919@nixpkgs.nixlore.dev>
-In-Reply-To: <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
-References: <188584@nixpkgs.nixlore.dev> <188584.patch.d6f0c7e0bc66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/listmonk: init module
+Date: Sun, 04 Sep 2022 12:51:23 +0000
+Message-ID: <188949.rc962308991@nixpkgs.nixlore.dev>
+In-Reply-To: <188949.rc962305007@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev> <188949.rc962305007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188584#discussion_r962308919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r962308991
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+> @@ -0,0 +1,212 @@
 > [...]
-> +}:
-> +buildGoModule rec {
-> +  pname = "FerretDB";
-> +  version = "0.5.2";
+> +      # Default parameters from https://github.com/knadh/listmonk/blob/master/config.toml.sample
+> +      services.listmonk.settings = {
+> +        "db".max_open = mkDefault 25;
+> +        "db".max_idle = mkDefault 25;
+> +        "db".max_lifetime = mkDefault "300s";
+> +      };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "FerretDB";
-> +    repo = pname;
+> +      users.users."listmonk" = {
 
-```suggestion
-}:
-
-buildGoModule rec {
-  pname = "ferretdb";
-  version = "0.5.2";
-
-  src = fetchFromGitHub {
-    owner = "FerretDB";
-    repo = "FerretDB";
-```
+Sure thing.
