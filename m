@@ -1,15 +1,28 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-unstable: 2.23.11 -> 2.23.12
-Date: Sun, 04 Sep 2022 11:16:16 +0000
-Message-ID: <188161.merged.1662290176@nixpkgs.nixlore.dev>
-In-Reply-To: <188161@nixpkgs.nixlore.dev>
-References: <188161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uarmsolver: init at 0.2.4
+Date: Sun, 04 Sep 2022 11:26:04 +0000
+Message-ID: <188274.rc962296936@nixpkgs.nixlore.dev>
+In-Reply-To: <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
+References: <188274@nixpkgs.nixlore.dev> <188274.patch.f91bf752854c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188161
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188274#discussion_r962296936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d70f2f366faaf3e65008c304af063375a5a8519.
+> diff --git a/pkgs/applications/science/machine-learning/uarmsolver/default.nix b/pkgs/applications/science/machine-learning/uarmsolver/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "uarmsolver";
+
+```suggestion
+  pname = "uarmsolver";
+```
