@@ -1,19 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: init at 1.56.2
-Date: Sun, 04 Sep 2022 00:11:16 +0000
-Message-ID: <189661.r1095571303@nixpkgs.nixlore.dev>
-In-Reply-To: <189661@nixpkgs.nixlore.dev>
-References: <189661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeone: fix version
+Date: Sun, 04 Sep 2022 00:23:42 +0000
+Message-ID: <189670.c1236221467@nixpkgs.nixlore.dev>
+In-Reply-To: <189670@nixpkgs.nixlore.dev>
+References: <189670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189661#pullrequestreview-1095571303
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189670#issuecomment-1236221467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on aarch64-darwin
-
-Reviewed-by: akshatagarwl <akshatagarwl@users.noreply.github.com>
+On the fly I only found `https://github.com/aws/karpenter/issues/1322`. Not sure if we want to add it, if it costs runtime performance.
