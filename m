@@ -1,25 +1,26 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-08-22 -> 2022-09-12
-Date: Sun, 04 Sep 2022 06:35:25 +0000
-Message-ID: <186506.c1236270833@nixpkgs.nixlore.dev>
-In-Reply-To: <186506@nixpkgs.nixlore.dev>
-References: <186506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Sun, 04 Sep 2022 12:30:41 +0000
+Message-ID: <186112.rc962306008@nixpkgs.nixlore.dev>
+In-Reply-To: <186112.patch.f948d14139f4@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev> <186112.patch.f948d14139f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186506#issuecomment-1236270833
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#discussion_r962306008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test passed.
+> diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
+> @@ -0,0 +1,78 @@
+> +{ stdenv, fetchFromGitHub, fetchurl, lib, platforms,
+> +  mariadb, mariadb-connector-c,
+> +  boost, cmake, bison, flex, }:
 
----
-
-Result of `nixpkgs-review pr 186506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
+```suggestion
+{ stdenv, fetchFromGitHub, fetchurl, lib,
+, mariadb, mariadb-connector-c
+, boost, cmake, bison, flex
+}:
+```
