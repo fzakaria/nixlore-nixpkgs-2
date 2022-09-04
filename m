@@ -1,15 +1,171 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virglrenderer: 0.9.1 -> 0.10.0
-Date: Sun, 04 Sep 2022 20:12:31 +0000
-Message-ID: <189768.merged.1662322351@nixpkgs.nixlore.dev>
-In-Reply-To: <189768@nixpkgs.nixlore.dev>
-References: <189768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: reenable stackprotector on aarch64-darwin
+Date: Sun, 04 Sep 2022 20:18:07 +0000
+Message-ID: <189767.c1236408379@nixpkgs.nixlore.dev>
+In-Reply-To: <189767@nixpkgs.nixlore.dev>
+References: <189767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189768
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189767#issuecomment-1236408379
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 055fc94e8126ecbedf1baef9dd044ccfd6e13eb4.
+Result of `nixpkgs-review pr 189767` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  60 packages marked as broken and skipped:
+
+- cdo
+- eccodes
+- gnudatalanguage
+- gplates
+- librsb
+- libtensorflow
+- migrate
+- octavePackages.sparsersb
+- openorienteering-mapper
+- ovito
+- postgis
+- pymol
+- python310Packages.baselines
+- python310Packages.dalle-mini
+- python310Packages.distrax
+- python310Packages.eccodes
+- python310Packages.edward
+- python310Packages.elegy
+- python310Packages.flax
+- python310Packages.gpt-2-simple
+- python310Packages.optuna
+- python310Packages.osmnx
+- python310Packages.pot
+- python310Packages.pymanopt
+- python310Packages.scikit-tda
+- python310Packages.tensorflow
+- python310Packages.tensorflow-build_2
+- python310Packages.tensorflow-probability
+- python310Packages.tensorflowWithoutCuda
+- python310Packages.tflearn
+- python310Packages.treex
+- python310Packages.trfl
+- python310Packages.umap-learn
+- python310Packages.vqgan-jax
+- python310Packages.wrf-python
+- python39Packages.baselines
+- python39Packages.dalle-mini
+- python39Packages.distrax
+- python39Packages.eccodes
+- python39Packages.edward
+- python39Packages.elegy
+- python39Packages.flax
+- python39Packages.gpt-2-simple
+- python39Packages.optuna
+- python39Packages.osmnx
+- python39Packages.pot
+- python39Packages.pymanopt
+- python39Packages.scikit-tda
+- python39Packages.tensorflow
+- python39Packages.tensorflow-build_2
+- python39Packages.tensorflow-probability
+- python39Packages.tensorflowWithoutCuda
+- python39Packages.tflearn
+- python39Packages.treex
+- python39Packages.trfl
+- python39Packages.umap-learn
+- python39Packages.vqgan-jax
+- python39Packages.wrf-python
+- sumo
+- xyce-parallel
+
+  33 packages failed to build:
+
+- EBTKS
+- gdal_2
+- grass
+- inormalize
+- libLAS
+- mapnik
+- mapproxy
+- merkaartor
+- n3
+- netcdfcxx4
+- parmetis
+- perl534Packages.Tirex
+- perl536Packages.Tirex
+- petsc
+- python310Packages.asf-search
+- python310Packages.cartopy
+- python310Packages.geopandas
+- python310Packages.plotnine
+- python310Packages.python-mapnik
+- python310Packages.rasterio
+- python310Packages.wktutils
+- python39Packages.asf-search
+- python39Packages.cartopy
+- python39Packages.fipy
+- python39Packages.geopandas
+- python39Packages.h5py-mpi
+- python39Packages.mpi4py
+- python39Packages.plotnine
+- python39Packages.pyprecice
+- python39Packages.python-mapnik
+- python39Packages.rasterio
+- python39Packages.sfepy
+- python39Packages.wktutils
+
+  54 packages built:
+
+- bicgl
+- bicpl
+- conglomerate
+- gdal (python310Packages.gdal)
+- gromacsDoubleMpi
+- gromacsMpi
+- hdf5-mpi
+- highfive-mpi
+- hp2p
+- hpl
+- libminc
+- mapcache
+- mapserver
+- minc_tools
+- minc_widgets
+- mni_autoreg
+- mpi
+- ncview
+- netcdf
+- netcdf-mpi
+- netcdffortran
+- octavePackages.ncarray
+- octavePackages.netcdf
+- oobicpl
+- p4est
+- p4est-dbg
+- p4est-sc
+- p4est-sc-dbg
+- postgresql11Packages.postgis
+- postgresql12Packages.postgis
+- postgresql13Packages.postgis
+- postgresql14Packages.postgis
+- precice
+- python310Packages.boltztrap2
+- python310Packages.fiona
+- python310Packages.fipy
+- python310Packages.h5netcdf
+- python310Packages.h5py-mpi
+- python310Packages.meshio
+- python310Packages.mpi4py
+- python310Packages.netcdf4
+- python310Packages.pyprecice
+- python310Packages.sfepy
+- python310Packages.worldengine
+- python39Packages.boltztrap2
+- python39Packages.fiona
+- python39Packages.gdal
+- python39Packages.h5netcdf
+- python39Packages.meshio
+- python39Packages.netcdf4
+- python39Packages.worldengine
+- scalapack
+- t-rex
+- trilinos-mpi
