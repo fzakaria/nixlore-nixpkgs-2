@@ -1,21 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xdp-tools: init at 1.2.5
-Date: Sun, 04 Sep 2022 18:30:44 +0000
-Message-ID: <185559.rc962352187@nixpkgs.nixlore.dev>
-In-Reply-To: <185559.rc942009167@nixpkgs.nixlore.dev>
-References: <185559@nixpkgs.nixlore.dev> <185559.rc942009167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] precice: 2.4.0 -> 2.5.0
+Date: Sun, 04 Sep 2022 20:18:14 +0000
+Message-ID: <186003.c1236408392@nixpkgs.nixlore.dev>
+In-Reply-To: <186003@nixpkgs.nixlore.dev>
+References: <186003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185559#discussion_r962352187
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186003#issuecomment-1236408392
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/xdp-tools/default.nix b/pkgs/tools/networking/xdp-tools/default.nix
-> @@ -0,0 +1,63 @@
-> +{ lib, stdenv, fetchFromGitHub, libbpf, elfutils, libelf, zlib, libpcap
-> +, clang, llvm, gnumake, gcc, pkgconfig, m4, emacs-nox, wireshark-cli
-> +}:
+Result of `nixpkgs-review pr 186003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  3 packages built:
+
+- precice
+- python310Packages.pyprecice
+- python39Packages.pyprecice
