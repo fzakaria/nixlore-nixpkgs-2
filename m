@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-s3: 0.1.43 -> 0.1.46
-Date: Sun, 04 Sep 2022 17:08:02 +0000
-Message-ID: <189531.merged.1662311282@nixpkgs.nixlore.dev>
-In-Reply-To: <189531@nixpkgs.nixlore.dev>
-References: <189531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-http: 0.6.19 -> 0.6.20
+Date: Sun, 04 Sep 2022 17:08:24 +0000
+Message-ID: <189532.merged.1662311304@nixpkgs.nixlore.dev>
+In-Reply-To: <189532@nixpkgs.nixlore.dev>
+References: <189532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189532
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a49d5b5628328d9167e546981f7f5f7026d474e4.
+Merged into master as ea38a20e6cc57a38ed33436c6baf40961ea990bf.
