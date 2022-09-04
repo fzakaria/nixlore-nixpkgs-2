@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
-Date: Sun, 04 Sep 2022 00:21:07 +0000
-Message-ID: <188038.merged.1662250867@nixpkgs.nixlore.dev>
-In-Reply-To: <188038@nixpkgs.nixlore.dev>
-References: <188038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wasmtime: backport to release-22.05
+Date: Sun, 04 Sep 2022 09:42:25 +0000
+Message-ID: <187902.c1236299734@nixpkgs.nixlore.dev>
+In-Reply-To: <187902@nixpkgs.nixlore.dev>
+References: <187902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188038
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187902#issuecomment-1236299734
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a567e6bda5a221f42ac1740a444b46904a0ec17a.
+> The manual requires you to use git cherry-pick -x in backports.
+
+Missed that, first time backporting. Thank you. Done :)
+
+> constitute a breaking change?
+
+We briefly discussed this on the chat; given rust is vendored in nixpkgs this should not constitute an issue. Being completely strict it would be a breaking change, but I think it does not apply strictly given rust dependencies are vendored.
+
+cc/ @symphorien
