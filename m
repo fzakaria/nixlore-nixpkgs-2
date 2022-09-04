@@ -1,107 +1,94 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Sun, 04 Sep 2022 02:44:45 +0000
-Message-ID: <189676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cryptsetup: Allow reading tokens from relative path
+Date: Sun, 04 Sep 2022 02:44:46 +0000
+Message-ID: <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
+In-Reply-To: <189676@nixpkgs.nixlore.dev>
+References: <189676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676/commits/f42cdfe227d9b16a3036c3b568b12f3f21bc47bf
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR makes it possible to use `systemd-cryptenroll` (and its integration in `systemd-cryptsetup`) to automatically unlock LUKS volumes using TPM2 or FIDO2.
-
-Based on #171242 (attempt #1) and #179823 (attempt #2).
-
-Relavent discussions about potential attack vectors: https://github.com/NixOS/nixpkgs/pull/179823#discussion_r912328289
-
-## How to test
-
-You can test this PR with the minimal amount of rebuilds by pulling in the updated packages and NixOS module on [my `cryptenroll-master` branch](https://github.com/zhaofengli/nixpkgs/commits/cryptenroll-master):
-```nix
-{ pkgs, config, ... }:
-let
-  nixpkgs-cryptenroll = builtins.fetchTarball {
-    name = "nixpkgs-cryptenroll";
-    url = "https://github.com/zhaofengli/nixpkgs/archive/4b00eacbb8bd00dc08b6ebef6d220b3d8e49ecb4.tar.gz";
-    sha256 = "0776mjndy9j7bsaa077js6bsrsanb102rccnm4kf5xzyrsmrh4d9";
-  };
-  pkgsPatched = import nixpkgs-cryptenroll {
-    system = pkgs.system;
-    overlays = [];
-  };
-
-  # HACK to use the same version of tpm2-tss and libfido2
-  overlaidModule = let
-    mod = import (nixpkgs-cryptenroll + "/nixos/modules/system/boot/systemd/initrd.nix");
-  in { lib, config, utils, pkgs, ... } @ args: mod (args // {
-    pkgs = pkgs // {
-      inherit (pkgsPatched) tpm2-tss libfido2;
-    };
-  });
-in {
-  disabledModules = [
-    "system/boot/systemd/initrd.nix"
-  ];
-
-  imports = [
-    overlaidModule
-  ];
-
-  boot.initrd.systemd = {
-    enable = true;
-    package = pkgsPatched.systemdStage1;
-    emergencyAccess = true;
-    initrdBin = with pkgs; [ gnugrep strace ]; # for debugging only
-  };
-
-  boot.initrd.luks.devices = {
-    yourvolume = {
-      # ... remaining configs ...
-
-      crypttabExtraOpts = [
-        #"fido2-device=auto"
-        "tpm2-device=auto"
-      ];
-    };
-  };
-
-  boot.initrd.availableKernelModules = [ "tpm-tis" "tpm-crb" ];
-}
-```
-Reboot into the new configuration. _After rebooting_, add a new LUKS key slot with the key sealed to the current PCR values:
-```
-sudo systemd-cryptenroll --tpm2-pcrs=0+2+4+8+9 --tpm2-device=auto /dev/disk/by-uuid/your-uuid-here
-```
-**Note: The PCR list here is an example only! You need to understand what's being measured and when. One bootloader-specific thing is initrd: https://github.com/systemd/systemd/issues/12716**
-
-Then, reboot again. This time the volume should be decrypted without prompting you for a password.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Janne Heß <janne@hess.ooo>
+Co-authored-by: Ilan Joselevich <personal@ilanjoselevich.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189676
-base-commit: 855f2990f18fda882137dcc9dd4b917db05a8a08
+ pkgs/os-specific/linux/cryptsetup/default.nix |  5 ++
+ .../cryptsetup/relative-token-path.patch      | 50 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 62f3f0c4db14..697791446aba 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-kYSm672c5+shEVLn90GmyC8tHMDiSoTsnFKTnu4PBUI=";
+   };
+ 
++  patches = [
++    # Allow reading tokens from a relative path, see #167994
++    ./relative-token-path.patch
++  ];
++
+   postPatch = ''
+     patchShebangs tests
+ 
+diff --git a/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+new file mode 100644
+index 000000000000..dffd0ba3bb52
+--- /dev/null
++++ b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+@@ -0,0 +1,50 @@
++From 4f95ab1f8110a8ab9d7b0e192731ce467f6e5c26 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Janne=20He=C3=9F?= <janne@hess.ooo>
++Date: Sun, 4 Sep 2022 11:15:02 -0600
++Subject: [PATCH] Allow loading token handlers from the default search path
++
++Since [1] landed in cryptsetup, token handlers (libcryptsetup-token-*.so)
++are loaded from a fixed path defined at compile-time. This is
++problematic with NixOS since it introduces a dependency cycle
++between cryptsetup and systemd.
++
++This downstream patch [2] allows loading token plugins from the
++default library search path. This approach is not accepted upstream [3]
++due to security concerns, but the potential attack vectors require
++root access and they are sufficiently addressed:
++
++* cryptsetup could be used as a setuid binary (not used in NixOS).
++  In this case, LD_LIBRARY_PATH is ignored because of secure-execution
++  mode.
++* cryptsetup running as root could lead to a malicious token handler
++  being loaded through LD_LIBRARY_PATH. However, fixing the path
++  doesn't prevent the same malicious .so being loaded through LD_PRELOAD.
++
++[1] https://gitlab.com/cryptsetup/cryptsetup/-/commit/5b9e98f94178d3cd179d9f6e2a0a68c7d9eb6507
++[2] https://github.com/NixOS/nixpkgs/issues/167994#issuecomment-1094249369
++[3] https://gitlab.com/cryptsetup/cryptsetup/-/issues/733
++---
++ lib/luks2/luks2_token.c | 4 +---
++ 1 file changed, 1 insertion(+), 3 deletions(-)
++
++diff --git a/lib/luks2/luks2_token.c b/lib/luks2/luks2_token.c
++index 26467253..6f8329f0 100644
++--- a/lib/luks2/luks2_token.c
+++++ b/lib/luks2/luks2_token.c
++@@ -151,12 +151,10 @@ crypt_token_load_external(struct crypt_device *cd, const char *name, struct cryp
++ 
++ 	token = &ret->u.v2;
++ 
++-	r = snprintf(buf, sizeof(buf), "%s/libcryptsetup-token-%s.so", crypt_token_external_path(), name);
+++	r = snprintf(buf, sizeof(buf), "libcryptsetup-token-%s.so", name);
++ 	if (r < 0 || (size_t)r >= sizeof(buf))
++ 		return -EINVAL;
++ 
++-	assert(*buf == '/');
++-
++ 	log_dbg(cd, "Trying to load %s.", buf);
++ 
++ 	h = dlopen(buf, RTLD_LAZY);
++-- 
++2.37.2
++
