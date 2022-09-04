@@ -1,21 +1,24 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
-Date: Sun, 04 Sep 2022 15:59:45 +0000
-Message-ID: <186112.rc962336073@nixpkgs.nixlore.dev>
-In-Reply-To: <186112.rc962306008@nixpkgs.nixlore.dev>
-References: <186112@nixpkgs.nixlore.dev> <186112.rc962306008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.xiaomi-ble: 0.8.0 -> 0.9.2
+Date: Sun, 04 Sep 2022 19:58:27 +0000
+Message-ID: <186481.c1236405323@nixpkgs.nixlore.dev>
+In-Reply-To: <186481@nixpkgs.nixlore.dev>
+References: <186481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#discussion_r962336073
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186481#issuecomment-1236405323
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
-> @@ -0,0 +1,78 @@
-> +{ stdenv, fetchFromGitHub, fetchurl, lib, platforms,
-> +  mariadb, mariadb-connector-c,
-> +  boost, cmake, bison, flex, }:
+Result of `nixpkgs-review pr 186481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, updated. Is there a linter or formatting guide I should use for these sort of things?
+  1 package failed to build:
+
+- home-assistant-component-tests.xiaomi_ble
+
+  2 packages built:
+
+- python310Packages.xiaomi-ble
+- python39Packages.xiaomi-ble
