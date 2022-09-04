@@ -1,126 +1,35 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/pcscd: allow use without polkit
-Date: Sun, 04 Sep 2022 12:00:33 +0000
-Message-ID: <189718.patch.c90b6a859bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] polkit: mark as linux-only
+Date: Sun, 04 Sep 2022 12:00:34 +0000
+Message-ID: <189718.patch.56aaee0ad976@nixpkgs.nixlore.dev>
 In-Reply-To: <189718@nixpkgs.nixlore.dev>
 References: <189718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718/commits/c90b6a859bbadc31b62505e0d966145c93476dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718/commits/56aaee0ad9767359689a1c25950fc62c7751a81e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The polkit support in pcsclite is entirely optional but package enables
-it unconditionally and this breaks connecting to the pcscd daemon on
-systems without polkit.
-
-The fix is making this configurable and automatically disabling
-`polkitSupport` when the polkit service is disabled.
+While polkit is supposedly cross-platform, the test suite requires
+a Linux-specific package (to test the D-Bus functionality). Since the
+build fails when disabling the test, this effectively limits the
+platform to just Linux.
 ---
- nixos/modules/services/hardware/pcscd.nix | 10 +++++++---
- pkgs/tools/security/pcsclite/default.nix  | 19 ++++++++++---------
- pkgs/top-level/all-packages.nix           |  5 +++++
- 3 files changed, 22 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/polkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-index 44d0d3b04a39..a09c64645c48 100644
---- a/nixos/modules/services/hardware/pcscd.nix
-+++ b/nixos/modules/services/hardware/pcscd.nix
-@@ -5,6 +5,10 @@ with lib;
- let
-   cfgFile = pkgs.writeText "reader.conf" config.services.pcscd.readerConfig;
- 
-+  package = if config.security.polkit.enable
-+              then pkgs.pcscliteWithPolkit
-+              else pkgs.pcsclite;
-+
-   pluginEnv = pkgs.buildEnv {
-     name = "pcscd-plugins";
-     paths = map (p: "${p}/pcsc/drivers") config.services.pcscd.plugins;
-@@ -49,8 +53,8 @@ in
- 
-     environment.etc."reader.conf".source = cfgFile;
- 
--    environment.systemPackages = [ pkgs.pcsclite ];
--    systemd.packages = [ (getBin pkgs.pcsclite) ];
-+    environment.systemPackages = [ package ];
-+    systemd.packages = [ (getBin package) ];
- 
-     systemd.sockets.pcscd.wantedBy = [ "sockets.target" ];
- 
-@@ -66,7 +70,7 @@ in
-       # around it, we force the path to the cfgFile.
-       #
-       # https://github.com/NixOS/nixpkgs/issues/121088
--      serviceConfig.ExecStart = [ "" "${getBin pkgs.pcsclite}/bin/pcscd -f -x -c ${cfgFile}" ];
-+      serviceConfig.ExecStart = [ "" "${getBin package}/bin/pcscd -f -x -c ${cfgFile}" ];
-     };
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index b035df88e66d..32571d9e9abc 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.freedesktop.org/wiki/Software/polkit";
+     description = "A toolkit for defining and handling the policy that allows unprivileged processes to speak to privileged processes";
+     license = licenses.lgpl2Plus;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     maintainers = teams.freedesktop.members ++ (with maintainers; [ ]);
    };
  }
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index e5f26bca5612..a4ade683b136 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -10,10 +10,12 @@
- , polkit
- , systemdMinimal
- , IOKit
-+, pname ? "pcsclite"
-+, polkitSupport ? false
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "pcsclite";
-+  inherit pname;
-   version = "1.9.5";
- 
-   outputs = [ "bin" "out" "dev" "doc" "man" ];
-@@ -34,14 +36,12 @@ stdenv.mkDerivation rec {
-     "--enable-confdir=/etc"
-     # The OS should care on preparing the drivers into this location
-     "--enable-usbdropdir=/var/lib/pcsc/drivers"
--  ]
--  ++ (if stdenv.isLinux then [
-+    (lib.enableFeature stdenv.isLinux "systemd")
-+    (lib.enableFeature polkitSupport "polkit")
-+  ] ++ lib.optionals stdenv.isLinux [
-     "--enable-ipcdir=/run/pcscd"
--    "--enable-polkit"
-     "--with-systemdsystemunitdir=${placeholder "bin"}/lib/systemd/system"
--  ] else [
--    "--disable-libsystemd"
--  ]);
-+  ];
- 
-   postConfigure = ''
-     sed -i -re '/^#define *PCSCLITE_HP_DROPDIR */ {
-@@ -59,8 +59,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config perl ];
- 
-   buildInputs = [ python3 ]
--    ++ lib.optionals stdenv.isLinux [ dbus polkit systemdMinimal ]
--    ++ lib.optionals stdenv.isDarwin [ IOKit ];
-+    ++ lib.optionals stdenv.isLinux [ systemdMinimal ]
-+    ++ lib.optionals stdenv.isDarwin [ IOKit ]
-+    ++ lib.optionals polkitSupport [ dbus polkit ];
- 
-   meta = with lib; {
-     description = "Middleware to access a smart card using SCard API (PC/SC)";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df9a85f20e3a..844a1c980208 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10154,6 +10154,11 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) IOKit;
-   };
- 
-+  pcscliteWithPolkit = pcsclite.override {
-+    pname = "pcsclite-with-polkit";
-+    polkitSupport = true;
-+  };
-+
-   pcsctools = callPackage ../tools/security/pcsctools { };
- 
-   pcsc-cyberjack = callPackage ../tools/security/pcsc-cyberjack { };
