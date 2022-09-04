@@ -1,19 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depotdownloader: 2.4.5 -> 2.4.7
-Date: Sun, 04 Sep 2022 17:02:47 +0000
-Message-ID: <188039.c1236380007@nixpkgs.nixlore.dev>
-In-Reply-To: <188039@nixpkgs.nixlore.dev>
-References: <188039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: 16.2.2 -> 16.3.1
+Date: Sun, 04 Sep 2022 17:12:49 +0000
+Message-ID: <187795.c1236381796@nixpkgs.nixlore.dev>
+In-Reply-To: <187795@nixpkgs.nixlore.dev>
+References: <187795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188039#issuecomment-1236380007
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187795#issuecomment-1236381796
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great work! Don't you have to reference the update script in the main file with `passthru.updateScript`?
+Result of `nixpkgs-review pr 187795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You're right, i completely forgot about that 😅
+  1 package built:
 
-I'll get to that soon :)
+- ddnet
