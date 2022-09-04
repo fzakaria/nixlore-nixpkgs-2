@@ -1,41 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/paperless: Restrict CAP_NET_BIND_SERVICE
-Date: Sun, 04 Sep 2022 11:59:43 +0000
-Message-ID: <189717.patch.f98011803ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <189717@nixpkgs.nixlore.dev>
-References: <189717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pcscd: allow use without polkit
+Date: Sun, 04 Sep 2022 12:00:32 +0000
+Message-ID: <189718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717/commits/f98011803ebbe7e68e2133a3405d4928f3c274c7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Handing CAP_NET_BIND_SERVICE to the `paperless-web.service` only makes
-sense when it actually wants to bind to a port < 1024. Don't hand it out
-if that is not the case.
----
- nixos/modules/services/misc/paperless.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 9e554b93fc82..b1cf72258d17 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -286,12 +286,13 @@ in
-         '';
-         Restart = "on-failure";
- 
--        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
--        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
-         # gunicorn needs setuid, liblapack needs mbind
-         SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "@setuid mbind" ];
-         # Needs to serve web page
-         PrivateNetwork = false;
-+      } // lib.optionalAttrs (cfg.port < 1024) {
-+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-       };
-       environment = env // {
-         PATH = mkForce cfg.package.path;
+The polkit support in pcsclite is entirely optional but package enables
+it unconditionally and this breaks connecting to the pcscd daemon on
+systems without polkit.
+
+The fix is making this configurable and automatically disabling
+`polkitSupport` when the polkit service is disabled.
+
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested programs can connect to the daemon (with and without `polkitSupport`)
+- [ ] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [x] 22.11 Release Notes - shouldn't be necessary
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189718
+base-commit: 8ad88f68a17a55e37b87f6be5b40f7e2ef9223d1
