@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: init module
-Date: Sun, 04 Sep 2022 11:20:33 +0000
-Message-ID: <189269.rc962296124@nixpkgs.nixlore.dev>
-In-Reply-To: <189269.patch.bbf5ba11b488@nixpkgs.nixlore.dev>
-References: <189269@nixpkgs.nixlore.dev> <189269.patch.bbf5ba11b488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: add option for character set
+Date: Sun, 04 Sep 2022 11:31:35 +0000
+Message-ID: <189075.rc962297650@nixpkgs.nixlore.dev>
+In-Reply-To: <189075.rc962204339@nixpkgs.nixlore.dev>
+References: <189075@nixpkgs.nixlore.dev> <189075.rc962204339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189269#discussion_r962296124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189075#discussion_r962297650
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+> @@ -40,6 +40,23 @@ with lib;
 > [...]
-> +      {
-> +        description = "Push notifications server";
-> +
-> +        wantedBy = [ "multi-user.target" ];
-> +        after = [ "network.target" ];
-> +
-> +        serviceConfig = {
-> +          ExecStart = "${cfg.package}/bin/ntfy serve -c ${configuration}";
+> +          lib.last (builtins.split "\\." (
+> +            builtins.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] config.i18n.defaultLocale
+> +          ))
+> +        '';
+> +        example = "UTF-8";
+> +        description = lib.mdDoc ''
+> +          The default character set. Only set this if
+> +          {option}`i18n.defaultLocale` does not contain a character set.
 
-Some hardening wouldn't hurt.
+Thanks!
