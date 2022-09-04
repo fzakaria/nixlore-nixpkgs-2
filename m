@@ -1,42 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Zoned Storage libraries + helper executables
-Date: Sun, 04 Sep 2022 12:53:10 +0000
-Message-ID: <189672.rc962309237@nixpkgs.nixlore.dev>
-In-Reply-To: <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
-References: <189672@nixpkgs.nixlore.dev> <189672.patch.fc653b0ad678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cimg: 3.1.4 -> 3.1.6
+Date: Sun, 04 Sep 2022 12:53:21 +0000
+Message-ID: <189694.c1236335039@nixpkgs.nixlore.dev>
+In-Reply-To: <189694@nixpkgs.nixlore.dev>
+References: <189694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189672#discussion_r962309237
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189694#issuecomment-1236335039
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  ninja,
-> +  openssl,
-> +  perl,
-> +  pkg-config,
-> +  python3,
-> +  stdenv,
-> +  systemd,
-> +}:
-
-```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
-, json_c
-, libuuid
-, meson
-, ninja
-, openssl
-, perl
-, pkg-config
-, python3
-, systemd
-}:
-
-```
+Please let's not get into the habit of merging things without saying what (if anything) we've tested.
