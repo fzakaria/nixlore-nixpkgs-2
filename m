@@ -1,15 +1,26 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vapoursynth: fix darwin build
-Date: Sun, 04 Sep 2022 04:28:03 +0000
-Message-ID: <189446.closed.1662265683@nixpkgs.nixlore.dev>
-In-Reply-To: <189446@nixpkgs.nixlore.dev>
-References: <189446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Sun, 04 Sep 2022 04:30:00 +0000
+Message-ID: <189539.rc962248236@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc962185325@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc962185325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189446
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r962248236
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+> @@ -0,0 +1,17 @@
+> +npmBuildHook() {
+> +    echo "Executing npmBuildHook"
+> +
+> +    runHook preBuild
+> +
+> +    echo "Running build script"
+> +
+> +    echo "$PWD"
+
+Left that during debugging, oops.
