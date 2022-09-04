@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: fix registry.issuer setting
-Date: Thu, 01 Sep 2022 22:21:42 +0000
-Message-ID: <180149.c1234847164@nixpkgs.nixlore.dev>
-In-Reply-To: <180149@nixpkgs.nixlore.dev>
-References: <180149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termius: 7.42.1 -> 7.45.3
+Date: Sun, 04 Sep 2022 21:05:28 +0000
+Message-ID: <180158.c1236415138@nixpkgs.nixlore.dev>
+In-Reply-To: <180158@nixpkgs.nixlore.dev>
+References: <180158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180149#issuecomment-1234847164
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180158#issuecomment-1236415138
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #189361 for `release-22.05`.
+Result of `nixpkgs-review pr 180158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- termius
