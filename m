@@ -1,23 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lua5_1, luajit and original luajit behave differently
-Date: Sun, 04 Sep 2022 16:37:32 +0000
-Message-ID: <189689.c1236376176@nixpkgs.nixlore.dev>
-In-Reply-To: <189689@nixpkgs.nixlore.dev>
-References: <189689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nose: fix cross-compiling
+Date: Sun, 04 Sep 2022 16:52:34 +0000
+Message-ID: <189601.rc962342179@nixpkgs.nixlore.dev>
+In-Reply-To: <189601.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
+References: <189601@nixpkgs.nixlore.dev> <189601.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189689#issuecomment-1236376176
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189601#discussion_r962342179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lua ecosystem needs some love see:
-- https://github.com/NixOS/nixpkgs/pull/177556
-- https://github.com/NixOS/nixpkgs/issues/169229
-- https://github.com/NixOS/nixpkgs/issues/56398
+> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+> @@ -26,7 +26,7 @@ buildPythonPackage rec {
+>    preBuild = lib.optionalString
+>        ((python.isPy3k or false) && (python.pname != "pypy3"))
+>    ''
+> -    2to3 -wn nose functional_tests unit_tests
+> +    ${python.pythonForBuild}/bin/2to3 -wn nose functional_tests unit_tests
 
-The incentive for patching the interpreter is to increase purity and avoid loading inadvertendly stuff from /usr/local/share/. We could always wrap but someone using ";;" (i.e. "add default") in its LUA_PATH could inadvertendly break stuff.
-What could be interesting is to add your test cases to https://github.com/NixOS/nixpkgs/pull/177556 . 
-
-you can use `lua.withPackages(p: [ p.cqueues ]);` to create a lua with the packages you need.
+Wasn't 2to3 removed or was this only in setuptools?
