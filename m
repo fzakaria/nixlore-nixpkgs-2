@@ -1,43 +1,51 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chocolateDoom: build man pages
-Date: Sun, 04 Sep 2022 10:30:44 +0000
-Message-ID: <189707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chocolateDoom: build man pages
+Date: Sun, 04 Sep 2022 10:30:45 +0000
+Message-ID: <189707.patch.f4e5b50fe2bb@nixpkgs.nixlore.dev>
+In-Reply-To: <189707@nixpkgs.nixlore.dev>
+References: <189707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189707/commits/f4e5b50fe2bb4d429d419c00eabae2fc965caf7d
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #189632
-
-cc @Jayman2000
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189707
-base-commit: e6a9583fb1193ca92a42dd0fbeeca01a5447ff72
+ pkgs/games/chocolate-doom/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/chocolate-doom/default.nix b/pkgs/games/chocolate-doom/default.nix
+index fabb12fa71fa..30fe2010b022 100644
+--- a/pkgs/games/chocolate-doom/default.nix
++++ b/pkgs/games/chocolate-doom/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, fetchpatch }:
++{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net
++, fetchFromGitHub, fetchpatch, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "chocolate-doom";
+@@ -21,11 +22,19 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  outputs = [ "out" "man" ];
++
+   postPatch = ''
+     sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
++    patchShebangs --build man/{simplecpp,docgen}
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    # for documentation
++    python3
++  ];
+   buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
+   enableParallelBuilding = true;
+ 
