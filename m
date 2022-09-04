@@ -1,67 +1,60 @@
 From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] miniaudio: init at unstable-2020-04-20
-Date: Sun, 04 Sep 2022 18:36:49 +0000
-Message-ID: <189759.patch.95b219472566@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tauon: 7.3.1 -> 7.4.0
+Date: Sun, 04 Sep 2022 18:36:50 +0000
+Message-ID: <189759.patch.eef80a830f50@nixpkgs.nixlore.dev>
 In-Reply-To: <189759@nixpkgs.nixlore.dev>
 References: <189759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759/commits/95b21947256640b4ac625e1650d0d7ff8be881fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759/commits/eef80a830f5043d1833b05c15df28e590e2833e8
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/miniaudio/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/miniaudio/default.nix
+ pkgs/applications/audio/tauon/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
-new file mode 100644
-index 000000000000..3b8be7b149c6
---- /dev/null
-+++ b/pkgs/development/libraries/miniaudio/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "miniaudio";
-+  version = "unstable-2020-04-20";
+diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+index 19cc4107fa42..c82cfaf4a064 100644
+--- a/pkgs/applications/audio/tauon/default.nix
++++ b/pkgs/applications/audio/tauon/default.nix
+@@ -9,9 +9,11 @@
+ , librsvg
+ , gobject-introspection
+ , gtk3
++, kissfft
+ , libnotify
+ , libsamplerate
+ , libvorbis
++, miniaudio
+ , mpg123
+ , libopenmpt
+ , opusfile
+@@ -23,15 +25,23 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tauon";
+-  version = "7.3.1";
++  version = "7.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+     repo = "TauonMusicBox";
+     rev = "v${version}";
+-    sha256 = "sha256-g3mRVPOXU3N+MApLaHAAIIsVuVv2GeB1Nj//8tuS0oI=";
++    sha256 = "sha256-bruv3v0j0Bj/y9yscF8ClRDswlsdwz2lpyzPfY148Kc=";
+   };
+ 
++  postUnpack = ''
++    rmdir source/src/phazor/kissfft
++    ln -s ${kissfft.src} source/src/phazor/kissfft
 +
-+  src = fetchFromGitHub {
-+    owner = "mackron";
-+    repo = "miniaudio";
-+    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
-+    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -r $src/* $out/
++    rmdir source/src/phazor/miniaudio
++    ln -s ${miniaudio.src} source/src/phazor/miniaudio
 +  '';
 +
-+  meta = with lib; {
-+    description = "Single header audio playback and capture library written in C.";
-+    homepage = "https://github.com/mackron/miniaudio";
-+    license = licenses.unlicense;
-+    maintainers = [ maintainers.jansol ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b104897a0f1b..34f0ba954b45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20727,6 +20727,8 @@ with pkgs;
- 
-   mimalloc = callPackage ../development/libraries/mimalloc { };
- 
-+  miniaudio = callPackage ../development/libraries/miniaudio { };
-+
-   miniz = callPackage ../development/libraries/miniz { };
- 
-   minizip = callPackage ../development/libraries/minizip { };
+   postPatch = ''
+     substituteInPlace tauon.py \
+       --replace 'install_mode = False' 'install_mode = True' \
