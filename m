@@ -1,62 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mailman: add serve.virtualRoot option
-Date: Sun, 04 Sep 2022 18:30:09 +0000
-Message-ID: <189756.patch.1cdd9a3fe67b@nixpkgs.nixlore.dev>
-In-Reply-To: <189756@nixpkgs.nixlore.dev>
-References: <189756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngtcp2: 0.8.0 -> 0.8.1
+Date: Sun, 04 Sep 2022 18:33:41 +0000
+Message-ID: <189757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189756/commits/1cdd9a3fe67b77a2cd23f4bc363cb019e966af71
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189757
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On spectrum-os.org, mailman-web is run at /lists.  With this change,
-it's possible for us to switch from a custom uWSGI configuration to
-the one now built in to the Mailman module.
----
- nixos/modules/services/mail/mailman.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+###### Description of changes
+Update ngtcp2 to version 0.8.1
 
-diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-index 7ae0a33332e9..198c2f3280f5 100644
---- a/nixos/modules/services/mail/mailman.nix
-+++ b/nixos/modules/services/mail/mailman.nix
-@@ -263,6 +263,15 @@ in {
- 
-       serve = {
-         enable = mkEnableOption (lib.mdDoc "Automatic nginx and uwsgi setup for mailman-web");
-+
-+        virtualRoot = mkOption {
-+          default = "/";
-+          example = lib.literalExpression "/lists";
-+          type = types.str;
-+          description = lib.mdDoc ''
-+            Path to mount the mailman-web django application on.
-+          '';
-+        };
-       };
- 
-       extraPythonPackages = mkOption {
-@@ -433,8 +442,8 @@ in {
-       enable = mkDefault true;
-       virtualHosts = lib.genAttrs cfg.webHosts (webHost: {
-         locations = {
--          "/".extraConfig = "uwsgi_pass unix:/run/mailman-web.socket;";
--          "/static/".alias = webSettings.STATIC_ROOT + "/";
-+          ${cfg.serve.virtualRoot}.extraConfig = "uwsgi_pass unix:/run/mailman-web.socket;";
-+          "${cfg.serve.virtualRoot}/static/".alias = webSettings.STATIC_ROOT + "/";
-         };
-       });
-     };
-@@ -561,7 +570,8 @@ in {
-           type = "normal";
-           plugins = ["python3"];
-           home = webEnv;
--          module = "mailman_web.wsgi";
-+          manage-script-name = true;
-+          mount = "${cfg.serve.virtualRoot}=mailman_web.wsgi:application";
-           http = "127.0.0.1:18507";
-         };
-         uwsgiConfigFile = pkgs.writeText "uwsgi-mailman.json" (builtins.toJSON uwsgiConfig);
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189757
+base-commit: ce5861a512032b8d345086972154ea0face936c3
