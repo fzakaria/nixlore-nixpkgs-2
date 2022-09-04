@@ -1,103 +1,32 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arch-install-scripts: 24 -> 26
-Date: Sun, 04 Sep 2022 03:26:16 +0000
-Message-ID: <189678.patch.66fdc40068ac@nixpkgs.nixlore.dev>
-In-Reply-To: <189678@nixpkgs.nixlore.dev>
-References: <189678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolibarr: init at 15.0.3, nixos/dolibarr: init
+Date: Sun, 04 Sep 2022 03:28:59 +0000
+Message-ID: <189635.rc962237447@nixpkgs.nixlore.dev>
+In-Reply-To: <189635.rc962233654@nixpkgs.nixlore.dev>
+References: <189635@nixpkgs.nixlore.dev> <189635.rc962233654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189678/commits/66fdc40068aca4776466e910283ae0aad256825b
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189635#discussion_r962237447
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/arch-install-scripts/default.nix     | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/servers/web-apps/dolibarr/default.nix b/pkgs/servers/web-apps/dolibarr/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests = { inherit (nixosTests) dolibarr; };
+> +
+> +  meta = with lib; {
+> +    description = "A enterprise resource planning (ERP) and customer relationship manager (CRM) server";
+> +    homepage = "https://dolibarr.org/";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/tools/misc/arch-install-scripts/default.nix b/pkgs/tools/misc/arch-install-scripts/default.nix
-index c89e575e8eb0..ae447896eb6c 100644
---- a/pkgs/tools/misc/arch-install-scripts/default.nix
-+++ b/pkgs/tools/misc/arch-install-scripts/default.nix
-@@ -5,30 +5,42 @@
- , bash
- , coreutils
- , gawk
-+, gnugrep
- , gnum4
-+, makeWrapper
-+, pacman
- , util-linux
-+, chrootPath ? [
-+    "/usr/local/sbin"
-+    "/usr/local/bin"
-+    "/usr/bin"
-+    "/usr/bin/site_perl"
-+    "/usr/bin/vendor_perl"
-+    "/usr/bin/core_perl"
-+  ]
- }:
- 
- resholve.mkDerivation rec {
-   pname = "arch-install-scripts";
--  version = "24";
-+  version = "26";
- 
-   src = fetchFromGitHub {
-     owner = "archlinux";
-     repo = "arch-install-scripts";
-     rev = "v${version}";
--    sha256 = "06rydiliis34lbz5fsayhbczs1xqi1a80jnhxafpjf6k3rfji6iq";
-+    hash = "sha256-TRo1ANKSt3njw4HdBMUymMJDpTkL/i5/hdSqxHZnuYw=";
-   };
- 
-   nativeBuildInputs = [ asciidoc gnum4 ];
- 
--  preBuild = ''
-+  postPatch = ''
-     substituteInPlace ./Makefile \
-       --replace "PREFIX = /usr/local" "PREFIX ?= /usr/local"
--
--    # https://github.com/archlinux/arch-install-scripts/pull/10
--    substituteInPlace ./common \
--      --replace "print '%s' \"\$1\"" "printf '%s' \"\$1\""
-+    substituteInPlace ./pacstrap.in \
-+      --replace "cp -a" "cp -LR --no-preserve=mode" \
-+      --replace "unshare pacman" "unshare ${pacman}/bin/pacman" \
-+      --replace 'gnupg "$newroot/etc/pacman.d/"' 'gnupg "$newroot/etc/pacman.d/" && chmod 700 "$newroot/etc/pacman.d/gnupg"'
-+    echo "export PATH=${lib.strings.makeSearchPath "" chrootPath}:\$PATH" >> ./common
-   '';
- 
-   installFlags = [ "PREFIX=$(out)" ];
-@@ -50,7 +62,7 @@ resholve.mkDerivation rec {
-       interpreter = "${bash}/bin/bash";
- 
-       # packages resholve should resolve executables from
--      inputs = [ coreutils gawk util-linux ];
-+      inputs = [ coreutils gawk gnugrep pacman util-linux ];
- 
-       # TODO: no good way to resolve mount/umount in Nix builds for now
-       # see https://github.com/abathur/resholve/issues/29
-@@ -58,11 +70,7 @@ resholve.mkDerivation rec {
-         external = [ "mount" "umount" ];
-       };
- 
--      # TODO: remove the execer lore override below after
--      # https://github.com/abathur/binlore/issues/1
--      execer = [
--        "cannot:${util-linux}/bin/unshare"
--      ];
-+      keep = [ "$setup" "$pid_unshare" "$mount_unshare" "${pacman}/bin/pacman" ];
-     };
-   };
- 
-@@ -73,7 +81,7 @@ resholve.mkDerivation rec {
-     '';
-     homepage = "https://github.com/archlinux/arch-install-scripts";
-     license = licenses.gpl2Only;
--    maintainers = with maintainers; [ yayayayaka ];
-+    maintainers = with maintainers; [ samlukeyes123 ];
-     platforms = platforms.linux;
-   };
- }
+Well, they say both is fine:
+> The Dolibarr software as a whole is distributed under the GNU General Public License as published by the Free Software Foundation;
+either version 3 of the License, or (at your option) any later version (GPL-3+). More information: https://www.gnu.org/licenses/gpl-3.0.txt.
+> A copy of this license is available in the COPYING file.
+
+I have changed to GPL3+.
