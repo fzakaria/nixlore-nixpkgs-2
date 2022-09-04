@@ -1,24 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Sun, 04 Sep 2022 17:53:39 +0000
-Message-ID: <189539.c1236387694@nixpkgs.nixlore.dev>
-In-Reply-To: <189539@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.galois: 0.0.32 -> 0.1.1
+Date: Sun, 04 Sep 2022 17:56:44 +0000
+Message-ID: <189497.rc962348687@nixpkgs.nixlore.dev>
+In-Reply-To: <189497.rc962301894@nixpkgs.nixlore.dev>
+References: <189497@nixpkgs.nixlore.dev> <189497.rc962301894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1236387694
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189497#discussion_r962348687
+X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doing the second part - buildNpmPackage - _right_ is pretty hard though. I feel like Javascript builds don't really match the stdenv model with its phases well.
+> diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
+> @@ -1,5 +1,6 @@
+>  { lib
+>  , buildPythonPackage
+> +, setuptools_scm
 
-Can you provide an example as to what you mean?
-
-I feel like the default phases I have here are pretty representative of what projects that use npm do:
-1. `configurePhase`: installs dependencies
-2. `buildPhase`: runs a build script
-3. `installPhase`: `npm pack` + wrapping binaries
-
-Of course, these can always be overridden by packages when needed, but I feel like these are good defaults.
+Both `setuptools-scm` and `setuptools_scm` work. Is this something that will be deprecated in the future? I renamed it here
