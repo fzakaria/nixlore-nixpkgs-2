@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NormCap
-Date: Sun, 04 Sep 2022 12:19:29 +0000
-Message-ID: <189702.closed.1662293969@nixpkgs.nixlore.dev>
-In-Reply-To: <189702@nixpkgs.nixlore.dev>
-References: <189702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arch-install-scripts: 24 -> 26
+Date: Sun, 04 Sep 2022 12:21:44 +0000
+Message-ID: <189678.merged.1662294104@nixpkgs.nixlore.dev>
+In-Reply-To: <189678@nixpkgs.nixlore.dev>
+References: <189678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189702
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as fef4e0e81fd73018b8e7be4ae8a38b269e5050f9.
