@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prusa-slicer: cli build (maybe SuperSlicer aswell)
-Date: Fri, 26 Aug 2022 01:40:24 +0000
-Message-ID: <152254.closed.1661478024@nixpkgs.nixlore.dev>
-In-Reply-To: <152254@nixpkgs.nixlore.dev>
-References: <152254@nixpkgs.nixlore.dev>
+Subject: Re: Package Homer
+Date: Sun, 04 Sep 2022 12:59:13 +0000
+Message-ID: <152343.c1236336037@nixpkgs.nixlore.dev>
+In-Reply-To: <152343@nixpkgs.nixlore.dev>
+References: <152343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152254
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152343#issuecomment-1236336037
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+i would welcome this as a package in nixpkgs. Therefore I will reopen it.
