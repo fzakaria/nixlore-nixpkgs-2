@@ -1,24 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: 4.0.0 -> 4.2.0
-Date: Sun, 04 Sep 2022 19:31:30 +0000
-Message-ID: <187924.rc962359100@nixpkgs.nixlore.dev>
-In-Reply-To: <187924.rc962348851@nixpkgs.nixlore.dev>
-References: <187924@nixpkgs.nixlore.dev> <187924.rc962348851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rpy2: 3.5.3 -> 3.5.4
+Date: Sun, 04 Sep 2022 19:33:42 +0000
+Message-ID: <187820.merged.1662320022@nixpkgs.nixlore.dev>
+In-Reply-To: <187820@nixpkgs.nixlore.dev>
+References: <187820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187924#discussion_r962359100
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187820
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-> @@ -24,10 +24,21 @@ stdenv.mkDerivation rec {
->    ] ++ lib.optional alsaSupport alsa-lib
->      ++ lib.optional pulseSupport libpulseaudio;
->  
-> +  patches = [
-> +    # fixes glfw compile error;
-> +    # remove with next raylib version or when glfw 3.4.0 is released.
-
-updated
+Merged into master as 64666b5bf1be63dafcaadbbc878898469141e27f.
