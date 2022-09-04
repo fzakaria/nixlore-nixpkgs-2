@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mepo: 0.4.2 -> 0.5
-Date: Sun, 04 Sep 2022 16:24:51 +0000
-Message-ID: <189344.rc962339139@nixpkgs.nixlore.dev>
-In-Reply-To: <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
-References: <189344@nixpkgs.nixlore.dev> <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Sun, 04 Sep 2022 16:27:10 +0000
+Message-ID: <189539.rc962339387@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc962088704@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc962088704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344#discussion_r962339139
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r962339387
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-> @@ -16,26 +16,53 @@
-> [...]
-> +    ++ lib.optional geoclueSupport geoclue2
-> +    ++ lib.optional gpsdSupport gpsd;
-> +
-> +  patches = lib.optionals (!reportLocationToMozilla) [
-> +    ./dont-report-user-location-to-mozilla-without-asking.patch
-> +  ] ++ lib.optionals (!geoclueSupport) [
-> +    ./dont-report-user-location-to-geoclue-without-asking.patch
-> +  ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4112,7 +4112,9 @@ with pkgs;
+>  
+>    jellyfin-mpv-shim = python3Packages.callPackage ../applications/video/jellyfin-mpv-shim { };
+>  
+> -  jellyfin-web = callPackage ../servers/jellyfin/web.nix { };
+> +  jellyfin-web = callPackage ../servers/jellyfin/web.nix {
+> +    buildNpmPackage = buildNpmPackage.override { nodejs = nodejs-14_x; };
 
-conditional patches are not great. Since this is just shell I would suggest to make this conditional based on an ENV or so and set that one for a wrapper.
+Ah right, I forgot other builders do it like that. Creating `buildNpmPackage14` etc sounds like a good idea 👍
+
+Maybe `buildNpm14Package` would be better naming? I'm not entirely sure.
