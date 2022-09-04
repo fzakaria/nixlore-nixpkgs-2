@@ -1,27 +1,21 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Sun, 04 Sep 2022 21:52:08 +0000
-Message-ID: <187032.rc962373902@nixpkgs.nixlore.dev>
-In-Reply-To: <187032.rc950769436@nixpkgs.nixlore.dev>
-References: <187032@nixpkgs.nixlore.dev> <187032.rc950769436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.catboost: 0.24.4 -> 1.0.5
+Date: Sun, 04 Sep 2022 21:54:52 +0000
+Message-ID: <187008.rc962374132@nixpkgs.nixlore.dev>
+In-Reply-To: <187008.rc950768269@nixpkgs.nixlore.dev>
+References: <187008@nixpkgs.nixlore.dev> <187008.rc950768269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r962373902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187008#discussion_r962374132
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
-> @@ -27,19 +28,31 @@ buildPythonPackage rec {
-> [...]
-> +    # This only affects projects that depend on 'markdown-it-py[linkify]'
-> +    (fetchpatch {
-> +      # https://github.com/executablebooks/markdown-it-py/pull/218
-> +      url = "https://github.com/executablebooks/markdown-it-py/commit/96931bbc2afa4aafb321e24e64af20ec14a7187f.patch";
-> +      name = "hukkin-allow-linkify-v2.patch";
-> +      sha256 = "SqOtM0PXd8ZtSurqCqNEbJd9XoEAKl8B4D7kSC3Fq/Q=";
-> +    })
->    ];
+> diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
+> @@ -1,38 +1,38 @@
+>  { buildPythonPackage, fetchFromGitHub, fetchpatch, lib, pythonOlder
+> -, clang_7, python2
+> +, clang_12, python, python2, sd
 
-It will also error?
+Most likely not, but it is only a build dep.
