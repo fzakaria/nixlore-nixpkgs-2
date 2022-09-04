@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change hashes to SRI format
-Date: Sat, 03 Sep 2022 04:07:22 +0000
-Message-ID: <176283.c1236043615@nixpkgs.nixlore.dev>
-In-Reply-To: <176283@nixpkgs.nixlore.dev>
-References: <176283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wfdb: init at 10.6.2
+Date: Sun, 04 Sep 2022 21:36:26 +0000
+Message-ID: <176334.c1236419628@nixpkgs.nixlore.dev>
+In-Reply-To: <176334@nixpkgs.nixlore.dev>
+References: <176334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176283#issuecomment-1236043615
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176334#issuecomment-1236419628
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://github.com/NixOS/rfcs/pull/131.
+Please rebase with master
