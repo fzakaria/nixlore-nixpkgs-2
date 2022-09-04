@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap_ng: remove unused code for python bindings
-Date: Sun, 04 Sep 2022 19:02:30 +0000
-Message-ID: <187840.merged.1662318150@nixpkgs.nixlore.dev>
-In-Reply-To: <187840@nixpkgs.nixlore.dev>
-References: <187840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib: 4.0.0 -> 4.2.0
+Date: Sun, 04 Sep 2022 19:31:30 +0000
+Message-ID: <187924.rc962359100@nixpkgs.nixlore.dev>
+In-Reply-To: <187924.rc962348851@nixpkgs.nixlore.dev>
+References: <187924@nixpkgs.nixlore.dev> <187924.rc962348851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187840
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187924#discussion_r962359100
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7419a3a676e4e2deae7142297b7bb4d3bf362efd.
+> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+> @@ -24,10 +24,21 @@ stdenv.mkDerivation rec {
+>    ] ++ lib.optional alsaSupport alsa-lib
+>      ++ lib.optional pulseSupport libpulseaudio;
+>  
+> +  patches = [
+> +    # fixes glfw compile error;
+> +    # remove with next raylib version or when glfw 3.4.0 is released.
+
+updated
