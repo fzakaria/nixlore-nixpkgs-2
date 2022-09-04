@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mold: 1.4.0 -> 1.4.2
-Date: Sun, 04 Sep 2022 14:45:44 +0000
-Message-ID: <189712.rc962326137@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 14:48:15 +0000
+Message-ID: <189712.rc962326497@nixpkgs.nixlore.dev>
 In-Reply-To: <189712.rc962306710@nixpkgs.nixlore.dev>
 References: <189712@nixpkgs.nixlore.dev> <189712.rc962306710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189712#discussion_r962326137
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189712#discussion_r962326497
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ nitsky ];
 > -    platforms = platforms.unix;
 
-Tested, doesn't seem to need it for me, provided the later `broken` marker is removed.
+> Isn't `platfomrs.unix` already the default?
+
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-platforms
