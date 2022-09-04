@@ -1,21 +1,29 @@
-From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-bin: 1.7.3 -> 1.8.0
-Date: Sun, 04 Sep 2022 14:54:57 +0000
-Message-ID: <189656.c1236358663@nixpkgs.nixlore.dev>
-In-Reply-To: <189656@nixpkgs.nixlore.dev>
-References: <189656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 1.4.0 -> 1.4.2
+Date: Sun, 04 Sep 2022 14:54:59 +0000
+Message-ID: <189712.rc962327542@nixpkgs.nixlore.dev>
+In-Reply-To: <189712.rc962306710@nixpkgs.nixlore.dev>
+References: <189712@nixpkgs.nixlore.dev> <189712.rc962306710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189656#issuecomment-1236358663
-X-GitHub-Login: rikhuijzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189712#discussion_r962327542
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this, @wentasah! Much appreciated. I'm currently running binaries from Julia by just downloading them and running those. I did it by adding a symlink for `/lib64/ld-linux-x86-64.so.2` on my system, see https://discourse.nixos.org/t/making-lib64-ld-linux-x86-64-so-2-available/19679/3 for details. I say this for people who run into this issue later and want to run Julia but do not have the right binary available. It's still good to get it in nixpkgs!
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -37,11 +37,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    meta = with lib; {
+> -    description = "A high performance drop-in replacement for existing unix linkers";
+> +    description = "A high performance drop-in replacement for existing Unix linkers";
+>      homepage = "https://github.com/rui314/mold";
+> -    license = lib.licenses.agpl3Plus;
+> -    maintainers = with maintainers; [ nitsky ];
+> -    platforms = platforms.unix;
 
-> I only get the following warning from time to time when using Pkg:
+> If no platform is specified, the package does not have prebuilt binaries
 
-~I'm running with that error for months already. Everything works fine. The risk is probably that sophisticated attackers could alter code sent from the package servers. We probably need to teach [`NetworkOptions.jl`](https://github.com/JuliaLang/NetworkOptions.jl) where the certificates are on NixOS or symlink the certificates to one of the paths that `NetworkOptions.jl` knows. I would say that this is outside the scope of this PR.~
-
-You're halfway a patch already I see. Would be nice to fix it, but I do think that it's outside the scope of this PR. I fear that it will take long to fix and thus cause Julia 1.8 to not become available as a nixpkg
+Ah yes I remember this now.
