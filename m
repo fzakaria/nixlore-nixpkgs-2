@@ -1,24 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless: Fix a few papercuts
-Date: Sun, 04 Sep 2022 14:10:35 +0000
-Message-ID: <189717.rc962320706@nixpkgs.nixlore.dev>
-In-Reply-To: <189717.patch.f98011803ebb@nixpkgs.nixlore.dev>
-References: <189717@nixpkgs.nixlore.dev> <189717.patch.f98011803ebb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvisor: 20210518.0 -> 20220905.0
+Date: Sun, 04 Sep 2022 14:13:35 +0000
+Message-ID: <189698.rc962321120@nixpkgs.nixlore.dev>
+In-Reply-To: <189698.patch.f548decfff50@nixpkgs.nixlore.dev>
+References: <189698@nixpkgs.nixlore.dev> <189698.patch.f548decfff50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189717#discussion_r962320706
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189698#discussion_r962321120
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -288,7 +289,7 @@ in
->          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
->          CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
->          # gunicorn needs setuid
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -1,127 +1,35 @@
+> [...]
+> -    inherit preBuild;
+> -
+> -    installPhase = ''
+> -      install -Dm755 bazel-out/*/bin/runsc/runsc_/runsc $out/bin/runsc
+> -
+> -      # Needed for the 'runsc do' subcomand
+> -      wrapProgram $out/bin/runsc \
+> -        --prefix PATH : ${lib.makeBinPath [ iproute2 iptables procps ]}
 
-nit:
-```suggestion
-        # gunicorn needs setuid, liblapack needs mbind
-```
+I think you still need this line
