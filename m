@@ -1,19 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] deno: 1.23.4 -> 1.25.1
-Date: Sat, 03 Sep 2022 15:24:40 +0000
-Message-ID: <182311.r1095524253@nixpkgs.nixlore.dev>
-In-Reply-To: <182311@nixpkgs.nixlore.dev>
-References: <182311@nixpkgs.nixlore.dev>
+Date: Sun, 04 Sep 2022 15:07:20 +0000
+Message-ID: <182311.rc962329264@nixpkgs.nixlore.dev>
+In-Reply-To: <182311.patch.817a35be0bfc@nixpkgs.nixlore.dev>
+References: <182311@nixpkgs.nixlore.dev> <182311.patch.817a35be0bfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182311#pullrequestreview-1095524253
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182311#discussion_r962329264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -68,7 +46,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    installPhase = ''
+> +      mkdir -p $out/lib/
+> +      mv libtcc.a $out/lib/
+> +    '';
+> +    # building the whole of tcc on darwin is broken in nixpkgs
+> +    # but just building libtcc.a works fine so mark this as unbroken
+> +    meta.broken = false;
+> +  });
 
-OK to me.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Lets move that back into the let in.
