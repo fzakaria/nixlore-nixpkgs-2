@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: 3.5.0 -> 3.6.0
-Date: Sun, 04 Sep 2022 19:03:22 +0000
-Message-ID: <189194.rc962355983@nixpkgs.nixlore.dev>
-In-Reply-To: <189194.patch.a3c3acf76b12@nixpkgs.nixlore.dev>
-References: <189194@nixpkgs.nixlore.dev> <189194.patch.a3c3acf76b12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mepo: 0.4.2 -> 0.5
+Date: Sun, 04 Sep 2022 19:04:52 +0000
+Message-ID: <189344.rc962356191@nixpkgs.nixlore.dev>
+In-Reply-To: <189344.rc962339076@nixpkgs.nixlore.dev>
+References: <189344@nixpkgs.nixlore.dev> <189344.rc962339076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189194#discussion_r962355983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344#discussion_r962356191
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
-> @@ -78,11 +78,6 @@ let
->        # This patch disables the test that tries to read /etc/os-release which
->        # is not accessible in sandboxed builds.
->        ./skip_test_linux_distro.patch
-> -      (fetchpatch{
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -16,26 +16,53 @@
+> [...]
+> +    substituteInPlace \
+> +      scripts/mepo_ui_menu_user_pin_updater.sh \
+> +      --replace gpspipe ${gpsd}/bin/gpspipe
+> +  '' + lib.optionalString geoclueSupport ''
+> +    substituteInPlace \
+> +      scripts/mepo_ui_menu_user_pin_updater.sh \
+> +      --replace /usr/libexec/geoclue-2.0/demos/ \
+> +                ${geoclue2}/libexec/geoclue-2.0/demos/
 
-Please remove the unused fetchpatch from inputs.
+I think this is a case where the cost of sticking to 80 columns is low enough to be worthwhile.
