@@ -1,27 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pauan" <Pauan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 17.40 -> 21.30
-Date: Sun, 04 Sep 2022 20:45:23 +0000
-Message-ID: <151019.rc962367251@nixpkgs.nixlore.dev>
-In-Reply-To: <151019.patch.9e47e6097156@nixpkgs.nixlore.dev>
-References: <151019@nixpkgs.nixlore.dev> <151019.patch.9e47e6097156@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5+XMonad option missing in login manager
+Date: Sun, 04 Sep 2022 20:47:28 +0000
+Message-ID: <150741.c1236412711@nixpkgs.nixlore.dev>
+In-Reply-To: <150741@nixpkgs.nixlore.dev>
+References: <150741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#discussion_r962367251
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150741#issuecomment-1236412711
+X-GitHub-Login: Pauan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
-> @@ -1,167 +1,206 @@
-> [...]
-> +  build = "${version}-1290604";
->  
->    src = fetchurl {
-> -    url =
-> -    "https://www2.ati.com/drivers/linux/ubuntu/amdgpu-pro-${build}.tar.xz";
-> -    sha256 = "1c073lp9cq1rc2mddky2r0j2dv9dd167qj02visz37vwaxbm2r5h";
-> -    curlOpts = "--referer http://support.amd.com/en-us/kb-articles/Pages/AMD-Radeon-GPU-PRO-Linux-Beta-Driver%e2%80%93Release-Notes.aspx";
-> +    url = "https://drivers.amd.com/drivers/linux/amdgpu-pro-${build}-ubuntu-20.04.tar.xz";
+A new version of KDE broke things again:
 
-How did you find that link?
+https://maxnatt.gitlab.io/posts/kde-plasma-with-i3wm/#kde-525-and-newer
+
+Now if a user wants to use KDE + XMonad they have to run this command:
+
+```sh
+systemctl --user mask plasma-kwin_x11.service
+```
+
+And then create a new `plasma-xmonad.service` systemd service:
+
+```ini
+[Install]
+WantedBy=plasma-workspace.target
+
+[Unit]
+Description=XMonad Window Manager
+Before=plasma-workspace.target
+
+[Service]
+ExecStart=/nix/store/jy53q8lpwy5bfpxhvz2b8zmywnbyj62m-system-path/bin/xmonad
+Slice=session.slice
+Restart=on-failure
+```
+
+And lastly enable this service:
+
+```
+systemctl --user daemon-reload
+systemctl --user enable plasma-xmonad.service
+```
+
+And the user has to manually update the `/nix/store/` path every time they update NixOS. This is really annoying and a super horrible user experience. It's incredibly hard for users to even figure out the above steps, this is not something users should have to deal with.
+
+Can we please have NixOS automatically do the above steps when installing XMonad, just like how it used to in the past, so that way XMonad *just works* without requiring any extra steps from the user?
