@@ -1,35 +1,27 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_14: init at 1.14.0
-Date: Sun, 04 Sep 2022 16:23:32 +0000
-Message-ID: <189355.c1236373780@nixpkgs.nixlore.dev>
-In-Reply-To: <189355@nixpkgs.nixlore.dev>
-References: <189355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mepo: 0.4.2 -> 0.5
+Date: Sun, 04 Sep 2022 16:23:57 +0000
+Message-ID: <189344.rc962339016@nixpkgs.nixlore.dev>
+In-Reply-To: <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
+References: <189344@nixpkgs.nixlore.dev> <189344.patch.926f3e6429a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189355#issuecomment-1236373780
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189344#discussion_r962339016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just patch it to use mainline until upstream fixes it?
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -16,26 +16,53 @@
+> [...]
+> +
+> +  patches = lib.optionals (!reportLocationToMozilla) [
+> +    ./dont-report-user-location-to-mozilla-without-asking.patch
+> +  ] ++ lib.optionals (!geoclueSupport) [
+> +    ./dont-report-user-location-to-geoclue-without-asking.patch
+> +  ];
+> +
+> +  postPatch = lib.optionalString gpsdSupport ''
 
-On Sun, 4 Sep, 2022, 21:51 Max Veytsman, ***@***.***> wrote:
-
-> FWIW plemora is depending on their own fork
-> <https://git.pleroma.social/pleroma/elixir-libraries/prometheus.ex/> of
-> prometheus_ex. The mainline repo compiles fine in Elixir 1.14.0.
->
-> I tried pinging someone what I think is a maintainer of the fork here:
-> deadtrickster/prometheus.ex#48
-> <https://github.com/deadtrickster/prometheus.ex/issues/48>
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/189355#issuecomment-1236373488>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AFZBOULX7AIDI4QAYPCHPLLV4TEB5ANCNFSM6AAAAAAQCYENSE>
-> .
-> You are receiving this because you are subscribed to this thread.Message
-> ID: ***@***.***>
->
+postPatch should be underneath src.
