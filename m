@@ -1,15 +1,17 @@
-From: "chasevasic" <chasevasic@users.noreply.github.com>
+From: "mveytsman" <mveytsman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install packages in user environment anymore on NixOS (22.05) `error: this derivation has bad 'meta.outputsToInstall' `
-Date: Sun, 04 Sep 2022 16:17:57 +0000
-Message-ID: <189555.c1236372886@nixpkgs.nixlore.dev>
-In-Reply-To: <189555@nixpkgs.nixlore.dev>
-References: <189555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_14: init at 1.14.0
+Date: Sun, 04 Sep 2022 16:21:39 +0000
+Message-ID: <189355.c1236373488@nixpkgs.nixlore.dev>
+In-Reply-To: <189355@nixpkgs.nixlore.dev>
+References: <189355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189555#issuecomment-1236372886
-X-GitHub-Login: chasevasic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189355#issuecomment-1236373488
+X-GitHub-Login: mveytsman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tor browser has been updated, the mirrors have removed tor browser 11.5.1 but 22.05 has not updated. nixpkgs-unstable has 11.5.2 which works. tor-browser-bundle-bin 11.5.2 needs to be merged into nixos-22.05
+FWIW plemora is depending on their own [fork](https://git.pleroma.social/pleroma/elixir-libraries/prometheus.ex/) of `prometheus_ex`. The mainline repo compiles fine in Elixir 1.14.0. 
+
+I tried pinging someone who I think is a maintainer of the fork here: https://github.com/deadtrickster/prometheus.ex/issues/48
