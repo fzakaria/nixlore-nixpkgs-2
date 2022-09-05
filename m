@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmoh932" <jmoh932@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] run: 0.7.2 -> 0.9.0
-Date: Mon, 05 Sep 2022 02:47:20 +0000
-Message-ID: <189791.patch.4db6226b22da@nixpkgs.nixlore.dev>
-In-Reply-To: <189791@nixpkgs.nixlore.dev>
-References: <189791@nixpkgs.nixlore.dev>
+Subject: Re: lua5_1, luajit and original luajit behave differently
+Date: Mon, 05 Sep 2022 02:50:29 +0000
+Message-ID: <189689.c1236494261@nixpkgs.nixlore.dev>
+In-Reply-To: <189689@nixpkgs.nixlore.dev>
+References: <189689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189791/commits/4db6226b22da3b845a75b6a719e075facba29868
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189689#issuecomment-1236494261
+X-GitHub-Login: jmoh932
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/run/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Sorry, don't have much free time to read all the resources.
 
-diff --git a/pkgs/development/tools/run/default.nix b/pkgs/development/tools/run/default.nix
-index 45fb2b8f9578..05ab111e2e8b 100644
---- a/pkgs/development/tools/run/default.nix
-+++ b/pkgs/development/tools/run/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "run";
--  version = "0.7.2";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "TekWizely";
-     repo = "run";
-     rev = "v${version}";
--    sha256 = "17n11lqhywq4z62w2rakdq80v7mxf83rgln19vj4v4nxpwd2hjjw";
-+    sha256 = "sha256-wze/P8m49aveK4grNkRrmxSy0ahQ81WAm40AuM4NVKs=";
-   };
- 
--  vendorSha256 = "1g5rmiiwqpm8gky9yr5f2a7zsjjmm9i12r7yxj9cz7y3rmw9sw8c";
-+  vendorSha256 = "sha256-4n8RRnDNu1Khv3V5eUB/eaFFJGVD/GdqMOywksc2LPw=";
- 
-   doCheck = false;
- 
+Let's see how the issue infects daily development work.
+
+* issue 1, after I've done a few relating lua script development. There is some code such as `require "mypkg"`, and the expecting loading file is `mypkg/init.lua`. Testing with nix-shell + lua5_1 will pass, but still could not be interpreted by downloaded original lua 5.1 without any additional configuration.
+* issue 3, obviously, if I just get luajit with nix-shell, and do nothing about configuration. The command `luajit ./main.lua` will surely failed. But weird, the `./main.lua` was just tested by me with the luajit of the OS hosted one. With both same luajit version number, and both same zero configuration.
+
+And of course, with correcting `LUA_PATH` env, this issue could be nonsense. But I don't think some logically unnecessary configurations is good idea for libraries to be portable and maintaining.
