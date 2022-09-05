@@ -1,83 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kanidm: 1.1.0-alpha.8 -> 1.1.0-alpha.9
-Date: Mon, 05 Sep 2022 12:13:49 +0000
-Message-ID: <189847.patch.3f1b7209c6c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/kanidm: Update recover_account commandline
+Date: Mon, 05 Sep 2022 12:13:50 +0000
+Message-ID: <189847.patch.2f4f42251ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <189847@nixpkgs.nixlore.dev>
 References: <189847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189847/commits/3f1b7209c6c6f7ecc04322b146af69db5f789f2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189847/commits/2f4f42251ce8259a20f582570eb9f86cdba2fbaa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kanidm/kanidm/releases/tag/v1.1.0-alpha.9
-
-Uses a concrete rev, because it relies on additional commits from the
-release branch that provide build fixes.
+The username is now passed directly as an argument.
 ---
- pkgs/servers/kanidm/default.nix | 31 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ nixos/tests/kanidm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
-index f160886fb640..0984a622330c 100644
---- a/pkgs/servers/kanidm/default.nix
-+++ b/pkgs/servers/kanidm/default.nix
-@@ -17,16 +17,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "kanidm";
--  version = "1.1.0-alpha.8";
-+  version = "1.1.0-alpha.9";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-zMtbE6Y9wXFPBqhmiTMJ3m6bLVZl+c6lRY39DWDlJNo=";
-+    rev = "985462590b1c49b26a0b0ee01e24b1eb01942165";
-+    hash = "sha256-JtoDuA3NCKmX+wDqav30VwrLeDALYat1iKFWpbYOO1s=";
-   };
- 
--  cargoSha256 = "sha256:1l7xqp457zfd9gfjp6f4lzgadfp6112jbip4irazw4084qwj0z6x";
-+  cargoSha256 = "sha256-pkBkXIG2PF5YMeighQwHwhURWbJabfveyszRIdrQjcA=";
- 
-   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
- 
-@@ -56,25 +56,22 @@ rustPlatform.buildRustPackage rec {
-     pam
-   ];
- 
--  # Failing tests, probably due to network issues
--  checkFlags = [
--    "--skip default_entries"
--    "--skip oauth2_openid_basic_flow"
--    "--skip test_server"
--    "--skip test_cache"
--  ];
-+  # The UI needs to be in place before the tests are run.
-+  postBuild = ''
-+    # We don't compile the wasm-part form source, as there isn't a rustc for
-+    # wasm32-unknown-unknown in nixpkgs yet.
-+    mkdir $out
-+    cp -r kanidmd_web_ui/pkg $out/ui
-+  '';
- 
-   preFixup = ''
--    installShellCompletion --bash $releaseDir/build/completions/*.bash
--    installShellCompletion --zsh  $releaseDir/build/completions/_*
-+    installShellCompletion \
-+      --bash $releaseDir/build/completions/*.bash \
-+      --zsh $releaseDir/build/completions/_*
- 
-     # PAM and NSS need fix library names
-     mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
-     mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
--
--    # We don't compile the wasm-part form source, as there isn't a rustc for
--    # wasm32-unknown-unknown in nixpkgs yet.
--    cp -r kanidmd_web_ui/pkg $out/ui
-   '';
- 
-   passthru.tests = { inherit (nixosTests) kanidm; };
+diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
+index d34f680f5224..852dc53e75d3 100644
+--- a/nixos/tests/kanidm.nix
++++ b/nixos/tests/kanidm.nix
+@@ -69,7 +69,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         server.wait_until_succeeds("curl -sf https://${serverDomain} | grep Kanidm")
+         server.wait_until_succeeds("ldapsearch -H ldap://[::1]:636 -b '${ldapBaseDN}' -x '(name=test)'")
+         client.wait_until_succeeds("kanidm login -D anonymous && kanidm self whoami | grep anonymous@${serverDomain}")
+-        (rv, result) = server.execute("kanidmd recover_account -d quiet -c ${serverConfigFile} -n admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
++        rv, result = server.execute("kanidmd recover_account -c ${serverConfigFile} idm_admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
+         assert rv == 0
+       '';
+   })
