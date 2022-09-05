@@ -1,27 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: init at unstable-2022-09-24
-Date: Sun, 04 Sep 2022 18:10:28 +0000
-Message-ID: <169961.rc962350139@nixpkgs.nixlore.dev>
-In-Reply-To: <169961.rc962324776@nixpkgs.nixlore.dev>
-References: <169961@nixpkgs.nixlore.dev> <169961.rc962324776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eltclsh: init at 1.18
+Date: Mon, 05 Sep 2022 08:03:00 +0000
+Message-ID: <169941.rc962604496@nixpkgs.nixlore.dev>
+In-Reply-To: <169941.patch.b1bba321458a@nixpkgs.nixlore.dev>
+References: <169941@nixpkgs.nixlore.dev> <169941.patch.b1bba321458a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169961#discussion_r962350139
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169941#discussion_r962604496
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/muon/default.nix b/pkgs/development/tools/build-managers/muon/default.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    stage-3/muon -C stage-3 install
+> diff --git a/pkgs/development/tools/eltclsh/default.nix b/pkgs/development/tools/eltclsh/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv
 
-installation is just a copy, no compilation needed.
+```suggestion
+{ lib
+, stdenv
+```
