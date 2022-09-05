@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.forgit: 2021-12-05 -> 2022-08-16
-Date: Mon, 05 Sep 2022 20:33:34 +0000
-Message-ID: <189451.merged.1662410014@nixpkgs.nixlore.dev>
-In-Reply-To: <189451@nixpkgs.nixlore.dev>
-References: <189451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.32.68 -> 14.32.73
+Date: Mon, 05 Sep 2022 20:38:48 +0000
+Message-ID: <189339.r1096760852@nixpkgs.nixlore.dev>
+In-Reply-To: <189339@nixpkgs.nixlore.dev>
+References: <189339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189451
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189339#pullrequestreview-1096760852
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f17c56b165b92f11dd1911d89d2e4bf99713cad3.
+Approved.
+
+Sage tests pass, and I tested basic jmol functionality.
+
+Reviewed-by: collares <collares@users.noreply.github.com>
