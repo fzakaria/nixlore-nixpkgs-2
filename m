@@ -1,17 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: fix initrd in menu entries for probed systems
-Date: Mon, 05 Sep 2022 13:19:28 +0000
-Message-ID: <189657.r1096447063@nixpkgs.nixlore.dev>
-In-Reply-To: <189657@nixpkgs.nixlore.dev>
-References: <189657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
+Date: Mon, 05 Sep 2022 13:19:36 +0000
+Message-ID: <189807.rc962901528@nixpkgs.nixlore.dev>
+In-Reply-To: <189807.patch.cde1b1b3d078@nixpkgs.nixlore.dev>
+References: <189807@nixpkgs.nixlore.dev> <189807.patch.cde1b1b3d078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189657#pullrequestreview-1096447063
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r962901528
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/uptime-kuma/.npmrc b/pkgs/servers/monitoring/uptime-kuma/.npmrc
+> @@ -0,0 +1 @@
+> +legacy-peer-deps=true
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Is that required for the update script? Can't we supply that via a argument?
