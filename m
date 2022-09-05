@@ -1,15 +1,29 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter:2.10.1->3.0.0
-Date: Thu, 01 Sep 2022 19:24:01 +0000
-Message-ID: <172673.closed.1662060241@nixpkgs.nixlore.dev>
-In-Reply-To: <172673@nixpkgs.nixlore.dev>
-References: <172673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goatcounter: init at 2.3.3
+Date: Mon, 05 Sep 2022 07:23:03 +0000
+Message-ID: <172930.rc962569141@nixpkgs.nixlore.dev>
+In-Reply-To: <172930.patch.2d8951d64f89@nixpkgs.nixlore.dev>
+References: <172930@nixpkgs.nixlore.dev> <172930.patch.2d8951d64f89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172673
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172930#discussion_r962569141
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/misc/goatcounter/default.nix b/pkgs/tools/misc/goatcounter/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "goatcounter";
+> +  version = "2.3.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "arp242";
+> +    repo = pname;
+> +    rev = "${version}";
+
+```suggestion
+    rev = version;
+```
