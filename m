@@ -1,15 +1,25 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "jcs090218" <jcs090218@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Mon, 05 Sep 2022 01:44:53 +0000
-Message-ID: <177578.c1236470822@nixpkgs.nixlore.dev>
-In-Reply-To: <177578@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] eask: init at 0.6.43
+Date: Mon, 05 Sep 2022 02:46:30 +0000
+Message-ID: <178053.c1236492841@nixpkgs.nixlore.dev>
+In-Reply-To: <178053@nixpkgs.nixlore.dev>
+References: <178053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1236470822
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178053#issuecomment-1236492841
+X-GitHub-Login: jcs090218
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, the core API hash incorporates the 3rd party libraries installed on the build machine, so we can't really reproduce it.  It seems the only way to eliminate the hash mismatch would be to build all the templates ourselves using the same dependencies as the editor.  Problem is, I'm not sure if it's even possible to build, say, standard linux export templates from a Nix derivation.  It may be that we just have to accept the hash mismatch.  The resulting game seems to run regardless.  ~~I'll look into whether it's possible to build all these templates from Nix, though...~~  Update: Looks like it's not practically viable.  It's technically possible with Nix, but not with the infrastructure of Nixpkgs.
+> Not sure how packaging Deno is different from Node, but if you switch you should update the package anyway. So this is not reason enough to not use our monolith Node.
+
+👌 
+
+> Our workflow here in nixpkgs is heavily rebase centric (for PRs, we do merges in master branch), so if you plan to contribute in the future this is a good opportunity to learn how to do rebase properly.
+
+Thanks for the advice! ❤️ 
+
+> But yeah, you can create another PR since you're probably going to change everything. Just keep in mind that you can't run from rebasing forever.
+
+I have opened up another PR in #189789.
