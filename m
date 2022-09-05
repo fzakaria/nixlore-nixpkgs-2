@@ -1,47 +1,49 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tmate: 2.4.0 -> unstable-2022-08-07
-Date: Mon, 05 Sep 2022 15:21:31 +0000
-Message-ID: <189870.patch.051a1eb52188@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tmate-ssh-server: 2.3.0 -> unstable-2021-10-17
+Date: Mon, 05 Sep 2022 15:21:32 +0000
+Message-ID: <189870.patch.dc66f772339d@nixpkgs.nixlore.dev>
 In-Reply-To: <189870@nixpkgs.nixlore.dev>
 References: <189870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189870/commits/051a1eb521885dda577f0c783cae5c1d10822932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189870/commits/dc66f772339d4fc0767cb774fbc3eb753b6a7a56
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tmate/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/tmate-ssh-server/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/tmate/default.nix b/pkgs/tools/misc/tmate/default.nix
-index d43d94cc8edc..76a2afcfb6b0 100644
---- a/pkgs/tools/misc/tmate/default.nix
-+++ b/pkgs/tools/misc/tmate/default.nix
+diff --git a/pkgs/servers/tmate-ssh-server/default.nix b/pkgs/servers/tmate-ssh-server/default.nix
+index 472bf1f12b9a..dd1c6ad05c48 100644
+--- a/pkgs/servers/tmate-ssh-server/default.nix
++++ b/pkgs/servers/tmate-ssh-server/default.nix
 @@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "tmate";
--  version = "2.4.0";
-+  version = "unstable-2022-08-07";
+   pname = "tmate-ssh-server";
+-  version = "2.3.0";
++  version = "unstable-2021-10-17";
  
    src = fetchFromGitHub {
      owner  = "tmate-io";
-     repo   = "tmate";
+     repo   = "tmate-ssh-server";
 -    rev    = version;
--    sha256 = "0x5c31yq7ansmiy20a0qf59wagba9v3pq97mlkxrqxn4n1gcc6vi";
-+    rev    = "ac919516f4f1b10ec928e20b3a5034d18f609d68";
-+    sha256 = "sha256-t96gfmAMcsjkGf8pvbEx2fNx4Sj3W6oYoQswB3Dklb8=";
+-    sha256 = "1y77mv1k4c79glj84lzlp0s1lafr1jzf60mywr5vhy6sq47q8hwd";
++    rev    = "1f314123df2bb29cb07427ed8663a81c8d9034fd";
++    sha256 = "sha256-9/xlMvtkNWUBRYYnJx20qEgtEcjagH2NtEKZcDOM1BY=";
    };
  
    dontUseCmakeConfigure = true;
-@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
-     description = "Instant Terminal Sharing";
+@@ -22,8 +22,7 @@ stdenv.mkDerivation rec {
+     description = "tmate SSH Server";
      license     = licenses.mit;
      platforms   = platforms.unix;
 -    maintainers = with maintainers; [ ];
+-    knownVulnerabilities = [ "CVE-2021-44513" "CVE-2021-44512" ];
 +    maintainers = with maintainers; [ ck3d ];
    };
  }
+ 
