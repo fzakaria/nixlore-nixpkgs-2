@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libltc: 1.3.1 -> 1.3.2
-Date: Mon, 05 Sep 2022 17:52:22 +0000
-Message-ID: <189890.patch.03dc13d93c45@nixpkgs.nixlore.dev>
-In-Reply-To: <189890@nixpkgs.nixlore.dev>
-References: <189890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.telegraph: init at 2.1.0
+Date: Mon, 05 Sep 2022 17:53:58 +0000
+Message-ID: <189887.rc963074699@nixpkgs.nixlore.dev>
+In-Reply-To: <189887.patch.991d1aa0a80b@nixpkgs.nixlore.dev>
+References: <189887@nixpkgs.nixlore.dev> <189887.patch.991d1aa0a80b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189890/commits/03dc13d93c453a673901ca0e56218109d564aeed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189887#discussion_r963074699
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libltc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/telegraph/default.nix b/pkgs/development/python-modules/telegraph/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonPackage, fetchPypi, requests }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "telegraph";
+> +  version = "2.1.0";
+> +
 
-diff --git a/pkgs/development/libraries/libltc/default.nix b/pkgs/development/libraries/libltc/default.nix
-index a7d52fe17cf9..a290b9bce9e0 100644
---- a/pkgs/development/libraries/libltc/default.nix
-+++ b/pkgs/development/libraries/libltc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libltc";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/x42/libltc/releases/download/v${version}/libltc-${version}.tar.gz";
--    sha256 = "173h9dgmain3nyrwk6q2d7yl4fnh4vacag4s2p01n5b7nyrkxrjh";
-+    sha256 = "sha256-Cm1CzWwh6SWif6Vg3EWsgAV9J18jNCECglkJwC07Ekk=";
-   };
- 
-   meta = with lib; {
+```suggestion
+  disabled = pythonOlder "3.6";
+
+```
