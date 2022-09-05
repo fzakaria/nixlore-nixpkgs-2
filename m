@@ -1,21 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Mon, 05 Sep 2022 14:50:07 +0000
-Message-ID: <189851.c1237157614@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_acgtk:_1.5.2_=E2=86=92_1.5.4?=
+Date: Mon, 05 Sep 2022 14:51:26 +0000
+Message-ID: <189863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1237157614
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189863
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should be handles by the `xdg-desktop-portal`’s [OpenURI portal](https://github.com/flatpak/xdg-desktop-portal/blob/90fdaea9812a3bd7ee29aaead9b5dd3f29a57544/src/open-uri.c).
+###### Description of changes
 
-Do you see anything relevant in the systemd journal when you click the link?
+Fixes & improvements: https://gitlab.inria.fr/ACG/dev/ACGtk/-/blob/8e630b6d91bad022bd1d1a075e7768034065c428/CHANGES.md
 
-`xdg-settings` is not relevant here, you should check `gio mime x-scheme-handler/https`.
+###### Things done
 
-And you will need to check that the portal systemd service has access to installed desktop files in `XDG_DATA_DIRS`. Running `systemd-run --user --pipe gio mime x-scheme-handler/https` will probably be the easiest.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189863
+base-commit: 07dc8ecd7893b1b3b08b6b96ccd29e11b925fd23
