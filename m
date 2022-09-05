@@ -1,41 +1,57 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] pdfstudio/pdfstudioviewer: improve package naming schemes and add/uprade to 2022.0.2
-Date: Mon, 05 Sep 2022 06:38:00 +0000
-Message-ID: <189813@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python310Packages.etils: 0.7.1 -> 0.8.0
+Date: Mon, 05 Sep 2022 06:38:01 +0000
+Message-ID: <189813.patch.8efed0770f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <189813@nixpkgs.nixlore.dev>
+References: <189813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/8efed0770f7a33c11b1ac4bb863c0f829c1aba18
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Replaces package `pdfstudio` with `pdfstudio2021` and adds `pdfstudio2022`. Reason: licenses for PDF Studio are specific to the major release indicated by the year in the version number, so we should keep packages for past major releases. This fixes https://github.com/NixOS/nixpkgs/issues/189626.
-- Updates `pdfstudioviewer` to the latest version, 2022.0.2. (PDF Studio Viewer is free, so we can always use the latest version.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189813
-base-commit: 4ee08b8bb25f1d5e98ab9f4c463443dfa61bee34
+ pkgs/development/python-modules/etils/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/etils/default.nix b/pkgs/development/python-modules/etils/default.nix
+index a428edc9e887..d40bf842fdb5 100644
+--- a/pkgs/development/python-modules/etils/default.nix
++++ b/pkgs/development/python-modules/etils/default.nix
+@@ -28,14 +28,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "etils";
+-  version = "0.7.1";
++  version = "0.8.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-IHwJfdQYDV5asce37ni3v5Rx4SU03qziOx05LevSkvM=";
++    hash = "sha256-0dWve9nHhKJzxOHsz6qP6speBIGghxe1MT+iMdoiqQM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,8 +58,6 @@ buildPythonPackage rec {
+       ++ etree ++ etree-dm ++ etree-jax ++ etree-tf;
+   };
+ 
+-  doCheck = false; # disable tests until https://github.com/NixOS/nixpkgs/issues/185273 is resolved
+-
+   pythonImportsCheck = [
+     "etils"
+   ];
+@@ -80,6 +78,8 @@ buildPythonPackage rec {
+     "test_resource_path" # known to fail on Python 3.10, see https://github.com/google/etils/issues/143
+   ];
+ 
++  doCheck = false; # error: infinite recursion encountered
++
+   meta = with lib; {
+     description = "Collection of eclectic utils for python";
+     homepage = "https://github.com/google/etils";
