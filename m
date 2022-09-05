@@ -1,39 +1,87 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] werf: 1.2.168 -> 1.2.173
-Date: Mon, 05 Sep 2022 18:16:15 +0000
-Message-ID: <189893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] werf: 1.2.168 -> 1.2.173
+Date: Mon, 05 Sep 2022 18:16:16 +0000
+Message-ID: <189893.patch.18eba591805e@nixpkgs.nixlore.dev>
+In-Reply-To: <189893@nixpkgs.nixlore.dev>
+References: <189893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189893/commits/18eba591805ea1f655cc4cc1efa83276b57b58ad
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189893
-base-commit: a0e0d16dfc6c6b051f85206436ddf4bcb7a6eff2
+ .../networking/cluster/werf/default.nix        | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
+index d7f9dc7bf89d..4eff84ea5e8b 100644
+--- a/pkgs/applications/networking/cluster/werf/default.nix
++++ b/pkgs/applications/networking/cluster/werf/default.nix
+@@ -4,30 +4,31 @@
+ , fetchFromGitHub
+ , installShellFiles
+ , btrfs-progs
+-, glibc
+ , testers
+ , werf
+ }:
+ 
+ buildGoModule rec {
+   pname = "werf";
+-  version = "1.2.168";
++  version = "1.2.173";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     rev = "v${version}";
+-    hash = "sha256-/Shmnnpme1ffN7GMTryb4ddPlcAsruyWhFdjr1PJ3HM=";
++    hash = "sha256-jbV2pQSFq/E++eOyQwB0ssG2R9mm3sprlm5mFfHJsBA=";
+   };
+ 
+-  vendorHash = "sha256-E5yDk48O7zze8QTeLQ999QmB8XLkpKNZ8JQ2wVRMGCU=";
++  vendorHash = "sha256-NHRPl38/R7yS8Hht118mBc+OBPwfYiHOaGIwryNK8Mo=";
+ 
+   proxyVendor = true;
+ 
+   subPackages = [ "cmd/werf" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+-  buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs glibc.static ];
++
++  buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs ]
++    ++ lib.optionals stdenv.hostPlatform.isGnu [ stdenv.cc.libc.static ];
+ 
+   CGO_ENABLED = if stdenv.isLinux then 1 else 0;
+ 
+@@ -36,7 +37,7 @@ buildGoModule rec {
+     "-w"
+     "-X github.com/werf/werf/pkg/werf.Version=${src.rev}"
+   ] ++ lib.optionals stdenv.isLinux [
+-    "-extldflags=-static"
++    "-extldflags '-static'"
+     "-linkmode external"
+   ];
+ 
+@@ -61,6 +62,9 @@ buildGoModule rec {
+       integration/suites \
+       pkg/true_git/*test.go \
+       test/e2e
++  '' + lib.optionalString (CGO_ENABLED == 0) ''
++    # A workaround for osusergo.
++    export USER=nixbld
+   '';
+ 
+   postInstall = ''
+@@ -72,7 +76,7 @@ buildGoModule rec {
+   passthru.tests.version = testers.testVersion {
+     package = werf;
+     command = "werf version";
+-    version = "v${version}";
++    version = src.rev;
+   };
+ 
+   meta = with lib; {
