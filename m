@@ -1,12 +1,12 @@
 From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
-Date: Mon, 05 Sep 2022 08:54:59 +0000
-Message-ID: <188970.rc962661449@nixpkgs.nixlore.dev>
-In-Reply-To: <188970.rc962359482@nixpkgs.nixlore.dev>
-References: <188970@nixpkgs.nixlore.dev> <188970.rc962359482@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 08:57:06 +0000
+Message-ID: <188970.rc962664609@nixpkgs.nixlore.dev>
+In-Reply-To: <188970.rc962355581@nixpkgs.nixlore.dev>
+References: <188970@nixpkgs.nixlore.dev> <188970.rc962355581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r962661449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r962664609
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/openmm/default.nix b/pkgs/development/python-modules/openmm/default.nix
 > @@ -0,0 +1,86 @@
 > [...]
-> +, opencl-headers
-> +, swig
-> +, cython
-> +, numpy
-> +, cudatoolkit
-> +, clang
-> +, enableClang ? true
-> +, enableCuda ? false
+> +
+> +  # "make PythonInstall" wants to install into the store-path of the python executable.
+> +  # Therefore, execute setup.py manually and choose the appropriate prefix.
+> +  postInstall = ''
+> +    cd python
+> +    export OPENMM_INCLUDE_PATH=$out/include
+> +    export OPENMM_LIB_PATH=$out/lib
+> +    python setup.py build && python setup.py install --prefix=$out
 
-There is no **need** to change. I think the defaults are reasonable. And such config options are used for the tensorflow and pytorch packages as well?
+No, the C++ stuff is always built with CMake, see the OpenMM manual: http://docs.openmm.org/latest/userguide/library/02_compiling.html
