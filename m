@@ -1,19 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 1.4.0 -> 1.4.2
-Date: Mon, 05 Sep 2022 21:20:54 +0000
-Message-ID: <189712.c1237464233@nixpkgs.nixlore.dev>
-In-Reply-To: <189712@nixpkgs.nixlore.dev>
-References: <189712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 7.3.1 -> 7.4.1
+Date: Mon, 05 Sep 2022 21:23:56 +0000
+Message-ID: <189759.rc963129292@nixpkgs.nixlore.dev>
+In-Reply-To: <189759.rc962947107@nixpkgs.nixlore.dev>
+References: <189759@nixpkgs.nixlore.dev> <189759.rc962947107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189712#issuecomment-1237464233
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759#discussion_r963129292
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would also be good if we could de-vendor the bundled `tbb` and `mimalloc` at some point.
+> diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+> @@ -23,13 +23,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "Taiko2k";
+>      repo = "TauonMusicBox";
+>      rev = "v${version}";
+> -    sha256 = "sha256-g3mRVPOXU3N+MApLaHAAIIsVuVv2GeB1Nj//8tuS0oI=";
+> +    sha256 = "sha256-pat6vkxeAOsh2OmnMreBAhG3AtvrXCCusCO/N1Z4Iy4=";
+> +    fetchSubmodules = true;
 
-I've managed to compile it with our mimalloc. I didn't however make our TBB work with mold: I even tried doing something like [this](https://gist.github.com/azahi/9f37c14f231c889a51e1d7712f2040cc) because our TBB doesn't supply a CMake module but that didn't work because of (I'm assuming) how old out TBB is. Upstream also [suggests](https://github.com/rui314/mold/blob/ecdb6034af184196ef2fe872255ce2941cfca1d7/Makefile#L84-L87) not to use a non-vendored version of it for the time being.
-
-I would be glad if someone could help me check if this works on MacOS because waiting for ofborg to build this is going to take a while.
+The two libraries are miniaudio and kissfft, a quick search only yields the python bindings for the former (which presumably vendor the C code) and the latter only provides a dynamic library. And changing either one will require us to completely replace the build script with our own, which I'd like to avoid.
