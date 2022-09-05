@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.13.0 -> 1.13.1
-Date: Mon, 05 Sep 2022 13:12:30 +0000
-Message-ID: <189835.merged.1662383550@nixpkgs.nixlore.dev>
-In-Reply-To: <189835@nixpkgs.nixlore.dev>
-References: <189835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
+Date: Mon, 05 Sep 2022 13:16:38 +0000
+Message-ID: <189807.rc962898876@nixpkgs.nixlore.dev>
+In-Reply-To: <189807@nixpkgs.nixlore.dev>
+References: <189807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189835
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r962898876
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f50ad0c400763a14a270332215e288c3cecd21.
+> diff --git a/pkgs/servers/monitoring/uptime-kuma/pingbinarypath.patch b/pkgs/servers/monitoring/uptime-kuma/pingbinarypath.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +--- a/server/ping-lite.js
+> ++++ b/server/ping-lite.js
+> +@@ -32,7 +32,7 @@ function Ping(host, options) {
+> +         this._regmatch = /[><=]([0-9.]+?)ms/;
+> +
+> +     } else if (util.LIN) {
+> +-        this._bin = "/bin/ping";
+> ++        this._bin = "@iputils@/bin/ping";
+
+Please use substituteInPlace.
