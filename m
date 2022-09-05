@@ -1,24 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stiglers-eponym" <stiglers-eponym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Rounded Window Corners - GNOME Shell Extension
-Date: Mon, 05 Sep 2022 23:39:08 +0000
-Message-ID: <189930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beamerpresenter: 0.2.2 -> 0.2.3
+Date: Mon, 05 Sep 2022 23:39:22 +0000
+Message-ID: <189931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189930
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189931
+X-GitHub-Login: stiglers-eponym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_A gnome-shell extensions that try to add rounded corners for all windows_
+###### Description of changes
 
-**Metadata**
+Version update, see <https://github.com/stiglers-eponym/BeamerPresenter/blob/v0.2.3/CHANGELOG.md>.
+A bug in version 0.2.2 that caused the build to fail has been fixed.
 
-* homepage URL: https://extensions.gnome.org/extension/5237/rounded-window-corners/
-* source URL: https://github.com/yilozt/rounded-window-corners
-* license: GPL-3.0
-* platforms: linux
+The new version has more compile time options. Relevant compile time options are set explicitly for clarity.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189930
+GitHub: https://github.com/NixOS/nixpkgs/pull/189931
+base-commit: 24b025c6153bef547295d0db084d80c6d62d5baf
