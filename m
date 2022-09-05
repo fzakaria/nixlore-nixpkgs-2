@@ -1,27 +1,27 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Mon, 05 Sep 2022 19:26:07 +0000
-Message-ID: <189539.rc963100746@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc963093181@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc963093181@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 19:27:36 +0000
+Message-ID: <189539.rc963101164@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc963098158@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc963098158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r963100746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r963101164
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+> @@ -0,0 +1,30 @@
 > [...]
-> +          echo
+> +    echo "Executing npmInstallHook"
 > +
-> +          exit 1
-> +        fi
+> +    runHook preInstall
 > +
-> +        fetch-npm-deps package-lock.json $out
+> +    # `npm pack` writes to cache
+> +    npm config delete cache
 > +
-> +        cp package-lock.json $out
+> +    local packageOut="$out/lib/node_modules/$pname"
 
-I copy it afterwards to facilitate cache invalidation when installing the dependencies (that's the file I diff with the source's copy).
+I meant to use the name from `package.json` here (which is more correct), not sure why I used `$pname`, oops.
