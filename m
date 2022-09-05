@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilla: 1.2.2 -> 1.2.3
-Date: Mon, 05 Sep 2022 05:30:26 +0000
-Message-ID: <189792.merged.1662355826@nixpkgs.nixlore.dev>
-In-Reply-To: <189792@nixpkgs.nixlore.dev>
-References: <189792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gehomesdk: 0.5.0 -> 0.5.6
+Date: Mon, 05 Sep 2022 05:30:42 +0000
+Message-ID: <189786.r1095866107@nixpkgs.nixlore.dev>
+In-Reply-To: <189786@nixpkgs.nixlore.dev>
+References: <189786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189786#pullrequestreview-1095866107
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba8624ee729fabd49aeb33442a08b063cb4ec48d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
