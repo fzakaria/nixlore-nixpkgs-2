@@ -1,67 +1,41 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 1.6.0 -> 2.0.0
-Date: Mon, 05 Sep 2022 14:19:39 +0000
-Message-ID: <189859.patch.f96f77c909d8@nixpkgs.nixlore.dev>
-In-Reply-To: <189859@nixpkgs.nixlore.dev>
-References: <189859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsearch: 2021-06-23 -> 0.2.2
+Date: Mon, 05 Sep 2022 14:21:21 +0000
+Message-ID: <189860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189859/commits/f96f77c909d8d2a0b81b5404889f5ed4d05cefa3
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189860
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add version test.
----
- .../database/clickhouse-backup/default.nix    | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index a9ced9472ded..a4d5910abc32 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -1,25 +1,38 @@
--{ buildGoModule, lib, fetchFromGitHub }:
-+{ buildGoModule
-+, clickhouse-backup
-+, fetchFromGitHub
-+, lib
-+, testers
-+}:
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "1.6.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlexAkulov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wvF81bzNW1ps+iZ9HDmE91vciD8l8dO0HS5XGUDa+AA=";
-+    sha256 = "sha256-PIn90tz/FnUr4MGKZfLcP0hmF3eqKGB+1gKwfgtk/70=";
-   };
- 
--  vendorSha256 = "sha256-7pKaIhIqINy7A/QE9teVT/S2ho9atnKcixk8y5DEuVk=";
-+  vendorSha256 = "sha256-aPVzXZ7wjVtxjJXhbDlvBhdzoYsvii6OKUaQryrjaNc=";
-+
-+  ldflags = [
-+    "-X main.version=${version}"
-+  ];
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
-   '';
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = clickhouse-backup;
-+  };
-+
-   meta = with lib; {
--    homepage = "https://github.com/AlexAkulov/clickhouse-backup";
-     description = "Tool for easy ClickHouse backup and restore with cloud storages support";
-+    homepage = "https://github.com/AlexAkulov/clickhouse-backup";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ma27 ];
-     platforms = platforms.linux;
+https://github.com/cboxdoerfer/fsearch/releases
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189860
+base-commit: 07dc8ecd7893b1b3b08b6b96ccd29e11b925fd23
