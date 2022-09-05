@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libglibutil: 1.0.66 -> 1.0.67
-Date: Mon, 05 Sep 2022 23:07:06 +0000
-Message-ID: <189928.patch.a59c0cd11533@nixpkgs.nixlore.dev>
-In-Reply-To: <189928@nixpkgs.nixlore.dev>
-References: <189928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20220903-194523-3bb1ed61 -> 20220905-102802-7d4b8249
+Date: Mon, 05 Sep 2022 23:13:13 +0000
+Message-ID: <189927.c1237517811@nixpkgs.nixlore.dev>
+In-Reply-To: <189927@nixpkgs.nixlore.dev>
+References: <189927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189928/commits/a59c0cd11533f26cfb9d79cc75f979a9a4e29d82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189927#issuecomment-1237517811
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libglibutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 189927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libglibutil/default.nix b/pkgs/development/libraries/libglibutil/default.nix
-index 44de9f314b53..20c9a64c60b4 100644
---- a/pkgs/development/libraries/libglibutil/default.nix
-+++ b/pkgs/development/libraries/libglibutil/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libglibutil";
--  version = "1.0.66";
-+  version = "1.0.67";
- 
-   src = fetchFromGitHub {
-     owner = "sailfishos";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-CYZDlmnHOCT0HC7sG0dN7zWkhcSRzX6XXPrEFmFEye8=";
-+    sha256 = "sha256-SXyMmkyC1RZLIYhrG2TDcH/PDCHfrJOVZOX1PC3EDLg=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package built:
+
+- wezterm
