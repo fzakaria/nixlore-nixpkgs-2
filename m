@@ -1,15 +1,24 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix syntax errors, permissions and finish script
-Date: Mon, 05 Sep 2022 23:38:15 +0000
-Message-ID: <189642.c1237526725@nixpkgs.nixlore.dev>
-In-Reply-To: <189642@nixpkgs.nixlore.dev>
-References: <189642@nixpkgs.nixlore.dev>
+Subject: Packaging request: Rounded Window Corners - GNOME Shell Extension
+Date: Mon, 05 Sep 2022 23:39:08 +0000
+Message-ID: <189930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189642#issuecomment-1237526725
-X-GitHub-Login: JasonWoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189930
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt I edited doc.xml because that's the only file that came up when I searched for the text I wanted to change. I've now done checkout, and a full ``git grep acme-example.com.service`` and it's only finding doc.xml. Are you sure this documentation is coming from other file(s)?
+**Project description**
+_A gnome-shell extensions that try to add rounded corners for all windows_
+
+**Metadata**
+
+* homepage URL: https://extensions.gnome.org/extension/5237/rounded-window-corners/
+* source URL: https://github.com/yilozt/rounded-window-corners
+* license: GPL-3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/189930
