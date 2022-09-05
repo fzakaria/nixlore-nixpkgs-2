@@ -1,19 +1,19 @@
 From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 8.11.2 -> 8.12.0
-Date: Mon, 05 Sep 2022 16:39:10 +0000
-Message-ID: <189817.r1096661299@nixpkgs.nixlore.dev>
-In-Reply-To: <189817@nixpkgs.nixlore.dev>
-References: <189817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-backup: 1.6.0 -> 2.0.0
+Date: Mon, 05 Sep 2022 16:39:54 +0000
+Message-ID: <189859.c1237291958@nixpkgs.nixlore.dev>
+In-Reply-To: <189859@nixpkgs.nixlore.dev>
+References: <189859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189817#pullrequestreview-1096661299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189859#issuecomment-1237291958
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 189859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This derivation exposes a `config` executable. Should we rename it to `gitleaks-config`?
+  1 package built:
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+- clickhouse-backup
