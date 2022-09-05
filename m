@@ -1,21 +1,22 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {jam,ftjam}: fix cross-compiling and refactor
-Date: Mon, 05 Sep 2022 04:50:01 +0000
-Message-ID: <189487.c1236537335@nixpkgs.nixlore.dev>
-In-Reply-To: <189487@nixpkgs.nixlore.dev>
-References: <189487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bcc: 0.24.0 -> 0.25.0; bpftrace: 0.15.0 -> 0.16.0
+Date: Mon, 05 Sep 2022 06:13:10 +0000
+Message-ID: <189078.c1236576656@nixpkgs.nixlore.dev>
+In-Reply-To: <189078@nixpkgs.nixlore.dev>
+References: <189078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189487#issuecomment-1236537335
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189078#issuecomment-1236576656
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the prompt review, @AndersonTorres! Much appreciated. :)
+> > I've never looked at linuxPackages.oci-seccomp-bpf-hook before, I'll check what changed later tonight.
+> > > vendor/github.com/iovisor/gobpf/bcc/module.go:230:132: not enough arguments in call to (_C2func_bcc_func_load)
+> 
+> Ok so that's the same problem bpftrace 0.15.0 had, bcc changed the arguments to `bcc_func_load()` between 0.24 and 0.25. Something similar to [iovisor/bpftrace#2340 (comment)](https://github.com/iovisor/bpftrace/issues/2340#issuecomment-1227229240) can be done to keep compat or we can just convert it.
+> 
+> [containers/oci-seccomp-bpf-hook#100](https://github.com/containers/oci-seccomp-bpf-hook/issues/100) has been opened there I'll help a bit on it...
 
-This one threw me for a loop at first because, like compilers, it has a two-phase build process where you have to bootstrap an initial binary and then use it to rebuild for your target. I didn't understand why I didn't have to do anything to seemingly make that work when the upstream source code didn't provide any indication it knew about cross compiling. It turned out that I had a bunch of `boot.binfmt.emulatedSystems` defined that I had forgotten about, and so it was just executing the foreign architecture for me. It's almost a purity issue, but not really, because it's still deterministic... it's more like an implicit `depsBuildBuild` dependency almost?
-
-So I just pushed an extra commit to fix that, and I also wonder if it's something that should be more widely understood... I don't think it's possible to turn off binfmt_misc entries inside a namespace, but maybe at least there should be some warning that it's being used to execute a program inside a builder?
-
-Anyway, I'm digressing a bit and this should be ready to go now across the board.
+So should we wait a bit with the upgrade? Looks like https://github.com/iovisor/gobpf/pull/311 might have chance of being merged soon.
