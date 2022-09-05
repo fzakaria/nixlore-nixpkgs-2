@@ -1,38 +1,40 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.markdown2: fix tests to actually run
-Date: Mon, 05 Sep 2022 23:55:00 +0000
-Message-ID: <189933.patch.047d50513c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.markdown2: 2.4.1 -> 2.4.3
+Date: Mon, 05 Sep 2022 23:55:01 +0000
+Message-ID: <189933.patch.f0b8e5f42870@nixpkgs.nixlore.dev>
 In-Reply-To: <189933@nixpkgs.nixlore.dev>
 References: <189933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189933/commits/047d50513c1c92a3f9da6ebe164fefea3790c0a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189933/commits/f0b8e5f42870c924a0fdb72d31c6552d4d700b24
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26501c52687e2a33260bc7b6acf1ef51db76a984)
+(cherry picked from commit 7f0b3c288fb128c0681e9bec2098aeb70d71252d)
 ---
- pkgs/development/python-modules/markdown2/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/markdown2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-index 8b9fa1181452..5793f6336d4f 100644
+index 5793f6336d4f..e4cad4bda031 100644
 --- a/pkgs/development/python-modules/markdown2/default.nix
 +++ b/pkgs/development/python-modules/markdown2/default.nix
-@@ -15,7 +15,13 @@ buildPythonPackage rec {
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "markdown2";
+-  version = "2.4.1";
++  version = "2.4.3";
+ 
+   # PyPI does not contain tests, so using GitHub instead.
+   src = fetchFromGitHub {
+     owner = "trentm";
+     repo = "python-markdown2";
+     rev = version;
+-    sha256 = "0y7kh9jj8ys00qkfmmyqj63y21g7wn7yr715kj0j1nabs6xbp0y7";
++    sha256 = "sha256-zNZ7/dDZbPIwcxSLvf8u5oaAgHLrZ6kk4vXNPUuZs/4=";
+   };
+ 
    checkInputs = [ pygments ];
- 
-   checkPhase = ''
--    ${python.interpreter} ./test/test.py
-+    runHook preCheck
-+
-+    pushd test
-+    ${python.interpreter} ./test.py -- -knownfailure
-+    popd  # test
-+
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
