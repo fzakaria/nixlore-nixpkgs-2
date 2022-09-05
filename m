@@ -1,15 +1,15 @@
-From: "cmoog" <cmoog@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub runner failing
-Date: Mon, 22 Aug 2022 20:05:24 +0000
-Message-ID: <158970.c1222896171@nixpkgs.nixlore.dev>
-In-Reply-To: <158970@nixpkgs.nixlore.dev>
-References: <158970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqldef: init at 0.12.7
+Date: Mon, 05 Sep 2022 10:13:16 +0000
+Message-ID: <158959.c1236807556@nixpkgs.nixlore.dev>
+In-Reply-To: <158959@nixpkgs.nixlore.dev>
+References: <158959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158970#issuecomment-1222896171
-X-GitHub-Login: cmoog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158959#issuecomment-1236807556
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/568b598a9a86f9107e754672b373038db53e4bdc fixes this behavior on master. This issue is probably good to close.
+Could you please change commit and PR title to `sqldef: init at 0.12.7`. Also please squash commits
