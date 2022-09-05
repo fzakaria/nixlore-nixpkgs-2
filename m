@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-ndi: skip builds in hydra
-Date: Mon, 05 Sep 2022 21:56:39 +0000
-Message-ID: <189266.merged.1662414999@nixpkgs.nixlore.dev>
-In-Reply-To: <189266@nixpkgs.nixlore.dev>
-References: <189266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
+Date: Mon, 05 Sep 2022 21:58:22 +0000
+Message-ID: <189318.c1237489863@nixpkgs.nixlore.dev>
+In-Reply-To: <189318@nixpkgs.nixlore.dev>
+References: <189318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189266
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#issuecomment-1237489863
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f97e6b7ad2b48b2582d8bdd10225cbcb88598836.
+rebased to master because new docbook options appeared. no other changes.
