@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bwlang" <bwlang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsx: 0.0.6 -> 0.0.7
-Date: Mon, 05 Sep 2022 03:52:25 +0000
-Message-ID: <189796.patch.1159ce0fdbad@nixpkgs.nixlore.dev>
-In-Reply-To: <189796@nixpkgs.nixlore.dev>
-References: <189796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openzwave: 1.6 -> 1.6-unstable-2022-11-17
+Date: Mon, 05 Sep 2022 03:55:45 +0000
+Message-ID: <189797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189796/commits/1159ce0fdbad2be979146262e39f35cab1d88ffd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189797
+X-GitHub-Login: bwlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tlsx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+This change enables building of updated openzwave. 
+The repository appears to be in maintenance mode (with no releases since 2019) but other tools (e.g. domoticz) depend on more recent features of this package for full functionality.
 
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index 4055f4ebff21..0d9925695a9c 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tlsx";
--  version = "0.0.6";
-+  version = "0.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-0/J+2TDY63Zj40GzdL7M4ApJJ6xtqZWMIQnl3GSlvQA=";
-+    hash = "sha256-tyZDmtqQLTV06mLo1lg/qWRjvxvgVvGpoRXWX9HtXeo=";
-   };
- 
-   vendorSha256 = "sha256-ERZ4mWmtOsW1nYUshSbCzhy+KcujviPtL4LS/soPrFQ=";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189797
+base-commit: 89d56ddd5bf9d731f6d723aa4b4f374ecc4b80e4
