@@ -1,13 +1,13 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-22.05] paperless: move `PYTHONPATH` definition to module
-Date: Mon, 05 Sep 2022 13:42:11 +0000
-Message-ID: <189856.rc962921722@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 13:43:52 +0000
+Message-ID: <189856.rc962923204@nixpkgs.nixlore.dev>
 In-Reply-To: <189856.rc962916698@nixpkgs.nixlore.dev>
 References: <189856@nixpkgs.nixlore.dev> <189856.rc962916698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189856#discussion_r962921722
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189856#discussion_r962923204
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    passthru = {
 > -    inherit python;
 
-Yes.
+Updated. PTAL.
