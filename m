@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1: move lvm2 setup to lvm module
-Date: Sat, 02 Apr 2022 23:28:29 +0000
-Message-ID: <157044.r929611960@nixpkgs.nixlore.dev>
-In-Reply-To: <157044@nixpkgs.nixlore.dev>
-References: <157044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk: init at 0.2.3
+Date: Mon, 05 Sep 2022 12:36:47 +0000
+Message-ID: <157054.c1236955005@nixpkgs.nixlore.dev>
+In-Reply-To: <157054@nixpkgs.nixlore.dev>
+References: <157054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157044#pullrequestreview-929611960
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157054#issuecomment-1236955005
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides that, this is probably alright. Although, in the greater scheme of things, completely replacing the [initrd with systemd in stage1](https://github.com/NixOS/nixpkgs/projects/51) is probably where we should be heading.
+Please rebase
