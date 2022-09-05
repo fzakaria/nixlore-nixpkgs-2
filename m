@@ -1,27 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bazel_6: init with a WIP implem
-Date: Mon, 05 Sep 2022 07:15:35 +0000
-Message-ID: <186106.c1236623208@nixpkgs.nixlore.dev>
-In-Reply-To: <186106@nixpkgs.nixlore.dev>
-References: <186106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
+Date: Mon, 05 Sep 2022 13:04:00 +0000
+Message-ID: <186316.c1236993401@nixpkgs.nixlore.dev>
+In-Reply-To: <186316@nixpkgs.nixlore.dev>
+References: <186316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186106#issuecomment-1236623208
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1236993401
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a transient network failure to me. Let's wait next eval ?
+@pacien i got this working on my fork: https://github.com/ashkitten/nixpkgs/commit/dbd1118fedce28ac39897445ffa819d9cdcaa422
 
-Le 5 septembre 2022 01:30:02 GMT+02:00, Uri Baghin ***@***.***> a écrit :
->Darwin built on hydra, so the failure was an ofborg specific issue: https://hydra.nixos.org/eval/1779113?filter=bazel_6&compare=1779052&full=#tabs-aborted
->
->However linux seems to have failed, though I don't understand the failure. Is it because of sandboxing?
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/186106#issuecomment-1236435917
->You are receiving this because you were mentioned.
->
->Message ID: ***@***.***>
+currently just downloads the aarch64 lib (my server is aarch64), so it'll need to be fixed up to support multiple architectures
