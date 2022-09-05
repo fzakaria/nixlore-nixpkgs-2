@@ -1,13 +1,13 @@
-From: "zuzuleinen" <zuzuleinen@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] bob: init at 0.5.3
-Date: Mon, 05 Sep 2022 18:05:48 +0000
-Message-ID: <189832.rc963078204@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 18:06:58 +0000
+Message-ID: <189832.rc963078475@nixpkgs.nixlore.dev>
 In-Reply-To: <189832.rc963076515@nixpkgs.nixlore.dev>
 References: <189832@nixpkgs.nixlore.dev> <189832.rc963076515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#discussion_r963078204
-X-GitHub-Login: zuzuleinen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#discussion_r963078475
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms   = platforms.unix;
 > +    maintainers = [ "zuzuleinen" ];
 
-Is there an extra file where I need to add myself as a maintainer? Sorry, it's my first time contributing to nixpkgs
+Sure, https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
