@@ -1,22 +1,25 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bcc: 0.24.0 -> 0.25.0; bpftrace: 0.15.0 -> 0.16.0
-Date: Mon, 05 Sep 2022 06:19:41 +0000
-Message-ID: <189078.c1236580386@nixpkgs.nixlore.dev>
-In-Reply-To: <189078@nixpkgs.nixlore.dev>
-References: <189078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_14: init at 1.14.0
+Date: Mon, 05 Sep 2022 06:54:09 +0000
+Message-ID: <189355.rc962543728@nixpkgs.nixlore.dev>
+In-Reply-To: <189355.rc962343398@nixpkgs.nixlore.dev>
+References: <189355@nixpkgs.nixlore.dev> <189355.rc962343398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189078#issuecomment-1236580386
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189355#discussion_r962543728
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So should we wait a bit with the upgrade? Looks like https://github.com/iovisor/gobpf/pull/311 might have chance of being merged soon.
+> diff --git a/pkgs/development/interpreters/elixir/1.14.nix b/pkgs/development/interpreters/elixir/1.14.nix
+> @@ -0,0 +1,10 @@
+> +{ mkDerivation }:
+> +
+> +# How to obtain `sha256`:
+> +# nix-prefetch-url --unpack https://github.com/elixir-lang/elixir/archive/v${version}.tar.gz
 
-Yeah, this isn't in any real hurry -- after looking there really isn't much to do that isn't either already done or horrible, so I've subscribed to both this and the oci-seccomp-bpf-hook issues and will update this when either have moved.
+Sorry, this was added by me a while ago.
+I do not often contribute and this way it was easier for me (lower the barrier).
 
-
-There doesn't seem to be any "on hold" kind of label, if I missed it feel free to add it :)
-
-(and I'll remove the fetchpatch input as pointed out by @SuperSandro2000 with the hook fix)
+So please remove.
