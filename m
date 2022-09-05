@@ -1,42 +1,87 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_crow-translate:_2.9.12_=E2=86=92_2.10.0?=
-Date: Mon, 05 Sep 2022 17:33:56 +0000
-Message-ID: <189886@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_crow-translate:_2.9.12_=E2=86=92_2.10.0?=
+Date: Mon, 05 Sep 2022 17:33:57 +0000
+Message-ID: <189886.patch.dc903c15e649@nixpkgs.nixlore.dev>
+In-Reply-To: <189886@nixpkgs.nixlore.dev>
+References: <189886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189886/commits/dc903c15e649d22791ec415b988ea07180d0118c
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-* [Changelog](https://github.com/crow-translate/crow-translate/releases)
-* Fix audio support (https://github.com/crow-translate/crow-translate/issues/177):
-test with `result/bin/crow -u "Hello world!"`
-* add version test
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189886
-base-commit: cd8ac58dc8aed11428967fb53317b75e55e5b12d
+ .../misc/crow-translate/default.nix           | 29 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/crow-translate/default.nix b/pkgs/applications/misc/crow-translate/default.nix
+index 37ad59eb0207..f05c8bdcb2d0 100644
+--- a/pkgs/applications/misc/crow-translate/default.nix
++++ b/pkgs/applications/misc/crow-translate/default.nix
+@@ -12,15 +12,18 @@
+ , qtx11extras
+ , qttranslations
+ , wrapQtAppsHook
++, gst_all_1
++, testers
++, crow-translate
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "crow-translate";
+-  version = "2.9.12";
++  version = "2.10.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/${pname}/${pname}/releases/download/${version}/${pname}-${version}-source.tar.gz";
+-    hash = "sha256-JkAykc5j5HMkK48qAm876A2zBD095CG/yR4TyXAdevM=";
++    hash = "sha256-ayEt4PI15NjlmFrDEa6Ipbn94nN9Ga7jThnIVBWPgKw=";
+   };
+ 
+   patches = [
+@@ -31,6 +34,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace data/io.crow_translate.CrowTranslate.desktop \
++      --replace "Exec=qdbus" "Exec=${lib.getBin qttools}/bin/qdbus"
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
+@@ -44,18 +52,27 @@ stdenv.mkDerivation rec {
+     tesseract4
+     qtmultimedia
+     qtx11extras
+-  ];
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++  ]);
+ 
+-  postInstall = ''
+-    substituteInPlace $out/share/applications/io.crow_translate.CrowTranslate.desktop \
+-      --replace "Exec=qdbus" "Exec=${lib.getBin qttools}/bin/qdbus"
++  preFixup = ''
++    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = crow-translate;
++  };
++
+   meta = with lib; {
+     description = "A simple and lightweight translator that allows to translate and speak text using Google, Yandex and Bing";
+     homepage = "https://crow-translate.github.io/";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.linux;
++    mainProgram = "crow";
+   };
+ }
