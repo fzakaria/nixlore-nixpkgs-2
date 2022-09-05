@@ -1,15 +1,15 @@
-From: "martiert" <martiert@users.noreply.github.com>
+From: "cmoog" <cmoog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Support adding a list of credentials to fido2luks
-Date: Mon, 05 Sep 2022 06:43:00 +0000
-Message-ID: <188009.c1236598291@nixpkgs.nixlore.dev>
-In-Reply-To: <188009@nixpkgs.nixlore.dev>
-References: <188009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firewall: add warning when firewall used with docker
+Date: Mon, 05 Sep 2022 13:34:14 +0000
+Message-ID: <187637.c1237039801@nixpkgs.nixlore.dev>
+In-Reply-To: <187637@nixpkgs.nixlore.dev>
+References: <187637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009#issuecomment-1236598291
-X-GitHub-Login: martiert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187637#issuecomment-1237039801
+X-GitHub-Login: cmoog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I re-add @dasJ as reviewer? I see I accidentially removed him, and the cog on the reviewers list is not there.
+I'm going to close this as unresolved to unclutter the pending PR list. That said, I still think this is a major security problem that warrants a hot fix.
