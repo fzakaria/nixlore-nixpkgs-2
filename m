@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gyb: init at 1.62
-Date: Mon, 05 Sep 2022 07:20:51 +0000
-Message-ID: <173077.merged.1662362451@nixpkgs.nixlore.dev>
-In-Reply-To: <173077@nixpkgs.nixlore.dev>
-References: <173077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud: 3.5.0 -> 3.6.2
+Date: Mon, 05 Sep 2022 13:05:09 +0000
+Message-ID: <173148.c1236994882@nixpkgs.nixlore.dev>
+In-Reply-To: <173148@nixpkgs.nixlore.dev>
+References: <173148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173077
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173148#issuecomment-1236994882
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e0e743b93b0bb65878595d5e56c506f73a6ac49.
+Thanks @onny, much appreciated!
