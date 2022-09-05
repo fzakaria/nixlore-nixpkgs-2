@@ -1,17 +1,18 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 1.6.0 -> 2.0.0
-Date: Mon, 05 Sep 2022 16:40:13 +0000
-Message-ID: <189859.r1096661907@nixpkgs.nixlore.dev>
-In-Reply-To: <189859@nixpkgs.nixlore.dev>
-References: <189859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.11.2 -> 8.12.0
+Date: Mon, 05 Sep 2022 16:45:13 +0000
+Message-ID: <189817.c1237296923@nixpkgs.nixlore.dev>
+In-Reply-To: <189817@nixpkgs.nixlore.dev>
+References: <189817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189859#pullrequestreview-1096661907
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189817#issuecomment-1237296923
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This derivation exposes a `config` executable. Should we rename it to `gitleaks-config`?
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+I'd prefer to leave it as it is. Because I'm not aware of it's use/consequences.
+Maybe package maintainer @fab can tell.
