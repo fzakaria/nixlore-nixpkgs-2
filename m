@@ -1,79 +1,39 @@
-From: "Heinz Deinhart" <heinz@nix.at>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddnet: 16.3.1 -> 16.3.2
-Date: Mon, 05 Sep 2022 10:12:40 +0000
-Message-ID: <189833.patch.f906897d4b88@nixpkgs.nixlore.dev>
-In-Reply-To: <189833@nixpkgs.nixlore.dev>
-References: <189833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helix: install completion
+Date: Mon, 05 Sep 2022 10:12:55 +0000
+Message-ID: <189834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189833/commits/f906897d4b8829159b27f17accfefddb9ad3effd
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189834
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ddnet/default.nix    | 12 +++++++++---
- pkgs/top-level/all-packages.nix |  4 +++-
- 2 files changed, 12 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index ba2050e41b84..29cfa25b8c34 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -22,17 +22,21 @@
- , vulkan-loader
- , glslang
- , spirv-tools
-+, Carbon
-+, Cocoa
-+, OpenGL
-+, Security
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "16.3.1";
-+  version = "16.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0SkTIpCnoEbu1sOagYjHBHj1I3EgLwJ8sYxWqnJGYLc=";
-+    sha256 = "sha256-VvMcb3Im071MZmOvTOu7zRNKcp5dSJGS3kMvTLD/sFQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja pkg-config ];
-@@ -56,7 +60,7 @@ stdenv.mkDerivation rec {
-     vulkan-headers
-     glslang
-     spirv-tools
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa OpenGL Security ];
- 
-   cmakeFlags = [
-     "-DCMAKE_BUILD_TYPE=Release"
-@@ -82,5 +86,7 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ sirseruju lom ];
-     mainProgram = "DDNet";
-+    # error: use of undeclared identifier 'pthread_attr_set_qos_class_np'
-+    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5559b619a8e9..c3c31988ada6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32915,7 +32915,9 @@ with pkgs;
-     stdenv = gcc10StdenvCompat;
-   };
- 
--  ddnet = callPackage ../games/ddnet { };
-+  ddnet = callPackage ../games/ddnet {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL Security;
-+  };
- 
-   devilutionx = callPackage ../games/devilutionx {
-     SDL2 = SDL2.override {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189834
+base-commit: 4c1f1c5853ad53ab836bfc8a68b40ab32b48f67d
