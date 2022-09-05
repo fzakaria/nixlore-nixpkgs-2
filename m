@@ -1,23 +1,23 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
-Date: Mon, 05 Sep 2022 15:31:33 +0000
-Message-ID: <189868.rc963011247@nixpkgs.nixlore.dev>
-In-Reply-To: <189868.rc963007912@nixpkgs.nixlore.dev>
-References: <189868@nixpkgs.nixlore.dev> <189868.rc963007912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmate: Update version
+Date: Mon, 05 Sep 2022 15:32:11 +0000
+Message-ID: <189870.rc963011623@nixpkgs.nixlore.dev>
+In-Reply-To: <189870.patch.dc66f772339d@nixpkgs.nixlore.dev>
+References: <189870@nixpkgs.nixlore.dev> <189870.patch.dc66f772339d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#discussion_r963011247
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189870#discussion_r963011623
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23041,7 +23041,13 @@ with pkgs;
+> diff --git a/pkgs/servers/tmate-ssh-server/default.nix b/pkgs/servers/tmate-ssh-server/default.nix
+> @@ -3,13 +3,13 @@
 >  
->    onlyoffice-documentserver = callPackage ../servers/onlyoffice-documentserver { };
->  
-> -  outline = callPackage ../servers/web-apps/outline { };
-> +  outline = callPackage ../servers/web-apps/outline (
+>  stdenv.mkDerivation rec {
+>    pname = "tmate-ssh-server";
+> -  version = "2.3.0";
+> +  version = "unstable-2021-10-17";
 
-Oh, yeah, I can drop `self` all together.
+Did you try to contact upstream to do a release BTW?
