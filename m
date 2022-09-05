@@ -1,27 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] bob: init at 0.5.3
-Date: Mon, 05 Sep 2022 16:51:41 +0000
-Message-ID: <189832.rc963053058@nixpkgs.nixlore.dev>
-In-Reply-To: <189832.rc963028204@nixpkgs.nixlore.dev>
-References: <189832@nixpkgs.nixlore.dev> <189832.rc963028204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 9.2.0 -> 9.2.2
+Date: Mon, 05 Sep 2022 16:54:09 +0000
+Message-ID: <189862.c1237304966@nixpkgs.nixlore.dev>
+In-Reply-To: <189862@nixpkgs.nixlore.dev>
+References: <189862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#discussion_r963053058
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189862#issuecomment-1237304966
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "sha256-JG1fysCqqd/MwpNhKJwLr4cTGq4/88f9OMMapb+r3bc=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-R+zXGR5isoo76oc4lsFf9uCM0Kyi8dQiKEg4BUxtv+k=";
-> +
-> +  excludedPackages = ["example/server-db" "test/e2e"];
-> +
-> +  doCheck = false;
+Result of `nixpkgs-review pr 189862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You can add `git` to `buildInputs`. If the tests requires network access then it won't work, and then just add a comment stating `tests require network access`. Otherwise you may also need `leaveDotGit` or `deepClone`. Search in nixpkgs with those keywords for various usage examples.
+  1 package built:
+
+- flyway
