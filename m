@@ -1,25 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libAfterImage: fix compatibility with giflib 5
-Date: Mon, 05 Sep 2022 14:08:23 +0000
-Message-ID: <189675.rc962945350@nixpkgs.nixlore.dev>
-In-Reply-To: <189675.rc962314900@nixpkgs.nixlore.dev>
-References: <189675@nixpkgs.nixlore.dev> <189675.rc962314900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 7.3.1 -> 7.4.1
+Date: Mon, 05 Sep 2022 14:10:16 +0000
+Message-ID: <189759.rc962947107@nixpkgs.nixlore.dev>
+In-Reply-To: <189759.patch.fca3ab75121a@nixpkgs.nixlore.dev>
+References: <189759@nixpkgs.nixlore.dev> <189759.patch.fca3ab75121a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189675#discussion_r962945350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759#discussion_r962947107
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
-> @@ -54,6 +54,13 @@ stdenv.mkDerivation {
->        # workaround '-p0' patchflags below.
->        stripLen = 1;
->      })
-> +
-> +    # fix https://github.com/root-project/root/issues/10990
-> +    (fetchpatch {
-> +      url = "https://github.com/root-project/root/pull/11243/commits/e177a477b0be05ef139094be1e96a99ece06350a.diff";
+> diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+> @@ -23,13 +23,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "Taiko2k";
+>      repo = "TauonMusicBox";
+>      rev = "v${version}";
+> -    sha256 = "sha256-g3mRVPOXU3N+MApLaHAAIIsVuVv2GeB1Nj//8tuS0oI=";
+> +    sha256 = "sha256-pat6vkxeAOsh2OmnMreBAhG3AtvrXCCusCO/N1Z4Iy4=";
+> +    fetchSubmodules = true;
 
-True, file ending does not matter. I moved the PR link into the comment because then you can just click on it and be where you want. If you click on the patch link then github redirects you to a link without the pull request.
+```suggestion
+    fetchSubmodules = true;
+    sha256 = "sha256-pat6vkxeAOsh2OmnMreBAhG3AtvrXCCusCO/N1Z4Iy4=";
+```
+since it influences the hash but more important we should use our, not vendored versions of those libraries. I just did a quick check and we should have them in nixpkgs already.
