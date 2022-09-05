@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] paperless: move `PYTHONPATH` definition to module
-Date: Mon, 05 Sep 2022 13:38:33 +0000
-Message-ID: <189856.rc962918441@nixpkgs.nixlore.dev>
-In-Reply-To: <189856.rc962916698@nixpkgs.nixlore.dev>
-References: <189856@nixpkgs.nixlore.dev> <189856.rc962916698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
+Date: Mon, 05 Sep 2022 13:41:20 +0000
+Message-ID: <189582.c1237051261@nixpkgs.nixlore.dev>
+In-Reply-To: <189582@nixpkgs.nixlore.dev>
+References: <189582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189856#discussion_r962918441
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1237051261
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -179,11 +179,7 @@ python.pkgs.pythonPackages.buildPythonApplication rec {
->    '';
->  
->    passthru = {
-> -    inherit python;
+> That's why I tried to modify the library in the location where it gets copied from.
 
-Are you talking about the `passthru.pythonPath` removal?
+It may not be important, but my idea was the make loop might have been caused by the timestamp update and it thinking it had to copy it over again.
