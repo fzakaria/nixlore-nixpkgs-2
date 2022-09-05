@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gehomesdk: 0.5.0 -> 0.5.6
-Date: Mon, 05 Sep 2022 01:01:02 +0000
-Message-ID: <189786.patch.2f70a93b3c55@nixpkgs.nixlore.dev>
-In-Reply-To: <189786@nixpkgs.nixlore.dev>
-References: <189786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seqtk: init at 1.3
+Date: Mon, 05 Sep 2022 01:04:50 +0000
+Message-ID: <189674.rc962399359@nixpkgs.nixlore.dev>
+In-Reply-To: <189674.patch.2beb26b45be7@nixpkgs.nixlore.dev>
+References: <189674@nixpkgs.nixlore.dev> <189674.patch.2beb26b45be7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189786/commits/2f70a93b3c55418f9aaa8b6bb077db74e65c508f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189674#discussion_r962399359
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/biology/seqtk/default.nix b/pkgs/applications/science/biology/seqtk/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Toolkit for processing sequences in FASTA/Q formats";
+> +    license = licenses.mit;
+> +    homepage = "https://github.com/lh3/seqtk";
+> +    platforms = platforms.all;
+> +    broken = stdenv.isDarwin && stdenv.isAarch64; #depends on isa-l which I could not build on darwin arch64 with clang
 
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index b87182abdbd6..0acd9b6f104e 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "gehomesdk";
--  version = "0.5.0";
-+  version = "0.5.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-XxJEiWiblnvKCfcM8sNFEjV2gw7cc7A9P6H4JEAleRQ=";
-+    sha256 = "sha256-EW26TzmD+F2IkzJkcoUdfYIJ3vkBYQhIFiEqnfDSmiw=";
-   };
- 
-   propagatedBuildInputs = [
+Given that `isa-l` is now broken, I believe this will be solved "transitively", obviating the need for this line.
