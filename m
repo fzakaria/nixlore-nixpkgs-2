@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix the problem of forgotten `runHook {pre,post}*` calls
-Date: Fri, 19 Aug 2022 13:46:37 +0000
-Message-ID: <175605.c1220703251@nixpkgs.nixlore.dev>
-In-Reply-To: <175605@nixpkgs.nixlore.dev>
-References: <175605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmview: fix missing wrapper
+Date: Mon, 05 Sep 2022 15:13:56 +0000
+Message-ID: <175589.c1237190297@nixpkgs.nixlore.dev>
+In-Reply-To: <175589@nixpkgs.nixlore.dev>
+References: <175589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175605#issuecomment-1220703251
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175589#issuecomment-1237190297
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/low-effort-and-high-impact-tasks/21095/7
+Thanks for the fix @workflow! I've taken the liberty of updating it to avoid the double wrapping, as suggested by @klemensn.
