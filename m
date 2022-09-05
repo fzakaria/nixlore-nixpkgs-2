@@ -1,35 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seqtk: init at 1.3
-Date: Mon, 05 Sep 2022 14:04:00 +0000
-Message-ID: <189674.c1237087259@nixpkgs.nixlore.dev>
-In-Reply-To: <189674@nixpkgs.nixlore.dev>
-References: <189674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opencascade-occt_7-4 init version freeze at 7.4.0p1
+Date: Mon, 05 Sep 2022 14:05:49 +0000
+Message-ID: <189762.c1237089947@nixpkgs.nixlore.dev>
+In-Reply-To: <189762@nixpkgs.nixlore.dev>
+References: <189762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189674#issuecomment-1237087259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189762#issuecomment-1237089947
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- id: macstadium-x86-44911362 ╱ system: x86_64-darwin ╱
-Cannot nix-instantiate `seqtk.passthru.tests' because:
-error: attribute 'tests' in selection path 'seqtk.passthru.tests' not found
-this derivation will be built:
-  /nix/store/fjpp8i7k4myvqkiqi8mj4xcvvacx8k3q-seqtk-1.3.drv
-building '/nix/store/fjpp8i7k4myvqkiqi8mj4xcvvacx8k3q-seqtk-1.3.drv'...
-unpacking sources
-unpacking source archive /nix/store/z0c2xkca8y3jb7b45619ifwkfa8mnkiv-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-build flags: SHELL=/nix/store/0mla8zh94c2a15vkzllb20saml52149p-bash-5.1-p16/bin/bash
-gcc -g -Wall -O2 -Wno-unused-function seqtk.c -o seqtk -lz -lm
-/nix/store/0mla8zh94c2a15vkzllb20saml52149p-bash-5.1-p16/bin/bash: line 1: gcc: command not found
-make: *** [Makefile:8: seqtk] Error 127
-```
+> So it is just a hypothetical use case? nixpkgs tries to keep as little versions of software as possible to reduce maintenance burden of old and dated versions of software.
 
-Either we use gccStdenv or mark it disable on darwin.
+I know someone who is currently doing gsoc that would have an issue solved if this was merged.
+
+I'll happily commit to maintaining it, and if it causes any tree wide issues I'm fine with dropping it. Ideally it would be temporary like was done with e.g. xmonad_0_17_0
+
+
+
+> I think we should only add the pinned 7.4 version if it is required for a package in nixpkgs. So when adding `topologic` to nixpkgs, it would be okay to add the pinned 7.4 version of opencascade.
+> 
+> If we add it, it should be in a `opencascade-occt/7.4.nix` file instead of a separate directory.
+
+I mean it could be a part of a topologic pr then, but I'll probably not have that done anytime soon.
+
+If it's not able to be merged before I'll just have people clone the branch I'm pushing from and install
+it with that until then I suppose.
