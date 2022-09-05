@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: libs to enable wayland native
-Date: Sun, 04 Sep 2022 17:48:55 +0000
-Message-ID: <160234.c1236387131@nixpkgs.nixlore.dev>
-In-Reply-To: <160234@nixpkgs.nixlore.dev>
-References: <160234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compdb: init at 0.2.0
+Date: Mon, 05 Sep 2022 10:09:09 +0000
+Message-ID: <160492.rc962735066@nixpkgs.nixlore.dev>
+In-Reply-To: <160492.patch.771332fa6104@nixpkgs.nixlore.dev>
+References: <160492@nixpkgs.nixlore.dev> <160492.patch.771332fa6104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160234#issuecomment-1236387131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160492#discussion_r962735066
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably need to add the drivers for your graphics card to https://search.nixos.org/options?query=hardware.opengl.extraPackages.
+> diff --git a/pkgs/development/python-modules/compdb/default.nix b/pkgs/development/python-modules/compdb/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Sarcasm";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0ssq26hp7590zpygxmbyx5z0mqbcajbk94rwlipymj9qsam9s8wy";
+> +  };
+> +
+> +  checkPhase = ''
+
+Could this be replaced with just adding `checkInputs = [ pytestCheckHook ];`. It should execute the tests automatically
