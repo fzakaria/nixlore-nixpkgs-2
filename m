@@ -1,79 +1,84 @@
-From: =?utf-8?q?=EF=BD=88=EF=BD=89=EF=BD=8C=EF=BD=8A=EF=BD=95=EF=BD=93=EF=BD=94?= =?utf-8?q?=EF=BD=89?= <hiljusti@so.dang.cool>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findup: init at 1.0
-Date: Mon, 05 Sep 2022 14:26:13 +0000
-Message-ID: <189861.patch.e0c0da0f3a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <189861@nixpkgs.nixlore.dev>
-References: <189861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
+Date: Mon, 05 Sep 2022 14:32:34 +0000
+Message-ID: <189582.c1237130558@nixpkgs.nixlore.dev>
+In-Reply-To: <189582@nixpkgs.nixlore.dev>
+References: <189582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189861/commits/e0c0da0f3a8e1da337e19cc8104002b2275776f2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1237130558
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f78e768d4971cabd98bf078f2c0113aafbd939f8)
----
- pkgs/tools/misc/findup/default.nix | 39 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/misc/findup/default.nix
+I don't think timestamps are even a consideration to the current Makefile w/r/t the `cp`, here's a log where i removed the `preCheck` and added abunch of additional `echo "Make #*"`s and `make`s after the main build. As you can see, it always runs the `cp`.
+```
+Make #4
+make  all-recursive
 
-diff --git a/pkgs/tools/misc/findup/default.nix b/pkgs/tools/misc/findup/default.nix
-new file mode 100644
-index 000000000000..0b7d687922f4
---- /dev/null
-+++ b/pkgs/tools/misc/findup/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, stdenv, fetchFromGitHub, zig, testers, findup }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "findup";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hiljusti";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-erlKIiYYlWnhoeD3FnKdxnHjfGmmJVXk44DUja5Unig=";
-+  };
-+
-+  nativeBuildInputs = [ zig ];
-+
-+  # Builds and installs (at the same time) with Zig.
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  # Give Zig a directory for intermediate work.
-+  preInstall = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    zig build -Drelease-safe -Dcpu=baseline --prefix $out
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.version = testers.testVersion { package = findup; };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/hiljusti/findup";
-+    description = "Search parent directories for sentinel files";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hiljusti ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0161438cdf5..66ddefe1b915 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5858,6 +5858,8 @@ with pkgs;
- 
-   findutils = callPackage ../tools/misc/findutils { };
- 
-+  findup = callPackage ../tools/misc/findup { };
-+
-   bsd-finger = callPackage ../tools/networking/bsd-finger { };
-   bsd-fingerd = bsd-finger.override({ buildClient = false; });
- 
+[make stuff]
+
+Making all in src
+make[2]: Entering directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+cp .libs/justenoughharfbuzz.so .libs/justenoughfontconfig.so  .libs/justenoughlibtexpdf.so .libs/fontmetrics.so .libs/svg.so .libs/justenoughicu.so ..
+make[2]: Leaving directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+
+[make stuff]
+
+Make #5
+make  all-recursive
+
+[make stuff]
+
+Making all in src
+make[2]: Entering directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+cp .libs/justenoughharfbuzz.so .libs/justenoughfontconfig.so  .libs/justenoughlibtexpdf.so .libs/fontmetrics.so .libs/svg.so .libs/justenoughicu.so ..
+make[2]: Leaving directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+
+[make stuff]
+
+Make #6
+make  all-recursive
+
+[make stuff]
+
+Making all in src
+make[2]: Entering directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+cp .libs/justenoughharfbuzz.so .libs/justenoughfontconfig.so  .libs/justenoughlibtexpdf.so .libs/fontmetrics.so .libs/svg.so .libs/justenoughicu.so ..
+make[2]: Leaving directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+
+[make stuff]
+
+running tests
+check flags: -j12 -l12 SHELL=/nix/store/db7n4xkfng8y4c3klp6bjppaws3rphq6-bash-5.1-p16/bin/bash VERBOSE=y check
+make  all-recursive
+
+[make stuff]
+
+Making all in src
+make[2]: Entering directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+cp .libs/justenoughharfbuzz.so .libs/justenoughfontconfig.so  .libs/justenoughlibtexpdf.so .libs/fontmetrics.so .libs/svg.so .libs/justenoughicu.so ..
+make[2]: Leaving directory '/private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/src'
+
+[make stuff]
+
+touch .built-subdirs
+output=/var/folders/d5/pfw86dn93qddkrsqqskfx10m0000gn/T/selfcheck-XXXXXX.pdf.CpVZjmFD
+trap 'rm -f ' EXIT HUP TERM
+echo "<sile>foo</sile>" | ./sile -o  -
+/nix/store/b22nd1q0d73b9nfybv7k5ahqvq98xz5a-poppler-utils-22.08.0/bin/pdfinfo  | /nix/store/jdvpk1v5a1bbzfjm510b97p0bh7vnc5q-gnugrep-3.7/bin/grep "SILE v0.14.1"
+SILE v0.14.1 (Lua 5.3)
+/nix/store/5kjz4r98hwhlijr8z1rssr26wh04ywp9-lua-5.3.6/bin/lua: error loading module 'justenoughlibtexpdf' from file './justenoughlibtexpdf.so':
+        dlopen(./justenoughlibtexpdf.so, 6): Library not loaded: /nix/store/n50ba504727qq38rck880ggkkzji4y2b-sile-0.14.1/lib/libtexpdf.0.dylib
+  Referenced from: /private/tmp/nix-build-sile-0.14.1.drv-0/sile-0.14.1/justenoughlibtexpdf.so
+  Reason: image not found
+```
+https://github.com/sile-typesetter/sile/blob/a88575e416e20cfda46405dec7a8ac2c3b638188/src/Makefile.am#L64-L65
+
+I don't really deal with plain Makefiles and don't know how exactly to write this to affect all libs, but wouldn't this need to look smth like
+```make
+../justenoughlibtexpdf.@SHARED_LIB_EXT@: .libs/justenoughlibtexpdf.@SHARED_LIB_EXT@
+	cp .libs/justenoughlibtexpdf.@SHARED_LIB_EXT@ ../
+```
+for Make to care about timestamps?
