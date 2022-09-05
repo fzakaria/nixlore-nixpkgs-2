@@ -1,43 +1,71 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: use withPgtk option more
-Date: Mon, 05 Sep 2022 23:35:07 +0000
-Message-ID: <189929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: use withPgtk option more
+Date: Mon, 05 Sep 2022 23:35:08 +0000
+Message-ID: <189929.patch.6d0e82f11aea@nixpkgs.nixlore.dev>
+In-Reply-To: <189929@nixpkgs.nixlore.dev>
+References: <189929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189929/commits/6d0e82f11aeaef74f8f9adcf18c1c77df8c8e2c6
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I think something like this is needed to fix https://github.com/nix-community/emacs-overlay/runs/8170666387?check_suite_focus=true#step:6:35752
-
-Tested together with my overlay PR https://github.com/nix-community/emacs-overlay/pull/240 to build and run `emacsPgtk`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- do not require X when withPgtk is true
+- make default settings and boolean logic consistent with withPgtk setting
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189929
-base-commit: 24b025c6153bef547295d0db084d80c6d62d5baf
+ pkgs/applications/editors/emacs/generic.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 6a1f199461ac..34853b890417 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -15,10 +15,10 @@
+ , libgccjit, targetPlatform, makeWrapper # native-comp params
+ , fetchFromSavannah
+ , systemd ? null
+-, withX ? !stdenv.isDarwin
++, withX ? !stdenv.isDarwin && !withPgtk
+ , withNS ? stdenv.isDarwin
+ , withGTK2 ? false, gtk2-x11 ? null
+-, withGTK3 ? false, gtk3-x11 ? null, gsettings-desktop-schemas ? null
++, withGTK3 ? withPgtk, gtk3-x11 ? null, gsettings-desktop-schemas ? null
+ , withXwidgets ? false, webkitgtk ? null, wrapGAppsHook ? null, glib-networking ? null
+ , withMotif ? false, motif ? null
+ , withSQLite3 ? false
+@@ -29,7 +29,7 @@
+ , nativeComp ? true
+ , withAthena ? false
+ , withToolkitScrollBars ? true
+-, withPgtk ? false
++, withPgtk ? false, gtk3 ? null
+ , withXinput2 ? withX && lib.versionAtLeast version "29"
+ , withImageMagick ? lib.versionOlder version "27" && (withX || withNS)
+ , toolkit ? (
+@@ -45,9 +45,10 @@ assert stdenv.isDarwin -> libXaw != null;       # fails to link otherwise
+ assert withNS -> !withX;
+ assert withNS -> stdenv.isDarwin;
+ assert (withGTK2 && !withNS) -> withX;
+-assert (withGTK3 && !withNS) -> withX;
+-assert withGTK2 -> !withGTK3 && gtk2-x11 != null;
+-assert withGTK3 -> !withGTK2 && gtk3-x11 != null;
++assert (withGTK3 && !withNS) -> withX || withPgtk;
++assert withGTK2 -> !withGTK3 && gtk2-x11 != null && !withPgtk;
++assert withGTK3 -> !withGTK2 && ((gtk3-x11 != null) || withPgtk);
++assert withPgtk -> withGTK3 && !withX && gtk3 != null;
+ assert withXwidgets -> withGTK3 && webkitgtk != null;
+ 
+ 
+@@ -134,7 +135,9 @@ let emacs = stdenv.mkDerivation (lib.optionalAttrs nativeComp {
+     ++ lib.optionals withImageMagick [ imagemagick ]
+     ++ lib.optionals (stdenv.isLinux && withX) [ m17n_lib libotf ]
+     ++ lib.optional (withX && withGTK2) gtk2-x11
+-    ++ lib.optionals (withX && withGTK3) [ gtk3-x11 gsettings-desktop-schemas ]
++    ++ lib.optional (withX && withGTK3) gtk3-x11
++    ++ lib.optional withGTK3 gsettings-desktop-schemas
++    ++ lib.optional withPgtk gtk3
+     ++ lib.optional (withX && withMotif) motif
+     ++ lib.optional withSQLite3 sqlite
+     ++ lib.optional withWebP libwebp
