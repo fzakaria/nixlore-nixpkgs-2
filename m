@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnet-sdk_3: 3.1.420 -> 3.1.422
-Date: Sun, 04 Sep 2022 16:55:55 +0000
-Message-ID: <181520.rc962342512@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 05:23:29 +0000
+Message-ID: <181520.rc962486954@nixpkgs.nixlore.dev>
 In-Reply-To: <181520.rc956780457@nixpkgs.nixlore.dev>
 References: <181520@nixpkgs.nixlore.dev> <181520.rc956780457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181520#discussion_r962342512
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181520#discussion_r962486954
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Packages that only apply to .NET 5 and up
 > +    if [[ ! ( "$version" =~ ^[1-3]\. ) ]]; then
 
-For reference, that should also happen on line 240. Should probably create a `versionOlder` function in bash that does the `nix eval` to reduce code repetition.
+Ok, I updated the checks to use `versionOlder`.
