@@ -1,40 +1,47 @@
-From: "bwlang" <bwlang@users.noreply.github.com>
+From: "Brad Langhorst" <langhorst@neb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/domoticz: adds automatic firewall rules
-Date: Mon, 05 Sep 2022 00:07:13 +0000
-Message-ID: <189782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/domoticz: opens firewall for specified port
+Date: Mon, 05 Sep 2022 00:07:14 +0000
+Message-ID: <189782.patch.93f8c340a47e@nixpkgs.nixlore.dev>
+In-Reply-To: <189782@nixpkgs.nixlore.dev>
+References: <189782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189782/commits/93f8c340a47e9c89e1411ec0e8e34583a4dfa280
 X-GitHub-Login: bwlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds an option to  apply firewall rules (as is done by the plex package).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189782
-base-commit: eb3d3b2e9049e2fcf812e29c6636830cac3e0733
+ nixos/modules/services/misc/domoticz.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/services/misc/domoticz.nix b/nixos/modules/services/misc/domoticz.nix
+index 3358b4de466a..7f3fb4edd054 100644
+--- a/nixos/modules/services/misc/domoticz.nix
++++ b/nixos/modules/services/misc/domoticz.nix
+@@ -26,6 +26,14 @@ in {
+         description = lib.mdDoc "Port to bind to for HTTP, set to 0 to disable HTTP.";
+       };
+ 
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Open ports in the firewall for domoticz.
++        '';
++      };
++
+     };
+ 
+   };
+@@ -46,6 +54,9 @@ in {
+       };
+     };
+ 
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
+   };
+ 
+ }
