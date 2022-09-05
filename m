@@ -1,13 +1,13 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amdgpu-pro: 17.40 -> 21.30
-Date: Mon, 05 Sep 2022 08:09:28 +0000
-Message-ID: <151019.rc962610129@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 13:31:18 +0000
+Message-ID: <151019.rc962911815@nixpkgs.nixlore.dev>
 In-Reply-To: <151019.rc962367251@nixpkgs.nixlore.dev>
 References: <151019@nixpkgs.nixlore.dev> <151019.rc962367251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#discussion_r962610129
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151019#discussion_r962911815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    curlOpts = "--referer http://support.amd.com/en-us/kb-articles/Pages/AMD-Radeon-GPU-PRO-Linux-Beta-Driver%e2%80%93Release-Notes.aspx";
 > +    url = "https://drivers.amd.com/drivers/linux/amdgpu-pro-${build}-ubuntu-20.04.tar.xz";
 
-not sure if such a file is still available. they have some installer here https://www.amd.com/de/support/linux-drivers
+Yeah, https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=amdgpu-pro-installer#n30 definitely giving that update a pass.
