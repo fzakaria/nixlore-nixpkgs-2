@@ -1,17 +1,21 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 20220903-194523-3bb1ed61 -> 20220905-102802-7d4b8249
-Date: Mon, 05 Sep 2022 23:14:46 +0000
-Message-ID: <189927.r1096798125@nixpkgs.nixlore.dev>
-In-Reply-To: <189927@nixpkgs.nixlore.dev>
-References: <189927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 5.0.1 -> 6.0.0
+Date: Mon, 05 Sep 2022 23:21:11 +0000
+Message-ID: <189905.c1237520770@nixpkgs.nixlore.dev>
+In-Reply-To: <189905@nixpkgs.nixlore.dev>
+References: <189905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189927#pullrequestreview-1096798125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189905#issuecomment-1237520770
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 189905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  3 packages built:
+
+- discourse
+- discourseAllPlugins
+- oxipng
