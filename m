@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] flexget: 3.3.29 -> 3.3.30
-Date: Mon, 05 Sep 2022 06:39:00 +0000
-Message-ID: <189813.patch.9827aa690448@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] exploitdb: 2022-09-21 -> 2022-09-22
+Date: Mon, 05 Sep 2022 06:39:01 +0000
+Message-ID: <189813.patch.93865404d45b@nixpkgs.nixlore.dev>
 In-Reply-To: <189813@nixpkgs.nixlore.dev>
 References: <189813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/9827aa69044853b9ec53f5c09f826963fcde3b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/93865404d45be1f211cc5d035fd01d38c24cd586
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 32d451be6ad8..79ed104def08 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 6aa218fa01fc..f2825d70cadb 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.3.29";
-+  version = "3.3.30";
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2022-09-21";
++  version = "2022-09-22";
  
-   # Fetch from GitHub in order to use `requirements.in`
    src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BUOjcde6/9IzkEBR1TsDBPr4rArRs83X/vwYQr+72ww=";
-+    hash = "sha256-LwMbqweRtH0l+89pRns6VbQgWOy3j34i76IwYdOUW0M=";
+     owner = "offensive-security";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7czJSf6PgYSTsT2ApUvVxhuxOKN2o/wQKEUWZ68g1VM=";
++    hash = "sha256-AG9CgZbh0JN5fhLOV055YrnFbllLEAG5fYXYoLA0sxM=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
