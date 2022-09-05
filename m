@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system/boot: disk partition temporary mounting leaked
-Date: Mon, 05 Sep 2022 01:14:24 +0000
-Message-ID: <187072.c1236458847@nixpkgs.nixlore.dev>
-In-Reply-To: <187072@nixpkgs.nixlore.dev>
-References: <187072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazarr: 1.0.3 -> 1.1.1
+Date: Mon, 05 Sep 2022 10:25:07 +0000
+Message-ID: <187158.c1236819144@nixpkgs.nixlore.dev>
+In-Reply-To: <187158@nixpkgs.nixlore.dev>
+References: <187158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187072#issuecomment-1236458847
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187158#issuecomment-1236819144
+X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have an empty disk, but I want to re-format
-
-That's exactly what `NIXOS_LUSTRATE` is for.
+@onny I added the source provenance, and bumped it to 1.1.1. To start bazarr you have to specify a writable location for the config like this `bazarr  --config '/var/lib/bazarr'` otherwise, it will try to write into nix store.
