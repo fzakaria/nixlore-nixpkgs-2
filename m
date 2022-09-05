@@ -1,89 +1,103 @@
-From: "harvidsen" <hakon.arvidsen@eviny.no>
+From: =?utf-8?b?S3Jpc3RvZmZlciBLLiBGw7hsbGVzZGFs?= <kristoffer.follesdal@eviny.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.databricks-sql-connector: init at 2.0.5
-Date: Mon, 05 Sep 2022 13:30:43 +0000
-Message-ID: <189855.patch.d240bf08af8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] databricks-sql-cli: init at 0.1.4
+Date: Mon, 05 Sep 2022 13:30:44 +0000
+Message-ID: <189855.patch.11a11704bc23@nixpkgs.nixlore.dev>
 In-Reply-To: <189855@nixpkgs.nixlore.dev>
 References: <189855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189855/commits/d240bf08af8ce1e888f54ca851086529e68dca6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189855/commits/11a11704bc2344ff1dd7b1098b7282377d7ff144
 X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../databricks-sql-connector/default.nix      | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/databricks-sql-connector/default.nix
+ .../misc/databricks-sql-cli/default.nix       | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/misc/databricks-sql-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/databricks-sql-connector/default.nix b/pkgs/development/python-modules/databricks-sql-connector/default.nix
+diff --git a/pkgs/applications/misc/databricks-sql-cli/default.nix b/pkgs/applications/misc/databricks-sql-cli/default.nix
 new file mode 100644
-index 000000000000..9c16f6267d79
+index 000000000000..61191374b6ea
 --- /dev/null
-+++ b/pkgs/development/python-modules/databricks-sql-connector/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/applications/misc/databricks-sql-cli/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
-+, buildPythonPackage
++, buildPythonApplication
 +, fetchFromGitHub
-+, thrift
-+, pandas
-+, pyarrow
++, fetchpatch
 +, poetry-core
++, pandas
++, prompt-toolkit
++, databricks-sql-connector
++, pygments
++, configobj
++, sqlparse
++, cli-helpers
++, click
 +, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "databricks-sql-connector";
-+  version = "2.0.5";
++buildPythonApplication rec {
++  pname = "databricks-sql-cli";
++  version = "0.1.4";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "databricks";
-+    repo = "databricks-sql-python";
++    repo = "databricks-sql-cli";
 +    rev = "v${version}";
-+    sha256 = "sha256-Qpdyn6z1mbO4bzyUZ2eYdd9pfIkIP/Aj4YgNXaYwxpE=";
++    sha256 = "sha256-gr7LJfnvIu2Jf1XgILqfZoi8CbXeQyq0g1wLEBa5TPM=";
 +  };
++
++  patches = [
++    # https://github.com/databricks/databricks-sql-cli/pull/38
++    (fetchpatch {
++      url = "https://github.com/databricks/databricks-sql-cli/commit/fc294e00819b6966f1605e5c1ce654473510aefe.patch";
++      sha256 = "sha256-QVrb7mD0fVbHrbrDywI6tsFNYM19x74LY8rhqqC8szE=";
++    })
++  ];
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace 'thrift = "^0.13.0"' 'thrift = ">=0.13.0,<1.0.0"'
++      --replace 'python = ">=3.7.1,<4.0"' 'python = ">=3.8,<4.0"' \
++      --replace 'pandas = "1.3.4"' 'pandas = "~1.4"'
 +  '';
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
++  nativeBuildInputs = [ poetry-core ];
 +
 +  propagatedBuildInputs = [
-+    thrift
++    prompt-toolkit
 +    pandas
-+    pyarrow
++    databricks-sql-connector
++    pygments
++    configobj
++    sqlparse
++    cli-helpers
++    click
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "tests/unit" ];
++  checkInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    description = "Databricks SQL Connector for Python";
-+    homepage = https://docs.databricks.com/dev-tools/python-sql-connector.html;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ harvidsen ];
++    description = "CLI for querying Databricks SQL";
++    homepage = "https://github.com/databricks/databricks-sql-cli";
++    license = licenses.databricks;
++    maintainers = with maintainers; [ kfollesdal ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb4600bcaaec..efd711b980a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2254,6 +2254,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff3535c7c78d..dbd3e959f836 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -430,6 +430,8 @@ with pkgs;
  
-   databricks-connect = callPackage ../development/python-modules/databricks-connect { };
+   cryptowatch-desktop = callPackage ../applications/finance/cryptowatch { };
  
-+  databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
++  databricks-sql-cli = python3Packages.callPackage ../applications/misc/databricks-sql-cli { };
 +
-   dataclasses = callPackage ../development/python-modules/dataclasses { };
- 
-   dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
+   datalad = callPackage ../applications/version-management/datalad {
+     python3 = python39;  # `boto` currently broken with Python3.10
+   };
