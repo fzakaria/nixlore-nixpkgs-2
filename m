@@ -1,36 +1,49 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/modules: add `definitionsWithLocations` to evaluated options
-Date: Mon, 05 Sep 2022 10:19:41 +0000
-Message-ID: <189836.patch.9f22df9a7f57@nixpkgs.nixlore.dev>
-In-Reply-To: <189836@nixpkgs.nixlore.dev>
-References: <189836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.nix-daemon: refactor into mkRemoteBuilderDesc
+Date: Mon, 05 Sep 2022 10:57:07 +0000
+Message-ID: <189837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189836/commits/9f22df9a7f575a172bfd222e9c01296bc9df3e6d
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189837
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This attr provides the location of each definition.
+I like to specify my builders on the go (for various reasons, there are many factors that decide where I build), in my shell.
+what I do is I export in my shell
+RUNNER1="xxxx"
+RUNNER2="yyyyy"
+then I can run any nix command and append a --option buiilders "$RUNNER1" (any combination of the $RUNNER).
 
-This is particularly useful for introspecting options of type
-`attrsOf`. E.g., it allows finding the location of a systemd
-service definition by parsing
-`options.systemd.services.definitionsWithLocations`.
+which are generated from "mkRemoteBuilderDesc" that I've copy/pasted in my flake.
+I would like to expose mkRemoteBuilderDesc somehow but not sure how to
+do so. In some file in lib/ ?
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/modules.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/modules.nix b/lib/modules.nix
-index d3a7fac82c4a..b6751d17f8f4 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -720,6 +720,7 @@ rec {
-         inherit (res.defsFinal') highestPrio;
-         definitions = map (def: def.value) res.defsFinal;
-         files = map (def: def.file) res.defsFinal;
-+        definitionsWithLocations = res.defsFinal;
-         inherit (res) isDefined;
-         # This allows options to be correctly displayed using `${options.path.to.it}`
-         __toString = _: showOption loc;
+GitHub: https://github.com/NixOS/nixpkgs/pull/189837
+base-commit: 83d73e9cbb8db8b655d2cd10fc1535ab93200e32
