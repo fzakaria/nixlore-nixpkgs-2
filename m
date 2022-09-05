@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phosh: 0.17 -> 0.21
-Date: Sun, 04 Sep 2022 17:25:49 +0000
-Message-ID: <183907.rc962345452@nixpkgs.nixlore.dev>
-In-Reply-To: <183907.patch.e665fa24f712@nixpkgs.nixlore.dev>
-References: <183907@nixpkgs.nixlore.dev> <183907.patch.e665fa24f712@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_jetbrains.jdk:_openjdk11_(11.0.13-b1751.25)_?= =?utf-8?q?=E2=86=92_openjdk17_(17.0.3-b469.37)?=
+Date: Mon, 05 Sep 2022 01:10:33 +0000
+Message-ID: <183763.rc962401951@nixpkgs.nixlore.dev>
+In-Reply-To: <183763.patch.420b83db3541@nixpkgs.nixlore.dev>
+References: <183763@nixpkgs.nixlore.dev> <183763.patch.420b83db3541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183907#discussion_r962345452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183763#discussion_r962401951
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-> @@ -21,44 +21,42 @@
+> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+> @@ -1,16 +1,24 @@
 > [...]
-> -        url = "https://github.com/swaywm/wlroots/commit/235bb6f2fcb8ee4174215ba74b5bc2f191c5960a.patch";
-> -        sha256 = "sha256-7AWBq12tF/781CmgvTaOvTIiiJMywxRn6eWp+jacdak=";
-> +        name = "seat-Allow-to-cancel-touches.patch";
-> +        url = "https://gitlab.freedesktop.org/wlroots/wlroots/-/commit/17b2b0663372.patch";
-> +        sha256 = "sha256-BAeXa3ZB5TXnlq0ZP2+rZlVXEPWpLP4Wi4TLwoXjkz4=";
->        })
-> +
-> +      ./0001-handle-outputs-that-arent-in-the-layout.patch
+>    src = fetchFromGitHub {
+>      owner = "JetBrains";
+>      repo = "JetBrainsRuntime";
+>      rev = "jb${version}";
+> -    sha256 = "sha256-TPNYZUkAoiZfp7Ci3fslKnRNGY1lnyIhXYUt6J31lwI=";
+> +    hash =
+> +     # Upstream issue: https://github.com/JetBrains/JetBrainsRuntime/issues/163
+> +     if stdenv.isDarwin then "sha256-ExRvjs53rIuhUx4oCgAqu1Av3CNAgmE1ZlN0srEh3XM="
 
-Can we fetch this?
+Do we know if this is deterministic? I can't find any reference to whether git handles case conflicts in a deterministic way or not.
