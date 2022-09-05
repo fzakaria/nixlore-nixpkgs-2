@@ -1,19 +1,17 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dtail: init at 4.0.0
-Date: Mon, 05 Sep 2022 09:57:57 +0000
-Message-ID: <164152.c1236790733@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 09:58:23 +0000
+Message-ID: <164152.c1236791224@nixpkgs.nixlore.dev>
 In-Reply-To: <164152@nixpkgs.nixlore.dev>
 References: <164152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164152#issuecomment-1236790733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164152#issuecomment-1236791224
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Thanks @sikmir for the suggestions :D I've also disabled tests because there are some issues about ACL tests..
 
-  1 package failed to build:
-
-- dtail
+Would be good if you could add a comment on why you have to disable the tests
