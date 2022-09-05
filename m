@@ -1,39 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] trilium-{desktop,server}: 0.54.3 -> 0.55.1
-Date: Mon, 05 Sep 2022 06:39:33 +0000
-Message-ID: <189813.patch.397da86480b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] rekor-cli: 0.12.0 -> 0.12.1
+Date: Mon, 05 Sep 2022 06:39:34 +0000
+Message-ID: <189813.patch.4ae2e3aec5df@nixpkgs.nixlore.dev>
 In-Reply-To: <189813@nixpkgs.nixlore.dev>
 References: <189813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/397da86480b14f176181e245a49d13bb16d58a29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/4ae2e3aec5dfc5493a38135e2d677f5ca1801835
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/trilium/default.nix | 6 +++---
+ pkgs/tools/security/rekor/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 3aff212ae49e..0023f9a2fcc5 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -10,13 +10,13 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
+diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
+index 1b335c31b472..7b36336a232e 100644
+--- a/pkgs/tools/security/rekor/default.nix
++++ b/pkgs/tools/security/rekor/default.nix
+@@ -4,13 +4,13 @@ let
+   generic = { pname, packageToBuild, description }:
+     buildGoModule rec {
+       inherit pname;
+-      version = "0.12.0";
++      version = "0.12.1";
  
--  version = "0.54.3";
-+  version = "0.55.1";
+       src = fetchFromGitHub {
+         owner = "sigstore";
+         repo = "rekor";
+         rev = "v${version}";
+-        sha256 = "sha256-XMudPMCy9AKpqMmt+iH+xyB08s83B/Q0G8PC/4l7llo=";
++        sha256 = "sha256-0Ogq/bxTMy0Ulxbcjn9PnXBg9XlHthBA1db8ZhuL+UQ=";
+         # populate values that require us to use git. By doing this in postFetch we
+         # can delete .git afterwards and maintain better reproducibility of the src.
+         leaveDotGit = true;
+@@ -23,7 +23,7 @@ let
+         '';
+       };
  
-   desktopSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--  desktopSource.sha256 = "1r7gzvcgdy8i5z5l8z4xw6s44mplr6h1pnpp19di953zmywbdi0f";
-+  desktopSource.sha256 = "0c12azw0hrax392ymn25nqszdhsy8p5cf970rfq9d98qp0i8ywf0";
+-      vendorSha256 = "sha256-cNe3lp866VTeL81FXKVG910ZmO2jrGIZowPRRMFc0bQ=";
++      vendorSha256 = "sha256-RseDjR5RpjWC7lLVAVdFFj/jKmYX129bUVjbYKhqh54=";
  
-   serverSource.url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--  serverSource.sha256 = "1c3mcga87ifdlgxdhsgxndmqqkjl2glxilyf702wf1bpscsirc4z";
-+  serverSource.sha256 = "04yjkmz2ck6r0c2593w2ck4w66x9wjzma0vaddx29b9anh9vrln3";
- 
- in {
+       nativeBuildInputs = [ installShellFiles ];
  
