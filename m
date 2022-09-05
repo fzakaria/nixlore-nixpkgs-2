@@ -1,44 +1,19 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 2022.07.24-18.25.43 -> 2022.09.01-15.27.31
-Date: Mon, 05 Sep 2022 15:34:19 +0000
-Message-ID: <189874.patch.fc2235cd6173@nixpkgs.nixlore.dev>
-In-Reply-To: <189874@nixpkgs.nixlore.dev>
-References: <189874@nixpkgs.nixlore.dev>
+Subject: Re: Reorganize NixOS profile modules ("archetypes"?)
+Date: Mon, 05 Sep 2022 15:53:42 +0000
+Message-ID: <189840.c1237242026@nixpkgs.nixlore.dev>
+In-Reply-To: <189840@nixpkgs.nixlore.dev>
+References: <189840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189874/commits/fc2235cd61734c384fd02b541e52d565a3ef15f5
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189840#issuecomment-1237242026
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> archetype
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 836f5013db5c..3ec71ab11d9c 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
--  version = "2022.07.24-18.25.43";
-+  version = "2022.09.01-15.27.31";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-3GBuVHLcoPLj1RNzhp9qcfU3pKBOK4fXQfrCifBi2xw=";
-+    sha256 = "sha256-+LdHdEPwfU712KHk7NLJeOgaTdfFADqglT1TEXrFWt8=";
-   };
- 
-   jar = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
--    sha256 = "7c0093ee0db015b5287c6878cfb348293d357a046d21794b86fd92c59c4d771c";
-+    sha256 = "0yi0ni172by7kp9sfw29rsdva5xpgmc0sha2s4rff72lq9js3xp0";
-   };
- 
-   extraNativeImageBuildArgs = [
+Nix already comes with a fair share of obscure terms (derivation, instantiation, attribute set, channel), but NixOS has somehow managed to keep that down: there's basically just options, modules and types (let's ignore `NIXOS_LUSTRATE` for a moment here ;). 
+
+I'm sure this is subjective, but "archetype" (while being perfectly accurate, with access to a dictionary) feels really obscure. If the Nix/NixOS profile clash is a problem (personally I've never even realised this), I'd suggest to think of something more common. Maybe preset or template.
