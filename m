@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.8.39 -> 0.8.41
-Date: Mon, 05 Sep 2022 09:07:02 +0000
-Message-ID: <189825.patch.8d991c13fc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <189825@nixpkgs.nixlore.dev>
-References: <189825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/cinnamon: init
+Date: Mon, 05 Sep 2022 09:13:23 +0000
+Message-ID: <189824.c1236741751@nixpkgs.nixlore.dev>
+In-Reply-To: <189824@nixpkgs.nixlore.dev>
+References: <189824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189825/commits/8d991c13fc9a4835d5b22e98da7e24ba7788d012
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189824#issuecomment-1236741751
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I pushed a commit that should break the test, will drop it when ofborg finishes its work.
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index a36620382430..4b8bbc31caf9 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.8.39";
-+  version = "0.8.41";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    sha256 = "sha256-ucM4Dl4ZeeZ6pCQ3qdf3Z88CWJIoreZWeo6ehKqXxI8=";
-+    sha256 = "sha256-PcP/D/uq+zl8Utbv7TkFGoZGpIGOddzSqaqrpSp6Rgw=";
-   };
- 
-   CGO_ENABLED = 0;
+@ofborg test cinnamon
