@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profile-sync-daemon: 6.45 -> 6.47
-Date: Mon, 05 Sep 2022 20:19:54 +0000
-Message-ID: <189902.patch.e888eaac9097@nixpkgs.nixlore.dev>
-In-Reply-To: <189902@nixpkgs.nixlore.dev>
-References: <189902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.05] firefox{,-bin}-unwrapped: 104.0.1 -> 104.0.2; firefox-{beta,devedition}-bin-unwrapped: 105.0b4 -> 105.0b7
+Date: Mon, 05 Sep 2022 20:20:26 +0000
+Message-ID: <189903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189902/commits/e888eaac9097aac9efe41ae4db0a37708eae50b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189903
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profile-sync-daemon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #189881.
 
-diff --git a/pkgs/tools/misc/profile-sync-daemon/default.nix b/pkgs/tools/misc/profile-sync-daemon/default.nix
-index 4684a024359d..6ab2369a822a 100644
---- a/pkgs/tools/misc/profile-sync-daemon/default.nix
-+++ b/pkgs/tools/misc/profile-sync-daemon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "profile-sync-daemon";
--  version = "6.45";
-+  version = "6.47";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = "profile-sync-daemon";
-     rev = "v${version}";
--    hash = "sha256-gUGtoa0NUCzhghEMPgb020UdXjFQMZkx4ZmPJDXNGJc=";
-+    hash = "sha256-BAr+EvSjSPBKdSX49tEgXOpMK3NB5JZ+cmfuKkyDbGs=";
-   };
- 
-   installPhase = ''
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189903
+base-commit: 2dd5d3707c5390de4a56384c3054423da4668510
