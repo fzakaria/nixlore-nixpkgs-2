@@ -1,27 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] bob: init at 0.5.3
-Date: Mon, 05 Sep 2022 18:06:58 +0000
-Message-ID: <189832.rc963078475@nixpkgs.nixlore.dev>
-In-Reply-To: <189832.rc963076515@nixpkgs.nixlore.dev>
-References: <189832@nixpkgs.nixlore.dev> <189832.rc963076515@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 18:07:08 +0000
+Message-ID: <189832.r1096705679@nixpkgs.nixlore.dev>
+In-Reply-To: <189832@nixpkgs.nixlore.dev>
+References: <189832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#discussion_r963078475
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#pullrequestreview-1096705679
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "A build system for microservices";
-> +    homepage    = "https://bob.build";
-> +    license     = licenses.asl20;
-> +    platforms   = platforms.unix;
-> +    maintainers = [ "zuzuleinen" ];
+Changes requested.
 
-Sure, https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+The resulting binary returns a wrong value for `bob --version`. I think this is due to this - https://github.com/benchkram/bob/blob/6403a1de16304256725a06bba1522489ed1ccb27/.goreleaser.yml#L12
+
+If `tag` is simply the version, you can use the `ldflags` attribute with `version` instead of `tag`. (also `-s` and `-w` should be used). And, following upstream, we should also set `CGO_ENABLED=0`.
+
+Edit: Here's some documentation about the `ldflags`. Please write back if something is unclear. The docs are not optimal yet. 
+
+https://nixos.org/manual/nixpkgs/unstable/#ssec-go-common-attributes
