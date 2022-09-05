@@ -1,35 +1,33 @@
 From: "Nate" <96147421+0xperp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update maintainer-list.nix
-Date: Mon, 05 Sep 2022 15:23:38 +0000
-Message-ID: <189872.patch.63b92e3b6cdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] updated all-packages.nix with solana-vvalidator
+Date: Mon, 05 Sep 2022 15:23:39 +0000
+Message-ID: <189872.patch.6de32b963f33@nixpkgs.nixlore.dev>
 In-Reply-To: <189872@nixpkgs.nixlore.dev>
 References: <189872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189872/commits/63b92e3b6cdbef47fa8cf5719c182cefa0c7d73e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189872/commits/6de32b963f33e753798144dba41a0514382242c3
 X-GitHub-Login: 0xperp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d7790e1c3ff3..aea7150697f6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -315,6 +315,12 @@
-     githubId = 1174858;
-     name = "Maxwell Huang-Hobbs";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2521db199e2..57737810a481 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32526,6 +32526,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit Security AppKit;
    };
-+  adjacentresearch = {
-+     email = "nate@adjacentresearch.xyz";
-+     github = "0xperp";
-+     githubId = 96147421;
-+     name = "0xperp";
+ 
++  solana-validator = callPackage ../applications/blockchains/solana-validator {
++    inherit (darwin.apple_sdk.frameworks) IOKit Security AppKit;
 +  };
-   adnelson = {
-     email = "ithinkican@gmail.com";
-     github = "adnelson";
++
+   snarkos = callPackage ../applications/blockchains/snarkos {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
