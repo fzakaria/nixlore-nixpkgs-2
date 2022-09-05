@@ -1,17 +1,27 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "bwlang" <bwlang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.23-13907-cdef752a9 -> 0.0.24-14141-d686b48f6
-Date: Mon, 05 Sep 2022 04:08:21 +0000
-Message-ID: <189683.r1095825824@nixpkgs.nixlore.dev>
-In-Reply-To: <189683@nixpkgs.nixlore.dev>
-References: <189683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seqtk: init at 1.3
+Date: Mon, 05 Sep 2022 04:09:11 +0000
+Message-ID: <189674.rc962460910@nixpkgs.nixlore.dev>
+In-Reply-To: <189674.rc962399359@nixpkgs.nixlore.dev>
+References: <189674@nixpkgs.nixlore.dev> <189674.rc962399359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189683#pullrequestreview-1095825824
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189674#discussion_r962460910
+X-GitHub-Login: bwlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/seqtk/default.nix b/pkgs/applications/science/biology/seqtk/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Toolkit for processing sequences in FASTA/Q formats";
+> +    license = licenses.mit;
+> +    homepage = "https://github.com/lh3/seqtk";
+> +    platforms = platforms.all;
+> +    broken = stdenv.isDarwin && stdenv.isAarch64; #depends on isa-l which I could not build on darwin arch64 with clang
 
-Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
+ah - cool - i tested this with a rebase and it works as you suggest.
