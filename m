@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
-Date: Fri, 02 Sep 2022 06:54:40 +0000
-Message-ID: <170215.c1235137795@nixpkgs.nixlore.dev>
-In-Reply-To: <170215@nixpkgs.nixlore.dev>
-References: <170215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-watcher: 0.14.0 -> 0.16.2
+Date: Mon, 05 Sep 2022 06:08:02 +0000
+Message-ID: <170192.c1236573832@nixpkgs.nixlore.dev>
+In-Reply-To: <170192@nixpkgs.nixlore.dev>
+References: <170192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1235137795
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170192#issuecomment-1236573832
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Please rebase. Unfortunately it looks like it already got updated on master
