@@ -1,87 +1,29 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 1.2.168 -> 1.2.173
-Date: Mon, 05 Sep 2022 18:16:16 +0000
-Message-ID: <189893.patch.18eba591805e@nixpkgs.nixlore.dev>
-In-Reply-To: <189893@nixpkgs.nixlore.dev>
-References: <189893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcmi: init at 1.0.0
+Date: Mon, 05 Sep 2022 18:16:33 +0000
+Message-ID: <189729.rc963081260@nixpkgs.nixlore.dev>
+In-Reply-To: <189729.patch.02646c661e46@nixpkgs.nixlore.dev>
+References: <189729@nixpkgs.nixlore.dev> <189729.patch.02646c661e46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189893/commits/18eba591805ea1f655cc4cc1efa83276b57b58ad
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189729#discussion_r963081260
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/werf/default.nix        | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/games/vcmi/default.nix b/pkgs/games/vcmi/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    qtbase
+> +    tbb
+> +    zlib
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace Version.cpp.in \
+> +      --replace "@GIT_SHA1@" "${src.rev}";
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index d7f9dc7bf89d..4eff84ea5e8b 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -4,30 +4,31 @@
- , fetchFromGitHub
- , installShellFiles
- , btrfs-progs
--, glibc
- , testers
- , werf
- }:
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.168";
-+  version = "1.2.173";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-/Shmnnpme1ffN7GMTryb4ddPlcAsruyWhFdjr1PJ3HM=";
-+    hash = "sha256-jbV2pQSFq/E++eOyQwB0ssG2R9mm3sprlm5mFfHJsBA=";
-   };
- 
--  vendorHash = "sha256-E5yDk48O7zze8QTeLQ999QmB8XLkpKNZ8JQ2wVRMGCU=";
-+  vendorHash = "sha256-NHRPl38/R7yS8Hht118mBc+OBPwfYiHOaGIwryNK8Mo=";
- 
-   proxyVendor = true;
- 
-   subPackages = [ "cmd/werf" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
--  buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs glibc.static ];
-+
-+  buildInputs = lib.optionals stdenv.isLinux [ btrfs-progs ]
-+    ++ lib.optionals stdenv.hostPlatform.isGnu [ stdenv.cc.libc.static ];
- 
-   CGO_ENABLED = if stdenv.isLinux then 1 else 0;
- 
-@@ -36,7 +37,7 @@ buildGoModule rec {
-     "-w"
-     "-X github.com/werf/werf/pkg/werf.Version=${src.rev}"
-   ] ++ lib.optionals stdenv.isLinux [
--    "-extldflags=-static"
-+    "-extldflags '-static'"
-     "-linkmode external"
-   ];
- 
-@@ -61,6 +62,9 @@ buildGoModule rec {
-       integration/suites \
-       pkg/true_git/*test.go \
-       test/e2e
-+  '' + lib.optionalString (CGO_ENABLED == 0) ''
-+    # A workaround for osusergo.
-+    export USER=nixbld
-   '';
- 
-   postInstall = ''
-@@ -72,7 +76,7 @@ buildGoModule rec {
-   passthru.tests.version = testers.testVersion {
-     package = werf;
-     command = "werf version";
--    version = "v${version}";
-+    version = src.rev;
-   };
- 
-   meta = with lib; {
+```suggestion
+      --subst-var-by GIT_SHA1 "${src.rev}";
+```
