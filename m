@@ -1,34 +1,39 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scanbd fails to cross compile
-Date: Mon, 05 Sep 2022 20:27:41 +0000
-Message-ID: <189904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: 5.0.1 -> 6.0.0
+Date: Mon, 05 Sep 2022 20:27:42 +0000
+Message-ID: <189905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189904
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189905
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build .#pkgsCross.aarch64-multiplatform.scanbd`
+###### Description of changes
+https://github.com/shssoichiro/oxipng/releases/tag/v6.0.0
 
-### Build log
-```
-       > /nix/store/5yrngpzwj81l75rwb2abl082jn8awj7v-aarch64-unknown-linux-gnu-binutils-2.38/bin/aarch64-unknown-linux-gnu-ld: config.o: in function `make_script_path_abs':
-       > /build/1.5.1/src/scanbd/config.c:151: undefined reference to `rpl_malloc'
-       > /nix/store/5yrngpzwj81l75rwb2abl082jn8awj7v-aarch64-unknown-linux-gnu-binutils-2.38/bin/aarch64-unknown-linux-gnu-ld: sane.o: in function `sane_find_matching_options':
-       > /build/1.5.1/src/scanbd/sane.c:553: undefined reference to `rpl_malloc'
-       > /nix/store/5yrngpzwj81l75rwb2abl082jn8awj7v-aarch64-unknown-linux-gnu-binutils-2.38/bin/aarch64-unknown-linux-gnu-ld: /build/1.5.1/src/scanbd/sane.c:568: undefined reference to `rpl_malloc'
-       > collect2: error: ld returned 1 exit status
-       > make[1]: *** [Makefile:479: scanbd] Error 1
-       > make[1]: Leaving directory '/build/1.5.1/src/scanbd'
-       > make: *** [Makefile:425: all-recursive] Error 1
-```
-
-### Additional context
-This is the same problem as addressed here for cifs-utils: https://github.com/NixOS/nixpkgs/pull/106761
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189904
+GitHub: https://github.com/NixOS/nixpkgs/pull/189905
+base-commit: fec757aa4eeecb4193c8f4225504bf5eb1725087
