@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Mon, 05 Sep 2022 19:38:25 +0000
-Message-ID: <189539.rc963103989@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 19:54:59 +0000
+Message-ID: <189539.rc963108500@nixpkgs.nixlore.dev>
 In-Reply-To: <189539.rc963087733@nixpkgs.nixlore.dev>
 References: <189539@nixpkgs.nixlore.dev> <189539.rc963087733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r963103989
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r963108500
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    local cacheLockfile="$npmDeps/package-lock.json"
 > +    local srcLockfile="$PWD/package-lock.json"
 
+Ah right, that's a good point. We could also use `$(realpath "./package-lock.json")` but i suppose that's a bit wordier for the same result.
 
-> This should be fine too.
-
-I disagree -- using `$PWD` makes it more clear in the logs what copy we're comparing against.
+I won't mark this as resolved for now since the other comment does still apply.
