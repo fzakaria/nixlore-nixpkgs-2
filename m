@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miru: init at 4.5.10
-Date: Mon, 05 Sep 2022 07:28:22 +0000
-Message-ID: <172872.c1236636049@nixpkgs.nixlore.dev>
-In-Reply-To: <172872@nixpkgs.nixlore.dev>
-References: <172872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update tageditor
+Date: Mon, 05 Sep 2022 07:29:11 +0000
+Message-ID: <172844.c1236636845@nixpkgs.nixlore.dev>
+In-Reply-To: <172844@nixpkgs.nixlore.dev>
+References: <172844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172872#issuecomment-1236636049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172844#issuecomment-1236636845
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+Or mark them as draft :)
