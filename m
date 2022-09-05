@@ -1,23 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins: normalize
-Date: Mon, 05 Sep 2022 16:35:03 +0000
-Message-ID: <189876.rc963046238@nixpkgs.nixlore.dev>
-In-Reply-To: <189876.rc963036671@nixpkgs.nixlore.dev>
-References: <189876@nixpkgs.nixlore.dev> <189876.rc963036671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.11.2 -> 8.12.0
+Date: Mon, 05 Sep 2022 16:36:12 +0000
+Message-ID: <189817.c1237288423@nixpkgs.nixlore.dev>
+In-Reply-To: <189817@nixpkgs.nixlore.dev>
+References: <189817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189876#discussion_r963046238
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189817#issuecomment-1237288423
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-> @@ -1,18 +1,34 @@
->  { callPackage, libsForQt5, pkgsi686Linux }:
->  
-> +# When adding new plugins:
-> +# - Respect alphabetical order. On diversion, file a PR.
-> +# - Feel free to *not* prefix packages with 'obs-'.
+Result of `nixpkgs-review pr 189817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@06kellyjac I have updated the wording.
+  1 package built:
+
+- gitleaks
