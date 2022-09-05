@@ -1,63 +1,48 @@
 From: "Brad Langhorst" <langhorst@neb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openzwave: v1.6 -> unstable-2022-08-08
-Date: Mon, 05 Sep 2022 04:16:08 +0000
-Message-ID: <189802.patch.4976a3cc2a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] domoticz: add zwave support
+Date: Mon, 05 Sep 2022 04:16:09 +0000
+Message-ID: <189802.patch.33f45c309f56@nixpkgs.nixlore.dev>
 In-Reply-To: <189802@nixpkgs.nixlore.dev>
 References: <189802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189802/commits/4976a3cc2a85281007ec097cd87250e95d324a77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189802/commits/33f45c309f569cf28e2378cdca5e5bd776779ead
 X-GitHub-Login: bwlang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/openzwave/default.nix           | 21 +++++--------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+ pkgs/servers/domoticz/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openzwave/default.nix b/pkgs/development/libraries/openzwave/default.nix
-index 07fe1db82925..db691bf96fa7 100644
---- a/pkgs/development/libraries/openzwave/default.nix
-+++ b/pkgs/development/libraries/openzwave/default.nix
-@@ -4,28 +4,15 @@
+diff --git a/pkgs/servers/domoticz/default.nix b/pkgs/servers/domoticz/default.nix
+index 2ed4f5f26536..8c3c607a7f60 100644
+--- a/pkgs/servers/domoticz/default.nix
++++ b/pkgs/servers/domoticz/default.nix
+@@ -14,7 +14,8 @@
+   curl,
+   git,
+   libusb-compat-0_1,
+-  cereal
++  cereal,
++  openzwave
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "openzwave";
--  version = "1.6";
-+  version = "unstable-2022-08-08";
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+     git
+     libusb-compat-0_1
+     cereal
++    openzwave
+   ];
  
-   src = fetchFromGitHub {
-     owner = "OpenZWave";
-     repo = "open-zwave";
--    rev = "v${version}";
--    sha256 = "0xgs4mmr0480c269wx9xkk67ikjzxkh8xcssrdx0f5xcl1lyd333";
-+    rev = "5e7da0e9f430426bac1c6add5503621723ed41ea";
-+    sha256 = "1bf04k70qd0rq9yvgq60ji2g30c5zf2x0qr78nnhzkjpz7ca53qm";
-   };
+   nativeBuildInputs = [
+@@ -60,6 +62,7 @@ stdenv.mkDerivation rec {
+     "-DUSE_OPENSSL_STATIC=false"
+     "-DUSE_STATIC_BOOST=false"
+     "-DUSE_BUILTIN_MINIZIP=true"
++    "-DUSE_STATIC_OPENZWAVE=false"
+   ];
  
--  patches = [
--    (fetchpatch {
--      name = "fix-strncat-build-failure.patch";
--      url = "https://github.com/OpenZWave/open-zwave/commit/601e5fb16232a7984885e67fdddaf5b9c9dd8105.patch";
--      sha256 = "1n1k5arwk1dyc12xz6xl4n8yw28vghzhv27j65z1nca4zqsxgza1";
--    })
--    (fetchpatch {
--      name = "fix-text-uninitialized.patch";
--      url = "https://github.com/OpenZWave/open-zwave/commit/3b029a467e83bc7f0054e4dbba1e77e6eac7bc7f.patch";
--      sha256 = "183mrzjh1zx2b2wzkj4jisiw8br7g7bbs167afls4li0fm01d638";
--    })
--  ];
--
-   outputs = [ "out" "doc" ];
- 
-   nativeBuildInputs = [ doxygen fontconfig graphviz-nox libxml2 pkg-config which ];
-@@ -46,6 +33,8 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace cpp/src/Options.cpp \
-       --replace /etc/openzwave $out/etc/openzwave
-+    substituteInPlace cpp/build/Makefile  \
-+      --replace "-Werror" "-Werror -Wno-format"
-   '';
- 
-   meta = with lib; {
+   installPhase = ''
