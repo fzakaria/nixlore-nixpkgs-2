@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fontparts: 0.10.8 -> 0.11.0
-Date: Mon, 05 Sep 2022 00:55:20 +0000
-Message-ID: <189785.patch.6656eef4badb@nixpkgs.nixlore.dev>
-In-Reply-To: <189785@nixpkgs.nixlore.dev>
-References: <189785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isa-l: annotates brokenness on Darwin Aarch64
+Date: Mon, 05 Sep 2022 00:59:03 +0000
+Message-ID: <189780.merged.1662339543@nixpkgs.nixlore.dev>
+In-Reply-To: <189780@nixpkgs.nixlore.dev>
+References: <189780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189785/commits/6656eef4badb63c0d456a62c5805f6fb2e7ce316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189780
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontparts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
-index 6a595e29079e..403039b5f63d 100644
---- a/pkgs/development/python-modules/fontparts/default.nix
-+++ b/pkgs/development/python-modules/fontparts/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "fontParts";
--  version = "0.10.8";
-+  version = "0.11.0";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LwEhvLqx3Vu1omc/QrGCptQD25Tbv9Ok5eTURL3hvEQ=";
-+    sha256 = "sha256-He3BAIWxwDIM80ixmYjyAHlwDK9bBe/qS8P4+TVEkEg=";
-     extension = "zip";
-   };
- 
+Merged into master as adff066f00dde76165abbc9679b983fe4706fdc5.
