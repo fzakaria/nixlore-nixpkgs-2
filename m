@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2_image: 2.0.5 -> 2.6.2
-Date: Mon, 05 Sep 2022 22:35:23 +0000
-Message-ID: <187685.c1237506691@nixpkgs.nixlore.dev>
+Date: Mon, 05 Sep 2022 23:14:16 +0000
+Message-ID: <187685.c1237518199@nixpkgs.nixlore.dev>
 In-Reply-To: <187685@nixpkgs.nixlore.dev>
 References: <187685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187685#issuecomment-1237506691
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187685#issuecomment-1237518199
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -37,7 +37,7 @@ Result of `nixpkgs-review pr 187685` run on x86_64-linux [1](https://github.com/
 
 - appimage-run-tests
 
-  21 packages failed to build:
+  22 packages failed to build:
 
 - _20kly
 - brutalmaze
@@ -60,8 +60,9 @@ Result of `nixpkgs-review pr 187685` run on x86_64-linux [1](https://github.com/
 - python39Packages.pytmx
 - toppler
 - video2midi
+- wargus
 
-  201 packages built:
+  200 packages built:
 
 - SDL2_image
 - Sylk
@@ -255,7 +256,6 @@ Result of `nixpkgs-review pr 187685` run on x86_64-linux [1](https://github.com/
 - virtualboxHardened
 - virtualboxHeadless
 - virtualboxWithExtpack
-- wargus
 - wesnoth (wesnoth-dev)
 - wootility
 - xivlauncher
