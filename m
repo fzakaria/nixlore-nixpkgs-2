@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: init at 0.8.6
-Date: Fri, 02 Sep 2022 04:54:28 +0000
-Message-ID: <167427.merged.1662094468@nixpkgs.nixlore.dev>
-In-Reply-To: <167427@nixpkgs.nixlore.dev>
-References: <167427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qjackctl: 0.9.6 -> 0.9.7
+Date: Mon, 05 Sep 2022 09:05:19 +0000
+Message-ID: <167529.c1236733314@nixpkgs.nixlore.dev>
+In-Reply-To: <167529@nixpkgs.nixlore.dev>
+References: <167529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167427
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167529#issuecomment-1236733314
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66501269157562f1b3d4048754f12632b9afced2.
+Result of `nixpkgs-review pr 167529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qjackctl
