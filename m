@@ -1,44 +1,41 @@
-From: "stiglers-eponym" <stiglers-eponym@users.noreply.github.com>
+From: "Valentin Bruch" <software@vbruch.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beamerpresenter: 0.2.2 -> 0.2.3
-Date: Mon, 05 Sep 2022 23:39:22 +0000
-Message-ID: <189931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beamerpresenter: 0.2.2 -> 0.2.3
+Date: Mon, 05 Sep 2022 23:39:23 +0000
+Message-ID: <189931.patch.1717df913447@nixpkgs.nixlore.dev>
+In-Reply-To: <189931@nixpkgs.nixlore.dev>
+References: <189931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189931/commits/1717df9134474b3773c9653914e318b99a407d13
 X-GitHub-Login: stiglers-eponym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version update, see <https://github.com/stiglers-eponym/BeamerPresenter/blob/v0.2.3/CHANGELOG.md>.
-A bug in version 0.2.2 that caused the build to fail has been fixed.
-
-The new version has more compile time options. Relevant compile time options are set explicitly for clarity.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Version 0.2.2 fails to build. This should be fixed in 0.2.3.
+For more changes see CHANGELOG.md on
+https://github.com/stiglers-eponym/BeamerPresenter
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189931
-base-commit: 24b025c6153bef547295d0db084d80c6d62d5baf
+ pkgs/applications/office/beamerpresenter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
+index c716323d4fcc..ec09f952de49 100644
+--- a/pkgs/applications/office/beamerpresenter/default.nix
++++ b/pkgs/applications/office/beamerpresenter/default.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "beamerpresenter";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "stiglers-eponym";
+     repo = "BeamerPresenter";
+     rev = "v${version}";
+-    sha256 = "16v263nnnipih3lxg95rmwz0ihnvpl4n1wlj9r6zavnspzlp9dvb";
++    sha256 = "1n9d0i0j67ymnghn8zkqf52c88zby6rqin8aicbw8cpn35fqf5a6";
+   };
+ 
+   nativeBuildInputs = [
