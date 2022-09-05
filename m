@@ -1,12 +1,12 @@
 From: "Andrei Boar" <andrey.boar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] bob remove trailing whitespace
-Date: Mon, 05 Sep 2022 09:55:01 +0000
-Message-ID: <189832.patch.8fc7397deafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] bob: update rev to match github
+Date: Mon, 05 Sep 2022 09:55:02 +0000
+Message-ID: <189832.patch.2ac0062d0d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <189832@nixpkgs.nixlore.dev>
 References: <189832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832/commits/8fc7397deafb1493e1948faffba27b9d88a87e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832/commits/2ac0062d0d5b513b975b76b27c01d11ccce78f6b
 X-GitHub-Login: zuzuleinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
-index 9b957b97c046..40434df5401e 100644
+index 40434df5401e..b43c71217c22 100644
 --- a/pkgs/development/tools/build-managers/bob/default.nix
 +++ b/pkgs/development/tools/build-managers/bob/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-   vendorSha256 = "sha256-R+zXGR5isoo76oc4lsFf9uCM0Kyi8dQiKEg4BUxtv+k=";
+@@ -7,7 +7,7 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "benchkram";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "${version}";
+     sha256 = "sha256-JG1fysCqqd/MwpNhKJwLr4cTGq4/88f9OMMapb+r3bc=";
+   };
  
-   excludedPackages = ["example/server-db" "test/e2e"];
--  
-+
-   doCheck = false;
- 
-   meta = with lib; {
