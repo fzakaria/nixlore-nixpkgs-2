@@ -1,35 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.14.0 -> 2.14.1
-Date: Mon, 05 Sep 2022 22:31:57 +0000
-Message-ID: <189923.patch.c7832514eff8@nixpkgs.nixlore.dev>
-In-Reply-To: <189923@nixpkgs.nixlore.dev>
-References: <189923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask: init at 0.6.43
+Date: Mon, 05 Sep 2022 22:33:45 +0000
+Message-ID: <189789.rc963142594@nixpkgs.nixlore.dev>
+In-Reply-To: <189789.patch.9961e915b3a5@nixpkgs.nixlore.dev>
+References: <189789@nixpkgs.nixlore.dev> <189789.patch.9961e915b3a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189923/commits/c7832514eff82299bfb01ac0bbb132f63497ee79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189789#discussion_r963142594
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/igv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -7,6 +7,7 @@
+>  , "@bitwarden/cli"
+>  , "@commitlint/cli"
+>  , "@commitlint/config-conventional"
+> +, "@emacs-eask/eask"
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index 5334db7619ad..09dc8daa4699 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "igv";
--  version = "2.14.0";
-+  version = "2.14.1";
-   src = fetchzip {
-     url = "https://data.broadinstitute.org/igv/projects/downloads/${lib.versions.majorMinor version}/IGV_${version}.zip";
--    sha256 = "sha256-CwS3I3xyjCHTvYik8YAN30UxM/djO6eEl/CRLMXDfxU=";
-+    sha256 = "sha256-IXUyMAhKyNMb7tINlr+9JmPlDRpHzgGS/SXo1Mz5o0Q=";
-   };
- 
-   installPhase = ''
+Ok, this was slightly confusing for me (first time I see this format). It seems that this generates a `nodePackages."@emacs-eask/eask"` instead of `nodePackages.eask` as I expected initially. This is clear a non-standard name, but it can still be referenced.
+
+However I think it would be better to give a proper package name. Taking the example `@bitwarden/cli`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/overrides.nix#L91-L93
+
+I think you should also do something similar for your package.
