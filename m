@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python310Packages.pontos: 22.9.0 -> 22.9.1
-Date: Mon, 05 Sep 2022 06:38:22 +0000
-Message-ID: <189813.patch.ef54ebf0c595@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python310Packages.pycfmodel: 0.20.1 -> 0.20.2
+Date: Mon, 05 Sep 2022 06:38:23 +0000
+Message-ID: <189813.patch.cf91580c8834@nixpkgs.nixlore.dev>
 In-Reply-To: <189813@nixpkgs.nixlore.dev>
 References: <189813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/ef54ebf0c595affad9d15908c21a58ef60355ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813/commits/cf91580c8834027edcf77a75ad409bd418339800
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
+ pkgs/development/python-modules/pycfmodel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 2a81d2d4b8b1..c2e6bd2842eb 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
+index a6d991becbbc..dde651cf783b 100644
+--- a/pkgs/development/python-modules/pycfmodel/default.nix
++++ b/pkgs/development/python-modules/pycfmodel/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pontos";
--  version = "22.9.0";
-+  version = "22.9.1";
-   format = "pyproject";
+   pname = "pycfmodel";
+-  version = "0.20.1";
++  version = "0.20.2";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Skyscanner";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7VVFWG/KRWD8Ez3yeCJJHRBwvgpSMDXI9IS8ZMr2u5M=";
-+    hash = "sha256-W0WubsulnMtNbW/KP1Sp1ChEb3ie1s+Oxu23jpnB/Nc=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-syEE03lcOt6tTD88+BJ8nHCkamKn+BX/rZU9TOsxATc=";
++    hash = "sha256-TumqpNaxH9YET56PhTXJVG/OQw3syXaYNtHn+Vyh6xI=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
