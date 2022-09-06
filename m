@@ -1,30 +1,18 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
-Date: Tue, 06 Sep 2022 19:36:45 +0000
-Message-ID: <189186.rc964099754@nixpkgs.nixlore.dev>
-In-Reply-To: <189186.patch.9121f5b0f6be@nixpkgs.nixlore.dev>
-References: <189186@nixpkgs.nixlore.dev> <189186.patch.9121f5b0f6be@nixpkgs.nixlore.dev>
+Date: Tue, 06 Sep 2022 19:37:18 +0000
+Message-ID: <189186.r1098150836@nixpkgs.nixlore.dev>
+In-Reply-To: <189186@nixpkgs.nixlore.dev>
+References: <189186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#discussion_r964099754
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#pullrequestreview-1098150836
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/atmos/default.nix b/pkgs/applications/networking/cluster/atmos/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-AqW//+x1tKzm5dJirXCLFuDBTk3dHHw7c6vwsVsI37U";
-> +  };
-> +
-> +  vendorSha256 = "sha256-bepv8Ns8vcpLpmO7fsRgGijB9B6kQ5HhxUhIuEpGtOY=";
-> +
-> +  ldflags = [ "-X github.com/cloudposse/atmos/cmd.Version=v${version}" ];
+Changes requested.
 
-This will strip the executable.
-```suggestion
-  ldflags = [ "-s" "-w" "-X github.com/cloudposse/atmos/cmd.Version=v${version}" ];
-```
+You cant add a package without a maintainer
+Please add yourself as a maintainer or try find one
