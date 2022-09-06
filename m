@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: 6.2.5 -> 6.2.6
-Date: Tue, 06 Sep 2022 08:52:50 +0000
-Message-ID: <189921.merged.1662454370@nixpkgs.nixlore.dev>
-In-Reply-To: <189921@nixpkgs.nixlore.dev>
-References: <189921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bob: init at 0.5.3
+Date: Tue, 06 Sep 2022 08:59:01 +0000
+Message-ID: <189968.c1237862835@nixpkgs.nixlore.dev>
+In-Reply-To: <189968@nixpkgs.nixlore.dev>
+References: <189968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189921
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#issuecomment-1237862835
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa192bd8976b6ad31fd61708e6fa24c6c8310c8c.
+@zuzuleinen Nixpkgs uses this formatter for stylistic coherence - https://github.com/nix-community/nixpkgs-fmt
