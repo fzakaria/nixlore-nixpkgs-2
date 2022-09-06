@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riff: init at 1.0.0
-Date: Tue, 06 Sep 2022 18:57:29 +0000
-Message-ID: <190026.c1238535225@nixpkgs.nixlore.dev>
-In-Reply-To: <190026@nixpkgs.nixlore.dev>
-References: <190026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rls: remove
+Date: Tue, 06 Sep 2022 18:57:57 +0000
+Message-ID: <190028.r1098104461@nixpkgs.nixlore.dev>
+In-Reply-To: <190028@nixpkgs.nixlore.dev>
+References: <190028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190026#issuecomment-1238535225
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190028#pullrequestreview-1098104461
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which hash is currently mismatched on Linux?
+Approved.
 
-See the OfBorg failures, e.g. https://github.com/NixOS/nixpkgs/pull/190026/checks?check_run_id=8211840630.
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
