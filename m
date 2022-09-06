@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamerpresenter-poppler: 0.2.2 -> 0.2.3
-Date: Tue, 06 Sep 2022 08:46:57 +0000
-Message-ID: <189980.patch.636b8340f579@nixpkgs.nixlore.dev>
-In-Reply-To: <189980@nixpkgs.nixlore.dev>
-References: <189980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
+Date: Tue, 06 Sep 2022 08:47:02 +0000
+Message-ID: <189868.c1237848617@nixpkgs.nixlore.dev>
+In-Reply-To: <189868@nixpkgs.nixlore.dev>
+References: <189868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189980/commits/636b8340f579319e9edb2014bd8149d7d6c017fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#issuecomment-1237848617
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/beamerpresenter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Oh, and there's a new version: [v0.66.0](https://github.com/outline/outline/releases/tag/v0.66.0)
+> 
+> Shall we use this PR to do the update as well or should a create a new one?L
 
-diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
-index c716323d4fcc..9f3d59e39575 100644
---- a/pkgs/applications/office/beamerpresenter/default.nix
-+++ b/pkgs/applications/office/beamerpresenter/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "beamerpresenter";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "stiglers-eponym";
-     repo = "BeamerPresenter";
-     rev = "v${version}";
--    sha256 = "16v263nnnipih3lxg95rmwz0ihnvpl4n1wlj9r6zavnspzlp9dvb";
-+    sha256 = "sha256-RhWHXRn2MsQXiwrZiLPx6yPERHF4fmThs9UfI0EELdk=";
-   };
- 
-   nativeBuildInputs = [
+Let's update it here)
