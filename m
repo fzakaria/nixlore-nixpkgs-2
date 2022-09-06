@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
-Date: Tue, 06 Sep 2022 21:36:15 +0000
-Message-ID: <189807.rc964191270@nixpkgs.nixlore.dev>
-In-Reply-To: <189807.patch.7c7a98c22093@nixpkgs.nixlore.dev>
-References: <189807@nixpkgs.nixlore.dev> <189807.patch.7c7a98c22093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pympress: 1.7.0 -> 1.7.2
+Date: Tue, 06 Sep 2022 21:36:55 +0000
+Message-ID: <190046.rc964191704@nixpkgs.nixlore.dev>
+In-Reply-To: <190046.patch.648bcc8f4288@nixpkgs.nixlore.dev>
+References: <190046@nixpkgs.nixlore.dev> <190046.patch.648bcc8f4288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r964191270
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190046#discussion_r964191704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/pkgs/applications/office/pympress/default.nix b/pkgs/applications/office/pympress/default.nix
+> @@ -6,19 +6,37 @@
 > [...]
-> +          cp ${cfg.package}/db/kuma.db ${cfg.dataDir}/kuma.db
-> +          chmod 740 ${cfg.dataDir}/kuma.db
-> +        fi
-> +      '';
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        Environment = [ "DATA_DIR=${cfg.dataDir}" ]
-> +          ++ settingsToEnv cfg.settings;
+> +        harfbuzz
+> +        gdk-pixbuf
+> +        atk
+> +      ])}:${lib.makeSearchPathOutput "out"
+> +      "lib/girepository-1.0" ([
+> +        poppler_gi
+> +      ])}"
+> +  ];
 
-Maybe you're looking for `systemd.services.uptimekuma.environment = cfg.settings;`?
+This should all be done automatically if gobject-introspection is moved to nativeBuildInputs
