@@ -1,25 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.24.3+k3s1 -> 1.24.4+k3s1
-Date: Tue, 06 Sep 2022 14:46:24 +0000
-Message-ID: <188336.c1238255518@nixpkgs.nixlore.dev>
-In-Reply-To: <188336@nixpkgs.nixlore.dev>
-References: <188336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: 3.3.10 -> 4.0.4
+Date: Tue, 06 Sep 2022 18:47:45 +0000
+Message-ID: <188322.rc964058197@nixpkgs.nixlore.dev>
+In-Reply-To: <188322.rc962298951@nixpkgs.nixlore.dev>
+References: <188322@nixpkgs.nixlore.dev> <188322.rc962298951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188336#issuecomment-1238255518
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188322#discussion_r964058197
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36238,7 +36238,10 @@ with pkgs;
+>  
+>    xzoom = callPackage ../tools/X11/xzoom {};
+>  
+> -  yabai = callPackage ../os-specific/darwin/yabai { };
+> +  yabai = callPackage ../os-specific/darwin/yabai {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa Carbon ScriptingBridge;
+> +    inherit (darwin.apple_sdk_11_0.frameworks) SkyLight;
+> +  };
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-188336-to-release-22.05 origin/release-22.05
-cd .worktree/backport-188336-to-release-22.05
-git checkout -b backport-188336-to-release-22.05
-ancref=$(git merge-base 09f3503e0f06cd4bf873e4fad9d66ff28b60f4fe 925f53cc9881069cdf7fd980870283f3945deb31)
-git cherry-pick -x $ancref..925f53cc9881069cdf7fd980870283f3945deb31
-```
+Applied your suggestion, saw it uses some different libsystem stuff with the change. Assuming thats benefitial.
