@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neon: 0.32.2 -> 0.32.3
-Date: Tue, 06 Sep 2022 00:31:51 +0000
-Message-ID: <189936.patch.8e00bc6e771c@nixpkgs.nixlore.dev>
-In-Reply-To: <189936@nixpkgs.nixlore.dev>
-References: <189936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: use withPgtk option more
+Date: Tue, 06 Sep 2022 00:41:53 +0000
+Message-ID: <189929.merged.1662424913@nixpkgs.nixlore.dev>
+In-Reply-To: <189929@nixpkgs.nixlore.dev>
+References: <189929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189936/commits/8e00bc6e771c758dfdd0614faa56fdaa44334c87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189929
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/neon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/neon/default.nix b/pkgs/development/libraries/neon/default.nix
-index 5250dcddf845..4a00044bb557 100644
---- a/pkgs/development/libraries/neon/default.nix
-+++ b/pkgs/development/libraries/neon/default.nix
-@@ -14,12 +14,12 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  version = "0.32.2";
-+  version = "0.32.3";
-   pname = "neon";
- 
-   src = fetchurl {
-     url = "https://notroj.github.io/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-mGVmRoxilfxdD7FBpZgeMcn4LuOOk4N0q+2Ece8vsoY=";
-+    sha256 = "sha256-lMuHXcbb/N7ljwObdjxnSwIyiGzf16Xekb5c36K3WWo=";
-   };
- 
-   patches = optionals stdenv.isDarwin [ ./darwin-fix-configure.patch ];
+Merged into master as cabd3cb4d3758ef5b3bec5bf3b27a26523c67672.
