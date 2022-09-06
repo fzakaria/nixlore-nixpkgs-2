@@ -1,50 +1,46 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.markdown2: add patch for xss issue SNYK-PYTHON-MARKDOWN2-2606985
-Date: Mon, 05 Sep 2022 23:55:02 +0000
-Message-ID: <189933.patch.17ef0b947987@nixpkgs.nixlore.dev>
-In-Reply-To: <189933@nixpkgs.nixlore.dev>
-References: <189933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grafana: loosen systemd syscall sandboxing
+Date: Tue, 06 Sep 2022 00:13:41 +0000
+Message-ID: <189934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189933/commits/17ef0b947987cc9bf4a146a9d8a0313c21491722
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189934
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c64ca0283bce0c57678d2d5422bb3227f5850098)
----
- .../python-modules/markdown2/default.nix         | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/markdown2/default.nix b/pkgs/development/python-modules/markdown2/default.nix
-index e4cad4bda031..385fa8f89a9d 100644
---- a/pkgs/development/python-modules/markdown2/default.nix
-+++ b/pkgs/development/python-modules/markdown2/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitHub, python, pygments }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, python
-+, pygments
-+}:
- 
- buildPythonPackage rec {
-   pname = "markdown2";
-@@ -12,6 +18,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-zNZ7/dDZbPIwcxSLvf8u5oaAgHLrZ6kk4vXNPUuZs/4=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "SNYK-PYTHON-MARKDOWN2-2606985-xss.patch";  # no CVE (yet?)
-+      url = "https://github.com/trentm/python-markdown2/commit/5898fcc1090ef7cd7783fa1422cc0e53cbca9d1b.patch";
-+      sha256 = "sha256-M6kKxjHVC3O0BvDeEF4swzfpFsDO/LU9IHvfjK4hznA=";
-+    })
-+  ];
-+
-   checkInputs = [ pygments ];
- 
-   checkPhase = ''
+Allow @resources syscalls in the grafana.service unit. While Grafana
+itself does not need them, some plugins (incl. first party) crash if
+they fail to setrlimit. This was first seen with the official grafana
+Clickhouse datasource plugin.
+
+The @resources syscalls set is fairly harmess anyway.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189934
+base-commit: 24b025c6153bef547295d0db084d80c6d62d5baf
