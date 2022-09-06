@@ -1,17 +1,17 @@
-From: "jirkamarsik" <jirkamarsik@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_acgtk:_1.5.2_=E2=86=92_1.5.4?=
-Date: Tue, 06 Sep 2022 07:22:18 +0000
-Message-ID: <189863.r1097063969@nixpkgs.nixlore.dev>
-In-Reply-To: <189863@nixpkgs.nixlore.dev>
-References: <189863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: re-add patch to prevent self-update
+Date: Tue, 06 Sep 2022 07:26:45 +0000
+Message-ID: <189909.c1237761312@nixpkgs.nixlore.dev>
+In-Reply-To: <189909@nixpkgs.nixlore.dev>
+References: <189909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189863#pullrequestreview-1097063969
-X-GitHub-Login: jirkamarsik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189909#issuecomment-1237761312
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the PR.
 
-Reviewed-by: jirkamarsik <jirkamarsik@users.noreply.github.com>
+I'd appreciate an option to not apply this patch (also available through the NixOS module). I'm fine with applying the patch as a default though.
