@@ -1,17 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Tue, 06 Sep 2022 11:39:20 +0000
-Message-ID: <189977.c1238035472@nixpkgs.nixlore.dev>
-In-Reply-To: <189977@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild switch exit code shouldn't be 0 when /boot/ is lacking space
+Date: Tue, 06 Sep 2022 11:57:37 +0000
+Message-ID: <189966.c1238047217@nixpkgs.nixlore.dev>
+In-Reply-To: <189966@nixpkgs.nixlore.dev>
+References: <189966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#issuecomment-1238035472
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189966#issuecomment-1238047217
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc swift maintainers: @dtzWill @trepetti @dduan @Trundle
-cc swift-corelibs-libdispatch maintainer: @cmm
-cc for darwin stdenv: @toonn? Should we ping more?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/introducing-bento-a-nixos-deployment-framework/21446/20
