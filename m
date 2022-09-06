@@ -1,22 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "micaplush" <micaplush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: fix uname.processor for powerpc and mips64
-Date: Tue, 06 Sep 2022 22:51:56 +0000
-Message-ID: <189967.c1238729085@nixpkgs.nixlore.dev>
-In-Reply-To: <189967@nixpkgs.nixlore.dev>
-References: <189967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-vm: ensure we do not overwrite the partition table when EFI is in use
+Date: Tue, 06 Sep 2022 22:52:13 +0000
+Message-ID: <189935.c1238729223@nixpkgs.nixlore.dev>
+In-Reply-To: <189935@nixpkgs.nixlore.dev>
+References: <189935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189967#issuecomment-1238729085
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189935#issuecomment-1238729223
+X-GitHub-Login: micaplush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I originally opened this PR before #189958 merged.  Now that that PR has merged, the motivation for this PR is much simpler: it makes `hostPlatform.uname.processor` match `uname -m`:
+Hmm, if this was indeed caused by #178531 I guess that would have to be due a subtle change caused by the `mkIf` -> `optionalAttrs` changes. That's the only part where that PR affects the output unless you disable `useDefaultFilesystems`. The entry for the `/boot` filesystem looks suspicious. If I'm not mistaken, that always used to replace the user's filesystem entry for `/boot` when it was still using `mkIf` regardless of what `useBootloader` was set to, whereas now it doesn't change anything if `useBootloader` is false. (That allows you to supply your own mount for `/boot` when `useBootloader` is false although I'm not sure if that's super useful.) No idea if that's related to your case though.
 
-```
-# uname -a
-Linux talos 4.19.0-20-powerpc64le #1 SMP Debian 4.19.235-1 (2022-03-17) ppc64le GNU/Linux
-# uname -m
-ppc64le
-```
+The fix looks good but I'm probably not the right person to judge that.
+
+If this is to be backported, should we merge #180310 first?
