@@ -1,40 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.flux-led: 0.28.30 -> 0.28.32
-Date: Tue, 06 Sep 2022 08:29:40 +0000
-Message-ID: <189976.patch.288bc24d08d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.led-ble: init at 0.7.0
+Date: Tue, 06 Sep 2022 08:29:41 +0000
+Message-ID: <189976.patch.0dab669991cc@nixpkgs.nixlore.dev>
 In-Reply-To: <189976@nixpkgs.nixlore.dev>
 References: <189976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189976/commits/288bc24d08d895f69c8b552f8aa2f0d73fad6e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189976/commits/0dab669991ccfcce56125eff0122d9cf77770039
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flux-led/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/led-ble/default.nix        | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/led-ble/default.nix
 
-diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
-index 17555cc50c63..65c6151fdf6d 100644
---- a/pkgs/development/python-modules/flux-led/default.nix
-+++ b/pkgs/development/python-modules/flux-led/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/led-ble/default.nix b/pkgs/development/python-modules/led-ble/default.nix
+new file mode 100644
+index 000000000000..f780bd85099c
+--- /dev/null
++++ b/pkgs/development/python-modules/led-ble/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, async-timeout
++, bleak
++, bleak-retry-connector
++, buildPythonPackage
++, fetchFromGitHub
++, flux-led
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "led-ble";
++  version = "0.7.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "Bluetooth-Devices";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-B7ywK0xkSoO9Cg2VTxxzebnnHXSCD8jf2Ylk4Fw4VY4=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    async-timeout
++    bleak
++    bleak-retry-connector
++    flux-led
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=led_ble --cov-report=term-missing:skip-covered" ""
++  '';
++
++  pythonImportsCheck = [
++    "led_ble"
++  ];
++
++  meta = with lib; {
++    description = "Library for LED BLE devices";
++    homepage = "https://github.com/Bluetooth-Devices/led-ble";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e88b141da54..e4ce8db5240b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5043,6 +5043,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "flux-led";
--  version = "0.28.30";
-+  version = "0.28.32";
-   format = "setuptools";
+   leb128 = callPackage ../development/python-modules/leb128 { };
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "flux_led";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-ujox3Q8oyPw8+SBdF9O7ezu8FC/NnWxeSGW8Nfh7tZ8=";
-+    sha256 = "sha256-YZ0ox04xakpazOIAERM2EO5c4PzmaSwYWULSjp0MJbw=";
-   };
- 
-   propagatedBuildInputs = [
++  led-ble = callPackage ../development/python-modules/led-ble { };
++
+   ledger = (toPythonModule (pkgs.ledger.override {
+     usePython = true;
+     python3 = python;
