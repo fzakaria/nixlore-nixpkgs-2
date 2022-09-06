@@ -1,29 +1,39 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "cizra" <cizra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Tue, 06 Sep 2022 11:04:18 +0000
-Message-ID: <189977.rc963572722@nixpkgs.nixlore.dev>
-In-Reply-To: <189977.rc963530019@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev> <189977.rc963530019@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak apps can't launch the default browser
+Date: Tue, 06 Sep 2022 11:05:12 +0000
+Message-ID: <189851.c1238001668@nixpkgs.nixlore.dev>
+In-Reply-To: <189851@nixpkgs.nixlore.dev>
+References: <189851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r963572722
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1238001668
+X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-> @@ -0,0 +1,555 @@
-> [...]
-> +      "macos" = "macosx";
-> +      "ios" = "iphoneos";
-> +      #iphonesimulator
-> +      #appletvos
-> +      #appletvsimulator
-> +      #watchos
-> +      #watchsimulator
-> +    }.${targetPlatform.darwinPlatform}
+![image](https://user-images.githubusercontent.com/2131991/188618621-74103e6c-81e1-4dd8-878f-a44fa4f708d8.png)
+^ This is what xdg-desktop-portal-pantheon shows.
 
-Hmm, I'm not sure that'd even build. Isn't an error at evaluation time better in this case?
+How do I get it registered? The .desktop file sure thinks it's supported:
+```
+$ grep x-scheme-handler/https .local/share/flatpak/exports/share/applications/org.mozilla.firefox.desktop
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;x-scheme-handler/http;x-scheme-handler/https;
+```
 
-It looks like we do have some iOS target support, but I didn't actually test it. Other than that, this set is already broader than what we support in Nixpkgs.
+Also:
+```
+$ gio mime x-scheme-handler/https
+Default application for “x-scheme-handler/https”: org.mozilla.firefox.desktop
+No registered applications
+No recommended applications
+
+$ systemd-run --user --pipe gio mime x-scheme-handler/https
+Running as unit: run-u33.service
+No default applications for “x-scheme-handler/https”
+```
+
+It seems something's missing... Though what? the XDG_DATA_DIRS seems to be set, according to /proc/`pidof ... the portal`/environ. Also it can access the file itself:
+```
+$ systemd-run --user --pipe cat /home/user/.local/share/flatpak/exports/share/applications/org.mozilla.firefox.desktop
+```
