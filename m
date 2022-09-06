@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JasonWoof" <JasonWoof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-bigquery-storage: 2.14.2 -> 2.15.0
-Date: Tue, 06 Sep 2022 20:02:03 +0000
-Message-ID: <190051.patch.cdeffa7ca8c8@nixpkgs.nixlore.dev>
-In-Reply-To: <190051@nixpkgs.nixlore.dev>
-References: <190051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: fix acme dns-01 example
+Date: Tue, 06 Sep 2022 20:04:45 +0000
+Message-ID: <190052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190051/commits/cdeffa7ca8c8d5b1b3de2d0ae1ae3689a799839c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190052
+X-GitHub-Login: JasonWoof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery-storage/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Summary: fix errors with example code in the manual that shows how to set up DNS-01 verification via the acme protocol, e.g. for those who want to get wildcard certificates from Let's Encrypt.
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-index a4f9e638c3d9..bd872ab7a710 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery-storage";
--  version = "2.14.2";
-+  version = "2.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-VUCQSpykLuwYrzgz3YImODesRLdr1NuSreGShX2+oEw=";
-+    sha256 = "sha256-v0g6gK4cmELH1cmRl9EDJceEOW3vKgR9GSZ2oHKzrG0=";
-   };
- 
-   propagatedBuildInputs = [
+Fix syntax error in nix arrays (there should not be commas.)
+
+Fix permissions on /var/lib/secrets so it can be read by bind daemon. Without this fix bind won't start.
+
+Add the missing feature: put the generated secret into certs.secret
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190052
+base-commit: ab265225e8c1abb533f9d650c3f68a090001ebd0
