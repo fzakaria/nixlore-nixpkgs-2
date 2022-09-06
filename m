@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamerpresenter-mupdf: 0.2.2 -> 0.2.3
-Date: Tue, 06 Sep 2022 08:47:06 +0000
-Message-ID: <189981.patch.41d183db990f@nixpkgs.nixlore.dev>
-In-Reply-To: <189981@nixpkgs.nixlore.dev>
-References: <189981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bob: init at 0.5.3
+Date: Tue, 06 Sep 2022 08:48:54 +0000
+Message-ID: <189968.r1097183019@nixpkgs.nixlore.dev>
+In-Reply-To: <189968@nixpkgs.nixlore.dev>
+References: <189968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189981/commits/41d183db990f690877a2df9abfd6adbe01ad48c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#pullrequestreview-1097183019
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/beamerpresenter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
-index c716323d4fcc..9f3d59e39575 100644
---- a/pkgs/applications/office/beamerpresenter/default.nix
-+++ b/pkgs/applications/office/beamerpresenter/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "beamerpresenter";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "stiglers-eponym";
-     repo = "BeamerPresenter";
-     rev = "v${version}";
--    sha256 = "16v263nnnipih3lxg95rmwz0ihnvpl4n1wlj9r6zavnspzlp9dvb";
-+    sha256 = "sha256-RhWHXRn2MsQXiwrZiLPx6yPERHF4fmThs9UfI0EELdk=";
-   };
- 
-   nativeBuildInputs = [
+Adding yourself as a maintainer should be done in a separate commit - https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers
+
+Please don't mind the many small nitpicks. For first-time contributors it is not easy to find all relevant documentation and minor conventions. 
+
+Thanks for your contribution and looking forward to see more PRs from you!
