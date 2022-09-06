@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.1.10 -> 1.1.11
-Date: Tue, 06 Sep 2022 00:09:32 +0000
-Message-ID: <186705.c1237537848@nixpkgs.nixlore.dev>
-In-Reply-To: <186705@nixpkgs.nixlore.dev>
-References: <186705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: build builtins on darwin
+Date: Tue, 06 Sep 2022 12:39:04 +0000
+Message-ID: <186575.rc963654944@nixpkgs.nixlore.dev>
+In-Reply-To: <186575.patch.fb91bfc380df@nixpkgs.nixlore.dev>
+References: <186575@nixpkgs.nixlore.dev> <186575.patch.fb91bfc380df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186705#issuecomment-1237537848
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186575#discussion_r963654944
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+> @@ -15,7 +15,8 @@ stdenv.mkDerivation {
+>    inherit version;
+>    src = fetch "compiler-rt" "0x1j8ngf1zj63wlnns9vlibafq48qcm72p4jpaxkmkb4qw0grwfy";
+>  
+> -  nativeBuildInputs = [ cmake python3 libllvm.dev ];
+> +  nativeBuildInputs = [ cmake python3 libllvm.dev ]
+> +     ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1175
+This won't fly. Hydra doesn't do xcbuild and since this is in the stdenv, we wouldn't get any darwin builds whatsoever.
