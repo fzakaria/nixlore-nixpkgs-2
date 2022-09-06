@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: 2.2.8 -> 2.2.9
-Date: Tue, 06 Sep 2022 13:39:44 +0000
-Message-ID: <190010.patch.cdf358d28c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <190010@nixpkgs.nixlore.dev>
-References: <190010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2022.8.1 -> 2022.8.3
+Date: Tue, 06 Sep 2022 13:44:52 +0000
+Message-ID: <190001.merged.1662471892@nixpkgs.nixlore.dev>
+In-Reply-To: <190001@nixpkgs.nixlore.dev>
+References: <190001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190010/commits/cdf358d28c0b9672b9f256b0db6b60af52ba56fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/fluidsynth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-index 45b25ec3d8af..1c0ddd1942d3 100644
---- a/pkgs/applications/audio/fluidsynth/default.nix
-+++ b/pkgs/applications/audio/fluidsynth/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fluidsynth";
--  version = "2.2.8";
-+  version = "2.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     rev = "v${version}";
--    sha256 = "sha256-zJMe2skFeXhrAx9vBcTXWJLfivI/iXyc0JFlNKpBETQ=";
-+    sha256 = "sha256-8vsYn/4qkANp6f6avtdaXHfJD+9NTHTrl7i4RTlKXPQ=";
-   };
- 
-   nativeBuildInputs = [ buildPackages.stdenv.cc pkg-config cmake ];
+Merged into master as c9abd1437ec5ba79e061d97bc6e0f28026f16cff.
