@@ -1,27 +1,21 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3: 3.1.420 -> 3.1.422
-Date: Mon, 05 Sep 2022 05:23:29 +0000
-Message-ID: <181520.rc962486954@nixpkgs.nixlore.dev>
-In-Reply-To: <181520.rc956780457@nixpkgs.nixlore.dev>
-References: <181520@nixpkgs.nixlore.dev> <181520.rc956780457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bayesian-optimization: Fix broken tests
+Date: Tue, 06 Sep 2022 07:48:12 +0000
+Message-ID: <181205.c1237782481@nixpkgs.nixlore.dev>
+In-Reply-To: <181205@nixpkgs.nixlore.dev>
+References: <181205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181520#discussion_r962486954
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181205#issuecomment-1237782481
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -92,21 +92,28 @@ aspnetcore_packages () {
-> [...]
->        "Microsoft.AspNetCore.App.Runtime.win-arm" \
->        "Microsoft.AspNetCore.App.Runtime.win-arm64" \
->        "Microsoft.AspNetCore.App.Runtime.win-x64" \
->        "Microsoft.AspNetCore.App.Runtime.win-x86" \
->      )
->  
-> +    # Packages that only apply to .NET 5 and up
-> +    if [[ ! ( "$version" =~ ^[1-3]\. ) ]]; then
+Is there anything that prevents this to be merged?
 
-Ok, I updated the checks to use `versionOlder`.
+@superherointj suggested to add `pythonImportsCheck`. This can be simply done by adding the following line:
+```nix
+pythonImportsCheck = [ "bayes_opt" ];
+```
+However, I don't think it is necessary, because the test suite (fixed by this PR) imports the package as well and does much more than the import test.
