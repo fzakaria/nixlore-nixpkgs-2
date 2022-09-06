@@ -1,27 +1,33 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: Add cacerts path to unixd service
-Date: Tue, 06 Sep 2022 20:12:19 +0000
-Message-ID: <189975.rc964126666@nixpkgs.nixlore.dev>
-In-Reply-To: <189975.patch.fb3f7d70b438@nixpkgs.nixlore.dev>
-References: <189975@nixpkgs.nixlore.dev> <189975.patch.fb3f7d70b438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riff: init at 1.0.0
+Date: Tue, 06 Sep 2022 20:12:39 +0000
+Message-ID: <190026.rc964126923@nixpkgs.nixlore.dev>
+In-Reply-To: <190026.patch.f8d1a4b98184@nixpkgs.nixlore.dev>
+References: <190026@nixpkgs.nixlore.dev> <190026.patch.f8d1a4b98184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189975#discussion_r964126666
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190026#discussion_r964126923
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
-> @@ -44,11 +44,25 @@ import ./make-test-python.nix ({ pkgs, ... }:
+> diff --git a/pkgs/development/tools/riff/default.nix b/pkgs/development/tools/riff/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +        unixSettings = {
-> +          pam_allowed_login_groups = [ "shell" ];
-> +          default_shell = "/run/current-system/sw/bin/bash";
-> +          home_prefix = "/home/";
-> +          home_attr = "uuid";
-> +          home_alias = "spn";
-> +          uid_attr_map = "spn";
-> +          gid_attr_map = "spn";
+> +
+> +  cargoSha256 = "sha256-vmv7SOQqAPzYgKoTJKdiRrJ5t8iU1QlZy+VSlv8FRQE";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ SystemConfiguration ];
+> +
+> +  meta = with lib; {
 
-Are all of these needed or are they the defaults?
+```suggestion
+  postInstall = ''
+    wrapProgram $out/bin/riff --set-default RIFF_DISABLE_TELEMETRY 1
+  '';
+
+  meta = with lib; {
+```
