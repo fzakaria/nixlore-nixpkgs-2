@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fclones: 0.27.1 -> 0.27.2
-Date: Tue, 06 Sep 2022 17:00:08 +0000
-Message-ID: <189848.merged.1662483608@nixpkgs.nixlore.dev>
-In-Reply-To: <189848@nixpkgs.nixlore.dev>
-References: <189848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riff: init at 1.0.0
+Date: Tue, 06 Sep 2022 17:03:31 +0000
+Message-ID: <190026.c1238429979@nixpkgs.nixlore.dev>
+In-Reply-To: <190026@nixpkgs.nixlore.dev>
+References: <190026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190026#issuecomment-1238429979
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33f0612a2d942f3d87c1b304f81ef6268bb0274a.
+should we disable telemetry by default?
+
+btw it has a hash mismatch on linux, not sure if it works on darwin
