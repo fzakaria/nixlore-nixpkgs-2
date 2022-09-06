@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-nvfbc: 0.0.6 -> 0.0.7
-Date: Tue, 06 Sep 2022 01:33:55 +0000
-Message-ID: <189940.patch.8df8dd3d1b90@nixpkgs.nixlore.dev>
-In-Reply-To: <189940@nixpkgs.nixlore.dev>
-References: <189940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: populate ROOT_INCLUDE_PATH via the setupHook
+Date: Tue, 06 Sep 2022 01:36:53 +0000
+Message-ID: <189926.c1237569616@nixpkgs.nixlore.dev>
+In-Reply-To: <189926@nixpkgs.nixlore.dev>
+References: <189926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189940/commits/8df8dd3d1b90e28681760ca042543d4990fd7b2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189926#issuecomment-1237569616
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
-index 4d8ffb831a67..ab113065629d 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-nvfbc.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "obs-nvfbc";
--  version = "0.0.6";
-+  version = "0.0.7";
- 
-   src = fetchFromGitLab {
-     owner = "fzwoch";
-     repo = "obs-nvfbc";
-     rev = "v${version}";
--    sha256 = "sha256-WoqtppgIcjE0n9atsvAZrXvBVi2rWCIIFDXTgblQK9I=";
-+    sha256 = "sha256-AJ3K0O1vrixskn+/Tpg7LsgRO8N4sgDo1Y6gg3CwGVo=";
-   };
- 
-   nativeBuildInputs = [ meson pkg-config ninja ];
+Good question. Yes, I believe header-only libraries, like most of the `boost.dev`, should just work with this. And shared libraries can be picked up automatically if they have a `.rootmap` file and are in `LD_LIBRARY_PATH`. Otherwise, they will have to be declared with a `#pragma cling load("foo")`, or `R__LOAD_LIBRARY(foo)`, or a manual `.L foo`, or a `gSystem->Load("foo")` in `rootlogon.C`; well, something from this list should work.
