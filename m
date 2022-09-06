@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to build `rls` on aarch64-darwin (commit 2da64a81)
-Date: Tue, 06 Sep 2022 16:15:39 +0000
-Message-ID: <190019.c1238365701@nixpkgs.nixlore.dev>
-In-Reply-To: <190019@nixpkgs.nixlore.dev>
-References: <190019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.05] firefox{,-bin}-unwrapped: 104.0.1 -> 104.0.2; firefox-{beta,devedition}-bin-unwrapped: 105.0b4 -> 105.0b7
+Date: Tue, 06 Sep 2022 16:26:01 +0000
+Message-ID: <189903.merged.1662481561@nixpkgs.nixlore.dev>
+In-Reply-To: <189903@nixpkgs.nixlore.dev>
+References: <189903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190019#issuecomment-1238365701
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RLS is unmaintained upstream and removed from rust at the end of the month https://blog.rust-lang.org/2022/07/01/RLS-deprecation.html so I will remove it from nixpkgs.
+Merged into release-22.05 as a05e902112aa544ae0871986d949069c469288f2.
