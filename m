@@ -1,16 +1,15 @@
-From: "iitsdani" <iitsdani@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to build `rls` on aarch64-darwin (commit 2da64a81)
-Date: Tue, 06 Sep 2022 17:19:28 +0000
-Message-ID: <190019.c1238445420@nixpkgs.nixlore.dev>
-In-Reply-To: <190019@nixpkgs.nixlore.dev>
-References: <190019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Disable udev-based joystick discovery for SDL2
+Date: Tue, 06 Sep 2022 17:22:00 +0000
+Message-ID: <189961.merged.1662484920@nixpkgs.nixlore.dev>
+In-Reply-To: <189961@nixpkgs.nixlore.dev>
+References: <189961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190019#issuecomment-1238445420
-X-GitHub-Login: iitsdani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189961
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes a lot of sense, I forgot about this one.
-Thanks @symphorien for the quick answer 🙇🏻
+Merged into master as 0d390d20a496a7cda6cbdf728ca0139d7785befd.
