@@ -1,35 +1,67 @@
 From: "Ankit Pandey" <anpandey@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add anpandey
-Date: Tue, 06 Sep 2022 03:27:41 +0000
-Message-ID: <189950.patch.5703a4f5cdf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] py3amf: init at 0.8.10
+Date: Tue, 06 Sep 2022 03:27:42 +0000
+Message-ID: <189950.patch.70b22cc113be@nixpkgs.nixlore.dev>
 In-Reply-To: <189950@nixpkgs.nixlore.dev>
 References: <189950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189950/commits/5703a4f5cdf9af75f0a03570fa3ceba31cd8a48e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189950/commits/70b22cc113be7ae8f2db9d5eae4b2bd6a1962c47
 X-GitHub-Login: anpandey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/py3amf/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py3amf/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fe4e8bdf24b5..51fbe837a680 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1284,6 +1284,12 @@
-     githubId = 29845794;
-     name = "Duncan Russell";
-   };
-+  anpandey = {
-+    email = "anpandey@protonmail.com";
-+    github = "anpandey";
-+    githubId = 25336974;
-+    name = "Ankit Pandey";
+diff --git a/pkgs/development/python-modules/py3amf/default.nix b/pkgs/development/python-modules/py3amf/default.nix
+new file mode 100644
+index 000000000000..6aad59fbf352
+--- /dev/null
++++ b/pkgs/development/python-modules/py3amf/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, defusedxml
++}:
++
++buildPythonPackage rec {
++  pname = "Py3AMF";
++  version = "0.8.10";
++  format = "setuptools";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-bawtNKCdr1NR5lTozcMCazVgpttJjBfNzIQyKzFJlSw=";
 +  };
-   anpin = {
-     email = "pavel@anpin.fyi";
-     github = "anpin";
++
++  propagatedBuildInputs = [ defusedxml ];
++
++  meta = with lib; {
++    description = "AMF (Action Message Format) support for Python 3";
++    homepage = "https://github.com/StdCarrot/Py3AMF";
++    license = licenses.mit;
++    maintainers = with maintainers; [ anpandey ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5cd85cc2581b..414b3598ea54 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9998,6 +9998,8 @@ self: super: with self; {
+ 
+   pyalgotrade = callPackage ../development/python-modules/pyalgotrade { };
+ 
++  py3amf = callPackage ../development/python-modules/py3amf { };
++
+   pyamg = callPackage ../development/python-modules/pyamg { };
+ 
+   pyaml = callPackage ../development/python-modules/pyaml { };
