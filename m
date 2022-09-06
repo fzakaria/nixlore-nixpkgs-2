@@ -1,17 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: fix whitespace
-Date: Tue, 06 Sep 2022 23:30:56 +0000
-Message-ID: <190070.r1098357557@nixpkgs.nixlore.dev>
-In-Reply-To: <190070@nixpkgs.nixlore.dev>
-References: <190070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.17.1 -> 1.17.2
+Date: Tue, 06 Sep 2022 23:37:35 +0000
+Message-ID: <190074.c1238751987@nixpkgs.nixlore.dev>
+In-Reply-To: <190074@nixpkgs.nixlore.dev>
+References: <190074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190070#pullrequestreview-1098357557
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190074#issuecomment-1238751987
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 190074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+  1 package built:
+
+- gitea
