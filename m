@@ -1,30 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: disable static linking for Go packages
-Date: Tue, 06 Sep 2022 19:12:00 +0000
-Message-ID: <190034.c1238551198@nixpkgs.nixlore.dev>
-In-Reply-To: <190034@nixpkgs.nixlore.dev>
-References: <190034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] steam: Disable udev-based joystick discovery for SDL2
+Date: Tue, 06 Sep 2022 19:16:05 +0000
+Message-ID: <190032.merged.1662491765@nixpkgs.nixlore.dev>
+In-Reply-To: <190032@nixpkgs.nixlore.dev>
+References: <190032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190034#issuecomment-1238551198
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190032
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- arduino-ci
-- arduino-cli
-- datree
-- gobgp
-- gobgpd
-- ligolo-ng
-- mimir
-- rancher
-- scaleway-cli
-- tanka
-- trickster
-- vegeta
+Merged into release-22.05 as a2c10a7a3890fbfb3a3222670cfcf4c021ec05ff.
