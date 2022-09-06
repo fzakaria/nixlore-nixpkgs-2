@@ -1,45 +1,103 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] govulncheck: init at unstable-2022-09-02
-Date: Tue, 06 Sep 2022 16:41:08 +0000
-Message-ID: <190029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] govulncheck: init at unstable-2022-09-02
+Date: Tue, 06 Sep 2022 16:41:09 +0000
+Message-ID: <190029.patch.7937f122cc75@nixpkgs.nixlore.dev>
+In-Reply-To: <190029@nixpkgs.nixlore.dev>
+References: <190029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190029/commits/7937f122cc751b945f627a95f5d9c8d2c73c14aa
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packages `govulncheck` for nixpkgs
-
-https://go.dev/security/vuln/
-
-https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190029
-base-commit: 5f1d6e5e3ea7c28e891addbfccf864235566be8a
+ pkgs/tools/security/govulncheck/default.nix | 64 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/security/govulncheck/default.nix
+
+diff --git a/pkgs/tools/security/govulncheck/default.nix b/pkgs/tools/security/govulncheck/default.nix
+new file mode 100644
+index 000000000000..9565c11dad5a
+--- /dev/null
++++ b/pkgs/tools/security/govulncheck/default.nix
+@@ -0,0 +1,64 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "govulncheck";
++  version = "unstable-2022-09-02";
++
++  src = fetchFromGitHub {
++    owner = "golang";
++    repo = "vuln";
++    rev = "27dd78d2ca392c1738e54efe513a2ecb7bf46000";
++    sha256 = "sha256-G35y1V4W1nLZ+QGvIQwER9whBIBDFUVptrHx78orcI0=";
++  };
++
++  vendorSha256 = "sha256-9FH9nq5cEyhMxrrvfQAOWZ4aThMsU0HwlI+0W0uVHZ4=";
++
++  subPackages = [ "cmd/govulncheck" ];
++
++  preCheck = ''
++    # test all paths
++    unset subPackages
++
++    # remove test that calls checks.bash
++    # the header check and misspell gets upset at the vendor dir
++    rm all_test.go
++
++    # remove tests that generally have "inconsistent vendoring" issues
++    # - tries to builds govulncheck again
++    rm cmd/govulncheck/main_command_118_test.go
++    # - does go builds of example go files
++    rm vulncheck/binary_test.go
++    # - just have resolution issues
++    rm vulncheck/{source,vulncheck}_test.go
++  '';
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    homepage = "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck";
++    description = "The database client and tools for the Go vulnerability database, also known as vuln";
++    longDescription = ''
++      Govulncheck reports known vulnerabilities that affect Go code. It uses
++      static analysis of source code or a binary's symbol table to narrow down
++      reports to only those that could affect the application.
++
++      By default, govulncheck makes requests to the Go vulnerability database at
++      https://vuln.go.dev. Requests to the vulnerability database contain only
++      module paths, not code or other properties of your program. See
++      https://vuln.go.dev/privacy.html for more. Set the GOVULNDB environment
++      variable to specify a different database, which must implement the
++      specification at https://go.dev/security/vuln/database.
++
++      Govulncheck looks for vulnerabilities in Go programs using a specific
++      build configuration. For analyzing source code, that configuration is the
++      operating system, architecture, and Go version specified by GOOS, GOARCH,
++      and the “go” command found on the PATH. For binaries, the build
++      configuration is the one used to build the binary. Note that different
++      build configurations may have different known vulnerabilities. For
++      example, a dependency with a Windows-specific vulnerability will not be
++      reported for a Linux build.
++    '';
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d2f6ac66b91..a70f2ef7ebd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -464,6 +464,8 @@ with pkgs;
+ 
+   gojq = callPackage ../development/tools/gojq { };
+ 
++  govulncheck = callPackage ../tools/security/govulncheck { };
++
+   gpick = callPackage ../tools/misc/gpick { };
+ 
+   hwatch = callPackage ../tools/misc/hwatch { };
