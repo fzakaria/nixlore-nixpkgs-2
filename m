@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] deno: 1.23.4 -> 1.25.1
-Date: Tue, 06 Sep 2022 15:18:27 +0000
-Message-ID: <182311.rc963840658@nixpkgs.nixlore.dev>
+Date: Tue, 06 Sep 2022 15:25:23 +0000
+Message-ID: <182311.rc963848955@nixpkgs.nixlore.dev>
 In-Reply-To: <182311.rc962329264@nixpkgs.nixlore.dev>
 References: <182311@nixpkgs.nixlore.dev> <182311.rc962329264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182311#discussion_r963840658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182311#discussion_r963848955
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    meta.broken = false;
 > +  });
 
-I think it would need to use finalAttrs for that because the change won't be propagated into TCC_PATH IIRC.
+sure but again it's easier than writing out the whole override again yourself. Can't work off the `TCC_PATH`
+
+The only sufficient alternative would be to move it back to let & add it to passthru
