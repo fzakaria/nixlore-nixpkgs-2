@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.niapy: 2.0.2 -> 2.0.3
-Date: Tue, 06 Sep 2022 04:55:33 +0000
-Message-ID: <189959.patch.78f2923e5c31@nixpkgs.nixlore.dev>
-In-Reply-To: <189959@nixpkgs.nixlore.dev>
-References: <189959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: fix broken build, reduce build time
+Date: Tue, 06 Sep 2022 04:59:41 +0000
+Message-ID: <189957.c1237660296@nixpkgs.nixlore.dev>
+In-Reply-To: <189957@nixpkgs.nixlore.dev>
+References: <189957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189959/commits/78f2923e5c319ffcf73eb22ffd245a566b8bd2d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189957#issuecomment-1237660296
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/niapy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index b83091cc1dad..867c7969e545 100644
---- a/pkgs/development/python-modules/niapy/default.nix
-+++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "niapy";
--  version = "2.0.2";
-+  version = "2.0.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "NiaOrg";
-     repo = "NiaPy";
--    rev = version;
--    hash = "sha256-b/0TEO27fPuoPzkNBCwgUqBG+8htOR2ipFikpqjYdnM=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-h3bCitNFjw2WQtsQFR25VJlNVMojdfik+lrPMKwp8Mw=";
-   };
- 
-   propagatedBuildInputs = [
+```
+[illustris@desktop:~/src/nixpkgs]$ nix-build nixos/release-combined.nix -A nixos.proxmoxImage
+trace: warning: system.stateVersion is not set, defaulting to 22.11. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion.
+/nix/store/83931m6cw68way2l3n1xzafma740p3dz-proxmox-nixos-22.11pre-git
+```
