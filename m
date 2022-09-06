@@ -1,24 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask: init at 0.6.43
-Date: Tue, 06 Sep 2022 09:08:44 +0000
-Message-ID: <189789.rc963457897@nixpkgs.nixlore.dev>
-In-Reply-To: <189789.rc963142594@nixpkgs.nixlore.dev>
-References: <189789@nixpkgs.nixlore.dev> <189789.rc963142594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.20.4 -> 1.21.0
+Date: Tue, 06 Sep 2022 09:11:14 +0000
+Message-ID: <189982.c1237878117@nixpkgs.nixlore.dev>
+In-Reply-To: <189982@nixpkgs.nixlore.dev>
+References: <189982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189789#discussion_r963457897
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189982#issuecomment-1237878117
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-> @@ -7,6 +7,7 @@
->  , "@bitwarden/cli"
->  , "@commitlint/cli"
->  , "@commitlint/config-conventional"
-> +, "@emacs-eask/eask"
+Result of `nixpkgs-review pr 189982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, what I am saying is that you should give a proper reference for the package, e.g. `eask` instead of `@emacs-eask/eask`.
+  1 package marked as broken and skipped:
 
-Also, set the `pname` attribute of the package to `eask` (or if `pname` attribute doesn't exist in `nodePackages` for some reason, set `name` to `eask-${version}` instead).
+- syncthing-cli
+
+  4 packages built:
+
+- qsyncthingtray
+- syncthing
+- syncthing-discovery
+- syncthing-relay
