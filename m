@@ -1,103 +1,144 @@
 From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] swiftPackages.XCTest: init at 5.7
-Date: Tue, 06 Sep 2022 08:32:31 +0000
-Message-ID: <189977.patch.0b877d85e53d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] swiftpm2nix: init
+Date: Tue, 06 Sep 2022 08:32:32 +0000
+Message-ID: <189977.patch.4f082f522ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <189977@nixpkgs.nixlore.dev>
 References: <189977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/0b877d85e53de20a64e79e868bdcfff1ddac442a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/4f082f522ee7da61ee94b354b26525c155176755
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/default.nix  |  7 +++
- .../compilers/swift/xctest/default.nix        | 59 +++++++++++++++++++
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/xctest/default.nix
+ .../development/tools/swiftpm2nix/default.nix | 23 ++++++
+ .../tools/swiftpm2nix/swiftpm2nix.sh          | 74 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/tools/swiftpm2nix/default.nix
+ create mode 100755 pkgs/development/tools/swiftpm2nix/swiftpm2nix.sh
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index e2c9207e6da7..ce20f3a0e813 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -65,6 +65,13 @@ let
-       then apple_sdk.frameworks.Foundation
-       else callPackage ./foundation { };
- 
-+    # TODO: Apple distributes a binary XCTest with Xcode, but it is not part of
-+    # CLTools (or SUS), so would have to figure out how to fetch it. The binary
-+    # version has several extra features, like a test runner and ObjC support.
-+    XCTest = callPackage ./xctest {
-+      inherit (darwin) DarwinTools;
-+    };
-+
-   };
- 
- in self
-diff --git a/pkgs/development/compilers/swift/xctest/default.nix b/pkgs/development/compilers/swift/xctest/default.nix
+diff --git a/pkgs/development/tools/swiftpm2nix/default.nix b/pkgs/development/tools/swiftpm2nix/default.nix
 new file mode 100644
-index 000000000000..9fa8c02b4dc2
+index 000000000000..d115a6d5373b
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/xctest/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, swift
-+, Foundation
-+, DarwinTools
-+}:
++++ b/pkgs/development/tools/swiftpm2nix/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, makeWrapper, jq, nix-prefetch-git }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "swift-corelibs-xctest";
++stdenv.mkDerivation {
++  name = "swiftpm2nix";
 +
-+  # Releases are made as part of the Swift toolchain, so versions should match.
-+  version = "5.7";
-+  src = fetchFromGitHub {
-+    owner = "apple";
-+    repo = "swift-corelibs-xctest";
-+    rev = "swift-${version}-RELEASE";
-+    hash = "sha256-qLUO9/3tkJWorDMEHgHd8VC3ovLLq/UWXJWMtb6CMN0=";
-+  };
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  outputs = [ "out" ];
++  dontUnpack = true;
 +
-+  nativeBuildInputs = [ cmake ninja swift ]
-+    ++ lib.optional stdenv.isDarwin DarwinTools; # sw_vers
-+  buildInputs = [ Foundation ];
-+
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    # On Darwin only, Swift uses arm64 as cpu arch.
-+    substituteInPlace cmake/modules/SwiftSupport.cmake \
-+      --replace '"aarch64" PARENT_SCOPE' '"arm64" PARENT_SCOPE'
++  installPhase = ''
++    install -vD ${./swiftpm2nix.sh} $out/bin/swiftpm2nix
++    wrapProgram $out/bin/$name \
++      --prefix PATH : ${lib.makeBinPath [ jq nix-prefetch-git ]} \
 +  '';
 +
-+  preConfigure = ''
-+    # On aarch64-darwin, our minimum target is 11.0, but we can target lower,
-+    # and some dependants require a lower target. Harmless on non-Darwin.
-+    export MACOSX_DEPLOYMENT_TARGET=10.12
-+  '';
-+
-+  cmakeFlags = lib.optional stdenv.isDarwin "-DUSE_FOUNDATION_FRAMEWORK=ON";
-+
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-+    # Darwin normally uses the Xcode version of XCTest. Installing
-+    # swift-corelibs-xctest is probably not officially supported, but we have
-+    # no alternative. Fix up the installation here.
-+    mv $out/lib/swift/darwin/${swift.swiftArch}/* $out/lib/swift/darwin
-+    rmdir $out/lib/swift/darwin/${swift.swiftArch}
-+    mv $out/lib/swift/darwin $out/lib/swift/${swift.swiftOs}
-+  '';
++  preferLocalBuild = true;
 +
 +  meta = {
-+    description = "Framework for writing unit tests in Swift";
-+    homepage = "https://github.com/apple/swift-corelibs-xctest";
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.asl20;
++    description = "Generate a Nix expression to fetch swiftpm dependencies";
 +    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    platforms = lib.platforms.all;
 +  };
 +}
+diff --git a/pkgs/development/tools/swiftpm2nix/swiftpm2nix.sh b/pkgs/development/tools/swiftpm2nix/swiftpm2nix.sh
+new file mode 100755
+index 000000000000..13e8a42a7dd7
+--- /dev/null
++++ b/pkgs/development/tools/swiftpm2nix/swiftpm2nix.sh
+@@ -0,0 +1,74 @@
++#!/usr/bin/env bash
++
++# Generates a Nix expression to fetch swiftpm dependencies, and a
++# configurePhase snippet to prepare a working directory for swift-build.
++
++set -eu -o pipefail
++shopt -s lastpipe
++
++pinFile="Package.resolved"
++stateFile=".build/workspace-state.json"
++
++for file in $pinFile $stateFile; do
++  if [[ ! -f "$file" ]]; then
++    echo >&2 "Missing $file. Run 'swift package resolve' first."
++    exit 1
++  fi
++done
++
++if [[ "$(jq .version $pinFile)" != "1" ]]; then
++  echo >&2 "Unsupported $pinFile version"
++  exit 1
++fi
++if [[ "$(jq .version $stateFile)" != "5" ]]; then
++  echo >&2 "Unsupported $stateFile version"
++  exit 1
++fi
++
++# Iterate dependencies and prefetch.
++sources=""
++jq -r '.object.dependencies[] | "\(.subpath) \(.packageRef.location) \(.state.checkoutState.revision)"' $stateFile \
++| while read -r name url rev; do
++  echo >&2 "-- Fetching $name"
++  sha256="$(nix-prefetch-git $url $rev | jq -r .sha256)"
++  sources+="
++    \"$name\" = fetchgit {
++      url = \"$url\";
++      rev = \"$rev\";
++      sha256 = \"$sha256\";
++    };"
++  echo >&2
++done
++sources+=$'\n'"  "
++
++# Generate output.
++mkdir -p nix
++# Copy the pin file as-is.
++cp $pinFile nix/Package.resolved
++# Copy the workspace state, but clear 'artifacts'.
++jq '.object.artifacts = []' < $stateFile > nix/workspace-state.json
++# Build an expression for fetching sources, and preparing the working directory.
++cat > nix/default.nix << EOF
++# This file was generated by swiftpm2nix.
++{ lib, fetchgit }: rec {
++  sources = {$sources};
++  configure = ''
++    mkdir -p .build/checkouts
++    ln -sf \${./Package.resolved} ./Package.resolved
++    install -m 0600 \${./workspace-state.json} ./.build/workspace-state.json
++  ''
++    + lib.concatStrings (lib.mapAttrsToList (name: src: ''
++      ln -s '\${src}' '.build/checkouts/\${name}'
++    '') sources)
++    + ''
++      # Helper that makes a swiftpm dependency mutable by copying the source.
++      swiftpmMakeMutable() {
++        local orig="\$(readlink .build/checkouts/\$1)"
++        rm .build/checkouts/\$1
++        cp -r "\$orig" .build/checkouts/\$1
++        chmod -R u+w .build/checkouts/\$1
++      }
++    '';
++}
++EOF
++echo >&2 "-- Generated ./nix"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2f15ac166b59..6af03574ebcb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15044,6 +15044,8 @@ with pkgs;
+   swiftPackages = recurseIntoAttrs (callPackage ../development/compilers/swift { });
+   inherit (swiftPackages) swift;
+ 
++  swiftpm2nix = callPackage ../development/tools/swiftpm2nix { };
++
+   swiProlog = callPackage ../development/compilers/swi-prolog {
+     openssl = openssl_1_1;
+     inherit (darwin.apple_sdk.frameworks) Security;
