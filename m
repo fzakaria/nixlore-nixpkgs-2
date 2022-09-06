@@ -1,17 +1,20 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bob: init at 0.5.3
-Date: Tue, 06 Sep 2022 09:26:31 +0000
-Message-ID: <189968.c1237896583@nixpkgs.nixlore.dev>
-In-Reply-To: <189968@nixpkgs.nixlore.dev>
-References: <189968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python310Packages.caldav: 0.9.0 -> 0.9.1
+Date: Tue, 06 Sep 2022 09:36:29 +0000
+Message-ID: <189984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#issuecomment-1237896583
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189984
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I revert them?
+Bot-based backport to `release-22.05`, triggered by a label in #175479.
 
-Yes, please modify this file as little as possible. It will always be a mess because changing most of it will result in a lot of merge conflicts and in time it will become messy again anyway.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/189984
+base-commit: d2f66009e5a82a8c09f10a477c9276a963dd0129
