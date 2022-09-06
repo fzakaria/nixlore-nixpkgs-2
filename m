@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.vts: 0.1.18 -> 0.2.0
-Date: Tue, 06 Sep 2022 22:46:36 +0000
-Message-ID: <190021.c1238726386@nixpkgs.nixlore.dev>
-In-Reply-To: <190021@nixpkgs.nixlore.dev>
-References: <190021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: fix uname.processor for powerpc and mips64
+Date: Tue, 06 Sep 2022 22:51:56 +0000
+Message-ID: <189967.c1238729085@nixpkgs.nixlore.dev>
+In-Reply-To: <189967@nixpkgs.nixlore.dev>
+References: <189967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190021#issuecomment-1238726386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189967#issuecomment-1238729085
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, just me hitting the wrong keys.
+I originally opened this PR before #189958 merged.  Now that that PR has merged, the motivation for this PR is much simpler: it makes `hostPlatform.uname.processor` match `uname -m`:
+
+```
+# uname -a
+Linux talos 4.19.0-20-powerpc64le #1 SMP Debian 4.19.235-1 (2022-03-17) ppc64le GNU/Linux
+# uname -m
+ppc64le
+```
