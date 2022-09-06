@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-telegram: 0.11.3 -> 0.12.0 and rework packaging
-Date: Sun, 04 Sep 2022 12:25:32 +0000
-Message-ID: <183261.merged.1662294332@nixpkgs.nixlore.dev>
-In-Reply-To: <183261@nixpkgs.nixlore.dev>
-References: <183261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make swraid optional
+Date: Tue, 06 Sep 2022 11:15:10 +0000
+Message-ID: <183314.rc963581985@nixpkgs.nixlore.dev>
+In-Reply-To: <183314.rc960368533@nixpkgs.nixlore.dev>
+References: <183314@nixpkgs.nixlore.dev> <183314.rc960368533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183314#discussion_r963581985
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5079b0b84ad90e73484fb862c6a19e261c8c41d9.
+> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+> @@ -105,6 +105,11 @@ with lib;
+>          systemdStage1Network
+>        ];
+>  
+> +    boot.initrd.services = {
+> +      lvm.enable = true;
+> +      swraid.enable = true;
+> +    };
+> +
+
+In order to provide `mdadm` and the LVM tools in installers.
