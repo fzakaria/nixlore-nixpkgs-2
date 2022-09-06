@@ -1,19 +1,25 @@
-From: "gbpdt" <gbpdt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
-Date: Tue, 06 Sep 2022 08:38:24 +0000
-Message-ID: <188306.c1237838000@nixpkgs.nixlore.dev>
-In-Reply-To: <188306@nixpkgs.nixlore.dev>
-References: <188306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.3+k3s1 -> 1.24.4+k3s1
+Date: Tue, 06 Sep 2022 14:46:24 +0000
+Message-ID: <188336.c1238255518@nixpkgs.nixlore.dev>
+In-Reply-To: <188336@nixpkgs.nixlore.dev>
+References: <188336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#issuecomment-1237838000
-X-GitHub-Login: gbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188336#issuecomment-1238255518
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://nvd.nist.gov/vuln/detail/CVE-2022-38170 https://nvd.nist.gov/vuln/detail/CVE-2022-38054
-> 
-> Should get a move on with this.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-I'll try to get an updated PR this evening (I have a mostly working version of the script to generate the provider dependencies).
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-188336-to-release-22.05 origin/release-22.05
+cd .worktree/backport-188336-to-release-22.05
+git checkout -b backport-188336-to-release-22.05
+ancref=$(git merge-base 09f3503e0f06cd4bf873e4fad9d66ff28b60f4fe 925f53cc9881069cdf7fd980870283f3945deb31)
+git cherry-pick -x $ancref..925f53cc9881069cdf7fd980870283f3945deb31
+```
