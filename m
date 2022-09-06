@@ -1,23 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exportarr: switch category
-Date: Tue, 06 Sep 2022 12:30:20 +0000
-Message-ID: <189983.rc963646198@nixpkgs.nixlore.dev>
-In-Reply-To: <189983.rc963618003@nixpkgs.nixlore.dev>
-References: <189983@nixpkgs.nixlore.dev> <189983.rc963618003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 600 -> 608
+Date: Tue, 06 Sep 2022 12:33:18 +0000
+Message-ID: <189974.c1238088701@nixpkgs.nixlore.dev>
+In-Reply-To: <189974@nixpkgs.nixlore.dev>
+References: <189974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189983#discussion_r963646198
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189974#issuecomment-1238088701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-> @@ -12,22 +12,22 @@ buildGoModule rec {
->      owner = "onedr0p";
->      repo = "exportarr";
->      rev = "v${version}";
-> -    hash = "sha256-KTuOhyBFS6fgA9N70vq+5fJIGVsgEZ7Uxls8efqLuII=";
-> +    sha256 = "sha256-KTuOhyBFS6fgA9N70vq+5fJIGVsgEZ7Uxls8efqLuII=";
-
-I agree, but I'm currently hitting a [bug](https://github.com/Mic92/nix-update/issues/80#issuecomment-1237875667) with `nix-update`/`nix-prefetch` which breaks automatic updating if `hash` is specified instead of `sha256`. So, I decided to put `sha256` there.
+The darwin builder seem to be overloaded again or the job is stuck or lost but less build before when targeting staging so thats fine https://logs.nix.ci/?attempt_id=81aeeabe-c504-4052-9c4f-5ff539c0f4c4&key=nixos%2Fnixpkgs.189974
