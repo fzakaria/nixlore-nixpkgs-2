@@ -1,68 +1,30 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild switch exit code shouldn't be 0 when /boot/ is lacking space
-Date: Tue, 06 Sep 2022 07:58:21 +0000
-Message-ID: <189966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/systems: fix uname.processor for powerpc and mips64
+Date: Tue, 06 Sep 2022 08:06:11 +0000
+Message-ID: <189967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189966
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189967
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-`nixos-rebuild switch` doesn't report an error in the case of a lack of disk space on /boot
+Cross-compilation of anything downstream of gtk3 requires qemu (due to gobject-introspection); qemu is built with `--target-list=*-linux-user`.  Without this commit, those qemu builds will fail on a powerpc64le buildPlatform due to qemu being configured with `--cpu=powerpc64le` instead of `--cpu=ppc64le`.  Unfortunately the build failure message from qemu in this situation is extremely cryptic.
 
-This is slightly related to #23926
+The root cause turns out not to be the qemu expression, but rather the fact that on powerpc64le `hostPlatform.uname.processor` returns the gnu-name (powerpc64le) for the cpu instead of the linux-name (ppc64le) for the cpu.
 
-### Steps To Reproduce
+###### Things done
 
-fill `/boot` to reproduce the use case
-```
-[root@x1:/var/bento]# dd if=/dev/zero of=/boot/foobar bs=10M
-```
-
-`nixos-rebuild` is reporting an issue on `/boot` but the exit code is 0 while it failed to achieve its task.
-
-```
-[root@x1:/var/bento]# nixos-rebuild switch --flake .#bento-machine
-warning: Git tree '/var/bento' is dirty
-building the system configuration...
-warning: Git tree '/var/bento' is dirty
-ignoring default profile in the list of boot entries because of the following error:
-[Errno 28] No space left on device
-activating the configuration...
-setting up /etc...
-reloading user units for solene...
-setting up tmpfiles
-
-[root@x1:/var/bento]# echo $?
-0
-```
-
-Clean `/boot/foobar` to restore your system
-```
-[root@x1:/var/bento]# rm /boot/foobar
-```
-
-
-### Expected behavior
-
-`nixos-rebuild` exit code shouldn't be `0`
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.2, NixOS, 22.11 (Raccoon), 22.11.20220901.2da64a8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] powerpc64le-linux
+  - [x] mips64el-linux (cross from powerpc64le-linux)
+- [x] Tested compilation of many packages that depend on this change: full workstation environment
+- [x] Tested basic functionality of many binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/189966
+GitHub: https://github.com/NixOS/nixpkgs/pull/189967
+base-commit: 3f5dc2ce41f4ecaa9a2f0f05b6d867811f1849b5
