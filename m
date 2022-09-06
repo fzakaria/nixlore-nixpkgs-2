@@ -1,17 +1,19 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riff: init at 1.0.0
-Date: Tue, 06 Sep 2022 17:03:31 +0000
-Message-ID: <190026.c1238429979@nixpkgs.nixlore.dev>
-In-Reply-To: <190026@nixpkgs.nixlore.dev>
-References: <190026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 0.8.1 -> 0.8.2
+Date: Tue, 06 Sep 2022 17:08:05 +0000
+Message-ID: <190000.c1238434573@nixpkgs.nixlore.dev>
+In-Reply-To: <190000@nixpkgs.nixlore.dev>
+References: <190000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190026#issuecomment-1238429979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190000#issuecomment-1238434573
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should we disable telemetry by default?
+Result of `nixpkgs-review pr 190000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-btw it has a hash mismatch on linux, not sure if it works on darwin
+  1 package built:
+
+- ddosify
