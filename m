@@ -1,64 +1,45 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gen6dns: init at 1.3
-Date: Tue, 06 Sep 2022 20:27:31 +0000
-Message-ID: <190054.patch.9c0908cb8292@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gen6dns: install manpage
+Date: Tue, 06 Sep 2022 20:27:32 +0000
+Message-ID: <190054.patch.9c7d190b7310@nixpkgs.nixlore.dev>
 In-Reply-To: <190054@nixpkgs.nixlore.dev>
 References: <190054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190054/commits/9c0908cb829217edc38729eaf4bc603a39145a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190054/commits/9c7d190b73101a3c7f94a102fbc768e7d2476ed3
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/gen6dns/default.nix | 25 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/gen6dns/default.nix
+ pkgs/tools/networking/gen6dns/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/gen6dns/default.nix b/pkgs/tools/networking/gen6dns/default.nix
-new file mode 100644
-index 000000000000..b69e2a299e6c
---- /dev/null
+index b69e2a299e6c..6f020c2a6636 100644
+--- a/pkgs/tools/networking/gen6dns/default.nix
 +++ b/pkgs/tools/networking/gen6dns/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchurl }:
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, installShellFiles }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gen6dns";
+@@ -9,10 +9,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-MhYfgzbGPmrhPx89EpObrEkxaII7uz4TbWXeEGF7Xws=";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
 +
-+stdenv.mkDerivation rec {
-+  pname = "gen6dns";
-+  version = "1.3";
-+
-+  src = fetchurl {
-+    url = "https://www.hznet.de/tools/gen6dns-${version}.tar.gz";
-+    hash = "sha256-MhYfgzbGPmrhPx89EpObrEkxaII7uz4TbWXeEGF7Xws=";
-+  };
-+
-+  preInstall = ''
-+    mkdir -p $out/bin
+   preInstall = ''
+     mkdir -p $out/bin
+   '';
+ 
++  postInstall = ''
++    installManPage gen6dns.1
 +  '';
 +
-+  makeFlags = [ "INSTALL_DIR=$(out)/bin" ];
-+
-+  meta = with lib; {
-+    description = "Tool to generate static DNS records (AAAA and PTR) for hosts using Stateless Address Autoconfig (SLAAC)";
-+    homepage = "https://www.hznet.de/tools.html#gen6dns";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ majiir ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d2f6ac66b91..229e93896a47 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1265,6 +1265,8 @@ with pkgs;
+   makeFlags = [ "INSTALL_DIR=$(out)/bin" ];
  
-   gam = callPackage ../tools/admin/gam { };
- 
-+  gen6dns = callPackage ../tools/networking/gen6dns { };
-+
-   gfshare = callPackage ../tools/security/gfshare { };
- 
-   gh-cal = callPackage ../tools/misc/gh-cal {
+   meta = with lib; {
