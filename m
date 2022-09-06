@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sage docs don't have a complete index
-Date: Tue, 06 Sep 2022 14:15:55 +0000
-Message-ID: <189607.closed.1662473755@nixpkgs.nixlore.dev>
-In-Reply-To: <189607@nixpkgs.nixlore.dev>
-References: <189607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove longkeyid for akkesm
+Date: Tue, 06 Sep 2022 14:25:23 +0000
+Message-ID: <190012.r1097694143@nixpkgs.nixlore.dev>
+In-Reply-To: <190012@nixpkgs.nixlore.dev>
+References: <190012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189607
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190012#pullrequestreview-1097694143
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
