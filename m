@@ -1,43 +1,24 @@
-From: "kilianar" <mail@kilianar.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.20.4 -> 1.21.0
-Date: Tue, 06 Sep 2022 09:06:56 +0000
-Message-ID: <189982.patch.d98f8e3ca723@nixpkgs.nixlore.dev>
-In-Reply-To: <189982@nixpkgs.nixlore.dev>
-References: <189982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask: init at 0.6.43
+Date: Tue, 06 Sep 2022 09:08:44 +0000
+Message-ID: <189789.rc963457897@nixpkgs.nixlore.dev>
+In-Reply-To: <189789.rc963142594@nixpkgs.nixlore.dev>
+References: <189789@nixpkgs.nixlore.dev> <189789.rc963142594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189982/commits/d98f8e3ca723d69a25bf65504345977da2b9c260
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189789#discussion_r963457897
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/syncthing/syncthing/releases/tag/v1.21.0
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -7,6 +7,7 @@
+>  , "@bitwarden/cli"
+>  , "@commitlint/cli"
+>  , "@commitlint/config-conventional"
+> +, "@emacs-eask/eask"
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 6fdc0e0d0051..e668b35d482f 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,16 +4,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.20.4";
-+      version = "1.21.0";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-umnlYvCtT+76Yer17T7ZvWJ5sUdXu+7kiRikrmWrIM8=";
-+        hash = "sha256-Qgp9fo3yZabxsCFhn7U9B2AcVSUb9GCzm7B81HrI1jY=";
-       };
- 
--      vendorSha256 = "sha256-CJFKY69Iz8GrVpvUdDveMQQFj6RXApfgYjP7B1wfgfo=";
-+      vendorSha256 = "sha256-rde7oyEZA8uGmkvz078Cu+aFrn9TuLTv0i7SW0ytyxU=";
- 
-       doCheck = false;
- 
+No, what I am saying is that you should give a proper reference for the package, e.g. `eask` instead of `@emacs-eask/eask`.
+
+Also, set the `pname` attribute of the package to `eask` (or if `pname` attribute doesn't exist in `nodePackages` for some reason, set `name` to `eask-${version}` instead).
