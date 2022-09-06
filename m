@@ -1,50 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.led-ble: init at 0.7.0
-Date: Tue, 06 Sep 2022 11:18:56 +0000
-Message-ID: <189976.rc963585156@nixpkgs.nixlore.dev>
-In-Reply-To: <189976.patch.0dab669991cc@nixpkgs.nixlore.dev>
-References: <189976@nixpkgs.nixlore.dev> <189976.patch.0dab669991cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2022.07.24-18.25.43 -> 2022.09.01-15.27.31
+Date: Tue, 06 Sep 2022 11:21:43 +0000
+Message-ID: <189874.r1097409598@nixpkgs.nixlore.dev>
+In-Reply-To: <189874@nixpkgs.nixlore.dev>
+References: <189874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189976#discussion_r963585156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189874#pullrequestreview-1097409598
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/led-ble/default.nix b/pkgs/development/python-modules/led-ble/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace " --cov=led_ble --cov-report=term-missing:skip-covered" ""
-> +  '';
+Approved.
 
-```suggestion
-  };
+Thanks
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace " --cov=led_ble --cov-report=term-missing:skip-covered" ""
-  '';
-
-  nativeBuildInputs = [
-    poetry-core
-  ];
-
-  propagatedBuildInputs = [
-    async-timeout
-    bleak
-    bleak-retry-connector
-    flux-led
-  ];
-
-  checkInputs = [
-    pytestCheckHook
-  ];
-
-```
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
