@@ -1,23 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins: normalize
-Date: Tue, 06 Sep 2022 08:21:35 +0000
-Message-ID: <189876.rc963403344@nixpkgs.nixlore.dev>
-In-Reply-To: <189876.rc963036671@nixpkgs.nixlore.dev>
-References: <189876@nixpkgs.nixlore.dev> <189876.rc963036671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bluemaestro-ble: init at 0.2.0
+Date: Tue, 06 Sep 2022 08:22:18 +0000
+Message-ID: <189970.c1237819000@nixpkgs.nixlore.dev>
+In-Reply-To: <189970@nixpkgs.nixlore.dev>
+References: <189970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189876#discussion_r963403344
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189970#issuecomment-1237819000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-> @@ -1,18 +1,34 @@
->  { callPackage, libsForQt5, pkgsi686Linux }:
->  
-> +# When adding new plugins:
-> +# - Respect alphabetical order. On diversion, file a PR.
-> +# - Feel free to *not* prefix packages with 'obs-'.
+Result of `nixpkgs-review pr 189970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
+
+- python310Packages.bluemaestro-ble
+- python39Packages.bluemaestro-ble
