@@ -1,22 +1,15 @@
-From: "CompEng0001" <CompEng0001@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.2gua.rainbow-brackets: init at 0.0.6
-Date: Tue, 06 Sep 2022 15:05:14 +0000
-Message-ID: <189331.c1238280488@nixpkgs.nixlore.dev>
-In-Reply-To: <189331@nixpkgs.nixlore.dev>
-References: <189331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 0.6.0 -> 0.7.0
+Date: Tue, 06 Sep 2022 15:10:34 +0000
+Message-ID: <189356.c1238287301@nixpkgs.nixlore.dev>
+In-Reply-To: <189356@nixpkgs.nixlore.dev>
+References: <189356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189331#issuecomment-1238280488
-X-GitHub-Login: CompEng0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189356#issuecomment-1238287301
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please, squash commits. (You've got two commits editing same file.)
-> 
-> Then, add yourself to maintainers list. The file is: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
-> 
-> The second commit title (that adds you as maintainer) should be:
-> 
-> > `maintainers: add CompEng0001`
-Second PR -> https://github.com/NixOS/nixpkgs/pull/189992
+@SuperSandro2000 needed curl 7.85.
