@@ -1,15 +1,19 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does the sdImage builder compress the ext4 image regardless of `sdImage.compressImage`?
-Date: Tue, 16 Aug 2022 19:40:35 +0000
-Message-ID: <151359.closed.1660678835@nixpkgs.nixlore.dev>
-In-Reply-To: <151359@nixpkgs.nixlore.dev>
-References: <151359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phockup: init at 1.7.1
+Date: Tue, 06 Sep 2022 12:34:45 +0000
+Message-ID: <151425.c1238090333@nixpkgs.nixlore.dev>
+In-Reply-To: <151425@nixpkgs.nixlore.dev>
+References: <151425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151359
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151425#issuecomment-1238090333
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 151425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- phockup
