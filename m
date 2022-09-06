@@ -1,43 +1,64 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gen6dns: init at 1.3
-Date: Tue, 06 Sep 2022 20:27:30 +0000
-Message-ID: <190054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gen6dns: init at 1.3
+Date: Tue, 06 Sep 2022 20:27:31 +0000
+Message-ID: <190054.patch.9c0908cb8292@nixpkgs.nixlore.dev>
+In-Reply-To: <190054@nixpkgs.nixlore.dev>
+References: <190054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190054/commits/9c0908cb829217edc38729eaf4bc603a39145a0f
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[**gen6dns**](https://www.hznet.de/tools.html#gen6dns) is a tool to generate static DNS records (AAAA and PTR) for hosts using Stateless Address Autoconfig (SLAAC).
-
-I found it when reading [**Idea: IPv6 Dynamic Prefix**](https://weberblog.net/idea-ipv6-dynamic-prefix/). I sure wish `bind`+`nsupdate` could do that!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190054
-base-commit: 1034788cf2163a809c4f925b9d84c0736495e96a
+ pkgs/tools/networking/gen6dns/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/gen6dns/default.nix
+
+diff --git a/pkgs/tools/networking/gen6dns/default.nix b/pkgs/tools/networking/gen6dns/default.nix
+new file mode 100644
+index 000000000000..b69e2a299e6c
+--- /dev/null
++++ b/pkgs/tools/networking/gen6dns/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "gen6dns";
++  version = "1.3";
++
++  src = fetchurl {
++    url = "https://www.hznet.de/tools/gen6dns-${version}.tar.gz";
++    hash = "sha256-MhYfgzbGPmrhPx89EpObrEkxaII7uz4TbWXeEGF7Xws=";
++  };
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  makeFlags = [ "INSTALL_DIR=$(out)/bin" ];
++
++  meta = with lib; {
++    description = "Tool to generate static DNS records (AAAA and PTR) for hosts using Stateless Address Autoconfig (SLAAC)";
++    homepage = "https://www.hznet.de/tools.html#gen6dns";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ majiir ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d2f6ac66b91..229e93896a47 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1265,6 +1265,8 @@ with pkgs;
+ 
+   gam = callPackage ../tools/admin/gam { };
+ 
++  gen6dns = callPackage ../tools/networking/gen6dns { };
++
+   gfshare = callPackage ../tools/security/gfshare { };
+ 
+   gh-cal = callPackage ../tools/misc/gh-cal {
