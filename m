@@ -1,30 +1,44 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yubico-piv-tool: add anthonyroussel to maintainers
-Date: Tue, 06 Sep 2022 22:29:48 +0000
-Message-ID: <190066.patch.3b8f466ff04e@nixpkgs.nixlore.dev>
-In-Reply-To: <190066@nixpkgs.nixlore.dev>
-References: <190066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add lua plugins
+Date: Tue, 06 Sep 2022 22:32:19 +0000
+Message-ID: <190067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190066/commits/3b8f466ff04ee2ff3ebc9fd69193be575172ce31
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190067
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yubico-piv-tool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Goal is to address  https://github.com/NixOS/nixpkgs/issues/183304 and pave  the way for https://github.com/NixOS/nixpkgs/issues/185397
+I noticed that instead of running luarocks-nix with the correct interpreter, we could instead pass the --lua-version flag which can eliminate 2/3 builds.
 
-diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
-index 08aee151823a..60fc7c2ac709 100644
---- a/pkgs/tools/misc/yubico-piv-tool/default.nix
-+++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.bsd2;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ viraptor ];
-+    maintainers = with maintainers; [ viraptor anthonyroussel ];
-   };
- }
+I've added a few packages and was a bit too lazy to write a proper history.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190067
+base-commit: 01582a7cd0f8b93a3a7e4139a09adb0ca1e2924d
