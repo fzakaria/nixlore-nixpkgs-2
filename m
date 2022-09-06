@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add CompEng0001
-Date: Tue, 06 Sep 2022 15:05:59 +0000
-Message-ID: <189992.closed.1662476759@nixpkgs.nixlore.dev>
-In-Reply-To: <189992@nixpkgs.nixlore.dev>
-References: <189992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
+Date: Tue, 06 Sep 2022 15:07:16 +0000
+Message-ID: <189868.rc963827794@nixpkgs.nixlore.dev>
+In-Reply-To: <189868.rc963582026@nixpkgs.nixlore.dev>
+References: <189868@nixpkgs.nixlore.dev> <189868.rc963582026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#discussion_r963827794
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23041,7 +23041,12 @@ with pkgs;
+> [...]
+>  
+> -  outline = callPackage ../servers/web-apps/outline { };
+> +  outline = callPackage ../servers/web-apps/outline (
+> +  let overrides = (super: {
+> +    yarn2nix-moretea = yarn2nix-moretea.override { inherit (super) nodejs yarn; };
+> +    yarn = yarn.override { inherit (super) nodejs; };
+> +    nodejs = nodejs-16_x;
+> +  }) overrides; in overrides);
+
+I see – then I vote for `lib.fix` ^^
