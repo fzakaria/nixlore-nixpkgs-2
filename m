@@ -1,41 +1,82 @@
-From: "zuzuleinen" <zuzuleinen@users.noreply.github.com>
+From: "Andrei Boar" <andrey.boar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bob: init at 0.5.3
-Date: Tue, 06 Sep 2022 08:16:25 +0000
-Message-ID: <189968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bob: init at 0.5.3
+Date: Tue, 06 Sep 2022 08:16:26 +0000
+Message-ID: <189968.patch.3a8d85fef170@nixpkgs.nixlore.dev>
+In-Reply-To: <189968@nixpkgs.nixlore.dev>
+References: <189968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968/commits/3a8d85fef170cf8dfe70457f18f96f64751812d4
 X-GitHub-Login: zuzuleinen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+bob: format code
 
-Add package for[ bob.build](https://bob.build/) a build system tool
+Revert "bob: format code"
 
-###### Things done
+This reverts commit 64aaee9a258c63284e043336d0f06c600df97ed7.
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+bob: format default.nix
 
+bob: fix formatting for zuzuleinen in maintainers
+
+bob: cleanup maintainers
+
+bob: remove CGO_ENABLED=0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189968
-base-commit: 0e63de944b8387b1ce67d73b4cf07ce225dc5fff
+ .../tools/build-managers/bob/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/bob/default.nix
+
+diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
+new file mode 100644
+index 000000000000..5235644b7366
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bob/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "bob";
++  version = "0.5.3";
++
++  src = fetchFromGitHub {
++    owner = "benchkram";
++    repo = pname;
++    rev = version;
++    hash = "sha256-JG1fysCqqd/MwpNhKJwLr4cTGq4/88f9OMMapb+r3bc=";
++  };
++
++  ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
++
++  vendorHash = "sha256-R+zXGR5isoo76oc4lsFf9uCM0Kyi8dQiKEg4BUxtv+k=";
++
++  excludedPackages = [ "example/server-db" "test/e2e" "tui-example" ];
++
++  # tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A build system for microservices";
++    homepage = "https://bob.build";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ zuzuleinen ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4635542e60ed..e667f3636225 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15890,6 +15890,8 @@ with pkgs;
+     wxGTK = wxGTK30;
+   };
+ 
++  bob = callPackage ../development/tools/build-managers/bob { };
++
+   buck = callPackage ../development/tools/build-managers/buck { };
+ 
+   build2 = callPackage ../development/tools/build-managers/build2 {
