@@ -1,41 +1,69 @@
-From: "ethindp" <ethindp@users.noreply.github.com>
+From: "Ethin Probst" <harlydavidsen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zecwallet: init at 1.8.3
-Date: Tue, 06 Sep 2022 19:07:48 +0000
-Message-ID: <190039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zecwallet: init at 1.8.3
+Date: Tue, 06 Sep 2022 19:07:49 +0000
+Message-ID: <190039.patch.454a4cb1de0e@nixpkgs.nixlore.dev>
+In-Reply-To: <190039@nixpkgs.nixlore.dev>
+References: <190039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190039/commits/454a4cb1de0e59994b67dc78cdf9f5f78c61e039
 X-GitHub-Login: ethindp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package is similar to `zecwallet-lite`, except that it allows the usage of a local zcashd node.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190039
-base-commit: ab265225e8c1abb533f9d650c3f68a090001ebd0
+ .../blockchains/zecwallet/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/zecwallet/default.nix
+
+diff --git a/pkgs/applications/blockchains/zecwallet/default.nix b/pkgs/applications/blockchains/zecwallet/default.nix
+new file mode 100644
+index 000000000000..3d657cd63351
+--- /dev/null
++++ b/pkgs/applications/blockchains/zecwallet/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchurl, appimageTools }:
++
++appimageTools.wrapType2 rec {
++  pname = "zecwallet";
++  version = "1.8.3";
++
++  src = fetchurl {
++    url = "https://github.com/ZcashFoundation/zecwallet/releases/download/v${version}/Zecwallet.Fullnode-${version}.AppImage";
++    hash = "sha256-yUhtEbDryN304wKjFVoXKima+10InBjJstQgk8xLiz8=";
++  };
++
++  extraInstallCommands =
++    let contents = appimageTools.extract { inherit pname version src; };
++    in ''
++      mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++      install -m 444 -D ${contents}/${pname}.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace 'Exec=AppRun' 'Exec=${pname}'
++      cp -r ${contents}/usr/share/icons $out/share
++    '';
++
++  meta = with lib; {
++    description = "A fully featured shielded wallet for Zcash with embedded zcash node";
++    homepage = "https://www.zecwallet.co/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ethindp ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d2f6ac66b91..95125910017b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32600,6 +32600,8 @@ with pkgs;
+ 
+   zecwallet-lite = callPackage ../applications/blockchains/zecwallet-lite { };
+ 
++  zecwallet = callPackage ../applications/blockchains/zecwallet { };
++
+   lightwalletd = callPackage ../applications/blockchains/lightwalletd { };
+ 
+   openethereum = callPackage ../applications/blockchains/openethereum { };
