@@ -1,21 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Tue, 06 Sep 2022 18:23:13 +0000
-Message-ID: <189851.c1238503897@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: Feature Request: Diffing NixOS systems
+Date: Tue, 06 Sep 2022 18:30:37 +0000
+Message-ID: <190033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1238503897
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190033
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How environment variables are set is complicated, might depend your shell and activation environment. Here’s mine, for the record (using fish on GNOME Shell):
+**The Feature**
 
-```ShellSession
-$ systemd-run --user --pipe env | grep ^PATH
-Running as unit: run-u3853.service
-PATH=/run/wrappers/bin:/home/jtojnar/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/home/jtojnar/.nix-profile/bin:/etc/profiles/per-user/jtojnar/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-```
+It would be nice if we could diff two NixOS modules / systems, comparing the options that have been set. Mostly for the purpose of seeing what's changed between two versions of the same one.
+
+**Challenges**
+
+- functions are not comparable
+- if you try to evaluate the whole configuration, you will encounter options that have not been set which will throw errors
+
+**Existing Solutions**
+
+Right now there are three related things that I'm aware of
+1. You can diff the NAR Hashes of the systems. This will tell you if they're the same or different, but not anything more detailed than that.
+2. [nix-diff](https://github.com/Gabriella439/nix-diff), which compares the output directories. The output is hard to read and ignores all of the semantic information available in the nix code.
+3. [nvd](https://gitlab.com/khumba/nvd), which tells you specifically what packages have been added / removed / changed versions
+
+This is inspired also by terraform's `plan` command, which shows what changes will be applied before you apply them.
+
+CC @infinisil @fricklerhandwerk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190033
