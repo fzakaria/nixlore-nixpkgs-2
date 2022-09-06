@@ -1,41 +1,72 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "Joshua Trees" <me@jtrees.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] everspace: add desktop file
-Date: Tue, 06 Sep 2022 19:31:54 +0000
-Message-ID: <190042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] everspace: add desktop file
+Date: Tue, 06 Sep 2022 19:31:55 +0000
+Message-ID: <190042.patch.593ab7df22a8@nixpkgs.nixlore.dev>
+In-Reply-To: <190042@nixpkgs.nixlore.dev>
+References: <190042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190042/commits/593ab7df22a8a790558b25338697beb823d9d713
 X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a desktop file for the game. I forgot this in my original PR: #188385.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190042
-base-commit: ab265225e8c1abb533f9d650c3f68a090001ebd0
+ pkgs/games/everspace/default.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/everspace/default.nix b/pkgs/games/everspace/default.nix
+index 157a3bf45e93..abf568d6acab 100644
+--- a/pkgs/games/everspace/default.nix
++++ b/pkgs/games/everspace/default.nix
+@@ -1,6 +1,6 @@
+ {
+   # Packaging Dependencies
+-  lib, stdenv, requireFile, autoPatchelfHook, unzip,
++  lib, stdenv, requireFile, autoPatchelfHook, unzip, copyDesktopItems, makeDesktopItem,
+ 
+   # Everspace Dependencies
+   cairo, gdk-pixbuf, pango, gtk2-x11, libGL, openal,
+@@ -11,7 +11,7 @@
+ 
+ # Known issues:
+ # - Video playback (upon starting a new game) does not work (screen is black)
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "everspace";
+   version = "1.3.5.3655";
+ 
+@@ -23,6 +23,7 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
++    copyDesktopItems
+     unzip
+   ];
+ 
+@@ -89,9 +90,24 @@ stdenv.mkDerivation {
+     mkdir -p "$out/bin"
+     ln -s "$out/opt/everspace/game/RSG/Binaries/Linux/RSG-Linux-Shipping" "$out/bin/everspace"
+ 
++    mkdir -p "$out/share/pixmaps"
++    ln -s "$out/opt/everspace/support/icon.png" "$out/share/pixmaps/everspace-gog.png"
++
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "everspace-gog";
++      desktopName = "EVERSPACE™";
++      comment = meta.description;
++      exec = "everspace";
++      icon = "everspace-gog";
++      categories = [ "Game" ];
++    })
++  ];
++
+   meta = with lib; {
+     description = "Action-focused single-player space shooter with roguelike elements";
+     homepage = "https://classic.everspace-game.com/";
