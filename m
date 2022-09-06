@@ -1,21 +1,29 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bob: init at 0.5.3
-Date: Tue, 06 Sep 2022 08:48:54 +0000
-Message-ID: <189968.r1097183019@nixpkgs.nixlore.dev>
-In-Reply-To: <189968@nixpkgs.nixlore.dev>
-References: <189968@nixpkgs.nixlore.dev>
+Date: Tue, 06 Sep 2022 08:50:28 +0000
+Message-ID: <189968.rc963437476@nixpkgs.nixlore.dev>
+In-Reply-To: <189968.patch.3a8d85fef170@nixpkgs.nixlore.dev>
+References: <189968@nixpkgs.nixlore.dev> <189968.patch.3a8d85fef170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#pullrequestreview-1097183019
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#discussion_r963437476
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = pname;
+> +    rev = "${version}";
+> +    hash = "sha256-JG1fysCqqd/MwpNhKJwLr4cTGq4/88f9OMMapb+r3bc=";
+> +  };
+> +
+> +  CGO_ENABLED = 0;
+> +
+> +  ldflags = ["-s" "-w" "-X main.Version=${version}"];
 
-Adding yourself as a maintainer should be done in a separate commit - https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers
-
-Please don't mind the many small nitpicks. For first-time contributors it is not easy to find all relevant documentation and minor conventions. 
-
-Thanks for your contribution and looking forward to see more PRs from you!
+```suggestion
+  ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
+```
