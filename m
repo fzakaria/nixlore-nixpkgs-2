@@ -1,19 +1,28 @@
-From: "rimmington" <rimmington@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oauth2_proxy systemd service needs dependency on network-online.target
-Date: Tue, 06 Sep 2022 02:58:01 +0000
-Message-ID: <188764.c1237604417@nixpkgs.nixlore.dev>
-In-Reply-To: <188764@nixpkgs.nixlore.dev>
-References: <188764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
+Date: Tue, 06 Sep 2022 09:08:56 +0000
+Message-ID: <188948.rc963458464@nixpkgs.nixlore.dev>
+In-Reply-To: <188948.rc958924512@nixpkgs.nixlore.dev>
+References: <188948@nixpkgs.nixlore.dev> <188948.rc958924512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188764#issuecomment-1237604417
-X-GitHub-Login: rimmington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948#discussion_r963458464
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving to `network-online.target` seems reasonable.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3882,6 +3882,10 @@ in {
+>  
+>    gpapi = callPackage ../development/python-modules/gpapi { };
+>  
+> +  gpaw = callPackage ../development/python-modules/gpaw {
+> +    fftw = pkgs.fftw.override { enableMpi = true; };
 
-> I suspect that's because it's trying to get OIDC information from my Keycloak server, which is not fully available at that time. Unfortunately, the problem even occurs if I add `keycloak.service` to `after=` and `wants=`.
+I think that `propagatedBuildInputs` could be the simpler solution here(?):
+* Yes, a package that uses `libvdwxc` does not need `fftw` will be offered `fftw`. However, this should not hurt either.
+* With `fftwMpi` in `propagatedBuildInputs` you can even remove `fftw` altogether from the `gpaw` inputs, and it is guaranteed that `gpaw` will get the right `fftw` version.
+* Using `pasthru` is more complex: anyone building a new package needs to lookup `libvdwxc`'s passthru flags to get the `fftw` right.
 
-This sounds like a separate issue: the Keycloak service is considered ready before the server is available. This is a fairly common issue; perhaps look [into socket activation or the systemd readiness protocol](https://unix.stackexchange.com/questions/331693/how-can-a-systemd-service-flag-that-it-is-ready-so-that-other-services-can-wait).
+Btw.: I think we can even define a top-level `fftwMpi` attribute now.
