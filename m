@@ -1,40 +1,15 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: Disable udev-based joystick discovery for SDL2
-Date: Tue, 06 Sep 2022 17:27:36 +0000
-Message-ID: <190032.patch.617c1a577aec@nixpkgs.nixlore.dev>
-In-Reply-To: <190032@nixpkgs.nixlore.dev>
-References: <190032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: Disable udev-based joystick discovery for SDL2
+Date: Tue, 06 Sep 2022 17:27:37 +0000
+Message-ID: <189961.c1238452911@nixpkgs.nixlore.dev>
+In-Reply-To: <189961@nixpkgs.nixlore.dev>
+References: <189961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190032/commits/617c1a577aecb571500b92695bd850d26d762c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189961#issuecomment-1238452911
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #101281.
-
-(cherry picked from commit b84625ee73c35f5a6739ec6d05beb0abdae782ef)
----
- pkgs/games/steam/fhsenv.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 9db8d857f6fd..c5a4d3cbfe40 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -224,6 +224,14 @@ in buildFHSUserEnv rec {
-         export TZ="$new_TZ"
-       fi
-     fi
-+
-+    # udev event notifications don't work reliably inside containers.
-+    # SDL2 already tries to automatically detect flatpak and pressure-vessel
-+    # and falls back to inotify-based discovery [1]. We make SDL2 do the
-+    # same by telling it explicitly.
-+    #
-+    # [1] <https://github.com/libsdl-org/SDL/commit/8e2746cfb6e1f1a1da5088241a1440fd2535e321>
-+    export SDL_JOYSTICK_DISABLE_UDEV=1
-   '' + extraProfile;
- 
-   runScript = writeScript "steam-wrapper.sh" ''
+Successfully created backport PR #190032 for `release-22.05`.
