@@ -1,31 +1,15 @@
-From: "Tor Bjornrud" <bjornrud@gmail.com>
+From: "bjornrud" <bjornrud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Run tests and update doc xml version
-Date: Tue, 06 Sep 2022 21:22:04 +0000
-Message-ID: <190062.patch.e194a39cd936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Address misspelled `befor` in docs, nothing more
+Date: Tue, 06 Sep 2022 21:25:42 +0000
+Message-ID: <190062.c1238666529@nixpkgs.nixlore.dev>
 In-Reply-To: <190062@nixpkgs.nixlore.dev>
 References: <190062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190062/commits/e194a39cd936d736e844b06923eccfbb403cc11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190062#issuecomment-1238666529
 X-GitHub-Login: bjornrud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/from_md/installation/building-nixos.chapter.xml  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml b/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
-index ea2d01bebcc2..f1fe4db31177 100644
---- a/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
-+++ b/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
-@@ -102,7 +102,7 @@ $ nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd
-       it needs at a minimum for correct functioning, while the installer
-       base image overrides the entire file system layout because there
-       can’t be any other guarantees on a live medium than those given by
--      the live medium itself. The latter is especially true befor
-+      the live medium itself. The latter is especially true before
-       formatting the target block device(s). On the other hand, the
-       netboot iso only overrides its minimum dependencies since netboot
-       images are always made-to-target.
+Bah, will have to add to db, later, and learn that part of stack since no nix-shell on this box
