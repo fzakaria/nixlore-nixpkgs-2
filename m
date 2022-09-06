@@ -1,17 +1,17 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
-Date: Tue, 06 Sep 2022 08:24:59 +0000
-Message-ID: <189868.c1237822382@nixpkgs.nixlore.dev>
-In-Reply-To: <189868@nixpkgs.nixlore.dev>
-References: <189868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] bob: init at 0.5.3
+Date: Tue, 06 Sep 2022 08:25:50 +0000
+Message-ID: <189832.c1237823437@nixpkgs.nixlore.dev>
+In-Reply-To: <189832@nixpkgs.nixlore.dev>
+References: <189832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#issuecomment-1237822382
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189832#issuecomment-1237823437
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and there's a new version: [v0.66.0](https://github.com/outline/outline/releases/tag/v0.66.0)
+Please add a link to this PR from the new one. Also, please try to avoid creating new PRs when possible - it makes reviewing a bit more difficult since context gets lost. Generally you don't need to merge master as chance of complex merge conflicts for new packages is pretty low. 
 
-Shall we use this PR to do the update as well or should a create a new one?
+Without creating a new PR, you could locally clean up the branch and then force push to this PR's branch.
