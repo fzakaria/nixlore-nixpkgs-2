@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_11.3_=E2=86=92_11.4?=
-Date: Tue, 06 Sep 2022 11:39:03 +0000
-Message-ID: <189821.merged.1662464343@nixpkgs.nixlore.dev>
-In-Reply-To: <189821@nixpkgs.nixlore.dev>
-References: <189821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
+Date: Tue, 06 Sep 2022 11:39:20 +0000
+Message-ID: <189977.c1238035472@nixpkgs.nixlore.dev>
+In-Reply-To: <189977@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189821
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#issuecomment-1238035472
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d219ba6f9908c0f253e6b2a4fc8d2b07e2a806b2.
+cc swift maintainers: @dtzWill @trepetti @dduan @Trundle
+cc swift-corelibs-libdispatch maintainer: @cmm
+cc for darwin stdenv: @toonn? Should we ping more?
