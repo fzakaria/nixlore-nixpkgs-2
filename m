@@ -1,31 +1,31 @@
 From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] swift: remove NIX_BUILD_TOP
-Date: Tue, 06 Sep 2022 08:32:44 +0000
-Message-ID: <189977.patch.a4c8c87cb12a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] swiftPackages.Foundation: add note about CF
+Date: Tue, 06 Sep 2022 08:32:45 +0000
+Message-ID: <189977.patch.da15d44729ab@nixpkgs.nixlore.dev>
 In-Reply-To: <189977@nixpkgs.nixlore.dev>
 References: <189977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/a4c8c87cb12a9f7b381d2cfe1d212b101c1c1453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/da15d44729ab168497db3e751d2c358daae5ac66
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/compiler/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/swift/foundation/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 55721fa65eb1..0612deb471d1 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -590,7 +590,7 @@ in stdenv.mkDerivation {
- 
-   preFixup = lib.optionalString stdenv.isLinux ''
-     # This is cheesy, but helps the patchelf hook remove /build from RPATH.
--    cd $NIX_BUILD_TOP
-+    cd $SWIFT_BUILD_ROOT/..
-     mv build buildx
-   '';
- 
+diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
+index 409067db2ef7..efb35bd74c9f 100644
+--- a/pkgs/development/compilers/swift/foundation/default.nix
++++ b/pkgs/development/compilers/swift/foundation/default.nix
+@@ -1,3 +1,8 @@
++# TODO: We already package the CoreFoundation component of Foundation in:
++#   pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
++# This is separate because the CF build is completely different and part of
++# stdenv. Merging the two was kept outside of the scope of Swift work.
++
+ { lib
+ , stdenv
+ , callPackage
