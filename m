@@ -1,44 +1,74 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] duckdb: 0.4.0 -> 0.5.0
-Date: Tue, 06 Sep 2022 11:27:23 +0000
-Message-ID: <189993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] duckdb: 0.4.0 -> 0.5.0
+Date: Tue, 06 Sep 2022 11:27:24 +0000
+Message-ID: <189993.patch.670b6452c059@nixpkgs.nixlore.dev>
+In-Reply-To: <189993@nixpkgs.nixlore.dev>
+References: <189993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189993/commits/670b6452c059aaec9a969e3808a1c6a3abdefb30
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Bump `duckdb` to 0.5.0
-* Bump `duckdb-engine` to 0.6.4
-* Bump `ibis-framework` to 3.2.0
-* Add `sqlglot` @ 6.0.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/189993
-base-commit: 450920044d8b5576dd9d803ac2961ab7dfe6d0c3
+ pkgs/development/libraries/duckdb/default.nix | 24 ++++---------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index d4d45713de25..683ea7b867ab 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -17,29 +17,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "duckdb";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-pQ/t26dv9ZWLl0MHcAn0sgxryW2T2hM8XyOkXyfC5CY=";
++    sha256 = "sha256-dU8JXb++8OMEokr+4OyxLvcEc0vmdBvKDLxjeaWNkq0=";
+   };
+ 
+-  patches = [
+-    ./version.patch
+-    (fetchpatch {
+-      name = "fix-tpce-test.patch";
+-      url = "https://github.com/duckdb/duckdb/commit/82e13a4bb9f0683af6c52468af2fb903cce4286d.patch";
+-      sha256 = "sha256-m0Bs0DOJQtkadbKZKk88NHyBFJkjxXUsiWYciuRIJLU=";
+-    })
+-    (fetchpatch {
+-      name = "fix-list-type-metadata.patch";
+-      url = "https://github.com/duckdb/duckdb/commit/26d123fdc57273903573c72b1ddafc52f365e378.patch";
+-      sha256 = "sha256-ttqs5EjeSLhZQOXc43Y5/N5IYSESQTD1FZWV1uJ15Fo=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace CMakeLists.txt --subst-var-by DUCKDB_VERSION "v${version}"
+   '';
+@@ -52,8 +38,6 @@ stdenv.mkDerivation rec {
+     "-DBUILD_JSON_EXTENSION=ON"
+     "-DBUILD_ODBC_DRIVER=${enableFeature withOdbc}"
+     "-DBUILD_PARQUET_EXTENSION=ON"
+-    "-DBUILD_REST=ON"
+-    "-DBUILD_SUBSTRAIT_EXTENSION=ON"
+     "-DBUILD_TPCDS_EXTENSION=ON"
+     "-DBUILD_TPCE=ON"
+     "-DBUILD_TPCH_EXTENSION=ON"
+@@ -63,7 +47,9 @@ stdenv.mkDerivation rec {
+ 
+   doInstallCheck = true;
+ 
+-  preInstallCheck = lib.optionalString stdenv.isDarwin ''
++  preInstallCheck = ''
++    export HOME="$(mktemp -d)"
++  '' + lib.optionalString stdenv.isDarwin ''
+     export DYLD_LIBRARY_PATH="$out/lib''${DYLD_LIBRARY_PATH:+:}''${DYLD_LIBRARY_PATH}"
+   '';
+ 
