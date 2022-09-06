@@ -1,18 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
-Date: Mon, 05 Sep 2022 20:59:02 +0000
-Message-ID: <188306.c1237453588@nixpkgs.nixlore.dev>
-In-Reply-To: <188306@nixpkgs.nixlore.dev>
-References: <188306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holochain-launcher: init at 0.6.0
+Date: Tue, 06 Sep 2022 08:11:49 +0000
+Message-ID: <188265.rc963393548@nixpkgs.nixlore.dev>
+In-Reply-To: <188265.rc962323823@nixpkgs.nixlore.dev>
+References: <188265@nixpkgs.nixlore.dev> <188265.rc962323823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#issuecomment-1237453588
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#discussion_r963393548
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-38170
-https://nvd.nist.gov/vuln/detail/CVE-2022-38054
+> diff --git a/pkgs/applications/misc/holochain-launcher-bin/default.nix b/pkgs/applications/misc/holochain-launcher-bin/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://github.com/holochain/launcher/releases/download/v${version}/holochain-launcher_${version}_amd64.deb";
+> +    sha256 = "sha256-SJzDQQ3ltieZEoLsqEGnXskQcc+0n0Dwu36w59G87Qg=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    pkg-config
 
-Should get a move on with this.
+thanks for catching that, removed
