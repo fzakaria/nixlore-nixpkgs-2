@@ -1,31 +1,28 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager doesn't start up automatically when NetworkManager-wait-online is disabled
-Date: Tue, 06 Sep 2022 19:41:55 +0000
-Message-ID: <181237.c1238577375@nixpkgs.nixlore.dev>
-In-Reply-To: <181237@nixpkgs.nixlore.dev>
-References: <181237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] range-v3: 0.11.0 -> 0.12.0
+Date: Tue, 06 Sep 2022 20:03:00 +0000
+Message-ID: <181298.c1238595536@nixpkgs.nixlore.dev>
+In-Reply-To: <181298@nixpkgs.nixlore.dev>
+References: <181298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181237#issuecomment-1238577375
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181298#issuecomment-1238595536
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NetworkManager service doesn't start because network.target doesn't start, but it isn't clear to me how network.target is related with NetworkManager-wait-online.
+Result of `nixpkgs-review pr 181298` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I also don't understand how it is possible that networkmanager is both a dependency and depends on network.target??
+  1 package marked as broken and skipped:
 
-```
-❯ systemctl list-dependencies network.target
-network.target
-○ ├─network-local-commands.service
-○ ├─NetworkManager-dispatcher.service
-○ ├─NetworkManager.service
-○ └─network-interfaces.target
-❯ systemctl list-dependencies network.target --reverse
-network.target
-○ ├─cups.service
-○ └─NetworkManager.service
-```
-Maybe someone more familiar NetworkManager services can help me?
+- contour
+
+  1 package failed to build:
+
+- kotatogram-desktop
+
+  2 packages built:
+
+- cryfs
+- range-v3
