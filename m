@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "maximbaz-maersk" <maximbaz-maersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update
-Date: Tue, 06 Sep 2022 00:21:34 +0000
-Message-ID: <185723.c1237542122@nixpkgs.nixlore.dev>
-In-Reply-To: <185723@nixpkgs.nixlore.dev>
-References: <185723@nixpkgs.nixlore.dev>
+Subject: Re: python310Packages.shapely test fails with segmentation fault on aarch64-darwin
+Date: Tue, 06 Sep 2022 09:19:27 +0000
+Message-ID: <185996.c1237887965@nixpkgs.nixlore.dev>
+In-Reply-To: <185996@nixpkgs.nixlore.dev>
+References: <185996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185723#issuecomment-1237542122
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185996#issuecomment-1237887965
+X-GitHub-Login: maximbaz-maersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to address a few vim/lua issues before the 22.11 release. you can probably rebase the lsqlite3 PR.
+@lf- shapely 1.8.4 with the fix is now in pypi, I saw you wanted to upgrade it, did you get around to do it? 🙂
