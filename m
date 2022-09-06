@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Yorwba" <Yorwba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pomerium: 0.17.1 -> 0.19.0
-Date: Tue, 06 Sep 2022 10:59:19 +0000
-Message-ID: <187775.merged.1662461959@nixpkgs.nixlore.dev>
-In-Reply-To: <187775@nixpkgs.nixlore.dev>
-References: <187775@nixpkgs.nixlore.dev>
+Subject: Re: "dig" not in PATH after nix-shell -p bind
+Date: Tue, 06 Sep 2022 18:18:45 +0000
+Message-ID: <187805.c1238499930@nixpkgs.nixlore.dev>
+In-Reply-To: <187805@nixpkgs.nixlore.dev>
+References: <187805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187775
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187805#issuecomment-1238499930
+X-GitHub-Login: Yorwba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c442eb76e44ab63b534fd73de021bf8910173c7f.
+This issue seems like a duplicate of #140897 , which points to https://github.com/NixOS/nixos-channel-scripts/issues/26 as the reason for the incorrect hint.
