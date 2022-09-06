@@ -1,118 +1,65 @@
 From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] swift-driver: init at 5.7
-Date: Tue, 06 Sep 2022 08:32:34 +0000
-Message-ID: <189977.patch.dcb0eaf66d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] sourcekit-lsp: init at 5.7
+Date: Tue, 06 Sep 2022 08:32:35 +0000
+Message-ID: <189977.patch.ce2dd8b8de4d@nixpkgs.nixlore.dev>
 In-Reply-To: <189977@nixpkgs.nixlore.dev>
 References: <189977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/dcb0eaf66d3ad5f1826a8c6b629b6cb3afb42603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977/commits/ce2dd8b8de4d75b0ea381acb43976bbd4375efe9
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/compiler/default.nix      |  1 +
- pkgs/development/compilers/swift/default.nix  | 17 +++-
- .../compilers/swift/swift-driver/default.nix  | 83 +++++++++++++++++
- .../swift-driver/generated/Package.resolved   | 52 +++++++++++
- .../swift/swift-driver/generated/default.nix  | 47 ++++++++++
- .../generated/workspace-state.json            | 93 +++++++++++++++++++
- .../patches/disable-catalyst.patch            | 17 ++++
- .../patches/linux-fix-linking.patch           | 40 ++++++++
- .../patches/nix-resource-root.patch           | 28 ++++++
- .../patches/prevent-sdk-dirs-warnings.patch   | 16 ++++
- .../compilers/swift/swiftpm/default.nix       |  7 ++
- .../compilers/swift/wrapper/default.nix       | 13 ++-
- .../compilers/swift/wrapper/wrapper.sh        | 25 +++++
- 13 files changed, 434 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/compilers/swift/swift-driver/default.nix
- create mode 100644 pkgs/development/compilers/swift/swift-driver/generated/Package.resolved
- create mode 100644 pkgs/development/compilers/swift/swift-driver/generated/default.nix
- create mode 100644 pkgs/development/compilers/swift/swift-driver/generated/workspace-state.json
- create mode 100644 pkgs/development/compilers/swift/swift-driver/patches/disable-catalyst.patch
- create mode 100644 pkgs/development/compilers/swift/swift-driver/patches/linux-fix-linking.patch
- create mode 100644 pkgs/development/compilers/swift/swift-driver/patches/nix-resource-root.patch
- create mode 100644 pkgs/development/compilers/swift/swift-driver/patches/prevent-sdk-dirs-warnings.patch
+ pkgs/development/compilers/swift/default.nix  |   4 +
+ .../compilers/swift/sourcekit-lsp/default.nix |  74 ++++++++
+ .../sourcekit-lsp/generated/Package.resolved  |  97 ++++++++++
+ .../swift/sourcekit-lsp/generated/default.nix |  72 +++++++
+ .../generated/workspace-state.json            | 178 ++++++++++++++++++
+ .../patches/indexstore-db-macos-target.patch  |  12 ++
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 7 files changed, 438 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/generated/Package.resolved
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/generated/default.nix
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/generated/workspace-state.json
+ create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/patches/indexstore-db-macos-target.patch
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 5bb41ea57bba..8d6d04a0a547 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -186,6 +186,7 @@ let
-     gnugrep_bin = gnugrep;
-     suffixSalt = lib.replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
-     use_response_file_by_default = 1;
-+    swiftDriver = "";
-     # NOTE: @prog@ needs to be filled elsewhere.
-   };
-   swiftWrapper = runCommand "swift-wrapper.sh" wrapperParams ''
 diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 1cd19a521350..845b91158495 100644
+index 845b91158495..83627130d405 100644
 --- a/pkgs/development/compilers/swift/default.nix
 +++ b/pkgs/development/compilers/swift/default.nix
-@@ -53,28 +53,39 @@ let
-       inherit (apple_sdk.frameworks) CoreServices Foundation Combine;
-     };
- 
--    swift = callPackage ./wrapper {
-+    swiftNoSwiftDriver = callPackage ./wrapper {
+@@ -88,6 +88,10 @@ let
        swift = swift-unwrapped;
-+      useSwiftDriver = false;
      };
  
-     Dispatch = if stdenv.isDarwin
-       then null # part of libsystem
--      else callPackage ./libdispatch { };
-+      else callPackage ./libdispatch { swift = swiftNoSwiftDriver; };
- 
-     Foundation = if stdenv.isDarwin
-       then apple_sdk.frameworks.Foundation
--      else callPackage ./foundation { };
-+      else callPackage ./foundation { swift = swiftNoSwiftDriver; };
- 
-     # TODO: Apple distributes a binary XCTest with Xcode, but it is not part of
-     # CLTools (or SUS), so would have to figure out how to fetch it. The binary
-     # version has several extra features, like a test runner and ObjC support.
-     XCTest = callPackage ./xctest {
-       inherit (darwin) DarwinTools;
-+      swift = swiftNoSwiftDriver;
-     };
- 
-     swiftpm = callPackage ./swiftpm {
-       inherit (darwin) DarwinTools cctools;
-       inherit (apple_sdk.frameworks) CryptoKit LocalAuthentication;
-+      swift = swiftNoSwiftDriver;
++    sourcekit-lsp = callPackage ./sourcekit-lsp {
++      inherit (apple_sdk.frameworks) CryptoKit LocalAuthentication;
 +    };
 +
-+    swift-driver = callPackage ./swift-driver {
-+      swift = swiftNoSwiftDriver;
-+    };
-+
-+    swift = callPackage ./wrapper {
-+      swift = swift-unwrapped;
-     };
- 
    };
-diff --git a/pkgs/development/compilers/swift/swift-driver/default.nix b/pkgs/development/compilers/swift/swift-driver/default.nix
+ 
+ in self
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
 new file mode 100644
-index 000000000000..b09cc7d8fbda
+index 000000000000..bf013a8f6e8e
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/default.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+@@ -0,0 +1,74 @@
 +{ lib
 +, stdenv
 +, callPackage
 +, fetchFromGitHub
-+, fetchpatch
 +, swift
 +, swiftpm
 +, Foundation
 +, XCTest
 +, sqlite
 +, ncurses
-+, substituteAll
++, CryptoKit
++, LocalAuthentication
 +}:
 +let
 +  # Generated by swiftpm2nix.
@@ -125,15 +72,15 @@ index 000000000000..b09cc7d8fbda
 +  ncursesInput = if stdenv.isDarwin then ncurses.out else ncurses;
 +in
 +stdenv.mkDerivation rec {
-+  pname = "swift-driver";
++  pname = "sourcekit-lsp";
 +
 +  # Releases are made as part of the Swift toolchain, so versions should match.
 +  version = "5.7";
 +  src = fetchFromGitHub {
 +    owner = "apple";
-+    repo = "swift-driver";
++    repo = "sourcekit-lsp";
 +    rev = "swift-${version}-RELEASE";
-+    hash = "sha256-sk7XWXYR1MGPEeVxA6eA/vxhN6Gq16iD1RHpVstL3zE=";
++    hash = "sha256-uA3a+kAqI+XFzkDFEJ8XuRTgfYqacEuTsOU289Im+0Y=";
 +  };
 +
 +  nativeBuildInputs = [ swift swiftpm ];
@@ -142,72 +89,108 @@ index 000000000000..b09cc7d8fbda
 +    XCTest
 +    sqlite
 +    ncursesInput
-+  ];
++  ]
++    ++ lib.optionals stdenv.isDarwin [ CryptoKit LocalAuthentication ];
 +
-+  patches = [
-+    ./patches/nix-resource-root.patch
-+    ./patches/disable-catalyst.patch
-+    ./patches/linux-fix-linking.patch
-+    # TODO: Replace with branch patch once merged:
-+    # https://github.com/apple/swift-driver/pull/1197
-+    (fetchpatch {
-+      url = "https://github.com/apple/swift-driver/commit/d3ef9cdf4871a58eddec7ff0e28fe611130da3f9.patch";
-+      hash = "sha256-eVBaKN6uzj48ZnHtwGV0k5ChKjak1tDCyE+wTdyGq2c=";
-+    })
-+    # Prevent a warning about SDK directories we don't have.
-+    (substituteAll {
-+      src = ./patches/prevent-sdk-dirs-warnings.patch;
-+      inherit (builtins) storeDir;
-+    })
-+  ];
++  configurePhase = generated.configure + ''
++    swiftpmMakeMutable indexstore-db
++    patch -p1 -d .build/checkouts/indexstore-db -i ${./patches/indexstore-db-macos-target.patch}
 +
-+  configurePhase = generated.configure;
++    # This toggles a section specific to Xcode XCTest, which doesn't work on
++    # Darwin, where we also use swift-corelibs-xctest.
++    substituteInPlace Sources/LSPTestSupport/PerfTestCase.swift \
++      --replace '#if os(macOS)' '#if false'
 +
-+  # TODO: Tests depend on indexstore-db being provided by an existing Swift
-+  # toolchain. (ie. looks for `../lib/libIndexStore.so` relative to swiftc.
++    # Required to link with swift-corelibs-xctest on Darwin.
++    export SWIFTTSC_MACOS_DEPLOYMENT_TARGET=10.12
++  '';
++
++  # TODO: BuildServerBuildSystemTests fails
 +  #doCheck = true;
 +
-+  # TODO: Darwin-specific installation includes more, but not sure why.
 +  installPhase = ''
 +    binPath="$(swiftpmBinPath)"
 +    mkdir -p $out/bin
-+    for executable in swift-driver swift-help swift-build-sdk-interfaces; do
-+      cp $binPath/$executable $out/bin/
-+    done
++    cp $binPath/sourcekit-lsp $out/bin/
 +  '';
 +
 +  meta = {
-+    description = "Swift compiler driver";
-+    homepage = "https://github.com/apple/swift-driver";
++    description = "Language Server Protocol implementation for Swift and C-based languages";
++    homepage = "https://github.com/apple/sourcekit-lsp";
 +    platforms = with lib.platforms; linux ++ darwin;
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
 +  };
 +}
-diff --git a/pkgs/development/compilers/swift/swift-driver/generated/Package.resolved b/pkgs/development/compilers/swift/swift-driver/generated/Package.resolved
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/generated/Package.resolved b/pkgs/development/compilers/swift/sourcekit-lsp/generated/Package.resolved
 new file mode 100644
-index 000000000000..b0c81f775c9d
+index 000000000000..00f079308773
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/generated/Package.resolved
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/generated/Package.resolved
+@@ -0,0 +1,97 @@
 +{
 +  "object": {
 +    "pins": [
++      {
++        "package": "IndexStoreDB",
++        "repositoryURL": "https://github.com/apple/indexstore-db.git",
++        "state": {
++          "branch": "main",
++          "revision": "2ff1c0491248cd958a2ac05da9aa613eb27a8eeb",
++          "version": null
++        }
++      },
 +      {
 +        "package": "swift-argument-parser",
 +        "repositoryURL": "https://github.com/apple/swift-argument-parser.git",
 +        "state": {
 +          "branch": null,
-+          "revision": "e1465042f195f374b94f915ba8ca49de24300a0d",
-+          "version": "1.0.2"
++          "revision": "e394bf350e38cb100b6bc4172834770ede1b7232",
++          "version": "1.0.3"
++        }
++      },
++      {
++        "package": "swift-collections",
++        "repositoryURL": "https://github.com/apple/swift-collections.git",
++        "state": {
++          "branch": null,
++          "revision": "f504716c27d2e5d4144fa4794b12129301d17729",
++          "version": "1.0.3"
++        }
++      },
++      {
++        "package": "swift-crypto",
++        "repositoryURL": "https://github.com/apple/swift-crypto.git",
++        "state": {
++          "branch": null,
++          "revision": "ddb07e896a2a8af79512543b1c7eb9797f8898a5",
++          "version": "1.1.7"
++        }
++      },
++      {
++        "package": "swift-driver",
++        "repositoryURL": "https://github.com/apple/swift-driver.git",
++        "state": {
++          "branch": "main",
++          "revision": "6c71f58f89d65eb79f1f6b32a707ddc39cec5ad6",
++          "version": null
 +        }
 +      },
 +      {
 +        "package": "llbuild",
 +        "repositoryURL": "https://github.com/apple/swift-llbuild.git",
 +        "state": {
-+          "branch": "release/5.7",
-+          "revision": "564424db5fdb62dcb5d863bdf7212500ef03a87b",
++          "branch": "main",
++          "revision": "d99c31577c60a247b065d29289a44fbdd141e2be",
++          "version": null
++        }
++      },
++      {
++        "package": "SwiftPM",
++        "repositoryURL": "https://github.com/apple/swift-package-manager.git",
++        "state": {
++          "branch": "main",
++          "revision": "f04ad469a6053d713c2fb854fbeb27ee3e6c9dee",
 +          "version": null
 +        }
 +      },
@@ -224,8 +207,8 @@ index 000000000000..b0c81f775c9d
 +        "package": "swift-tools-support-core",
 +        "repositoryURL": "https://github.com/apple/swift-tools-support-core.git",
 +        "state": {
-+          "branch": "release/5.7",
-+          "revision": "184eba382f6abbb362ffc02942d790ff35019ad4",
++          "branch": "main",
++          "revision": "0220fc394f2ae820eeacd754fb2c7ce211e9979e",
 +          "version": null
 +        }
 +      },
@@ -234,32 +217,57 @@ index 000000000000..b0c81f775c9d
 +        "repositoryURL": "https://github.com/jpsim/Yams.git",
 +        "state": {
 +          "branch": null,
-+          "revision": "9ff1cc9327586db4e0c8f46f064b6a82ec1566fa",
-+          "version": "4.0.6"
++          "revision": "01835dc202670b5bb90d07f3eae41867e9ed29f6",
++          "version": "5.0.1"
 +        }
 +      }
 +    ]
 +  },
 +  "version": 1
 +}
-diff --git a/pkgs/development/compilers/swift/swift-driver/generated/default.nix b/pkgs/development/compilers/swift/swift-driver/generated/default.nix
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/generated/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/generated/default.nix
 new file mode 100644
-index 000000000000..ef7e8926504f
+index 000000000000..c7ce2361b8bf
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/generated/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/generated/default.nix
+@@ -0,0 +1,72 @@
 +# This file was generated by swiftpm2nix.
 +{ lib, fetchgit }: rec {
 +  sources = {
++    "indexstore-db" = fetchgit {
++      url = "https://github.com/apple/indexstore-db.git";
++      rev = "2ff1c0491248cd958a2ac05da9aa613eb27a8eeb";
++      sha256 = "005vvkrncgpryzrn0hzgsapflpyga0n7152b2b565wislpx90cwl";
++    };
 +    "swift-argument-parser" = fetchgit {
 +      url = "https://github.com/apple/swift-argument-parser.git";
-+      rev = "e1465042f195f374b94f915ba8ca49de24300a0d";
-+      sha256 = "11did5snqj8chcbdbiyx84mpif940ls2pr1iikwivvfp63i248hm";
++      rev = "e394bf350e38cb100b6bc4172834770ede1b7232";
++      sha256 = "1jph9w7lk9nr20fsv2c8p4hisx3dda817fh7pybd0r0j1jwa9nmw";
++    };
++    "swift-collections" = fetchgit {
++      url = "https://github.com/apple/swift-collections.git";
++      rev = "f504716c27d2e5d4144fa4794b12129301d17729";
++      sha256 = "0l0pv16zil3n7fac7mdf5qxklxr5rwiig5bixgca1ybq7arlnv7i";
++    };
++    "swift-crypto" = fetchgit {
++      url = "https://github.com/apple/swift-crypto.git";
++      rev = "ddb07e896a2a8af79512543b1c7eb9797f8898a5";
++      sha256 = "020b8q4ss2k7a65r5dgh59z40i6sn7ij1allxkh8c8a9d0jzn313";
++    };
++    "swift-driver" = fetchgit {
++      url = "https://github.com/apple/swift-driver.git";
++      rev = "6c71f58f89d65eb79f1f6b32a707ddc39cec5ad6";
++      sha256 = "0nblvs47kh2hl1l70rmrbablx4m5i27w8l3dfrv2h7zccqr8jl0a";
 +    };
 +    "swift-llbuild" = fetchgit {
 +      url = "https://github.com/apple/swift-llbuild.git";
-+      rev = "564424db5fdb62dcb5d863bdf7212500ef03a87b";
-+      sha256 = "07zbp2dyfqd1bnyg7snpr9brn40jf22ivly5v10mql3hrg76a18h";
++      rev = "d99c31577c60a247b065d29289a44fbdd141e2be";
++      sha256 = "1bvqbj8ji72ilh3ah2mw411jwzbbjxjyasa6sg4b8da0kqia4021";
++    };
++    "swift-package-manager" = fetchgit {
++      url = "https://github.com/apple/swift-package-manager.git";
++      rev = "f04ad469a6053d713c2fb854fbeb27ee3e6c9dee";
++      sha256 = "16qvk14f1l0hf5bphx6qk51nn9d36a2iw5v3sgkvmqi8h7l4kqg5";
 +    };
 +    "swift-system" = fetchgit {
 +      url = "https://github.com/apple/swift-system.git";
@@ -268,13 +276,13 @@ index 000000000000..ef7e8926504f
 +    };
 +    "swift-tools-support-core" = fetchgit {
 +      url = "https://github.com/apple/swift-tools-support-core.git";
-+      rev = "184eba382f6abbb362ffc02942d790ff35019ad4";
-+      sha256 = "005akmisnkcg6zjwm545183c12xm8z504yxxqmnqf0rakfcab1mi";
++      rev = "0220fc394f2ae820eeacd754fb2c7ce211e9979e";
++      sha256 = "1ryd5iyx5mfv8bhyq3bf08z7nv886chzzqnmwaj16r2cry9yml7c";
 +    };
 +    "Yams" = fetchgit {
 +      url = "https://github.com/jpsim/Yams.git";
-+      rev = "9ff1cc9327586db4e0c8f46f064b6a82ec1566fa";
-+      sha256 = "1893y13sis2aimi1a5kgkczbf06z4yig054xb565yg2xm13srb45";
++      rev = "01835dc202670b5bb90d07f3eae41867e9ed29f6";
++      sha256 = "11abhcfkmqm3cmh7vp7rqzvxd1zj02j2866a2pp6v9m89456xb76";
 +    };
 +  };
 +  configure = ''
@@ -295,16 +303,33 @@ index 000000000000..ef7e8926504f
 +      }
 +    '';
 +}
-diff --git a/pkgs/development/compilers/swift/swift-driver/generated/workspace-state.json b/pkgs/development/compilers/swift/swift-driver/generated/workspace-state.json
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/generated/workspace-state.json b/pkgs/development/compilers/swift/sourcekit-lsp/generated/workspace-state.json
 new file mode 100644
-index 000000000000..39dae3eb849e
+index 000000000000..4e8625ed0d6a
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/generated/workspace-state.json
-@@ -0,0 +1,93 @@
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/generated/workspace-state.json
+@@ -0,0 +1,178 @@
 +{
 +  "object": {
 +    "artifacts": [],
 +    "dependencies": [
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "indexstore-db",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/indexstore-db.git",
++          "name": "IndexStoreDB"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "2ff1c0491248cd958a2ac05da9aa613eb27a8eeb"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "indexstore-db"
++      },
 +      {
 +        "basedOn": null,
 +        "packageRef": {
@@ -315,12 +340,63 @@ index 000000000000..39dae3eb849e
 +        },
 +        "state": {
 +          "checkoutState": {
-+            "revision": "e1465042f195f374b94f915ba8ca49de24300a0d",
-+            "version": "1.0.2"
++            "revision": "e394bf350e38cb100b6bc4172834770ede1b7232",
++            "version": "1.0.3"
 +          },
 +          "name": "sourceControlCheckout"
 +        },
 +        "subpath": "swift-argument-parser"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-collections",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-collections.git",
++          "name": "swift-collections"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "f504716c27d2e5d4144fa4794b12129301d17729",
++            "version": "1.0.3"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-collections"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-crypto",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-crypto.git",
++          "name": "swift-crypto"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "ddb07e896a2a8af79512543b1c7eb9797f8898a5",
++            "version": "1.1.7"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-crypto"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-driver",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-driver.git",
++          "name": "swift-driver"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "6c71f58f89d65eb79f1f6b32a707ddc39cec5ad6"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-driver"
 +      },
 +      {
 +        "basedOn": null,
@@ -332,12 +408,29 @@ index 000000000000..39dae3eb849e
 +        },
 +        "state": {
 +          "checkoutState": {
-+            "branch": "release/5.7",
-+            "revision": "564424db5fdb62dcb5d863bdf7212500ef03a87b"
++            "branch": "main",
++            "revision": "d99c31577c60a247b065d29289a44fbdd141e2be"
 +          },
 +          "name": "sourceControlCheckout"
 +        },
 +        "subpath": "swift-llbuild"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swift-package-manager",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/apple/swift-package-manager.git",
++          "name": "SwiftPM"
++        },
++        "state": {
++          "checkoutState": {
++            "branch": "main",
++            "revision": "f04ad469a6053d713c2fb854fbeb27ee3e6c9dee"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "swift-package-manager"
 +      },
 +      {
 +        "basedOn": null,
@@ -366,8 +459,8 @@ index 000000000000..39dae3eb849e
 +        },
 +        "state": {
 +          "checkoutState": {
-+            "branch": "release/5.7",
-+            "revision": "184eba382f6abbb362ffc02942d790ff35019ad4"
++            "branch": "main",
++            "revision": "0220fc394f2ae820eeacd754fb2c7ce211e9979e"
 +          },
 +          "name": "sourceControlCheckout"
 +        },
@@ -383,8 +476,8 @@ index 000000000000..39dae3eb849e
 +        },
 +        "state": {
 +          "checkoutState": {
-+            "revision": "9ff1cc9327586db4e0c8f46f064b6a82ec1566fa",
-+            "version": "4.0.6"
++            "revision": "01835dc202670b5bb90d07f3eae41867e9ed29f6",
++            "version": "5.0.1"
 +          },
 +          "name": "sourceControlCheckout"
 +        },
@@ -394,224 +487,34 @@ index 000000000000..39dae3eb849e
 +  },
 +  "version": 5
 +}
-diff --git a/pkgs/development/compilers/swift/swift-driver/patches/disable-catalyst.patch b/pkgs/development/compilers/swift/swift-driver/patches/disable-catalyst.patch
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/patches/indexstore-db-macos-target.patch b/pkgs/development/compilers/swift/sourcekit-lsp/patches/indexstore-db-macos-target.patch
 new file mode 100644
-index 000000000000..b9eb23f21061
+index 000000000000..53e790874d5d
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/patches/disable-catalyst.patch
-@@ -0,0 +1,17 @@
-+Tries to parse SDKSettings.plist looking for a Catalyst version map, but we
-+don't currently support this.
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/patches/indexstore-db-macos-target.patch
+@@ -0,0 +1,12 @@
++Raise the deployment target of IndexStoreDB so it can link against our XCTest.
 +
-+--- a/Sources/SwiftDriver/Toolchains/DarwinToolchain.swift
-++++ b/Sources/SwiftDriver/Toolchains/DarwinToolchain.swift
-+@@ -297,11 +297,7 @@ public final class DarwinToolchain: Toolchain {
-+                                                debugDescription: "Malformed version string")
-+       }
-+       self.version = version
-+-      if self.canonicalName.hasPrefix("macosx") {
-+-        self.versionMap = try keyedContainer.decode(VersionMap.self, forKey: .versionMap)
-+-      } else {
-+         self.versionMap = VersionMap()
-+-      }
-+     }
-+ 
-+ 
-diff --git a/pkgs/development/compilers/swift/swift-driver/patches/linux-fix-linking.patch b/pkgs/development/compilers/swift/swift-driver/patches/linux-fix-linking.patch
-new file mode 100644
-index 000000000000..c0cfe2b7d225
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/patches/linux-fix-linking.patch
-@@ -0,0 +1,40 @@
-+--- a/Sources/SwiftDriver/Jobs/GenericUnixToolchain+LinkerSupport.swift
-++++ b/Sources/SwiftDriver/Jobs/GenericUnixToolchain+LinkerSupport.swift
-+@@ -9,6 +9,7 @@
-+ // See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
-+ //
-+ //===----------------------------------------------------------------------===//
-++import Foundation
-+ import TSCBasic
-+ import SwiftOptions
-+ 
-+@@ -116,7 +117,20 @@ extension GenericUnixToolchain {
-+       // just using `clang` and avoid a dependency on the C++ runtime.
-+       let clangTool: Tool =
-+         parsedOptions.hasArgument(.enableExperimentalCxxInterop) ? .clangxx : .clang
-+-      var clangPath = try getToolPath(clangTool)
-++
-++      // For Nix, prefer linking using the wrapped system clang, instead of using
-++      // the unwrapped clang packaged with swift. The latter is unable to link, but
-++      // we still want to use it for other purposes (clang importer).
-++      var clangPath: AbsolutePath
-++      let env = ProcessInfo.processInfo.environment
-++      if let nixCC = env["NIX_CC"],
-++         let binPath = try? AbsolutePath(validating: "\(nixCC)/bin"),
-++         let tool = lookupExecutablePath(filename: parsedOptions.hasArgument(.enableExperimentalCxxInterop)
-++                                                        ? "clang++" : "clang",
-++                                         searchPaths: [binPath]) {
-++        clangPath = tool
-++      } else {
-++      clangPath = try getToolPath(clangTool)
-+       if let toolsDirPath = parsedOptions.getLastArgument(.toolsDirectory) {
-+         // FIXME: What if this isn't an absolute path?
-+         let toolsDir = try AbsolutePath(validating: toolsDirPath.asSingle)
-+@@ -132,6 +146,7 @@ extension GenericUnixToolchain {
-+         commandLine.appendFlag("-B")
-+         commandLine.appendPath(toolsDir)
-+       }
-++      } // nixCC
-+ 
-+       // Executables on Linux get -pie
-+       if targetTriple.os == .linux && linkerOutputType == .executable {
-diff --git a/pkgs/development/compilers/swift/swift-driver/patches/nix-resource-root.patch b/pkgs/development/compilers/swift/swift-driver/patches/nix-resource-root.patch
-new file mode 100644
-index 000000000000..6c3ae87d68c9
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/patches/nix-resource-root.patch
-@@ -0,0 +1,28 @@
-+Swift normally looks for the Clang resource dir in a subdir/symlink of its own
-+resource dir. We provide a symlink to the Swift build-time Clang as a default
-+there, but we also here patch a check to try locate it via NIX_CC.
++--- a/Package.swift
+++++ b/Package.swift
++@@ -4,6 +4,7 @@ import PackageDescription
 +
-+--- a/Sources/SwiftDriver/Jobs/Toolchain+LinkerSupport.swift
-++++ b/Sources/SwiftDriver/Jobs/Toolchain+LinkerSupport.swift
-+@@ -9,6 +9,7 @@
-+ // See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
-+ //
-+ //===----------------------------------------------------------------------===//
-++import Foundation
-+ import TSCBasic
-+ import SwiftOptions
-+ 
-+@@ -24,6 +25,13 @@ extension Toolchain {
-+     for targetInfo: FrontendTargetInfo,
-+     parsedOptions: inout ParsedOptions
-+   ) throws -> VirtualPath {
-++    let env = ProcessInfo.processInfo.environment
-++    if let nixCC = env["NIX_CC"] {
-++      return try VirtualPath(path: nixCC)
-++        .appending(components: "resource-root", "lib",
-++                   targetInfo.target.triple.platformName(conflatingDarwin: true)!)
-++    }
-++
-+     return VirtualPath.lookup(targetInfo.runtimeResourcePath.path)
-+       .appending(components: "clang", "lib",
-+                  targetInfo.target.triple.platformName(conflatingDarwin: true)!)
-diff --git a/pkgs/development/compilers/swift/swift-driver/patches/prevent-sdk-dirs-warnings.patch b/pkgs/development/compilers/swift/swift-driver/patches/prevent-sdk-dirs-warnings.patch
-new file mode 100644
-index 000000000000..6080865ebe37
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swift-driver/patches/prevent-sdk-dirs-warnings.patch
-@@ -0,0 +1,16 @@
-+Prevents a user-visible warning on every compilation:
-+
-+  ld: warning: directory not found for option '-L.../MacOSX11.0.sdk/usr/lib/swift'
-+
-+--- a/Sources/SwiftDriver/Jobs/Toolchain+LinkerSupport.swift
-++++ b/Sources/SwiftDriver/Jobs/Toolchain+LinkerSupport.swift
-+@@ -50,7 +50,9 @@ extension Toolchain {
-+         result.append(sdkPath.appending(components: "System", "iOSSupport", "usr", "lib", "swift"))
-+       }
-+ 
-++      if sdkPath.absolutePath?.pathString.starts(with: "@storeDir@") == false {
-+       result.append(sdkPath.appending(components: "usr", "lib", "swift"))
-++      }
-+     }
-+ 
-+     return result
-diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
-index a5fd766ede17..15090e1e2685 100644
---- a/pkgs/development/compilers/swift/swiftpm/default.nix
-+++ b/pkgs/development/compilers/swift/swiftpm/default.nix
-@@ -406,6 +406,13 @@ in stdenv.mkDerivation (commonAttrs // {
-     swiftpmMakeMutable swift-tools-support-core
-     substituteInPlace .build/checkouts/swift-tools-support-core/Sources/TSCTestSupport/XCTestCasePerf.swift \
-       --replace 'canImport(Darwin)' 'false'
-+
-+    # Prevent a warning about SDK directories we don't have.
-+    swiftpmMakeMutable swift-driver
-+    patch -p1 -d .build/checkouts/swift-driver -i ${substituteAll {
-+      src = ../swift-driver/patches/prevent-sdk-dirs-warnings.patch;
-+      inherit (builtins) storeDir;
-+    }}
-   '';
++ let package = Package(
++   name: "IndexStoreDB",
+++  platforms: [.macOS("10.12")],
++   products: [
++     .library(
++       name: "IndexStoreDB",
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21c57e3e5480..069dd19ffec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15042,7 +15042,7 @@ with pkgs;
+   svdtools = callPackage ../development/embedded/svdtools { };
  
-   buildPhase = ''
-diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
-index f244af13fcba..f1c7198e0f3d 100644
---- a/pkgs/development/compilers/swift/wrapper/default.nix
-+++ b/pkgs/development/compilers/swift/wrapper/default.nix
-@@ -1,6 +1,8 @@
--{ stdenv
-+{ lib
-+, stdenv
- , swift
- , wrapperParams ? swift._wrapperParams
-+, useSwiftDriver ? true, swift-driver
- }:
+   swiftPackages = recurseIntoAttrs (callPackage ../development/compilers/swift { });
+-  inherit (swiftPackages) swift swiftpm;
++  inherit (swiftPackages) swift swiftpm sourcekit-lsp;
  
- stdenv.mkDerivation (wrapperParams // {
-@@ -9,12 +11,14 @@ stdenv.mkDerivation (wrapperParams // {
+   swiftpm2nix = callPackage ../development/tools/swiftpm2nix { };
  
-   outputs = [ "out" "man" ];
- 
--  # Setup hook variables.
-+  # Wrapper and setup hook variables.
-   inherit swift;
-   inherit (swift)
-     swiftOs swiftArch
-     swiftModuleSubdir swiftLibSubdir
-     swiftStaticModuleSubdir swiftStaticLibSubdir;
-+  swiftDriver = if useSwiftDriver
-+    then "${swift-driver}/bin/swift-driver" else "";
- 
-   passAsFile = [ "buildCommand" ];
-   buildCommand = ''
-@@ -33,6 +37,11 @@ stdenv.mkDerivation (wrapperParams // {
-       chmod a+x $out/bin/$executable
-     done
- 
-+    ${lib.optionalString useSwiftDriver ''
-+    # Symlink swift-driver executables.
-+    ln -s -t $out/bin/ ${swift-driver}/bin/*
-+    ''}
-+
-     ln -s ${swift.man} $man
- 
-     # This link is here because various tools (swiftpm) check for stdlib
-diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-index dd0835590396..0c56e63b6f29 100644
---- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
-+++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-@@ -63,6 +63,31 @@ case "$firstArg" in
-         ;;
- esac
- 
-+# For many tasks, Swift reinvokes swift-driver, the new driver implementation
-+# written in Swift. It needs some help finding the executable, though, and
-+# reimplementing the logic here is little effort. These checks follow
-+# `shouldDisallowNewDriver`.
-+if [[
-+    $isFrontend = 0 &&
-+    -n "@swiftDriver@" &&
-+    -z "${SWIFT_USE_OLD_DRIVER:-}" &&
-+    ( "$progName" == "swift" || "$progName" == "swiftc" )
-+]]; then
-+    prog=@swiftDriver@
-+    # Driver mode must be the very first argument.
-+    extraBefore+=( "--driver-mode=$progName" )
-+    if [[ $isRepl = 1 ]]; then
-+        extraBefore+=( "-repl" )
-+    fi
-+
-+    # Ensure swift-driver invokes the unwrapped frontend (instead of finding
-+    # the wrapped one via PATH), because we don't have to wrap a second time.
-+    export SWIFT_DRIVER_SWIFT_FRONTEND_EXEC="@swift@/bin/swift-frontend"
-+
-+    # Ensure swift-driver can find the LLDB with Swift support for the REPL.
-+    export SWIFT_DRIVER_LLDB_EXEC="@swift@/bin/lldb"
-+fi
-+
- path_backup="$PATH"
- 
- # That @-vars are substituted separately from bash evaluation makes
