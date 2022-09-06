@@ -1,25 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.2gua.rainbow-brackets: init at 0.0.6
-Date: Tue, 06 Sep 2022 15:14:46 +0000
-Message-ID: <189331.rc963836366@nixpkgs.nixlore.dev>
-In-Reply-To: <189331.patch.8b49f44a775a@nixpkgs.nixlore.dev>
-References: <189331@nixpkgs.nixlore.dev> <189331.patch.8b49f44a775a@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugins-bad cannot use nvcodec by default
+Date: Tue, 06 Sep 2022 15:14:47 +0000
+Message-ID: <189217.c1238292434@nixpkgs.nixlore.dev>
+In-Reply-To: <189217@nixpkgs.nixlore.dev>
+References: <189217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189331#discussion_r963836366
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189217#issuecomment-1238292434
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -47,6 +47,22 @@ let
->          };
->        };
->  
-> +      _2gua.rainbow-brackets = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          publisher = "2gua";
-> +          name = "Rainbow Brackets";
+> A better solution might be to attempt to load `<driverLink>/lib/library.so` first, and falling back to loading `library.so` if that fails.
 
-`name` should have been `rainbow-brackets`.
+I suggest the reverse loading order, i.e. loading `library.so` first and failing back to `<driverLink>/lib/library.so`, which is useful if people want to use a different `library.so` by setting `LD_LIBRARY_PATH`.
+
+Do you think this is the right thing to do to solve this issue? If so, I can write a patch if no one is faster than me.
