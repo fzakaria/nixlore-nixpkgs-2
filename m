@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build tor-browser-bundle-bin: 404
-Date: Wed, 07 Sep 2022 07:31:34 +0000
-Message-ID: <190045.c1239016322@nixpkgs.nixlore.dev>
-In-Reply-To: <190045@nixpkgs.nixlore.dev>
-References: <190045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: 1.19 -> 1.19.1
+Date: Wed, 07 Sep 2022 07:36:29 +0000
+Message-ID: <190037.merged.1662536189@nixpkgs.nixlore.dev>
+In-Reply-To: <190037@nixpkgs.nixlore.dev>
+References: <190037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190045#issuecomment-1239016322
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190037
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged #189121 several days ago but looks like the channel is not updating [for reasons™](https://matrix.to/#/!RROtHmAaQIkiJzJZZE:nixos.org/$W1fu9eQZFKgtXjeo6r0lGqRGevtdqXfjIqFz5rg95AQ?via=nixos.org&via=matrix.org&via=nixos.dev), anyway maybe we need to find a fallback download url.
+Merged into master as d2d3a9b77ddd01630d51d4c75aa1a49496b41c90.
