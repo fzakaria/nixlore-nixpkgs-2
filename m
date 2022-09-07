@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "DrPyser" <DrPyser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qalculate-qt: init at 4.2.0
-Date: Wed, 07 Sep 2022 00:18:05 +0000
-Message-ID: <185606.r1098382056@nixpkgs.nixlore.dev>
-In-Reply-To: <185606@nixpkgs.nixlore.dev>
-References: <185606@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build Jekyll site due to Nokogiri failures
+Date: Wed, 07 Sep 2022 01:05:52 +0000
+Message-ID: <185841.c1238795525@nixpkgs.nixlore.dev>
+In-Reply-To: <185841@nixpkgs.nixlore.dev>
+References: <185841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185606#pullrequestreview-1098382056
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185841#issuecomment-1238795525
+X-GitHub-Login: DrPyser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+I am also getting build failures on nokogiri(`ruby3.1.2-nokogiri-1.13.8`) when trying to create a simple rails development environment. It does not seem to be the same failure though, so I'll create a separate issue.
