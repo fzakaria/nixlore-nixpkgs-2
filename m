@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildBazelPackage: provide a way to run the tests, maybe have a `bazelTestTarget` ?
-Date: Wed, 07 Sep 2022 16:30:30 +0000
-Message-ID: <190095.c1239621799@nixpkgs.nixlore.dev>
-In-Reply-To: <190095@nixpkgs.nixlore.dev>
-References: <190095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 6.0.0 -> 6.0.1
+Date: Wed, 07 Sep 2022 16:41:48 +0000
+Message-ID: <190148.r1099505473@nixpkgs.nixlore.dev>
+In-Reply-To: <190148@nixpkgs.nixlore.dev>
+References: <190148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190095#issuecomment-1239621799
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190148#pullrequestreview-1099505473
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC: @NixOS/bazel
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
