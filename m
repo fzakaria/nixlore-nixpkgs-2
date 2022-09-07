@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: patch nvcodec to check opengl path
-Date: Wed, 07 Sep 2022 14:50:21 +0000
-Message-ID: <190023.c1239495633@nixpkgs.nixlore.dev>
-In-Reply-To: <190023@nixpkgs.nixlore.dev>
-References: <190023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: stdenv.mkDerivation: topologically sorted phases
+Date: Wed, 07 Sep 2022 15:27:36 +0000
+Message-ID: <189714.c1239540882@nixpkgs.nixlore.dev>
+In-Reply-To: <189714@nixpkgs.nixlore.dev>
+References: <189714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190023#issuecomment-1239495633
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1239540882
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure of darwin builds is caused by gst-plugins-bad's dependencies according to the log.
+> phases in parallel
 
-BTW, is there a way to download ofborg's build log?
+This would break scripts that rely on mutated variables to persist between phases. We might add a means to export those, or require scripts not to do this if they enable parallelism.
