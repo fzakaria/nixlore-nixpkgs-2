@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq_8_16: 8.16+rc1 -> 8.16.0
-Date: Wed, 07 Sep 2022 12:48:06 +0000
-Message-ID: <189997.merged.1662554886@nixpkgs.nixlore.dev>
-In-Reply-To: <189997@nixpkgs.nixlore.dev>
-References: <189997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghz: 0.109.0 -> 0.110.0
+Date: Wed, 07 Sep 2022 13:24:07 +0000
+Message-ID: <190013.r1099170847@nixpkgs.nixlore.dev>
+In-Reply-To: <190013@nixpkgs.nixlore.dev>
+References: <190013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189997
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190013#pullrequestreview-1099170847
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4754c69e9748a13ea277dba91c9e9af7b79097fd.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
