@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyro-ppl: 1.8.3 -> 1.8.4
-Date: Wed, 07 Sep 2022 03:46:51 +0000
-Message-ID: <190094.patch.18e85ceffe00@nixpkgs.nixlore.dev>
-In-Reply-To: <190094@nixpkgs.nixlore.dev>
-References: <190094@nixpkgs.nixlore.dev>
+Subject: buildBazelPackage: provide a way to run the tests, maybe have a `bazelTestTarget` ?
+Date: Wed, 07 Sep 2022 03:53:36 +0000
+Message-ID: <190095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190094/commits/18e85ceffe00698d4e00817ceb3a53a1c989abb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190095
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyro-ppl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It would be good to be able to run bazel tests in the `checkPhase`.
 
-diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-index 48bc622f4adb..94e06834fe25 100644
---- a/pkgs/development/python-modules/pyro-ppl/default.nix
-+++ b/pkgs/development/python-modules/pyro-ppl/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyro-ppl";
--  version = "1.8.3";
-+  version = "1.8.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-Pt1DgbAg0S6KtQ6+ApjHpo0VC4oCT5mK2G/ax6MI1Q4=";
-+    hash = "sha256-dm+tYeUt9IiF3pbUEhPaH46MG3ns8witUxifzRXBy0E=";
-   };
- 
-   propagatedBuildInputs = [
+Due to the magic that the `buildBazelPackage` does in the background (fetching/accessing the fixed output derivation, setting various flags...), it is not  as easy as simply running `bazel test //...`
+
+## Wish
+Similar to the `bazelTarget`, I'd like to be able to set `bazelTestTarget` that then executes `${bazel with all the magic} test ${bazelTestTarget}` if `doCheck = true`.
+
+I suspect it might be easily derived from the regular build rule, however I am not as versed yet in nix to be able to contribute that.
+
+(context: I am maintaining [verible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/verible/default.nix) and would like to run the tests as part of the build checks).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190095
