@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.4.0 -> 1.4.1
-Date: Wed, 07 Sep 2022 19:52:26 +0000
-Message-ID: <190179.patch.3399cf9bc0fc@nixpkgs.nixlore.dev>
-In-Reply-To: <190179@nixpkgs.nixlore.dev>
-References: <190179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kratos: 0.9.0-alpha.3 -> 0.10.1
+Date: Wed, 07 Sep 2022 19:53:35 +0000
+Message-ID: <190065.c1239808856@nixpkgs.nixlore.dev>
+In-Reply-To: <190065@nixpkgs.nixlore.dev>
+References: <190065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190179/commits/3399cf9bc0fc74799a0149b61f172b1de7f9f332
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190065#issuecomment-1239808856
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/spire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 190065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/spire/default.nix b/pkgs/tools/security/spire/default.nix
-index aa121e72ea97..3addaf3dc2ce 100644
---- a/pkgs/tools/security/spire/default.nix
-+++ b/pkgs/tools/security/spire/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "spire";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   outputs = [ "out" "agent" "server" ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "spiffe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wyKluqYKNmaJaXK70v7/f2WEGgekd0Qgdu3UZnXm/UU=";
-+    sha256 = "sha256-YUsam6dIm5jDjUQ8U9puG3jvrNWCS0epaOvwo4hjixc=";
-   };
- 
-   vendorSha256 = "sha256-EZWoMSBxdvnrdBmSrRYf4+2d1LCka7oUIhRAW+2n7CU=";
+  1 package built:
+
+- kratos
