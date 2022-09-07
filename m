@@ -1,27 +1,26 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bob: init at 0.5.3
-Date: Wed, 07 Sep 2022 21:45:36 +0000
-Message-ID: <189968.rc965327101@nixpkgs.nixlore.dev>
-In-Reply-To: <189968.rc965322712@nixpkgs.nixlore.dev>
-References: <189968@nixpkgs.nixlore.dev> <189968.rc965322712@nixpkgs.nixlore.dev>
+Subject: Re: datalad installation fails with error: boto-2.49.0 not supported for interpreter python3.10
+Date: Wed, 07 Sep 2022 21:55:01 +0000
+Message-ID: <189914.c1239944699@nixpkgs.nixlore.dev>
+In-Reply-To: <189914@nixpkgs.nixlore.dev>
+References: <189914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189968#discussion_r965327101
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189914#issuecomment-1239944699
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    owner = "benchkram";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    hash = "sha256-JG1fysCqqd/MwpNhKJwLr4cTGq4/88f9OMMapb+r3bc=";
-> +  };
-> +
-> +  CGO_ENABLED = 0;
-> +
+A couple of tests, including the latest datalad version 0.17.5:
 
-I mean, apart from following what upstream [does](https://github.com/benchkram/bob/blob/main/.goreleaser.yml#L6). Upstream is interested in being able to distribute the pre-compiled binary to different Linux distros, but we are not necessarily into that, so I think it would be better to go with the default and remove this line.
+- datalad 0.16.5 and 0.17.5 build with nixos-22.05 (python 3.9.13)
+- datalad 0.16.5 builds with unstable and python39
+- datalad 0.17.5 fails to build with unstable and python310: ERROR: Could not find a version that satisfies the requirement chardet<5.0.0,>=3.0.4 (from datalad)
+
+after replacing boto with boto3 (current version):
+- datalad  0.16.5 and 0.17.5 fail to build with nixos-22.05 (python39 and python310): ERROR: Could not find a version that satisfies the requirement boto (from datalad)
+- datalad  0.16.5 fails to build with unstable (python39 and python310): ERROR: Could not find a version that satisfies the requirement boto (from datalad)
+- datalad 0.17.5 fails to build with unstable (python39 and python310): ERROR: Could not find a version that satisfies the requirement chardet<5.0.0,>=3.0.4 (from datalad)
+
+chardet is at 4.0 in nixos-22.05 and 5.0 in unstable
