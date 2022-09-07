@@ -1,60 +1,48 @@
-From: "linsui" <linsui555@gmail.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox wrapper: write extraPrefsFiles before extraPrefs
-Date: Wed, 07 Sep 2022 13:53:13 +0000
-Message-ID: <190135.patch.09800d7f75b2@nixpkgs.nixlore.dev>
-In-Reply-To: <190135@nixpkgs.nixlore.dev>
-References: <190135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmind: 8-update8 -> 8-update9
+Date: Wed, 07 Sep 2022 13:54:24 +0000
+Message-ID: <190136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190135/commits/09800d7f75b2c31820b43ce9287212efba2f523b
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190136
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/wrapper.nix           | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Previous URL was no longer available.
+GTK and JRE dependencies required fixing.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index ba44513ceea2..3e20e6158c97 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -147,7 +147,7 @@ let
-         // extraPolicies;
-       };
- 
--      mozillaCfg =  writeText "mozilla.cfg" ''
-+      mozillaCfg = ''
-         // First line must be a comment
- 
-         // Disables addon signature checking
-@@ -155,7 +155,6 @@ let
-         // Security is maintained because only user whitelisted addons
-         // with a checksum can be installed
-         ${ lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false)'' };
--        ${extraPrefs}
-       '';
- 
-       #############################
-@@ -345,13 +344,19 @@ let
-         echo 'pref("general.config.filename", "mozilla.cfg");' > "$out/lib/${libName}/defaults/pref/autoconfig.js"
-         echo 'pref("general.config.obscure_value", 0);' >> "$out/lib/${libName}/defaults/pref/autoconfig.js"
- 
--        cat > "$out/lib/${libName}/mozilla.cfg" < ${mozillaCfg}
-+        cat > "$out/lib/${libName}/mozilla.cfg" << EOF
-+        ${mozillaCfg}
-+        EOF
- 
-         extraPrefsFiles=(${builtins.toString extraPrefsFiles})
-         for extraPrefsFile in "''${extraPrefsFiles[@]}"; do
-           cat "$extraPrefsFile" >> "$out/lib/${libName}/mozilla.cfg"
-         done
- 
-+        cat >> "$out/lib/${libName}/mozilla.cfg" << EOF
-+        ${extraPrefs}
-+        EOF
-+
-         mkdir -p $out/lib/${libName}/distribution/extensions
- 
-         #############################
+Closes #122916
+Closes #179193
+Closes #187312
+
+Closes https://github.com/NixOS/nixpkgs/pull/179224
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190136
+base-commit: 32685cdb24d280bbc0850f81aff61d7afe3a1660
