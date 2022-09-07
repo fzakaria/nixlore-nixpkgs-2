@@ -1,27 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix pkgs static libuv compilation error
-Date: Wed, 07 Sep 2022 07:29:04 +0000
-Message-ID: <189650.c1239013932@nixpkgs.nixlore.dev>
-In-Reply-To: <189650@nixpkgs.nixlore.dev>
-References: <189650@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build tor-browser-bundle-bin: 404
+Date: Wed, 07 Sep 2022 07:31:34 +0000
+Message-ID: <190045.c1239016322@nixpkgs.nixlore.dev>
+In-Reply-To: <190045@nixpkgs.nixlore.dev>
+References: <190045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189650#issuecomment-1239013932
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190045#issuecomment-1239016322
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locally (nixos on x86_64) I get this failure:
-
-```
-ok 394 - we_get_signals_mixed
-FAIL: test/run-tests
-======================================================
-1 of 1 test failed
-Please report to https://github.com/libuv/libuv/issues
-======================================================
-make[1]: *** [Makefile:5613: check-TESTS] Error 1
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:5878: check-am] Error 2
-```
+I merged #189121 several days ago but looks like the channel is not updating [for reasons™](https://matrix.to/#/!RROtHmAaQIkiJzJZZE:nixos.org/$W1fu9eQZFKgtXjeo6r0lGqRGevtdqXfjIqFz5rg95AQ?via=nixos.org&via=matrix.org&via=nixos.dev), anyway maybe we need to find a fallback download url.
