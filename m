@@ -1,40 +1,52 @@
-From: "Matthew \"strager\" Glazar" <strager.nds@gmail.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quick-lint-js: work around CMake bug causing missing libstdc++.so.6
-Date: Wed, 07 Sep 2022 02:53:56 +0000
-Message-ID: <190091.patch.347f44d6727b@nixpkgs.nixlore.dev>
-In-Reply-To: <190091@nixpkgs.nixlore.dev>
-References: <190091@nixpkgs.nixlore.dev>
+Subject: nix eval segmentation fault on long line (`nix eval nixpkgs#lispPackages_new.sbclPackages`)
+Date: Wed, 07 Sep 2022 03:09:45 +0000
+Message-ID: <190092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190091/commits/347f44d6727bac56f3ea304d5838755b66078090
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190092
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-quick-lint-js fails to run after installation:
+### Describe the bug
 
-    $ quick-lint-js --version
-    quick-lint-js: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
+Nix tool segfaults when printing a large set.
 
-Cause: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1192083379
+### Steps to reproduce
+```
+$ nix eval  nixpkgs#lispPackages_new.sbclPackages
+Segmentation fault: 11
+```
+Another example:
+```
+$ nix repl
+(import <nixpkgs> {}).lispPackages_new.sbclPackages
 
-Work around this error.
+... outputs a lot, then:
+
+Segmentation fault: 11
+$
+```
+Same if I clone nixpkgs locally and do `import ./. {}`, instead.
+
+### Expected behavior
+
+A very very long output line.
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(hraban): `""`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
 ---
- pkgs/development/tools/quick-lint-js/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/tools/quick-lint-js/default.nix b/pkgs/development/tools/quick-lint-js/default.nix
-index 9425a04bbcb5..b74eddd6a75e 100644
---- a/pkgs/development/tools/quick-lint-js/default.nix
-+++ b/pkgs/development/tools/quick-lint-js/default.nix
-@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ninja ];
-   doCheck = true;
- 
-+  # Temporary workaround for https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1192083379
-+  cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=ON" ];
-+
-   passthru.tests = {
-     version = testers.testVersion { package = quick-lint-js; };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/190092
