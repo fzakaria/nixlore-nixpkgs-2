@@ -1,12 +1,12 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
-Date: Wed, 07 Sep 2022 01:21:59 +0000
-Message-ID: <187960.rc964298419@nixpkgs.nixlore.dev>
+Date: Wed, 07 Sep 2022 01:24:03 +0000
+Message-ID: <187960.rc964299186@nixpkgs.nixlore.dev>
 In-Reply-To: <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
 References: <187960@nixpkgs.nixlore.dev> <187960.patch.1abe038db935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r964298419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#discussion_r964299186
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  gogdl = python38Packages.callPackage ../games/heroic/gogdl.nix { };
 
-- `gogdl`, although created by the same people from Heroic, should be separate from the `heroic` package as it is possible to use it standalone. I think it would be better to keep it on its own directory instead.
--  Let's try to keep it on the alphabetical order
+```suggestion
+  gogdl = python3Packages.callPackage ../games/heroic/gogdl.nix { };
+```
