@@ -1,15 +1,93 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 2022-08-29 -> 2022-09-06
-Date: Wed, 07 Sep 2022 21:08:09 +0000
-Message-ID: <182026.c1239884398@nixpkgs.nixlore.dev>
-In-Reply-To: <182026@nixpkgs.nixlore.dev>
-References: <182026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/74] Fix broken CMake-generated pkg-config files
+Date: Wed, 07 Sep 2022 23:45:05 +0000
+Message-ID: <181875.c1240026469@nixpkgs.nixlore.dev>
+In-Reply-To: <181875@nixpkgs.nixlore.dev>
+References: <181875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182026#issuecomment-1239884398
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875#issuecomment-1240026469
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny Could you please un-draft this (and possibly merge as well)? I don't think I have enough permissions to do that myself.
+all of these were built successfully 
+
+list generated with `git log upstream/staging..HEAD --oneline | cut -d' ' -f2 | sd ':' '' | uniq`
+
+```
+libiio
+libzra
+xtensor
+xsimd
+libcotp
+libbaseencode
+tinyobjloader
+tdlib
+spirv-headers
+spdlog
+soapysdr
+shadowsocks-libev
+sentencepiece
+seexpr
+rocm-thunk
+rnp
+rinutils
+reproc
+recastnavigation
+rabbitmq-c
+proj
+powercap
+orcania
+openxr-loader
+opendht
+opencolorio
+olm
+obexftp
+notcurses
+nanomsg
+mysocketw
+maliit-framework
+libunarr
+libtsm
+libtorrent-rasterbar
+libsurvive
+libquotient
+libnats-c
+libmodule
+lxqt.lxqt-build-tools
+libkeyfinder
+libdnf
+libcotp
+libcork
+libbtbb
+libbaseencode
+google-cloud-cpp
+getdns
+gbenchmark
+entt
+eccodes
+plasma5Packages.drumstick
+cxxopts
+cog
+cm256cc
+cglm
+bcg729
+bcc
+arrow-cpp
+libargs
+libebml
+extra-cmake-modules
+libmatroska
+ffmpegthumbnailer
+openobex
+libebur128
+openalSoft
+usrsctp
+wildmidi
+libjxl
+spirv-tools
+gst_all_1.gst-plugins-bad
+zxing
+```
