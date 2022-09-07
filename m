@@ -1,179 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlalchemy: 1.4.40 -> 1.4.41
-Date: Wed, 07 Sep 2022 02:46:33 +0000
-Message-ID: <190090.patch.a2448e354a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <190090@nixpkgs.nixlore.dev>
-References: <190090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quick-lint-js: work around CMake bug causing missing libstdc++.so.6
+Date: Wed, 07 Sep 2022 02:53:55 +0000
+Message-ID: <190091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190090/commits/a2448e354a9ff91b1c501fd1b8e2984ca7d36aef
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190091
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_41
----
- .../python-modules/sqlalchemy/default.nix     | 118 ++++++++++++++++--
- 1 file changed, 107 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 25e5b0006619..4b13f996e954 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -1,39 +1,134 @@
- { stdenv
- , lib
-+, isPyPy
-+, pythonOlder
- , fetchPypi
- , buildPythonPackage
--, isPy3k
--, pythonOlder
-+
-+# build
-+, cython
-+
-+# propagates
- , greenlet
- , importlib-metadata
-+, typing-extensions
-+
-+# optionals
-+, aiosqlite
-+, asyncmy
-+, asyncpg
-+, cx_oracle
-+, mariadb
-+, mypy
-+, mysql-connector
-+, mysqlclient
-+# TODO: oracledb
-+, pg8000
-+, psycopg
-+, psycopg2
-+, psycopg2cffi
-+# TODO: pymssql
-+, pymysql
-+, pyodbc
-+# TODO: sqlcipher3
-+
-+# tests
- , mock
--, pysqlite ? null
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.40";
-+  version = "1.4.41";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RKZgUGCAzJdeHfpXdv5fYxXdxiane1C/Du4YsDieomU=";
-+    hash = "sha256-ApL3DReX48VOhi5vMK5HQBRki8nHI+FKL9pzCtsKl5E=";
-   };
- 
-+  nativeBuildInputs = lib.optionals (!isPyPy) [
-+    cython
-+  ];
-+
-   propagatedBuildInputs = [
-     greenlet
-+    typing-extensions
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ];
- 
-+  passthru.optional-dependencies = rec {
-+    asyncio = [
-+      greenlet
-+    ];
-+    mypy = [
-+      #mypy
-+    ];
-+    mssql = [
-+      pyodbc
-+    ];
-+    mssql_pymysql = [
-+      # TODO: pymssql
-+    ];
-+    mssql_pyodbc = [
-+      pyodbc
-+    ];
-+    mysql = [
-+      mysqlclient
-+    ];
-+    mysql_connector = [
-+      mysql-connector
-+    ];
-+    mariadb_connector = [
-+      mariadb
-+    ];
-+    oracle = [
-+      cx_oracle
-+    ];
-+    oracle_oracledb = [
-+      # TODO: oracledb
-+    ];
-+    postgresql = [
-+      psycopg2
-+    ];
-+    postgresql_pg8000 = [
-+      pg8000
-+    ];
-+    postgresql_asyncpg = [
-+      asyncpg
-+    ] ++ asyncio;
-+    postgresql_psycopg2binary = [
-+      psycopg2
-+    ];
-+    postgresql_psycopg2cffi = [
-+      psycopg2cffi
-+    ];
-+    postgresql_psycopg = [
-+      psycopg
-+    ];
-+    pymysql = [
-+      pymysql
-+    ];
-+    aiomysql = [
-+      aiomysql
-+    ] ++ asyncio;
-+    asyncmy = [
-+      asyncmy
-+    ] ++ asyncio;
-+    aiosqlite = [
-+      aiosqlite
-+      typing-extensions
-+    ] ++ asyncio;
-+    sqlcipher = [
-+      # TODO: sqlcipher3
-+    ];
-+  };
-+
-   checkInputs = [
-     pytestCheckHook
-     mock
--  ] ++ lib.optional (!isPy3k) pysqlite;
--
--  postInstall = ''
--    sed -e 's:--max-worker-restart=5::g' -i setup.cfg
--  '';
-+  ];
- 
-   # disable mem-usage tests on mac, has trouble serializing pickle files
-   disabledTests = lib.optionals stdenv.isDarwin [
-@@ -42,8 +137,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_${builtins.replaceStrings [ "." ] [ "_" ] version}";
-+    description = "The Python SQL toolkit and Object Relational Mapper";
-     homepage = "http://www.sqlalchemy.org/";
--    description = "A Python SQL toolkit and Object Relational Mapper";
-     license = licenses.mit;
-   };
- }
+quick-lint-js fails to run after installation:
+
+    $ quick-lint-js --version
+    quick-lint-js: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
+
+Cause: https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1192083379
+
+Work around this error.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190091
+base-commit: 516ca138887f54242a7a628020d8d35132082a56
