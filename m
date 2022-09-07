@@ -1,15 +1,24 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.4.1
-Date: Wed, 07 Sep 2022 23:13:41 +0000
-Message-ID: <190198.c1240008340@nixpkgs.nixlore.dev>
-In-Reply-To: <190198@nixpkgs.nixlore.dev>
-References: <190198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix cross compilation
+Date: Wed, 07 Sep 2022 23:18:05 +0000
+Message-ID: <190174.c1240011251@nixpkgs.nixlore.dev>
+In-Reply-To: <190174@nixpkgs.nixlore.dev>
+References: <190174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190198#issuecomment-1240008340
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190174#issuecomment-1240011251
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-urgh, this pulls in bleeding-edge GTK4.8 and LibAdwaita1.2 ...
+I must have messed something up while testing since cross compiling has a really hard time finding standard headers:
+```
+vte-aarch64-unknown-linux-gnu> In file included from ../src/utf8.cc:26:
+vte-aarch64-unknown-linux-gnu> ../src/utf8.hh:28:10: fatal error: 'cstdint' file not found
+vte-aarch64-unknown-linux-gnu> #include <cstdint>
+vte-aarch64-unknown-linux-gnu>          ^~~~~~~~~
+vte-aarch64-unknown-linux-gnu> 1 error generated.
+vte-aarch64-unknown-linux-gnu> [107/210] Compiling C++ object src/test-pastify.p/pastify.cc.o
+vte-aarch64-unknown-linux-gnu> FAILED: src/test-pastify.p/pastify.cc.o
+```
