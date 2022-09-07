@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazarr: 1.0.3 -> 1.1.1
-Date: Mon, 05 Sep 2022 11:54:14 +0000
-Message-ID: <187158.c1236902361@nixpkgs.nixlore.dev>
-In-Reply-To: <187158@nixpkgs.nixlore.dev>
-References: <187158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.17.0 -> 1.17.1
+Date: Wed, 07 Sep 2022 02:32:40 +0000
+Message-ID: <187342.c1238839132@nixpkgs.nixlore.dev>
+In-Reply-To: <187342@nixpkgs.nixlore.dev>
+References: <187342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187158#issuecomment-1236902361
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187342#issuecomment-1238839132
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Why wasn't this backported?
