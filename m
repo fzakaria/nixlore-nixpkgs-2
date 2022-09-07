@@ -1,22 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rls: remove
-Date: Wed, 07 Sep 2022 18:29:25 +0000
-Message-ID: <190028.rc965154592@nixpkgs.nixlore.dev>
-In-Reply-To: <190028.rc964714308@nixpkgs.nixlore.dev>
-References: <190028@nixpkgs.nixlore.dev> <190028.rc964714308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
+Date: Wed, 07 Sep 2022 18:45:36 +0000
+Message-ID: <189977.rc965167954@nixpkgs.nixlore.dev>
+In-Reply-To: <189977.rc963530019@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev> <189977.rc963530019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190028#discussion_r965154592
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r965167954
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1243,6 +1243,7 @@ mapAliases ({
->    rimshot = throw "rimshot has been removed, because it is broken and no longer maintained upstream"; # Added 2022-01-15
->    ring-daemon = jami-daemon; # Added 2021-10-26
->    rkt = throw "rkt was archived by upstream"; # Added 2020-05-16
-> +  rls = throw "rls was discontinued upstream, use rust-analyzer instead"; # Added 2020-09-06
+> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+> @@ -0,0 +1,555 @@
+> [...]
+> +      "macos" = "macosx";
+> +      "ios" = "iphoneos";
+> +      #iphonesimulator
+> +      #appletvos
+> +      #appletvsimulator
+> +      #watchos
+> +      #watchsimulator
+> +    }.${targetPlatform.darwinPlatform}
 
-oops, fixed, thanks
+I added:
+
+```
+or (throw "Cannot build Swift for target Darwin platform '${targetPlatform.darwinPlatform}'")
+```
