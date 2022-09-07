@@ -1,26 +1,28 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: Budgie Desktop
-Date: Wed, 07 Sep 2022 21:20:12 +0000
-Message-ID: <190192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
+Date: Wed, 07 Sep 2022 21:22:44 +0000
+Message-ID: <190172.rc965311354@nixpkgs.nixlore.dev>
+In-Reply-To: <190172.patch.0b204f0c2894@nixpkgs.nixlore.dev>
+References: <190172@nixpkgs.nixlore.dev> <190172.patch.0b204f0c2894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190192
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#discussion_r965311354
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A beautiful and great GTK powered Desktop environment. Personally, my preferred desktop environment.
+> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+> @@ -0,0 +1,247 @@
+> [...]
+> +      description = "FreshRSS feed updater";
+> +      after = [ "freshrss-config.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      startAt = "*:0/5";
+> +      environment = {
+> +        FRESHRSS_DATA_PATH = cfg.dataDir;
+> +      };
+> +
 
-**Metadata**
-
-* homepage URL: https://github.com/BuddiesOfBudgie/budgie-desktop
-* source URL: https://github.com/BuddiesOfBudgie/budgie-desktop
-* license: GPL2, LGPL2.1
-* platforms: Linux
-
-![Picture](https://raw.githubusercontent.com/BuddiesOfBudgie/budgie-desktop/main/.github/screenshots/MainDesktop.jpg)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190192
+```suggestion
+```
