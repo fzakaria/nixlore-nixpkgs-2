@@ -1,15 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: unvendor some of the dependencies, fix on darwin
-Date: Wed, 07 Sep 2022 03:21:17 +0000
-Message-ID: <187016.c1238862264@nixpkgs.nixlore.dev>
-In-Reply-To: <187016@nixpkgs.nixlore.dev>
-References: <187016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsasl: 1.10.0 -> 2.0.1
+Date: Wed, 07 Sep 2022 05:53:51 +0000
+Message-ID: <186893.c1238937636@nixpkgs.nixlore.dev>
+In-Reply-To: <186893@nixpkgs.nixlore.dev>
+References: <186893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187016#issuecomment-1238862264
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186893#issuecomment-1238937636
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I meant configurePhase -- this is a build time, not runtime, failure.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1177
