@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terranix: 2.5.4 -> 2.5.5
-Date: Wed, 07 Sep 2022 19:37:01 +0000
-Message-ID: <190078.c1239795661@nixpkgs.nixlore.dev>
-In-Reply-To: <190078@nixpkgs.nixlore.dev>
-References: <190078@nixpkgs.nixlore.dev>
+Subject: Re: `aws-sdk-cpp` build failure on x86_64-linux as of `092d8e3d`
+Date: Wed, 07 Sep 2022 19:39:15 +0000
+Message-ID: <190081.c1239797514@nixpkgs.nixlore.dev>
+In-Reply-To: <190081@nixpkgs.nixlore.dev>
+References: <190081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190078#issuecomment-1239795661
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190081#issuecomment-1239797514
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- terranix
+(Here's the build on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/aws-sdk-cpp.x86_64-linux. Looks like we're still waiting on builds from the last few days to finish.)
