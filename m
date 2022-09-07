@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kratos: 0.9.0-alpha.3 -> 0.10.1
-Date: Wed, 07 Sep 2022 19:53:44 +0000
-Message-ID: <190065.c1239808985@nixpkgs.nixlore.dev>
-In-Reply-To: <190065@nixpkgs.nixlore.dev>
-References: <190065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium-cli: 0.18.0 -> 0.19.0
+Date: Wed, 07 Sep 2022 19:54:51 +0000
+Message-ID: <190164.merged.1662580491@nixpkgs.nixlore.dev>
+In-Reply-To: <190164@nixpkgs.nixlore.dev>
+References: <190164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190065#issuecomment-1239808985
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190164
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as fbac99137c1276ac8aa41d91b4997feaeab256a3.
