@@ -1,19 +1,15 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix syntax errors, permissions and finish script
-Date: Wed, 07 Sep 2022 02:22:08 +0000
-Message-ID: <189642.c1238833868@nixpkgs.nixlore.dev>
-In-Reply-To: <189642@nixpkgs.nixlore.dev>
-References: <189642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: 2.6.0 -> 2.9.0
+Date: Wed, 07 Sep 2022 02:40:23 +0000
+Message-ID: <189943.c1238842853@nixpkgs.nixlore.dev>
+In-Reply-To: <189943@nixpkgs.nixlore.dev>
+References: <189943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189642#issuecomment-1238833868
-X-GitHub-Login: JasonWoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189943#issuecomment-1238842853
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if this caused any inconvenience.
-
-github was being weird about the original one. I made it by editing through the web interface at github.com, and github was saying that that commit wasn't associated with any branch.
-
-I couldn't figure out how to make any changes to it, so I pulled it down to my local repository, made a branch that points to the commit, rebased and amended.
+Hmm, it looks like quick-lint-js is still broken per https://github.com/NixOS/nixpkgs/pull/108496#issuecomment-1192083379
