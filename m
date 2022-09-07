@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP: stdenv.mkDerivation: topologically sorted phases
-Date: Wed, 07 Sep 2022 15:51:56 +0000
-Message-ID: <189714.c1239577456@nixpkgs.nixlore.dev>
-In-Reply-To: <189714@nixpkgs.nixlore.dev>
-References: <189714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 9.1.2 -> 9.1.3
+Date: Wed, 07 Sep 2022 15:58:06 +0000
+Message-ID: <190009.merged.1662566286@nixpkgs.nixlore.dev>
+In-Reply-To: <190009@nixpkgs.nixlore.dev>
+References: <190009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1239577456
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190009
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could see a hook as a one-off phase with a _before_ and _after_ to put it in the correct place. We might even treat the existing hooks that way with some adapter code. You can then order hooks with the same functions that order phases.
+Merged into master as 1847bbf6d4fc1c74a06a782b840fb91bc30517dc.
