@@ -1,31 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-zigbuild: fix grammar in description
-Date: Wed, 07 Sep 2022 18:42:07 +0000
-Message-ID: <190165.patch.8f51aaae0cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <190165@nixpkgs.nixlore.dev>
-References: <190165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.4 -> 0.8.5
+Date: Wed, 07 Sep 2022 18:45:04 +0000
+Message-ID: <190098.merged.1662576304@nixpkgs.nixlore.dev>
+In-Reply-To: <190098@nixpkgs.nixlore.dev>
+References: <190098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190165/commits/8f51aaae0cf24af9bfc0c6d32fceaaccfdf8695f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190098
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-zigbuild/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-index 19dd70c3e488..ce6cd32fa553 100644
---- a/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-+++ b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "A tool to compile Cargo project with zig as linker";
-+    description = "A tool to compile Cargo projects with zig as the linker";
-     homepage = "https://github.com/messense/cargo-zigbuild";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
+Merged into master as 32bdbd99483b7b8be8dda9bba11d20e5d8d6ce07.
