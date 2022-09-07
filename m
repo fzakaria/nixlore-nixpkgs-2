@@ -1,31 +1,25 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.polysemy-zoo: fix dependencies
-Date: Wed, 07 Sep 2022 14:52:56 +0000
-Message-ID: <190058.rc964948409@nixpkgs.nixlore.dev>
-In-Reply-To: <190058.patch.93c7eab278f9@nixpkgs.nixlore.dev>
-References: <190058@nixpkgs.nixlore.dev> <190058.patch.93c7eab278f9@nixpkgs.nixlore.dev>
+Date: Wed, 07 Sep 2022 14:53:56 +0000
+Message-ID: <190058.r1099322576@nixpkgs.nixlore.dev>
+In-Reply-To: <190058@nixpkgs.nixlore.dev>
+References: <190058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190058#discussion_r964948409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190058#pullrequestreview-1099322576
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -222242,19 +222261,18 @@ self: {
-> [...]
->           ghc-prim hspec mtl polysemy polysemy-plugin random reflection
->           streaming text transformers
->         ];
->         testToolDepends = [ hspec-discover ];
->         description = "Experimental, user-contributed effects and interpreters for polysemy";
->         license = lib.licenses.bsd3;
->         hydraPlatforms = lib.platforms.none;
-> -       broken = true;
+Changes requested.
 
-In order to mark this as unbroken, you'll need to remove `polysemy-zoo` from the broken list in:
+Thanks for taking the time to try to fix this.
 
- https://github.com/NixOS/nixpkgs/blob/599582499c548c8ad7f95dc0b2cb4d276795abeb/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+Just a couple things:
 
-And then when you run `./maintainers/scripts/haskell/regenerate-hackage-packages.sh` it should be marked unbroken.
+- This `hackage-packages.nix` file is auto-generated, and will be overwritten if you edit it manually.  Instead, you'll need to make changes in the other files in this this same directory (e.g. `configuration-common.nix` and others).
+- We generally try to have all Haskell-related PRs coming to the `haskell-updates` branch.  Could you rebase on `haskell-updates` and change the base branch here on GitHub?
+- The commit message and PR title should be `haskellPackages.polysemy-zoo: fix dependencies`, since `polysemy-zoo` isn't a top-level package.  (This is sort of a nit-pick, but ofborg does use this info to test the package, so it is nice to get right).
+
+Other comments inline.
