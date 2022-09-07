@@ -1,38 +1,60 @@
 From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qtutilities: 6.7.0 -> 6.8.0
-Date: Wed, 07 Sep 2022 16:21:45 +0000
-Message-ID: <190151.patch.f27e3fc965d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tagparser: 9.4.0 -> 11.5.0
+Date: Wed, 07 Sep 2022 16:21:46 +0000
+Message-ID: <190151.patch.33b4303a8cda@nixpkgs.nixlore.dev>
 In-Reply-To: <190151@nixpkgs.nixlore.dev>
 References: <190151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190151/commits/f27e3fc965d4a60389b86e3d38611bc6b090855e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190151/commits/33b4303a8cdada9debcf370e4ac4a3ccb2668afe
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qtutilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tagparser/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index cce0afc55e1b..1fd5eed05a9b 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/libraries/tagparser/default.nix b/pkgs/development/libraries/tagparser/default.nix
+index deeb7552069f..06f316522217 100644
+--- a/pkgs/development/libraries/tagparser/default.nix
++++ b/pkgs/development/libraries/tagparser/default.nix
+@@ -1,20 +1,21 @@
+ { stdenv
+-, pkgs
++, lib
+ , fetchFromGitHub
+ , cmake
+ , cpp-utilities
+ , zlib
++, isocodes
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "qtutilities";
--  version = "6.7.0";
-+  version = "6.8.0";
+   pname = "tagparser";
+-  version = "9.4.0";
++  version = "11.5.0";
  
    src = fetchFromGitHub {
      owner = "Martchus";
-     repo = pname;
+     repo = "tagparser";
      rev = "v${version}";
--    sha256 = "sha256-RjVmrdUHDBelwagWD5Mx+S3tdFO7I0+8RmFR7hwoe8o=";
-+    hash = "sha256-I8VvVGlz6rQLWd7Fq0q58VFFj+EHGiwkayam2Cj3aJQ=";
+-    sha256 = "097dq9di19d3mvnlrav3fm78gzjni5babswyv10xnrxfhnf14f6x";
++    hash = "sha256-qgopl32cFQFQTYu9WBOzPeU69J8K49SREX7X0Pw7Als=";
    };
  
-   buildInputs = [ qtbase cpp-utilities ];
+   nativeBuildInputs = [ cmake ];
+@@ -23,7 +24,11 @@ stdenv.mkDerivation rec {
+     cpp-utilities zlib
+   ];
+ 
+-  meta = with pkgs.lib; {
++  cmakeFlags = [
++    "-DLANGUAGE_FILE_ISO_639_2=${isocodes}/share/iso-codes/json/iso_639-2.json"
++  ];
++
++  meta = with lib; {
+     homepage = "https://github.com/Martchus/tagparser";
+     description = "C++ library for reading and writing MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska tags";
+     license = licenses.gpl2;
