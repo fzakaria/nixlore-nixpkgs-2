@@ -1,158 +1,127 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] tree-sitter/update: move checkTreeSitterRepos into python impl
-Date: Wed, 07 Sep 2022 01:21:38 +0000
-Message-ID: <190083.patch.6e653552bc7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] tree-sitter/update: move printing of the import nix file to python
+Date: Wed, 07 Sep 2022 01:21:39 +0000
+Message-ID: <190083.patch.ff8bff606553@nixpkgs.nixlore.dev>
 In-Reply-To: <190083@nixpkgs.nixlore.dev>
 References: <190083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190083/commits/6e653552bc7acf4c5908766d52c8f8f44db14798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190083/commits/ff8bff606553951b6dc585d5359fd2698b96f016
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Direct translation of the jq set logic.
+This is a bit crappy, but the complexity should go away once it’s done
+in all python. Might have been wiser to rewrite the other stuff first.
 ---
- .../tools/parsing/tree-sitter/default.nix     |  4 +---
- .../tools/parsing/tree-sitter/update.nix      | 23 ++++--------------
- .../tools/parsing/tree-sitter/update_impl.py  | 24 ++++++++++++++++---
- 3 files changed, 27 insertions(+), 24 deletions(-)
+ .../tools/parsing/tree-sitter/update.nix      | 22 +++++-----
+ .../tools/parsing/tree-sitter/update_impl.py  | 42 ++++++++++++++++++-
+ 2 files changed, 53 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index fcc81236f4f4..dcc8be0640f4 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -42,9 +42,7 @@ let
-     fetchSubmodules = true;
-   };
- 
--  update-all-grammars = callPackage ./update.nix {
--    inherit src;
--  };
-+  update-all-grammars = callPackage ./update.nix {};
- 
-   fetchGrammar = (v: fetchgit { inherit (v) url rev sha256 fetchSubmodules; });
- 
 diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index a51208a5bfde..17b13bad8b0a 100644
+index 17b13bad8b0a..055f42dc720a 100644
 --- a/pkgs/development/tools/parsing/tree-sitter/update.nix
 +++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -6,9 +6,7 @@
- , lib
- , coreutils
- , curl
--, jq
- , xe
--, src
- }:
- 
- # Grammar list:
-@@ -389,21 +387,6 @@ let
- 
-   jsonFile = name: val: (formats.json { }).generate name val;
- 
--  # check the tree-sitter orga repos
--  checkTreeSitterRepos = writeShellScript "get-grammars.sh" ''
--    set -euo pipefail
--    res=$(${jq}/bin/jq \
--      --slurpfile known "${knownTreeSitterOrgGrammarReposJson}" \
--      --slurpfile ignore "${ignoredTreeSitterOrgReposJson}" \
--      '. - ($known[0] + $ignore[0])' \
--      )
--    if [ ! "$res" == "[]" ]; then
--      echo "These repositories are neither known nor ignored:" 1>&2
--      echo "$res" 1>&2
--      exit 1
--    fi
--  '';
--
-   # implementation of the fetching of repo information from github
-   fetchImpl = passArgs "fetchImpl-with-args" {
-       binaries = {
-@@ -411,6 +394,10 @@ let
+@@ -393,6 +393,7 @@ let
+         curl = "${curl}/bin/curl";
          nix-prefetch-git = "${nix-prefetch-git}/bin/nix-prefetch-git";
          inherit atomically-write;
++        printf = "${coreutils}/bin/printf";
        };
-+      inherit
-+        knownTreeSitterOrgGrammarRepos
-+        ignoredTreeSitterOrgRepos
-+        ;
+       inherit
+         knownTreeSitterOrgGrammarRepos
+@@ -446,16 +447,17 @@ let
+           })
+           allGrammars)
      }
-     (writers.writePython3 "fetchImpl" {
-         flakeIgnore = ["E501"];
-@@ -443,7 +430,7 @@ let
-     echo "fetching list of grammars" 1>&2
-     treeSitterRepos=$(${fetchImpl} fetch-orga-latest-repos '{"orga": "tree-sitter"}')
-     echo "checking the tree-sitter repo list against the grammars we know" 1>&2
--    printf '%s' "$treeSitterRepos" | ${checkTreeSitterRepos}
-+    printf '%s' "$treeSitterRepos" | ${fetchImpl} check-tree-sitter-repos '{}'
-     echo "writing files to ${outputDir}" 1>&2
-     mkdir -p "${outputDir}"
-     ${forEachParallel
+-    ${atomically-write} \
+-      "${outputDir}/default.nix" \
+-      ${writeShellScript "print-all-grammars" ''
+-          echo "{ lib }:"
+-          echo "{"
+-          ${foreachSh allGrammars
+-            ({name, ...}: ''
+-              printf "  %s = lib.importJSON ./%s.json;\n" "${name}" "${name}"'')}
+-          echo "}"
+-       ''}
++    ${fetchImpl} print-all-grammars-nix-file "$(< ${
++        jsonFile "all-grammars.json" {
++          allGrammars =
++            (lib.mapAttrsToList
++              (nixRepoAttrName: attrs: attrs // {
++                inherit nixRepoAttrName;
++              })
++              allGrammars);
++          inherit outputDir;
++        }
++    })"
+   '';
+ 
+   # Atomically write a file (just `>` redirection in bash
 diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
-index 1bff7aac1abf..a65b7bef664a 100644
+index a65b7bef664a..e9113c1ebd31 100644
 --- a/pkgs/development/tools/parsing/tree-sitter/update_impl.py
 +++ b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
-@@ -16,6 +16,10 @@ jsonArg: dict = json.loads(sys.argv[2])
- Args = Iterator[str]
+@@ -3,7 +3,7 @@ import json
+ import subprocess as sub
+ import os
+ import sys
+-from typing import Iterator, Any, Literal
++from typing import Iterator, Any, Literal, TypedDict
+ 
+ debug: bool = True if os.environ.get("DEBUG", False) else False
+ Bin = str
+@@ -160,6 +160,44 @@ def checkTreeSitterRepos() -> None:
+         sys.exit(f"These repositories are neither known nor ignored:\n{unknown}")
  
  
-+def log(msg: str) -> None:
-+    print(msg, file=sys.stderr)
++Grammar = TypedDict(
++    "Grammar",
++    {
++        "nixRepoAttrName": str,
++        "orga": str,
++        "repo": str
++    }
++)
 +
 +
- def curl_github_args(token: str | None, url: str) -> Args:
-     """Query the github API via curl"""
-     yield bins["curl"]
-@@ -58,7 +62,7 @@ def nix_prefetch_git_args(url: str, version_rev: str) -> Args:
- def run_cmd(args: Args) -> bytes:
-     all = list(args)
-     if debug:
--        print(all, file=sys.stderr)
-+        log(str(all))
-     return sub.check_output(all)
- 
- 
-@@ -91,14 +95,14 @@ def fetchRepo() -> None:
-             match curl_result(out):
-                 case "not found":
-                     # github sometimes returns an empty list even tough there are releases
--                    print(f"uh-oh, latest for {orga}/{repo} is not there, using HEAD", file=sys.stderr)
-+                    log(f"uh-oh, latest for {orga}/{repo} is not there, using HEAD")
-                     release = "HEAD"
-                 case {"tag_name": tag_name}:
-                     release = tag_name
-                 case _:
-                     sys.exit(f"git result for {orga}/{repo} did not have a `tag_name` field")
- 
--            print(f"Fetching latest release ({release}) of {orga}/{repo} …", file=sys.stderr)
-+            log(f"Fetching latest release ({release}) of {orga}/{repo} …")
-             res = run_cmd(
-                 atomically_write_args(
-                     os.path.join(
-@@ -144,10 +148,24 @@ def fetchOrgaLatestRepos() -> None:
-             sys.exit("input json must have `orga` key")
- 
- 
-+def checkTreeSitterRepos() -> None:
-+    """Make sure we know about all tree sitter repos on the tree sitter orga."""
-+    github_tree_sitter_repos: set[str] = set(json.load(sys.stdin))
-+    known: set[str] = set(args["knownTreeSitterOrgGrammarRepos"])
-+    ignored: set[str] = set(args["ignoredTreeSitterOrgRepos"])
++def printAllGrammarsNixFile() -> None:
++    """Print a .nix file that imports all grammars."""
++    allGrammars: list[dict[str, Grammar]] = jsonArg["allGrammars"]
++    outputDir: Dir = jsonArg["outputDir"]
 +
-+    unknown = github_tree_sitter_repos - (known | ignored)
++    def file() -> Iterator[str]:
++        yield "{ lib }:"
++        yield "{"
++        for grammar in allGrammars:
++            n = grammar["nixRepoAttrName"]
++            yield f"  {n} = lib.importJSON ./{n}.json;"
++        yield "}"
++        yield ""
 +
-+    if unknown:
-+        sys.exit(f"These repositories are neither known nor ignored:\n{unknown}")
++    out = run_cmd(
++        # TODO: implement atomic file write in python
++        atomically_write_args(
++            os.path.join(
++                outputDir,
++                "default.nix"
++            ),
++            iter([bins["printf"], "%s", "\n".join(list(file()))])
++        )
++    )
++    if out:
++        log(str(out))
 +
 +
  match mode:
      case "fetch-repo":
          fetchRepo()
-     case "fetch-orga-latest-repos":
+@@ -167,5 +205,7 @@ match mode:
          fetchOrgaLatestRepos()
-+    case "check-tree-sitter-repos":
-+        checkTreeSitterRepos()
+     case "check-tree-sitter-repos":
+         checkTreeSitterRepos()
++    case "print-all-grammars-nix-file":
++        printAllGrammarsNixFile()
      case _:
          sys.exit(f"mode {mode} unknown")
