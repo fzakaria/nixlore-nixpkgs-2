@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire-server: 1.4.0 -> 1.4.1
+Subject: [PATCH 1/1] spire-agent: 1.4.0 -> 1.4.1
 Date: Wed, 07 Sep 2022 19:52:23 +0000
-Message-ID: <190177.patch.51e4d38cf1be@nixpkgs.nixlore.dev>
-In-Reply-To: <190177@nixpkgs.nixlore.dev>
-References: <190177@nixpkgs.nixlore.dev>
+Message-ID: <190178.patch.6bc734f2f556@nixpkgs.nixlore.dev>
+In-Reply-To: <190178@nixpkgs.nixlore.dev>
+References: <190178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190177/commits/51e4d38cf1bec5192662c30cdd25fdd862c3c65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190178/commits/6bc734f2f5565c24c4e9280c10d344a6690c5c2e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
