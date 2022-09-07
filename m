@@ -1,55 +1,64 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twtxt: add patches to fix compatibility with new aiohttp and click
-Date: Wed, 07 Sep 2022 01:09:55 +0000
-Message-ID: <190080.patch.b4c582b78f63@nixpkgs.nixlore.dev>
-In-Reply-To: <190080@nixpkgs.nixlore.dev>
-References: <190080@nixpkgs.nixlore.dev>
+Subject: `aws-sdk-cpp` build failure on x86_64-linux as of `092d8e3d`
+Date: Wed, 07 Sep 2022 01:11:19 +0000
+Message-ID: <190081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190080/commits/b4c582b78f63c7a1f9d1c73e856efa32368f61a1
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190081
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/twtxt/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/twtxt/default.nix b/pkgs/applications/networking/twtxt/default.nix
-index 792c13aa23fa..7305a78cad72 100644
---- a/pkgs/applications/networking/twtxt/default.nix
-+++ b/pkgs/applications/networking/twtxt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonApplication, aiohttp, python-dateutil, humanize, click, pytestCheckHook, tox }:
-+{ lib, fetchpatch, fetchFromGitHub, buildPythonApplication, aiohttp, nest-asyncio, python-dateutil, humanize, click, pytestCheckHook, tox }:
- 
- buildPythonApplication rec {
-   pname = "twtxt";
-@@ -11,6 +11,17 @@ buildPythonApplication rec {
-     sha256 = "sha256-AdM95G2Vz3UbVPI7fs8/D78BMxscbTGrCpIyyHzSmho=";
-   };
- 
-+  patches = [
-+    (fetchpatch { # buckket/twtxt#165
-+      url = "https://github.com/buckket/twtxt/commit/9f58c95ac8bc313ff0e074cd886467ed3debfd1c.patch";
-+      sha256 = "sha256-WNU1hYBJ5oE2RL/u17Z78KA6KZkVkXC8rjc5BzRijbE=";
-+    })
-+    (fetchpatch { # buckket/twtxt#167
-+      url = "https://github.com/buckket/twtxt/commit/be1d5e906f3c788356e8e288bf66b05d2e2e2b03.patch";
-+      sha256 = "sha256-mWUHqGE97BvldY34gQWUK+GMcAEFLEqdvPEeeucqX4M=";
-+    })
-+  ];
-+
-   # Relax some dependencies
-   postPatch = ''
-     substituteInPlace setup.py \
-@@ -19,7 +30,7 @@ buildPythonApplication rec {
-       --replace 'humanize>=0.5.1,<1' 'humanize'
-   '';
- 
--  propagatedBuildInputs = [ aiohttp python-dateutil humanize click ];
-+  propagatedBuildInputs = [ aiohttp python-dateutil nest-asyncio humanize click ];
- 
-   checkInputs = [ pytestCheckHook tox ];
- 
+## Issue description
+Build of `aws-sdk-cpp` failed on x86_64-linux as of 092d8e3d4ea7ae8c710be956ef68e1f880dfacd8. This is currently breaking `python39Packages.tensorflow-datasets`.
+
+```
+error: builder for '/nix/store/8mrqqh6vlpgylkn3qk0bfd83j0agfyyg-aws-sdk-cpp-1.9.294.drv' failed with exit code 2;
+       last 10 log lines:
+       > [ 31%] Linking CXX shared library libaws-cpp-sdk-elastictranscoder.so
+       > [ 31%] Built target aws-cpp-sdk-elastictranscoder
+       > [ 31%] Building CXX object aws-cpp-sdk-email/CMakeFiles/aws-cpp-sdk-email.dir/ub_EMAIL.cpp.o
+       > [ 31%] Linking CXX shared library libaws-cpp-sdk-email.so
+       > [ 31%] Built target aws-cpp-sdk-email
+       > g++: fatal error: Killed signal terminated program cc1plus
+       > compilation terminated.
+       > make[2]: *** [aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/build.make:77: aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/ub_EC2.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:8639: aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/8mrqqh6vlpgylkn3qk0bfd83j0agfyyg-aws-sdk-cpp-1.9.294.drv'.
+error: 1 dependencies of derivation '/nix/store/k9ky7cqbzk96b1pfaagp8a09qc4h9p4j-arrow-cpp-9.0.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/s973i7370yf71rsmlzih5rag7kgz4xck-python3.9-pyarrow-9.0.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y6q7wyfwddpj4qn92bd3qck9zzdvnrkh-python3.9-apache-beam-2.40.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/54icpgk5g51rdfraz92r6igvm70wygs2-python3.9-dask-2022.7.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kbvv2d7ins2qq9s65wd96gz0cn076ibf-python3.9-tensorflow-datasets-4.6.0.drv' failed to build
+```
+
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3004197672)
+
+python39Packages.tensorflow-datasets maintainers cc: @ndl
+aws-sdk-cpp maintainers cc: @edolstra @orivej
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 092d8e3d4ea7ae8c710be956ef68e1f880dfacd8
+2. Run `nix-build -A aws-sdk-cpp`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1019-azure, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/store/ivn6xjm5pgcv5bkblwabm244y1z710ms-source`
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3004197672) that created this issue.
+- Internal tags: -6121030094259137476 -2780380753412331029
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190081
