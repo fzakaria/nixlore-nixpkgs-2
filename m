@@ -1,15 +1,17 @@
-From: "DrPyser" <DrPyser@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build Jekyll site due to Nokogiri failures
-Date: Wed, 07 Sep 2022 01:05:52 +0000
-Message-ID: <185841.c1238795525@nixpkgs.nixlore.dev>
-In-Reply-To: <185841@nixpkgs.nixlore.dev>
-References: <185841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Wed, 07 Sep 2022 04:13:45 +0000
+Message-ID: <185719.c1238887013@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185841#issuecomment-1238795525
-X-GitHub-Login: DrPyser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1238887013
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also getting build failures on nokogiri(`ruby3.1.2-nokogiri-1.13.8`) when trying to create a simple rails development environment. It does not seem to be the same failure though, so I'll create a separate issue.
+@teto Doesn't seem to be working, the zip URL from sqlite.org is detected as a git URL and the fetching fails
+
+Responsible code path: https://github.com/nix-community/luarocks-nix/blob/bf320edf3ff71492bdb6b1fbe6794a557c1f33cb/src/luarocks/cmd/nix.lua#L454-L459
