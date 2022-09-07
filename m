@@ -1,33 +1,56 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] wrapper-common: readArrayString: init
-Date: Wed, 07 Sep 2022 13:00:40 +0000
-Message-ID: <190126.patch.8615fe1855d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] wrapper-common: filterRpathFlagsArray: init
+Date: Wed, 07 Sep 2022 13:00:41 +0000
+Message-ID: <190126.patch.1a86bbc988c3@nixpkgs.nixlore.dev>
 In-Reply-To: <190126@nixpkgs.nixlore.dev>
 References: <190126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190126/commits/8615fe1855d9aeab8ebbec6c811a44fc5b6c5953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190126/commits/1a86bbc988c3979094f887f164baf85de29f4fea
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/wrapper-common/utils.bash | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/build-support/wrapper-common/utils.bash | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index dc7140a04d0f..f92755382163 100644
+index f92755382163..b328ec79451e 100644
 --- a/pkgs/build-support/wrapper-common/utils.bash
 +++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -175,3 +175,10 @@ escapeString() {
- quoteString() {
-     echo "${1@Q}"
+@@ -144,7 +144,8 @@ checkLinkType() {
  }
-+
-+# read array of strings from a string.
-+# decode escapes and quotes, preserve whitespace in strings.
-+# compatible with escapeString and quoteString.
-+readArrayString() {
-+    readarray -d '' "$1" < <(<<<"$2" xargs -r printf '%s\0')
+ 
+ # When building static-pie executables we cannot have rpath
+-# set. At least glibc requires rpath to be empty
++# set. At least glibc requires rpath to be empty.
++# Deprecated in favor of filterRpathFlagsArray.
+ filterRpathFlags() {
+     local linkType=$1 ret i
+     shift
+@@ -165,6 +166,23 @@ filterRpathFlags() {
+     echo "${ret[@]}"
+ }
+ 
++# Array version of filterRpathFlags.
++# Preserve whitespace in strings.
++filterRpathFlagsArray() {
++    local linkType="$2"
++    [[ "$linkType" != "static-pie" ]] && return
++    local arrayName="$1" array i
++    typeset -n array=$arrayName
++    local L=${#array[@]}
++    for (( i=0; i<L; i++ )); do
++        [ "${array[$i]}" != '-rpath' ] && continue
++        unset -v 'array[$i]'
++        : $((i++))
++        unset -v 'array[$i]'
++    done
++    array=("${array[@]}") # fix indices in numeric array
 +}
++
+ # backslash-escape a string.
+ escapeString() {
+     printf '%q' "$1"
