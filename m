@@ -1,28 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add lua plugins
-Date: Wed, 07 Sep 2022 22:27:54 +0000
-Message-ID: <190067.c1239971241@nixpkgs.nixlore.dev>
-In-Reply-To: <190067@nixpkgs.nixlore.dev>
-References: <190067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libftdi: fix cross compilation
+Date: Wed, 07 Sep 2022 22:31:36 +0000
+Message-ID: <190200.rc965351907@nixpkgs.nixlore.dev>
+In-Reply-To: <190200.patch.bc64b4d7889e@nixpkgs.nixlore.dev>
+References: <190200@nixpkgs.nixlore.dev> <190200.patch.bc64b4d7889e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190067#issuecomment-1239971241
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190200#discussion_r965351907
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like I need to fix rest.nvim's rockspec :'(
-```
-luarocks install rest.nvim --tree /tmp
-Warning: Lua 5.1 interpreter not found at lua
+> diff --git a/pkgs/development/libraries/libftdi/1.x.nix b/pkgs/development/libraries/libftdi/1.x.nix
+> @@ -29,20 +30,23 @@ stdenv.mkDerivation rec {
+>      sha256 = "0vipg3y0kbbzjhxky6hfyxy42mpqhvwn1r010zr5givcfp8ghq26";
+>    };
+>  
+> +  strictDepts = true;
 
-Modules may not install with the correct configurations. You may want to configure the path prefix to your build of Lua 5.1 using
-
-   luarocks config --local lua_dir <your-lua-prefix>
-
-sh: line 1: lua/lua: No such file or directory
-Installing https://luarocks.org/rest.nvim-0.1-1.rockspec
-
-Error: Error fetching file: Failed downloading http://github.com/rest-nvim/rest.nvim/archive/v0.1.zip - failed downloading http://github.com/rest-nvim/rest.nvim/archive/v0.1.zip
+Typo.
+```suggestion
+  strictDeps = true;
 ```
