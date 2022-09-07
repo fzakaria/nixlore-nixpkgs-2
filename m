@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: patch nvcodec to check opengl path
-Date: Wed, 07 Sep 2022 15:50:55 +0000
-Message-ID: <190023.c1239576462@nixpkgs.nixlore.dev>
-In-Reply-To: <190023@nixpkgs.nixlore.dev>
-References: <190023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: stdenv.mkDerivation: topologically sorted phases
+Date: Wed, 07 Sep 2022 15:51:56 +0000
+Message-ID: <189714.c1239577456@nixpkgs.nixlore.dev>
+In-Reply-To: <189714@nixpkgs.nixlore.dev>
+References: <189714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190023#issuecomment-1239576462
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1239577456
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, is there a way to download ofborg's build log?
-
-If you scroll up on the log page, there is a link to the full log: https://logs.nix.ci/logfile/nixos/nixpkgs.190023/b7db2e2c-266d-4d9b-9831-9cd6b91cdd43
+We could see a hook as a one-off phase with a _before_ and _after_ to put it in the correct place. We might even treat the existing hooks that way with some adapter code. You can then order hooks with the same functions that order phases.
