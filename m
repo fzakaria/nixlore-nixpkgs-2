@@ -1,44 +1,80 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] juicefs: init at 1.0.0
-Date: Wed, 07 Sep 2022 11:33:21 +0000
-Message-ID: <190118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] juicefs: init at 1.0.0
+Date: Wed, 07 Sep 2022 11:33:22 +0000
+Message-ID: <190118.patch.04eb0eba96af@nixpkgs.nixlore.dev>
+In-Reply-To: <190118@nixpkgs.nixlore.dev>
+References: <190118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190118/commits/04eb0eba96af2383a5eced4ca03cead88e82e0b4
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+remove installShellCompletion
 
-Cloud file system for Developers
-A POSIX, HDFS and S3 compatible distributed file system for cloud.
+try fixing build on Darwin
 
-https://www.juicefs.com/en/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mark broken on Darwin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190118
-base-commit: 88199c6df95b3f7a8b8bbcaf4dd8977612f219c0
+ pkgs/tools/filesystems/juicefs/default.nix | 36 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/juicefs/default.nix
+
+diff --git a/pkgs/tools/filesystems/juicefs/default.nix b/pkgs/tools/filesystems/juicefs/default.nix
+new file mode 100644
+index 000000000000..39268c3ed98e
+--- /dev/null
++++ b/pkgs/tools/filesystems/juicefs/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, stdenv
++}:
++
++buildGoModule rec {
++  pname = "juicefs";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "juicedata";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-urhm2dnWIbzt1mSFDsmqJe61E6D6FWRUG6CJPy/ExOI=";
++  };
++
++  vendorSha256 = "sha256-LvF/6YA/OVO2cyBM1c3YYhEjT26SVXcsepn+vglRKmE=";
++
++  ldflags = [ "-s" "-w" ];
++
++  doCheck = false; # requires network access
++
++  # we dont need the libjfs binary
++  postFixup = ''
++    rm $out/bin/libjfs
++  '';
++
++  meta = with lib; {
++    description = "A distributed POSIX file system built on top of Redis and S3";
++    homepage = "https://www.juicefs.com/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dit7ya ];
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 915e23056427..60443ebc766c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7811,6 +7811,8 @@ with pkgs;
+ 
+   jmespath = callPackage ../development/tools/jmespath { };
+ 
++  juicefs = callPackage ../tools/filesystems/juicefs { };
++
+   jmtpfs = callPackage ../tools/filesystems/jmtpfs { };
+ 
+   jnettop = callPackage ../tools/networking/jnettop { };
