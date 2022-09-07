@@ -1,37 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_18: 1.18.5 -> 1.18.6
-Date: Wed, 07 Sep 2022 07:44:18 +0000
-Message-ID: <190102.patch.2aec372cdcd4@nixpkgs.nixlore.dev>
-In-Reply-To: <190102@nixpkgs.nixlore.dev>
-References: <190102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: fix whitespace
+Date: Wed, 07 Sep 2022 07:45:19 +0000
+Message-ID: <190070.merged.1662536719@nixpkgs.nixlore.dev>
+In-Reply-To: <190070@nixpkgs.nixlore.dev>
+References: <190070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190102/commits/2aec372cdcd4d73b94863611fea70e0884270fdc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190070
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08837acea8e5d655b5720d7c882d9172b2b28f14)
----
- pkgs/development/compilers/go/1.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index d36cbc5e3c29..36b7791a2bc9 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -60,11 +60,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.18.5";
-+  version = "1.18.6";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    sha256 = "sha256-mSDTMGoaxTbN0seW1ss8VLxVnCJvw8w5wy8eC9f1DSo=";
-+    sha256 = "sha256-p/HVBCQ1XavOZtERKxyuQ5tu5eTxXtum8QTApLFz6JU=";
-   };
- 
-   strictDeps = true;
+Merged into master as 028352f8d8aa73a7bc62fdc88172dafa4eedc806.
