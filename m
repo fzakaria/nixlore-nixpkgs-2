@@ -1,46 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-signal: `--prefix` instead of `--set` PATH
-Date: Wed, 07 Sep 2022 12:06:47 +0000
-Message-ID: <190121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-signal: Use `--prefix` instead of `--set` in wrapper.
+Date: Wed, 07 Sep 2022 12:06:48 +0000
+Message-ID: <190121.patch.162d4bf69f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <190121@nixpkgs.nixlore.dev>
+References: <190121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190121/commits/162d4bf69f2a75369e32d73ce6e0d2d2e9d6b7f5
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Otherwise, options like `systemd.services.<name>.path` have no effect.
 
-Fixes adding `ffmpeg` to `PATH` not working as done in e.g. https://gitlab.com/coffeetables/nix-matrix-appservices/-/merge_requests/11/diffs?commit_id=3bc5c2e64eff2cbc67ec94a938616d549c42ce52
+An example for this being necessary is to add `ffmpeg` to the path of
+a service running `mautrix-signal` in order to decode audio messages.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - @nh2 tested this on top of NixOS 22.05
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In general, package wrappers should not make environment variables like
+PATH or PYTHONPATH non-overridable.
 ---
+ pkgs/servers/mautrix-signal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-CC from recent changes: @NickCao @pimeys @Ma27 @fabaff @expipiplus1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/190121
-base-commit: e696cfa9eae0d973126399f90d2e1fd87b980ced
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index 4879e6899517..056d2047f2d6 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -47,8 +47,8 @@ python3.pkgs.buildPythonPackage rec {
+     " > $out/bin/mautrix-signal
+     chmod +x $out/bin/mautrix-signal
+     wrapProgram $out/bin/mautrix-signal \
+-      --set PATH ${python3}/bin \
+-      --set PYTHONPATH "$PYTHONPATH"
++      --prefix PATH : "${python3}/bin" \
++      --prefix PYTHONPATH : "$PYTHONPATH"
+   '';
+ 
+   meta = with lib; {
