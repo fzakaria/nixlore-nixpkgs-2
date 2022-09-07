@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] klibc: fix KLIBCARCH=riscv64
-Date: Wed, 07 Sep 2022 10:56:50 +0000
-Message-ID: <190115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klibc: fix KLIBCARCH=riscv64
+Date: Wed, 07 Sep 2022 10:56:51 +0000
+Message-ID: <190115.patch.b35dbc389a11@nixpkgs.nixlore.dev>
+In-Reply-To: <190115@nixpkgs.nixlore.dev>
+References: <190115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190115/commits/b35dbc389a11ff9a55317e73c684de2df7775c39
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #189932.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 694fc2fffee8a96b473c530d76e06369d6dded1e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190115
-base-commit: 5aeb3fb419b07a4ed5a55e4a500b8a0bb6d12c75
+ pkgs/os-specific/linux/klibc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/klibc/default.nix b/pkgs/os-specific/linux/klibc/default.nix
+index 6efcb01cc531..47cf03a3a87f 100644
+--- a/pkgs/os-specific/linux/klibc/default.nix
++++ b/pkgs/os-specific/linux/klibc/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "format" "stackprotector" ];
+ 
+   makeFlags = commonMakeFlags ++ [
+-    "KLIBCARCH=${stdenv.hostPlatform.linuxArch}"
++    "KLIBCARCH=${if stdenv.hostPlatform.isRiscV64 then "riscv64" else stdenv.hostPlatform.linuxArch}"
+     "KLIBCKERNELSRC=${linuxHeaders}"
+   ] # TODO(@Ericson2314): We now can get the ABI from
+     # `stdenv.hostPlatform.parsed.abi`, is this still a good idea?
