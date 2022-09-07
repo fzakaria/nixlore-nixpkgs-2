@@ -1,19 +1,20 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 4.2.0 -> 4.2.1
-Date: Wed, 07 Sep 2022 13:35:07 +0000
-Message-ID: <190133.r1099190462@nixpkgs.nixlore.dev>
-In-Reply-To: <190133@nixpkgs.nixlore.dev>
-References: <190133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sqlmap: 1.6.8 -> 1.6.9
+Date: Wed, 07 Sep 2022 13:36:30 +0000
+Message-ID: <190099.c1239401127@nixpkgs.nixlore.dev>
+In-Reply-To: <190099@nixpkgs.nixlore.dev>
+References: <190099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190133#pullrequestreview-1099190462
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190099#issuecomment-1239401127
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 190099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built:
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+- sqlmap (python310Packages.sqlmap)
+- python39Packages.sqlmap
