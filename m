@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/74] Fix broken CMake-generated pkg-config files
-Date: Wed, 07 Sep 2022 23:50:37 +0000
-Message-ID: <181875.rc965387871@nixpkgs.nixlore.dev>
-In-Reply-To: <181875.patch.02f6b12ab182@nixpkgs.nixlore.dev>
-References: <181875@nixpkgs.nixlore.dev> <181875.patch.02f6b12ab182@nixpkgs.nixlore.dev>
+Date: Wed, 07 Sep 2022 23:55:51 +0000
+Message-ID: <181875.rc965389843@nixpkgs.nixlore.dev>
+In-Reply-To: <181875.rc965387871@nixpkgs.nixlore.dev>
+References: <181875@nixpkgs.nixlore.dev> <181875.rc965387871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875#discussion_r965387871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875#discussion_r965389843
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/dcreager/libcork/issues/173 but needs a different patch (yay vendoring)
 > +    substituteInPlace libcork/src/libcork.pc.in \
 
-Why would pc file of a vendored library be relevant?
+idk @alexshpilkin
