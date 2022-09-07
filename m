@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `aws-sdk-cpp` build failure on x86_64-linux as of `092d8e3d`
-Date: Wed, 07 Sep 2022 19:39:15 +0000
-Message-ID: <190081.c1239797514@nixpkgs.nixlore.dev>
-In-Reply-To: <190081@nixpkgs.nixlore.dev>
-References: <190081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terranix: 2.5.4 -> 2.5.5
+Date: Wed, 07 Sep 2022 19:39:16 +0000
+Message-ID: <190078.merged.1662579556@nixpkgs.nixlore.dev>
+In-Reply-To: <190078@nixpkgs.nixlore.dev>
+References: <190078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190081#issuecomment-1239797514
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190078
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Here's the build on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/aws-sdk-cpp.x86_64-linux. Looks like we're still waiting on builds from the last few days to finish.)
+Merged into master as c82de341a982062be18cafa59a4b341251fdbd27.
