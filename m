@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] civo: 1.0.32 -> 1.0.40
-Date: Wed, 07 Sep 2022 11:46:43 +0000
-Message-ID: <190120.patch.69d3bc4b6861@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] civo: update ldflags
+Date: Wed, 07 Sep 2022 11:46:44 +0000
+Message-ID: <190120.patch.7d6fc5155079@nixpkgs.nixlore.dev>
 In-Reply-To: <190120@nixpkgs.nixlore.dev>
 References: <190120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190120/commits/69d3bc4b6861cd716426fb1c7f8baa238343a155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190120/commits/7d6fc515507987e90c01df3484dee23f360ca39d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/civo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/civo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/civo/default.nix b/pkgs/applications/networking/cluster/civo/default.nix
-index 2018b94d4bb1..9f2eba1a41ac 100644
+index 9f2eba1a41ac..3fe8c02c8923 100644
 --- a/pkgs/applications/networking/cluster/civo/default.nix
 +++ b/pkgs/applications/networking/cluster/civo/default.nix
-@@ -2,16 +2,16 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
  
  buildGoModule rec {
    pname = "civo";
--  version = "1.0.32";
-+  version = "1.0.40";
+@@ -20,9 +20,9 @@ buildGoModule rec {
  
-   src = fetchFromGitHub {
-     owner  = "civo";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-Q/eSYm+SupHdRf7O7dU+UU+1GOwtjcsT0iFxWiKAEuw=";
-+    sha256 = "sha256-rsO7vGPr80/ChoNtRGuJDnVDzxwBgLD//iMZEfvxvHc=";
-   };
+   ldflags = [
+     "-s"
+-    "-X github.com/civo/cli/cmd.VersionCli=${version}"
+-    "-X github.com/civo/cli/cmd.CommitCli=${src.rev}"
+-    "-X github.com/civo/cli/cmd.DateCli=unknown"
++    "-X github.com/civo/cli/common.VersionCli=${version}"
++    "-X github.com/civo/cli/common.CommitCli=${src.rev}"
++    "-X github.com/civo/cli/common.DateCli=unknown"
+   ];
  
--  vendorSha256 = "sha256-ZZwecjcJqKOj2ywy4el1SVMs+0a/F6tFP37MYDC6tyg=";
-+  vendorSha256 = "sha256-gBVSpjoAfbxlJnlrFrsBupJgVQ59sh1ipOry0Mgppig=";
- 
-   CGO_ENABLED = 0;
- 
+   doInstallCheck = false;
