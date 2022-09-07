@@ -1,41 +1,62 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-stubs: init at 1.12.0
-Date: Wed, 07 Sep 2022 10:05:25 +0000
-Message-ID: <190113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-stubs-ext: init at 0.5.0
+Date: Wed, 07 Sep 2022 10:05:26 +0000
+Message-ID: <190113.patch.26a727ef4441@nixpkgs.nixlore.dev>
+In-Reply-To: <190113@nixpkgs.nixlore.dev>
+References: <190113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190113/commits/26a727ef4441d4bdbaa5d9bc4ebdaec19797df66
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package provides typing hints for the Python Django web framework. They are useful for static analysis tools & code editor LSP integrations.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190113
-base-commit: 4c8a3de137f9e1aa65fd7dba3778cd16003d75f2
+ .../django-stubs-ext/default.nix              | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-stubs-ext/default.nix
+
+diff --git a/pkgs/development/python-modules/django-stubs-ext/default.nix b/pkgs/development/python-modules/django-stubs-ext/default.nix
+new file mode 100644
+index 000000000000..883e979b1d37
+--- /dev/null
++++ b/pkgs/development/python-modules/django-stubs-ext/default.nix
+@@ -0,0 +1,23 @@
++{ buildPythonPackage, django, fetchPypi, lib, typing-extensions }:
++
++buildPythonPackage rec {
++  pname = "django-stubs-ext";
++  version = "0.5.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-m9dBg3arALf4jW1Wvp/s6Fv6DHw0isYhFV+k16kRRvI=";
++  };
++
++  # setup.cfg tries to pull in nonexistent LICENSE.txt file
++  postPatch = "rm setup.cfg";
++
++  propagatedBuildInputs = [ django typing-extensions ];
++
++  meta = with lib; {
++    description = "Extensions and monkey-patching for django-stubs";
++    homepage = "https://github.com/typeddjango/django-stubs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ elohmeier ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03eb188e0730..10326bad6ae7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2616,6 +2616,8 @@ in {
+ 
+   django-storages = callPackage ../development/python-modules/django-storages { };
+ 
++  django-stubs-ext = callPackage ../development/python-modules/django-stubs-ext { };
++
+   django-tables2 = callPackage ../development/python-modules/django-tables2 { };
+ 
+   django_tagging = callPackage ../development/python-modules/django_tagging { };
