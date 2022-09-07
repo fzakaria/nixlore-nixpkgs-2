@@ -1,44 +1,65 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Mieszczak?= <michal@mieszczak.com.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmk: 1.1.0 -> 1.1.1
-Date: Wed, 07 Sep 2022 16:12:39 +0000
-Message-ID: <190147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmk: 1.1.0 -> 1.1.1
+Date: Wed, 07 Sep 2022 16:12:40 +0000
+Message-ID: <190147.patch.eb990ed56d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <190147@nixpkgs.nixlore.dev>
+References: <190147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190147/commits/eb990ed56d7b9803737afba49ed310c79ebf4f25
 X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-While flashing my Corne keyboard QMK prompted me to install `pyserial`
-and `make` packages. I have added them to propagatedBuildInputs.
-
-Edit: Updated version to 1.1.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190147
-base-commit: f71081ca56832467f5b40c682c451867f932b15c
+ pkgs/tools/misc/qmk/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
+index e7c02c6942d0..144038f60f41 100644
+--- a/pkgs/tools/misc/qmk/default.nix
++++ b/pkgs/tools/misc/qmk/default.nix
+@@ -5,16 +5,17 @@
+ , dfu-programmer
+ , dfu-util
+ , gcc-arm-embedded
++, gnumake
+ , teensy-loader-cli
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "qmk";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-dxV3yeaOt/4IlpurNq60IHE6UlBi3OUqBu2kDajNpeE=";
++    sha256 = "sha256-3QKOCevNYfi9+MuCkp36/A4AfZelo4A7RYGbRkF3Mmk=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -27,12 +28,13 @@ python3.pkgs.buildPythonApplication rec {
+     appdirs
+     argcomplete
+     colorama
+-    qmk-dotty-dict
++    dotty-dict
+     hid
+     hjson
+     jsonschema
+     milc
+     pygments
++    pyserial
+     pyusb
+     pillow
+   ] ++ [ # Binaries need to be in the path so this is in propagatedBuildInputs
+@@ -41,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
+     dfu-util
+     teensy-loader-cli
+     gcc-arm-embedded
++    gnumake
+     pkgsCross.avr.buildPackages.binutils
+     pkgsCross.avr.buildPackages.binutils.bintools
+     pkgsCross.avr.buildPackages.gcc8
