@@ -1,43 +1,34 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datalad: unbreak
-Date: Wed, 07 Sep 2022 15:50:31 +0000
-Message-ID: <190146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datalad: python3 -> python39 (unbreaks due to `boto` dep)
+Date: Wed, 07 Sep 2022 15:50:32 +0000
+Message-ID: <190146.patch.1faa05a789bc@nixpkgs.nixlore.dev>
+In-Reply-To: <190146@nixpkgs.nixlore.dev>
+References: <190146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190146/commits/1faa05a789bc42b492f0ba745c0420a6c421b84e
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #189914.
-
-###### Description of changes
-
-Downgrade python3 -> python39 as dependency `boto` is `broken` with 3.10.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [NA] (Package updates) Added a release notes entry if the change is major or breaking
-  - [NA] (Module updates) Added a release notes entry if the change is significant
-  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [NA] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190146
-base-commit: 37102db7a3a1cea307b1e576c26e86819f639f8a
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e50949aef8b8..732baf569dfc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -424,7 +424,9 @@ with pkgs;
+ 
+   cryptowatch-desktop = callPackage ../applications/finance/cryptowatch { };
+ 
+-  datalad = callPackage ../applications/version-management/datalad { };
++  datalad = callPackage ../applications/version-management/datalad {
++    python3 = python39;  # `boto` currently broken with Python3.10
++  };
+ 
+   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
+ 
