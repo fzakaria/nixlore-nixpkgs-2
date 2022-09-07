@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rscw: init at 0.1e
-Date: Mon, 05 Sep 2022 05:50:56 +0000
-Message-ID: <173883.c1236564420@nixpkgs.nixlore.dev>
-In-Reply-To: <173883@nixpkgs.nixlore.dev>
-References: <173883@nixpkgs.nixlore.dev>
+Subject: Re: zoneminder # .nix-profile/share/applications/zoneminder.desktop" has Type= "Link" instead of "Application" or "Service"
+Date: Wed, 07 Sep 2022 18:36:06 +0000
+Message-ID: <173882.c1239739988@nixpkgs.nixlore.dev>
+In-Reply-To: <173882@nixpkgs.nixlore.dev>
+References: <173882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173883#issuecomment-1236564420
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173882#issuecomment-1239739988
+X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+It's a link. That's why there's a URL.
