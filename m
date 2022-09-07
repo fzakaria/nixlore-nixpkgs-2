@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpaw: init at 22.8.0
-Date: Wed, 07 Sep 2022 15:13:08 +0000
-Message-ID: <188948.merged.1662563588@nixpkgs.nixlore.dev>
-In-Reply-To: <188948@nixpkgs.nixlore.dev>
-References: <188948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libatomic_ops: 7.6.12 -> 7.6.14
+Date: Wed, 07 Sep 2022 18:18:26 +0000
+Message-ID: <188696.merged.1662574706@nixpkgs.nixlore.dev>
+In-Reply-To: <188696@nixpkgs.nixlore.dev>
+References: <188696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188948
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188696
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dc934c3fd83e5af306d20c7e2cf5005a009263a.
+Merged into master as 1b201fafa11c470f12e40112886420586e509588.
