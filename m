@@ -1,26 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nitrocode" <nitrocode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Wed, 07 Sep 2022 01:57:54 +0000
-Message-ID: <189539.rc964312284@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc963092224@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc963092224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
+Date: Wed, 07 Sep 2022 02:26:54 +0000
+Message-ID: <189186.c1238836260@nixpkgs.nixlore.dev>
+In-Reply-To: <189186@nixpkgs.nixlore.dev>
+References: <189186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r964312284
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#issuecomment-1238836260
+X-GitHub-Login: nitrocode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenv, rustPlatform, Security }:
-> +
-> +rec {
-> +  fetch-npm-deps = rustPlatform.buildRustPackage {
-> +    pname = "fetch-npm-deps";
-> +    version = (lib.importTOML ./Cargo.toml).package.version;
-> +
-> +    src = ./.;
-
-I went with a slightly different, more specific filter. I may just tack on `lib.cleanSource` since they can be composed just fine, but not sure.
+@onny (cc: @azahi @06kellyjac) may I set `doCheck` back to `false` ? I'm seeing `Unexpected errors` in the output and I'm unsure on how to troubleshoot.
