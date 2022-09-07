@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37: 3.7.13 -> 3.7.14
-Date: Wed, 07 Sep 2022 22:49:03 +0000
-Message-ID: <190205.patch.0f91504e4787@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python38: 3.8.13 -> 3.8.14
+Date: Wed, 07 Sep 2022 22:49:04 +0000
+Message-ID: <190205.patch.d1633b506b53@nixpkgs.nixlore.dev>
 In-Reply-To: <190205@nixpkgs.nixlore.dev>
 References: <190205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190205/commits/0f91504e4787a10428e17a22bdc2f6ef8a60d26f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190205/commits/d1633b506b536cc298f04cb1a2e5fbdfc49442d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,19 +20,19 @@ Fixes: CVE-2020-10735
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index f0a07a855f8a..7ad68280c3c2 100644
+index 7ad68280c3c2..bb999fd5b548 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -167,10 +167,10 @@ in {
+@@ -180,10 +180,10 @@ in {
      sourceVersion = {
        major = "3";
-       minor = "7";
+       minor = "8";
 -      patch = "13";
 +      patch = "14";
        suffix = "";
      };
--    sha256 = "sha256-mfEGJ134iZw+jLnXwBzmhsIC7ydZUzAUJxlGk95b74Q=";
-+    sha256 = "sha256-QVeuMeuBrxnoHDaIJhBJGw+49Q4A+ooXsJXIiQi5xFw=";
+-    sha256 = "sha256-bzCQdwEgQKo5/o8MYduMD6HEUTZ2MpnTdcnldW8Jz1c=";
++    sha256 = "sha256-XXfieCcbqAPpkJpBpPO6ygBhgck62mgqXl/o3EokxfM=";
      inherit (darwin) configd;
      inherit passthruFun;
    };
