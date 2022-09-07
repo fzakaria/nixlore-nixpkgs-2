@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] firefox-esr{,-unwrapped,-wayland}: 91 -> 102
-Date: Wed, 07 Sep 2022 12:43:09 +0000
-Message-ID: <189625.merged.1662554589@nixpkgs.nixlore.dev>
-In-Reply-To: <189625@nixpkgs.nixlore.dev>
-References: <189625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add attributes for metacoq subpackages
+Date: Wed, 07 Sep 2022 12:43:59 +0000
+Message-ID: <190017.r1099108059@nixpkgs.nixlore.dev>
+In-Reply-To: <190017@nixpkgs.nixlore.dev>
+References: <190017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189625
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190017#pullrequestreview-1099108059
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 8d5f0960e77a0293513e18fea766a9e0febecb3c.
+Approved.
+
+This follows the same pattern as for the mathcomp multi-package monorepo derivation.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
