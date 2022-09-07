@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] heroic: 2.2.6 -> 2.4.0
-Date: Wed, 07 Sep 2022 03:13:37 +0000
-Message-ID: <179608.closed.1662520417@nixpkgs.nixlore.dev>
+Date: Wed, 07 Sep 2022 11:58:45 +0000
+Message-ID: <179608.c1239294862@nixpkgs.nixlore.dev>
 In-Reply-To: <179608@nixpkgs.nixlore.dev>
 References: <179608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1239294862
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@WolfangAukang Thank you for your work!
