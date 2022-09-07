@@ -1,10 +1,12 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmind: 8-update8 -> 8-update9
-Date: Wed, 07 Sep 2022 13:54:24 +0000
-Message-ID: <190136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmind: 8-update8 -> 8-update9
+Date: Wed, 07 Sep 2022 13:54:25 +0000
+Message-ID: <190136.patch.51f9cbc44ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <190136@nixpkgs.nixlore.dev>
+References: <190136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190136/commits/51f9cbc44ee42b10cd918148d325a37cedccd684
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +16,52 @@ Previous URL was no longer available.
 GTK and JRE dependencies required fixing.
 
 Closes #122916
-Closes #179193
-Closes #187312
-
-Closes https://github.com/NixOS/nixpkgs/pull/179224
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190136
-base-commit: 32685cdb24d280bbc0850f81aff61d7afe3a1660
+ pkgs/applications/misc/xmind/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmind/default.nix b/pkgs/applications/misc/xmind/default.nix
+index 17134dcd3892..ff0236af5668 100644
+--- a/pkgs/applications/misc/xmind/default.nix
++++ b/pkgs/applications/misc/xmind/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, lib, fetchzip, fetchurl, gtk2, jre, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
++{ stdenv, lib, fetchzip, fetchurl, gtk3, jre8, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmind";
+-  version = "8-update8";
++  version = "8-update9";
+ 
+   src = fetchzip {
+-    url = "https://xmind.net/xmind/downloads/${pname}-${version}-linux.zip";
++    url = "https://www.xmind.app/xmind/downloads/${pname}-${version}-linux.zip";
+     stripRoot = false;
+-    sha256 = "1p68z0b4brgiyybz190alqv716ncql49vsksm41y90mcjd8s4jhn";
++    sha256 = "9769c4a9d42d3370ed2c2d1bed5a5d78f1fc3dc5bd604b064b56101fc7f90bb4";
+   };
+ 
+   srcIcon = fetchurl {
+-    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind";
++    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind&id=41936c866b244b34d7dfbee373cbb835eed7860b";
+     sha256 = "0jxq2fiq69q9ly0m6hx2qfybqad22sl42ciw636071khpqgc885f";
+   };
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   dontPatchELF = true;
+   dontStrip = true;
+ 
+-  libPath = lib.makeLibraryPath [ gtk2 libXtst ];
++  libPath = lib.makeLibraryPath [ gtk3 libXtst ];
+ 
+   desktopItem = makeDesktopItem {
+     name = "XMind";
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+     EOF
+     chmod +x $out/bin/XMind
+ 
+-    ln -s ${jre} $out/libexec/jre
++    ln -s ${jre8} $out/libexec/jre
+   '';
+ 
+   meta = with lib; {
