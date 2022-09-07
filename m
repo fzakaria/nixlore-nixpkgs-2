@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.10.2 -> 2.10.4
-Date: Tue, 06 Sep 2022 06:48:38 +0000
-Message-ID: <186139.c1237727520@nixpkgs.nixlore.dev>
-In-Reply-To: <186139@nixpkgs.nixlore.dev>
-References: <186139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.nettigo-air-monitor: 1.3.0 -> 1.4.2
+Date: Wed, 07 Sep 2022 23:25:26 +0000
+Message-ID: <186313.merged.1662593126@nixpkgs.nixlore.dev>
+In-Reply-To: <186313@nixpkgs.nixlore.dev>
+References: <186313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186139#issuecomment-1237727520
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186313
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into home-assistant as .
