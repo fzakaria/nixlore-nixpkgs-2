@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exportarr: init at 1.1.0
-Date: Mon, 05 Sep 2022 13:55:48 +0000
-Message-ID: <183772.c1237074736@nixpkgs.nixlore.dev>
-In-Reply-To: <183772@nixpkgs.nixlore.dev>
-References: <183772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell: 0.65.0 -> 0.67.0
+Date: Thu, 08 Sep 2022 10:36:47 +0000
+Message-ID: <183712.merged.1662633407@nixpkgs.nixlore.dev>
+In-Reply-To: <183712@nixpkgs.nixlore.dev>
+References: <183712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183772#issuecomment-1237074736
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183712
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * This should be moved into `pkgs/servers/monitoring/prometheus`.
-
-Agreed.
-
-> * What's up with all the short opts in ldFlags, isn't there something more readable?
-
-`-s` and `-w` are [linker](https://pkg.go.dev/cmd/link) flags, there are no verbose counterparts to them.
-
-> * Why force a static build for Linux systems?
-
-I used [this](https://github.com/onedr0p/exportarr/blob/v1.1.0/Dockerfile#L14) as a reference. But looking at it now, it would be preferable to use dynamic linking because Nix handles it very well.
-
-I'll make a follow up PR later.
+Merged into master as 4b9e3d1276e863f38557cc4551d9a2fe274afca3.
