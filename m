@@ -1,86 +1,57 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.networkmanager-openvpn: 1.8.18 -> 1.10.0
-Date: Thu, 08 Sep 2022 08:52:06 +0000
-Message-ID: <190286@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gnome.networkmanager-openvpn:_1.8.18_=E2=86=92_1.10?= =?utf-8?q?.0?=
+Date: Thu, 08 Sep 2022 08:52:07 +0000
+Message-ID: <190286.patch.f0767b2b4e73@nixpkgs.nixlore.dev>
+In-Reply-To: <190286@nixpkgs.nixlore.dev>
+References: <190286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190286/commits/f0767b2b4e73223ad5e923186a7e78f73da3fe90
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked from #182618
+https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/-/compare/1.8.18...1.10.0
 
-###### Impact
-
-**Checks done** (click to expand)
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
+ pkgs/tools/networking/networkmanager/openvpn/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-- built on NixOS
-- The tests defined in `passthru.tests`, if any, passed
-- found 1.10.0 with grep in /nix/store/g3dx9b6xp9ry9mhln0iyia0byljarnn2-NetworkManager-openvpn-1.10.0
-- found 1.10.0 in filename of file in /nix/store/g3dx9b6xp9ry9mhln0iyia0byljarnn2-NetworkManager-openvpn-1.10.0
-
----
-
-**Rebuild report** (if merged into master) (click to expand)
-```
-2 total rebuild path(s)
-
-2 package rebuild(s)
-
-First fifty rebuilds by attrpath
-gnome.networkmanager-openvpn
-networkmanager-openvpn
-```
-**Instructions to test this update** (click to expand)
----
-
-Either **download from Cachix**:
-```
-nix-store -r /nix/store/g3dx9b6xp9ry9mhln0iyia0byljarnn2-NetworkManager-openvpn-1.10.0 \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
-  --option trusted-public-keys '
-  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  '
-```
-(The Cachix cache is only trusted for this store-path realization.)
-For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
-
-Or, **build yourself**:
-```
-nix-build -A gnome.networkmanager-openvpn https://github.com/r-ryantm/nixpkgs/archive/bfab092e4f71867459e0573e0c8c05b345f67e8b.tar.gz
-```
-After you've downloaded or built it, look at the files and if there are any, run the binaries:
-```
-ls -la /nix/store/g3dx9b6xp9ry9mhln0iyia0byljarnn2-NetworkManager-openvpn-1.10.0
-ls -la /nix/store/g3dx9b6xp9ry9mhln0iyia0byljarnn2-NetworkManager-openvpn-1.10.0/bin
-```
----
-
-### Pre-merge build results
-
-We have automatically built all packages that will get rebuilt due to
-this change.
-
-This gives evidence on whether the upgrade will break dependent packages.
-Note sometimes packages show up as _failed to build_ independent of the
-change, simply because they are already broken on the target branch.
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- networkmanager-openvpn (gnome.networkmanager-openvpn)
-
----
-
-###### Maintainer pings
-
-cc @jtojnar @domenkozar @obadz @maxeaubrey for [testing](https://github.com/ryantm/nixpkgs-update/blob/master/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/190286
-base-commit: ad2aac1e24ac6f3f565ea1547a93670d23ec305f
+diff --git a/pkgs/tools/networking/networkmanager/openvpn/default.nix b/pkgs/tools/networking/networkmanager/openvpn/default.nix
+index 2e46d6239601..e988fc13528a 100644
+--- a/pkgs/tools/networking/networkmanager/openvpn/default.nix
++++ b/pkgs/tools/networking/networkmanager/openvpn/default.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , substituteAll
+ , openvpn
+-, intltool
++, gettext
+ , libxml2
+ , pkg-config
+ , file
+@@ -21,11 +21,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "NetworkManager-openvpn";
+-  version = "1.8.18";
++  version = "1.10.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager-openvpn/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "U9+wrPZEeK3HKAdPFi9i5gv/YqYFvYl+uIsmfnBXkno=";
++    sha256 = "V0XUEH8zmKl6+7k/aSObUQyeRet/ti1g2e0Kcpf00QE=";
+   };
+ 
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    intltool
++    gettext
+     pkg-config
+     file
+     libxml2
