@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.8.15 -> 2022.9.0
-Date: Thu, 08 Sep 2022 07:47:55 +0000
-Message-ID: <190270.c1240352988@nixpkgs.nixlore.dev>
-In-Reply-To: <190270@nixpkgs.nixlore.dev>
-References: <190270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maeparser: 1.2.4 -> 1.3.0
+Date: Thu, 08 Sep 2022 07:48:05 +0000
+Message-ID: <190149.c1240353163@nixpkgs.nixlore.dev>
+In-Reply-To: <190149@nixpkgs.nixlore.dev>
+References: <190149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190270#issuecomment-1240352988
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190149#issuecomment-1240353163
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+@rmcgibbo Could you please add a homepage and change
+```
+description = "maestro file parser";
+```
+to 
+```
+description = "Maestro file parser";
+```
