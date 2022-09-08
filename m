@@ -1,55 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_008/100]_gnome.gnome-remote-desktop:_42.4_=E2=86=92_43.a?= =?utf-8?q?lpha?=
-Date: Thu, 08 Sep 2022 00:04:01 +0000
-Message-ID: <190218.patch.eade540209dd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_gnome.gnome-settings-daemon:_42.2_=E2=86=92_43.?= =?utf-8?q?alpha?=
+Date: Thu, 08 Sep 2022 00:04:02 +0000
+Message-ID: <190218.patch.2ecbdae84d75@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/eade540209ddffe79de03e5f8dc24300241280df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/2ecbdae84d754218c7e78e2b78184132fea8ea6d
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/42.4...43.alpha
+https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/compare/42.2...43.alpha
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../desktops/gnome/core/gnome-settings-daemon/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-index 2d034c2d8bca..91391d065be5 100644
---- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-@@ -5,6 +5,7 @@
- , ninja
- , pkg-config
- , python3
-+, asciidoc
+diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+index 7e236dc39fd1..e54e18f606ef 100644
+--- a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+@@ -30,7 +30,7 @@
+ , modemmanager
+ , networkmanager
+ , gnome-desktop
+-, geocode-glib
++, geocode-glib_2
+ , docbook_xsl
  , wrapGAppsHook
- , glib
- , libepoxy
-@@ -28,11 +29,11 @@
+ , python3
+@@ -42,11 +42,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-remote-desktop";
--  version = "42.4";
+   pname = "gnome-settings-daemon";
+-  version = "42.2";
 +  version = "43.alpha";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-TU0jPvov+lRnMGo8w86Le6IyUtQtSxJy1crJ1d5Fy5o=";
-+    hash = "sha256-MGLnrsKcyQYoPZ0hY0q3cv8NGVxS8n4aLFzMdtehKXE=";
+     url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "nESXFKqOwSccDbUTffNFgZWUPwXM0KyJNdkzl3cLqwA=";
++    sha256 = "SlKagmJ6aJfhgxW1htr7kKLBQvpiELRAkcp8eVV9ONM=";
    };
  
-   nativeBuildInputs = [
-@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     python3
-+    asciidoc
-     wrapGAppsHook
-   ];
- 
+   patches = [
+@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
+     libgweather
+     nss
+     polkit
+-    geocode-glib
++    geocode-glib_2
+     geoclue2
+     systemd
+     libgudev
