@@ -1,39 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] python3Packages.airthings-ble: relax bleak constraint
-Date: Thu, 08 Sep 2022 00:14:18 +0000
-Message-ID: <190221.patch.24d78c741bfe@nixpkgs.nixlore.dev>
-In-Reply-To: <190221@nixpkgs.nixlore.dev>
-References: <190221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubico-piv-tool: 2.2.1 -> 2.3.0
+Date: Thu, 08 Sep 2022 00:25:51 +0000
+Message-ID: <190066.rc965401031@nixpkgs.nixlore.dev>
+In-Reply-To: <190066.rc964249242@nixpkgs.nixlore.dev>
+References: <190066@nixpkgs.nixlore.dev> <190066.rc964249242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190221/commits/24d78c741bfe902171d5ce609ee37e9a577bf27c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190066#discussion_r965401031
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/airthings-ble/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
+> @@ -25,6 +25,9 @@ stdenv.mkDerivation rec {
+>  
+>    configureFlags = [ "--with-backend=${if withApplePCSC then "macscard" else "pcsc"}" ];
+>  
+> +  # Workaround with failing tests compilation because of unitialized variables
+> +  CFLAGS = [ "-Wno-error=maybe-uninitialized" ];
 
-diff --git a/pkgs/development/python-modules/airthings-ble/default.nix b/pkgs/development/python-modules/airthings-ble/default.nix
-index 552ba149be95..30c03decf005 100644
---- a/pkgs/development/python-modules/airthings-ble/default.nix
-+++ b/pkgs/development/python-modules/airthings-ble/default.nix
-@@ -17,10 +17,15 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "vincegio";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-ihNy5Rme20fCO1tG7aqdVFhSF3DI9hAlge54+/nNGLs=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'bleak = "^0.15.1"' 'bleak = "*"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
+Or just remove the `-Werror` part? The other ones may be still useful to see if we run into issues in the future.
