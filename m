@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.adafruit-platformdetect: 3.27.2 -> 3.27.3
-Date: Thu, 08 Sep 2022 15:33:44 +0000
-Message-ID: <190352.patch.ce0c2022cab1@nixpkgs.nixlore.dev>
-In-Reply-To: <190352@nixpkgs.nixlore.dev>
-References: <190352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fido2luks: patch for #188524
+Date: Thu, 08 Sep 2022 15:37:33 +0000
+Message-ID: <190304.c1240887877@nixpkgs.nixlore.dev>
+In-Reply-To: <190304@nixpkgs.nixlore.dev>
+References: <190304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190352/commits/ce0c2022cab14e349ad6a969f76cfbb30acdee83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190304#issuecomment-1240887877
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index f9434454df16..7b30f9294dd2 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.27.2";
-+  version = "3.27.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-bsehvoX625Lr+5/ieYnIBUMUpkCv3mlDDCCf2UyXsMk=";
-+    hash = "sha256-qAkyminqLmO9ea6pwkE4gquJIbwj6cE90dd59wTQbtI=";
-   };
- 
-   nativeBuildInputs = [
+> Maybe nix-review is doing something funky, but this fails to build for me:
+>
+> ```
+> [nix-shell:~/.cache/nixpkgs-review/pr-190304]$ nix log /nix/store/lc0lv86mx2lral4zqlgkb586d6hdsxva-fido2luks-0.2.20-vendor.tar.gz.drv
+> @nix { "action": "setPhase", "phase": "unpackPhase" }
+> unpacking sources
+> unpacking source archive /nix/store/b1jz055jsq6f3l7qy18jhl88453yn36g-source
+> source root is source
+> @nix { "action": "setPhase", "phase": "patchPhase" }
+> patching sources
+> applying patch /nix/store/1k7mh0994jrxy2yd1hj8wwncv6hp1j63-libcryptsetup-rs.patch
+> patching file Cargo.lock
+> patching file Cargo.toml
+> @nix { "action": "setPhase", "phase": "configurePhase" }
+> configuring
+> no configure script, doing nothing
+> @nix { "action": "setPhase", "phase": "buildPhase" }
+> building
+>     Updating crates.io index
+> error: failed to sync
+> 
+> Caused by:
+>   failed to load pkg lockfile
+> 
+> Caused by:
+>   Unable to update registry `crates-io`
+> 
+> Caused by:
+>   failed to fetch `https://github.com/rust-lang/crates.io-index`
+> 
+> Caused by:
+>   the global directory doesn't exist: No such file or directory; class=Os (2); code=NotFound (-3)
+> Traceback (most recent call last):
+>   File "/nix/store/nr39ky7gy806a7qclikfnpb9gai8k4qr-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 42, in <module>
+>     main()
+>   File "/nix/store/nr39ky7gy806a7qclikfnpb9gai8k4qr-cargo-vendor-normalise/bin/.cargo-vendor-normalise-wrapped", line 17, in main
+>     assert list(data.keys()) == ["source"]
+> AssertionError
+> ```
+It might be something with nix-review. Linux builds seem to have succeeded in ofborg, and I've pulled this change to my nixos configuration and managed to unlock the boot partition with it.
