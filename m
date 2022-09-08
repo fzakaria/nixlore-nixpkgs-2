@@ -1,63 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_sysprof:_3.45.0_=E2=86=92_3.45.1?=
-Date: Thu, 08 Sep 2022 00:04:59 +0000
-Message-ID: <190218.patch.fe6e2ac98eeb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_at-spi2-core:_2.45.1_=E2=86=92_2.45.90?=
+Date: Thu, 08 Sep 2022 00:05:00 +0000
+Message-ID: <190218.patch.73a93d3985cc@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/fe6e2ac98eeb79f8f9ae4eec96d6eba4225dca66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/73a93d3985cc34e52e698ddd65e181a188a669c3
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sysprof/-/compare/3.45.0...3.45.1
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_45_1...AT_SPI2_CORE_2_45_90
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/tools/profiling/sysprof/capture.nix | 1 +
- pkgs/development/tools/profiling/sysprof/default.nix | 6 ++++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/capture.nix b/pkgs/development/tools/profiling/sysprof/capture.nix
-index 913351ce540a..4057db6b74f3 100644
---- a/pkgs/development/tools/profiling/sysprof/capture.nix
-+++ b/pkgs/development/tools/profiling/sysprof/capture.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
-+    "-Dagent=false"
-     "-Dsysprofd=none"
-     "-Dgtk=false"
-     "-Dlibsysprof=false"
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index 7f03c2d6db80..81b183e7fb58 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index 1710dfdf5c6e..30b838a67601 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -20,13 +20,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "sysprof";
--  version = "3.45.0";
-+  version = "3.45.1";
+   pname = "at-spi2-core";
+-  version = "2.45.1";
++  version = "2.45.90";
  
-   outputs = [ "out" "lib" "dev" ];
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "dpAWjFpDJ9++7b1fD+td79Z2zR1hN8Pn14/Inz1lXy8=";
-+    sha256 = "ZAKg8WrnCWfI+Yo+cf7hVhwbzzLyoyI5pF7oo3HI1Zo=";
+-    sha256 = "upXzRukxCPuzRixiQ3CB1YIVTbJ5tAUt7cUqcGgosZI=";
++    sha256 = "6QUK08JJN1SDlrI3fy/NuTIc4tr/rTXnVU6PathQqw0=";
    };
  
    nativeBuildInputs = [
-@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dsystemdunitdir=lib/systemd/system"
-+    # In a separate libsysprof-capture package
-+    "-Dinstall-static=false"
-   ];
- 
-   passthru = {
