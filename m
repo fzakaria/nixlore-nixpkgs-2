@@ -1,17 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.warpinator: fix updateScript
-Date: Thu, 08 Sep 2022 06:50:21 +0000
-Message-ID: <190264.c1240297678@nixpkgs.nixlore.dev>
-In-Reply-To: <190264@nixpkgs.nixlore.dev>
-References: <190264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crlfsuite: 2.1.2 -> 2.5.2
+Date: Thu, 08 Sep 2022 06:56:04 +0000
+Message-ID: <190241.r1100189931@nixpkgs.nixlore.dev>
+In-Reply-To: <190241@nixpkgs.nixlore.dev>
+References: <190241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190264#issuecomment-1240297678
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190241#pullrequestreview-1100189931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`master.mint21` can be retagged to another commit by CI. We can't use the update script provided by `buildPythonApplication` for this case.
+Approved.
 
-Marking this PR as draft to prevent the bot from opening the same PR again.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
