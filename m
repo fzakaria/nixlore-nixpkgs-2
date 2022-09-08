@@ -1,61 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packet Tracer 8 does not launch on sway (nixos-22.05)
-Date: Thu, 08 Sep 2022 12:34:21 +0000
-Message-ID: <190314.c1240657091@nixpkgs.nixlore.dev>
-In-Reply-To: <190314@nixpkgs.nixlore.dev>
-References: <190314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 12:36:13 +0000
+Message-ID: <190129.rc965911048@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965489314@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965489314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190314#issuecomment-1240657091
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965911048
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its probably a missing Wayland library in the buildInputs
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +    git remote add origin https://github.com/dotnet/installer.git
+> +    patch -p1 < ${./0001-make-tarball-deterministic.patch}
+> +    jq '.tools=(.tools|.dotnet="6.0.107"|del(.runtimes))' global.json > global.json~
+> +    mv global.json~ global.json
+> +    patchShebangs *.sh
+> +    HOME=$(pwd)/fake-home \
+> +    DotNetBuildFromSource=true \
+> +      ./build.sh /p:ArcadeBuildTarball=true /p:TarballDir=\"$out\" /p:OfficialBuildId=20220101.1
 
-The problem is which Wayland library
+Yeah, honestly, for long-term maintainability and ease of use, I think we should stick to the official instructions even if we have the ability to create the tarball ourselves, if anything changes it'll be a royal pain to find out how it is doing things from scratch again.
 
-Qt software is very tricky sometimes
-
-Em qui., 8 de set. de 2022 08:42, Rémy Grünblatt ***@***.***>
-escreveu:
-
-> Describe the bug
->
-> When I launch packettracer8, packaged in nixos, this is what I get:
->
-> [nix-shell:~]$ packettracer8
-> Fatal: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
->
-> Available platform plugins are: linuxfb, xcb.
->
-> [nix-shell:~]$
->
-> Steps To Reproduce
->
-> Steps to reproduce the behavior:
->
->    1. Use sway
->    2. Launch packet tracer
->
-> Expected behavior
->
-> Packet tracer launching.
-> Notify maintainers
->
-> @lucasew <https://github.com/lucasew>
-> Metadata
->
-> Please run nix-shell -p nix-info --run "nix-info -m" and paste the result.
->
-> $ nix-shell -p nix-info --run "nix-info -m" - system: `"x86_64-linux"` - host os: `Linux 5.15.64, NixOS, 22.05 (Quokka), 22.05.2889.67e45078141` - multi-user?: `yes` - sandbox: `yes` - version: `nix-env (Nix) 2.9.1` - channels(root): `"nixos-22.05"` - channels(remy): `""` - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/190314>, or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ADXXO6D47PTXYW7V7LEXU3TV5HGJ3ANCNFSM6AAAAAAQHU4YBQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+After having to figure out what the cake build script for omnisharp-roslyn was doing, I don't wish that upon anyone else.
