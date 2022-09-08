@@ -1,17 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.7 -> 3.0.8
-Date: Thu, 08 Sep 2022 17:46:24 +0000
-Message-ID: <190350.r1101160017@nixpkgs.nixlore.dev>
-In-Reply-To: <190350@nixpkgs.nixlore.dev>
-References: <190350@nixpkgs.nixlore.dev>
+Subject: Lorien
+Date: Thu, 08 Sep 2022 17:48:16 +0000
+Message-ID: <190371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190350#pullrequestreview-1101160017
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190371
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Lorien is an infinite canvas drawing/note-taking app that is focused on performance, small savefiles and simplicity.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/mbrlabs/Lorien
+* source URL: https://github.com/mbrlabs/Lorien
+* license: mit
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190371
