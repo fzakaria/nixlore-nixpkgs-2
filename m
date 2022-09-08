@@ -1,39 +1,97 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imtui: init at 1.0.5
-Date: Thu, 08 Sep 2022 20:49:02 +0000
-Message-ID: <190385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imtui: init at 1.0.5
+Date: Thu, 08 Sep 2022 20:49:03 +0000
+Message-ID: <190385.patch.b6e7b00f7643@nixpkgs.nixlore.dev>
+In-Reply-To: <190385@nixpkgs.nixlore.dev>
+References: <190385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190385/commits/b6e7b00f7643baa5991009af6811023497b73646
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190385
-base-commit: c881fdb0599c93b377e20812405c0e8f698893d4
+ pkgs/development/libraries/imtui/default.nix | 58 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/libraries/imtui/default.nix
+
+diff --git a/pkgs/development/libraries/imtui/default.nix b/pkgs/development/libraries/imtui/default.nix
+new file mode 100644
+index 000000000000..e534a55ae5a4
+--- /dev/null
++++ b/pkgs/development/libraries/imtui/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, imgui
++, ninja
++, withEmscripten ? false, emscripten
++, withCurl ? (!withEmscripten), curl
++, withNcurses ? (!withEmscripten), ncurses
++, static ? withEmscripten
++}:
++
++stdenv.mkDerivation rec {
++  pname = "imtui";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "ggerganov";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-eHQPDEfxKGLdiOi0lUUgqJcmme1XJLSPAafT223YK+U=";
++  };
++
++  nativeBuildInputs = [ cmake ninja ];
++
++  buildInputs = lib.optional withEmscripten emscripten
++    ++ lib.optional withCurl curl
++    ++ lib.optional withNcurses ncurses;
++
++  postPatch = ''
++    cp -r ${imgui}/include/imgui third-party/imgui
++  '';
++
++  cmakeFlags = [
++    "-DEMSCRIPTEN:BOOL=${if withEmscripten then "ON" else "OFF"}"
++    "-DIMTUI_SUPPORT_CURL:BOOL=${if withCurl then "ON" else "OFF"}"
++    "-DIMTUI_SUPPORT_NCURSES:BOOL=${if withNcurses then "ON" else "OFF"}"
++    "-DBUILD_SHARED_LIBS:BOOL=${if (!static) then "ON" else "OFF"}"
++    "-DIMTUI_BUILD_EXAMPLES:BOOL=OFF"
++    "-DIMTUI_INSTALL_IMGUI_HEADERS:BOOL=OFF"
++  ];
++
++  postInstall = ''
++    rm -rf $out/include/imgui
++  '';
++
++  meta = with lib; {
++    description = "Immediate mode text-based user interface library";
++    longDescription = ''
++      ImTui is an immediate mode text-based user interface library. Supports 256
++      ANSI colors and mouse/keyboard input.
++    '';
++    homepage = "https://imtui.ggerganov.com";
++    changelog = "https://github.com/ggerganov/imtui/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f241e01fbaf4..8a62e86fed17 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18820,6 +18820,8 @@ with pkgs;
+ 
+   imgui = callPackage ../development/libraries/imgui { };
+ 
++  imtui = callPackage ../development/libraries/imtui { };
++
+   imlib = callPackage ../development/libraries/imlib {
+     libpng = libpng12;
+   };
