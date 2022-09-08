@@ -1,75 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] python3Packages.psutil-home-assistant: init at 0.0.1
-Date: Thu, 08 Sep 2022 00:14:15 +0000
-Message-ID: <190221.patch.3d128885cc5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] python3Packages.whirlpool-sixth-sense: update hash and disable tests
+Date: Thu, 08 Sep 2022 00:14:16 +0000
+Message-ID: <190221.patch.8b644b058792@nixpkgs.nixlore.dev>
 In-Reply-To: <190221@nixpkgs.nixlore.dev>
 References: <190221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190221/commits/3d128885cc5fe1565ce78474ca6ad84203d8a13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190221/commits/8b644b058792efbc37107bdc21e4e11269d8ca71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../psutil-home-assistant/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/psutil-home-assistant/default.nix
+The hash update was missing in the previous update.
 
-diff --git a/pkgs/development/python-modules/psutil-home-assistant/default.nix b/pkgs/development/python-modules/psutil-home-assistant/default.nix
-new file mode 100644
-index 000000000000..4e248702f53c
---- /dev/null
-+++ b/pkgs/development/python-modules/psutil-home-assistant/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, psutil
-+, pytestCheckHook
-+}:
-+
-+
-+buildPythonPackage rec {
-+  pname = "psutil-home-assistant";
-+  version = "0.0.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "home-assistant-libs";
-+    repo = "psutil-home-assistant";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-6bj1aaa/JYZFVwUAJfxISRoldgTmumCG8WrlKhkb6kM=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    psutil
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/home-assistant-libs/psutil-home-assistant/releases/tag/${version}";
-+    description = "Wrapper of psutil that removes reliance on globals";
-+    homepage = "https://github.com/home-assistant-libs/psutil-home-assistant";
-+    license = licenses.asl20;
-+    maintainers = teams.home-assistant.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91e6a6591815..7b64d3225645 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7245,6 +7245,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) IOKit;
+The test failures are an upstream issue.
+---
+ .../python-modules/whirlpool-sixth-sense/default.nix         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
+index 7f0b61b37510..5f745a521002 100644
+--- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
++++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "abmantis";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "0b7bqg4h9q9rk3hv2im903xn7jgfyf36kcv31v96ap75yrvip6wa";
++    hash = "sha256-M7V+JgbaFxrijaP8znZv8tOoHGVlQmTJIdiBXK6g8LM=";
    };
  
-+  psutil-home-assistant = callPackage ../development/python-modules/psutil-home-assistant { };
-+
-   psycopg = callPackage ../development/python-modules/psycopg { };
+   propagatedBuildInputs = [
+@@ -36,6 +36,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   psycopg2 = callPackage ../development/python-modules/psycopg2 { };
++  # https://github.com/abmantis/whirlpool-sixth-sense/issues/15
++  doCheck = false;
++
+   pythonImportsCheck = [ "whirlpool" ];
+ 
+   meta = with lib; {
