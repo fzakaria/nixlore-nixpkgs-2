@@ -1,35 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubstaff: 1.6.6-61e2338c -> 1.6.7-5c6fee47
-Date: Thu, 08 Sep 2022 22:07:20 +0000
-Message-ID: <190398.patch.fda15409f56d@nixpkgs.nixlore.dev>
-In-Reply-To: <190398@nixpkgs.nixlore.dev>
-References: <190398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_compat: Fix on Darwin
+Date: Thu, 08 Sep 2022 22:35:23 +0000
+Message-ID: <190390.c1241304789@nixpkgs.nixlore.dev>
+In-Reply-To: <190390@nixpkgs.nixlore.dev>
+References: <190390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190398/commits/fda15409f56d36bde649697857aad53919f4f9d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190390#issuecomment-1241304789
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 190390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index a446c37aeacb..3916e97a6962 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
- 
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.6-61e2338c/Hubstaff-1.6.6-61e2338c.sh";
--  version = "1.6.6-61e2338c";
--  sha256 = "0i5wxwnrgabirk1x9aii7m428dkr745sfm1lcql4yhlqx4mw6qn1";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.7-5c6fee47/Hubstaff-1.6.7-5c6fee47.sh";
-+  version = "1.6.7-5c6fee47";
-+  sha256 = "0i0xlabdi4xhjkfwb6s4bwjnl4k3dj15k7aqjilmq5wb4rhhfpws";
- 
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+  8 packages built:
+
+- SDL_compat
+- dosbox
+- keen4
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- openxcom
+- rott
+- rott-shareware
+
+---
+
+Result of `nixpkgs-review pr 190390` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- SDL_compat
+- dosbox
+- keen4
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- rott
+- rott-shareware
+
+---
+
+`dosbox` launches on both. `open-watcom-v2` builds on Darwin but is broken & tests fail, but that's unrelated to SDL_compat: just an upstream change I noticed and can patch now that `dosbox` works again.
