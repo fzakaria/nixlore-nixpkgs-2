@@ -1,46 +1,31 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] omnisharp-roslyn: set runtime flag instead of patching project
-Date: Thu, 08 Sep 2022 13:05:44 +0000
-Message-ID: <190330.patch.34433086159f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] buildDotnetModule: run tests on projectFile if testProjectFile is unset
+Date: Thu, 08 Sep 2022 13:05:45 +0000
+Message-ID: <190330.patch.248871f35fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <190330@nixpkgs.nixlore.dev>
 References: <190330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/34433086159fc95cad3230afbb3d0abc32af9d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/248871f35fc47da5baec04f6cde46dfba82063b7
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/omnisharp-roslyn/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-index bd1d80ef88f7..e75f9c8ebbdb 100644
---- a/pkgs/development/tools/omnisharp-roslyn/default.nix
-+++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
-@@ -30,7 +30,7 @@ let finalPackage = buildDotnetModule rec {
-   ];
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+index 0c0e5d310eab..fcb77c063bfc 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+@@ -16,7 +16,7 @@ dotnetCheckHook() {
+         local -r maxCpuFlag="1"
+     fi
  
-   dotnetInstallFlags = [ "--framework net6.0" ];
--  dotnetBuildFlags = [ "--framework net6.0" ];
-+  dotnetBuildFlags = [ "--framework net6.0" "--no-self-contained" ];
-   dotnetFlags = [
-     # These flags are set by the cake build.
-     "-property:PackageVersion=${version}"
-@@ -39,12 +39,13 @@ let finalPackage = buildDotnetModule rec {
-     "-property:InformationalVersion=${version}"
-     "-property:RuntimeFrameworkVersion=${runtime_6_0.version}"
-     "-property:RollForward=LatestMajor"
-+    "--runtime" (dotnet-sdk.systemToDotnetRid stdenv.hostPlatform.system)
-   ];
- 
-   postPatch = ''
-     # Relax the version requirement
-     substituteInPlace global.json \
--      --replace '7.0.100-preview.4.22252.9' '${sdk_6_0.version}'
-+      --replace '7.0.100-preview.4.22252.9' '${dotnet-sdk.version}'
-     # Patch the project files so we can compile them properly
-     for project in src/OmniSharp.Http.Driver/OmniSharp.Http.Driver.csproj src/OmniSharp.LanguageServerProtocol/OmniSharp.LanguageServerProtocol.csproj src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj; do
-       substituteInPlace $project \
+-    for project in ${testProjectFile[@]-}; do
++    for project in ${testProjectFile[@]-${projectFile[@]}}; do
+         env "LD_LIBRARY_PATH=@libraryPath@" \
+             dotnet test "$project" \
+               -maxcpucount:$maxCpuFlag \
