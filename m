@@ -1,39 +1,58 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.gnome-calendar:_43.alpha_=E2=86=92_43.bet?= =?utf-8?q?a?=
-Date: Thu, 08 Sep 2022 00:05:33 +0000
-Message-ID: <190218.patch.9fcb5ca83fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <190218@nixpkgs.nixlore.dev>
-References: <190218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuget-to-nix: add support for powershellgallery.com OData API (#190202)
+Date: Thu, 08 Sep 2022 00:11:24 +0000
+Message-ID: <190219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/9fcb5ca83fa329758e162d5731c388f88727a14c
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190219
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/43.alpha...43.beta
+###### Description of changes
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Perform a general best-practices cleanup of `nuget-to-nix.sh`, and add support for the OData API offered at https://powershellgallery.com/
+
+Fixes #190202.
+
+- Support the powershellgallery.com OData API.
+- Avoid using `set -e` for the reasons given in [BashFAQ #105](https://mywiki.wooledge.org/BashFAQ/105#Exercises).
+- Avoid using `set -u` for the reasons given in [BashFAQ #112](https://mywiki.wooledge.org/BashFAQ/112)
+- Prevent partial matches with the exclusions list from causing an exclusion to be found.
+- Avoid parsing XML with sed. Use libxslt via XMLStarlet where XML parsing cannot be avoided; extract data from filenames instead of file content where it can.
+- Add xmlstarlet to dependency set; sort dependencies for reduced likelihood of conflicts should additions take place in the future.
+- Use `mktemp -t` to honor `TMPDIR` instead of hardcoding `/tmp`.
+- Avoid expanding `tmpfile` content during EXIT trap definition to avoid shell injection via hostile TMPDIR locations.
+- Avoid repeatedly reopening `tmpfile` every time a new record needs to be written to it.
+- Avoid running `grep` to check for exclusions when no exclusions file is provided.
+- Use `grep -q` to let grep against the exclusions file exit early when a match is found, rather than needing to process the remainder of input, and to tell it that writing output is unnecessary.
+- Avoid writing header of output line until all URLs have been processed, so our stdout stays empty unless we're likely to succeed.
+
+@IvarWithoutBones
+
+###### Things done
+
+- Built on platform(s) _Doesn't really apply, no compiled code_
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index c6664c3e3fe2..8ea05380af8d 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "43.alpha";
-+  version = "43.beta";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "VJOLEzJq0L4xYp/RL9/tJgp0A8AIehU0TaNYxgxGyuc=";
-+    sha256 = "s5WvmLCWCFt3qTo/fcoXIROW/04gkWdhX84bIWbUb+Q=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/190219
+base-commit: a4a0d32549ab5c8d20044d1c538e215f55469db3
