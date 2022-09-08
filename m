@@ -1,111 +1,91 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_076/100]_gnome-console:_42.2_=E2=86=92_43.beta?=
-Date: Thu, 08 Sep 2022 00:05:09 +0000
-Message-ID: <190218.patch.b833336fdc61@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_gnome-photos:_42.0_=E2=86=92_43.beta?=
+Date: Thu, 08 Sep 2022 00:05:10 +0000
+Message-ID: <190218.patch.63e28356c66e@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/b833336fdc61410b7d5d073a23af5d315ef268d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/63e28356c66e3edf5f365783e060580da8a5ed1b
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/console/-/compare/42.2...43.beta
+https://gitlab.gnome.org/GNOME/gnome-photos/-/compare/42.0...43.beta
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+Changelog-Reviewed-By: Jan Tojnar
 ---
- .../gnome-console/default.nix                 | 46 ++++---------------
- 1 file changed, 10 insertions(+), 36 deletions(-)
+ .../graphics/gnome-photos/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
-index 92bf1749e80e..adb4bc577100 100644
---- a/pkgs/applications/terminal-emulators/gnome-console/default.nix
-+++ b/pkgs/applications/terminal-emulators/gnome-console/default.nix
-@@ -1,75 +1,49 @@
- { lib
- , stdenv
+diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
+index 774e377ca031..b1502320888b 100644
+--- a/pkgs/applications/graphics/gnome-photos/default.nix
++++ b/pkgs/applications/graphics/gnome-photos/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
  , fetchurl
--, fetchpatch
+ , at-spi2-core
+ , babl
+@@ -7,10 +8,9 @@
+ , dleyna-renderer
+ , gdk-pixbuf
+ , gegl
+-, geocode-glib
++, geocode-glib_2
  , gettext
+ , gexiv2
+-, gfbgraph
+ , glib
+ , gnome-online-accounts
  , gnome
- , libgtop
--, gtk3
--, libhandy
-+, gtk4
-+, libadwaita
- , pcre2
--, vte
-+, vte-gtk4
- , appstream-glib
- , desktop-file-utils
--, git
+@@ -21,8 +21,8 @@
+ , gtk3
+ , itstool
+ , libdazzle
++, libportal-gtk3
+ , libhandy
+-, libgdata
+ , libxml2
  , meson
  , ninja
- , pkg-config
- , python3
--, sassc
--, wrapGAppsHook
-+, wrapGAppsHook4
- , nixosTests
- }:
+@@ -36,13 +36,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-console";
--  version = "42.2";
+   pname = "gnome-photos";
+-  version = "42.0";
 +  version = "43.beta";
  
+   outputs = [ "out" "installedTests" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "fSbmwYdExXWnhykyY/YM7/YwEHCY6eWKd2WwCsdDcEk=";
-+    sha256 = "t4TcSBVe86AkzYij9/650JO9mcZfKpcVo3+fu7Wq8VY=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "JcsoFCUZnex7BF8T8y+PlgNMsMuLlNlvnf+vT1vmhVE=";
++    sha256 = "6Qmo0sloFI/XFq9C0ub9neWVElmC9z2MR1xq4lshPt8=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-clang-build-issues.patch";
--      url = "https://gitlab.gnome.org/GNOME/console/-/commit/0e29a417d52e27da62f5cac461400be6a764dc65.patch";
--      sha256 = "sha256-5ORNZOxjC5dMk9VKaBcJu5OV1SEZo9SNUbN4Ob5hVJs=";
--    })
--
--    # Fix Nautilus extension in 43.
--    # https://gitlab.gnome.org/GNOME/console/-/merge_requests/104
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/console/-/commit/e0131faeabdce95bfe1ea260b1ed439120abf1db.patch";
--      sha256 = "56lw/lTshVVda31ohcS8j38JL4UwyvtmSLEYkUMYylY=";
--    })
--  ];
--
-   buildInputs = [
-     gettext
-     libgtop
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     pcre2
--    vte
--  ] ++ lib.optionals stdenv.isLinux [
--    gnome.nautilus
-+    vte-gtk4
-   ];
+   patches = [
+@@ -73,9 +73,8 @@ stdenv.mkDerivation rec {
+     dleyna-renderer
+     gdk-pixbuf
+     gegl
+-    geocode-glib
++    geocode-glib_2
+     gexiv2
+-    gfbgraph
+     glib
+     gnome-online-accounts
+     grilo
+@@ -83,8 +82,8 @@ stdenv.mkDerivation rec {
+     gsettings-desktop-schemas
+     gtk3
+     libdazzle
++    libportal-gtk3
+     libhandy
+-    libgdata
+     tracker
+     tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
  
-   nativeBuildInputs = [
-     appstream-glib
-     desktop-file-utils
--    git
-     meson
-     ninja
-     pkg-config
-     python3
--    sassc
--    wrapGAppsHook
--  ];
--
--  mesonFlags = lib.optionals (!stdenv.isLinux) [
--    "-Dnautilus=disabled"
-+    wrapGAppsHook4
-   ];
- 
-   passthru = {
