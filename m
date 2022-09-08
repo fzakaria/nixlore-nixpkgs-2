@@ -1,15 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs-provided Fish shell breaks Fish's support for software distribution
-Date: Thu, 08 Sep 2022 22:48:37 +0000
-Message-ID: <190229.c1241312160@nixpkgs.nixlore.dev>
-In-Reply-To: <190229@nixpkgs.nixlore.dev>
-References: <190229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix cross compilation
+Date: Thu, 08 Sep 2022 22:56:01 +0000
+Message-ID: <190174.c1241316018@nixpkgs.nixlore.dev>
+In-Reply-To: <190174@nixpkgs.nixlore.dev>
+References: <190174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190229#issuecomment-1241312160
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190174#issuecomment-1241316018
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Graham and I talked about this a little bit, and one potential solution (just brainstorming, really; functionality or lack thereof may make it a nonstarter) might be to make `$__fish_sysconf_dir/conf.d` a symlink to `/etc/fish/conf.d` EDIT: whether it exists or not.
+> I must have messed something up while testing since cross compiling has a really hard time finding standard headers:
+>
+> ```
+> vte-aarch64-unknown-linux-gnu> In file included from ../src/utf8.cc:26:
+> vte-aarch64-unknown-linux-gnu> ../src/utf8.hh:28:10: fatal error: 'cstdint' file not found
+> vte-aarch64-unknown-linux-gnu> #include <cstdint>
+> vte-aarch64-unknown-linux-gnu>          ^~~~~~~~~
+> vte-aarch64-unknown-linux-gnu> 1 error generated.
+> vte-aarch64-unknown-linux-gnu> [107/210] Compiling C++ object src/test-pastify.p/pastify.cc.o
+> vte-aarch64-unknown-linux-gnu> FAILED: src/test-pastify.p/pastify.cc.o
+> ```
+https://github.com/NixOS/nixpkgs/pull/183278
