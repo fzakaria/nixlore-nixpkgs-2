@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epiphany: 42.3 -> 42.4
-Date: Thu, 08 Sep 2022 03:24:36 +0000
-Message-ID: <190233.patch.19fd6dde3b09@nixpkgs.nixlore.dev>
-In-Reply-To: <190233@nixpkgs.nixlore.dev>
-References: <190233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 03:29:28 +0000
+Message-ID: <190129.rc965468484@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190233/commits/19fd6dde3b0981cc547413eb0527b6cc48126c9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965468484
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/0001-make-tarball-deterministic.patch b/pkgs/development/compilers/dotnet/sdk/0001-make-tarball-deterministic.patch
+> @@ -0,0 +1,57 @@
+> [...]
+> +--- a/src/SourceBuild/Arcade/tools/SourceBuildArcadeTarball.targets
+> ++++ b/src/SourceBuild/Arcade/tools/SourceBuildArcadeTarball.targets
+> +@@ -177,7 +177,7 @@
+> +       WorkingDirectory="$(TarballRepoSourceDir)" />
+> +
+> +     <Exec
+> +-      Command="git submodule foreach 'rm -rf %24%28git rev-parse --git-dir%29/objects ||:'"
+> ++      Command="git submodule foreach 'cd %24%28git rev-parse --git-dir%29 %26%26 rm -rf objects/* logs index hooks packed-refs FETCH_HEAD ORIG_HEAD refs/* shallow'"
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index 88cbbee0d0be..b82f4a00f973 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -40,11 +40,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "42.3";
-+  version = "42.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "cxbTxlAOgl2OVyk/pYBHxWcnvuFs1rasgE/+XZsilWA=";
-+    sha256 = "Nwk4rSkg7rKLwkNZRHdre6VaDi7eZYNveYGM+36PCGA=";
-   };
- 
-   patches = lib.optionals withPantheon [
+What made it stop being deterministic here?
+And shouldn't we remove the entire objects directory instead of just its children (and same for `refs`)?
+Also, what is the reason for removing all these extra dirs/files?
