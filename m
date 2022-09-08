@@ -1,49 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.faraday-plugins: 1.6.8 -> 1.7.0
-Date: Thu, 08 Sep 2022 09:59:12 +0000
-Message-ID: <190303.patch.63fb1ac2beb4@nixpkgs.nixlore.dev>
-In-Reply-To: <190303@nixpkgs.nixlore.dev>
-References: <190303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fido2luks: patch for #188524
+Date: Thu, 08 Sep 2022 10:19:03 +0000
+Message-ID: <190304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190303/commits/63fb1ac2beb4cce6fbf8d243d3d85e0ea9e9ca65
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190304
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/faraday-plugins/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
+Fixes builds by patching in a newer version of libcryptsetup-rs
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index b70e239b4e94..20affadb81b2 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-plugins";
--  version = "1.6.8";
-+  version = "1.7.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_plugins";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-nRt2rcP/UldnNzDxANQDCzuqkFCU4LQxfWarqyc5a5Y=";
-+    hash = "sha256-KAfy2AQWZYFT/+rX8dNe8aWTFI0kkGg5IaSHhwYGk3A=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -52,6 +52,9 @@ buildPythonPackage rec {
-     # Fail because of missing faraday
-     "test_detect_report"
-     "test_process_report_summary"
-+    # JSON parsing issue
-+    "test_process_report_ignore_info"
-+    "test_process_report_tags"
-   ];
- 
-   pythonImportsCheck = [
+###### Things done
+
+Bumped the upstream dependency from `libcryptsetup-rs 0.4.4` to `libcryptsetup-rs 0.5.1`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190304
+base-commit: 38a99b8379236f22c3573b145ff9f1542b06e8ab
