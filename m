@@ -1,103 +1,126 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] buildDotnetModule: move nugetDeps throw to when its actually needed
-Date: Thu, 08 Sep 2022 23:21:14 +0000
-Message-ID: <190403.patch.8e00d6ac269e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] buildDotnetModule: add the option to keep sources to fetch-deps
+Date: Thu, 08 Sep 2022 23:21:15 +0000
+Message-ID: <190403.patch.4a8eb528bee9@nixpkgs.nixlore.dev>
 In-Reply-To: <190403@nixpkgs.nixlore.dev>
 References: <190403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403/commits/8e00d6ac269e87705141f817f619d82cf45b6e24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403/commits/4a8eb528bee9c9b76f5b3400b684bdb6ac83661e
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we had an assert that would complain when nugetDeps wasnt set,
-which also didnt allow any passthru attributes (like fetch-deps) to be
-build. That causes a cycle where you need nugetDeps to fetch the nuget
-deps, but arent able to build the script to do so.
 ---
- doc/languages-frameworks/dotnet.section.md    |  4 ++--
- .../dotnet/build-dotnet-module/default.nix    | 22 +++++++++----------
- 2 files changed, 12 insertions(+), 14 deletions(-)
+ .../dotnet/build-dotnet-module/default.nix    | 76 ++++++++++++-------
+ 1 file changed, 49 insertions(+), 27 deletions(-)
 
-diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-index 0927ce9146f9..1baa135ae586 100644
---- a/doc/languages-frameworks/dotnet.section.md
-+++ b/doc/languages-frameworks/dotnet.section.md
-@@ -71,7 +71,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
- 
- To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
- 
--* `projectFile` is used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
-+* `projectFile` is used for specifying the dotnet project file, relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be a list of multiple projects as well. Most of the time dotnet can figure this location out by itself, so this should only be set if necessary.
- * `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. This file can also be generated manually using `nuget-to-nix` tool, which is available in nixpkgs. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
- * `packNupkg` is used to pack project as a `nupkg`, and installs it to `$out/share`. If set to `true`, the derivation can be used as a dependency for another dotnet project by adding it to `projectReferences`.
- * `projectReferences` can be used to resolve `ProjectReference` project items. Referenced projects can be packed with `buildDotnetModule` by setting the `packNupkg = true` attribute and passing a list of derivations to `projectReferences`. Since we are sharing referenced projects as NuGets they must be added to csproj/fsproj files as `PackageReference` as well.
-@@ -100,7 +100,7 @@ To package Dotnet applications, you can use `buildDotnetModule`. This has simila
- * `dotnetPackFlags` can be used to pass flags to `dotnet pack`. Used only if `packNupkg` is set to `true`.
- * `dotnetFlags` can be used to pass flags to all of the above phases.
- 
--When packaging a new application, you need to fetch it's dependencies. You can set `nugetDeps` to an empty string to make the derivation temporarily evaluate, and then run `nix-build -A package.passthru.fetch-deps` to generate it's dependency fetching script. After running the script, you should have the location of the generated lockfile printed to the console. This can be copied to a stable directory. Note that if either `projectFile` or `nugetDeps` are unset, this script cannot be generated!
-+When packaging a new application, you need to fetch its dependencies. You can run `nix-build -A package.fetch-deps` to generate a script that will build a lockfile for you. After running the script you should have the location of the generated lockfile printed to the console, which can be copied to a stable directory. Then set `nugetDeps = ./deps.nix` and you're ready to build the derivation.
- 
- Here is an example `default.nix`, using some of the previously discussed arguments:
- ```nix
 diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 569ad2615e67..41f3271f10cc 100644
+index 41f3271f10cc..b65aecd7e05c 100644
 --- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
 +++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -82,10 +82,6 @@
- , ...
- } @ args:
+@@ -172,37 +172,41 @@ stdenvNoCC.mkDerivation (args // {
  
--# TODO: Automatically generate a dependency file when a lockfile is present.
--# This file is unfortunately almost never present, as Microsoft recommands not to push this in upstream repositories.
--assert nugetDeps == null -> throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
+         export PATH="${lib.makeBinPath [ coreutils dotnet-sdk nuget-to-nix ]}"
+ 
+-        case "''${1-}" in
+-            --help|-h)
+-                echo "usage: $0 <output path> [--help]"
+-                echo "    <output path>  The path to write the lockfile to"
+-                echo "    --help         Show this help message"
+-                exit
+-                ;;
+-        esac
 -
- let
-   inherit (callPackage ./hooks {
-     inherit dotnet-sdk dotnet-test-sdk disabledTests nuget-source dotnet-runtime runtimeDeps buildType;
-@@ -97,12 +93,14 @@ let
-     else null;
+-        deps_file="$(realpath "''${1:-$(mktemp -t "${pname}-deps-XXXXXX.nix")}")"
+-        export HOME=$(mktemp -td "${pname}-home-XXXXXX")
+-        mkdir -p "$HOME/nuget_pkgs"
++        for arg in "$@"; do
++            case "$arg" in
++                --keep-sources|-k)
++                    keepSources=1
++                    shift
++                    ;;
++                --help|-h)
++                    echo "usage: $0 <output path> [--keep-sources] [--help]"
++                    echo "    <output path>   The path to write the lockfile to. A temporary file is used if this is not set"
++                    echo "    --keep-sources  Dont remove temporary directories upon exit, useful for debugging"
++                    echo "    --help          Show this help message"
++                    exit
++                    ;;
++            esac
++        done
  
-   _nugetDeps =
--    if lib.isDerivation nugetDeps
--    then nugetDeps
--    else mkNugetDeps { inherit name; nugetDeps = import nugetDeps; };
-+    if (nugetDeps != null) then
-+      if lib.isDerivation nugetDeps
-+      then nugetDeps
-+      else mkNugetDeps { inherit name; nugetDeps = import nugetDeps; }
-+    else throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
+-        store_src="${srcOnly args}"
+-        src="$(mktemp -td "${pname}-src-XXXXXX")"
+-        cp -rT "$store_src" "$src"
+-        chmod -R +w "$src"
+-        trap "rm -rf $src $HOME" EXIT
++        exitTrap() {
++            test -n "''${ranTrap-}" && return
++            ranTrap=1
  
-   # contains the actual package dependencies
--  _dependenciesSource = mkNugetSource {
-+  dependenciesSource = mkNugetSource {
-     name = "${name}-dependencies-source";
-     description = "A Nuget source with the dependencies for ${name}";
-     deps = [ _nugetDeps ] ++ lib.optional (localDeps != null) localDeps;
-@@ -111,19 +109,19 @@ let
-   # this contains all the nuget packages that are implictly referenced by the dotnet
-   # build system. having them as separate deps allows us to avoid having to regenerate
-   # a packages dependencies when the dotnet-sdk version changes
--  _sdkDeps = mkNugetDeps {
-+  sdkDeps = mkNugetDeps {
-     name = "dotnet-sdk-${dotnet-sdk.version}-deps";
-     nugetDeps = dotnet-sdk.passthru.packages;
-   };
+-        cd "$src"
+-        echo "Restoring project..."
++            if test -n "''${keepSources-}"; then
++                echo -e "Path to the source: $src\nPath to the fake home: $HOME"
++            else
++                rm -rf "$src" "$HOME"
++            fi
  
--  _sdkSource = mkNugetSource {
-+  sdkSource = mkNugetSource {
-     name = "dotnet-sdk-${dotnet-sdk.version}-source";
--    deps = [ _sdkDeps ];
-+    deps = [ sdkDeps ];
-   };
+-        export DOTNET_NOLOGO=1
+-        export DOTNET_CLI_TELEMETRY_OPTOUT=1
++            # Since mktemp is used this will be empty if the script didnt succesfully complete
++            ! test -s "$depsFile" && rm -rf "$depsFile"
++        }
  
-   nuget-source = symlinkJoin {
-     name = "${name}-nuget-source";
--    paths = [ _dependenciesSource _sdkSource ];
-+    paths = [ dependenciesSource sdkSource ];
-   };
- in
- stdenvNoCC.mkDerivation (args // {
+-        declare -a projectFiles=( ${toString (lib.toList projectFile)} )
+-        declare -a testProjectFiles=( ${toString (lib.toList testProjectFile)} )
++        trap exitTrap EXIT INT TERM
+ 
+         dotnetRestore() {
+             local -r project="''${1-}"
+-            local -r rid="''${2-}"
++            local -r rid="$2"
+ 
+             dotnet restore ''${project-} \
+                 -p:ContinuousIntegrationBuild=true \
+@@ -213,6 +217,24 @@ stdenvNoCC.mkDerivation (args // {
+                 ${lib.optionalString (flags != []) (toString flags)}
+         }
+ 
++        declare -a projectFiles=( ${toString (lib.toList projectFile)} )
++        declare -a testProjectFiles=( ${toString (lib.toList testProjectFile)} )
++
++        export HOME=$(mktemp -td "${pname}-home-XXXXXX")
++        export DOTNET_NOLOGO=1
++        export DOTNET_CLI_TELEMETRY_OPTOUT=1
++
++        depsFile="$(realpath "''${1:-$(mktemp -t "${pname}-deps-XXXXXX.nix")}")"
++        mkdir -p "$HOME/nuget_pkgs"
++
++        storeSrc="${srcOnly args}"
++        src="$(mktemp -td "${pname}-src-XXXXXX")"
++        cp -rT "$storeSrc" "$src"
++        chmod -R +w "$src"
++
++        cd "$src"
++        echo "Restoring project..."
++
+         for rid in "${lib.concatStringsSep "\" \"" runtimeIds}"; do
+             (( ''${#projectFiles[@]} == 0 )) && dotnetRestore "" "$rid"
+ 
+@@ -224,9 +246,9 @@ stdenvNoCC.mkDerivation (args // {
+         echo "Succesfully restored project"
+ 
+         echo "Writing lockfile..."
+-        echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$deps_file"
+-        nuget-to-nix "$HOME/nuget_pkgs" "${exclusions}" >> "$deps_file"
+-        echo "Succesfully wrote lockfile to: $deps_file"
++        echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$depsFile"
++        nuget-to-nix "$HOME/nuget_pkgs" "${exclusions}" >> "$depsFile"
++        echo "Succesfully wrote lockfile to $depsFile"
+       '';
+   } // args.passthru or { };
+ 
