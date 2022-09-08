@@ -1,100 +1,111 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_gnome.nautilus:_43.alpha_=E2=86=92_43.beta?=
-Date: Thu, 08 Sep 2022 00:05:08 +0000
-Message-ID: <190218.patch.562f5b30a8f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_gnome-console:_42.2_=E2=86=92_43.beta?=
+Date: Thu, 08 Sep 2022 00:05:09 +0000
+Message-ID: <190218.patch.b833336fdc61@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/562f5b30a8f5d87957441c7e4f59d8cdc897ecec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/b833336fdc61410b7d5d073a23af5d315ef268d5
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/43.alpha...43.beta
+https://gitlab.gnome.org/GNOME/console/-/compare/42.2...43.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 2 +-
- pkgs/desktops/gnome/apps/file-roller/default.nix      | 2 +-
- pkgs/desktops/gnome/core/nautilus/default.nix         | 7 +++++--
- pkgs/desktops/gnome/misc/nautilus-python/default.nix  | 2 +-
- 4 files changed, 8 insertions(+), 5 deletions(-)
+ .../gnome-console/default.nix                 | 46 ++++---------------
+ 1 file changed, 10 insertions(+), 36 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 12f5daff147e..1154a0132a37 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -548,7 +548,7 @@ in
- 
-       # Let nautilus find extensions
-       # TODO: Create nautilus-with-extensions package
--      environment.sessionVariables.NAUTILUS_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-3.0";
-+      environment.sessionVariables.NAUTILUS_EXTENSION_DIR = "${config.system.path}/lib/nautilus/extensions-4";
- 
-       # Override default mimeapps for nautilus
-       environment.sessionVariables.XDG_DATA_DIRS = [ "${mimeAppsList}/share" ];
-diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
-index 12cb3a223fab..a39df566c9c2 100644
---- a/pkgs/desktops/gnome/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-     nautilus
-   ];
- 
--  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
-+  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-4";
- 
-   postPatch = ''
-     chmod +x postinstall.py # patchShebangs requires executable file
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index 37c5ac2aa724..fc0995a754ca 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -23,6 +23,7 @@
- , tracker-miners
- , gexiv2
- , libselinux
-+, libcloudproviders
- , gdk-pixbuf
- , substituteAll
- , gnome-desktop
-@@ -33,13 +34,13 @@
+diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+index 92bf1749e80e..adb4bc577100 100644
+--- a/pkgs/applications/terminal-emulators/gnome-console/default.nix
++++ b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+@@ -1,75 +1,49 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , gettext
+ , gnome
+ , libgtop
+-, gtk3
+-, libhandy
++, gtk4
++, libadwaita
+ , pcre2
+-, vte
++, vte-gtk4
+ , appstream-glib
+ , desktop-file-utils
+-, git
+ , meson
+ , ninja
+ , pkg-config
+ , python3
+-, sassc
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , nixosTests
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "nautilus";
--  version = "43.alpha";
+   pname = "gnome-console";
+-  version = "42.2";
 +  version = "43.beta";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "hjVoot3dHPgTNmbDe4Cwf4AN6Wbomh0l4QM0mP+iw5k=";
-+    sha256 = "5SEptSc/ZBb///prJr00pWrLfUXltuCVU1UpOhZXkfU=";
+     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "fSbmwYdExXWnhykyY/YM7/YwEHCY6eWKd2WwCsdDcEk=";
++    sha256 = "t4TcSBVe86AkzYij9/650JO9mcZfKpcVo3+fu7Wq8VY=";
    };
  
-   patches = [
-@@ -78,6 +79,8 @@ stdenv.mkDerivation rec {
-     libnotify
-     libseccomp
-     libselinux
-+    gdk-pixbuf
-+    libcloudproviders
-     shared-mime-info
-     tracker
-     tracker-miners
-diff --git a/pkgs/desktops/gnome/misc/nautilus-python/default.nix b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-index db304bcf5859..7bc446a29de0 100644
---- a/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-+++ b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-     "PYTHON_LIB_LOC=${python3}/lib"
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-clang-build-issues.patch";
+-      url = "https://gitlab.gnome.org/GNOME/console/-/commit/0e29a417d52e27da62f5cac461400be6a764dc65.patch";
+-      sha256 = "sha256-5ORNZOxjC5dMk9VKaBcJu5OV1SEZo9SNUbN4Ob5hVJs=";
+-    })
+-
+-    # Fix Nautilus extension in 43.
+-    # https://gitlab.gnome.org/GNOME/console/-/merge_requests/104
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/console/-/commit/e0131faeabdce95bfe1ea260b1ed439120abf1db.patch";
+-      sha256 = "56lw/lTshVVda31ohcS8j38JL4UwyvtmSLEYkUMYylY=";
+-    })
+-  ];
+-
+   buildInputs = [
+     gettext
+     libgtop
+-    gtk3
+-    libhandy
++    gtk4
++    libadwaita
+     pcre2
+-    vte
+-  ] ++ lib.optionals stdenv.isLinux [
+-    gnome.nautilus
++    vte-gtk4
    ];
  
--  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
-+  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-4";
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+-    git
+     meson
+     ninja
+     pkg-config
+     python3
+-    sassc
+-    wrapGAppsHook
+-  ];
+-
+-  mesonFlags = lib.optionals (!stdenv.isLinux) [
+-    "-Dnautilus=disabled"
++    wrapGAppsHook4
+   ];
  
    passthru = {
-     updateScript = gnome.updateScript {
