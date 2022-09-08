@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.pylitterbot: 2022.7.0 -> 2022.8.0
-Date: Wed, 07 Sep 2022 23:39:25 +0000
-Message-ID: <185538.merged.1662593965@nixpkgs.nixlore.dev>
-In-Reply-To: <185538@nixpkgs.nixlore.dev>
-References: <185538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.0.1 WIP
+Date: Thu, 08 Sep 2022 00:04:35 +0000
+Message-ID: <185420.c1240036020@nixpkgs.nixlore.dev>
+In-Reply-To: <185420@nixpkgs.nixlore.dev>
+References: <185420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185538
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185420#issuecomment-1240036020
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Superseded by #190218.
