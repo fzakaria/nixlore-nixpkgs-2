@@ -1,29 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nativeBuildInputs do not work
-Date: Thu, 08 Sep 2022 16:08:03 +0000
-Message-ID: <190289.c1240924549@nixpkgs.nixlore.dev>
-In-Reply-To: <190289@nixpkgs.nixlore.dev>
-References: <190289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.25 -> 0.8.9.26
+Date: Thu, 08 Sep 2022 16:08:35 +0000
+Message-ID: <190351.r1101020283@nixpkgs.nixlore.dev>
+In-Reply-To: <190351@nixpkgs.nixlore.dev>
+References: <190351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190289#issuecomment-1240924549
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190351#pullrequestreview-1101020283
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for splicing to work `callPackage` has to be used
+Approved.
 
-the following works
+I built it and it worked.
 
-```nix
-let
-  pkgs = (import ./. { crossSystem.system = "aarch64-linux"; });
-in
-
-pkgs.callPackage
-  ({ runCommand, jq }:
-    runCommand "test" { nativeBuildInputs = [ jq ]; } "jq > $out"
-  )
-{ }
-```
+Reviewed-by: contrun <contrun@users.noreply.github.com>
