@@ -1,38 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove dropped dependency
-Date: Thu, 08 Sep 2022 14:57:48 +0000
-Message-ID: <190349.patch.7b0e5ec5d888@nixpkgs.nixlore.dev>
-In-Reply-To: <190349@nixpkgs.nixlore.dev>
-References: <190349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastbencode: 0.0.9 -> 0.0.11
+Date: Thu, 08 Sep 2022 14:59:25 +0000
+Message-ID: <190331.merged.1662649165@nixpkgs.nixlore.dev>
+In-Reply-To: <190331@nixpkgs.nixlore.dev>
+References: <190331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190349/commits/7b0e5ec5d88835e9d5524d7048f1030acdabee15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190331
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythonfinder/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pythonfinder/default.nix b/pkgs/development/python-modules/pythonfinder/default.nix
-index 1d13b657233f..64879d01969f 100644
---- a/pkgs/development/python-modules/pythonfinder/default.nix
-+++ b/pkgs/development/python-modules/pythonfinder/default.nix
-@@ -6,7 +6,6 @@
- , attrs
- , cached-property
- , click
--, six
- , packaging
- , pytest-cov
- , pytest-timeout
-@@ -28,7 +27,6 @@ buildPythonPackage rec {
-     attrs
-     cached-property
-     click
--    six
-     packaging
-   ];
- 
+Merged into master as aeda5f2b74f5a0a75fb6926143081d58a8fb8e3c.
