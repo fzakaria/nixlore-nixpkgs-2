@@ -1,77 +1,328 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] dotnetCorePackages.hello: add sdk console template as a package
-Date: Thu, 08 Sep 2022 13:05:51 +0000
-Message-ID: <190330.patch.524e761e21f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] wip
+Date: Thu, 08 Sep 2022 13:05:52 +0000
+Message-ID: <190330.patch.18fb2a08e413@nixpkgs.nixlore.dev>
 In-Reply-To: <190330@nixpkgs.nixlore.dev>
 References: <190330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/524e761e21f8470aa8424ee1dfd67302196a2ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/18fb2a08e4136e48fcb243292e1cfd9f9a3f737c
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/default.nix |  2 ++
- .../compilers/dotnet/hello/default.nix        | 30 +++++++++++++++++++
- .../compilers/dotnet/hello/deps.nix           |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/compilers/dotnet/hello/default.nix
- create mode 100644 pkgs/development/compilers/dotnet/hello/deps.nix
+ .../dotnet/build-dotnet-module/default.nix    | 28 ++++++++++-----
+ .../build-dotnet-module/hooks/default.nix     |  3 +-
+ .../hooks/dotnet-install-hook.sh              |  6 +++-
+ .../compilers/dotnet/build-dotnet.nix         |  3 ++
+ pkgs/development/compilers/dotnet/default.nix |  7 +++-
+ .../github-runner/default.nix                 |  5 ++-
+ .../tools/omnisharp-roslyn/default.nix        | 35 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  6 ++--
+ 8 files changed, 58 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index 394106793ef8..b34d85ff601a 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -58,4 +58,6 @@ rec {
-     libraryFramework = "netstandard2.0";
-     testFramework = "net5.0";
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index bb4a1bf6374c..75583159a387 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -73,9 +73,9 @@
+ , selfContainedBuild ? false
+ , useAppHost ? true
+   # The dotnet SDK to use.
+-, dotnet-sdk ? dotnetCorePackages.sdk_6_0
++, dotnet-sdk ? dotnetCorePackages.sdk
+   # The dotnet runtime to use.
+-, dotnet-runtime ? dotnetCorePackages.runtime_6_0
++, dotnet-runtime ? dotnetCorePackages.runtime
+   # The dotnet SDK to run tests against. This can differentiate from the SDK compiled against.
+ , dotnet-test-sdk ? dotnet-sdk
+ , ...
+@@ -89,6 +89,7 @@ let
+ 
+   inherit (callPackage ./hooks {
+     inherit dotnet-sdk dotnet-test-sdk disabledTests nuget-source dotnet-runtime runtimeDeps buildType;
++    nuget = dotnetPackages.Nuget;
+   }) dotnetConfigureHook dotnetBuildHook dotnetCheckHook dotnetInstallHook dotnetFixupHook;
+ 
+   localDeps =
+@@ -124,8 +125,10 @@ let
+     name = "${name}-nuget-source";
+     paths = [ dependenciesSource sdkSource ];
+   };
+-in
+-stdenvNoCC.mkDerivation (args // {
++
++  NUGET_FALLBACK_PACKAGES = lib.concatStringsSep ";" (map (p: "${lib.getLib p}/share/nuget/packages") (args.buildInputs or []));
++
++in stdenvNoCC.mkDerivation (args // {
+   nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
+     dotnetConfigureHook
+     dotnetBuildHook
+@@ -138,9 +141,10 @@ stdenvNoCC.mkDerivation (args // {
+     dotnet-sdk
+   ];
+ 
+-  makeWrapperArgs = args.makeWrapperArgs or [ ] ++ [
+-    "--prefix LD_LIBRARY_PATH : ${dotnet-sdk.icu}/lib"
+-  ];
++  makeWrapperArgs =
++    args.makeWrapperArgs or [ ] ++
++    lib.optional (dotnet-sdk ? icu)
++      "--prefix LD_LIBRARY_PATH : ${dotnet-sdk.icu}/lib";
+ 
+   # Stripping breaks the executable
+   dontStrip = args.dontStrip or true;
+@@ -148,7 +152,7 @@ stdenvNoCC.mkDerivation (args // {
+   # gappsWrapperArgs gets included when wrapping for dotnet, as to avoid double wrapping
+   dontWrapGApps = args.dontWrapGApps or true;
+ 
+-  inherit selfContainedBuild useAppHost;
++  inherit selfContainedBuild useAppHost NUGET_FALLBACK_PACKAGES;
+ 
+   passthru = {
+     inherit nuget-source;
+@@ -206,6 +210,12 @@ stdenvNoCC.mkDerivation (args // {
+ 
+         trap exitTrap EXIT INT TERM
+ 
++        # this needs to be done in src/ in case there's a local config which
++        # clears the global sources
++        dotnet nuget add source -n sdk "${dotnet-sdk.packages}"
++
++        export NUGET_FALLBACK_PACKAGES='${NUGET_FALLBACK_PACKAGES}'
++
+         dotnetRestore() {
+             local -r project="''${1-}"
+             local -r rid="$2"
+@@ -250,7 +260,7 @@ stdenvNoCC.mkDerivation (args // {
+ 
+         echo "Writing lockfile..."
+         echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$depsFile"
+-        nuget-to-nix "$tmp/nuget_pkgs" "${sdkDeps}" >> "$depsFile"
++        nuget-to-nix "$tmp/nuget_pkgs" >> "$depsFile"
+         echo "Succesfully wrote lockfile to $depsFile"
+       '';
+   } // args.passthru or { };
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+index 1cc88602ff4c..074f23d82a76 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+@@ -7,6 +7,7 @@
+ , disabledTests
+ , nuget-source
+ , dotnet-runtime
++, nuget
+ , runtimeDeps
+ , buildType
+ }:
+@@ -47,7 +48,7 @@ in
+   dotnetInstallHook = callPackage ({ }:
+     makeSetupHook {
+       name = "dotnet-install-hook";
+-      deps = [ dotnet-sdk ];
++      deps = [ dotnet-sdk nuget ];
+       substitutions = {
+         inherit buildType;
+       };
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+index 196d2ca1af7a..b9089d2e23fb 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+@@ -34,7 +34,7 @@ dotnetInstallHook() {
+          env dotnet pack ${project-} \
+              -p:ContinuousIntegrationBuild=true \
+              -p:Deterministic=true \
+-             --output "$out/share" \
++             --output "$out/share/nuget/source" \
+              --configuration "@buildType@" \
+              --no-build \
+              ${dotnetPackFlags[@]}  \
+@@ -59,6 +59,10 @@ dotnetInstallHook() {
+         fi
+     fi
+ 
++    for package in "$out"/share/nuget/source/*.nupkg; do
++        nuget add "$package" -source "$out"/share/nuget/packages -expand
++    done
++
+     runHook postInstall
+ 
+     echo "Finished dotnetInstallHook"
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 69d96fff337f..f1dce7e87ba7 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -25,6 +25,8 @@ assert if type == "sdk" then packages != null else true;
+ , runCommand
+ , writeShellScript
+ , mkNugetDeps
++, unzip
++, zip
+ }:
+ 
+ let
+@@ -41,6 +43,7 @@ let
+     runtime = ".NET Runtime ${version}";
+     sdk = ".NET SDK ${version}";
    };
 +
-+  hello = callPackage ./hello {};
- } // dotnet_3_1 // dotnet_5_0 // dotnet_6_0 // dotnet_7_0
-diff --git a/pkgs/development/compilers/dotnet/hello/default.nix b/pkgs/development/compilers/dotnet/hello/default.nix
-new file mode 100644
-index 000000000000..10a3057d922b
---- /dev/null
-+++ b/pkgs/development/compilers/dotnet/hello/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv
-+, buildDotnetModule
+ in
+ stdenv.mkDerivation (finalAttrs: rec {
+   inherit pname version;
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index b34d85ff601a..d6f74088c2fc 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -40,7 +40,12 @@ rec {
+   sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
+   sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
+ 
+-  sdk = callPackage ./sdk { inherit (buildAttrs) buildNetSdk; };
++  sdk_6_0_source = callPackage ./sdk { inherit (buildAttrs) buildNetSdk; };
++  # sdk =
++  #   if lib.elem stdenv.hostPlatform.system sdk_6_0_source.meta.platforms
++  #   then sdk_6_0_source
++  #   else dotnet_6_0.sdk_6_0;
++  sdk = dotnet_6_0.sdk_6_0;
+ 
+   newtonsoft-json_11 = callPackage ./newtonsoft-json {
+     version = "11.0.2";
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index 31d009acf3df..7373feb35789 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -11,6 +11,7 @@
+ , libkrb5
+ , lib
+ , linkFarmFromDrvs
++, symlinkJoin
+ , lttng-ust
+ , makeWrapper
+ , nodejs-16_x
+@@ -319,13 +320,15 @@ stdenv.mkDerivation rec {
+ 
+       mkdir nuget_pkgs
+ 
++      dotnet nuget add source -n sdk "${dotnetSdk.packages}"
++
+       ${lib.concatMapStrings (rid: ''
+       printf "\n* Restore ${pname} (${rid}) dotnet project\n"
+       dotnet restore src/ActionsRunner.sln --packages nuget_pkgs --no-cache --force --runtime "${rid}"
+       '') (lib.attrValues runtimeIds)}
+ 
+       printf "\n* Make %s file\n" "$(basename "$deps_file")"
+-      nuget-to-nix "$workdir/nuget_pkgs" "${dotnetSdk.packages}" > "$deps_file"
++      nuget-to-nix "$workdir/nuget_pkgs" > "$deps_file"
+       printf "\n* Dependency file writen to %s" "$deps_file"
+     '';
+   };
+diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+index e75f9c8ebbdb..b6fa85a0b3c7 100644
+--- a/pkgs/development/tools/omnisharp-roslyn/default.nix
++++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
+@@ -1,5 +1,7 @@
+ { buildDotnetModule
+ , dotnetCorePackages
 +, dotnet-sdk
-+}: let finalPackage = buildDotnetModule {
-+  name = "dotnet-console-template";
++, dotnet-runtime
+ , fetchFromGitHub
+ , icu
+ , lib
+@@ -8,9 +10,6 @@
+ , runCommand
+ , expect
+ }:
+-let
+-  inherit (dotnetCorePackages) sdk_6_0 runtime_6_0;
+-in
+ let finalPackage = buildDotnetModule rec {
+   pname = "omnisharp-roslyn";
+   version = "1.39.1";
+@@ -29,16 +28,24 @@ let finalPackage = buildDotnetModule rec {
+     patchelf
+   ];
+ 
++  buildInputs = with dotnetCorePackages; [
++    newtonsoft-json_11
++    newtonsoft-json_13
++  ];
 +
-+  nativeBuildInputs = [ dotnet-sdk ];
-+
-+  unpackPhase = ''
-+    dotnet new console -n hello
-+    rm -fr hello/obj
-+  '';
-+
-+  sourceRoot = "hello";
-+
-+  nugetDeps = ./deps.nix;
-+
-+  projectFile = "hello.csproj";
-+
-+  passthru.tests = {
-+    smoke-test = stdenv.mkDerivation {
-+      name = "dotnet-console-template-test";
-+      nativeBuildInputs = [ finalPackage ];
-+      buildCommand = ''
-+        output=$(hello)
-+        [ "$output" = "Hello, World!" ] && touch "$out"
-+      '';
-+    };
-+  };
-+}; in finalPackage
-diff --git a/pkgs/development/compilers/dotnet/hello/deps.nix b/pkgs/development/compilers/dotnet/hello/deps.nix
-new file mode 100644
-index 000000000000..a843945e72d9
---- /dev/null
-+++ b/pkgs/development/compilers/dotnet/hello/deps.nix
-@@ -0,0 +1,2 @@
-+{ fetchNuGet }: [
-+]
+   dotnetInstallFlags = [ "--framework net6.0" ];
+   dotnetBuildFlags = [ "--framework net6.0" "--no-self-contained" ];
+   dotnetFlags = [
++    "-nr:false"
+     # These flags are set by the cake build.
+     "-property:PackageVersion=${version}"
+     "-property:AssemblyVersion=${version}.0"
+     "-property:FileVersion=${version}.0"
+     "-property:InformationalVersion=${version}"
+-    "-property:RuntimeFrameworkVersion=${runtime_6_0.version}"
++    "-property:RuntimeFrameworkVersion=${dotnet-runtime.version}"
+     "-property:RollForward=LatestMajor"
++    # allow unsigned dependencies
++    "-property:DisabledWarnings=S8002"
+     "--runtime" (dotnet-sdk.systemToDotnetRid stdenv.hostPlatform.system)
+   ];
+ 
+@@ -46,29 +53,19 @@ let finalPackage = buildDotnetModule rec {
+     # Relax the version requirement
+     substituteInPlace global.json \
+       --replace '7.0.100-preview.4.22252.9' '${dotnet-sdk.version}'
+-    # Patch the project files so we can compile them properly
+-    for project in src/OmniSharp.Http.Driver/OmniSharp.Http.Driver.csproj src/OmniSharp.LanguageServerProtocol/OmniSharp.LanguageServerProtocol.csproj src/OmniSharp.Stdio.Driver/OmniSharp.Stdio.Driver.csproj; do
+-      substituteInPlace $project \
+-        --replace '<RuntimeIdentifiers>win7-x64;win7-x86;win10-arm64</RuntimeIdentifiers>' '<RuntimeIdentifiers>linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>'
+-    done
++    substituteInPlace build/Settings.props \
++      --replace '</NoWarn>' ';CS8002</NoWarn>'
+   '';
+ 
+   dontDotnetFixup = true; # we'll fix it ourselves
+-  postFixup = lib.optionalString stdenv.isLinux ''
+-    # Emulate what .NET 7 does to its binaries while a fix doesn't land in buildDotnetModule
+-    patchelf --set-interpreter $(patchelf --print-interpreter ${sdk_6_0}/dotnet) \
+-      --set-rpath $(patchelf --print-rpath ${sdk_6_0}/dotnet) \
+-      $out/lib/omnisharp-roslyn/OmniSharp
+-
+-  '' + ''
++  postFixup = ''
+     # Now create a wrapper without DOTNET_ROOT
+     # we explicitly don't set DOTNET_ROOT as it should get the one from PATH
+     # as you can use any .NET SDK higher than 6 to run OmniSharp and you most
+     # likely will NOT want the .NET 6 runtime running it (as it'll use that to
+     # detect the SDKs for its own use, so it's better to let it find it in PATH).
+     makeWrapper $out/lib/omnisharp-roslyn/OmniSharp $out/bin/OmniSharp \
+-      --prefix LD_LIBRARY_PATH : ${sdk_6_0.icu}/lib \
+-      --set-default DOTNET_ROOT ${sdk_6_0}
++      --set-default DOTNET_ROOT ${dotnet-sdk}
+ 
+     # Delete files to mimick hacks in https://github.com/OmniSharp/omnisharp-roslyn/blob/bdc14ca/build.cake#L594
+     rm $out/lib/omnisharp-roslyn/NuGet.*.dll
+@@ -94,7 +91,7 @@ let finalPackage = buildDotnetModule rec {
+       touch $out
+     '';
+ 
+-    with-sdk = runCommand "with-sdk" { nativeBuildInputs = [ finalPackage sdk_6_0 expect ]; meta.timeout = 60; } ''
++    with-sdk = runCommand "with-sdk" { nativeBuildInputs = [ finalPackage dotnet-sdk expect ]; meta.timeout = 60; } ''
+       HOME=$TMPDIR
+       expect <<"EOF"
+         spawn OmniSharp
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec177e97af16..4a27abdd81f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -635,9 +635,9 @@ with pkgs;
+   dotnet-aspnetcore_6 = dotnetCorePackages.aspnetcore_6_0;
+   dotnet-aspnetcore_7 = dotnetCorePackages.aspnetcore_7_0;
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+-  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_6_0;
++  dotnet-sdk = dotnetCorePackages.sdk;
++  dotnet-runtime = dotnetCorePackages.runtime;
++  dotnet-aspnetcore = dotnetCorePackages.aspnetcore;
+ 
+   buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
+   nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { };
