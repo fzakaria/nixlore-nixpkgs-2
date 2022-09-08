@@ -1,43 +1,75 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] snapcast: switch to packaged dependencies
-Date: Thu, 08 Sep 2022 21:30:14 +0000
-Message-ID: <190391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aixlog: init at 1.5.0
+Date: Thu, 08 Sep 2022 21:30:15 +0000
+Message-ID: <190391.patch.48b3da1dcd23@nixpkgs.nixlore.dev>
+In-Reply-To: <190391@nixpkgs.nixlore.dev>
+References: <190391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190391/commits/48b3da1dcd23c488ae854cc3b8b276264911e53e
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- aixlog: init at 1.5.0
-- popl: init at 1.3.0
-- snapcast: switch to packaged dependencies
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190391
-base-commit: 03a4ecfa386bfeb35e870e37dfe77645c3da98f8
+ pkgs/development/libraries/aixlog/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/aixlog/default.nix
+
+diff --git a/pkgs/development/libraries/aixlog/default.nix b/pkgs/development/libraries/aixlog/default.nix
+new file mode 100644
+index 000000000000..282b62702c75
+--- /dev/null
++++ b/pkgs/development/libraries/aixlog/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "aixlog";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = "badaix";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Xhle7SODRZlHT3798mYIzBi1Mqjz8ai74/UnbVWetiY=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src/include/aixlog.hpp $out/include/aixlog.hpp
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Header-only C++ logging library";
++    homepage = "https://github.com/badaix/aixlog";
++    changelog = "https://github.com/badaix/aixlog/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f241e01fbaf4..948d53623248 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1210,6 +1210,8 @@ with pkgs;
+ 
+   airwindows-lv2 = callPackage ../applications/audio/airwindows-lv2 { };
+ 
++  aixlog = callPackage ../development/libraries/aixlog { };
++
+   aj-snapshot  = callPackage ../applications/audio/aj-snapshot { };
+ 
+   ajour = callPackage ../tools/games/ajour {
