@@ -1,25 +1,25 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] gnome.gnome-logs: Fix test with GLib 2.73
-Date: Thu, 08 Sep 2022 00:04:33 +0000
-Message-ID: <190218.patch.0619380bf340@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] gnome.gnome-terminal: Fix build with Nautilus 43
+Date: Thu, 08 Sep 2022 00:04:34 +0000
+Message-ID: <190218.patch.8ba48e501326@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/0619380bf34039c98e73b450423ea3f0f3730d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/8ba48e5013267dc1babd5f615698d917c53bf6b7
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/apps/gnome-logs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../gnome/core/gnome-terminal/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-logs/default.nix b/pkgs/desktops/gnome/apps/gnome-logs/default.nix
-index 16d487867b8f..2fee3763c3ac 100644
---- a/pkgs/desktops/gnome/apps/gnome-logs/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-logs/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-terminal/default.nix b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
+index a8ca028b5558..14ee8e94337b 100644
+--- a/pkgs/desktops/gnome/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
 @@ -1,6 +1,7 @@
  { stdenv
  , lib
@@ -28,19 +28,39 @@ index 16d487867b8f..2fee3763c3ac 100644
  , meson
  , ninja
  , pkg-config
-@@ -29,6 +30,15 @@ stdenv.mkDerivation rec {
-     sha256 = "TV5FFp1r9DkC16npoHk8kW65LaumuoWzXI629nLNq9c=";
+@@ -10,6 +11,7 @@
+ , dconf
+ , nautilus
+ , glib
++, gtk4
+ , gtk3
+ , gsettings-desktop-schemas
+ , vte
+@@ -35,6 +37,19 @@ stdenv.mkDerivation rec {
+     sha256 = "+28g7h/yMamq7asT1dxuWmTJVXESJISLeQCG6IlZ03s=";
    };
  
 +  patches = [
-+    # Fix test with GLib 2.73
-+    # https://gitlab.gnome.org/GNOME/gnome-logs/-/merge_requests/41
++    # Fix Nautilus extension in 43.
++    # https://gitlab.gnome.org/GNOME/gnome-terminal/-/issues/7911
++    (fetchurl {
++      url = "https://gitlab.gnome.org/GNOME/gnome-terminal/-/commit/e0999b42fb4954d3935f1705bea54b99a45734e5.patch";
++      sha256 = "2+25xXXiVtIeq/Djo/kvVHaSmYjgGYUqK6OMHU7kPKc=";
++    })
 +    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-logs/-/commit/724a1faedade8ec39effc86d0b52b96f351579c2.patch";
-+      sha256 = "bOY9OQMuIV8QEaFQxfUJ+//m4qYZlxsKEF3bFANlmXo=";
++      url = "https://gitlab.gnome.org/GNOME/gnome-terminal/-/commit/17f4ad7909c819f0fe574d723de119dc10ec397f.patch";
++      sha256 = "6BIfp9qNecqJHify7qyjzgdfXrs8EvafeXiqHPL54Eg=";
 +    })
 +  ];
 +
    nativeBuildInputs = [
-     python3
      meson
+     ninja
+@@ -55,6 +70,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
++    gtk4
+     gtk3
+     gsettings-desktop-schemas
+     vte
