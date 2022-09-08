@@ -1,82 +1,34 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_shotwell:_0.30.16_=E2=86=92_0.31.5?=
-Date: Thu, 08 Sep 2022 00:04:20 +0000
-Message-ID: <190218.patch.9610d47cf9a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] modemmanager: disable tests
+Date: Thu, 08 Sep 2022 00:04:21 +0000
+Message-ID: <190218.patch.2c40baad4cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/9610d47cf9a3d728585a65232693be0872887b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/2c40baad4cf2999b5ace2c87cd8196794cd64d37
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/shotwell/-/compare/shotwell-0.30.16...shotwell-0.31.5
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+They are failing with GLib 2.73.2
 ---
- pkgs/applications/graphics/shotwell/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/tools/networking/modemmanager/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index a4eb30682397..251dfdef32f4 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -6,11 +6,11 @@
- , libexif
- , libgphoto2
- , libwebp
--, libsoup
-+, libsoup_3
- , libxml2
- , vala
- , sqlite
--, webkitgtk
-+, webkitgtk_4_1
- , pkg-config
- , gnome
- , gst_all_1
-@@ -30,7 +30,6 @@
- , wrapGAppsHook
- , gobject-introspection
- , itstool
--, libgdata
- , libchamplain
- , libsecret
- , gsettings-desktop-schemas
-@@ -41,11 +40,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shotwell";
--  version = "0.30.16";
-+  version = "0.31.5";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-yYgs+9rTA8uBYbFJrLtMYX++fKn2q24i0XTiRH51GPo=";
-+    sha256 = "sha256-OwSPxs6ZsjLR4OqbjbB0CDyGyI07bWMTaiz4IXqkXBk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -66,10 +65,10 @@ stdenv.mkDerivation rec {
-     libexif
-     libgphoto2
-     libwebp
--    libsoup
-+    libsoup_3
-     libxml2
-     sqlite
--    webkitgtk
-+    webkitgtk_4_1
-     gst_all_1.gstreamer
-     gst_all_1.gst-libav
-     gst_all_1.gst-plugins-base
-@@ -87,7 +86,6 @@ stdenv.mkDerivation rec {
-     librest
-     gcr
-     gnome.adwaita-icon-theme
--    libgdata
-     libchamplain
-     libsecret
-   ];
+diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+index 76459d6d82d0..bd109834907f 100644
+--- a/pkgs/tools/networking/modemmanager/default.nix
++++ b/pkgs/tools/networking/modemmanager/default.nix
+@@ -40,7 +40,9 @@ stdenv.mkDerivation rec {
+   # load libraries from the install path, which doesn't usually exist
+   # when `make check' is run.  So to work around that, we run it as an
+   # install check instead, when those paths will have been created.
+-  doInstallCheck = true;
++  # Failing with GLib 2.73.2
++  # https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/issues/601
++  doInstallCheck = false;
+   preInstallCheck = ''
+     export G_TEST_DBUS_DAEMON="${dbus.daemon}/bin/dbus-daemon"
+     patchShebangs tools/tests/test-wrapper.sh
