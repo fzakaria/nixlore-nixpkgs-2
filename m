@@ -1,21 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 08 Sep 2022 12:23:56 +0000
-Message-ID: <190129.rc965895498@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.rc965515728@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.rc965515728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] python3Packages.nose: fix cross-compiling
+Date: Thu, 08 Sep 2022 12:24:11 +0000
+Message-ID: <190324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965895498
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190324
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/omnisharp-roslyn/updater.sh b/pkgs/development/tools/omnisharp-roslyn/updater.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix
-> +#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix xmlstarlet dotnet-sdk
+Bot-based backport to `staging-22.05`, triggered by a label in #189601.
 
-It actually seems to work for me with both the source and binary sdks.  Could it have something to do with setting RuntimeFrameworkVersion?  In any case, I think it can be removed.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190324
+base-commit: 8c14c73df244b031bfcf9b856b12b34f9fa948ec
