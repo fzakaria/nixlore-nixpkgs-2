@@ -1,15 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add repositoryFile option
-Date: Thu, 25 Aug 2022 14:11:30 +0000
-Message-ID: <107404.closed.1661436690@nixpkgs.nixlore.dev>
-In-Reply-To: <107404@nixpkgs.nixlore.dev>
-References: <107404@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PDFium
+Date: Thu, 08 Sep 2022 15:43:01 +0000
+Message-ID: <107451.c1240894751@nixpkgs.nixlore.dev>
+In-Reply-To: <107451@nixpkgs.nixlore.dev>
+References: <107451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107404
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107451#issuecomment-1240894751
+X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I also need PDFium.
