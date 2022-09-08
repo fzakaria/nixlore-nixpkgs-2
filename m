@@ -1,84 +1,653 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uvesafb/v86d seems to conflict with a hardening option
-Date: Thu, 08 Sep 2022 17:08:53 +0000
-Message-ID: <190363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/gear: 22.08.0 -> 22.08.1
+Date: Thu, 08 Sep 2022 17:13:34 +0000
+Message-ID: <190334.c1240994176@nixpkgs.nixlore.dev>
+In-Reply-To: <190334@nixpkgs.nixlore.dev>
+References: <190334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190363
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190334#issuecomment-1240994176
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-v86d via uvesafb refuses to work because some kind of hardening error
+Result of `nixpkgs-review pr 190334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add this module to a MBR based system via imports
-```nix
-{config, pkgs, lib, ...}: {
-  boot.plymouth = {
-    enable = true;
-    theme = "breeze";
-  };
-  boot.initrd.kernelModules = [ "uvesafb" ];
-  boot.initrd.extraFiles."/usr/v86d".source = config.boot.kernelPackages.v86d;
-  boot.kernelParams = [
-    "video=uvesafb:mode:${config.boot.loader.grub.gfxmodeBios}-32,mtrr:3,ywrap"
-    ''uvesafb.v86d="${config.boot.kernelPackages.v86d}/bin/v86d"''
-  ];
-}
-```
-2. Apply the config
-3. Reboot
-4. See logs from about the time you boot up the machine via `journalctl -r`
+  446 packages marked as broken and skipped:
 
-### Expected behavior
-Screen showing that uvesafb module is loading then plymouth kicking in
+- akonadi
+- akregator
+- angelfish
+- ark
+- bomber
+- bovo
+- dolphin
+- dragon
+- elisa
+- falkon
+- ffmpegthumbs
+- filelight
+- granatier
+- gwenview
+- k3b
+- kaddressbook
+- kalendar
+- kalzium
+- kapman
+- kapptemplate
+- kate
+- katomic
+- kblackbox
+- kblocks
+- kbounce
+- kcachegrind
+- kcalc
+- kcharselect
+- kcolorchooser
+- kdeconnect
+- kdenlive
+- kdeplasma-addons
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- kdf
+- kdialog
+- kdiamond
+- keditbookmarks
+- kexi
+- kfind
+- kfloppy
+- kget
+- kgpg
+- khelpcenter
+- kig
+- kigo
+- killbots
+- kitinerary
+- kleopatra
+- klettres
+- klines
+- kmag
+- kmail
+- kmines
+- kmix
+- kmplot
+- knavalbattle
+- knetwalk
+- knights
+- kollision
+- kolourpaint
+- kompare
+- konsole
+- kontact
+- konversation
+- korganizer
+- kpkpass
+- krdc
+- kreversi
+- krfb
+- kshisen
+- ksquares
+- ksystemlog
+- kteatime
+- ktimer
+- ktorrent
+- ktouch
+- kturtle
+- kwalletmanager
+- kwave
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadi-mime
+- libsForQt512.akonadi-notes
+- libsForQt512.akonadi-search
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.angelfish
+- libsForQt512.ark
+- libsForQt512.baloo-widgets
+- libsForQt512.bomber
+- libsForQt512.bovo
+- libsForQt512.calendarsupport
+- libsForQt512.dolphin
+- libsForQt512.dolphin-plugins
+- libsForQt512.dragon
+- libsForQt512.elisa
+- libsForQt512.eventviews
+- libsForQt512.falkon
+- libsForQt512.ffmpegthumbs
+- libsForQt512.filelight
+- libsForQt512.granatier
+- libsForQt512.grantleetheme
+- libsForQt512.gwenview
+- libsForQt512.incidenceeditor
+- libsForQt512.k3b
+- libsForQt512.kaccounts-integration
+- libsForQt512.kaccounts-providers
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kalendar
+- libsForQt512.kalzium
+- libsForQt512.kamoso
+- libsForQt512.kapman
+- libsForQt512.kapptemplate
+- libsForQt512.kate
+- libsForQt512.katomic
+- libsForQt512.kblackbox
+- libsForQt512.kblocks
+- libsForQt512.kbounce
+- libsForQt512.kbreakout
+- libsForQt512.kcachegrind
+- libsForQt512.kcalc
+- libsForQt512.kcalutils
+- libsForQt512.kcharselect
+- libsForQt512.kcolorchooser
+- libsForQt512.kdebugsettings
+- libsForQt512.kdeconnect-kde
+- libsForQt512.kdegraphics-mobipocket
+- libsForQt512.kdegraphics-thumbnailers
+- libsForQt512.kdenetwork-filesharing
+- libsForQt512.kdenlive
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kdev-php
+- libsForQt512.kdev-python
+- libsForQt512.kdevelop
+- libsForQt512.kdevelop-unwrapped
+- libsForQt512.kdf
+- libsForQt512.kdialog
+- libsForQt512.kdiamond
+- libsForQt512.keditbookmarks
+- libsForQt512.kfind
+- libsForQt512.kfloppy
+- libsForQt512.kgeography
+- libsForQt512.kget
+- libsForQt512.kgpg
+- libsForQt512.khelpcenter
+- libsForQt512.kidentitymanagement
+- libsForQt512.kig
+- libsForQt512.kigo
+- libsForQt512.killbots
+- libsForQt512.kimap
+- libsForQt512.kio-extras
+- libsForQt512.kio-gdrive
+- libsForQt512.kipi-plugins
+- libsForQt512.kirigami-gallery
+- libsForQt512.kitinerary
+- libsForQt512.kldap
+- libsForQt512.kleopatra
+- libsForQt512.klettres
+- libsForQt512.klines
+- libsForQt512.kmag
+- libsForQt512.kmahjongg
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.kmbox
+- libsForQt512.kmime
+- libsForQt512.kmines
+- libsForQt512.kmix
+- libsForQt512.kmousetool
+- libsForQt512.kmplot
+- libsForQt512.knavalbattle
+- libsForQt512.knetwalk
+- libsForQt512.knights
+- libsForQt512.knotes
+- libsForQt512.koko
+- libsForQt512.kolf
+- libsForQt512.kollision
+- libsForQt512.kolourpaint
+- libsForQt512.kompare
+- libsForQt512.konqueror
+- libsForQt512.konquest
+- libsForQt512.konsole
+- libsForQt512.kontact
+- libsForQt512.kontactinterface
+- libsForQt512.konversation
+- libsForQt512.korganizer
+- libsForQt512.kpat
+- libsForQt512.kpimtextedit
+- libsForQt512.kpkpass
+- libsForQt512.kpublictransport
+- libsForQt512.kpurpose
+- libsForQt512.kqtquickcharts
+- libsForQt512.krdc
+- libsForQt512.kreport
+- libsForQt512.kreversi
+- libsForQt512.krfb
+- libsForQt512.kruler
+- libsForQt512.ksanecore
+- libsForQt512.kshisen
+- libsForQt512.ksmtp
+- libsForQt512.kspaceduel
+- libsForQt512.ksquares
+- libsForQt512.ksudoku
+- libsForQt512.ksystemlog
+- libsForQt512.kteatime
+- libsForQt512.ktimer
+- libsForQt512.ktnef
+- libsForQt512.ktorrent
+- libsForQt512.ktouch
+- libsForQt512.ktrip
+- libsForQt512.kturtle
+- libsForQt512.kwalletmanager
+- libsForQt512.kwave
+- libsForQt512.libgravatar
+- libsForQt512.libkcddb
+- libsForQt512.libkdcraw
+- libsForQt512.libkdegames
+- libsForQt512.libkdepim
+- libsForQt512.libkexiv2
+- libsForQt512.libkgapi
+- libsForQt512.libkipi
+- libsForQt512.libkleo
+- libsForQt512.libkmahjongg
+- libsForQt512.libkomparediff2
+- libsForQt512.libksane
+- libsForQt512.libksieve
+- libsForQt512.libktorrent
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.marble
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.minuet
+- libsForQt512.okular
+- libsForQt512.picmi
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.print-manager
+- libsForQt512.rocs
+- libsForQt512.skanlite
+- libsForQt512.skanpage
+- libsForQt512.soundkonverter
+- libsForQt512.spectacle
+- libsForQt512.umbrello
+- libsForQt512.yakuake
+- libsForQt512.zanshin
+- libsForQt514.akonadi
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-calendar-tools
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadi-mime
+- libsForQt514.akonadi-notes
+- libsForQt514.akonadi-search
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.angelfish
+- libsForQt514.ark
+- libsForQt514.baloo-widgets
+- libsForQt514.bomber
+- libsForQt514.bovo
+- libsForQt514.calendarsupport
+- libsForQt514.dolphin
+- libsForQt514.dolphin-plugins
+- libsForQt514.dragon
+- libsForQt514.elisa
+- libsForQt514.eventviews
+- libsForQt514.falkon
+- libsForQt514.ffmpegthumbs
+- libsForQt514.filelight
+- libsForQt514.granatier
+- libsForQt514.grantleetheme
+- libsForQt514.gwenview
+- libsForQt514.incidenceeditor
+- libsForQt514.k3b
+- libsForQt514.kaccounts-integration
+- libsForQt514.kaccounts-providers
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kalendar
+- libsForQt514.kalzium
+- libsForQt514.kamoso
+- libsForQt514.kapman
+- libsForQt514.kapptemplate
+- libsForQt514.kate
+- libsForQt514.katomic
+- libsForQt514.kblackbox
+- libsForQt514.kblocks
+- libsForQt514.kbounce
+- libsForQt514.kbreakout
+- libsForQt514.kcachegrind
+- libsForQt514.kcalc
+- libsForQt514.kcalutils
+- libsForQt514.kcharselect
+- libsForQt514.kcolorchooser
+- libsForQt514.kdebugsettings
+- libsForQt514.kdeconnect-kde
+- libsForQt514.kdegraphics-mobipocket
+- libsForQt514.kdegraphics-thumbnailers
+- libsForQt514.kdenetwork-filesharing
+- libsForQt514.kdenlive
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kdev-php
+- libsForQt514.kdev-python
+- libsForQt514.kdevelop
+- libsForQt514.kdevelop-unwrapped
+- libsForQt514.kdf
+- libsForQt514.kdialog
+- libsForQt514.kdiamond
+- libsForQt514.keditbookmarks
+- libsForQt514.kfind
+- libsForQt514.kfloppy
+- libsForQt514.kgeography
+- libsForQt514.kget
+- libsForQt514.kgpg
+- libsForQt514.khelpcenter
+- libsForQt514.kidentitymanagement
+- libsForQt514.kig
+- libsForQt514.kigo
+- libsForQt514.killbots
+- libsForQt514.kimap
+- libsForQt514.kio-extras
+- libsForQt514.kio-gdrive
+- libsForQt514.kipi-plugins
+- libsForQt514.kirigami-gallery
+- libsForQt514.kitinerary
+- libsForQt514.kldap
+- libsForQt514.kleopatra
+- libsForQt514.klettres
+- libsForQt514.klines
+- libsForQt514.kmag
+- libsForQt514.kmahjongg
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.kmbox
+- libsForQt514.kmime
+- libsForQt514.kmines
+- libsForQt514.kmix
+- libsForQt514.kmousetool
+- libsForQt514.kmplot
+- libsForQt514.knavalbattle
+- libsForQt514.knetwalk
+- libsForQt514.knights
+- libsForQt514.knotes
+- libsForQt514.koko
+- libsForQt514.kolf
+- libsForQt514.kollision
+- libsForQt514.kolourpaint
+- libsForQt514.kompare
+- libsForQt514.konqueror
+- libsForQt514.konquest
+- libsForQt514.konsole
+- libsForQt514.kontact
+- libsForQt514.kontactinterface
+- libsForQt514.konversation
+- libsForQt514.korganizer
+- libsForQt514.kpat
+- libsForQt514.kpimtextedit
+- libsForQt514.kpkpass
+- libsForQt514.kpublictransport
+- libsForQt514.kpurpose
+- libsForQt514.kqtquickcharts
+- libsForQt514.krdc
+- libsForQt514.kreport
+- libsForQt514.kreversi
+- libsForQt514.krfb
+- libsForQt514.kruler
+- libsForQt514.ksanecore
+- libsForQt514.kshisen
+- libsForQt514.ksmtp
+- libsForQt514.kspaceduel
+- libsForQt514.ksquares
+- libsForQt514.ksudoku
+- libsForQt514.ksystemlog
+- libsForQt514.kteatime
+- libsForQt514.ktimer
+- libsForQt514.ktnef
+- libsForQt514.ktorrent
+- libsForQt514.ktouch
+- libsForQt514.ktrip
+- libsForQt514.kturtle
+- libsForQt514.kwalletmanager
+- libsForQt514.kwave
+- libsForQt514.libgravatar
+- libsForQt514.libkcddb
+- libsForQt514.libkdcraw
+- libsForQt514.libkdegames
+- libsForQt514.libkdepim
+- libsForQt514.libkexiv2
+- libsForQt514.libkgapi
+- libsForQt514.libkipi
+- libsForQt514.libkleo
+- libsForQt514.libkmahjongg
+- libsForQt514.libkomparediff2
+- libsForQt514.libksane
+- libsForQt514.libksieve
+- libsForQt514.libktorrent
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.marble
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.minuet
+- libsForQt514.okular
+- libsForQt514.picmi
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.print-manager
+- libsForQt514.rocs
+- libsForQt514.skanlite
+- libsForQt514.skanpage
+- libsForQt514.soundkonverter
+- libsForQt514.spectacle
+- libsForQt514.umbrello
+- libsForQt514.yakuake
+- libsForQt514.zanshin
+- marble
+- minuet
+- okular
+- picmi
+- plasma-browser-integration
+- plasma-desktop
+- skanlite
+- skanpage
+- spectacle
+- virtmanager-qt
+- yakuake
+- zanshin
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+  186 packages built:
 
-### Additional context
-Relevant logs
-```
-set 08 13:57:52 nixos stage-1-init: [Thu Sep  8 16:57:41 UTC 2022] Starting version 250.4
-set 08 13:57:52 nixos stage-1-init: [Thu Sep  8 16:57:41 UTC 2022] running udev...
-set 08 13:57:52 nixos kernel: device-mapper: ioctl: 4.45.0-ioctl (2021-03-22) initialised: dm-devel@redhat.com
-set 08 13:57:52 nixos stage-1-init: [Thu Sep  8 16:57:41 UTC 2022] loading module dm_mod...
-set 08 13:57:52 nixos kernel: uvesafb: probe of uvesafb.0 failed with error -22
-set 08 13:57:52 nixos kernel: uvesafb: vbe_init() failed with -22
-set 08 13:57:52 nixos kernel: uvesafb: Getting VBE info block failed (eax=0x4f00, err=1)
-set 08 13:57:52 nixos kernel: clocksource: Switched to clocksource tsc
-set 08 13:57:52 nixos kernel: clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x271785701be, max_idle_ns: 440795203568 ns
-set 08 13:57:52 nixos kernel: tsc: Refined TSC clocksource calibration: 2711.999 MHz
-set 08 13:57:52 nixos kernel: traps: v86d[117] general protection fault ip:40f479 sp:7fffecc8f808 error:0 in v86d[401000+10000]
-set 08 13:57:52 nixos kernel: process 'store/44n11ilfmv0nh0znng5a1d358d719c4z-v86d-0.1.10-5.15.59/bin/v86d' started with executable stack
-set 08 13:57:52 nixos stage-1-init: [Thu Sep  8 16:57:36 UTC 2022] loading module uvesafb...
-set 08 13:57:52 nixos kernel:     BOOT_IMAGE=(hd0,msdos1)/nix/store/15i6pvsw6kr0k2fgxdn5mn1158bk912k-linux-5.15.59/bzImage
-set 08 13:57:52 nixos kernel:     TERM=linux
-set 08 13:57:52 nixos kernel:     HOME=/
-set 08 13:57:52 nixos kernel:   with environment:
-set 08 13:57:52 nixos kernel:     splash
-set 08 13:57:52 nixos kernel:     /init
-set 08 13:57:52 nixos kernel:   with arguments:
-```
-### Notify maintainers
-@codyopel
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-lucasew@nixos ~ 0$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.59, NixOS, 22.05 (Quokka), 22.05.20220811.45c9736`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/etc/flake/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190363
+- ajour
+- calligra
+- digikam
+- kile
+- kmymoney
+- libsForQt5.akonadi
+- libsForQt5.akonadi-calendar
+- libsForQt5.akonadi-calendar-tools
+- libsForQt5.akonadi-contacts
+- libsForQt5.akonadi-import-wizard
+- libsForQt5.akonadi-mime
+- libsForQt5.akonadi-notes
+- libsForQt5.akonadi-search
+- libsForQt5.akonadiconsole
+- libsForQt5.akregator
+- libsForQt5.angelfish
+- libsForQt5.ark
+- libsForQt5.baloo-widgets
+- libsForQt5.bomber
+- libsForQt5.bovo
+- libsForQt5.calendarsupport
+- libsForQt5.dolphin
+- libsForQt5.dolphin-plugins
+- libsForQt5.dragon
+- libsForQt5.elisa
+- libsForQt5.eventviews
+- libsForQt5.falkon
+- libsForQt5.ffmpegthumbs
+- libsForQt5.filelight
+- libsForQt5.granatier
+- libsForQt5.grantleetheme
+- libsForQt5.gwenview
+- libsForQt5.incidenceeditor
+- libsForQt5.k3b
+- libsForQt5.kaccounts-integration
+- libsForQt5.kaccounts-providers
+- libsForQt5.kaddressbook
+- libsForQt5.kalarm
+- libsForQt5.kalendar
+- libsForQt5.kalzium
+- libsForQt5.kamoso
+- libsForQt5.kapman
+- libsForQt5.kapptemplate
+- libsForQt5.kate
+- libsForQt5.katomic
+- libsForQt5.kblackbox
+- libsForQt5.kblocks
+- libsForQt5.kbounce
+- libsForQt5.kbreakout
+- libsForQt5.kcachegrind
+- libsForQt5.kcalc
+- libsForQt5.kcalutils
+- libsForQt5.kcharselect
+- libsForQt5.kcolorchooser
+- libsForQt5.kdebugsettings
+- libsForQt5.kdeconnect-kde
+- libsForQt5.kdegraphics-mobipocket
+- libsForQt5.kdegraphics-thumbnailers
+- libsForQt5.kdenetwork-filesharing
+- libsForQt5.kdenlive
+- libsForQt5.kdepim-addons
+- libsForQt5.kdepim-runtime
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kdf
+- libsForQt5.kdialog
+- libsForQt5.kdiamond
+- libsForQt5.keditbookmarks
+- libsForQt5.kfind
+- libsForQt5.kfloppy
+- libsForQt5.kgeography
+- libsForQt5.kget
+- libsForQt5.kgpg
+- libsForQt5.khelpcenter
+- libsForQt5.kidentitymanagement
+- libsForQt5.kig
+- libsForQt5.kigo
+- libsForQt5.killbots
+- libsForQt5.kimap
+- libsForQt5.kio-extras
+- libsForQt5.kio-gdrive
+- libsForQt5.kipi-plugins
+- libsForQt5.kirigami-gallery
+- libsForQt5.kitinerary
+- libsForQt5.kldap
+- libsForQt5.kleopatra
+- libsForQt5.klettres
+- libsForQt5.klines
+- libsForQt5.kmag
+- libsForQt5.kmahjongg
+- libsForQt5.kmail
+- libsForQt5.kmail-account-wizard
+- libsForQt5.kmailtransport
+- libsForQt5.kmbox
+- libsForQt5.kmime
+- libsForQt5.kmines
+- libsForQt5.kmix
+- libsForQt5.kmousetool
+- libsForQt5.kmplot
+- libsForQt5.knavalbattle
+- libsForQt5.knetwalk
+- libsForQt5.knights
+- libsForQt5.knotes
+- libsForQt5.koko
+- libsForQt5.kolf
+- libsForQt5.kollision
+- libsForQt5.kolourpaint
+- libsForQt5.kompare
+- libsForQt5.konqueror
+- libsForQt5.konquest
+- libsForQt5.konsole
+- libsForQt5.kontact
+- libsForQt5.kontactinterface
+- libsForQt5.konversation
+- libsForQt5.korganizer
+- libsForQt5.kpat
+- libsForQt5.kpimtextedit
+- libsForQt5.kpkpass
+- libsForQt5.kpublictransport
+- libsForQt5.kpurpose
+- libsForQt5.kqtquickcharts
+- libsForQt5.krdc
+- libsForQt5.kreport
+- libsForQt5.kreversi
+- libsForQt5.krfb
+- libsForQt5.kruler
+- libsForQt5.ksanecore
+- libsForQt5.kshisen
+- libsForQt5.ksmtp
+- libsForQt5.kspaceduel
+- libsForQt5.ksquares
+- libsForQt5.ksudoku
+- libsForQt5.ksystemlog
+- libsForQt5.kteatime
+- libsForQt5.ktimer
+- libsForQt5.ktnef
+- libsForQt5.ktorrent
+- libsForQt5.ktouch
+- libsForQt5.ktrip
+- libsForQt5.kturtle
+- libsForQt5.kwalletmanager
+- libsForQt5.kwave
+- libsForQt5.libgravatar
+- libsForQt5.libkcddb
+- libsForQt5.libkdcraw
+- libsForQt5.libkdegames
+- libsForQt5.libkdepim
+- libsForQt5.libkexiv2
+- libsForQt5.libkgapi
+- libsForQt5.libkipi
+- libsForQt5.libkleo
+- libsForQt5.libkmahjongg
+- libsForQt5.libkomparediff2
+- libsForQt5.libksane
+- libsForQt5.libksieve
+- libsForQt5.libktorrent
+- libsForQt5.mailcommon
+- libsForQt5.mailimporter
+- libsForQt5.marble
+- libsForQt5.mbox-importer
+- libsForQt5.messagelib
+- libsForQt5.minuet
+- libsForQt5.okular
+- libsForQt5.picmi
+- libsForQt5.pim-data-exporter
+- libsForQt5.pim-sieve-editor
+- libsForQt5.pimcommon
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.print-manager
+- libsForQt5.rocs
+- libsForQt5.skanlite
+- libsForQt5.skanpage
+- libsForQt5.soundkonverter
+- libsForQt5.spectacle
+- libsForQt5.umbrello
+- libsForQt5.yakuake
+- libsForQt5.zanshin
+- qcachegrind
+- tellico
+- trojita
+- virt-manager-qt
+- zombietrackergps
