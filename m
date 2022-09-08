@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling aarch64-multiplatform elm package returns Error "attribute 'runtimeShell' missing"
-Date: Thu, 08 Sep 2022 12:06:52 +0000
-Message-ID: <188296.c1240627641@nixpkgs.nixlore.dev>
-In-Reply-To: <188296@nixpkgs.nixlore.dev>
-References: <188296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbluray: backport bugfix
+Date: Thu, 08 Sep 2022 12:58:39 +0000
+Message-ID: <188520.merged.1662641919@nixpkgs.nixlore.dev>
+In-Reply-To: <188520@nixpkgs.nixlore.dev>
+References: <188520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188296#issuecomment-1240627641
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188520
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The correct fix is to replace `pkgs.makeWrapper` with `pkgs.buildPackages.makeWrapper`, leaving everything as is. The magic splicing of `nativeBuildInputs` works also for `buildTools`, but both can only do this if the package is received as a direct `callPackage` argument and not taken from `pkgs` manually.
-
-Edit: This was done in c6568adb00.
+Merged into master as 38a99b8379236f22c3573b145ff9f1542b06e8ab.
