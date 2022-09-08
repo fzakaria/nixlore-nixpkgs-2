@@ -1,27 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 08 Sep 2022 12:55:22 +0000
-Message-ID: <190129.rc965935355@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.rc965504310@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.rc965504310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neil: 0.1.36 -> 0.1.45
+Date: Thu, 08 Sep 2022 12:55:32 +0000
+Message-ID: <190291.r1100695019@nixpkgs.nixlore.dev>
+In-Reply-To: <190291@nixpkgs.nixlore.dev>
+References: <190291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965935355
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190291#pullrequestreview-1100695019
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
-> @@ -0,0 +1,280 @@
-> [...]
-> +    src = with pkgs; runCommand "install-dotnet" ({
-> +      outputHashAlgo = "sha256";
-> +      outputHash = "sha256-IPQq9MyYrKhJaF85+EBVgT9+N9K1cnhBYPiEcxBbGDk=";
-> +      outputHashMode = "recursive";
-> +      nativeBuildInputs = [ curl cacert ];
-> +    }) ''
-> +    bash <(curl -sSL https://dot.net/v1/dotnet-install.sh) \
-> +      --version 6.0.107 --install-dir $out
+Approved.
 
-I see, but if we'll need to download a prebuild SDK to bootstrap it regardless, I don't really see much benefit to the 2-stage approach, what can it provide compared to the current approach (to compensate compiling the SDK twice)?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
