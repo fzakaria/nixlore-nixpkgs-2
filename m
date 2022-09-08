@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadnix: 0.1.6 -> 0.1.7
-Date: Thu, 08 Sep 2022 18:17:21 +0000
-Message-ID: <190360.merged.1662661041@nixpkgs.nixlore.dev>
-In-Reply-To: <190360@nixpkgs.nixlore.dev>
-References: <190360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.4 -> 1.9.5
+Date: Thu, 08 Sep 2022 18:22:41 +0000
+Message-ID: <190251.r1101207738@nixpkgs.nixlore.dev>
+In-Reply-To: <190251@nixpkgs.nixlore.dev>
+References: <190251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190360
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190251#pullrequestreview-1101207738
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f709c16104f43d0e67a14a5243ae94f1e03bcaf.
+Approved.
+
+I tested the binary and it worked.
+Looks good to me.
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
