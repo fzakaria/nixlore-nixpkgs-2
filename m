@@ -1,100 +1,106 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_015/100]_gnome.mutter:_42.4_=E2=86=92_43.alpha?=
-Date: Thu, 08 Sep 2022 00:04:08 +0000
-Message-ID: <190218.patch.6605043a5090@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_016/100]_gnome.nautilus:_42.2_=E2=86=92_43.alpha?=
+Date: Thu, 08 Sep 2022 00:04:09 +0000
+Message-ID: <190218.patch.a031edb84e08@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/6605043a50904071dc4b842ec901267f3c526e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/a031edb84e084c9405fafa852bc892a973671293
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/42.4...43.alpha
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/42.2...43.alpha
 
 Co-Authored-By: Bobby Rong <rjl931189261@126.com>
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/mutter/default.nix   | 19 +++----------------
- .../gnome/core/mutter/fix-paths.patch         | 13 -------------
- 2 files changed, 3 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/core/mutter/fix-paths.patch
+ pkgs/desktops/gnome/core/nautilus/default.nix | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index d49c1e2f6aa5..3c74d4759c12 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -1,5 +1,4 @@
- { fetchurl
--, substituteAll
- , runCommand
- , lib
- , stdenv
-@@ -11,7 +10,6 @@
- , pango
- , json-glib
- , libstartup_notification
--, zenity
- , libcanberra
- , ninja
- , xvfb-run
-@@ -46,26 +44,15 @@
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 53d68c12080a..37c5ac2aa724 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -7,11 +7,10 @@
+ , gettext
+ , libxml2
+ , desktop-file-utils
+-, python3
+-, wrapGAppsHook
+-, gtk3
+-, libhandy
+-, libportal-gtk3
++, wrapGAppsHook4
++, gtk4
++, libadwaita
++, libportal-gtk4
+ , gnome
+ , gnome-autoar
+ , glib-networking
+@@ -34,13 +33,13 @@
  
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "42.4";
+ stdenv.mkDerivation rec {
+   pname = "nautilus";
+-  version = "42.2";
 +  version = "43.alpha";
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "wix/o9GHBh2/KAw4UOEYt7UAkGXQHeMWFqzVAMSYKkA=";
-+    sha256 = "IM4d5uTepo8AEFFihn6s6nJ26WdeconFgXIu/Pou7IA=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "mSEtLrdZlvGBcorQSi4thvJXewZOaKNMi4GnA330zLI=";
++    sha256 = "hjVoot3dHPgTNmbDe4Cwf4AN6Wbomh0l4QM0mP+iw5k=";
    };
  
--  patches = [
--    # Drop inheritable cap_sys_nice, to prevent the ambient set from leaking
--    # from mutter/gnome-shell, see https://github.com/NixOS/nixpkgs/issues/71381
--    # ./drop-inheritable.patch
--
--    (substituteAll {
--      src = ./fix-paths.patch;
--      inherit zenity;
--    })
--  ];
--
-   mesonFlags = [
-     "-Degl_device=true"
-     "-Dinstalled_tests=false" # TODO: enable these
-@@ -136,7 +123,7 @@ let self = stdenv.mkDerivation rec {
-   PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
+   patches = [
+@@ -62,8 +61,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
  
+   buildInputs = [
+@@ -73,9 +71,9 @@ stdenv.mkDerivation rec {
+     gnome.adwaita-icon-theme
+     gsettings-desktop-schemas
+     gst_all_1.gst-plugins-base
+-    gtk3
+-    libhandy
+-    libportal-gtk3
++    gtk4
++    libadwaita
++    libportal-gtk4
+     libexif
+     libnotify
+     libseccomp
+@@ -83,10 +81,11 @@ stdenv.mkDerivation rec {
+     shared-mime-info
+     tracker
+     tracker-miners
++    gnome-autoar
+   ];
+ 
+   propagatedBuildInputs = [
+-    gnome-autoar
++    gtk4
+   ];
+ 
+   preFixup = ''
+@@ -98,10 +97,6 @@ stdenv.mkDerivation rec {
+     )
+   '';
+ 
+-  postPatch = ''
+-    patchShebangs build-aux/meson/postinstall.py
+-  '';
+-
    passthru = {
--    libdir = "${self}/lib/mutter-10";
-+    libdir = "${self}/lib/mutter-11";
- 
-     tests = {
-       libdirExists = runCommand "mutter-libdir-exists" {} ''
-diff --git a/pkgs/desktops/gnome/core/mutter/fix-paths.patch b/pkgs/desktops/gnome/core/mutter/fix-paths.patch
-deleted file mode 100644
-index 6ac0a431f61f..000000000000
---- a/pkgs/desktops/gnome/core/mutter/fix-paths.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/core/util.c b/src/core/util.c
--index 57b73747d..f424cc81c 100644
----- a/src/core/util.c
--+++ b/src/core/util.c
--@@ -636,7 +636,7 @@ meta_show_dialog (const char *type,
-- 
--   args = g_ptr_array_new ();
-- 
---  append_argument (args, "zenity");
--+  append_argument (args, "@zenity@/bin/zenity");
--   append_argument (args, type);
-- 
--   if (display)
+     updateScript = gnome.updateScript {
+       packageName = pname;
