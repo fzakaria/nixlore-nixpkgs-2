@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grilo-plugins: 0.3.14 -> 0.3.15
-Date: Thu, 08 Sep 2022 09:05:54 +0000
-Message-ID: <190290.patch.1661fa5f828a@nixpkgs.nixlore.dev>
-In-Reply-To: <190290@nixpkgs.nixlore.dev>
-References: <190290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.4.1
+Date: Thu, 08 Sep 2022 09:09:28 +0000
+Message-ID: <190218.c1240442549@nixpkgs.nixlore.dev>
+In-Reply-To: <190218@nixpkgs.nixlore.dev>
+References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190290/commits/1661fa5f828a1bb4dd125af574af9dfdf5b882f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218#issuecomment-1240442549
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/grilo-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+zrythm> [274/531] Generating src/guile/project.x with a custom command
+zrythm> ;;; note: auto-compilation is enabled, set GUILE_AUTO_COMPILE=0
+zrythm> ;;;       or pass the --no-auto-compile argument to disable.
+zrythm> ;;; compiling /build/source/build/scripts/guile-snarf-wrap.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-snarf-wrap.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-snarf-wrap.scm"
+zrythm> ;;; compiling /build/source/build/scripts/guile-utils.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-utils.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-utils.scm"
+zrythm> [275/531] Generating src/guile/zrythm.x with a custom command
+zrythm> ;;; note: auto-compilation is enabled, set GUILE_AUTO_COMPILE=0
+zrythm> ;;;       or pass the --no-auto-compile argument to disable.
+zrythm> ;;; compiling /build/source/build/scripts/guile-snarf-wrap.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-snarf-wrap.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-snarf-wrap.scm"
+zrythm> ;;; compiling /build/source/build/scripts/guile-utils.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-utils.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-utils.scm"
+zrythm> [276/531] Generating src/guile/actions_channel_send_action.x with a custom command
+zrythm> ;;; note: auto-compilation is enabled, set GUILE_AUTO_COMPILE=0
+zrythm> ;;;       or pass the --no-auto-compile argument to disable.
+zrythm> ;;; compiling /build/source/build/scripts/guile-snarf-wrap.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-snarf-wrap.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-snarf-wrap.scm"
+zrythm> ;;; compiling /build/source/build/scripts/guile-utils.scm
+zrythm> ;;; WARNING: compilation of /build/source/build/scripts/guile-utils.scm failed:
+zrythm> ;;; failed to create path for auto-compiled file "/build/source/build/scripts/guile-utils.scm"
+```
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index db968f4730f8..3634612e1f30 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -31,11 +31,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grilo-plugins";
--  version = "0.3.14";
-+  version = "0.3.15";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "aGhEs07HOySTH/bMT2Az8AcpR6bbYKzcf7Pq8Velgcg=";
-+    sha256 = "hRjD2VT5MJXZVWJKBEzhanNFUy+BHSmdv6HhFM/rqzM=";
-   };
- 
-   patches = [
+How can/should this be fixed?
