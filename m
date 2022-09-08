@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.nextdns: 1.0.2 -> 1.1.1
-Date: Wed, 07 Sep 2022 23:26:05 +0000
-Message-ID: <187770.merged.1662593165@nixpkgs.nixlore.dev>
-In-Reply-To: <187770@nixpkgs.nixlore.dev>
-References: <187770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-cli: init at 1.2.1
+Date: Thu, 08 Sep 2022 02:03:34 +0000
+Message-ID: <187927.c1240129774@nixpkgs.nixlore.dev>
+In-Reply-To: <187927@nixpkgs.nixlore.dev>
+References: <187927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187770
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927#issuecomment-1240129774
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+> Why do you have most of the definitions outside of `stdenv.mkDerivation`?
+
+It's a pattern I've seen elsewhere in `nixpkgs` for using a fixed-output derivation for the dependencies from Maven. The `src`, `pname` and `version` are required for both `deps` and the main derivation.
+
+Would it be better to move `deps` into the main derivation? I suppose that would make overlays easier to write.
