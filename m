@@ -1,41 +1,71 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xinetd: 2.3.15 -> 2.3.15.4, switch to openSUSE fork
-Date: Thu, 08 Sep 2022 12:22:58 +0000
-Message-ID: <190323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xinetd: 2.3.15 -> 2.3.15.4, switch to openSUSE fork
+Date: Thu, 08 Sep 2022 12:22:59 +0000
+Message-ID: <190323.patch.adcd8c81efc7@nixpkgs.nixlore.dev>
+In-Reply-To: <190323@nixpkgs.nixlore.dev>
+References: <190323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190323/commits/adcd8c81efc7669e7742666ffc51a32c68012778
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original project is no longer maintained. Most distributions already switched to the openSUSE fork.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The original project is no longer maintained. Most distributions
+already switched to the openSUSE fork.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190323
-base-commit: 08fe70356e67a9de94eec16b849ef1f09aa8dc30
+ pkgs/servers/xinetd/default.nix | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/servers/xinetd/default.nix b/pkgs/servers/xinetd/default.nix
+index e296112045d4..e1323b084fc1 100644
+--- a/pkgs/servers/xinetd/default.nix
++++ b/pkgs/servers/xinetd/default.nix
+@@ -1,31 +1,31 @@
+-{ fetchurl, fetchpatch, lib, stdenv, libtirpc }:
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, libtirpc
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xinetd";
+-  version = "2.3.15";
++  version = "2.3.15.4";
+ 
+   src = fetchurl {
+-    url = "http://www.xinetd.org/xinetd-${version}.tar.gz";
+-    sha256 = "1qsv1al506x33gh92bqa8w21k7mxqrbsrwmxvkj0amn72420ckmz";
++    url = "https://github.com/openSUSE/xinetd/releases/download/${version}/xinetd-${version}.tar.xz";
++    hash = "sha256-K6pYEBC8cDYavfo38SHpKuucXOZ/mnGRPOvWk1nMllQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-apps/xinetd/files/xinetd-2.3.15-creds.patch?id=426002bfe2789fb6213fba832c8bfee634d68d02";
+-      name = "CVE-2013-4342.patch";
+-      sha256 = "1iqcrqzgisz4b6vamprzg2y6chai7qpifqcihisrwbjwbc4wzj8v";
+-    })
++  nativeBuildInputs = [
++    pkg-config
+   ];
+ 
+-  buildInputs = [ libtirpc ];
+-
+-  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
+-  NIX_LDFLAGS = [ "-ltirpc" ];
++  buildInputs = [
++    libtirpc
++  ];
+ 
+   meta = {
+     description = "Secure replacement for inetd";
+     platforms = lib.platforms.linux;
+-    homepage = "http://xinetd.org";
++    homepage = "https://github.com/openSUSE/xinetd";
+     license = lib.licenses.free;
+   };
+ }
