@@ -1,28 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 08 Sep 2022 02:34:59 +0000
-Message-ID: <190129.rc965448506@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.patch.043eab9a5ac2@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.patch.043eab9a5ac2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immudb: init at 1.3.2
+Date: Thu, 08 Sep 2022 02:37:03 +0000
+Message-ID: <190109.r1100020191@nixpkgs.nixlore.dev>
+In-Reply-To: <190109@nixpkgs.nixlore.dev>
+References: <190109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965448506
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190109#pullrequestreview-1100020191
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-> @@ -36,6 +39,16 @@ let
-> [...]
-> +    stdenv.cc.cc
-> +    zlib
-> +    curl
-> +    icu
-> +    libunwind
-> +    libuuid
-> +    openssl
-> +  ] ++ lib.optional stdenv.isLinux lttng-ust_2_12);
+Changes requested.
 
-Can't `rpath` below be replaced by this?
-Or take advantage of `rec` and use `rpath` directly instead of `binary-rpath`
+Format this code.
