@@ -1,55 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/30] python310Packages.xiaomi-ble: 0.8.0 -> 0.9.2 (#186481)
-Date: Thu, 08 Sep 2022 00:14:11 +0000
-Message-ID: <190221.patch.a470e50c68db@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/30] python3Packages.zeroconf: 0.39.0 -> 0.39.1
+Date: Thu, 08 Sep 2022 00:14:12 +0000
+Message-ID: <190221.patch.9ce2601c59d4@nixpkgs.nixlore.dev>
 In-Reply-To: <190221@nixpkgs.nixlore.dev>
 References: <190221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190221/commits/a470e50c68db78fa08e72929e1c2d604ba54cafd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190221/commits/9ce2601c59d4f24f4e794bb8f3bb02bad8daf4c9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jstasiak/python-zeroconf/releases/tag/0.39.1
 ---
- pkgs/development/python-modules/xiaomi-ble/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zeroconf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
-index 7d13d6d3a6d2..858844023e72 100644
---- a/pkgs/development/python-modules/xiaomi-ble/default.nix
-+++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , bleak-retry-connector
-+, bluetooth-data-tools
- , bluetooth-sensor-state-data
- , buildPythonPackage
- , fetchFromGitHub
-@@ -13,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 4373d9a2d062..b7a4ee39ea84 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "xiaomi-ble";
--  version = "0.8.0";
-+  version = "0.9.2";
-   format = "pyproject";
+   pname = "zeroconf";
+-  version = "0.39.0";
++  version = "0.39.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.9";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-HwA2NKsrqXBsC5/rUZUNfHDk8QA7I+zQmwqt0SVhw38=";
-+    hash = "sha256-FitHVfl/N2Q9bixmJFyADBytuM3T4A/D+/36lAU9vls=";
+   disabled = pythonOlder "3.7";
+@@ -19,8 +19,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "jstasiak";
+     repo = "python-zeroconf";
+-    rev = version;
+-    hash = "sha256-R6q5fq8P91q+qhy+lOCuoKUMFBvkKFsKLVCoqIy7Qpk=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-fIp1RLf6qpo9s5fdgFt7yid6M/Sf3hmm8MZikjCiCu0=";
    };
  
-   nativeBuildInputs = [
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
- 
    propagatedBuildInputs = [
-     bleak-retry-connector
-+    bluetooth-data-tools
-     bluetooth-sensor-state-data
-     home-assistant-bluetooth
-     pycryptodomex
