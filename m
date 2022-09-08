@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] treewide: migrate buildDotnetModule update scripts to use fetch-deps
-Date: Thu, 08 Sep 2022 19:02:21 +0000
-Message-ID: <187359.rc966323962@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 19:07:32 +0000
+Message-ID: <187359.rc966328170@nixpkgs.nixlore.dev>
 In-Reply-To: <187359.rc965607996@nixpkgs.nixlore.dev>
 References: <187359@nixpkgs.nixlore.dev> <187359.rc965607996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#discussion_r966323962
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#discussion_r966328170
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > -#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix
 > +#! nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
 
-IIRC the maintainer script will depend on running the update script from nixpkgs root. That's what r-ryantm uses, so compatibility is definitely something we want.
+Oh ok, ignore all the other comments then
