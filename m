@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bisq-desktop: 1.9.4 -> 1.9.5
-Date: Thu, 08 Sep 2022 04:57:06 +0000
-Message-ID: <190251.patch.943296d93de1@nixpkgs.nixlore.dev>
-In-Reply-To: <190251@nixpkgs.nixlore.dev>
-References: <190251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 04:58:40 +0000
+Message-ID: <190129.rc965501859@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190251/commits/943296d93de1faf211ff5f0e5a9a7a6447cb0cf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965501859
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bisq-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +
+> +  postUnpack = ''
+> +    # The build process tries to overwrite some things in the sdk (e.g.
+> +    # SourceBuild.MSBuildSdkResolver.dll), so it needs to be mutable.
+> +    cp -Tr ${bootstrap-sdk} $sourceRoot/.dotnet
+> +    chmod -R +w $sourceRoot/.dotnet
+> +    # Sets all timestamps to Jan 1 1980, the earliest mtime zips support.
+> +    find "$sourceRoot" -exec touch -t 198001010000.00 {} +
 
-diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
-index f7d186ffeab4..9ac34e61b238 100644
---- a/pkgs/applications/blockchains/bisq-desktop/default.nix
-+++ b/pkgs/applications/blockchains/bisq-desktop/default.nix
-@@ -34,11 +34,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bisq-desktop";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchurl {
-     url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
--    sha256 = "sha256-8CgbJ5gfzIEh5ppwvQxYz1IES7Dd4MZCac0uVLh/YaY=";
-+    sha256 = "1jmhngxyn2yf7k1dn98yr9d20jlvkmskbpzz5kbzci36v2wfmjrp";
-   };
- 
-   nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick dpkg zip xz ];
+Is there a reason to modify the dates of everything here?
