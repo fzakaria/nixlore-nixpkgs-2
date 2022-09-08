@@ -1,24 +1,30 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lorien
-Date: Thu, 08 Sep 2022 17:48:16 +0000
-Message-ID: <190371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioconsole: 0.5.0 -> 0.5.1
+Date: Thu, 08 Sep 2022 17:48:32 +0000
+Message-ID: <190365.r1101162378@nixpkgs.nixlore.dev>
+In-Reply-To: <190365@nixpkgs.nixlore.dev>
+References: <190365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190371
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190365#pullrequestreview-1101162378
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Lorien is an infinite canvas drawing/note-taking app that is focused on performance, small savefiles and simplicity.
+Approved.
 
-**Metadata**
+LGTM
 
-* homepage URL: https://github.com/mbrlabs/Lorien
-* source URL: https://github.com/mbrlabs/Lorien
-* license: mit
-* platforms: linux, darwin, windows
+Result of nixpkgs-review pr 190365 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190371
+- crackmapexec
+- home-assistant-component-tests.whirlpool
+- python310Packages.aioconsole
+- python310Packages.bless
+- python310Packages.whirlpool-sixth-sense
+- python39Packages.aioconsole
+- python39Packages.bless
+- python39Packages.whirlpool-sixth-sense
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
