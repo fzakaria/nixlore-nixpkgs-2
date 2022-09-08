@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.atlassian-python-api: 3.26.0 -> 3.28.0
-Date: Thu, 08 Sep 2022 20:39:13 +0000
-Message-ID: <190384.patch.d95cbb406c82@nixpkgs.nixlore.dev>
-In-Reply-To: <190384@nixpkgs.nixlore.dev>
-References: <190384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix cross compilation
+Date: Thu, 08 Sep 2022 20:47:12 +0000
+Message-ID: <190174.rc966405757@nixpkgs.nixlore.dev>
+In-Reply-To: <190174.rc965286496@nixpkgs.nixlore.dev>
+References: <190174@nixpkgs.nixlore.dev> <190174.rc965286496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190384/commits/d95cbb406c824a696182dddf38fb6c35cfee375b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190174#discussion_r966405757
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/atlassian-python-api/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+> @@ -61,6 +63,7 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [
+>      fribidi
+> +    gobject-introspection
 
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index 474c342cc5be..31395ad78827 100755
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "3.26.0";
-+  version = "3.28.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "atlassian-api";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-S1+QKSxoBSIebsqhx4OgQAOhNw3P674m/V203ylXB+c=";
-+    sha256 = "sha256-a0c/IOy14Pq8IEUKNyOh0/Z/ERGfeeI5aXFL/WpLUxE=";
-   };
- 
-   propagatedBuildInputs = [
+Yeah, unless I am mistaken, I think it should be fixed by Meson.
