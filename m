@@ -1,19 +1,17 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puddletag: remove chromaprint
-Date: Thu, 08 Sep 2022 07:40:25 +0000
-Message-ID: <190213.c1240345791@nixpkgs.nixlore.dev>
-In-Reply-To: <190213@nixpkgs.nixlore.dev>
-References: <190213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-zigbuild: init at 0.12.0
+Date: Thu, 08 Sep 2022 07:41:59 +0000
+Message-ID: <190165.r1100247131@nixpkgs.nixlore.dev>
+In-Reply-To: <190165@nixpkgs.nixlore.dev>
+References: <190165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190213#issuecomment-1240345791
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190165#pullrequestreview-1100247131
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The mistune/m2r issue is affecting a _lot_ of projects. Not likely to have an easy fix.
+Approved.
 
-I see.
-
-In this case, this only fixes the tip of the iceberg. We need to mark `chromaprint` broken, and I guess `mistune` (but I am not informed)? Just for reference, are we talking about https://github.com/miyakogi/m2r/issues/66?
+Reviewed-by: azahi <azahi@users.noreply.github.com>
