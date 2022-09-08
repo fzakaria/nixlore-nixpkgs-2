@@ -1,49 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] gnome.file-roller: Fix build with Nautilus 43
-Date: Thu, 08 Sep 2022 00:04:32 +0000
-Message-ID: <190218.patch.1d1c459f1567@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] gnome.gnome-logs: Fix test with GLib 2.73
+Date: Thu, 08 Sep 2022 00:04:33 +0000
+Message-ID: <190218.patch.0619380bf340@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/1d1c459f1567e1b79826194384927a9c53940d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/0619380bf34039c98e73b450423ea3f0f3730d47
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/apps/file-roller/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/desktops/gnome/apps/gnome-logs/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
-index df8e9548c35e..12cb3a223fab 100644
---- a/pkgs/desktops/gnome/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+diff --git a/pkgs/desktops/gnome/apps/gnome-logs/default.nix b/pkgs/desktops/gnome/apps/gnome-logs/default.nix
+index 16d487867b8f..2fee3763c3ac 100644
+--- a/pkgs/desktops/gnome/apps/gnome-logs/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-logs/default.nix
 @@ -1,6 +1,7 @@
- { lib
- , stdenv
+ { stdenv
+ , lib
  , fetchurl
 +, fetchpatch
- , desktop-file-utils
- , gettext
- , glibcLocales
-@@ -33,6 +34,18 @@ stdenv.mkDerivation rec {
-     sha256 = "HEOObVPsEP9PLrWyLXu/KKfCqElXq2SnUcHN88UjAsc=";
+ , meson
+ , ninja
+ , pkg-config
+@@ -29,6 +30,15 @@ stdenv.mkDerivation rec {
+     sha256 = "TV5FFp1r9DkC16npoHk8kW65LaumuoWzXI629nLNq9c=";
    };
  
 +  patches = [
-+    # Fix build with Nautilus 43.
++    # Fix test with GLib 2.73
++    # https://gitlab.gnome.org/GNOME/gnome-logs/-/merge_requests/41
 +    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/file-roller/-/commit/361219cd9e20530789417eeefd03c7cc4037b7d7.patch";
-+      sha256 = "eP3BAa1SUS+EaV9UrlKnpoqJ78MhID863HPqsfFSTgM=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/file-roller/-/commit/d8461bbad8226d101beb02c2695a2f66cea675df.patch";
-+      sha256 = "OKEZGijiIYDMiyuLqyHHrnTw88p+0hwkt6liufv3T74=";
++      url = "https://gitlab.gnome.org/GNOME/gnome-logs/-/commit/724a1faedade8ec39effc86d0b52b96f351579c2.patch";
++      sha256 = "bOY9OQMuIV8QEaFQxfUJ+//m4qYZlxsKEF3bFANlmXo=";
 +    })
 +  ];
 +
-   LANG = "en_US.UTF-8"; # postinstall.py
- 
    nativeBuildInputs = [
+     python3
+     meson
