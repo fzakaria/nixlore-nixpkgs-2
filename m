@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphw00f: 1.1.2 -> 1.1.8
-Date: Thu, 08 Sep 2022 09:03:11 +0000
-Message-ID: <190288.patch.dbe56b7636d9@nixpkgs.nixlore.dev>
-In-Reply-To: <190288@nixpkgs.nixlore.dev>
-References: <190288@nixpkgs.nixlore.dev>
+Subject: NixOS: nativeBuildInputs do not work
+Date: Thu, 08 Sep 2022 09:04:05 +0000
+Message-ID: <190289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190288/commits/dbe56b7636d99e3498297206b1996f9b2235c9af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190289
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/graphw00f/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/graphw00f/default.nix b/pkgs/tools/security/graphw00f/default.nix
-index ef8147ed24cd..caa7586d37f6 100644
---- a/pkgs/tools/security/graphw00f/default.nix
-+++ b/pkgs/tools/security/graphw00f/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "graphw00f";
--  version = "1.1.2";
-+  version = "1.1.8";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "dolevf";
-     repo = pname;
--    rev = version;
--    hash = "sha256-DzpSbaGYtRXtRjZBn9rgZumuCqdZ/auKiWO5/TYIE34=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-stTCUHt9UCu1QuxDPB8a26LsrHNttyoVd0tmS7e2t2Y=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Derivations defined with pkgs are not compatible with cross compilation as defined in Nixpkgs manual.
+This is the case for all derivation defined in NixOS modules.
+
+### Steps To Reproduce
+
+Following derivation fails to build, since pkgs is used:
+```nix
+with (import <nixpkgs> { crossSystem.system = "aarch64-linux"; });
+runCommand "bad" { nativeBuildInputs = [ jq ]; } "jq > $out"
+```
+Following dervation builds, since __splicedPackages is used:
+```nix
+with (import <nixpkgs> { crossSystem.system = "aarch64-linux"; }).__splicedPackages;
+runCommand "good" { nativeBuildInputs = [ jq ]; } "jq > $out"
+```
+The NixOS module system uses not __splicedPackages and therefor all derivations defined with pkgs which depends on nativeBuildInputs will fail to cross compile.
+
+### Workaround
+
+Select the package by hand and do not use stdenv cross compilation automatism:
+```nix
+with (import <nixpkgs> { crossSystem.system = "aarch64-linux"; });
+runCommand "workaround" { } "${pkgsBuildBuild.jq}/bin/jq > $out"
+```
+### Expected behavior
+
+Derivations defined in NixOS modules can be cross compiled.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190289
