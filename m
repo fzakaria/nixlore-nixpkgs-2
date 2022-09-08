@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-bindata: 3.23.0 -> 3.24.0
-Date: Thu, 08 Sep 2022 12:41:01 +0000
-Message-ID: <190326.patch.8be50b22dcc0@nixpkgs.nixlore.dev>
-In-Reply-To: <190326@nixpkgs.nixlore.dev>
-References: <190326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 12:46:15 +0000
+Message-ID: <190129.rc965924828@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965447706@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965447706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190326/commits/8be50b22dcc021daf4afe331ac8a0d4c1be3a491
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965924828
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-bindata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+> @@ -27,4 +27,14 @@ rec {
+>    sdk_2_1 = throw "Dotnet SDK 2.1 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
+>    sdk_2_2 = throw "Dotnet SDK 2.2 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
+>    sdk_3_0 = throw "Dotnet SDK 3.0 is EOL, please use 3.1 (LTS), 5.0 (Current) or 6.0 (LTS)";
+> +
+> +  sdk = callPackage ./sdk { inherit (buildAttrs) buildNetSdk; };
+> +  # TODO: split these up
+> +  runtime = sdk;
+> +  aspnetcore = sdk;
 
-diff --git a/pkgs/development/tools/go-bindata/default.nix b/pkgs/development/tools/go-bindata/default.nix
-index f3a5ab297eeb..2f40aed044bf 100644
---- a/pkgs/development/tools/go-bindata/default.nix
-+++ b/pkgs/development/tools/go-bindata/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "go-bindata";
--  version = "3.23.0";
-+  version = "3.24.0";
- 
-   goPackagePath = "github.com/kevinburke/go-bindata";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "kevinburke";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-pIEkD0HD/6JFOzkvEG9j9yQP7hLWvmXU3MiyvVFH2rY=";
-+    sha256 = "sha256-dEfD5oV2nXLVg+a7PlB6LqhEBosG7eTptqKKDWcQAss=";
-   };
- 
-   subPackages = [ "go-bindata" ];
+Yeah, we should keep the version suffix regardless, it should just replace the non-source built version IMO
