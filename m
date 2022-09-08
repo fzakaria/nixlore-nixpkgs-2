@@ -1,255 +1,103 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] buildDotnetModule: dont require specifing a projectFile
-Date: Thu, 08 Sep 2022 23:21:13 +0000
-Message-ID: <190403.patch.03a1b62cb38c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] buildDotnetModule: move nugetDeps throw to when its actually needed
+Date: Thu, 08 Sep 2022 23:21:14 +0000
+Message-ID: <190403.patch.8e00d6ac269e@nixpkgs.nixlore.dev>
 In-Reply-To: <190403@nixpkgs.nixlore.dev>
 References: <190403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403/commits/03a1b62cb38cf6a60c496c896dbdccd4e4d9b03a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403/commits/8e00d6ac269e87705141f817f619d82cf45b6e24
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a lot of cases dotnet can figure this out by itself, so we can just
-invoke it without the project argument.
+Previously we had an assert that would complain when nugetDeps wasnt set,
+which also didnt allow any passthru attributes (like fetch-deps) to be
+build. That causes a cycle where you need nugetDeps to fetch the nuget
+deps, but arent able to build the script to do so.
 ---
- doc/languages-frameworks/dotnet.section.md    |  2 +-
- .../dotnet/build-dotnet-module/default.nix    | 33 ++++++----
- .../hooks/dotnet-build-hook.sh                | 30 ++++++----
- .../hooks/dotnet-configure-hook.sh            | 22 ++++---
- .../hooks/dotnet-install-hook.sh              | 60 ++++++++++++-------
- 5 files changed, 92 insertions(+), 55 deletions(-)
+ doc/languages-frameworks/dotnet.section.md    |  4 ++--
+ .../dotnet/build-dotnet-module/default.nix    | 22 +++++++++----------
+ 2 files changed, 12 insertions(+), 14 deletions(-)
 
 diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-index 4c245a7544e1..0927ce9146f9 100644
+index 0927ce9146f9..1baa135ae586 100644
 --- a/doc/languages-frameworks/dotnet.section.md
 +++ b/doc/languages-frameworks/dotnet.section.md
 @@ -71,7 +71,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
  
  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
  
--* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
-+* `projectFile` is used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
+-* `projectFile` is used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
++* `projectFile` is used for specifying the dotnet project file, relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be a list of multiple projects as well. Most of the time dotnet can figure this location out by itself, so this should only be set if necessary.
  * `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. This file can also be generated manually using `nuget-to-nix` tool, which is available in nixpkgs. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
  * `packNupkg` is used to pack project as a `nupkg`, and installs it to `$out/share`. If set to `true`, the derivation can be used as a dependency for another dotnet project by adding it to `projectReferences`.
  * `projectReferences` can be used to resolve `ProjectReference` project items. Referenced projects can be packed with `buildDotnetModule` by setting the `packNupkg = true` attribute and passing a list of derivations to `projectReferences`. Since we are sharing referenced projects as NuGets they must be added to csproj/fsproj files as `PackageReference` as well.
+@@ -100,7 +100,7 @@ To package Dotnet applications, you can use `buildDotnetModule`. This has simila
+ * `dotnetPackFlags` can be used to pass flags to `dotnet pack`. Used only if `packNupkg` is set to `true`.
+ * `dotnetFlags` can be used to pass flags to all of the above phases.
+ 
+-When packaging a new application, you need to fetch it's dependencies. You can set `nugetDeps` to an empty string to make the derivation temporarily evaluate, and then run `nix-build -A package.passthru.fetch-deps` to generate it's dependency fetching script. After running the script, you should have the location of the generated lockfile printed to the console. This can be copied to a stable directory. Note that if either `projectFile` or `nugetDeps` are unset, this script cannot be generated!
++When packaging a new application, you need to fetch its dependencies. You can run `nix-build -A package.fetch-deps` to generate a script that will build a lockfile for you. After running the script you should have the location of the generated lockfile printed to the console, which can be copied to a stable directory. Then set `nugetDeps = ./deps.nix` and you're ready to build the derivation.
+ 
+ Here is an example `default.nix`, using some of the previously discussed arguments:
+ ```nix
 diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index b321c8eb10c5..569ad2615e67 100644
+index 569ad2615e67..41f3271f10cc 100644
 --- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
 +++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -82,8 +82,6 @@
+@@ -82,10 +82,6 @@
  , ...
  } @ args:
  
--assert projectFile == null -> throw "Defining the `projectFile` attribute is required. This is usually an `.csproj`, or `.sln` file.";
+-# TODO: Automatically generate a dependency file when a lockfile is present.
+-# This file is unfortunately almost never present, as Microsoft recommands not to push this in upstream repositories.
+-assert nugetDeps == null -> throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
 -
- # TODO: Automatically generate a dependency file when a lockfile is present.
- # This file is unfortunately almost never present, as Microsoft recommands not to push this in upstream repositories.
- assert nugetDeps == null -> throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
-@@ -159,8 +157,6 @@ stdenvNoCC.mkDerivation (args // {
-         # Because this list is rather long its put in its own store path to maintain readability of the generated script
-         exclusions = writeText "nuget-package-exclusions" (lib.concatStringsSep "\n" (dotnet-sdk.passthru.packages { fetchNuGet = attrs: attrs.pname; }));
+ let
+   inherit (callPackage ./hooks {
+     inherit dotnet-sdk dotnet-test-sdk disabledTests nuget-source dotnet-runtime runtimeDeps buildType;
+@@ -97,12 +93,14 @@ let
+     else null;
  
--        runtimeIds = map (system: dotnet-sdk.systemToDotnetRid system) (args.meta.platforms or dotnet-sdk.meta.platforms);
--
-         # Derivations may set flags such as `--runtime <rid>` based on the host platform to avoid restoring/building nuget dependencies they dont have or dont need.
-         # This introduces an issue; In this script we loop over all platforms from `meta` and add the RID flag for it, as to fetch all required dependencies.
-         # The script would inherit the RID flag from the derivation based on the platform building the script, and set the flag for any iteration we do over the RIDs.
-@@ -171,6 +167,7 @@ stdenvNoCC.mkDerivation (args // {
-           in
-           builtins.filter (flag: !(hasRid flag)) (dotnetFlags ++ dotnetRestoreFlags);
+   _nugetDeps =
+-    if lib.isDerivation nugetDeps
+-    then nugetDeps
+-    else mkNugetDeps { inherit name; nugetDeps = import nugetDeps; };
++    if (nugetDeps != null) then
++      if lib.isDerivation nugetDeps
++      then nugetDeps
++      else mkNugetDeps { inherit name; nugetDeps = import nugetDeps; }
++    else throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated by running the `passthru.fetch-deps` script.";
  
-+        runtimeIds = map (system: dotnet-sdk.systemToDotnetRid system) (args.meta.platforms or dotnet-sdk.meta.platforms);
-       in
-       writeShellScript "fetch-${pname}-deps" ''
-         set -euo pipefail
-@@ -202,15 +199,27 @@ stdenvNoCC.mkDerivation (args // {
-         export DOTNET_NOLOGO=1
-         export DOTNET_CLI_TELEMETRY_OPTOUT=1
+   # contains the actual package dependencies
+-  _dependenciesSource = mkNugetSource {
++  dependenciesSource = mkNugetSource {
+     name = "${name}-dependencies-source";
+     description = "A Nuget source with the dependencies for ${name}";
+     deps = [ _nugetDeps ] ++ lib.optional (localDeps != null) localDeps;
+@@ -111,19 +109,19 @@ let
+   # this contains all the nuget packages that are implictly referenced by the dotnet
+   # build system. having them as separate deps allows us to avoid having to regenerate
+   # a packages dependencies when the dotnet-sdk version changes
+-  _sdkDeps = mkNugetDeps {
++  sdkDeps = mkNugetDeps {
+     name = "dotnet-sdk-${dotnet-sdk.version}-deps";
+     nugetDeps = dotnet-sdk.passthru.packages;
+   };
  
-+        declare -a projectFiles=( ${toString (lib.toList projectFile)} )
-+        declare -a testProjectFiles=( ${toString (lib.toList testProjectFile)} )
-+
-+        dotnetRestore() {
-+            local -r project="''${1-}"
-+            local -r rid="''${2-}"
-+
-+            dotnet restore ''${project-} \
-+                -p:ContinuousIntegrationBuild=true \
-+                -p:Deterministic=true \
-+                --packages "$HOME/nuget_pkgs" \
-+                --runtime "$rid" \
-+                ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
-+                ${lib.optionalString (flags != []) (toString flags)}
-+        }
-+
-         for rid in "${lib.concatStringsSep "\" \"" runtimeIds}"; do
--            for project in "${lib.concatStringsSep "\" \"" ((lib.toList projectFile) ++ lib.optionals (testProjectFile != "") (lib.toList testProjectFile))}"; do
--                dotnet restore "$project" \
--                    -p:ContinuousIntegrationBuild=true \
--                    -p:Deterministic=true \
--                    --packages "$HOME/nuget_pkgs" \
--                    --runtime "$rid" \
--                    ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
--                    ${lib.optionalString (flags != []) (toString flags)}
-+            (( ''${#projectFiles[@]} == 0 )) && dotnetRestore "" "$rid"
-+
-+            for project in ''${projectFiles[@]-} ''${testProjectFiles[@]-}; do
-+                dotnetRestore "$project" "$rid"
-             done
-         done
+-  _sdkSource = mkNugetSource {
++  sdkSource = mkNugetSource {
+     name = "dotnet-sdk-${dotnet-sdk.version}-source";
+-    deps = [ _sdkDeps ];
++    deps = [ sdkDeps ];
+   };
  
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh
-index 3e6f2bd84654..9199b8d02a81 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh
-@@ -24,19 +24,25 @@ dotnetBuildHook() {
-         local -r versionFlag="-p:Version=${version-}"
-     fi
- 
-+    dotnetBuild() {
-+        local -r project="${1-}"
-+        env dotnet build ${project-} \
-+            -maxcpucount:$maxCpuFlag \
-+            -p:BuildInParallel=$parallelBuildFlag \
-+            -p:ContinuousIntegrationBuild=true \
-+            -p:Deterministic=true \
-+            -p:UseAppHost=true \
-+            --configuration "@buildType@" \
-+            --no-restore \
-+            ${versionFlag-} \
-+            ${dotnetBuildFlags[@]}  \
-+            ${dotnetFlags[@]}
-+    }
-+
-+    (( "${#projectFile[@]}" == 0 )) && dotnetBuild
-+
-     for project in ${projectFile[@]} ${testProjectFile[@]-}; do
--        env \
--            dotnet build "$project" \
--                -maxcpucount:$maxCpuFlag \
--                -p:BuildInParallel=$parallelBuildFlag \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                -p:UseAppHost=true \
--                --configuration "@buildType@" \
--                --no-restore \
--                ${versionFlag-} \
--                ${dotnetBuildFlags[@]}  \
--                ${dotnetFlags[@]}
-+        dotnetBuild "$project"
-     done
- 
-     runHook postBuild
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-index 5528f0e07a3a..10067cf08824 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-@@ -13,15 +13,21 @@ dotnetConfigureHook() {
-         local -r parallelFlag="--disable-parallel"
-     fi
- 
-+    dotnetRestore() {
-+        local -r project="${1-}"
-+        env dotnet restore ${project-} \
-+            -p:ContinuousIntegrationBuild=true \
-+            -p:Deterministic=true \
-+            --source "@nugetSource@/lib" \
-+            ${parallelFlag-} \
-+            ${dotnetRestoreFlags[@]} \
-+            ${dotnetFlags[@]}
-+    }
-+
-+    (( "${#projectFile[@]}" == 0 )) && dotnetRestore
-+
-     for project in ${projectFile[@]} ${testProjectFile[@]-}; do
--        env \
--            dotnet restore "$project" \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                --source "@nugetSource@/lib" \
--                ${parallelFlag-} \
--                ${dotnetRestoreFlags[@]} \
--                ${dotnetFlags[@]}
-+        dotnetRestore "$project"
-     done
- 
-     runHook postConfigure
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-index fd88ea32ec04..217e79e41b46 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-@@ -12,33 +12,49 @@ dotnetInstallHook() {
-         dotnetInstallFlags+=("--no-self-contained")
-     fi
- 
--    for project in ${projectFile[@]}; do
--        env \
--            dotnet publish "$project" \
--                -p:ContinuousIntegrationBuild=true \
--                -p:Deterministic=true \
--                -p:UseAppHost=true \
--                --output "$out/lib/${pname}" \
--                --configuration "@buildType@" \
--                --no-build \
--                ${dotnetInstallFlags[@]}  \
--                ${dotnetFlags[@]}
--    done
-+    dotnetPublish() {
-+        local -r project="${1-}"
-+        env dotnet publish ${project-} \
-+            -p:ContinuousIntegrationBuild=true \
-+            -p:Deterministic=true \
-+            -p:UseAppHost=true \
-+            --output "$out/lib/${pname}" \
-+            --configuration "@buildType@" \
-+            --no-build \
-+            ${dotnetInstallFlags[@]}  \
-+            ${dotnetFlags[@]}
-+    }
- 
--    if [[ "${packNupkg-}" ]]; then
-+    dotnetPack() {
-+        local -r project="${1-}"
-+         env dotnet pack ${project-} \
-+             -p:ContinuousIntegrationBuild=true \
-+             -p:Deterministic=true \
-+             --output "$out/share" \
-+             --configuration "@buildType@" \
-+             --no-build \
-+             ${dotnetPackFlags[@]}  \
-+             ${dotnetFlags[@]}
-+    }
-+
-+    if (( "${#projectFile[@]}" == 0 )); then
-+        dotnetPublish
-+    else
-         for project in ${projectFile[@]}; do
--            env \
--                dotnet pack "$project" \
--                    -p:ContinuousIntegrationBuild=true \
--                    -p:Deterministic=true \
--                    --output "$out/share" \
--                    --configuration "@buildType@" \
--                    --no-build \
--                    ${dotnetPackFlags[@]}  \
--                    ${dotnetFlags[@]}
-+            dotnetPublish "$project"
-         done
-     fi
- 
-+    if [[ "${packNupkg-}" ]]; then
-+        if (( "${#projectFile[@]}" == 0 )); then
-+            dotnetPack
-+        else
-+            for project in ${projectFile[@]}; do
-+                dotnetPack "$project"
-+            done
-+        fi
-+    fi
-+
-     runHook postInstall
- 
-     echo "Finished dotnetInstallHook"
+   nuget-source = symlinkJoin {
+     name = "${name}-nuget-source";
+-    paths = [ _dependenciesSource _sdkSource ];
++    paths = [ dependenciesSource sdkSource ];
+   };
+ in
+ stdenvNoCC.mkDerivation (args // {
