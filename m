@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-public-api: 0.17.0 -> 0.18.0
-Date: Thu, 08 Sep 2022 05:26:42 +0000
-Message-ID: <190256.patch.f04ff20bdee8@nixpkgs.nixlore.dev>
-In-Reply-To: <190256@nixpkgs.nixlore.dev>
-References: <190256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 05:30:30 +0000
+Message-ID: <190129.rc965515728@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190256/commits/f04ff20bdee858fe9935c60cab337569db98caa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965515728
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/updater.sh b/pkgs/development/tools/omnisharp-roslyn/updater.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix
+> +#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix xmlstarlet dotnet-sdk
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index f5638d2043cb..bba6c791216c 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -8,14 +8,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-NwWoF7VkCy+9/8xwaIhR7763JGtC3UheuJdj/FtGzMg=";
-+    sha256 = "sha256-h5eLJyrk5n2lSSeAT6YHDALay7CsN/xApl3j0s3pIjc=";
-   };
- 
--  cargoSha256 = "sha256-HFTGtDS4dWzt0q2iC0qgby4fDvnoaNd+Y1eKzhwb3Hs=";
-+  cargoSha256 = "sha256-1zt3q04LPER+Kvp6EQHziWzYeckFYO9MmPRlHto2Juo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Adding `dotnet-sdk` here messes up with the update script as it needs .NET 7 for the restore
