@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmake: add check-pc-files hook to check broken pc files
-Date: Thu, 08 Sep 2022 18:29:46 +0000
-Message-ID: <172347.r1101223762@nixpkgs.nixlore.dev>
-In-Reply-To: <172347@nixpkgs.nixlore.dev>
-References: <172347@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 18:51:05 +0000
+Message-ID: <172347.rc966314958@nixpkgs.nixlore.dev>
+In-Reply-To: <172347.rc966248120@nixpkgs.nixlore.dev>
+References: <172347@nixpkgs.nixlore.dev> <172347.rc966248120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172347#pullrequestreview-1101223762
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172347#discussion_r966314958
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+> @@ -61,13 +61,15 @@ stdenv.mkDerivation rec {
+>    outputs = [ "out" ] ++ lib.optionals buildDocs [ "man" "info" ];
+>    setOutputFlags = false;
+>  
+> -  setupHook = ./setup-hook.sh;
+> +  setupHooks = [
+> +    ./setup-hook.sh
+> +    ./check-pc-files.sh
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Why?
