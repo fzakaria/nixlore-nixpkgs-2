@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.neo4j: 4.4.5 -> 4.4.6
-Date: Thu, 08 Sep 2022 07:38:20 +0000
-Message-ID: <190276.patch.9bf7b01f3bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.subarulink: 0.5.0 -> 0.6.0
+Date: Thu, 08 Sep 2022 07:38:21 +0000
+Message-ID: <190276.patch.76e427e4c59a@nixpkgs.nixlore.dev>
 In-Reply-To: <190276@nixpkgs.nixlore.dev>
 References: <190276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190276/commits/9bf7b01f3bab1fd5fc8bc950dae169360bc275b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190276/commits/76e427e4c59a8e00bd7b2c48992e8424463d5fc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/neo4j/default.nix | 4 ++--
+ pkgs/development/python-modules/subarulink/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index 325196cba96f..a043ba7ca1ba 100644
---- a/pkgs/development/python-modules/neo4j/default.nix
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
+index f25322531789..94c0c02d2195 100644
+--- a/pkgs/development/python-modules/subarulink/default.nix
++++ b/pkgs/development/python-modules/subarulink/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "neo4j";
--  version = "4.4.5";
-+  version = "4.4.6";
+   pname = "subarulink";
+-  version = "0.5.0";
++  version = "0.6.0";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
-     rev = version;
--    hash = "sha256-BtftIpVKnIAwgLgdZUwHiVsKOpgy2bSb+9fC3ycpM4Y=";
-+    hash = "sha256-+3qpBz/VkNwQyCdOIo9DwXl+3cTTVgvCGijYbXWm37Q=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "G-Two";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-q+a+OFFMAGl8KQi+KZ8h21+Pj0XEqP9ZIJii2PCgD6E=";
++    hash = "sha256-oTAQkvn1yaYuLKgbL8rEPiomLNI75zi96A0nv4kFQlI=";
    };
  
    propagatedBuildInputs = [
