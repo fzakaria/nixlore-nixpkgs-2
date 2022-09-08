@@ -1,26 +1,25 @@
-From: "simendsjo" <simendsjo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrain products cannot start -- "The IDE cannot execute a test script in the directory"
-Date: Thu, 08 Sep 2022 19:41:29 +0000
-Message-ID: <190316.c1241153644@nixpkgs.nixlore.dev>
-In-Reply-To: <190316@nixpkgs.nixlore.dev>
-References: <190316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: fix cross compilation
+Date: Thu, 08 Sep 2022 19:48:53 +0000
+Message-ID: <190173.rc966362062@nixpkgs.nixlore.dev>
+In-Reply-To: <190173.rc965273892@nixpkgs.nixlore.dev>
+References: <190173@nixpkgs.nixlore.dev> <190173.rc965273892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190316#issuecomment-1241153644
-X-GitHub-Login: simendsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190173#discussion_r966362062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a similar issue: https://github.com/netblue30/firejail/issues/3480
-The problem was that /home was mounted with noexec (as the error message indicates).
-It doesn't look like that is the case here though:
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -24,6 +24,7 @@
+>  , waylandSupport ? stdenv.isLinux
+>    , wayland
+>    , wayland-protocols
+> +  , wayland-scanner
 
 ```
-$ nix-env -p jetbrains.rider
-
-[nix-shell:~]$ mount | grep -i noexec
-none on /run/systemd type tmpfs (rw,nosuid,nodev,noexec,relatime,mode=755)
-none on /run/user type tmpfs (rw,nosuid,nodev,noexec,relatime,mode=755)
-cgroup2 on /sys/fs/cgroup/unified type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+mpv-aarch64-unknown-linux-gnu> Checking for Wayland                                                      : wayland-scanner not found
+mpv-aarch64-unknown-linux-gnu> You manually enabled the feature 'wayland', but the autodetection check failed.
 ```
