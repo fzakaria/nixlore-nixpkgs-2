@@ -1,41 +1,27 @@
-From: "Noah Fontes" <noah@noahfontes.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: use native remove-references-to
-Date: Thu, 08 Sep 2022 05:10:21 +0000
-Message-ID: <190252.patch.e5f50e0b2db4@nixpkgs.nixlore.dev>
-In-Reply-To: <190252@nixpkgs.nixlore.dev>
-References: <190252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 05:21:07 +0000
+Message-ID: <190129.rc965511426@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190252/commits/e5f50e0b2db46a8fe5622e127aa05423edbc95fa
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965511426
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The call to remove-references-to for the statically-linked derivation
-should use the package from the builder when cross compiling.
----
- pkgs/development/libraries/openssl/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +in pkgs.clangStdenv.mkDerivation rec {
+> +  name = "dotnet-sdk";
+> +  version = "6.0.108";
+> +
+> +  src = dotnet-sdk-src;
+> +
+> +  nativeBuildInputs = [
+> +    curl
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 0b4050c76cce..90a3127d1924 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -7,7 +7,6 @@
- # This will cause c_rehash to refer to perl via the environment, but otherwise
- # will produce a perfectly functional openssl binary and library.
- , withPerl ? stdenv.hostPlatform == stdenv.buildPlatform
--, removeReferencesTo
- }:
- 
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -154,7 +153,7 @@ let
-     postInstall =
-     (if static then ''
-       # OPENSSLDIR has a reference to self
--      ${removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
-+      ${buildPackages.removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
-     '' else ''
-       # If we're building dynamic libraries, then don't install static
-       # libraries.
+curl seems to be unprefixed here, is that correct? (and if so, why aren't the others unprefixed?)
