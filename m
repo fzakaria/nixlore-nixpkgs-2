@@ -1,107 +1,82 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_026/100]_sysprof:_3.44.0_=E2=86=92_3.45.0?=
-Date: Thu, 08 Sep 2022 00:04:19 +0000
-Message-ID: <190218.patch.b12838f880f8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_027/100]_shotwell:_0.30.16_=E2=86=92_0.31.5?=
+Date: Thu, 08 Sep 2022 00:04:20 +0000
+Message-ID: <190218.patch.9610d47cf9a3@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/b12838f880f8f6b3b35b09c64b15b07120177ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/9610d47cf9a3d728585a65232693be0872887b1e
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sysprof/-/compare/3.44.0...3.45.0
+https://gitlab.gnome.org/GNOME/shotwell/-/compare/shotwell-0.30.16...shotwell-0.31.5
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../tools/profiling/sysprof/capture.nix         |  9 +++++----
- .../tools/profiling/sysprof/default.nix         | 17 ++++++++---------
- 2 files changed, 13 insertions(+), 13 deletions(-)
+ pkgs/applications/graphics/shotwell/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/capture.nix b/pkgs/development/tools/profiling/sysprof/capture.nix
-index e6690fc0c68b..913351ce540a 100644
---- a/pkgs/development/tools/profiling/sysprof/capture.nix
-+++ b/pkgs/development/tools/profiling/sysprof/capture.nix
-@@ -15,13 +15,14 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dwith_sysprofd=none"
-+    "-Dsysprofd=none"
-+    "-Dgtk=false"
-     "-Dlibsysprof=false"
-     "-Dlibunwind=false"
-     "-Dhelp=false"
--    "-Denable_tools=false"
--    "-Denable_tests=false"
--    "-Denable_examples=false"
-+    "-Dtools=false"
-+    "-Dtests=false"
-+    "-Dexamples=false"
-   ];
- 
-   meta = sysprof.meta // {
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index e21e71907869..7f03c2d6db80 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -4,10 +4,10 @@
- , fetchurl
- , gettext
- , glib
--, gtk3
-+, gtk4
- , json-glib
- , itstool
--, libdazzle
-+, libadwaita
- , libunwind
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index a4eb30682397..251dfdef32f4 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -6,11 +6,11 @@
+ , libexif
+ , libgphoto2
+ , libwebp
+-, libsoup
++, libsoup_3
  , libxml2
- , meson
-@@ -17,19 +17,19 @@
- , polkit
- , shared-mime-info
- , systemd
--, wrapGAppsHook
-+, wrapGAppsHook4
+ , vala
+ , sqlite
+-, webkitgtk
++, webkitgtk_4_1
+ , pkg-config
  , gnome
- }:
+ , gst_all_1
+@@ -30,7 +30,6 @@
+ , wrapGAppsHook
+ , gobject-introspection
+ , itstool
+-, libgdata
+ , libchamplain
+ , libsecret
+ , gsettings-desktop-schemas
+@@ -41,11 +40,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "sysprof";
--  version = "3.44.0";
-+  version = "3.45.0";
- 
-   outputs = [ "out" "lib" "dev" ];
+   pname = "shotwell";
+-  version = "0.30.16";
++  version = "0.31.5";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "q12fW3GXOzCI1Yob/fHcI8OaAvX85OXpxz4DSxeLAFs=";
-+    sha256 = "dpAWjFpDJ9++7b1fD+td79Z2zR1hN8Pn14/Inz1lXy8=";
+-    sha256 = "sha256-yYgs+9rTA8uBYbFJrLtMYX++fKn2q24i0XTiRH51GPo=";
++    sha256 = "sha256-OwSPxs6ZsjLR4OqbjbB0CDyGyI07bWMTaiz4IXqkXBk=";
    };
  
    nativeBuildInputs = [
-@@ -41,18 +41,17 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     shared-mime-info
--    wrapGAppsHook
--    gnome.adwaita-icon-theme
-+    wrapGAppsHook4
+@@ -66,10 +65,10 @@ stdenv.mkDerivation rec {
+     libexif
+     libgphoto2
+     libwebp
+-    libsoup
++    libsoup_3
+     libxml2
+     sqlite
+-    webkitgtk
++    webkitgtk_4_1
+     gst_all_1.gstreamer
+     gst_all_1.gst-libav
+     gst_all_1.gst-plugins-base
+@@ -87,7 +86,6 @@ stdenv.mkDerivation rec {
+     librest
+     gcr
+     gnome.adwaita-icon-theme
+-    libgdata
+     libchamplain
+     libsecret
    ];
- 
-   buildInputs = [
-     glib
--    gtk3
-+    gtk4
-     json-glib
-     pango
-     polkit
-     systemd
--    libdazzle
-+    libadwaita
-     libunwind
-   ];
- 
