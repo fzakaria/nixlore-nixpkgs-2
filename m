@@ -1,43 +1,42 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_064/100]_libadwaita:_1.2.alpha_=E2=86=92_1.2.beta?=
-Date: Thu, 08 Sep 2022 00:04:57 +0000
-Message-ID: <190218.patch.3e7dfea8e722@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_065/100]_libpanel:_1.0.alpha_=E2=86=92_1.0.alpha1?=
+Date: Thu, 08 Sep 2022 00:04:58 +0000
+Message-ID: <190218.patch.649c50992cf2@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/3e7dfea8e72238cb9cdeac45b50ccce1dabf7fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/649c50992cf290e10b18296c60c487a79456537e
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.2.alpha...1.2.beta
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.0.alpha...1.0.alpha1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ pkgs/development/libraries/libpanel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 129d7ec519ae..9111c0e6ca77 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+index 492aebe98675..7f4eb338cb90 100644
+--- a/pkgs/development/libraries/libpanel/default.nix
++++ b/pkgs/development/libraries/libpanel/default.nix
+@@ -14,14 +14,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.2.alpha";
-+  version = "1.2.beta";
+   pname = "libpanel";
+-  version = "1.0.alpha";
++  version = "1.0.alpha1";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-JMxUeIOUPp9k5pImQqWLVkQ2GHaKvopvg6ol9pvA+Bk=";
-+    hash = "sha256-QBblkeNAgfHi5YQxaV9ceqNDyDIGu8d6pvLcT6apm6o=";
+   outputs = [ "out" "dev" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "Nws5v1RMZf9zKSeBft4zfLihWqNtcIHNuRtZPAQNMZU=";
++    sha256 = "YQPbnwqrFTdmCdYUByH21q7yiWSkKVsINyX/Wey5cxk=";
    };
  
    nativeBuildInputs = [
