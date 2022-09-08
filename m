@@ -1,39 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_046/100]_evolution-ews:_3.45.1_=E2=86=92_3.45.2?=
-Date: Thu, 08 Sep 2022 00:04:39 +0000
-Message-ID: <190218.patch.71eeb969d6b0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_047/100]_gcab:_1.4_=E2=86=92_1.5?=
+Date: Thu, 08 Sep 2022 00:04:40 +0000
+Message-ID: <190218.patch.dfafce201ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/71eeb969d6b0343da361ce176118b473b492b994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/dfafce201ecd2de7de4b7e0b4c6ed879c1860b56
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.45.1...3.45.2
+https://gitlab.gnome.org/GNOME/gcab/-/compare/1.4...1.5
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+gcab: 1.4 → 1.5
+
+https://gitlab.gnome.org/GNOME/gcab/-/compare/v1.4...v1.5
+
+Changelog-Reviewed-By: Jan Tojnar
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gcab/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index f6dbda56045a..537d90dc83df 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/libraries/gcab/default.nix b/pkgs/development/libraries/gcab/default.nix
+index d0d314037d28..ad5ef1ced5b8 100644
+--- a/pkgs/development/libraries/gcab/default.nix
++++ b/pkgs/development/libraries/gcab/default.nix
+@@ -8,7 +8,6 @@
+ , pkg-config
+ , meson
+ , ninja
+-, git
+ , vala
+ , glib
+ , zlib
+@@ -18,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.45.1";
-+  version = "3.45.2";
+   pname = "gcab";
+-  version = "1.4";
++  version = "1.5";
+ 
+   outputs = [ "bin" "out" "dev" "devdoc" "installedTests" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RC1WKetKsz/VCQYau1UDiLhfW9cpAMswNKsDEHY456w=";
-+    sha256 = "trqNVI3KpCqYMOnqGNX6lNs1ZBPxZQv9btNnYKGG4o8=";
+-    sha256 = "13q43iqld4l50yra45lhvkd376pn6qpk7rkx374zn8y9wsdzm9b7";
++    sha256 = "Rr90QkkfqkFIJCuewqB4al9unv+xsFZuUpDozIbwDww=";
    };
  
+   patches = [
+@@ -35,7 +34,6 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
+     meson
+     ninja
+-    git
+     pkg-config
+     vala
+     gettext
