@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-frog: 1.1.3 -> 1.2.0
-Date: Thu, 08 Sep 2022 08:55:44 +0000
-Message-ID: <190287.patch.0e717901a5f5@nixpkgs.nixlore.dev>
-In-Reply-To: <190287@nixpkgs.nixlore.dev>
-References: <190287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.9.7 -> 1.9.8
+Date: Thu, 08 Sep 2022 08:56:06 +0000
+Message-ID: <190134.merged.1662627366@nixpkgs.nixlore.dev>
+In-Reply-To: <190134@nixpkgs.nixlore.dev>
+References: <190134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190287/commits/0e717901a5f5d2d72fd6cec15af4528f47dc070c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190134
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnome-frog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/gnome-frog/default.nix b/pkgs/applications/misc/gnome-frog/default.nix
-index 4841a3b15091..ab6b992d5d1c 100644
---- a/pkgs/applications/misc/gnome-frog/default.nix
-+++ b/pkgs/applications/misc/gnome-frog/default.nix
-@@ -22,13 +22,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-frog";
--  version = "1.1.3";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "TenderOwl";
-     repo = "Frog";
--    rev = version;
--    sha256 = "sha256-yOjfiGJUU25zb/4WprPU59yDAMpttS3jREp1kB5mXUE=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-AJ6pFtTM4ViZ9dB41wzHoPSHDdmu+SOzD5fkoAiRLzQ=";
-   };
- 
-   format = "other";
+Merged into master as 83322b7354a1004632d70b2f7436befdc3ab4aa9.
