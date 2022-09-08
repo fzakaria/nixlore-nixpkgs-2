@@ -1,21 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Thu, 08 Sep 2022 11:22:17 +0000
-Message-ID: <187639.c1240583072@nixpkgs.nixlore.dev>
-In-Reply-To: <187639@nixpkgs.nixlore.dev>
-References: <187639@nixpkgs.nixlore.dev>
+Subject: Re: GNU Screen + Sshd Artifacts
+Date: Thu, 08 Sep 2022 15:51:18 +0000
+Message-ID: <187597.c1240904369@nixpkgs.nixlore.dev>
+In-Reply-To: <187597@nixpkgs.nixlore.dev>
+References: <187597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187639#issuecomment-1240583072
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597#issuecomment-1240904369
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test installer.simple
-@ofborg test simple
-@ofborg test non-default-filesystems
-@ofborg test swap-partition
-@ofborg test systemd-boot.basic
-@ofborg test systemd-boot.update
-@ofborg test systemd-boot.switch-test
+reopen this if the fix didn't work
