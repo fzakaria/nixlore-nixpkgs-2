@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-desktop: 42.3 -> 42.4
-Date: Thu, 08 Sep 2022 04:07:15 +0000
-Message-ID: <190239.patch.1aa243c67fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <190239@nixpkgs.nixlore.dev>
-References: <190239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 04:08:58 +0000
+Message-ID: <190129.rc965482700@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190239/commits/1aa243c67fe13dc82fd2d7a2f263d8550e5e4b76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965482700
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gnome-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +            "$p" ||:
+> +        fi
+> +      done
+> +    '';
+> +
+> +    passthru.packages = let
+> +      artifacts = pkgs.fetchurl {
+> +        url = "https://dotnetcli.azureedge.net/source-built-artifacts/assets/Private.SourceBuilt.Artifacts.6.0.107.tar.gz";
 
-diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
-index 157d7fa84040..831abdb18fed 100644
---- a/pkgs/development/libraries/gnome-desktop/default.nix
-+++ b/pkgs/development/libraries/gnome-desktop/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "42.3";
-+  version = "42.4";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-2lBBC48Z/X53WwDR/g26Z/xeEVHe0pkVjcJd2tw/qKk=";
-+    sha256 = "sha256-HOLJ1QZ5advgsoLqWprPuGmHUfA80H4scwJA+F3JrSU=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+We seem to be compiling 6.0.108 but downloading the artifacts for 6.0.107?
