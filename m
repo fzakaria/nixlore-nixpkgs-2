@@ -1,51 +1,41 @@
-From: =?utf-8?q?Andr=C3=A9_Vitor_de_Lima_Matos?= <andre.vmatos@gmail.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trojita-unstable: unstable-2020-07-06 -> unstable-2022-08-22
-Date: Thu, 08 Sep 2022 13:20:33 +0000
-Message-ID: <190334.patch.953918a0f9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <190334@nixpkgs.nixlore.dev>
-References: <190334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickstack: init at unstable-2021-01-26
+Date: Thu, 08 Sep 2022 13:21:03 +0000
+Message-ID: <190335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190334/commits/953918a0f9d7e24b45aefc47cdc6a607fc108767
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190335
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for compatibility with latest Akonadi version
----
- .../networking/mailreaders/trojita/default.nix     | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/trojita/default.nix b/pkgs/applications/networking/mailreaders/trojita/default.nix
-index d7c7320b9e4f..cd0a61f6636d 100644
---- a/pkgs/applications/networking/mailreaders/trojita/default.nix
-+++ b/pkgs/applications/networking/mailreaders/trojita/default.nix
-@@ -1,6 +1,6 @@
- { akonadi-contacts
- , cmake
--, fetchgit
-+, fetchFromGitLab
- , fetchsvn
- , gnupg
- , gpgme
-@@ -29,12 +29,14 @@ let
-   };
- in mkDerivation rec {
-   pname = "trojita";
--  version = "unstable-2020-07-06";
-+  version = "unstable-2022-08-22";
- 
--  src = fetchgit {
--    url = "https://anongit.kde.org/trojita.git";
--    rev = "e973a5169f18ca862ceb8ad749c93cd621d86e14";
--    sha256 = "0r8nmlqwgsqkk0k8xh32fkwvv6iylj35xq2h8b7l3g03yc342kbn";
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "pim";
-+    repo = "trojita";
-+    rev = "91087933c5e7a03a8097c0ffe5f7289abcfc123b";
-+    sha256 = "sha256-15G9YjT3qBKbeOKfb/IgXOO+DaJaTULP9NJn/MFYZS8=";
-   };
- 
-   patches = (substituteAll {
+Draft, since I'm not sure I'll be using this enough to be able to maintain it, in hopes that anyone else who wants it can start from here and not from scratch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190335
+base-commit: 38a99b8379236f22c3573b145ff9f1542b06e8ab
