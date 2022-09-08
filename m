@@ -1,42 +1,62 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: =?utf-8?q?Elizabeth_Pa=C5=BA?= <me@ehllie.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fido2luks: patch for #188524
-Date: Thu, 08 Sep 2022 10:19:03 +0000
-Message-ID: <190304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fido2luks: patch for #188524
+Date: Thu, 08 Sep 2022 10:19:04 +0000
+Message-ID: <190304.patch.21bdd13710d6@nixpkgs.nixlore.dev>
+In-Reply-To: <190304@nixpkgs.nixlore.dev>
+References: <190304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190304/commits/21bdd13710d6e4e19a1c1bc06884eaf9d350c406
 X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes builds by patching in a newer version of libcryptsetup-rs
-
-###### Things done
-
-Bumped the upstream dependency from `libcryptsetup-rs 0.4.4` to `libcryptsetup-rs 0.5.1`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190304
-base-commit: 38a99b8379236f22c3573b145ff9f1542b06e8ab
+ pkgs/tools/security/fido2luks/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/fido2luks/default.nix b/pkgs/tools/security/fido2luks/default.nix
+index 1747417e1162..8877419a4b74 100644
+--- a/pkgs/tools/security/fido2luks/default.nix
++++ b/pkgs/tools/security/fido2luks/default.nix
+@@ -5,6 +5,7 @@
+ , pkg-config
+ , clang
+ , llvmPackages
++, fetchpatch
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,6 +19,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "04gl7wn38f42mapmkf026rya668vvhm03yi8iqnz31xgggbr2irm";
+   };
+ 
++  cargoPatches = [
++    #https://github.com/shimunn/fido2luks/pull/50
++    (fetchpatch {
++      name = "libcryptsetup-rs.patch";
++      url = "https://github.com/shimunn/fido2luks/commit/c87a9bbb4cbbe90be7385d4bc2946716c593b91d.diff";
++      sha256 = "2IWz9gcEbXhHlz7VWoJNBZfwnJm/J3RRuXg91xH9Pl4=";
++    })
++  ];
++
+   buildInputs = [ cryptsetup ];
+   nativeBuildInputs = [ pkg-config clang ];
+ 
+@@ -25,7 +35,7 @@ rustPlatform.buildRustPackage rec {
+     export LIBCLANG_PATH="${llvmPackages.libclang.lib}/lib"
+   '';
+ 
+-  cargoSha256 = "1sp52zsj0s3736zih71plnk01si24jsawnx0580qfgg322d5f601";
++  cargoSha256 = "U/2dAmFmW6rQvojaKSDdO+/WzajBJmhOZWvzwdiYBm0=";
+ 
+   meta = with lib; {
+     description = "Decrypt your LUKS partition using a FIDO2 compatible authenticator";
+@@ -33,6 +43,5 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ prusnak mmahut ];
+     platforms = platforms.linux;
+-    broken = true; # 2022-08-28
+   };
+ }
