@@ -1,17 +1,15 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNU Screen + Sshd Artifacts
-Date: Thu, 08 Sep 2022 19:28:13 +0000
-Message-ID: <187597.c1241136177@nixpkgs.nixlore.dev>
-In-Reply-To: <187597@nixpkgs.nixlore.dev>
-References: <187597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbguard: remove unused libgcrypt crypto backend
+Date: Thu, 08 Sep 2022 20:00:06 +0000
+Message-ID: <187843.merged.1662667206@nixpkgs.nixlore.dev>
+In-Reply-To: <187843@nixpkgs.nixlore.dev>
+References: <187843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597#issuecomment-1241136177
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added and nixos-rebuild boot&& reboot
-
-Unfortunately, the fix didn't work. No apparent difference
+Merged into master as 0b0b3498600368ec6cad1f6b9b664c05ce2354b8.
