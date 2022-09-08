@@ -1,20 +1,27 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Thu, 08 Sep 2022 20:08:48 +0000
-Message-ID: <186697.c1241180689@nixpkgs.nixlore.dev>
-In-Reply-To: <186697@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 20:26:26 +0000
+Message-ID: <186697.rc966389913@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.rc966094688@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.rc966094688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#issuecomment-1241180689
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r966389913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I am not sure if it will work with all features. It does not find the jupyter or R environment.
-> > I have some struggle with patching the files to work as expected. The last 2 weeks I have no success with adaption.
-> 
-> I have been playing around with your current patch and I encountered the same issue. Funnily enough, I found that if you add jupyter separately in a `nix-shell` it works perfectly fine, but when in the enviornment, it somehow can't seem to find it..
+> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    sha256 = "sha256-bqEGRX6ihyrgmIxqkV9jr/2QfWM5LWnsjoGpTqK9qOc=";
+> +  };
+> +
+> +  buildInputs = [
+> +      pandoc
+> +      deno
+> +      esbuild
+> +      makeWrapper
 
-Yes, I think quarto expect the FHS and nix does not support this standard. I am reading currently the documentation to support this, but I am not sure if it is possible. Maybe there must be patched the javscript sources. I struggle with the FHS support in nix and in its packages, it is quite hard to understand how it works.
+Then we need to test this out
