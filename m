@@ -1,97 +1,68 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] libpanel: init at 1.0.alpha
-Date: Thu, 08 Sep 2022 00:04:25 +0000
-Message-ID: <190218.patch.39709fb7c097@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] vte-gtk4: init
+Date: Thu, 08 Sep 2022 00:04:26 +0000
+Message-ID: <190218.patch.d0b92baf7868@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/39709fb7c097a248909152c9dd7255ff79ecbd85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/d0b92baf78681e0f16397d208c3f22d5416cc4aa
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libpanel/default.nix            | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/libraries/libpanel/default.nix
+ pkgs/development/libraries/vte/default.nix | 9 +++++++--
+ pkgs/top-level/all-packages.nix            | 4 ++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
-new file mode 100644
-index 000000000000..492aebe98675
---- /dev/null
-+++ b/pkgs/development/libraries/libpanel/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkg-config
-+, vala
-+, gobject-introspection
-+, glib
-+, libadwaita
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 7e4ca7623a08..fdb63c49cf42 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -9,6 +9,8 @@
+ , gnome
+ , glib
+ , gtk3
 +, gtk4
-+, gnome
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libpanel";
-+  version = "1.0.alpha";
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "Nws5v1RMZf9zKSeBft4zfLihWqNtcIHNuRtZPAQNMZU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    libadwaita
-+    gtk4
-+  ];
-+
-+  mesonFlags = [
-+    "-Dinstall-examples=true"
-+  ];
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "Dock/panel library for GTK 4";
-+    homepage = "https://gitlab.gnome.org/chergert/libpanel";
-+    license = licenses.lgpl21Plus;
-+    maintainers = teams.gnome.members;
-+    platforms = platforms.unix;
-+  };
-+}
++, gtkVersion ? "3"
+ , gobject-introspection
+ , vala
+ , python3
+@@ -69,15 +71,18 @@ stdenv.mkDerivation rec {
+     systemd
+   ];
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = assert (gtkVersion == "3" || gtkVersion == "4"); [
+     # Required by vte-2.91.pc.
+-    gtk3
++    (if gtkVersion == "3" then gtk3 else gtk4)
+     glib
+     pango
+   ];
+ 
+   mesonFlags = lib.optionals (!systemdSupport) [
+     "-D_systemd=false"
++  ] ++ lib.optionals (gtkVersion == "4") [
++    "-Dgtk3=false"
++    "-Dgtk4=true"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # -Bsymbolic-functions is not supported on darwin
+     "-D_b_symbolic_functions=false"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c41fc3c7199f..f9c5f3707055 100644
+index f9c5f3707055..3e105b6ea6e1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19848,6 +19848,8 @@ with pkgs;
+@@ -21856,6 +21856,10 @@ with pkgs;
+     stdenv = clangStdenv;
+   };
  
-   libpam-wrapper = callPackage ../development/libraries/libpam-wrapper { };
- 
-+  libpanel = callPackage ../development/libraries/libpanel { };
++  vte-gtk4 = vte.override {
++    gtkVersion = "4";
++  };
 +
-   libpar2 = callPackage ../development/libraries/libpar2 { };
+   vte_290 = callPackage ../development/libraries/vte/2.90.nix { };
  
-   libpcap = callPackage ../development/libraries/libpcap { };
+   vtk_7 = libsForQt515.callPackage ../development/libraries/vtk/7.x.nix {
