@@ -1,55 +1,67 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_055/100]_librsvg:_2.54.4_=E2=86=92_2.55.0?=
-Date: Thu, 08 Sep 2022 00:04:48 +0000
-Message-ID: <190218.patch.2b27618ff3a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_056/100]_epiphany:_43.alpha_=E2=86=92_43.beta?=
+Date: Thu, 08 Sep 2022 00:04:49 +0000
+Message-ID: <190218.patch.4695abc0c721@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/2b27618ff3a213a7fedb2ad3af09363f3e60381d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/4695abc0c721c8c40999d4cb46b3940dad9537fb
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.54.4...2.55.0
-
-- No longer vendoring Cargo dependencies https://gitlab.gnome.org/GNOME/librsvg/-/commit/7e5e7e5b76d06e38017c154f73d2e6afb93b5808
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/43.alpha...43.beta
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/librsvg/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome/core/epiphany/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 91e0033cd274..a99bc6cc52b6 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index 15201379cfe7..c7dec1398944 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -27,7 +27,6 @@
+ , gcr
+ , isocodes
+ , desktop-file-utils
+-, python3
+ , nettle
+ , gdk-pixbuf
+ , gst_all_1
+@@ -40,11 +39,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.54.4";
-+  version = "2.55.0";
- 
-   outputs = [ "out" "dev" "installedTests" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -35,10 +35,16 @@ stdenv.mkDerivation rec {
+   pname = "epiphany";
+-  version = "43.alpha";
++  version = "43.beta";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "6hUqJD9qQ8DgNqKMcN4/y83qVmTGgRx4WSvCKezCSDM=";
-+    sha256 = "bmJsVk41S82MOEuQ+OTzCzA6+mweDLXMVroUkAxdtzA=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "TVm7+mQ59arqnWD94npf6GdciFP8uugPSmjZ8CjDF0E=";
++    sha256 = "TaAx7RnMtlmcrLe2mgPb+0pm7uyN2a0iR/p15qBrO34=";
    };
  
--  cargoVendorDir = "vendor";
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-tvfdRGyrEkEh6sb69f0ugfzR2bgGdWa05pSyovpXAF8=";
-+    # TODO: move this to fetchCargoTarball
-+    dontConfigure = true;
-+  };
+   patches = lib.optionals withPantheon [
+@@ -67,7 +66,6 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
+     wrapGAppsHook
+     buildPackages.glib
+     buildPackages.gtk3
+@@ -108,11 +106,6 @@ stdenv.mkDerivation rec {
+     "-Dunit_tests=disabled"
+   ];
  
-   strictDeps = true;
- 
+-  postPatch = ''
+-    chmod +x post_install.py # patchShebangs requires executable file
+-    patchShebangs post_install.py
+-  '';
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
