@@ -1,15 +1,15 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 1.1.0 -> 1.1.1
-Date: Thu, 08 Sep 2022 14:59:28 +0000
-Message-ID: <190147.c1240837907@nixpkgs.nixlore.dev>
-In-Reply-To: <190147@nixpkgs.nixlore.dev>
-References: <190147@nixpkgs.nixlore.dev>
+Subject: Re: nix eval segmentation fault on long line (`nix eval nixpkgs#lispPackages_new.sbclPackages`)
+Date: Thu, 08 Sep 2022 15:04:38 +0000
+Message-ID: <190092.c1240844684@nixpkgs.nixlore.dev>
+In-Reply-To: <190092@nixpkgs.nixlore.dev>
+References: <190092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190147#issuecomment-1240837907
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190092#issuecomment-1240844684
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably a more proper fix would be updating the package from 1.1.0 to 1.1.1. [The diff](https://github.com/qmk/qmk_cli/compare/1.1.0...1.1.1) is mostly a dependency change — `pyserial` is added, and `qmk-dotty-dict` is replaced by `dotty-dict` (that package [is already updated to 1.3.1](https://github.com/NixOS/nixpkgs/pull/181116)). Although the `gnumake` part would still need to be added.
+You're right thank you, that makes sense. Thanks, I'm still new to the whole thing.
