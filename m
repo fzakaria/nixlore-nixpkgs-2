@@ -1,126 +1,19 @@
-From: "Ivar Scholten" <ivar.scholten@protonmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] buildDotnetModule: add the option to keep sources to fetch-deps
-Date: Thu, 08 Sep 2022 23:21:15 +0000
-Message-ID: <190403.patch.4a8eb528bee9@nixpkgs.nixlore.dev>
-In-Reply-To: <190403@nixpkgs.nixlore.dev>
-References: <190403@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs-provided Fish shell breaks Fish's support for software distribution
+Date: Thu, 08 Sep 2022 23:41:42 +0000
+Message-ID: <190229.c1241340940@nixpkgs.nixlore.dev>
+In-Reply-To: <190229@nixpkgs.nixlore.dev>
+References: <190229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403/commits/4a8eb528bee9c9b76f5b3400b684bdb6ac83661e
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190229#issuecomment-1241340940
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../dotnet/build-dotnet-module/default.nix    | 76 ++++++++++++-------
- 1 file changed, 49 insertions(+), 27 deletions(-)
+So this may be a totally... bad idea, but something I came up with is dynamically setting the sysconf dir based on what exists. What this would look like in practice is a wrapper that goes through a list of potential sysconf dirs (sorted by priority), and when one exists, setting the environment variable to that (and caching using a separate environment variable) -- or just setting it if it's unset.
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index 41f3271f10cc..b65aecd7e05c 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -172,37 +172,41 @@ stdenvNoCC.mkDerivation (args // {
- 
-         export PATH="${lib.makeBinPath [ coreutils dotnet-sdk nuget-to-nix ]}"
- 
--        case "''${1-}" in
--            --help|-h)
--                echo "usage: $0 <output path> [--help]"
--                echo "    <output path>  The path to write the lockfile to"
--                echo "    --help         Show this help message"
--                exit
--                ;;
--        esac
--
--        deps_file="$(realpath "''${1:-$(mktemp -t "${pname}-deps-XXXXXX.nix")}")"
--        export HOME=$(mktemp -td "${pname}-home-XXXXXX")
--        mkdir -p "$HOME/nuget_pkgs"
-+        for arg in "$@"; do
-+            case "$arg" in
-+                --keep-sources|-k)
-+                    keepSources=1
-+                    shift
-+                    ;;
-+                --help|-h)
-+                    echo "usage: $0 <output path> [--keep-sources] [--help]"
-+                    echo "    <output path>   The path to write the lockfile to. A temporary file is used if this is not set"
-+                    echo "    --keep-sources  Dont remove temporary directories upon exit, useful for debugging"
-+                    echo "    --help          Show this help message"
-+                    exit
-+                    ;;
-+            esac
-+        done
- 
--        store_src="${srcOnly args}"
--        src="$(mktemp -td "${pname}-src-XXXXXX")"
--        cp -rT "$store_src" "$src"
--        chmod -R +w "$src"
--        trap "rm -rf $src $HOME" EXIT
-+        exitTrap() {
-+            test -n "''${ranTrap-}" && return
-+            ranTrap=1
- 
--        cd "$src"
--        echo "Restoring project..."
-+            if test -n "''${keepSources-}"; then
-+                echo -e "Path to the source: $src\nPath to the fake home: $HOME"
-+            else
-+                rm -rf "$src" "$HOME"
-+            fi
- 
--        export DOTNET_NOLOGO=1
--        export DOTNET_CLI_TELEMETRY_OPTOUT=1
-+            # Since mktemp is used this will be empty if the script didnt succesfully complete
-+            ! test -s "$depsFile" && rm -rf "$depsFile"
-+        }
- 
--        declare -a projectFiles=( ${toString (lib.toList projectFile)} )
--        declare -a testProjectFiles=( ${toString (lib.toList testProjectFile)} )
-+        trap exitTrap EXIT INT TERM
- 
-         dotnetRestore() {
-             local -r project="''${1-}"
--            local -r rid="''${2-}"
-+            local -r rid="$2"
- 
-             dotnet restore ''${project-} \
-                 -p:ContinuousIntegrationBuild=true \
-@@ -213,6 +217,24 @@ stdenvNoCC.mkDerivation (args // {
-                 ${lib.optionalString (flags != []) (toString flags)}
-         }
- 
-+        declare -a projectFiles=( ${toString (lib.toList projectFile)} )
-+        declare -a testProjectFiles=( ${toString (lib.toList testProjectFile)} )
-+
-+        export HOME=$(mktemp -td "${pname}-home-XXXXXX")
-+        export DOTNET_NOLOGO=1
-+        export DOTNET_CLI_TELEMETRY_OPTOUT=1
-+
-+        depsFile="$(realpath "''${1:-$(mktemp -t "${pname}-deps-XXXXXX.nix")}")"
-+        mkdir -p "$HOME/nuget_pkgs"
-+
-+        storeSrc="${srcOnly args}"
-+        src="$(mktemp -td "${pname}-src-XXXXXX")"
-+        cp -rT "$storeSrc" "$src"
-+        chmod -R +w "$src"
-+
-+        cd "$src"
-+        echo "Restoring project..."
-+
-         for rid in "${lib.concatStringsSep "\" \"" runtimeIds}"; do
-             (( ''${#projectFiles[@]} == 0 )) && dotnetRestore "" "$rid"
- 
-@@ -224,9 +246,9 @@ stdenvNoCC.mkDerivation (args // {
-         echo "Succesfully restored project"
- 
-         echo "Writing lockfile..."
--        echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$deps_file"
--        nuget-to-nix "$HOME/nuget_pkgs" "${exclusions}" >> "$deps_file"
--        echo "Succesfully wrote lockfile to: $deps_file"
-+        echo -e "# This file was automatically generated by passthru.fetch-deps.\n# Please dont edit it manually, your changes might get overwritten!\n" > "$depsFile"
-+        nuget-to-nix "$HOME/nuget_pkgs" "${exclusions}" >> "$depsFile"
-+        echo "Succesfully wrote lockfile to $depsFile"
-       '';
-   } // args.passthru or { };
- 
+This isn't currently possible since Fish would override the sysconf directory on startup, but with a one line patch we can disable this.
+
+Thoughts welcome, I'd be happy to implement this if we agree to move forward with it :)
