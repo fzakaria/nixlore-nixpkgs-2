@@ -1,29 +1,27 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 08 Sep 2022 11:50:25 +0000
-Message-ID: <190129.rc965856711@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.rc965452010@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.rc965452010@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 11:52:20 +0000
+Message-ID: <190129.rc965858250@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965453660@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965453660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965856711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965858250
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-> @@ -106,7 +119,50 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -121,9 +118,10 @@ in stdenvNoCC.mkDerivation (args // {
 > [...]
-> +                "$p" ||:
-> +              patchelf \
-> +                --set-rpath "${binary-rpath}" \
-> +                "$p" ||:
-> +            fi
-> +          done
-> +          # Sets all timestamps to Jan 1 1980, the earliest mtime zips support.
-> +          find -exec touch -t 198001010000.00 {} +
+>  
+> -  makeWrapperArgs = args.makeWrapperArgs or [ ] ++ [
+> -    "--prefix LD_LIBRARY_PATH : ${dotnet-sdk.icu}/lib"
+> -  ];
+> +  makeWrapperArgs =
+> +    args.makeWrapperArgs or [ ] ++
+> +    lib.optional (dotnet-sdk ? icu)
+> +      "--prefix LD_LIBRARY_PATH : ${dotnet-sdk.icu}/lib";
 
-Yeah, this part is messy, and I'm not really happy with it.  The source newpkg files have some weird stuff going on like 000 permissions and duplicate files.
-
-We could possibly keep the timestamps of the unmodified files, but if we're patching some, we probably want those to be deterministic.
+The source built sdk is patched to find libicu on the nix store path of the icu derivation it's built with.  It does the same thing with libkrb5.
