@@ -1,59 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_gjs:_1.73.1_=E2=86=92_1.73.2?=
-Date: Thu, 08 Sep 2022 00:05:15 +0000
-Message-ID: <190218.patch.9367168c9369@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_gnome.adwaita-icon-theme:_43.beta_=E2=86=92_43.?= =?utf-8?q?beta.1?=
+Date: Thu, 08 Sep 2022 00:05:16 +0000
+Message-ID: <190218.patch.46636a8e1864@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/9367168c9369cede481b2ef384b816659a6dbb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/46636a8e18644fc7f42e9aba0038d14e159f92f6
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gjs/-/compare/1.73.1...1.73.2
+https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/compare/43.beta...43.beta.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gjs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index fbe561a27836..446253d2e344 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -8,7 +8,7 @@
- , gtk3
- , atk
- , gobject-introspection
--, spidermonkey_91
-+, spidermonkey_102
- , pango
- , cairo
- , readline
-@@ -31,13 +31,13 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.73.1";
-+  version = "1.73.2";
+diff --git a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+index fed3adfc90e6..709be066231d 100644
+--- a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+@@ -12,11 +12,11 @@
  
-   outputs = [ "out" "dev" "installedTests" ];
+ stdenv.mkDerivation rec {
+   pname = "adwaita-icon-theme";
+-  version = "43.beta";
++  version = "43.beta.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-k/XuvxCLrR8uHb6sPBf9NHGs2o7acfQecMhdkDNR8As=";
-+    sha256 = "sha256-zyuEsXSgSckRpp7GGfTFymuW1gm+UgDKPbUTHJi+2nU=";
+     url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "Ky3t0XQHefoG1ysA0QcbidFyundiqKF1YxUtHf1JXZY=";
++    sha256 = "b5x/Qd6ayqQqYtkFgvaCquJNuTR/jEnywM7F+ytRA8I=";
    };
  
-   patches = [
-@@ -62,7 +62,7 @@ in stdenv.mkDerivation rec {
-     cairo
-     readline
-     libsysprof-capture
--    spidermonkey_91
-+    spidermonkey_102
-     dbus # for dbus-run-session
-   ];
- 
+   nativeBuildInputs = [
