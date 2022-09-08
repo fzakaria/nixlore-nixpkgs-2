@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] id3tool: init at 1.2a
-Date: Mon, 05 Sep 2022 12:36:20 +0000
-Message-ID: <157290.c1236954327@nixpkgs.nixlore.dev>
-In-Reply-To: <157290@nixpkgs.nixlore.dev>
-References: <157290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: pass verbose flag from stage-1
+Date: Thu, 08 Sep 2022 01:28:55 +0000
+Message-ID: <157403.closed.1662600535@nixpkgs.nixlore.dev>
+In-Reply-To: <157403@nixpkgs.nixlore.dev>
+References: <157403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157290#issuecomment-1236954327
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157403
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build id3tool
+Closed without merging.
