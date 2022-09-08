@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Skip another test that fails on btrfs
-Date: Thu, 08 Sep 2022 07:12:27 +0000
-Message-ID: <190211.c1240318500@nixpkgs.nixlore.dev>
-In-Reply-To: <190211@nixpkgs.nixlore.dev>
-References: <190211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.11 -> 0.107.12
+Date: Thu, 08 Sep 2022 07:12:52 +0000
+Message-ID: <190191.c1240318910@nixpkgs.nixlore.dev>
+In-Reply-To: <190191@nixpkgs.nixlore.dev>
+References: <190191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190211#issuecomment-1240318500
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190191#issuecomment-1240318910
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if upstream has ever been contacted about these unreliable tests.
+Result of `nixpkgs-review pr 190191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- adguardhome
