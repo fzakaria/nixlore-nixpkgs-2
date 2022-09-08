@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra_unstable: 2022-08-08 -> 2022-09-08
-Date: Thu, 08 Sep 2022 20:16:25 +0000
-Message-ID: <190343.merged.1662668185@nixpkgs.nixlore.dev>
-In-Reply-To: <190343@nixpkgs.nixlore.dev>
-References: <190343@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.6.6_=E2=86=92_4.8.0?=
+Date: Thu, 08 Sep 2022 20:17:32 +0000
+Message-ID: <190222.c1241189504@nixpkgs.nixlore.dev>
+In-Reply-To: <190222@nixpkgs.nixlore.dev>
+References: <190222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190343
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190222#issuecomment-1241189504
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17b08ee3c2306033f9b805be025cf85b1fbe1bd9.
+I ran the gtk4-demo.
