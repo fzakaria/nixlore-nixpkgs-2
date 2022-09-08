@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Thu, 08 Sep 2022 15:14:59 +0000
-Message-ID: <186697.r1100930792@nixpkgs.nixlore.dev>
-In-Reply-To: <186697@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 20:01:38 +0000
+Message-ID: <186697.rc966371691@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.rc966095272@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.rc966095272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#pullrequestreview-1100930792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r966371691
+X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "quarto";
+> +  version = "1.0.38";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-amd64.tar.gz";
+
+What is a "fixed output derivation"?
