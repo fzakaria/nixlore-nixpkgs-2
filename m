@@ -1,119 +1,73 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_gnome.gnome-initial-setup:_43.alpha.1_=E2=86=92?= =?utf-8?q?_43.beta?=
-Date: Thu, 08 Sep 2022 00:05:05 +0000
-Message-ID: <190218.patch.6f9150c22b22@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_gnome.gnome-remote-desktop:_43.alpha_=E2=86=92_?= =?utf-8?q?43.beta?=
+Date: Thu, 08 Sep 2022 00:05:06 +0000
+Message-ID: <190218.patch.568bbdc35c48@nixpkgs.nixlore.dev>
 In-Reply-To: <190218@nixpkgs.nixlore.dev>
 References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/6f9150c22b22a974347413660b82456e765c03e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218/commits/568bbdc35c4848c15369d1be986c1ef88f1d6467
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/43.alpha.1...43.beta
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/43.alpha...43.beta
+
+VNC now disabled by default https://github.com/GNOME/gnome-remote-desktop/commit/55ce55afa1ddb502d4c8e13ae813f348d5f76402
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../core/gnome-initial-setup/default.nix      | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../gnome/core/gnome-remote-desktop/default.nix        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
-index bca63606e44e..0833964b880b 100644
---- a/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-initial-setup/default.nix
-@@ -1,11 +1,12 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , fetchurl
- , substituteAll
- , gettext
- , meson
- , ninja
- , pkg-config
--, wrapGAppsHook
-+, wrapGAppsHook4
- , gnome
- , accountsservice
- , fontconfig
-@@ -16,6 +17,7 @@
- , gnome-desktop
- , gnome-online-accounts
- , gtk3
-+, gtk4
- , libgweather
- , json-glib
- , krb5
-@@ -25,10 +27,10 @@
- , networkmanager
- , pango
- , polkit
--, webkitgtk_4_1
-+, webkitgtk_5_0
+diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+index 91391d065be5..ad0f4f47171f 100644
+--- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+@@ -13,12 +13,13 @@
+ , nv-codec-headers-11
+ , pipewire
  , systemd
--, libhandy
--, libnma
-+, libadwaita
-+, libnma-gtk4
- , tzdata
- , libgnomekbd
- , gsettings-desktop-schemas
-@@ -36,11 +38,11 @@
+-, libvncserver
+ , libsecret
+ , libnotify
+ , libxkbcommon
+ , gdk-pixbuf
+ , freerdp
++, fdk_aac
++, tpm2-tss
+ , fuse3
+ , mesa
+ , libgudev
+@@ -29,11 +30,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-initial-setup";
--  version = "43.alpha.1";
+   pname = "gnome-remote-desktop";
+-  version = "43.alpha";
 +  version = "43.beta";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "40CMKAVdMET/bnDcecI35i6b9lTYh9h7v6Ewo9NHPS8=";
-+    sha256 = "1TiUryxad8/IMfeKK7jaTr34VL+0NYviWXDmZ7eIXro=";
+-    hash = "sha256-MGLnrsKcyQYoPZ0hY0q3cv8NGVxS8n4aLFzMdtehKXE=";
++    hash = "sha256-th1u0ih9pV/Om1meTCsNBvuVEsvmkSYxu6cbfViVq+c=";
    };
  
-   patches = [
-@@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     systemd
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
+   nativeBuildInputs = [
+@@ -48,6 +49,8 @@ stdenv.mkDerivation rec {
    buildInputs = [
-@@ -70,27 +72,29 @@ stdenv.mkDerivation rec {
-     gnome-online-accounts
-     gsettings-desktop-schemas
-     gtk3
-+    gtk4
-     json-glib
-     krb5
-     libgweather
--    libhandy
--    libnma
-+    libadwaita
-+    libnma-gtk4
-     libpwquality
-     librest_1_0
+     cairo
+     freerdp
++    fdk_aac
++    tpm2-tss
+     fuse3
+     gdk-pixbuf # For libnotify
+     glib
+@@ -56,7 +59,6 @@ stdenv.mkDerivation rec {
+     nv-codec-headers-11
+     libnotify
      libsecret
-     networkmanager
-     pango
-     polkit
--    webkitgtk_4_1
-+    webkitgtk_5_0
-   ];
- 
-   mesonFlags = [
--    "-Dcheese=disabled"
-     "-Dibus=disabled"
-     "-Dparental_controls=disabled"
-     "-Dvendor-conf-file=${./vendor.conf}"
-   ];
- 
-+  PKG_CONFIG_SYSTEMD_SYSUSERSDIR = "${placeholder "out"}/lib/sysusers.d";
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+-    libvncserver
+     libxkbcommon
+     pipewire
+     systemd
