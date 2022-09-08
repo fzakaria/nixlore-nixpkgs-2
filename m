@@ -1,24 +1,26 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: khoj - natural language search engine personal notes
-Date: Thu, 08 Sep 2022 05:33:06 +0000
-Message-ID: <190257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 05:34:28 +0000
+Message-ID: <190129.rc965517542@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190257
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965517542
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -35,14 +35,14 @@ buildDotnetModule rec {
+>      "-property:AssemblyVersion=${version}.0"
+>      "-property:FileVersion=${version}.0"
+>      "-property:InformationalVersion=${version}"
+> -    "-property:RuntimeFrameworkVersion=6.0.0-preview.7.21317.1"
+> +    "-property:RuntimeFrameworkVersion=6.0.8"
 
-Natural Language Search Engine for your Org-Mode and Markdown notes, Beancount transactions and Photos 
-
-**Metadata**
-
-* homepage URL: https://github.com/debanjum/khoj
-* source URL: https://github.com/debanjum/khoj
-* license: gpl3 , ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190257
+If we're gonna replace what's in the omnisharp-roslyn build here we can just interpolate the sdk version here:
+```suggestion
+    "-property:RuntimeFrameworkVersion=${dotnet-sdk.version}"
+```
