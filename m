@@ -1,28 +1,28 @@
 From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] aixlog: init at 1.5.0
-Date: Thu, 08 Sep 2022 21:30:15 +0000
-Message-ID: <190391.patch.48b3da1dcd23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] popl: init at 1.3.0
+Date: Thu, 08 Sep 2022 21:30:16 +0000
+Message-ID: <190391.patch.417bb4e582ae@nixpkgs.nixlore.dev>
 In-Reply-To: <190391@nixpkgs.nixlore.dev>
 References: <190391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190391/commits/48b3da1dcd23c488ae854cc3b8b276264911e53e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190391/commits/417bb4e582aebb772ef160f5e55af0af1d246d1e
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aixlog/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/development/libraries/popl/default.nix | 36 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
  2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/aixlog/default.nix
+ create mode 100644 pkgs/development/libraries/popl/default.nix
 
-diff --git a/pkgs/development/libraries/aixlog/default.nix b/pkgs/development/libraries/aixlog/default.nix
+diff --git a/pkgs/development/libraries/popl/default.nix b/pkgs/development/libraries/popl/default.nix
 new file mode 100644
-index 000000000000..282b62702c75
+index 000000000000..b72b97172e37
 --- /dev/null
-+++ b/pkgs/development/libraries/aixlog/default.nix
++++ b/pkgs/development/libraries/popl/default.nix
 @@ -0,0 +1,36 @@
 +{ lib
 +, stdenvNoCC
@@ -30,14 +30,14 @@ index 000000000000..282b62702c75
 +}:
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "aixlog";
-+  version = "1.5.0";
++  pname = "popl";
++  version = "1.3.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "badaix";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-Xhle7SODRZlHT3798mYIzBi1Mqjz8ai74/UnbVWetiY=";
++    hash = "sha256-AkqFRPK0tVdalL+iyMou0LIUkPkFnYYdSqwEbFbgzqI=";
 +  };
 +
 +  dontConfigure = true;
@@ -47,29 +47,29 @@ index 000000000000..282b62702c75
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm644 $src/include/aixlog.hpp $out/include/aixlog.hpp
++    install -Dm644 $src/include/popl.hpp $out/include/popl.hpp
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "Header-only C++ logging library";
-+    homepage = "https://github.com/badaix/aixlog";
-+    changelog = "https://github.com/badaix/aixlog/releases/tag/${src.rev}";
++    description = "Header-only C++ program options parser library";
++    homepage = "https://github.com/badaix/popl";
++    changelog = "https://github.com/badaix/popl/releases/tag/${src.rev}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ azahi ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f241e01fbaf4..948d53623248 100644
+index 948d53623248..b3bda6b9cc91 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1210,6 +1210,8 @@ with pkgs;
+@@ -1906,6 +1906,8 @@ with pkgs;
  
-   airwindows-lv2 = callPackage ../applications/audio/airwindows-lv2 { };
+   pikchr = callPackage ../tools/graphics/pikchr { };
  
-+  aixlog = callPackage ../development/libraries/aixlog { };
++  popl = callPackage ../development/libraries/popl { };
 +
-   aj-snapshot  = callPackage ../applications/audio/aj-snapshot { };
+   popsicle = callPackage ../tools/misc/popsicle { };
  
-   ajour = callPackage ../tools/games/ajour {
+   terminal-colors = callPackage ../applications/misc/terminal-colors { };
