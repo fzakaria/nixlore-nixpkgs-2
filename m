@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puddletag: remove chromaprint
-Date: Thu, 08 Sep 2022 07:32:22 +0000
-Message-ID: <190213.c1240337833@nixpkgs.nixlore.dev>
-In-Reply-To: <190213@nixpkgs.nixlore.dev>
-References: <190213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-zigbuild: init at 0.12.0
+Date: Thu, 08 Sep 2022 07:35:19 +0000
+Message-ID: <190165.rc965607324@nixpkgs.nixlore.dev>
+In-Reply-To: <190165.rc965317715@nixpkgs.nixlore.dev>
+References: <190165@nixpkgs.nixlore.dev> <190165.rc965317715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190213#issuecomment-1240337833
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190165#discussion_r965607324
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mistune/m2r issue is affecting a *lot* of projects. Not likely to have an easy fix.
+> diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/cargo-zigbuild \
+> +      --prefix PATH : ${zig}/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A tool to compile Cargo project with zig as linker";
+
+Looks good.
