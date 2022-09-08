@@ -1,12 +1,12 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 08 Sep 2022 12:16:55 +0000
-Message-ID: <190129.rc965885474@nixpkgs.nixlore.dev>
-In-Reply-To: <190129.rc965501859@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev> <190129.rc965501859@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 12:17:26 +0000
+Message-ID: <190129.rc965886237@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965497410@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965497410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965885474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965886237
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
 > @@ -0,0 +1,280 @@
 > [...]
-> +
-> +  postUnpack = ''
-> +    # The build process tries to overwrite some things in the sdk (e.g.
-> +    # SourceBuild.MSBuildSdkResolver.dll), so it needs to be mutable.
-> +    cp -Tr ${bootstrap-sdk} $sourceRoot/.dotnet
-> +    chmod -R +w $sourceRoot/.dotnet
-> +    # Sets all timestamps to Jan 1 1980, the earliest mtime zips support.
-> +    find "$sourceRoot" -exec touch -t 198001010000.00 {} +
+> +      --replace '"libgssapi_krb5.so.2"' '"${pkgs.libkrb5}/lib/libgssapi_krb5.so.2"'
+> +    substituteInPlace \
+> +      src/runtime/src/libraries/Native/Unix/System.Globalization.Native/pal_icushim.c \
+> +      --replace '"libicui18n.so"' '"${pkgs.icu}/lib/libicui18n.so"' \
+> +      --replace '"libicuuc.so"' '"${pkgs.icu}/lib/libicuuc.so"' \
+> +      --replace 'libicuucName[64]' 'libicuucName[256]' \
+> +      --replace 'libicui18nName[64]' 'libicui18nName[256]'
+> +  '';
 
-As above, we're copying things from /nix/store that later get zipped up, and zip will complain.  There are other examples of doing this in nixpkgs.  Perhaps we should have some sort of 'deterministic zip wrapper' :thinking:
+This happens naturally because the runtime is built with our clang wrapper.
