@@ -1,15 +1,15 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic: 2.2.6 -> 2.4.0
-Date: Wed, 07 Sep 2022 11:58:45 +0000
-Message-ID: <179608.c1239294862@nixpkgs.nixlore.dev>
-In-Reply-To: <179608@nixpkgs.nixlore.dev>
-References: <179608@nixpkgs.nixlore.dev>
+Subject: Re: `yt-dlp` won't build on a headless box
+Date: Thu, 08 Sep 2022 12:51:37 +0000
+Message-ID: <179938.c1240675817@nixpkgs.nixlore.dev>
+In-Reply-To: <179938@nixpkgs.nixlore.dev>
+References: <179938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179608#issuecomment-1239294862
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179938#issuecomment-1240675817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WolfangAukang Thank you for your work!
+fixed by #189507
