@@ -1,15 +1,28 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangal: init at version 3.10.0
-Date: Wed, 07 Sep 2022 09:57:49 +0000
-Message-ID: <178002.c1239174601@nixpkgs.nixlore.dev>
-In-Reply-To: <178002@nixpkgs.nixlore.dev>
-References: <178002@nixpkgs.nixlore.dev>
+Subject: Re: c++ not working in mkShell with spaces in paths
+Date: Thu, 08 Sep 2022 09:52:58 +0000
+Message-ID: <177952.c1240489330@nixpkgs.nixlore.dev>
+In-Reply-To: <177952@nixpkgs.nixlore.dev>
+References: <177952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178002#issuecomment-1239174601
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177952#issuecomment-1240489330
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the derivation from 3.6.0 to 3.7.0.
+workaround to avoid radical changes to the compiler toolchains:
+
+create a link (hardlink or symlink) to the workdir of `nix develop`.
+that link has no whitespace, so we can use it for `$out`
+
+example:
+`/home/user/.cache/nix-develop/xxx` &rarr; `/tmp/yes space`
+
+now we have a simple rpath like
+`NIX_LDFLAGS=-rpath /home/user/.cache/nix-develop/xxx/outputs/out/lib`
+
+hardlinks
+pro: allow to move workdir within the same filesystem
+con: must be on the same filesystem
