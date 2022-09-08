@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/74] Fix broken CMake-generated pkg-config files
-Date: Thu, 08 Sep 2022 00:34:19 +0000
-Message-ID: <181875.merged.1662597259@nixpkgs.nixlore.dev>
-In-Reply-To: <181875@nixpkgs.nixlore.dev>
-References: <181875@nixpkgs.nixlore.dev>
+Subject: Re: Deno no longer working on darwin due to tinycc being broken
+Date: Thu, 08 Sep 2022 08:17:02 +0000
+Message-ID: <181982.c1240383877@nixpkgs.nixlore.dev>
+In-Reply-To: <181982@nixpkgs.nixlore.dev>
+References: <181982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181875
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181982#issuecomment-1240383877
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eb15a96f8e9b002fd68d0535dfc3e257025eeb6d.
+Reopening as #182311 does not resolve this issue
