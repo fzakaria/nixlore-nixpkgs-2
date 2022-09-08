@@ -1,42 +1,73 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldproxy: init at 0.3.2
-Date: Thu, 08 Sep 2022 06:59:19 +0000
-Message-ID: <190267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldproxy: init at 0.3.2
+Date: Thu, 08 Sep 2022 06:59:20 +0000
+Message-ID: <190267.patch.faf8f3cc6011@nixpkgs.nixlore.dev>
+In-Reply-To: <190267@nixpkgs.nixlore.dev>
+References: <190267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190267/commits/faf8f3cc6011ab9eaf1a2a00c312c5f9bcc66614
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we have to talk about this here, because the repository that contains `ldproxy` also contains `cargo-pio`.
-Not sure how to proceed with this.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190267
-base-commit: 08fe70356e67a9de94eec16b849ef1f09aa8dc30
+ .../tools/rust/ldproxy/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/ldproxy/default.nix
+
+diff --git a/pkgs/development/tools/rust/ldproxy/default.nix b/pkgs/development/tools/rust/ldproxy/default.nix
+new file mode 100644
+index 000000000000..8d058b83f534
+--- /dev/null
++++ b/pkgs/development/tools/rust/ldproxy/default.nix
+@@ -0,0 +1,33 @@
++{ lib, rustPlatform, fetchFromGitHub, pkg-config, udev, stdenv }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "ldproxy";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "esp-rs";
++    repo = "embuild";
++    rev = "${pname}-v${version}";
++    sha256 = "sha256-CPMcFzfP/l1g04sBLWj2pY76F94mNsr1RGom1sfY23I=";
++  };
++
++  buildAndTestSubdir = "ldproxy";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    udev
++  ];
++
++  cargoSha256 = "sha256-u4G5LV/G6Iu3FUeY2xdeXgVdiXLpGIC2UUYbUr0w3n0=";
++
++  meta = with lib; {
++    description = "Build support for embedded Rust: Cargo integration with other embedded build ecosystems & tools, like PlatformIO, CMake and kconfig";
++    homepage = "https://github.com/esp-rs/embuild";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6ff2f9b031c..05906b09bef5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19003,6 +19003,8 @@ with pkgs;
+ 
+   ldb = callPackage ../development/libraries/ldb { };
+ 
++  ldproxy = callPackage ../development/tools/rust/ldproxy { };
++
+   lensfun = callPackage ../development/libraries/lensfun {};
+ 
+   lesstif = callPackage ../development/libraries/lesstif { };
