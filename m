@@ -1,15 +1,34 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 1.7.3 -> 2.0.2
-Date: Thu, 08 Sep 2022 19:19:48 +0000
-Message-ID: <190144.c1241128598@nixpkgs.nixlore.dev>
-In-Reply-To: <190144@nixpkgs.nixlore.dev>
-References: <190144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] debian-hostname: init at 3.23
+Date: Thu, 08 Sep 2022 19:21:31 +0000
+Message-ID: <190312.rc966338567@nixpkgs.nixlore.dev>
+In-Reply-To: <190312.r1101294954@nixpkgs.nixlore.dev>
+References: <190312@nixpkgs.nixlore.dev> <190312.r1101294954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190144#issuecomment-1241128598
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190312#discussion_r966338567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvarWithoutBones what you pointed out makes total sense, I've made those changes. I originally started with another approach and didn't realize things can be moved around.
+> diff --git a/pkgs/tools/networking/debian-hostname/default.nix b/pkgs/tools/networking/debian-hostname/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      utility to set/show the host name or domain name
+> +    '';
+> +
+> +    homepage = "https://tracker.debian.org/pkg/hostname";
+> +    license = licenses.gpl2Plus;
+> +
+> +    maintainers = with maintainers; [ ];
+> +    platforms = platforms.gnu;
+
+```suggestion
+    description = "Collection of network utilities to set/show the host name or domain name";
+    homepage = "https://tracker.debian.org/pkg/hostname";
+    license = licenses.gpl2Plus;
+    maintainers = with maintainers; [ ];
+    platforms = platforms.gnu;
+```
+meta.maintainers must be set.
