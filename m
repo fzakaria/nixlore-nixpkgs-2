@@ -1,15 +1,262 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.versioneer: 0.25 -> 0.26
-Date: Thu, 08 Sep 2022 01:08:43 +0000
-Message-ID: <190104.merged.1662599323@nixpkgs.nixlore.dev>
-In-Reply-To: <190104@nixpkgs.nixlore.dev>
-References: <190104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.6.6_=E2=86=92_4.8.0?=
+Date: Thu, 08 Sep 2022 01:13:20 +0000
+Message-ID: <190222.c1240102408@nixpkgs.nixlore.dev>
+In-Reply-To: <190222@nixpkgs.nixlore.dev>
+References: <190222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190104
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190222#issuecomment-1240102408
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe851944f59645f868e95efd51410de20397d83a.
+nixpkgs-review on x86_64-linux:
+
+239 packages updated
+* adapta-gtk-theme
+* almanah
+* amberol
+* ashpd-demo
+* authenticator
+* bada-bib
+* banking
+* baobab
+* blanket
+* cambalache
+* celluloid
+* celluloid
+* chatty
+* cheese
+* chrome-gnome-shell
+* cinnamon-common
+* cinnamon-gsettings-overrides
+* cinnamon-screensaver
+* cjs
+* clapper
+* colord-gtk
+* contrast
+* czkawka
+* d-spy
+* deja-dup
+* denemo
+* dialect
+* dippi
+* dropbox-cli
+* easyeffects
+* easyeffects
+* econnman
+* ecrire
+* efl
+* eiciel
+* elementary-calculator
+* elementary-greeter
+* elementary-gsettings-desktop-schemas
+* elementary-music
+* elementary-onboarding
+* elementary-session-settings
+* emacs-ac-mozc
+* emacs-mozc
+* emacs-mozc-cand-posframe
+* emacs-mozc-im
+* emacs-mozc-popup
+* emacs-mozc-temp
+* empathy
+* emulsion-palette
+* enlightenment
+* eog
+* eolie
+* eos-installer
+* ephoto
+* epiphany
+* epiphany
+* evince
+* evisum
+* evolution
+* evolution-ews
+* evolution-with-plugins
+* fcitx5-gtk
+* fcitx5-with-addons
+* file-roller
+* file-roller-contract-unstable
+* fractal
+* fractal-next-unstable
+* fragments
+* gala
+* ghex
+* giara
+* glom
+* gnome-applets
+* gnome-bluetooth
+* gnome-books
+* gnome-calculator
+* gnome-calendar
+* gnome-characters
+* gnome-chess
+* gnome-clocks
+* gnome-console
+* gnome-console
+* gnome-contacts
+* gnome-control-center
+* gnome-desktop
+* gnome-disk-utility
+* gnome-documents
+* gnome-firmware
+* gnome-firmware
+* gnome-flashback
+* gnome-font-viewer
+* gnome-frog
+* gnome-initial-setup
+* gnome-music
+* gnome-obfuscate
+* gnome-panel
+* gnome-secrets
+* gnome-secrets
+* gnome-session
+* gnome-settings-daemon
+* gnome-settings-daemon
+* gnome-shell
+* gnome-shell-extension-EasyScreenCast
+* gnome-shell-extension-gsconnect
+* gnome-shell-extension-system-monitor-unstable
+* gnome-software
+* gnome-sound-recorder
+* gnome-terminal
+* gnome-text-editor
+* gnome-todo-unstable
+* gnome-tour
+* gnome-tweaks
+* gnome-user-share
+* gnome-weather
+* gotktrix
+* gpaste
+* granite
+* gssdp-tools
+* gtk4 (4.6.6 → 4.8.0)
+* gtkmm
+* gtksourceview
+* helvum
+* hook
+* ibus
+* ibus-anthy
+* ibus-hangul
+* ibus-kkc
+* ibus-libpinyin
+* ibus-libthai
+* ibus-m17n
+* ibus-mozc
+* ibus-qt
+* ibus-rime
+* ibus-table
+* ibus-table-chinese
+* ibus-table-others
+* ibus-typing-booster
+* ibus-typing-booster
+* ibus-uniemoji
+* ibus-with-plugins
+* icon-library
+* image-roll
+* iwgtk
+* junction
+* kdeplasma-addons (4 times)
+* khronos
+* kooha
+* libadwaita
+* libgnome-games-support
+* libhandy
+* libnma
+* libportal-gtk4
+* libshumate
+* lutris
+* lutris
+* lutris-original
+* megapixels
+* metadata-cleaner
+* mlterm
+* mojave-gtk-theme
+* monitor
+* mousai
+* mutter
+* mutter
+* nautilus
+* nautilus-python
+* netease-cloud-music-gtk
+* NetworkManager-fortisslvpn-gnome
+* NetworkManager-fortisslvpn-gnome
+* NetworkManager-l2tp-gnome
+* NetworkManager-l2tp-gnome
+* NetworkManager-openconnect
+* NetworkManager-openconnect
+* NetworkManager-openvpn
+* NetworkManager-openvpn
+* NetworkManager-sstp-gnome
+* NetworkManager-strongswan
+* NetworkManager-vpnc
+* NetworkManager-vpnc
+* notejot
+* openbangla-keyboard
+* opera
+* phoc
+* phosh
+* pika-backup
+* plasma-desktop (4 times)
+* polari
+* polychromatic
+* python3.10-nautilus-open-any-terminal
+* python3.10-python-efl
+* python3.9-python-efl
+* rage
+* rnote
+* shortwave
+* showmethekey
+* snippetpixie
+* solanum
+* spot
+* squeekboard
+* sushi
+* switchboard-plug-a11y
+* switchboard-plug-bluetooth
+* switchboard-plug-keyboard
+* switchboard-plug-mouse-touchpad
+* switchboard-plug-pantheon-shell
+* switchboard-plug-power
+* switchboard-plug-security-privacy
+* switchboard-with-plugs
+* symbolic-preview
+* terminology
+* totem
+* video-trimmer
+* vimix-gtk-themes
+* warp
+* whitesur-gtk-theme
+* wingpanel
+* wingpanel-applications-menu
+* wingpanel-indicator-a11y
+* wingpanel-indicator-ayatana-unstable
+* wingpanel-indicator-bluetooth
+* wingpanel-indicator-datetime
+* wingpanel-indicator-keyboard
+* wingpanel-indicator-network
+* wingpanel-indicator-nightlight
+* wingpanel-indicator-notifications
+* wingpanel-indicator-power
+* wingpanel-indicator-session
+* wingpanel-indicator-sound
+* wingpanel-with-indicators
+* xdg-desktop-portal-gnome
+* xdg-desktop-portal-gtk
+* xmonad-log-applet-gnomeflashback-unstable
+* zrythm
+
+15 packages marked as broken and skipped:
+gnome-firmware-updater gnome-mpv gnome-passwordsafe gnome.gnome-books gnome.gnome-desktop gnome.gnome-documents kdeplasma-addons kgx libsForQt512.kdeplasma-addons libsForQt512.plasma-desktop libsForQt514.kdeplasma-addons libsForQt514.plasma-desktop plasma-desktop pulseeffects-pw xmonad_log_applet
+
+3 packages failed to build:
+lutris lutris-free lutris-unwrapped (due to timeout in testsuite, probably unrelated, currently retrying)
+*edit*: retried, compile successfully.
+
+216 packages built
+(I won't reformat this again, sorry)
+
+adapta-gtk-theme almanah amberol ashpd-demo authenticator bada-bib banking baobab blanket cambalache celluloid chatty chrome-gnome-shell cinnamon.cinnamon-common cinnamon.cinnamon-gsettings-overrides cinnamon.cinnamon-screensaver cinnamon.cjs clapper colord-gtk4 contrast czkawka d-spy deja-dup denemo dialect dippi dropbox-cli easyeffects eiciel emacsPackages.ac-mozc emacsPackages.mozc emacsPackages.mozc-cand-posframe emacsPackages.mozc-im emacsPackages.mozc-popup emacsPackages.mozc-temp empathy emulsion-palette enlightenment.econnman enlightenment.ecrire enlightenment.efl enlightenment.enlightenment enlightenment.ephoto enlightenment.evisum enlightenment.rage enlightenment.terminology eolie eos-installer epiphany evince evolution evolution-ews evolutionWithPlugins fcitx5-gtk fcitx5-with-addons fractal fractal-next fragments giara glom gnome-console gnome-firmware gnome-frog gnome-obfuscate gnome-secrets gnome-solanum gnome-text-editor gnome-tour gnome.cheese gnome.eog gnome.file-roller gnome.ghex gnome.gnome-applets gnome.gnome-bluetooth gnome.gnome-calculator gnome.gnome-calendar gnome.gnome-characters gnome.gnome-chess gnome.gnome-clocks gnome.gnome-contacts gnome.gnome-control-center gnome.gnome-disk-utility gnome.gnome-flashback gnome.gnome-font-viewer gnome.gnome-initial-setup gnome.gnome-music gnome.gnome-panel gnome.gnome-session gnome.gnome-settings-daemon gnome.gnome-settings-daemon338 gnome.gnome-shell gnome.gnome-software gnome.gnome-sound-recorder gnome.gnome-terminal gnome.gnome-todo gnome.gnome-tweaks gnome.gnome-user-share gnome.gnome-weather gnome.gpaste gnome.mutter gnome.mutter338 gnome.nautilus gnome.nautilus-python networkmanager-fortisslvpn networkmanager-l2tp networkmanager-openconnect networkmanager-openvpn networkmanager-vpnc gnome.polari gnome.sushi gnome.totem gnomeExtensions.easyScreenCast gnomeExtensions.gsconnect gnomeExtensions.system-monitor gotktrix gssdp-tools gtk4 gtkmm4 gtksourceview5 helvum ibus ibus-engines.anthy ibus-engines.hangul ibus-engines.kkc ibus-engines.libpinyin ibus-engines.libthai ibus-engines.m17n ibus-engines.mozc ibus-engines.rime ibus-engines.table ibus-engines.table-chinese ibus-engines.table-others ibus-engines.typing-booster ibus-engines.typing-booster-unwrapped ibus-engines.uniemoji ibus-qt ibus-with-plugins icon-library image-roll iwgtk junction khronos kooha libadwaita libgnome-games-support_2_0 libhandy_0 libnma-gtk4 libportal-gtk4 libsForQt5.kdeplasma-addons libsForQt5.plasma-desktop libshumate megapixels metadata-cleaner mlterm mojave-gtk-theme monitor mousai nautilus-open-any-terminal netease-cloud-music-gtk networkmanager-sstp networkmanager_strongswan notejot openbangla-keyboard opera pantheon.elementary-calculator pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-music pantheon.elementary-onboarding pantheon.elementary-session-settings pantheon.epiphany pantheon.file-roller-contract pantheon.gala pantheon.granite7 pantheon.switchboard-plug-a11y pantheon.switchboard-plug-bluetooth pantheon.switchboard-plug-keyboard pantheon.switchboard-plug-mouse-touchpad pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-plug-power pantheon.switchboard-plug-security-privacy pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-a11y pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-session pantheon.wingpanel-indicator-sound pantheon.wingpanel-with-indicators phoc phosh pika-backup polychromatic python310Packages.pythonefl python39Packages.pythonefl rnote shortwave showmethekey snippetpixie spot squeekboard symbolic-preview video-trimmer vimix-gtk-themes warp whitesur-gtk-theme wingpanel-indicator-ayatana wrapGAppsHook4 xdg-desktop-portal-gnome xdg-desktop-portal-gtk zrythm
