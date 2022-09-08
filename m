@@ -1,15 +1,27 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todo: init at 2.4
-Date: Wed, 07 Sep 2022 21:41:50 +0000
-Message-ID: <164045.c1239923694@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 19:33:49 +0000
+Message-ID: <164045.r1101313330@nixpkgs.nixlore.dev>
 In-Reply-To: <164045@nixpkgs.nixlore.dev>
 References: <164045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164045#issuecomment-1239923694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164045#pullrequestreview-1101313330
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sioodmy you marked the comment on `meta.mainProgram` as resolved but it looks like you didn't push your changes
+Approved.
+
+I just quickly squashed the commits for you, looks good to me :+1:
+
+Apologies about the prior delays!
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- todo
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
