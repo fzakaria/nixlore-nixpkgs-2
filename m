@@ -1,13 +1,13 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "usrfriendly" <usrfriendly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] enyo-launcher: 2.0.2 -> 2.0.5, renamed from enyo-doom
-Date: Thu, 08 Sep 2022 20:20:54 +0000
-Message-ID: <188557.rc966385961@nixpkgs.nixlore.dev>
+Date: Thu, 08 Sep 2022 20:59:45 +0000
+Message-ID: <188557.rc966415317@nixpkgs.nixlore.dev>
 In-Reply-To: <188557.rc966379742@nixpkgs.nixlore.dev>
 References: <188557@nixpkgs.nixlore.dev> <188557.rc966379742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188557#discussion_r966385961
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188557#discussion_r966415317
+X-GitHub-Login: usrfriendly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,11 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    enyo-doom = libsForQt5.callPackage ../games/enyo-doom { };
 
-```suggestion
-  enyo-doom = libsForQt5.callPackage ../games/enyo-launcher { };
-```
-I mean, unless there is a fork between enyo-launcer and enyo-doom, and I would imagine removing ../games/enyo-doom would also be part of the change.
-
-If there is a facility for deprecating packages that would probably also be useful
-
-(I was posting this as lourkeur replied, it's not an answer to that comment)
+FWIW, I'd seen some discussion about removing packages and how it's generally not done? For whatever reason upstream has both an enyo-doom *and*an enyo-launcher git repository.
