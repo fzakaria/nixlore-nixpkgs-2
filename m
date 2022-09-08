@@ -1,22 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grb unstable init, vul 2020-02-15 -> 2022-07-02
-Date: Thu, 08 Sep 2022 20:30:01 +0000
-Message-ID: <189873.rc966392485@nixpkgs.nixlore.dev>
-In-Reply-To: <189873.rc965452419@nixpkgs.nixlore.dev>
-References: <189873@nixpkgs.nixlore.dev> <189873.rc965452419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-plus: 1.5.1633 -> 1.5.1640
+Date: Thu, 08 Sep 2022 20:35:50 +0000
+Message-ID: <189949.merged.1662669350@nixpkgs.nixlore.dev>
+In-Reply-To: <189949@nixpkgs.nixlore.dev>
+References: <189949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189873#discussion_r966392485
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189949
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2744,6 +2746,7 @@ with pkgs;
->  
->    kjv = callPackage ../applications/misc/kjv { };
->  
-> +
-
-Just a careless mistake 😅
+Merged into master as 616bbd3e17220a358f2e3be921503ed71708affb.
