@@ -1,29 +1,21 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xinetd: add fgaz to maintainers
-Date: Thu, 08 Sep 2022 12:23:00 +0000
-Message-ID: <190323.patch.9b2015979d15@nixpkgs.nixlore.dev>
-In-Reply-To: <190323@nixpkgs.nixlore.dev>
-References: <190323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 12:23:56 +0000
+Message-ID: <190129.rc965895498@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965515728@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965515728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190323/commits/9b2015979d15415327a526a20e4c43b2f0f0e5a4
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965895498
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/xinetd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/updater.sh b/pkgs/development/tools/omnisharp-roslyn/updater.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix
+> +#! nix-shell -i bash -p curl jq common-updater-scripts nuget-to-nix xmlstarlet dotnet-sdk
 
-diff --git a/pkgs/servers/xinetd/default.nix b/pkgs/servers/xinetd/default.nix
-index e1323b084fc1..d7d1c94d9de2 100644
---- a/pkgs/servers/xinetd/default.nix
-+++ b/pkgs/servers/xinetd/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     homepage = "https://github.com/openSUSE/xinetd";
-     license = lib.licenses.free;
-+    maintainers = with lib.maintainers; [ fgaz ];
-   };
- }
+It actually seems to work for me with both the source and binary sdks.  Could it have something to do with setting RuntimeFrameworkVersion?  In any case, I think it can be removed.
