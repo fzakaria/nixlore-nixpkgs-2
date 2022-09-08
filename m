@@ -1,25 +1,20 @@
-From: "gp2112" <gp2112@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.57.0 -> 5.58.0
-Date: Thu, 08 Sep 2022 09:34:17 +0000
-Message-ID: <190282.r1100408814@nixpkgs.nixlore.dev>
-In-Reply-To: <190282@nixpkgs.nixlore.dev>
-References: <190282@nixpkgs.nixlore.dev>
+Subject: nextcloud rich documents proxy lacks the arm64 support url
+Date: Thu, 08 Sep 2022 09:35:22 +0000
+Message-ID: <190295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190282#pullrequestreview-1100408814
-X-GitHub-Login: gp2112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190295
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/blob/83322b7354a1004632d70b2f7436befdc3ab4aa9/nixos/modules/services/web-apps/nextcloud.nix#L1026
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] all depending packages build
+when deploying owncloud on a rpi3, then the arm version of the code server is used, it has slightly different urls 
 
-lgtm
+richdocumentscode_arm64\/proxy has to be included in the url
 
-Reviewed-by: gp2112 <gp2112@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190295
