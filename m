@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanovna-saver: 0.4.0 -> 0.5.1
-Date: Thu, 08 Sep 2022 12:07:36 +0000
-Message-ID: <190317.patch.6e55797c645a@nixpkgs.nixlore.dev>
-In-Reply-To: <190317@nixpkgs.nixlore.dev>
-References: <190317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 12:08:11 +0000
+Message-ID: <190129.rc965873506@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.rc965504310@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.rc965504310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190317/commits/6e55797c645ae368a68f1c1b4982949ad1c57993
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965873506
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/nanovna-saver/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +    src = with pkgs; runCommand "install-dotnet" ({
+> +      outputHashAlgo = "sha256";
+> +      outputHash = "sha256-IPQq9MyYrKhJaF85+EBVgT9+N9K1cnhBYPiEcxBbGDk=";
+> +      outputHashMode = "recursive";
+> +      nativeBuildInputs = [ curl cacert ];
+> +    }) ''
+> +    bash <(curl -sSL https://dot.net/v1/dotnet-install.sh) \
+> +      --version 6.0.107 --install-dir $out
 
-diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-index 06b77294da7e..67b600b19f17 100644
---- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
-+++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "nanovna-saver";
--  version = "0.4.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "NanoVNA-Saver";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1n1bh46spdyk7kgvv95hyfy9f904czhzlvk41vliqkak56hj2ss1";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-2/A9uFYa682cvK2uzvBLZBDouhS6C6Q91v8Pun7GgSw=";
-   };
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
+Sort of answered above, but basically this is the supported bootstrap sdk for 6.0.108.  I've since verified that 6.0.108 can be built using the output of itself as bootstrap, so we may want to use a 2-stage build.  Locally I've split the bootstrap sdk, and done this:
+
+```nix
+  sdk = callPackage ./sdk {
+    bootstrap-sdk = callPackage ./sdk {
+      bootstrap-sdk = callPackage ./sdk/bootstrap.nix {};
+    };
+  };
+```
