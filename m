@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.flufl_i18n: 4.1 -> 4.1.1
-Date: Thu, 08 Sep 2022 02:49:53 +0000
-Message-ID: <190040.merged.1662605393@nixpkgs.nixlore.dev>
-In-Reply-To: <190040@nixpkgs.nixlore.dev>
-References: <190040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/proxmox-image: fix broken build, reduce build time
+Date: Thu, 08 Sep 2022 02:57:38 +0000
+Message-ID: <189957.rc965457315@nixpkgs.nixlore.dev>
+In-Reply-To: <189957.rc964574234@nixpkgs.nixlore.dev>
+References: <189957@nixpkgs.nixlore.dev> <189957.rc964574234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190040
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189957#discussion_r965457315
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 514c4d8c89e3c00760337fa21064a5de70877868.
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -127,8 +127,13 @@ with lib;
+>        name = "proxmox-${cfg.filenameSuffix}";
+>        postVM = let
+>          # Build qemu with PVE's patch that adds support for the VMA format
+> -        vma = pkgs.qemu_kvm.overrideAttrs ( super: rec {
+> +        vma = pkgs.qemu_test.overrideAttrs ( super: rec {
+
+Replaced with qemu-kvm.override
