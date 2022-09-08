@@ -1,38 +1,29 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.296.1 -> 2.296.2
-Date: Thu, 08 Sep 2022 17:52:27 +0000
-Message-ID: <190372.patch.482b0ce810df@nixpkgs.nixlore.dev>
-In-Reply-To: <190372@nixpkgs.nixlore.dev>
-References: <190372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiolifx: 0.8.2 -> 0.8.4
+Date: Thu, 08 Sep 2022 17:54:25 +0000
+Message-ID: <190367.r1101169458@nixpkgs.nixlore.dev>
+In-Reply-To: <190367@nixpkgs.nixlore.dev>
+References: <190367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190372/commits/482b0ce810dfb69cd0baf8c8d64a956e990d605f
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190367#pullrequestreview-1101169458
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 94232f7038c3..5a8a6c4a0754 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -43,13 +43,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.296.1";
-+  version = "2.296.2";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-vE1x/wRzjcRR56jUgW8PVM2SzsG87IKXOZghloZBgYM=";
-+    hash = "sha256-Cpg17N4LXjMpKx9SB6Bq/1eKJH5B8yVDUwjxak7xykY=";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 190367 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+
+- home-assistant-component-tests.lifx
+- python310Packages.aiolifx
+- python310Packages.aiolifx-connection
+- python310Packages.aiolifx-effects
+- python39Packages.aiolifx
+- python39Packages.aiolifx-connection
+- python39Packages.aiolifx-effects
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
