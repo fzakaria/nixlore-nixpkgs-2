@@ -1,97 +1,77 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] dotnet: add canonicalize-nupkg
-Date: Thu, 08 Sep 2022 13:05:50 +0000
-Message-ID: <190330.patch.758b3dd28c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] dotnetCorePackages.hello: add sdk console template as a package
+Date: Thu, 08 Sep 2022 13:05:51 +0000
+Message-ID: <190330.patch.524e761e21f8@nixpkgs.nixlore.dev>
 In-Reply-To: <190330@nixpkgs.nixlore.dev>
 References: <190330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/758b3dd28c44f14829e95f7aa2f991b44d1bc05a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190330/commits/524e761e21f8470aa8424ee1dfd67302196a2ee6
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../canonicalize-nupkg/canonicalize-nupkg.sh  | 24 +++++++++++++++++
- .../dotnet/canonicalize-nupkg/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/build-support/dotnet/canonicalize-nupkg/canonicalize-nupkg.sh
- create mode 100644 pkgs/build-support/dotnet/canonicalize-nupkg/default.nix
+ pkgs/development/compilers/dotnet/default.nix |  2 ++
+ .../compilers/dotnet/hello/default.nix        | 30 +++++++++++++++++++
+ .../compilers/dotnet/hello/deps.nix           |  2 ++
+ 3 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/compilers/dotnet/hello/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/hello/deps.nix
 
-diff --git a/pkgs/build-support/dotnet/canonicalize-nupkg/canonicalize-nupkg.sh b/pkgs/build-support/dotnet/canonicalize-nupkg/canonicalize-nupkg.sh
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index 394106793ef8..b34d85ff601a 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -58,4 +58,6 @@ rec {
+     libraryFramework = "netstandard2.0";
+     testFramework = "net5.0";
+   };
++
++  hello = callPackage ./hello {};
+ } // dotnet_3_1 // dotnet_5_0 // dotnet_6_0 // dotnet_7_0
+diff --git a/pkgs/development/compilers/dotnet/hello/default.nix b/pkgs/development/compilers/dotnet/hello/default.nix
 new file mode 100644
-index 000000000000..8b2a5cb9d567
+index 000000000000..10a3057d922b
 --- /dev/null
-+++ b/pkgs/build-support/dotnet/canonicalize-nupkg/canonicalize-nupkg.sh
-@@ -0,0 +1,24 @@
-+#!@runtimeShell@
++++ b/pkgs/development/compilers/dotnet/hello/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, buildDotnetModule
++, dotnet-sdk
++}: let finalPackage = buildDotnetModule {
++  name = "dotnet-console-template";
 +
-+set -euo pipefail
++  nativeBuildInputs = [ dotnet-sdk ];
 +
-+export PATH="@binPath@"
++  unpackPhase = ''
++    dotnet new console -n hello
++    rm -fr hello/obj
++  '';
 +
-+if [ $# -ne 2 ]; then
-+    >&2 echo "Usage: $0 input.nupkg output.nupkg"
-+    exit 1
-+fi
++  sourceRoot = "hello";
 +
-+input=$(realpath "$1")
-+output=$(realpath "$2")
++  nugetDeps = ./deps.nix;
 +
-+tmp=$(realpath "$(mktemp -td canonicalize-nupkg.XXXXXX)")
-+trap "rm -r $tmp" EXIT
++  projectFile = "hello.csproj";
 +
-+cd "$tmp"
-+unzip -qq "$input"
-+chmod -R +rw .
-+rm -f .signature.p7s
-+# Sets all timestamps to Jan 1 1980, the earliest mtime zips support.
-+find -exec touch -t 198001010000.00 {} +
-+zip -qroX "$output" .
-diff --git a/pkgs/build-support/dotnet/canonicalize-nupkg/default.nix b/pkgs/build-support/dotnet/canonicalize-nupkg/default.nix
-new file mode 100644
-index 000000000000..30559ad34e01
---- /dev/null
-+++ b/pkgs/build-support/dotnet/canonicalize-nupkg/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, runCommandLocal
-+, runtimeShell
-+, substituteAll
-+, coreutils
-+, findutils
-+, unzip
-+, zip
-+}:
-+
-+runCommandLocal "canonicalize-nupkg" {
-+  script = substituteAll {
-+    src = ./canonicalize-nupkg.sh;
-+    inherit runtimeShell;
-+
-+    binPath = lib.makeBinPath [
-+      coreutils
-+      findutils
-+      unzip
-+      zip
-+    ];
++  passthru.tests = {
++    smoke-test = stdenv.mkDerivation {
++      name = "dotnet-console-template-test";
++      nativeBuildInputs = [ finalPackage ];
++      buildCommand = ''
++        output=$(hello)
++        [ "$output" = "Hello, World!" ] && touch "$out"
++      '';
++    };
 +  };
-+
-+  meta.description = "Create a canonical version of a nupkgs, so it can be downloaded from any source";
-+} ''
-+  install -Dm755 $script $out/bin/canonicalize-nupkg
-+''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a09bb50c797..ec177e97af16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -641,6 +641,7 @@ with pkgs;
- 
-   buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
-   nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { };
-+  canonicalize-nupkg = callPackage ../build-support/dotnet/canonicalize-nupkg { };
-   mkNugetSource = callPackage ../build-support/dotnet/make-nuget-source { };
-   mkNugetDeps = callPackage ../build-support/dotnet/make-nuget-deps { };
- 
++}; in finalPackage
+diff --git a/pkgs/development/compilers/dotnet/hello/deps.nix b/pkgs/development/compilers/dotnet/hello/deps.nix
+new file mode 100644
+index 000000000000..a843945e72d9
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/hello/deps.nix
+@@ -0,0 +1,2 @@
++{ fetchNuGet }: [
++]
