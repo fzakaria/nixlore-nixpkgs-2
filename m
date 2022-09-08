@@ -1,17 +1,30 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_elmerfem:_9.0_=E2=86=92_unstable-2022-08-30?=
-Date: Thu, 08 Sep 2022 19:36:41 +0000
-Message-ID: <189014.c1241149124@nixpkgs.nixlore.dev>
-In-Reply-To: <189014@nixpkgs.nixlore.dev>
-References: <189014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.prometheus.exporters.ipmi: new module along with underlying ipmi_exporter package
+Date: Thu, 08 Sep 2022 19:39:33 +0000
+Message-ID: <188754.r1101319385@nixpkgs.nixlore.dev>
+In-Reply-To: <188754@nixpkgs.nixlore.dev>
+References: <188754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189014#issuecomment-1241149124
-X-GitHub-Login: grindhold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188754#pullrequestreview-1101319385
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-every itch should have been scratched, let ofborg do the thing! 
+Approved.
 
-![do the thing](https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fnick.mtvnimages.com%2Fnick%2Fpromos-thumbs%2Fvideos%2Flegend-of-korra%2Fzhuli-does-the-thing%2Fzhuli-does-the-thing-16x9.jpg%3Fquality%3D0.75%26maxdimension%3D600&f=1&nofb=1)
+LGTM :+1:
+
+Result of `nixpkgs-review pr 188754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- prometheus-ipmi-exporter
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
