@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bada-bib: 0.7.2 -> 0.8.0
-Date: Thu, 08 Sep 2022 04:47:51 +0000
-Message-ID: <190246.patch.76da07ebfb0c@nixpkgs.nixlore.dev>
-In-Reply-To: <190246@nixpkgs.nixlore.dev>
-References: <190246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
+Date: Thu, 08 Sep 2022 04:48:16 +0000
+Message-ID: <190129.rc965497410@nixpkgs.nixlore.dev>
+In-Reply-To: <190129.r1100018010@nixpkgs.nixlore.dev>
+References: <190129@nixpkgs.nixlore.dev> <190129.r1100018010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190246/commits/76da07ebfb0cdcb295c58bdfd3066a2fe41f6525
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#discussion_r965497410
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/bada-bib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+> @@ -0,0 +1,280 @@
+> [...]
+> +      --replace '"libgssapi_krb5.so.2"' '"${pkgs.libkrb5}/lib/libgssapi_krb5.so.2"'
+> +    substituteInPlace \
+> +      src/runtime/src/libraries/Native/Unix/System.Globalization.Native/pal_icushim.c \
+> +      --replace '"libicui18n.so"' '"${pkgs.icu}/lib/libicui18n.so"' \
+> +      --replace '"libicuuc.so"' '"${pkgs.icu}/lib/libicuuc.so"' \
+> +      --replace 'libicuucName[64]' 'libicuucName[256]' \
+> +      --replace 'libicui18nName[64]' 'libicui18nName[256]'
+> +  '';
 
-diff --git a/pkgs/applications/science/misc/bada-bib/default.nix b/pkgs/applications/science/misc/bada-bib/default.nix
-index 2304e9f77f4c..43d1923de6fc 100644
---- a/pkgs/applications/science/misc/bada-bib/default.nix
-+++ b/pkgs/applications/science/misc/bada-bib/default.nix
-@@ -20,7 +20,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bada-bib";
--  version = "0.7.2";
-+  version = "0.8.0";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "RogerCrocker";
-     repo = "BadaBib";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-+b4Ko2srWZUs8zsH9jU+aiKQYZti3z2Bil8PogfpPlc=";
-+    sha256 = "sha256-mdAoJh3qOwtPX8cMCYw7MDDNy10GdhynnS8gtszJROI=";
-   };
- 
-   nativeBuildInputs = [
+I don't know if a source build fixes it but it'd be nice to fix the part where it sets the interpreter and rpath for compiled .NET binaries in the wrong way if you can
