@@ -1,34 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-08-02 -> unstable-2022-10-03
-Date: Thu, 08 Sep 2022 16:22:10 +0000
-Message-ID: <187449.r1101039431@nixpkgs.nixlore.dev>
-In-Reply-To: <187449@nixpkgs.nixlore.dev>
-References: <187449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: migrate buildDotnetModule update scripts to use fetch-deps
+Date: Thu, 08 Sep 2022 19:00:44 +0000
+Message-ID: <187359.rc966322798@nixpkgs.nixlore.dev>
+In-Reply-To: <187359.rc965608794@nixpkgs.nixlore.dev>
+References: <187359@nixpkgs.nixlore.dev> <187359.rc965608794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#pullrequestreview-1101039431
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#discussion_r966322798
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/updater.sh b/pkgs/development/tools/omnisharp-roslyn/updater.sh
+> @@ -29,38 +18,5 @@ fi
+> [...]
+> -    -property:FileVersion="${new_version//v}".0 \
+> -    -property:InformationalVersion="${new_version//v}" \
+> -    -property:RuntimeFrameworkVersion=6.0.0-preview.7.21317.1 \
+> -    -property:RollForward=LatestMajor
+> -done
+> 
+> -nuget-to-nix ./nuget_pkgs > "$deps_file"
+> +$(nix-build -A omnisharp-roslyn.fetch-deps --no-out-link) "$deps_file"
 
-Result of `nixpkgs-review pr 187449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- open-watcom-v2
-- open-watcom-v2-unwrapped
-
-`open-watcom-v2.passthru.tests` also pass.
-
----
-
-Noticed that Darwin is broken because `dosbox -> SDL_compat (replacing the real SDL1) -> package was never made to work on Darwin`, and dosbox switched from the real SDL1 to SDL_compat in #180072. :slightly_frowning_face:
-
-Edit: Fixing SDL_compat in #190390 exposed a problem in the OW wrapper which I'll fix in a follow-up PR, after both PRs are merged.
-
-Edit 2: Wrapper PR: #191537
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Worked fine from my testing, might have been fixed with a package update?
