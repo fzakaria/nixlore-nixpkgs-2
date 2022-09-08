@@ -1,41 +1,86 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kphotoalbum: init at 5.9.1
-Date: Thu, 08 Sep 2022 07:54:26 +0000
-Message-ID: <190279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kphotoalbum: init at 5.9.1
+Date: Thu, 08 Sep 2022 07:54:27 +0000
+Message-ID: <190279.patch.cf77fd4cc032@nixpkgs.nixlore.dev>
+In-Reply-To: <190279@nixpkgs.nixlore.dev>
+References: <190279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190279/commits/cf77fd4cc032db830ca088cde2a2748c34742290
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've started using it. It's nice!
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190279
-base-commit: 3cd2a69eb0c534c70655f8156c25b73000f2e352
+ .../graphics/kphotoalbum/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/graphics/kphotoalbum/default.nix
+
+diff --git a/pkgs/applications/graphics/kphotoalbum/default.nix b/pkgs/applications/graphics/kphotoalbum/default.nix
+new file mode 100644
+index 000000000000..d32cf9d950c2
+--- /dev/null
++++ b/pkgs/applications/graphics/kphotoalbum/default.nix
+@@ -0,0 +1,47 @@
++{ mkDerivation
++, fetchurl
++, lib
++, extra-cmake-modules
++, kdoctools
++, wrapGAppsHook
++, exiv2
++, ffmpeg
++, libkdcraw
++, phonon
++, libvlc
++, kconfig
++, kiconthemes
++, kio
++, kinit
++, kpurpose
++}:
++
++mkDerivation rec {
++  pname = "kphotoalbum";
++  version = "5.9.1";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
++    hash = "sha256-kejzDYpBQEoGKgPzVcUVlGKmd1OoXx+W7t9p3MNNw/A=";
++  };
++
++  # not sure if we really need phonon when we have vlc, but on KDE it's bound to
++  # be on the system anyway, so there is no real harm including it
++  buildInputs = [ exiv2 phonon libvlc ];
++
++  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
++
++  propagatedBuildInputs = [ kconfig kiconthemes kio kinit kpurpose libkdcraw ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}"
++  ];
++
++  meta = with lib; {
++    description = "Efficient image organization and indexing";
++    homepage = "https://www.kphotoalbum.org/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ peterhoeg ];
++    inherit (kconfig.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0106424aa8eb..6f2b5de182eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7952,6 +7952,8 @@ with pkgs;
+ 
+   kpcli = callPackage ../tools/security/kpcli { };
+ 
++  kphotoalbum = libsForQt5.callPackage ../applications/graphics/kphotoalbum { };
++
+   kratos = callPackage ../applications/misc/kratos { };
+ 
+   krename = libsForQt5.callPackage ../applications/misc/krename { };
