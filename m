@@ -1,27 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "simendsjo" <simendsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
-Date: Fri, 09 Sep 2022 12:31:01 +0000
-Message-ID: <190172.rc967017370@nixpkgs.nixlore.dev>
-In-Reply-To: <190172.rc965307853@nixpkgs.nixlore.dev>
-References: <190172@nixpkgs.nixlore.dev> <190172.rc965307853@nixpkgs.nixlore.dev>
+Subject: Re: JetBrain products cannot start -- "The IDE cannot execute a test script in the directory"
+Date: Fri, 09 Sep 2022 12:32:19 +0000
+Message-ID: <190316.c1241920838@nixpkgs.nixlore.dev>
+In-Reply-To: <190316@nixpkgs.nixlore.dev>
+References: <190316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#discussion_r967017370
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190316#issuecomment-1241920838
+X-GitHub-Login: simendsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        User = "freshrss";
-> +        Group = "freshrss";
-> +        StateDirectory = "freshrss";
-> +        WorkingDirectory = cfg.package;
-> +      };
-
-Something like [this](https://github.com/NixOS/nixpkgs/blob/c23131bc34da36f938c6f64de685afbd0f149039/nixos/modules/services/security/endlessh-go.nix#L98-L129). Just run your service through `systemd-analyze security` and patch out some holes.
+Unrelated to this issue, I have a workaround for running Rider on my system:
+- Using the nonguix channel, install dotnet
+- Install rider through flatpak
+- Launch using `flatpak --user run --filesystem=~/.guix-profile/share/dotnet com.jetbrains.Rider`
+- Manually set the dotnet binary in settings
