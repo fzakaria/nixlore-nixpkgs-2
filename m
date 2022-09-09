@@ -1,39 +1,52 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] knot-dns: 3.2.0 -> 3.2.1
-Date: Fri, 09 Sep 2022 08:08:05 +0000
-Message-ID: <190451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] knot-dns: add a test for version-sensitive dependencies
+Date: Fri, 09 Sep 2022 08:08:06 +0000
+Message-ID: <190451.patch.f085846ed2b1@nixpkgs.nixlore.dev>
+In-Reply-To: <190451@nixpkgs.nixlore.dev>
+References: <190451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190451/commits/f085846ed2b1cec849bd27f88f5edbc03b5f5da6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.2.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190451
-base-commit: 564fb910650c72a9e11aab2e9068aafebcd67564
+ pkgs/servers/dns/knot-dns/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index fc4efcfe56a1..6d46bfb4dce7 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, fetchurl, pkg-config, gnutls, liburcu, lmdb, libcap_ng, libidn2, libunistring
+ , systemd, nettle, libedit, zlib, libiconv, libintl, libmaxminddb, libbpf, nghttp2, libmnl
+ , ngtcp2-gnutls
+-, autoreconfHook, nixosTests, knot-resolver
++, autoreconfHook
++, nixosTests, knot-resolver, knot-dns, runCommandLocal
+ , fetchpatch
+ }:
+ 
+@@ -65,6 +66,19 @@ stdenv.mkDerivation rec {
+     inherit knot-resolver;
+   } // lib.optionalAttrs stdenv.isLinux {
+     inherit (nixosTests) knot;
++    # Some dependencies are very version-sensitive, so the might get dropped
++    # or embedded after some update, even if the nixPackagers didn't intend to.
++    # For non-linux I don't know a good replacement for `ldd`.
++    deps = runCommandLocal "knot-deps-test"
++      { nativeBuildInputs = [ (lib.getBin stdenv.cc.libc) ]; }
++      ''
++        for libname in libngtcp2 libbpf; do
++          echo "Checking for $libname:"
++          ldd '${knot-dns.bin}/bin/knotd' | grep -F "$libname"
++          echo "OK"
++        done
++        touch "$out"
++      '';
+   };
+ 
+   meta = with lib; {
