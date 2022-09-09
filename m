@@ -1,32 +1,29 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix: simplify forAllSystems
-Date: Fri, 09 Sep 2022 16:57:34 +0000
-Message-ID: <190527.patch.5c94846c1d36@nixpkgs.nixlore.dev>
-In-Reply-To: <190527@nixpkgs.nixlore.dev>
-References: <190527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
+Date: Fri, 09 Sep 2022 17:01:29 +0000
+Message-ID: <190496.rc967287288@nixpkgs.nixlore.dev>
+In-Reply-To: <190496.patch.5a93846946dd@nixpkgs.nixlore.dev>
+References: <190496@nixpkgs.nixlore.dev> <190496.patch.5a93846946dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527/commits/5c94846c1d36ac5a0d37f1e9097a4c227ce24b40
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#discussion_r967287288
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- flake.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/kthxbye.nix b/nixos/modules/services/monitoring/kthxbye.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +    ${cfg.package}/bin/kthxbye \
+> +      -alertmanager.timeout ${cfg.alertmanager.timeout} \
+> +      -alertmanager.uri ${cfg.alertmanager.uri} \
+> +      -extend-by ${cfg.extendBy} \
+> +      -extend-if-expiring-in ${cfg.extendIfExpiringIn} \
+> +      -extend-with-prefix ${cfg.extendWithPrefix} \
+> +      -interval ${cfg.interval} \
+> +      -listen ${cfg.listenAddress}:${builtins.toString cfg.port} \
 
-diff --git a/flake.nix b/flake.nix
-index 8c0403adc4a3..b02d10247856 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -11,8 +11,7 @@
- 
-       lib = import ./lib;
- 
--      forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f system);
--
-+      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
-     in
-     {
-       lib = lib.extend (final: prev: {
+```suggestion
+      -listen ${cfg.listenAddress}:${toString cfg.port} \
+```
