@@ -1,72 +1,74 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.dedukti: init at 2.7
-Date: Fri, 09 Sep 2022 00:53:48 +0000
-Message-ID: <190409.patch.dc89cad3af55@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.pratter: init at 2.0.0
+Date: Fri, 09 Sep 2022 00:53:49 +0000
+Message-ID: <190409.patch.8bb35ead835d@nixpkgs.nixlore.dev>
 In-Reply-To: <190409@nixpkgs.nixlore.dev>
 References: <190409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190409/commits/dc89cad3af556814d46c8d8717cb1205293d45dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190409/commits/8bb35ead835d7b3c1ac3e7ff3f8d75b3526cfe6d
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/dedukti/default.nix         | 33 +++++++++++++++++++
+ .../ocaml-modules/pratter/default.nix         | 35 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dedukti/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/pratter/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/dedukti/default.nix b/pkgs/development/ocaml-modules/dedukti/default.nix
+diff --git a/pkgs/development/ocaml-modules/pratter/default.nix b/pkgs/development/ocaml-modules/pratter/default.nix
 new file mode 100644
-index 000000000000..fafeeb4690ce
+index 000000000000..a44e815092ca
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/dedukti/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/ocaml-modules/pratter/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, fetchFromGitHub
 +, buildDunePackage
-+, cmdliner_1_1
-+, menhir
++, camlp-streams
++, alcotest
++, qcheck
++, qcheck-alcotest
 +}:
 +
 +buildDunePackage rec {
-+  pname = "dedukti";
-+  version = "2.7";
++  version = "2.0.0";
++  pname = "pratter";
 +
 +  minimalOCamlVersion = "4.08";
 +
 +  src = fetchFromGitHub {
-+    owner = "Deducteam";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-SFxbgq2znO+OCEFzuekVquvtOEuCQanseKy+iZAeWbc=";
++    owner = "gabrielhdt";
++    repo = "pratter";
++    rev = version;
++    hash = "sha256-QEq8Zt2pfsRT04Zd+ugGKcHdzkqYcDDUg/iAFMMDdEE=";
 +  };
 +
-+  nativeBuildInputs = [ menhir ];
-+  buildInputs = [ cmdliner_1_1 ];
++  propagatedBuildInputs = [ camlp-streams ];
 +
-+  doCheck = false;  # requires `tezt`
++  checkInputs = [ alcotest qcheck qcheck-alcotest ];
++  doCheck = true;
 +
 +  meta = with lib; {
-+    homepage = "https://deducteam.github.io";
-+    description = "Logical framework based on the λΠ-calculus modulo rewriting";
-+    license = licenses.cecill-b;
-+    changelog = "https://github.com/Deducteam/Dedukti/raw/${version}/CHANGELOG.md";
++    description = "An extended Pratt parser";
++    homepage = "https://github.com/gabrielhdt/pratter";
++    license = licenses.bsd3;
++    changelog = "https://github.com/gabrielhdt/pratter/raw/${version}/CHANGELOG.md";
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 88ed11260acf..71d50e5cd4ea 100644
+index 71d50e5cd4ea..3e6bc038bebb 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -284,6 +284,8 @@ let
+@@ -1175,6 +1175,8 @@ let
  
-     decompress =  callPackage ../development/ocaml-modules/decompress { };
+     ppxlib = callPackage ../development/ocaml-modules/ppxlib { };
  
-+    dedukti =  callPackage ../development/ocaml-modules/dedukti { };
++    pratter = callPackage ../development/ocaml-modules/pratter { };
 +
-     diet =  callPackage ../development/ocaml-modules/diet { };
+     psmt2-frontend = callPackage ../development/ocaml-modules/psmt2-frontend { };
  
-     digestif =  callPackage ../development/ocaml-modules/digestif { };
+     psq = callPackage ../development/ocaml-modules/psq { };
