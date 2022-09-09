@@ -1,25 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovmfvartool: use as a python package
-Date: Fri, 09 Sep 2022 16:20:28 +0000
-Message-ID: <189869.rc967252448@nixpkgs.nixlore.dev>
-In-Reply-To: <189869.patch.448c978c5eba@nixpkgs.nixlore.dev>
-References: <189869@nixpkgs.nixlore.dev> <189869.patch.448c978c5eba@nixpkgs.nixlore.dev>
+Subject: Re: Be more careful with -idirafter and libSystem on darwin platform
+Date: Fri, 09 Sep 2022 16:37:15 +0000
+Message-ID: <190005.c1242204765@nixpkgs.nixlore.dev>
+In-Reply-To: <190005@nixpkgs.nixlore.dev>
+References: <190005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189869#discussion_r967252448
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190005#issuecomment-1242204765
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6452,6 +6452,8 @@ in {
->  
->    ovh = callPackage ../development/python-modules/ovh { };
->  
-> +  ovmfvartool = callPackage ../applications/virtualization/ovmfvartool { };
+Ok, so libc include path is written to `nix-support/libc-cflags` file here: https://github.com/NixOS/nixpkgs/blob/0446732359536566de33d8893bd4c682174e31e2/pkgs/build-support/cc-wrapper/default.nix#L354
 
-if it's going to be listed in python-packages.nix, then we should probably also move the file to `python-modules`
-```suggestion
-  ovmfvartool = callPackage ../development/python-modules/ovmfvartool { };
-```
+And then read to the `NIX_CFLAGS_COMPILE_@suffixSalt@` environment variable in actual wrapper script here: https://github.com/NixOS/nixpkgs/blob/0446732359536566de33d8893bd4c682174e31e2/pkgs/build-support/cc-wrapper/add-flags.sh#L51. And passed as argument here:
+https://github.com/NixOS/nixpkgs/blob/0446732359536566de33d8893bd4c682174e31e2/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L135
+https://github.com/NixOS/nixpkgs/blob/0446732359536566de33d8893bd4c682174e31e2/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L198-L201.
+
+I've tried to move this argument before user-defined `-idirafter` and now everything works fine, will prepare PR.
