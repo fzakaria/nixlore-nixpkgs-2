@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.cmdliner: default to 1.1
-Date: Fri, 09 Sep 2022 19:08:46 +0000
-Message-ID: <190469.c1242363624@nixpkgs.nixlore.dev>
-In-Reply-To: <190469@nixpkgs.nixlore.dev>
-References: <190469@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Provide latest versions of some Haskell executables at the top level
+Date: Fri, 09 Sep 2022 19:10:27 +0000
+Message-ID: <190542.c1242365033@nixpkgs.nixlore.dev>
+In-Reply-To: <190542@nixpkgs.nixlore.dev>
+References: <190542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190469#issuecomment-1242363624
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190542#issuecomment-1242365033
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as we temporarily disable the tests of `mdx` and `irmin-pack`, I think this is fine. Other than on `irmin-pack`, nothing really depends on the irmin packages, so breaking them is not too bad.
+Thanks for creating this issue!  I agree with basically everything you've written.
+
+This would be really nice for `xmonad`, since we get asked how to use the latest version all the time.
+
+I also agree that it would be ideal for there to be a specific maintainer for any of the packages we decide to do this with, since as you say the build failures for the latest versions of packages can get a little annoying.
