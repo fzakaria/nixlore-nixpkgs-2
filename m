@@ -1,15 +1,16 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] coqPackages_8_16: enable a few packages for Coq 8.16
-Date: Fri, 09 Sep 2022 09:00:00 +0000
-Message-ID: <190356.merged.1662714000@nixpkgs.nixlore.dev>
-In-Reply-To: <190356@nixpkgs.nixlore.dev>
-References: <190356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hydrus: 497 -> 500
+Date: Fri, 09 Sep 2022 09:01:09 +0000
+Message-ID: <190204.c1241702859@nixpkgs.nixlore.dev>
+In-Reply-To: <190204@nixpkgs.nixlore.dev>
+References: <190204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190356
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190204#issuecomment-1241702859
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca2a71d9c24132f2ea60e577e0e4194fbaeb0deb.
+Here's the upstream patch to fix sublime-music dependency for python-mpv :) https://gitlab.com/sublime-music/sublime-music/-/commit/ea20b2667e36efae3492a1201350b25051a68922 
+Would be good to integrate it with fetchpatch into the sublime-music package
