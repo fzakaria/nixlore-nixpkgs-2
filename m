@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qalculate-qt: init at 4.2.0
-Date: Thu, 08 Sep 2022 20:14:32 +0000
-Message-ID: <185606.c1241186309@nixpkgs.nixlore.dev>
-In-Reply-To: <185606@nixpkgs.nixlore.dev>
-References: <185606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: Add receiveencrypted folder type
+Date: Fri, 09 Sep 2022 15:30:45 +0000
+Message-ID: <185782.merged.1662737445@nixpkgs.nixlore.dev>
+In-Reply-To: <185782@nixpkgs.nixlore.dev>
+References: <185782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185606#issuecomment-1241186309
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185782
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #190381 for `release-22.05`.
+Merged into master as 4b6b03f99cfedc74c2a2c9edbc90877625a41e6d.
