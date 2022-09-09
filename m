@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zix: init at unstable-2022-09-08
-Date: Fri, 09 Sep 2022 22:38:03 +0000
-Message-ID: <190526.rc967523374@nixpkgs.nixlore.dev>
-In-Reply-To: <190526.patch.905471b97e7c@nixpkgs.nixlore.dev>
-References: <190526@nixpkgs.nixlore.dev> <190526.patch.905471b97e7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 106.0.5249.21 -> 107.0.5286.2
+Date: Fri, 09 Sep 2022 22:40:08 +0000
+Message-ID: <190446.merged.1662763208@nixpkgs.nixlore.dev>
+In-Reply-To: <190446@nixpkgs.nixlore.dev>
+References: <190446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190526#discussion_r967523374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190446
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
-> @@ -1,31 +1,44 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "drobilla";
->      repo = pname;
-> -    rev = "d2efdb2d026216449599350b55c2c85c0d3efb89";
-> -    sha256 = "hHTwK+K6cj9MGO77a1IXiUZtEbXZ08cLGkYZ5eMOIVA=";
-> +    rev = "c1dbc93568b9280e91c9b920d09d8648e0eda44e";
-> +    hash = "sha256-LyEQ5F7hmKSwaj9hq/FJrKyum8b6UNgSHwgo9B75rd8=";
->      fetchSubmodules = true;
-
-```suggestion
-```
-there are none
+Merged into master as 353e53c5ba272b5295ea79a9c3e9a37bff49a91a.
