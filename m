@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wiki-js: 2.5.286 -> 2.5.287
-Date: Fri, 09 Sep 2022 04:53:23 +0000
-Message-ID: <190431.patch.3cac015a69c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/wiki-js: pin nodejs to v16
+Date: Fri, 09 Sep 2022 04:53:24 +0000
+Message-ID: <190431.patch.6b6bb7cdd37a@nixpkgs.nixlore.dev>
 In-Reply-To: <190431@nixpkgs.nixlore.dev>
 References: <190431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190431/commits/3cac015a69c68eb89906ed75ca0528ada595f844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190431/commits/6b6bb7cdd37a4e0aee9d2ef873906832eb461640
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+v18 is not supported, see https://docs.requarks.io/install/requirements#nodejs
 ---
- pkgs/servers/web-apps/wiki-js/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/wiki-js.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 7f67ff07532d..6e80e3770179 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.286";
-+  version = "2.5.287";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-jxnWUSvTldaIX21PryZiR4UlWmxs03gcGohOmnyDGS8=";
-+    sha256 = "sha256-6BtyDutVHFzOB1MXO2PIBbhyXveTa8M09m9qv+OKQ04=";
+diff --git a/nixos/modules/services/web-apps/wiki-js.nix b/nixos/modules/services/web-apps/wiki-js.nix
+index 9cdbe989a353..c5627a28b849 100644
+--- a/nixos/modules/services/web-apps/wiki-js.nix
++++ b/nixos/modules/services/web-apps/wiki-js.nix
+@@ -127,7 +127,7 @@ in {
+         WorkingDirectory = "/var/lib/${cfg.stateDirectoryName}";
+         DynamicUser = true;
+         PrivateTmp = true;
+-        ExecStart = "${pkgs.nodejs}/bin/node ${pkgs.wiki-js}/server";
++        ExecStart = "${pkgs.nodejs-16_x}/bin/node ${pkgs.wiki-js}/server";
+       };
+     };
    };
- 
-   sourceRoot = ".";
