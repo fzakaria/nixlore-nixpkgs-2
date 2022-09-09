@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.http-message-signatures: 0.4.3 -> 0.4.4
-Date: Fri, 09 Sep 2022 10:02:19 +0000
-Message-ID: <190272.merged.1662717739@nixpkgs.nixlore.dev>
-In-Reply-To: <190272@nixpkgs.nixlore.dev>
-References: <190272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.8.9.25 -> 0.8.9.26
+Date: Fri, 09 Sep 2022 10:04:28 +0000
+Message-ID: <190351.c1241771045@nixpkgs.nixlore.dev>
+In-Reply-To: <190351@nixpkgs.nixlore.dev>
+References: <190351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190272
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190351#issuecomment-1241771045
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aebb170ccba6b356c1b58ba0929a50adec45d4ef.
+Result of `nixpkgs-review pr 190351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pyradio
