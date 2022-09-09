@@ -1,56 +1,39 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.Mako: Add missing check dependency
-Date: Fri, 09 Sep 2022 23:54:35 +0000
-Message-ID: <190584.patch.8385cf30660c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.Mako: 1.2.1 -> 1.2.2
+Date: Fri, 09 Sep 2022 23:54:36 +0000
+Message-ID: <190584.patch.34c6af02c99d@nixpkgs.nixlore.dev>
 In-Reply-To: <190584@nixpkgs.nixlore.dev>
 References: <190584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190584/commits/8385cf30660c1eadfe7eea51073650777722bc54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190584/commits/34c6af02c99deb544c614e9f63ef933448d601d5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a4169019ec45317aee802abaf69a0e7251a2b28)
+(cherry picked from commit 520042472c5b150838adceff26be93076f214552)
 ---
- pkgs/development/python-modules/Mako/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/Mako/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
-index 8aa3f687dded..694f3138c928 100644
+index 694f3138c928..9118f5a6fcf3 100644
 --- a/pkgs/development/python-modules/Mako/default.nix
 +++ b/pkgs/development/python-modules/Mako/default.nix
-@@ -13,6 +13,8 @@
- # tests
- , mock
- , pytestCheckHook
-+, lingua
-+, chameleon
- }:
+@@ -19,13 +19,13 @@
  
  buildPythonPackage rec {
-@@ -37,8 +39,10 @@ buildPythonPackage rec {
+   pname = "Mako";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-8FSl/0dDSS8aqezEcXLLM7QrnZk8/8wUbJ3hfnF7Awc=";
++    sha256 = "sha256-NySGmzY7pjCicqX4n2jAcDUhN7j9F1dlABe34G/aFj8=";
    };
  
-   checkInputs = [
--    pytestCheckHook
-+    chameleon
-+    lingua
-     mock
-+    pytestCheckHook
-   ] ++ passthru.optional-dependencies.babel;
- 
-   disabledTests = lib.optionals isPyPy [
-@@ -51,11 +55,6 @@ buildPythonPackage rec {
-     "test_bytestring_passthru"
-   ];
- 
--  disabledTestPaths = [
--    # lingua dependency is not packaged
--    "test/ext/test_linguaplugin.py"
--  ];
--
-   meta = with lib; {
-     description = "Super-fast templating language";
-     homepage = "https://www.makotemplates.org/";
+   propagatedBuildInputs = [
