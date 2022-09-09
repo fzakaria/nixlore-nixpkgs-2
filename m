@@ -1,27 +1,25 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/*: deprecate docbook option docs
-Date: Fri, 09 Sep 2022 18:20:34 +0000
-Message-ID: <189318.rc967354279@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 18:22:03 +0000
+Message-ID: <189318.rc967355193@nixpkgs.nixlore.dev>
 In-Reply-To: <189318.patch.7542c8053577@nixpkgs.nixlore.dev>
 References: <189318@nixpkgs.nixlore.dev> <189318.patch.7542c8053577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r967354279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189318#discussion_r967355193
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -241,9 +250,32 @@ def optionIs(option: Dict[str, Any], key: str, typ: str) -> bool:
-> [...]
->  hasWarnings = False
->  for (k, v) in options.items():
-> +    if warnOnDocbook:
-> +        if isinstance(v.value.get('description', {}), str):
-> +            hasWarnings = True
-> +            print(
-> +                f"\x1b[1;31m{severity}: option {v.name} description uses DocBook\x1b[0m",
-> +                file=sys.stderr)
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -34,6 +34,10 @@
+>  # instead of printing warnings for eg options with missing descriptions (which may be lost
+>  # by nix build unless -L is given), emit errors instead and fail the build
+>  , warningsAreErrors ? true
+> +# render directly from markdown instead of going through a docbook intermediate stage.
+> +# currently this only forbids using docbook in option docs, it does not yet render
+> +# directly from markdown.
+> +, renderFromMD ? false
 
-Why is `.description` not checked for `literalDocBook` with `is_docbook`?
+Why is this flag called `renderFromMD` when it doesn't do that? If it just warns for docbook shouldn't it be called something like `allowDocbook = true/"warn"/"error"`?
