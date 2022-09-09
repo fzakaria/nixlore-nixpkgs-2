@@ -1,51 +1,41 @@
-From: "Abin Simon" <mail@meain.io>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvc: 2017-03-18 -> 1.3
-Date: Fri, 09 Sep 2022 05:16:08 +0000
-Message-ID: <190433.patch.033ae6bee8b8@nixpkgs.nixlore.dev>
-In-Reply-To: <190433@nixpkgs.nixlore.dev>
-References: <190433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.30.0 -> 1.30.1
+Date: Fri, 09 Sep 2022 05:44:06 +0000
+Message-ID: <190434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190433/commits/033ae6bee8b831a3a93133cf3cfd4081871a198d
-X-GitHub-Login: meain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190434
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mpvc/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/mpvc/default.nix b/pkgs/applications/misc/mpvc/default.nix
-index bfdfeebae271..58f6962f4c3a 100644
---- a/pkgs/applications/misc/mpvc/default.nix
-+++ b/pkgs/applications/misc/mpvc/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, socat, fetchFromGitHub, makeWrapper }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "mpvc";
--  version = "unstable-2017-03-18";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
--    owner = "wildefyr";
-+    owner = "lwilletts";
-     repo = "mpvc";
--    rev = "aea5c661455248cde7ac9ddba5f63cc790d26512";
--    sha256 = "0qiyvb3ck1wyd3izajwvlq4bwgsbq7x8ya3fgi5i0g2qr39a1qml";
-+    rev = version;
-+    sha256 = "sha256-wPETEG0BtNBEj3ZyP70byLzIP+NMUKbnjQ+kdvrvK3s=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "A mpc-like control interface for mpv";
--    homepage = "https://github.com/wildefyr/mpvc";
-+    homepage = "https://github.com/lwilletts/mpvc";
-     license = licenses.mit;
-     maintainers = [ maintainers.neeasade ];
-     platforms = platforms.linux;
+https://github.com/tailscale/tailscale/releases/tag/v1.30.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190434
+base-commit: 693b87b982f055545a715972f575684438dd0d53
