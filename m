@@ -1,19 +1,19 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: 3.3 -> 3.4
-Date: Fri, 09 Sep 2022 10:01:38 +0000
-Message-ID: <190462.r1102042240@nixpkgs.nixlore.dev>
-In-Reply-To: <190462@nixpkgs.nixlore.dev>
-References: <190462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faraday-agent-dispatcher: 2.2.0 -> 2.3.0
+Date: Fri, 09 Sep 2022 10:03:41 +0000
+Message-ID: <190466.r1102044575@nixpkgs.nixlore.dev>
+In-Reply-To: <190466@nixpkgs.nixlore.dev>
+References: <190466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190462#pullrequestreview-1102042240
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190466#pullrequestreview-1102044575
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs as expected on `x86_64-linux`
+Change looks good to me.
 
-Reviewed-by: skykanin <skykanin@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
