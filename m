@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-smarttub: 0.0.32 -> 0.0.33
-Date: Fri, 09 Sep 2022 01:25:00 +0000
-Message-ID: <190412.patch.b791ec42bfa8@nixpkgs.nixlore.dev>
-In-Reply-To: <190412@nixpkgs.nixlore.dev>
-References: <190412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_compat: Fix on Darwin
+Date: Fri, 09 Sep 2022 01:25:45 +0000
+Message-ID: <190390.rc966544130@nixpkgs.nixlore.dev>
+In-Reply-To: <190390.rc966541268@nixpkgs.nixlore.dev>
+References: <190390@nixpkgs.nixlore.dev> <190390.rc966541268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190412/commits/b791ec42bfa83c338b5e830b840514cd4a3a3284
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190390#discussion_r966544130
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-smarttub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/SDL_compat/default.nix b/pkgs/development/libraries/SDL_compat/default.nix
+> @@ -25,25 +28,39 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    enableParallelBuilding = true;
+>  
+>    setupHook = ../SDL/setup-hook.sh;
+>  
+>    postFixup = ''
+> -    for lib in $out/lib/*.so* ; do
+> +    for lib in $out/lib/*${stdenv.hostPlatform.extensions.sharedLibrary}* ; do
 
-diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
-index ee7774654524..b977bc2d0c20 100644
---- a/pkgs/development/python-modules/python-smarttub/default.nix
-+++ b/pkgs/development/python-modules/python-smarttub/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-smarttub";
--  version = "0.0.32";
-+  version = "0.0.33";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mdz";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-3qAs0vL6YGFDsMFC3KAhSc/axxVOll/SOswaJgVi9Hc=";
-+    sha256 = "sha256-BGG5SQfVxhp6ID2Ob+afm75cInVixSPD5012K4HwthU=";
-   };
- 
-   propagatedBuildInputs = [
+I haven't specifically tested cross-compiling, where the nuances of `*Platform` would become relevant, but `targetPlatform` should only be needed when compiling something that produces something for another platform (like a compiler).
+
+https://nixos.org/manual/nixpkgs/stable/#ssec-cross-platform-parameters
+
+`buildPlatform` is the platform we're building X on, `hostPlatform` the platform we're building X for and `targetPlatform` the platform X itself builds for. To my understanding, `host` should be the correct one here.
