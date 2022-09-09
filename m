@@ -1,31 +1,31 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] linux: 5.19.6 -> 5.19.8
-Date: Fri, 09 Sep 2022 18:59:59 +0000
-Message-ID: <190539.patch.2f0101f3804b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] linux: 5.4.211 -> 5.4.212
+Date: Fri, 09 Sep 2022 19:00:00 +0000
+Message-ID: <190539.patch.a38d85356915@nixpkgs.nixlore.dev>
 In-Reply-To: <190539@nixpkgs.nixlore.dev>
 References: <190539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190539/commits/2f0101f3804bf781988b89ff7cfff1475c596cd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190539/commits/a38d85356915d63babfc2feefeda1cdcb2e00511
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.19.nix b/pkgs/os-specific/linux/kernel/linux-5.19.nix
-index 42fd32716dac..a6fb0aa1f583 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.19.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+index f08433e50b47..f341bc77d438 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.19.6";
-+  version = "5.19.8";
+-  version = "5.4.211";
++  version = "5.4.212";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -33,7 +33,7 @@ index 42fd32716dac..a6fb0aa1f583 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0fm6xysg5mjfig0jils700ph83mvvkl27ix757260i31mwjgi921";
-+    sha256 = "1kl7fifsa6vsm34xg3kd2svhx18n771hfj67nhwnlalmb9whhqv1";
+-    sha256 = "1v1dgsk66fi6x6v9k6hg9ik3f3b3pv7a3gk8mybmgm9cnx0k5d5z";
++    sha256 = "1hngr4hsrcd6hmlyvc3msy5racniav2jagp5abmp7xsxv0yjxiq9";
    };
- } // (args.argsOverride or { }))
+ } // (args.argsOverride or {}))
