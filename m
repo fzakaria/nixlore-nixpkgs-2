@@ -1,17 +1,15 @@
-From: "crinklywrappr" <crinklywrappr@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
-Date: Thu, 08 Sep 2022 23:10:13 +0000
-Message-ID: <168092.c1241323750@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 01:52:17 +0000
+Message-ID: <168092.c1241409906@nixpkgs.nixlore.dev>
 In-Reply-To: <168092@nixpkgs.nixlore.dev>
 References: <168092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1241323750
-X-GitHub-Login: crinklywrappr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#issuecomment-1241409906
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was tagged.  Hey @WolfangAukang any thoughts on my PR?  https://github.com/WolfangAukang/nixpkgs/pull/1
-
-Ooo... it has conflicts now.  I don't really have time to deal with them atm.
+@crinklywrappr I didn't see that PR was pointing to my fork, my bad. Going to check it.
