@@ -1,39 +1,32 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: testVersion: no one follows the manual :(
-Date: Fri, 09 Sep 2022 16:37:22 +0000
-Message-ID: <190524@nixpkgs.nixlore.dev>
+Subject: Re: testVersion: no one follows the manual :(
+Date: Fri, 09 Sep 2022 16:40:27 +0000
+Message-ID: <190524.c1242208182@nixpkgs.nixlore.dev>
+In-Reply-To: <190524@nixpkgs.nixlore.dev>
+References: <190524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190524#issuecomment-1242208182
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The example from the manual:
+To make the example from the manual work, you have to add:
 
 ```
-passthru.tests.version = testVersion {
-  package = seaweedfs;
-  command = "weed version";
-};
+{ testers, ... }:
+let
+  inherit (testers) testVersion;
+in
+stdenv.mkDerivation rec {
+...
 ```
 
-https://nixos.org/manual/nixpkgs/unstable/#tester-testVersion
+which adds 3 lines instead of `testers.`
 
-Literally all instances in nixpkgs use `testers.testVersion`:
+i think it is more readable, idiomatic and elegant, but also clutters the derivation... so the version used in nixpkgs seems to be pragmatic.
 
-https://github.com/NixOS/nixpkgs/blob/18105ef3b7c56f55d1c36ad8a023d1a79eeab0f3/pkgs/applications/networking/seaweedfs/default.nix#L23-L24
+i suggest we update the manual to reflect nixpkgs. do you agree?
 
-The manual and nixpkgs should be consistent. As a contributor, i should be able to use examples from the manual (it does not even work).
-
-`error: undefined variable 'testVersion'`
-
-### Steps to reproduce
-
-https://github.com/NixOS/nixpkgs/search?p=1&q=testVersion
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190524
+we should have a general decision for ONE style. inherit vs `testers.`
