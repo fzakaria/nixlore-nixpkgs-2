@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: move generateOptparseApplicativeCompletions into pkg sets for cross support
-Date: Fri, 09 Sep 2022 22:48:36 +0000
-Message-ID: <190536.rc967526603@nixpkgs.nixlore.dev>
-In-Reply-To: <190536.rc967486413@nixpkgs.nixlore.dev>
-References: <190536@nixpkgs.nixlore.dev> <190536.rc967486413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
+Date: Fri, 09 Sep 2022 22:48:52 +0000
+Message-ID: <190496.rc967526706@nixpkgs.nixlore.dev>
+In-Reply-To: <190496.patch.5a93846946dd@nixpkgs.nixlore.dev>
+References: <190496@nixpkgs.nixlore.dev> <190496.patch.5a93846946dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190536#discussion_r967526603
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#discussion_r967526706
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -597,4 +597,34 @@ in package-set { inherit pkgs lib callPackage; } self // {
+> diff --git a/nixos/modules/services/monitoring/kthxbye.nix b/nixos/modules/services/monitoring/kthxbye.nix
+> @@ -0,0 +1,162 @@
 > [...]
-> +    generateOptparseApplicativeCompletions =
-> +      self.callPackage (
-> +        { stdenv }:
-> +
-> +        commands:
-> +        pkg:
-> +
-> +        if stdenv.buildPlatform.canExecute stdenv.buildPlatform
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.kthxbye;
+> +      defaultText = literalExpression "pkgs.kthxbye";
+> +      description = mdDoc ''
+> +        The kthxbye package that should be used.
+> +      '';
+> +      example = literalExpression "pkgs.kthxbye_old";
 
-Thanks, editing mishap!
+```suggestion
+```
+that wouldn't work so it is better to not include an example here
