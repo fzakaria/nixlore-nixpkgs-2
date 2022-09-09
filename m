@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.neo4j: 4.4.5 -> 5.0.0
-Date: Fri, 09 Sep 2022 10:31:58 +0000
-Message-ID: <190472.patch.ff8f9e93d75a@nixpkgs.nixlore.dev>
-In-Reply-To: <190472@nixpkgs.nixlore.dev>
-References: <190472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202208180100 -> 202209080101
+Date: Fri, 09 Sep 2022 10:34:25 +0000
+Message-ID: <190425.r1102080716@nixpkgs.nixlore.dev>
+In-Reply-To: <190425@nixpkgs.nixlore.dev>
+References: <190425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190472/commits/ff8f9e93d75a88f79e15feb46b3d110fa8633a87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190425#pullrequestreview-1102080716
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/neo4j/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index 325196cba96f..a85f6a5719b6 100644
---- a/pkgs/development/python-modules/neo4j/default.nix
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "neo4j";
--  version = "4.4.5";
-+  version = "5.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
--    rev = version;
--    hash = "sha256-BtftIpVKnIAwgLgdZUwHiVsKOpgy2bSb+9fC3ycpM4Y=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-I3RAsCpfaDcW0L89lOff2zCQc+6B6eNvuWKgV7G2Bws=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
