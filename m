@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need a way to omit `-isystem` flags from cc-wrapper for development builds
-Date: Fri, 09 Sep 2022 05:58:07 +0000
-Message-ID: <190163.c1241531219@nixpkgs.nixlore.dev>
-In-Reply-To: <190163@nixpkgs.nixlore.dev>
-References: <190163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] merecat: init at 2.31
+Date: Fri, 09 Sep 2022 06:19:15 +0000
+Message-ID: <190325.rc966663413@nixpkgs.nixlore.dev>
+In-Reply-To: <190325.rc966271813@nixpkgs.nixlore.dev>
+References: <190325@nixpkgs.nixlore.dev> <190325.rc966271813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190163#issuecomment-1241531219
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190325#discussion_r966663413
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However this has side effects when using stdenv to do software development, e.g. one accidentally produces a build configuration that doesn't incorporate all needed include paths.
+> diff --git a/pkgs/servers/http/merecat/default.nix b/pkgs/servers/http/merecat/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "merecat";
+> +  version = "2.31";
+> +
+> +  src = fetchzip {
+> +    url = "ftp://ftp.troglobit.com/merecat/merecat-${version}.tar.xz";
 
-Are you thinking of cmake suppressing include paths that the compiler knows about? (Which limits the info that gets stored in compile_commands.json.)
+It's only way faster in relative terms (and excluding build time). In absolute terms it's only a few seconds more. I prefer to use the release tarball linked on the homepage since it's more likely to be stable, but will change it if those few seconds are an actual concern or if another maintainer weighs in
