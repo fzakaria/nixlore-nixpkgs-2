@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: make sure to not mix python versions
-Date: Fri, 09 Sep 2022 23:55:02 +0000
-Message-ID: <190560.merged.1662767702@nixpkgs.nixlore.dev>
-In-Reply-To: <190560@nixpkgs.nixlore.dev>
-References: <190560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] redmine: 4.2.5 -> 4.2.7
+Date: Fri, 09 Sep 2022 23:55:25 +0000
+Message-ID: <190585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190560
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190585
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb1f0837a05b77e4e771ae9c687af47391df2981.
+Bot-based backport to `release-22.05`, triggered by a label in #190454.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190585
+base-commit: 45b56b5321aed52d4464dc9af94dc1b20d477ac5
