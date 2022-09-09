@@ -1,41 +1,51 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vapoursynth: add version test
-Date: Fri, 09 Sep 2022 17:28:53 +0000
-Message-ID: <190532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vapoursynth: add version test
+Date: Fri, 09 Sep 2022 17:28:54 +0000
+Message-ID: <190532.patch.674c1151c6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <190532@nixpkgs.nixlore.dev>
+References: <190532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190532/commits/674c1151c6e23ff3ee21f5a1cb45133e8d51a279
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-i needed it for testing the situation with "R12" style versions in https://github.com/NixOS/rfcs/pull/107
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+workaround needed for version format
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190532
-base-commit: 288a708031cbe396847c89ee4213596242a12520
+ pkgs/development/libraries/vapoursynth/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 7c7987478b80..7962e2111039 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook, makeWrapper
+ , runCommandCC, runCommand, vapoursynth, writeText, patchelf, buildEnv
+-, zimg, libass, python3, libiconv
++, zimg, libass, python3, libiconv, testers
+ , ApplicationServices
+ }:
+ 
+@@ -38,6 +38,12 @@ stdenv.mkDerivation rec {
+       inherit lib python3 buildEnv writeText runCommandCC stdenv runCommand
+         vapoursynth makeWrapper withPlugins;
+     };
++
++    tests.version = testers.testVersion {
++      package = vapoursynth;
++      # Check Core version to prevent false positive with API version
++      version = "Core R${version}";
++    };
+   };
+ 
+   postInstall = ''
+@@ -56,5 +62,6 @@ stdenv.mkDerivation rec {
+     license     = licenses.lgpl21;
+     platforms   = platforms.x86_64;
+     maintainers = with maintainers; [ rnhmjoj sbruder tadeokondrak ];
++    mainProgram = "vspipe";
+   };
+ }
