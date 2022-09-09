@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redmine: 4.2.5 -> 4.2.7
-Date: Fri, 09 Sep 2022 12:53:25 +0000
-Message-ID: <190454.r1102264571@nixpkgs.nixlore.dev>
-In-Reply-To: <190454@nixpkgs.nixlore.dev>
-References: <190454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 0.8.10 -> 0.15.0
+Date: Fri, 09 Sep 2022 13:04:27 +0000
+Message-ID: <190491.r1102283775@nixpkgs.nixlore.dev>
+In-Reply-To: <190491@nixpkgs.nixlore.dev>
+References: <190491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190454#pullrequestreview-1102264571
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190491#pullrequestreview-1102283775
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: mredaelli <mredaelli@users.noreply.github.com>
