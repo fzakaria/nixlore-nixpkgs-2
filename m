@@ -1,13 +1,13 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Thu, 08 Sep 2022 20:41:36 +0000
-Message-ID: <186697.rc966401703@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.rc966097978@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.rc966097978@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 09:57:50 +0000
+Message-ID: <186697.rc966866742@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.rc966095272@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.rc966095272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r966401703
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r966866742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
 > @@ -0,0 +1,63 @@
 > [...]
-> +        Quarto is an open-source scientific and technical publishing system built on Pandoc.
-> +        Quarto documents are authored using markdown, an easy to write plain text format.
-> +    '';
-> +    homepage = "https://quarto.org/";
-> +    changelog = "https://github.com/quarto-dev/quarto-cli/releases/tag/v${finalAttrs.version}";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [ mrtarantoga ];
-> +    platforms = platforms.linux ++ platforms.x86;
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "quarto";
+> +  version = "1.0.38";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-amd64.tar.gz";
 
-Well, I see ++ means concatenation. Thank you I missed that.
+> Well, changing the input without changing the hash sounds like a not correctly working hash.
+
+no, this is exactly how it should work for a fixed output derivation and why finalAttrs is not useful here and should be removed. If src should be changed people should use overrideAttrs and overwrite src there.
