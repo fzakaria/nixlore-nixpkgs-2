@@ -1,15 +1,15 @@
-From: "nitrocode" <nitrocode@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
-Date: Fri, 09 Sep 2022 18:04:11 +0000
-Message-ID: <189186.c1242305896@nixpkgs.nixlore.dev>
-In-Reply-To: <189186@nixpkgs.nixlore.dev>
-References: <189186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-openasar: init at e087078
+Date: Fri, 09 Sep 2022 18:14:20 +0000
+Message-ID: <189484.c1242315079@nixpkgs.nixlore.dev>
+In-Reply-To: <189484@nixpkgs.nixlore.dev>
+References: <189484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#issuecomment-1242305896
-X-GitHub-Login: nitrocode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189484#issuecomment-1242315079
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny when will I be able to run `nix-shell -p atmos` for example? Does it take a while to get into the 22.05 repo channel?
+I think so at least...
