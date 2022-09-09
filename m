@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] gitlab: 15.3.2 -> 15.3.3
-Date: Fri, 09 Sep 2022 16:04:15 +0000
-Message-ID: <190480.merged.1662739455@nixpkgs.nixlore.dev>
-In-Reply-To: <190480@nixpkgs.nixlore.dev>
-References: <190480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: disable hydra builds
+Date: Fri, 09 Sep 2022 16:07:35 +0000
+Message-ID: <190511.c1242169023@nixpkgs.nixlore.dev>
+In-Reply-To: <190511@nixpkgs.nixlore.dev>
+References: <190511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190480
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190511#issuecomment-1242169023
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 45b56b5321aed52d4464dc9af94dc1b20d477ac5.
+> doesn't it already not build because of its license? https://hydra.nixos.org/eval/1779991?filter=pixinsight&compare=1779931&full=#tabs-inputs
+
+`nixpkgs-review` still tries to build it. That is how I reached it.
