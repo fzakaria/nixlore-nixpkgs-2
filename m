@@ -1,44 +1,41 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.vscjava.vscode-java-{debug,test}: init
-Date: Fri, 09 Sep 2022 23:21:22 +0000
-Message-ID: <190581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.vscjava.vscode-java-debug: init at 0.44.0
+Date: Fri, 09 Sep 2022 23:21:23 +0000
+Message-ID: <190581.patch.a1cea52e3fb1@nixpkgs.nixlore.dev>
+In-Reply-To: <190581@nixpkgs.nixlore.dev>
+References: <190581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190581/commits/a1cea52e3fb17be729e2489cd032ef420a84e669
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tested with [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls)
-
-https://github.com/microsoft/vscode-java-debug
-https://github.com/microsoft/vscode-java-test
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190581
-base-commit: ea3f05e3e3fb5eaf6309deb443a1200f6389ae8a
+ .../editors/vscode/extensions/default.nix            | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 5643cad16cbe..1234083b02d8 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2609,6 +2609,18 @@ let
+ 
+       ms-vsliveshare.vsliveshare = callPackage ./ms-vsliveshare-vsliveshare { };
+ 
++      vscjava.vscode-java-debug = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-java-debug";
++          publisher = "vscjava";
++          version = "0.44.0";
++          sha256 = "sha256-8/H7rihSKAvXp8QxK949txgMKwt6aYVN4EQdwhphIiQ=";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       vscodevim.vim = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vim";
