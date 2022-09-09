@@ -1,19 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Fri, 09 Sep 2022 11:01:44 +0000
-Message-ID: <188002.c1241828754@nixpkgs.nixlore.dev>
-In-Reply-To: <188002@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev>
+Subject: Re: GNU Screen + Sshd Artifacts
+Date: Fri, 09 Sep 2022 12:06:39 +0000
+Message-ID: <187597.reopened.1662725199@nixpkgs.nixlore.dev>
+In-Reply-To: <187597@nixpkgs.nixlore.dev>
+References: <187597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#issuecomment-1241828754
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187597
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still think we must do something about [#188002 (comment)](https://github.com/NixOS/nixpkgs/pull/188002#discussion_r955861019)
-
-I did not find how to check the included modules for duplicates.
-
-Can anyone help with this?
+Reopened.
