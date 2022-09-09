@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.05] redmine: 4.2.5 -> 4.2.7
-Date: Fri, 09 Sep 2022 23:55:25 +0000
-Message-ID: <190585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] redmine: support arch-dependent gem dependencies in update.sh
+Date: Fri, 09 Sep 2022 23:55:26 +0000
+Message-ID: <190585.patch.a4596ef3570e@nixpkgs.nixlore.dev>
+In-Reply-To: <190585@nixpkgs.nixlore.dev>
+References: <190585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190585/commits/a4596ef3570eeacee2542c69d59a1f2835a0b1b0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #190454.
+Method inspired by the update script for `discourse` in nixpkgs.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ec13e46dd1e314b2384cc7de59f884a22ea67788)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190585
-base-commit: 45b56b5321aed52d4464dc9af94dc1b20d477ac5
+ pkgs/applications/version-management/redmine/update.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/redmine/update.sh b/pkgs/applications/version-management/redmine/update.sh
+index de59f4685d5c..3c4d842735cf 100755
+--- a/pkgs/applications/version-management/redmine/update.sh
++++ b/pkgs/applications/version-management/redmine/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell --pure -i bash -p cacert bundix
++#!nix-shell --pure -i bash -p cacert bundix bundler
+ 
+ # Do these steps before running this script:
+ #   1. Copy Gemfile from new Redmine version to this folder
+@@ -14,4 +14,6 @@ for file in "gemset.nix" "Gemfile.lock"; do
+   fi
+ done
+ 
++bundle lock --add-platform ruby
++bundle lock --remove-platform x86_64-linux
+ bundix -l
