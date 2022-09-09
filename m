@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 3.3.0 -> 3.3.2
-Date: Fri, 09 Sep 2022 12:09:13 +0000
-Message-ID: <190319.merged.1662725353@nixpkgs.nixlore.dev>
-In-Reply-To: <190319@nixpkgs.nixlore.dev>
-References: <190319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sagittarius-scheme: 0.9.8 -> 0.9.9
+Date: Fri, 09 Sep 2022 12:10:40 +0000
+Message-ID: <190300.c1241900820@nixpkgs.nixlore.dev>
+In-Reply-To: <190300@nixpkgs.nixlore.dev>
+References: <190300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190300#issuecomment-1241900820
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa688abef7e7b252d790cf332fbeb10157826cc.
+Please change commit and PR title to `sagittarius-scheme: 0.9.8 -> 0.9.9`
