@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.296.1 -> 2.296.2
-Date: Fri, 09 Sep 2022 09:04:01 +0000
-Message-ID: <190372.c1241705763@nixpkgs.nixlore.dev>
-In-Reply-To: <190372@nixpkgs.nixlore.dev>
-References: <190372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.4 -> 1.9.5
+Date: Fri, 09 Sep 2022 09:05:48 +0000
+Message-ID: <190251.c1241707725@nixpkgs.nixlore.dev>
+In-Reply-To: <190251@nixpkgs.nixlore.dev>
+References: <190251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190372#issuecomment-1241705763
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190251#issuecomment-1241707725
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Also worked for me.
