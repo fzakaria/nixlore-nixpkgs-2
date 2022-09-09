@@ -1,32 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oci-cli: relax oci constraint
-Date: Fri, 09 Sep 2022 10:53:20 +0000
-Message-ID: <190476.patch.ac66608eeb48@nixpkgs.nixlore.dev>
-In-Reply-To: <190476@nixpkgs.nixlore.dev>
-References: <190476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redmine: 4.2.5 -> 4.2.7
+Date: Fri, 09 Sep 2022 11:01:51 +0000
+Message-ID: <190454.r1102130539@nixpkgs.nixlore.dev>
+In-Reply-To: <190454@nixpkgs.nixlore.dev>
+References: <190454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190476/commits/ac66608eeb485a4958e711f71be371ab69a531e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190454#pullrequestreview-1102130539
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/oci-cli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
-index c1c6de5e5a75..2772bc49a457 100644
---- a/pkgs/tools/admin/oci-cli/default.nix
-+++ b/pkgs/tools/admin/oci-cli/default.nix
-@@ -67,7 +67,8 @@ buildPythonApplication rec {
-       --replace "pyOpenSSL>=17.5.0,<=22.0.0" "pyOpenSSL" \
-       --replace "PyYAML>=5.4,<6" "PyYAML" \
-       --replace "prompt-toolkit==3.0.29" "prompt-toolkit" \
--      --replace "terminaltables==3.1.0" "terminaltables"
-+      --replace "terminaltables==3.1.0" "terminaltables" \
-+      --replace "oci==2.78.0" "oci"
-   '';
- 
-   # https://github.com/oracle/oci-cli/issues/187
+> Method inspired by the update script for `discourse` in nixpkgs.
+
+What does that mean? Do you refer to a thread somewhere on https://discourse.nixos.org? If so, you should add a link to it or just leave it out. This way it's too confusing.
