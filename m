@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 0.7.0 -> 0.8.1
-Date: Fri, 09 Sep 2022 08:09:10 +0000
-Message-ID: <189358.closed.1662710950@nixpkgs.nixlore.dev>
-In-Reply-To: <189358@nixpkgs.nixlore.dev>
-References: <189358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] classicube: init at 1.3.2
+Date: Fri, 09 Sep 2022 09:45:59 +0000
+Message-ID: <189491.merged.1662716759@nixpkgs.nixlore.dev>
+In-Reply-To: <189491@nixpkgs.nixlore.dev>
+References: <189491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189358
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as aa4f7078b95df91d204a30f0ccd3fc8dc4b09118.
