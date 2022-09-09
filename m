@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.lambdapi: init at 2.2.1
-Date: Fri, 09 Sep 2022 06:31:49 +0000
-Message-ID: <190409.rc966670301@nixpkgs.nixlore.dev>
-In-Reply-To: <190409.patch.8bb35ead835d@nixpkgs.nixlore.dev>
-References: <190409@nixpkgs.nixlore.dev> <190409.patch.8bb35ead835d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2022-09-01T23-53-36Z -> 2022-09-07T22-25-02Z
+Date: Fri, 09 Sep 2022 06:45:51 +0000
+Message-ID: <190359.merged.1662705951@nixpkgs.nixlore.dev>
+In-Reply-To: <190359@nixpkgs.nixlore.dev>
+References: <190359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190409#discussion_r966670301
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190359
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pratter/default.nix b/pkgs/development/ocaml-modules/pratter/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    rev = version;
-> +    hash = "sha256-QEq8Zt2pfsRT04Zd+ugGKcHdzkqYcDDUg/iAFMMDdEE=";
-> +  };
-> +
-> +  minimumOCamlVersion = "4.08";
-> +  useDune2 = true;
-> +
-> +  buildInputs = [ camlp-streams ];
-
-This should be propagated, isn’t it?
+Merged into master as de4a6ba15c489f471b9384830ee5b0532b15411e.
