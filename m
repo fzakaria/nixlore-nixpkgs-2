@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.18.0 -> 0.19.0
-Date: Fri, 09 Sep 2022 13:15:49 +0000
-Message-ID: <190490.c1241963648@nixpkgs.nixlore.dev>
-In-Reply-To: <190490@nixpkgs.nixlore.dev>
-References: <190490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: 1.9.3 -> 1.9.4
+Date: Fri, 09 Sep 2022 13:16:28 +0000
+Message-ID: <190495.c1241964355@nixpkgs.nixlore.dev>
+In-Reply-To: <190495@nixpkgs.nixlore.dev>
+References: <190495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190490#issuecomment-1241963648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190495#issuecomment-1241964355
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
