@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.classify-imports: 4.1.0 -> 4.2.0
-Date: Fri, 09 Sep 2022 22:47:47 +0000
-Message-ID: <190538.merged.1662763667@nixpkgs.nixlore.dev>
-In-Reply-To: <190538@nixpkgs.nixlore.dev>
-References: <190538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: move generateOptparseApplicativeCompletions into pkg sets for cross support
+Date: Fri, 09 Sep 2022 22:48:36 +0000
+Message-ID: <190536.rc967526603@nixpkgs.nixlore.dev>
+In-Reply-To: <190536.rc967486413@nixpkgs.nixlore.dev>
+References: <190536@nixpkgs.nixlore.dev> <190536.rc967486413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190536#discussion_r967526603
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2b963ac281d03b5e013fa979d2d2db30379edc3.
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -597,4 +597,34 @@ in package-set { inherit pkgs lib callPackage; } self // {
+> [...]
+> +    generateOptparseApplicativeCompletions =
+> +      self.callPackage (
+> +        { stdenv }:
+> +
+> +        commands:
+> +        pkg:
+> +
+> +        if stdenv.buildPlatform.canExecute stdenv.buildPlatform
+
+Thanks, editing mishap!
