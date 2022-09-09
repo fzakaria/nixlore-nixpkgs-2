@@ -1,46 +1,93 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mongodb-6_0: init at 6.0.1
-Date: Fri, 09 Sep 2022 19:39:33 +0000
-Message-ID: <190548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mongodb: wrap overly long lines
+Date: Fri, 09 Sep 2022 19:39:34 +0000
+Message-ID: <190548.patch.f016bedd7b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <190548@nixpkgs.nixlore.dev>
+References: <190548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190548/commits/f016bedd7b2babbcc6d6da3e34dea516535edcdc
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This packages MongoDB 6.0.
-See individual commits.
-
-CC maintainers: @bluescreen303 @offlinehacker @cstrahan
-
-GitHub: closes #190297
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190548
-base-commit: b1abaab2d14493c20740de34bad772f17d1e731b
+ pkgs/servers/nosql/mongodb/mongodb.nix | 60 ++++++++++++++++++++------
+ 1 file changed, 47 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index 82837e87d1a6..883d65bec7bd 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -1,5 +1,23 @@
+-{ lib, stdenv, fetchurl, sconsPackages, boost, gperftools, pcre-cpp, snappy, zlib, libyamlcpp
+-, sasl, openssl, libpcap, python3, curl, Security, CoreFoundation, cctools, xz }:
++{ lib
++, stdenv
++, fetchurl
++, sconsPackages
++, boost
++, gperftools
++, pcre-cpp
++, snappy
++, zlib
++, libyamlcpp
++, sasl
++, openssl
++, libpcap
++, python3
++, curl
++, Security
++, CoreFoundation
++, cctools
++, xz
++}:
+ 
+ # Note:
+ # The command line tools are written in Go as part of a different package (mongodb-tools)
+@@ -11,17 +29,33 @@ with lib;
+ }:
+ 
+ let
+-  variants = if versionAtLeast version "4.2"
+-    then rec { python = scons.python.withPackages (ps: with ps; [ pyyaml cheetah3 psutil setuptools ]);
+-            scons = sconsPackages.scons_3_1_2.override { python = python3; }; # 4.2 < mongodb <= 5.0.x needs scons 3.x built with python3
+-            mozjsVersion = "60";
+-            mozjsReplace = "defined(HAVE___SINCOS)";
+-          }
+-    else rec { python = scons.python.withPackages (ps: with ps; [ pyyaml typing cheetah ]);
+-            scons = sconsPackages.scons_3_1_2;
+-            mozjsVersion = "45";
+-            mozjsReplace = "defined(HAVE_SINCOS)";
+-          };
++  variants =
++    if versionAtLeast version "4.2" then rec {
++      python = scons.python.withPackages (ps: with ps; [
++        pyyaml
++        cheetah3
++        psutil
++        setuptools
++      ]);
++
++      # 4.2 < mongodb <= 5.0.x needs scons 3.x built with python3
++      scons = sconsPackages.scons_3_1_2.override { python = python3; };
++
++      mozjsVersion = "60";
++      mozjsReplace = "defined(HAVE___SINCOS)";
++
++    } else rec {
++      python = scons.python.withPackages (ps: with ps; [
++        pyyaml
++        typing
++        cheetah
++      ]);
++
++      scons = sconsPackages.scons_3_1_2;
++      mozjsVersion = "45";
++      mozjsReplace = "defined(HAVE_SINCOS)";
++   };
++
+   system-libraries = [
+     "boost"
+     "pcre"
