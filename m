@@ -1,52 +1,50 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: security.acme.certs fails to renew certs if email has changed.
-Date: Fri, 09 Sep 2022 12:42:53 +0000
-Message-ID: <190493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: store dist (wheel/sdist) in dist output
+Date: Fri, 09 Sep 2022 12:47:57 +0000
+Message-ID: <190487.c1241935415@nixpkgs.nixlore.dev>
+In-Reply-To: <190487@nixpkgs.nixlore.dev>
+References: <190487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190493
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190487#issuecomment-1241935415
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+There is often an error log in the output like for py:
 
-When the ACME email address has changed renewal fails with error "Account me@example is not registered. Use 'run' to register a new account.".
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup `security.acme.certs` to issue a certificate.
-2. Change `security.acme.certs.<name>.email` to something else.
-3. Wait for renewal to run.
-
-### Expected behavior
-
-The module re-registers and issues a certificate.
-
-### Screenshots
 ```
-2022/09/09 09:35:54 Account kevin@example is not registered. Use 'run' to register a new account.
+Check whether the following modules can be imported: iniconfig
+pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+patching script interpreter paths in /nix/store/kk2xcy6y89586r8qwy80x6snbs41x05z-python3.10-py-1.11.0
+checking for references to /build/ in /nix/store/kk2xcy6y89586r8qwy80x6snbs41x05z-python3.10-py-1.11.0...
+find: ‘/nix/store/hp1fdmx4ff9irrysasl2q8phxiz9w897-python3.10-py-1.11.0-dist’: No such file or directory
+strip is /nix/store/n95cd4q1dqzdvsiy1hmrkx9shwi3n4sh-gcc-wrapper-11.3.0/bin/strip
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+pythonCatchConflictsPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: py
+pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
 ```
-### Additional context
 
-It appears that this situation should be detected and a "fresh" run should be performed. (Or maybe we should ask upstream to allow renew to re-register.
+and the build fails because two of the ofborg evaluators run out of inodes:
 
-### Notify maintainers
+```
+error: creating file '/nix/store/b9l6z3w0rnlfgs8adc5imgg6vwdbz4rl-source/tls/s2n_client_cert.c': No space left on device
+```
 
-@aanderse @andrew-d @arianvp @emily @flokli @m1cr0man
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.5, NixOS, 22.11 (Raccoon), 22.11pre405560.2da64a81275`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(kevincox): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190493
+@ofbrog eval
