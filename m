@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsStatic.cachix` fails to build
-Date: Fri, 09 Sep 2022 17:45:23 +0000
-Message-ID: <188401.c1242282504@nixpkgs.nixlore.dev>
-In-Reply-To: <188401@nixpkgs.nixlore.dev>
-References: <188401@nixpkgs.nixlore.dev>
+Subject: Re: Bash not found when running nextflow project in NixOs
+Date: Fri, 09 Sep 2022 18:57:37 +0000
+Message-ID: <188221.c1242354023@nixpkgs.nixlore.dev>
+In-Reply-To: <188221@nixpkgs.nixlore.dev>
+References: <188221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188401#issuecomment-1242282504
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188221#issuecomment-1242354023
+X-GitHub-Login: IllustratedMan-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that Cabal ignores the `PKG_CONFIG` environment variable and tries to call the unprefixed `pkg-config` binary which doesn't exist when cross compiling. This is something we'll need to pitch to upstream and patch in ourselves.
+I'll probably get around to making a pull request to nixpkgs at some point, but in the meantime here is a flake that you can use.
 
-Edit: Nevermind what I said, we do tell Cabal about pkg-config via `--with-pkg-config`.
+https://github.com/IllustratedMan-code/nextflowFlake
