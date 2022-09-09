@@ -1,23 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDotnetModule: several usability improvements
-Date: Fri, 09 Sep 2022 13:03:18 +0000
-Message-ID: <190403.rc967047659@nixpkgs.nixlore.dev>
-In-Reply-To: <190403.rc966855527@nixpkgs.nixlore.dev>
-References: <190403@nixpkgs.nixlore.dev> <190403.rc966855527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snapcast: switch to packaged dependencies
+Date: Fri, 09 Sep 2022 13:07:00 +0000
+Message-ID: <190391.r1102287124@nixpkgs.nixlore.dev>
+In-Reply-To: <190391@nixpkgs.nixlore.dev>
+References: <190391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403#discussion_r967047659
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190391#pullrequestreview-1102287124
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -71,7 +71,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
->  
->  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
->  
-> -* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
-> +* `projectFile` is used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
+Approved.
 
-Good idea.
+Thanks!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
