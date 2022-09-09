@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Mon, 22 Aug 2022 15:41:49 +0000
-Message-ID: <121490.closed.1661182909@nixpkgs.nixlore.dev>
-In-Reply-To: <121490@nixpkgs.nixlore.dev>
-References: <121490@nixpkgs.nixlore.dev>
+Subject: Re: Bring the Haskell documentation back into nixpkgs
+Date: Fri, 09 Sep 2022 10:09:00 +0000
+Message-ID: <121403.c1241776191@nixpkgs.nixlore.dev>
+In-Reply-To: <121403@nixpkgs.nixlore.dev>
+References: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-1241776191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/usability-study-session-2/21400/1
