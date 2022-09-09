@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pypinyin: 0.47.0 -> 0.47.1
-Date: Fri, 09 Sep 2022 20:30:25 +0000
-Message-ID: <190528.r1102862157@nixpkgs.nixlore.dev>
-In-Reply-To: <190528@nixpkgs.nixlore.dev>
-References: <190528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: 1.9.3 -> 1.9.4
+Date: Fri, 09 Sep 2022 20:30:45 +0000
+Message-ID: <190495.c1242432278@nixpkgs.nixlore.dev>
+In-Reply-To: <190495@nixpkgs.nixlore.dev>
+References: <190495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190528#pullrequestreview-1102862157
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190495#issuecomment-1242432278
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 190528 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python310Packages.pypinyin
-- python39Packages.pypinyin
-- tts
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is it working in master in Darwin though? If it is not I am not sure why we have to fix it here.
