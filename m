@@ -1,44 +1,90 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] common-updater-scripts: Various QoL fixes
-Date: Fri, 09 Sep 2022 20:08:23 +0000
-Message-ID: <190554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] common-updater-scripts: Fix replacement failure detections
+Date: Fri, 09 Sep 2022 20:08:24 +0000
+Message-ID: <190554.patch.316923f44a45@nixpkgs.nixlore.dev>
+In-Reply-To: <190554@nixpkgs.nixlore.dev>
+References: <190554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190554/commits/316923f44a4506da6566a544773199dd15afbec4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Previously, we only made `sed` back up the version replacement.
+This meant that `cmp` would already recognize the files
+as changed before replacing hash and the other values,
+and the error would not be printed.
 
-- Fix replacement failure detections
-- Only look for URL when replacing it
-
-Cherry picked from https://github.com/NixOS/nixpkgs/pull/190220.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Let’s always make the `sed` create a backup so that we can
+detect success of each situation. This will no longer
+allow us to revert to the original version on failure
+but the updated file should be tracked in git anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190554
-base-commit: b7f6ec4ae6abdbeb909008534c4367a7b3206161
+ .../scripts/update-source-version             | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index fbeb375fa891..a3a7bde17f85 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -206,30 +206,28 @@ oldHashEscaped=$(echo "$oldHash" | sed -re 's|[+]|\\&|g')
+ tempHashEscaped=$(echo "$tempHash" | sed -re 's|[+]|\\&|g')
+ 
+ # Replace new version
+-sed -i.bak "$nixFile" -re "$pattern"
+-if cmp -s "$nixFile" "$nixFile.bak"; then
++sed -i.cmp "$nixFile" -re "$pattern"
++if cmp -s "$nixFile" "$nixFile.cmp"; then
+     die "Failed to replace version '$oldVersion' to '$newVersion' in '$attr'!"
+ fi
+ 
+ # Replace new URL
+ if [[ -n "$newUrl" ]]; then
+-    sed -i "$nixFile" -re "s|\"$oldUrlEscaped\"|\"$newUrl\"|"
+-
+-    if cmp -s "$nixFile" "$nixFile.bak"; then
++    sed -i.cmp "$nixFile" -re "s|\"$oldUrlEscaped\"|\"$newUrl\"|"
++    if cmp -s "$nixFile" "$nixFile.cmp"; then
+         die "Failed to replace source URL '$oldUrl' to '$newUrl' in '$attr'!"
+     fi
+ fi
+ 
+-sed -i "$nixFile" -re "s|\"$oldHashEscaped\"|\"$tempHash\"|"
+-if cmp -s "$nixFile" "$nixFile.bak"; then
++sed -i.cmp "$nixFile" -re "s|\"$oldHashEscaped\"|\"$tempHash\"|"
++if cmp -s "$nixFile" "$nixFile.cmp"; then
+     die "Failed to replace source hash of '$attr' to a temporary hash!"
+ fi
+ 
+ # Replace new revision, if given
+ if [[ -n "$newRevision" ]]; then
+-    sed -i "$nixFile" -re "s|\"$oldRevision\"|\"$newRevision\"|"
+-
+-    if cmp -s "$nixFile" "$nixFile.bak"; then
++    sed -i.cmp "$nixFile" -re "s|\"$oldRevision\"|\"$newRevision\"|"
++    if cmp -s "$nixFile" "$nixFile.cmp"; then
+         die "Failed to replace source revision '$oldRevision' to '$newRevision' in '$attr'!"
+     fi
+ fi
+@@ -254,16 +252,15 @@ if [[ -z "$newHash" ]]; then
+ fi
+ 
+ if [[ -z "${ignoreSameHash}" && "$oldVersion" != "$newVersion" && "$oldHash" = "$newHash" ]]; then
+-    mv "$nixFile.bak" "$nixFile"
+     die "Both the old and new source hashes of '$attr.$sourceKey' were equivalent. Please fix the package's source URL to be dependent on '\${version}'!"
+ fi
+ 
+-sed -i "$nixFile" -re "s|\"$tempHashEscaped\"|\"$newHash\"|"
+-if cmp -s "$nixFile" "$nixFile.bak"; then
++sed -i.cmp "$nixFile" -re "s|\"$tempHashEscaped\"|\"$newHash\"|"
++if cmp -s "$nixFile" "$nixFile.cmp"; then
+     die "Failed to replace temporary source hash of '$attr' to the final source hash!"
+ fi
+ 
+-rm -f "$nixFile.bak"
++rm -f "$nixFile.cmp"
+ rm -f "$attr.fetchlog"
+ 
+ if [ -n "$printChanges" ]; then
