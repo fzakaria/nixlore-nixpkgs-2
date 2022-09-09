@@ -1,15 +1,236 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: mkForce -> mkImageMediaOverride
-Date: Fri, 09 Sep 2022 15:32:18 +0000
-Message-ID: <186695.merged.1662737538@nixpkgs.nixlore.dev>
-In-Reply-To: <186695@nixpkgs.nixlore.dev>
-References: <186695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs{Musl,Static}.glog: fix build
+Date: Fri, 09 Sep 2022 17:07:52 +0000
+Message-ID: <186616.c1242235209@nixpkgs.nixlore.dev>
+In-Reply-To: <186616@nixpkgs.nixlore.dev>
+References: <186616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186695
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186616#issuecomment-1242235209
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c8810040dee292fa7f2693358a46945221407a.
+Result of `nixpkgs-review pr 186616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  17 packages marked as broken and skipped:
+
+- intensity-normalization
+- libsForQt512.kdenlive
+- libsForQt514.kdenlive
+- python310Packages.caffe
+- python310Packages.caffeWithCuda
+- python310Packages.cntk
+- python310Packages.imgaug
+- python310Packages.intensity-normalization
+- python310Packages.mask-rcnn
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python39Packages.cntk
+- python39Packages.imgaug
+- python39Packages.intensity-normalization
+- python39Packages.mask-rcnn
+- python39Packages.optuna
+- python39Packages.rl-coach
+
+  27 packages failed to build:
+
+- caffeWithCuda
+- cntk
+- parquet-tools
+- pixinsight
+- python310Packages.aplpy
+- python310Packages.dask-glm
+- python310Packages.dask-jobqueue
+- python310Packages.dask-ml
+- python310Packages.dm-sonnet
+- python310Packages.pyregion
+- python310Packages.qiskit
+- python310Packages.rlax
+- python310Packages.spacy-transformers
+- python310Packages.spectral-cube
+- python310Packages.tensorflow-datasets
+- python39Packages.aplpy
+- python39Packages.caffeWithCuda
+- python39Packages.dask-glm
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dm-sonnet
+- python39Packages.pyregion
+- python39Packages.qiskit
+- python39Packages.rlax
+- python39Packages.spacy-transformers
+- python39Packages.spectral-cube
+- python39Packages.tensorflow-datasets
+
+  168 packages built:
+
+- arrow-cpp
+- arrow-glib
+- brise
+- caffe
+- ceres-solver
+- colmap
+- colmapWithCuda
+- dwarfs
+- fcitx-engines.rime
+- fcitx5-rime
+- folly
+- gimp-with-plugins
+- gimpPlugins.gmic
+- glog
+- gmic-qt
+- gmic-qt-krita
+- gnss-sdr
+- home-assistant-component-tests.environment_canada
+- ibus-engines.rime
+- librime
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.mlt (libsForQt515.mlt ,plasma5Packages.mlt)
+- libsForQt512.mlt
+- libsForQt514.mlt
+- mxnet
+- napari (python310Packages.napari)
+- opencv3 (opencv3WithoutCuda)
+- python310Packages.apache-beam
+- python310Packages.asdf
+- python310Packages.astroquery
+- python310Packages.batchgenerators
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.bsuite
+- python310Packages.casa-formats-io
+- python310Packages.clifford
+- python310Packages.dalle-mini
+- python310Packages.dask
+- python310Packages.dask-gateway
+- python310Packages.dask-image
+- python310Packages.dask-mpi
+- python310Packages.dask-yarn
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.datashader
+- python310Packages.db-dtypes
+- python310Packages.devito
+- python310Packages.distributed
+- python310Packages.dremel3dpy
+- python310Packages.env-canada
+- python310Packages.glymur
+- python310Packages.google-cloud-bigquery
+- python310Packages.handout
+- python310Packages.ibis-framework
+- python310Packages.image-match
+- python310Packages.imagecorruptions
+- python310Packages.imageio
+- python310Packages.imantics
+- python310Packages.imutils
+- python310Packages.intake
+- python310Packages.intake-parquet
+- python310Packages.moviepy
+- python310Packages.mxnet
+- python310Packages.napari-console
+- python310Packages.napari-svg
+- python310Packages.opencv3
+- python310Packages.opensfm
+- python310Packages.pims
+- python310Packages.pyarrow
+- python310Packages.pyfftw
+- python310Packages.pytest-astropy
+- python310Packages.pytest-astropy-header
+- python310Packages.pyvo
+- python310Packages.qiskit-machine-learning
+- python310Packages.reproject
+- python310Packages.runway-python
+- python310Packages.scikitimage
+- python310Packages.slicedimage
+- python310Packages.sparse
+- python310Packages.streamz
+- python310Packages.stumpy
+- python310Packages.stytra
+- python310Packages.sunpy
+- python310Packages.tensorly
+- python310Packages.test-tube
+- python310Packages.tifffile
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python310Packages.vidstab
+- python310Packages.vqgan-jax
+- python310Packages.zcs
+- python39Packages.apache-beam
+- python39Packages.asdf
+- python39Packages.astroquery
+- python39Packages.batchgenerators
+- python39Packages.boxx
+- python39Packages.bpycv
+- python39Packages.bsuite
+- python39Packages.caffe
+- python39Packages.casa-formats-io
+- python39Packages.clifford
+- python39Packages.dalle-mini
+- python39Packages.dask
+- python39Packages.dask-gateway
+- python39Packages.dask-image
+- python39Packages.dask-mpi
+- python39Packages.dask-yarn
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.datashader
+- python39Packages.db-dtypes
+- python39Packages.devito
+- python39Packages.distributed
+- python39Packages.dremel3dpy
+- python39Packages.env-canada
+- python39Packages.glymur
+- python39Packages.google-cloud-bigquery
+- python39Packages.handout
+- python39Packages.ibis-framework
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.imageio
+- python39Packages.imantics
+- python39Packages.imutils
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.moviepy
+- python39Packages.mxnet
+- python39Packages.napari
+- python39Packages.napari-console
+- python39Packages.napari-svg
+- python39Packages.opencv3
+- python39Packages.opensfm
+- python39Packages.pims
+- python39Packages.pyarrow
+- python39Packages.pyfftw
+- python39Packages.pytest-astropy
+- python39Packages.pytest-astropy-header
+- python39Packages.pyvo
+- python39Packages.qiskit-machine-learning
+- python39Packages.reproject
+- python39Packages.runway-python
+- python39Packages.scikitimage
+- python39Packages.slicedimage
+- python39Packages.sparse
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.stytra
+- python39Packages.sunpy
+- python39Packages.tensorly
+- python39Packages.test-tube
+- python39Packages.tifffile
+- python39Packages.tokenizers
+- python39Packages.transformers
+- python39Packages.vidstab
+- python39Packages.vqgan-jax
+- python39Packages.zcs
+- rime-data
+- rtabmap
+- sdrangel
+- shotcut
+- streamlit
+- tartube
+- tartube-yt-dlp
+- video2midi
+- waifu2x-converter-cpp
+- wdt
+- xfitter
