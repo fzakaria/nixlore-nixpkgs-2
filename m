@@ -1,17 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.acme.certs fails to renew certs if email has changed.
-Date: Fri, 09 Sep 2022 13:36:44 +0000
-Message-ID: <190493.c1241985472@nixpkgs.nixlore.dev>
-In-Reply-To: <190493@nixpkgs.nixlore.dev>
-References: <190493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 3.3 -> 3.4
+Date: Fri, 09 Sep 2022 13:37:13 +0000
+Message-ID: <190462.merged.1662730633@nixpkgs.nixlore.dev>
+In-Reply-To: <190462@nixpkgs.nixlore.dev>
+References: <190462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190493#issuecomment-1241985472
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190462
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a possible fix here: https://github.com/NixOS/nixpkgs/commit/904276066ba98811ef755ea29f512f1240ff2db8
-
-It definitely isn't production ready because we remove the hardcoded domain but unblocked me. Maybe we can just use a `*` as there should only be one domain per account hash? Or we just do the API URL mangling that I presume is where this comes from.
+Merged into master as 79143beace4f672a76539968270cd06fae77d83a.
