@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/types: add `number`
-Date: Fri, 09 Sep 2022 13:49:20 +0000
-Message-ID: <181834.r1102351521@nixpkgs.nixlore.dev>
-In-Reply-To: <181834@nixpkgs.nixlore.dev>
-References: <181834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2022-08-29 -> 2022-09-06
+Date: Fri, 09 Sep 2022 15:27:39 +0000
+Message-ID: <182026.merged.1662737259@nixpkgs.nixlore.dev>
+In-Reply-To: <182026@nixpkgs.nixlore.dev>
+References: <182026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181834#pullrequestreview-1102351521
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182026
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Merged into master as e183a9b7610f09f24ff4c28f2b66d205089e6740.
