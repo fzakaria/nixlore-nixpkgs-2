@@ -1,39 +1,24 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] linux/hardened/patches/5.4: 5.4.211-hardened1 -> 5.4.212-hardened1
-Date: Fri, 09 Sep 2022 19:00:08 +0000
-Message-ID: <190539.patch.1f1aca42d016@nixpkgs.nixlore.dev>
-In-Reply-To: <190539@nixpkgs.nixlore.dev>
-References: <190539@nixpkgs.nixlore.dev>
+Subject: nixos/varnish: compile `.vcl` to `.so` durung closure build
+Date: Fri, 09 Sep 2022 19:02:00 +0000
+Message-ID: <190540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190539/commits/1f1aca42d0166f87fd098920141f79f9dc07b9cc
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190540
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Currently, `.vcl`-config and `gcc` are deployed to the target machine and build there.
+The drawbacks are:
+1. big closure size of edge nodes (which includes `gcc` and friends)
+2. security implications of having `gcc` on edge nodes
+3. reloading varnish includes `gcc` compilation which requires time (minutes for big configurations) and CPU cycles of edge nodes. That result in extended website downtimes
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 52540647c46e..f42c979417a7 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.211-hardened1.patch",
--            "sha256": "061c1c3ha88798l9q3n2dd3ankvw0hlz8f8cisxljpzfj4napk8z",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.211-hardened1/linux-hardened-5.4.211-hardened1.patch"
-+            "name": "linux-hardened-5.4.212-hardened1.patch",
-+            "sha256": "0vdx78n1aggyfia017h40k6xg7bd2spcv3s4m0kiq693skxzlh4x",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.212-hardened1/linux-hardened-5.4.212-hardened1.patch"
-         },
--        "sha256": "1v1dgsk66fi6x6v9k6hg9ik3f3b3pv7a3gk8mybmgm9cnx0k5d5z",
--        "version": "5.4.211"
-+        "sha256": "1hngr4hsrcd6hmlyvc3msy5racniav2jagp5abmp7xsxv0yjxiq9",
-+        "version": "5.4.212"
-     }
- }
+Varnish does support pre-compiling `.vcl`-config to `.so` [1], so the compilation can be done when system closure of an edge node is build. In addition to solving the three issues mentioned above it would allow to catch error earlier
+
+1. https://varnish-misc.varnish-cache.narkive.com/cVwX4uXf/loading-and-using-already-compiled-vcl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190540
