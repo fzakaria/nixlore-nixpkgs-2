@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packet Tracer 8 does not launch on sway (nixos-22.05)
-Date: Fri, 09 Sep 2022 15:41:55 +0000
-Message-ID: <190314.c1242139137@nixpkgs.nixlore.dev>
-In-Reply-To: <190314@nixpkgs.nixlore.dev>
-References: <190314@nixpkgs.nixlore.dev>
+Subject: Re: Need a way to omit `-isystem` flags from cc-wrapper for development builds
+Date: Fri, 09 Sep 2022 15:42:10 +0000
+Message-ID: <190163.c1242139389@nixpkgs.nixlore.dev>
+In-Reply-To: <190163@nixpkgs.nixlore.dev>
+References: <190163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190314#issuecomment-1242139137
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190163#issuecomment-1242139389
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xwayland seems to be broken for me in ~~21.05~~ 22.05 as well, when using sway. Same [over here](https://github.com/NixOS/nixpkgs/issues/171320#issuecomment-1180753989).
+> Are you thinking of cmake suppressing include paths that the compiler knows about? (Which limits the info that gets stored in compile_commands.json.)
+
+I was thinking of me producing a broken CMakeLists.txt that doesn't work without the nixpkgs environment. But the case you mention is also a very useful one!
