@@ -1,41 +1,69 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monocraft: init at 1.2
-Date: Fri, 09 Sep 2022 04:11:45 +0000
-Message-ID: <190428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monocraft: init at 1.2
+Date: Fri, 09 Sep 2022 04:11:46 +0000
+Message-ID: <190428.patch.6f8b576c5192@nixpkgs.nixlore.dev>
+In-Reply-To: <190428@nixpkgs.nixlore.dev>
+References: <190428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190428/commits/6f8b576c5192222feb787f51411223e7757331cf
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's a monospace font that replicates the Minecraft typeface.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190428
-base-commit: 693b87b982f055545a715972f575684438dd0d53
+ pkgs/data/fonts/monocraft/default.nix | 30 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/data/fonts/monocraft/default.nix
+
+diff --git a/pkgs/data/fonts/monocraft/default.nix b/pkgs/data/fonts/monocraft/default.nix
+new file mode 100644
+index 000000000000..1192376e0fa5
+--- /dev/null
++++ b/pkgs/data/fonts/monocraft/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "monocraft";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    owner = "IdreesInc";
++    repo = "Monocraft";
++    rev = "v${version}";
++    sha256 = "sha256-frg7LcMv6zWPWxkr6RIl01fC68THELbb45mJVqefXC0=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 -t $out/share/fonts/opentype *.otf
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A programming font based on the typeface used in Minecraft";
++    homepage = "https://github.com/IdreesInc/Monocraft";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ zhaofengli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e08886ec5425..6b4156d7eb69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8726,6 +8726,8 @@ with pkgs;
+ 
+   monit = callPackage ../tools/system/monit { };
+ 
++  monocraft = callPackage ../data/fonts/monocraft { };
++
+   monolith = callPackage ../tools/backup/monolith {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
