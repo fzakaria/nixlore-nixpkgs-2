@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] l3afpad: init at unstable-2022-02-14
-Date: Thu, 08 Sep 2022 20:26:28 +0000
-Message-ID: <182332.rc966389939@nixpkgs.nixlore.dev>
-In-Reply-To: <182332.patch.2ddb29e48ea4@nixpkgs.nixlore.dev>
-References: <182332@nixpkgs.nixlore.dev> <182332.patch.2ddb29e48ea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psipred: init at 4.0
+Date: Fri, 09 Sep 2022 15:55:07 +0000
+Message-ID: <182336.rc967230526@nixpkgs.nixlore.dev>
+In-Reply-To: <182336.rc928099329@nixpkgs.nixlore.dev>
+References: <182336@nixpkgs.nixlore.dev> <182336.rc928099329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182332#discussion_r966389939
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182336#discussion_r967230526
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/l3afpad/default.nix b/pkgs/applications/editors/l3afpad/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, stdenv, fetchurl, intltool, pkg-config, gtk3, fetchFromGitHub
-> +, autoreconfHook, wrapGAppsHook }:
+> diff --git a/pkgs/applications/science/biology/psipred/default.nix b/pkgs/applications/science/biology/psipred/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  buildInputs = [ blast tcsh ];
 > +
-> +stdenv.mkDerivation rec {
-> +  version = "unstable-2022-02-17";
+> +  postPatch = ''
+> +    substituteInPlace ./BLAST+/runpsipredplus \
+> +      --replace "uniref90filt" "${dbPath}" \
+> +      --replace "/usr/local/bin" "${blast}/bin" \
+> +      --replace "../bin" "$out/bin" \
+> +      --replace "../data" "$out/data"
 
-From what I am seeing here: https://github.com/stevenhoneyman/l3afpad/commit/16f22222116b78b7f6a6fd83289937cdaabed624
-
-```suggestion
-  version = "unstable-2022-02-14";
-```
+I fixed it, thanks!
