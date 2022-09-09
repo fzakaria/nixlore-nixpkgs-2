@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-08-25
-Date: Fri, 09 Sep 2022 09:22:56 +0000
-Message-ID: <188284.c1241727240@nixpkgs.nixlore.dev>
-In-Reply-To: <188284@nixpkgs.nixlore.dev>
-References: <188284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: update mime types
+Date: Fri, 09 Sep 2022 12:24:54 +0000
+Message-ID: <188537.c1241913734@nixpkgs.nixlore.dev>
+In-Reply-To: <188537@nixpkgs.nixlore.dev>
+References: <188537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284#issuecomment-1241727240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188537#issuecomment-1241913734
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+There is such an variant - https://salsa.debian.org/debian/media-types
+No mime types available:
+```
+application/javascript
+application/rss+xml
+application/x-web-app-manifest+json
+text/vnd.rim.location.xloc
+```
+Also extensions for type `text/xml` are not specified:
+```
+cat mime.types | grep 'text/xml'
+text/xml
+text/xml-dtd
+text/xml-external-parsed-entity
+```
+
+In package `mailcap`:
+```
+cat mime.types | grep '^text/xml'
+text/xml                                        xml xsd rng
+text/xml-external-parsed-entity                 ent
+```
