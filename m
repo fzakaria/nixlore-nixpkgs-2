@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-22.05] inetutils: add patch for CVE-2022-39028
-Date: Fri, 09 Sep 2022 23:56:34 +0000
-Message-ID: <190586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inetutils: add patch for CVE-2022-39028
+Date: Fri, 09 Sep 2022 23:56:35 +0000
+Message-ID: <190586.patch.9241e888d533@nixpkgs.nixlore.dev>
+In-Reply-To: <190586@nixpkgs.nixlore.dev>
+References: <190586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190586/commits/9241e888d533db0caf42c0a2f16a64d9723cb7dc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-22.05`, triggered by a label in #189586.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 72d2cd3208e8e293f7addb115f001405f6aee74c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190586
-base-commit: 8c14c73df244b031bfcf9b856b12b34f9fa948ec
+ pkgs/tools/networking/inetutils/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index f5c9ff00d924..864b055fc8e9 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, ncurses, perl, help2man
+-, apparmorRulesFromClosure
++, apparmorRulesFromClosure, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+     ./inetutils-1_9-PATH_PROCNET_DEV.patch
++    (fetchpatch {
++      name = "CVE-2022-39028.patch";
++      url = "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch";
++      sha256 = "sha256-NYNDbEk3q3EhQdJaR12JBbnjJIRRpOcKLBF/EJJPiGU=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ help2man perl /* for `whois' */ ];
