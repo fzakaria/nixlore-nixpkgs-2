@@ -1,12 +1,12 @@
 From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kdepim-runtime: use XOAUTH2 SASL plugin from libkgapi
-Date: Fri, 09 Sep 2022 13:44:51 +0000
-Message-ID: <177410.rc967089620@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 13:56:31 +0000
+Message-ID: <177410.rc967101743@nixpkgs.nixlore.dev>
 In-Reply-To: <177410.rc962205634@nixpkgs.nixlore.dev>
 References: <177410@nixpkgs.nixlore.dev> <177410.rc962205634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410#discussion_r967089620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410#discussion_r967101743
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  qtWrapperArgs = [
 > +    "--prefix SASL_PATH : ${lib.makeSearchPath "lib/sasl2" [ cyrus_sasl libkgapi ]}"
 
-Yeah, you are right. Will fix it now.
+#190502
