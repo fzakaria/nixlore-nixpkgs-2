@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmake: add check-pc-files hook to check broken pc files
-Date: Thu, 08 Sep 2022 18:52:03 +0000
-Message-ID: <172347.rc966315875@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 00:10:48 +0000
+Message-ID: <172347.rc966516693@nixpkgs.nixlore.dev>
 In-Reply-To: <172347.rc966248618@nixpkgs.nixlore.dev>
 References: <172347@nixpkgs.nixlore.dev> <172347.rc966248618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172347#discussion_r966315875
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172347#discussion_r966516693
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +postFixupHooks+=(cmakePcfileCheckPhase)
 
-When there is a bug in your detection code it will be unconditionally break user builds. Some users may want to have "incorrect" files on purpose without having to workaround your code.
+the grep is already strict enough that there will be no non-broken false positives `}//nix/store`
