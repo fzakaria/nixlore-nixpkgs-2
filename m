@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Fri, 09 Sep 2022 09:58:46 +0000
-Message-ID: <186697.c1241764805@nixpkgs.nixlore.dev>
-In-Reply-To: <186697@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: mkForce -> mkImageMediaOverride
+Date: Fri, 09 Sep 2022 15:32:18 +0000
+Message-ID: <186695.merged.1662737538@nixpkgs.nixlore.dev>
+In-Reply-To: <186695@nixpkgs.nixlore.dev>
+References: <186695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#issuecomment-1241764805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186695
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you already try to use buildFHSUserEnvBubblewrap ?
+Merged into master as b3c8810040dee292fa7f2693358a46945221407a.
