@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyduke-energy: 1.0.1 -> 1.0.2
-Date: Fri, 09 Sep 2022 14:39:42 +0000
-Message-ID: <190508.patch.2e2fb61eb206@nixpkgs.nixlore.dev>
-In-Reply-To: <190508@nixpkgs.nixlore.dev>
-References: <190508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 0.8.2 -> 0.8.3
+Date: Fri, 09 Sep 2022 14:42:10 +0000
+Message-ID: <190503.r1102443541@nixpkgs.nixlore.dev>
+In-Reply-To: <190503@nixpkgs.nixlore.dev>
+References: <190503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190508/commits/2e2fb61eb20603aba61abeae637820a07a7f9d9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190503#pullrequestreview-1102443541
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyduke-energy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyduke-energy/default.nix b/pkgs/development/python-modules/pyduke-energy/default.nix
-index 26ac6b51d407..35ab4e5af83f 100644
---- a/pkgs/development/python-modules/pyduke-energy/default.nix
-+++ b/pkgs/development/python-modules/pyduke-energy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyduke-energy";
--  version = "1.0.1";
-+  version = "1.0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mjmeli";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-qHVQ7ehvhVM2IL8DcoB6TU2Q4GBn4Ewmzs6Yp46r6xE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-0fxFZQr8Oti17egBvpvE92YsIZ+Jf8gYRh0J2g5WTIc=";
-   };
- 
-   propagatedBuildInputs = [
+tested on x86_64-linux and built on x86_64-darwin
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
