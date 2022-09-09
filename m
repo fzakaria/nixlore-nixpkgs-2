@@ -1,13 +1,13 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell: move generateOptparseApplicativeCompletions into pkg sets for cross support
-Date: Fri, 09 Sep 2022 19:12:49 +0000
-Message-ID: <190536.rc967390099@nixpkgs.nixlore.dev>
-In-Reply-To: <190536.patch.68df602a246b@nixpkgs.nixlore.dev>
-References: <190536@nixpkgs.nixlore.dev> <190536.patch.68df602a246b@nixpkgs.nixlore.dev>
+Date: Fri, 09 Sep 2022 19:14:50 +0000
+Message-ID: <190536.rc967391361@nixpkgs.nixlore.dev>
+In-Reply-To: <190536.rc967390099@nixpkgs.nixlore.dev>
+References: <190536@nixpkgs.nixlore.dev> <190536.rc967390099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190536#discussion_r967390099
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190536#discussion_r967391361
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.warn "addOptparseApplicativeCompletionScripts is deprecated in favor of haskellPackages.generateOptparseApplicativeCompletions. Please change ${pkg.name} to use the latter and make sure it uses its matching haskell.packages set!"
 > +    (__generateOptparseApplicativeCompletion exeName pkg);
 
-I don't feel strongly about this, but maybe we could just remove this function?  It has been here and been deprecated for quite a long time, right?
-
-I can't ever recall seeing this in the wild.
+Deleting it form `haskell.lib.compose` should be fine in any case, we can still keep it in `haskell.lib` for backwards compatibility.
