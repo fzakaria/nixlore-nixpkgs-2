@@ -1,19 +1,21 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 1.7.3 -> 2.0.2
-Date: Fri, 09 Sep 2022 10:14:12 +0000
-Message-ID: <190144.rc966881567@nixpkgs.nixlore.dev>
-In-Reply-To: <190144.rc966354480@nixpkgs.nixlore.dev>
-References: <190144@nixpkgs.nixlore.dev> <190144.rc966354480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.4.1
+Date: Fri, 09 Sep 2022 10:22:26 +0000
+Message-ID: <190218.c1241789545@nixpkgs.nixlore.dev>
+In-Reply-To: <190218@nixpkgs.nixlore.dev>
+References: <190218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190144#discussion_r966881567
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190218#issuecomment-1241789545
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/echidna/default.nix b/pkgs/tools/security/echidna/default.nix
-> @@ -1,5 +1,4 @@
->  { lib
+Thanks for this PR.
+I've taken myself off the reviewers list since it is still WIP, IIUC.
+Would you mind adding me back once everything is working?
 
-Is it okay if we merge this and I'll work on hackage for the next update?
+> Should I put the sord bump into a separate PR?
+
+I'd say yes.
