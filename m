@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-08-25
-Date: Fri, 09 Sep 2022 09:13:29 +0000
-Message-ID: <188284.c1241716842@nixpkgs.nixlore.dev>
-In-Reply-To: <188284@nixpkgs.nixlore.dev>
-References: <188284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcap: update mime types
+Date: Fri, 09 Sep 2022 09:18:43 +0000
+Message-ID: <188537.c1241722552@nixpkgs.nixlore.dev>
+In-Reply-To: <188537@nixpkgs.nixlore.dev>
+References: <188537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188284#issuecomment-1241716842
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188537#issuecomment-1241722552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fox `x86_64-linux` the [regressions](https://hydra.nixos.org/eval/1779804?filter=x86_64-linux&compare=1779817) seem mainly due to openssl upgrade so far.*  Perhaps it's not significant, but I see *multiple* cases of cargo not dealing with openssl update, e.g. https://hydra.nixos.org/log/ds44h79zyjydl10n50308lgi3ffkdf11-quill-0.2.7.drv
-
-\* Hydra is still processing slowly, as only one Linux builder works, added in an emergency fashion.  Darwin builders also seem significantly worse than usual, including x86 emulation issues.
+Is there a project which adds mime-types faster than mailcap? Maybe we could switch to that because I don't want to put the maintenance burden of this onto us.
