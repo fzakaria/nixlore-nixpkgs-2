@@ -1,37 +1,32 @@
-From: "Marek Generowicz" <generowicz@gmail.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ledger-live-desktop: 2.46.0 -> 2.46.2
-Date: Sat, 10 Sep 2022 16:54:25 +0000
-Message-ID: <190701.patch.a1b37896b5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.numba-scipy: fix build
+Date: Sat, 10 Sep 2022 16:54:26 +0000
+Message-ID: <190701.patch.9f8ee9cffee5@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/a1b37896b5f286cfd5abf5083a6b1fa5559e49b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/9f8ee9cffee589eb038c04c391cc505452fdb003
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ledger-live-desktop: 2.46.0 -> 2.46.2
+Caused by a stall substitute
 ---
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/numba-scipy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 7e84dd43893f..10c95a91eda2 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/numba-scipy/default.nix b/pkgs/development/python-modules/numba-scipy/default.nix
+index cd01bce1d135..f67d0be92270 100644
+--- a/pkgs/development/python-modules/numba-scipy/default.nix
++++ b/pkgs/development/python-modules/numba-scipy/default.nix
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   postPatch = ''
+     # https://github.com/numba/numba-scipy/pull/76
+     substituteInPlace setup.py \
+-      --replace "scipy>=0.16,<=1.6.2" "scipy>=0.16"
++      --replace "scipy>=0.16,<=1.7.3" "scipy>=0.16"
+   '';
  
- let
-   pname = "ledger-live-desktop";
--  version = "2.46.0";
-+  version = "2.46.2";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-QbCiOzASqicd0Tns1sV9ZVoc/GmuoohB9wB/g0Z6uFA=";
-+    hash = "sha256-fSfES+6+LCRTLdOy3RJaHzv0zRXkqT+0Rsdt2kSeU18=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+   checkInputs = [
