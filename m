@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immudb: init at 1.3.2
-Date: Sat, 10 Sep 2022 21:49:31 +0000
-Message-ID: <190109.r1103179250@nixpkgs.nixlore.dev>
-In-Reply-To: <190109@nixpkgs.nixlore.dev>
-References: <190109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubico-piv-tool: 2.2.1 -> 2.3.0
+Date: Sat, 10 Sep 2022 21:51:39 +0000
+Message-ID: <190066.rc967706828@nixpkgs.nixlore.dev>
+In-Reply-To: <190066.rc967691249@nixpkgs.nixlore.dev>
+References: <190066@nixpkgs.nixlore.dev> <190066.rc967691249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190109#pullrequestreview-1103179250
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190066#discussion_r967706828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
+> @@ -4,11 +4,11 @@
+> [...]
+> -  version = "2.2.1";
+> +  version = "2.3.0";
+>  
+>    src = fetchurl {
+>      url = "https://developers.yubico.com/yubico-piv-tool/Releases/yubico-piv-tool-${version}.tar.gz";
+> -    sha256 = "sha256-t+3k3cPW4x3mey4t3NMZsitAzC4Jc7mGbQUqdUSTsU4=";
+> +    hash = "sha256-oCoS2VRdHvehuZhgbYm3tlWl9aFDdzbPUdsIP4dvVak=";
+>    };
+
+> But are you sure it should come after `src`?
+
+Yes, I would recommend to run this check off.
