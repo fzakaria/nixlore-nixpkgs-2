@@ -1,41 +1,44 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fava: 1.22.2 -> 1.22.3
-Date: Sat, 10 Sep 2022 13:16:15 +0000
-Message-ID: <190678.patch.376b55df244c@nixpkgs.nixlore.dev>
-In-Reply-To: <190678@nixpkgs.nixlore.dev>
-References: <190678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {arc, adapta}-kde-theme: remove ouputHash
+Date: Sat, 10 Sep 2022 13:17:31 +0000
+Message-ID: <190679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190678/commits/376b55df244cec58a841eaf5a320de0c2c4d1409
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190679
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-2589.
-https://github.com/beancount/fava/compare/v1.22.2...v1.22.3
+###### Description of changes
 
-(cherry picked from commit 06e4f6fd65963d96bd8078026a793173d4bd615d)
+- ouputHash
+- outputHash
+
+This sounds like a typo to me and nobody tries to change the value since the package addition.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/office/fava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index 27281b5d5264..10cd1e998504 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -2,12 +2,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fava";
--  version = "1.22.2";
-+  version = "1.22.3";
-   format = "pyproject";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Oarh0a0q+PYFojsYmdX763vFRSQhtm09z4ruSxXDpSA=";
-+    sha256 = "sha256-e8/VOn0WmrUO69x/4hKGtgKuj11U1Qv7OUhfOL/p5Ds=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/190679
+base-commit: 0d7948d9e627ebe8cfce748b1b3cca028370990b
