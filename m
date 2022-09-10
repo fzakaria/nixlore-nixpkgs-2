@@ -1,35 +1,28 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fix darwin build
-Date: Sat, 10 Sep 2022 21:40:03 +0000
-Message-ID: <189222.c1242808633@nixpkgs.nixlore.dev>
-In-Reply-To: <189222@nixpkgs.nixlore.dev>
-References: <189222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firebird: refactor
+Date: Sat, 10 Sep 2022 21:42:44 +0000
+Message-ID: <189495.rc967706161@nixpkgs.nixlore.dev>
+In-Reply-To: <189495.rc967683003@nixpkgs.nixlore.dev>
+References: <189495@nixpkgs.nixlore.dev> <189495.rc967683003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189222#issuecomment-1242808633
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#discussion_r967706161
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189222` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/firebird/4.nix b/pkgs/servers/firebird/4.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    sha256 = "sha256-hddW/cozboGw693q4k5f4+x9ccQFWFytXPUaBVkFnL4=";
+> +  };
+> +
+> +  configureFlags = [
+> +    "--with-system-editline"
+> +  ] ++ (lib.optional superServer "--enable-superserver");
+> +
+> +  LD_LIBRARY_PATH = lib.makeLibraryPath [ icu ];
 
-  17 packages built:
-
-- gollum
-- rubyPackages.coffee-script (rubyPackages_2_7.coffee-script)
-- rubyPackages.execjs (rubyPackages_2_7.execjs)
-- rubyPackages.github-pages (rubyPackages_2_7.github-pages)
-- rubyPackages.jekyll-coffeescript (rubyPackages_2_7.jekyll-coffeescript)
-- rubyPackages.libv8 (rubyPackages_2_7.libv8)
-- rubyPackages_3_0.coffee-script
-- rubyPackages_3_0.execjs
-- rubyPackages_3_0.github-pages
-- rubyPackages_3_0.jekyll-coffeescript
-- rubyPackages_3_0.libv8
-- rubyPackages_3_1.coffee-script
-- rubyPackages_3_1.execjs
-- rubyPackages_3_1.github-pages
-- rubyPackages_3_1.jekyll-coffeescript
-- rubyPackages_3_1.libv8
-- v8
+Regression from preBuild change affected runtime. Need to revert.
+Actually there are other issues I haven't handled.
