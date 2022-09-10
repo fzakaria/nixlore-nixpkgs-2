@@ -1,27 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mongodb-6_0: init at 6.0.1
-Date: Sat, 10 Sep 2022 18:28:14 +0000
-Message-ID: <190548.rc967687509@nixpkgs.nixlore.dev>
-In-Reply-To: <190548.patch.9201d1163ed9@nixpkgs.nixlore.dev>
-References: <190548@nixpkgs.nixlore.dev> <190548.patch.9201d1163ed9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] octosql: init at 0.9.3
+Date: Sat, 10 Sep 2022 18:49:05 +0000
+Message-ID: <190467.rc967689484@nixpkgs.nixlore.dev>
+In-Reply-To: <190467.patch.d4fd52acde1e@nixpkgs.nixlore.dev>
+References: <190467@nixpkgs.nixlore.dev> <190467.patch.d4fd52acde1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190548#discussion_r967687509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190467#discussion_r967689484
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-> @@ -11,17 +30,49 @@ with lib;
-> [...]
-> +        setuptools
-> +      ]);
+> diff --git a/pkgs/tools/misc/octosql/default.nix b/pkgs/tools/misc/octosql/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
 > +
-> +      # 4.2 < mongodb <= 5.0.x needs scons 3.x built with python3
-> +      scons = sconsPackages.scons_3_1_2.override { python = python3; };
+> +with lib;
 > +
-> +      mozjsVersion = "60";
-> +      mozjsReplace = "defined(HAVE___SINCOS)";
 
-Do we still need this option? It is the same everywhere.
+```suggestion
+```
