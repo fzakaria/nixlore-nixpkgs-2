@@ -1,65 +1,60 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: fix build for no_std targets
-Date: Sat, 10 Sep 2022 16:08:06 +0000
-Message-ID: <190697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: fix build for no_std targets
+Date: Sat, 10 Sep 2022 16:08:07 +0000
+Message-ID: <190697.patch.bac7ee320820@nixpkgs.nixlore.dev>
+In-Reply-To: <190697@nixpkgs.nixlore.dev>
+References: <190697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190697/commits/bac7ee3208209cca6d8c58ade2f25e3f91053848
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The rust section in the manual says compiling a rust crate for an embedded target should work like this [[1]]:
-```nix
-import <nixpkgs> {
-  crossSystem = (import <nixpkgs/lib>).systems.examples.armhf-embedded // {
-    rustc.config = "thumbv7em-none-eabi";
-  };
-}
-```
-Unfortunately building rustc with this configuration will fail:
-```text
-rustc> Building rustbuild
-rustc>     Finished dev [unoptimized] target(s) in 0.16s
-rustc> thread 'main' panicked at 'building std documentation for no_std target thumbv7em-none-eabi is not supported
-rustc> Set `docs = false` in the config to disable documentation.', src/bootstrap/doc.rs:435:13
-rustc> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-rustc> Build completed unsuccessfully in 0:00:00
-rustc> make: *** [Makefile:13: all] Error 1
-```
-This pull-request disables docs for `no_std` targets, because these targets do not support `std` documentation.
-
-More discussion here: https://discourse.nixos.org/t/building-embedded-rust-firmware-with-nix/21477
-
-This is a duplicate of #190694 targeting `master` instead of `staging` because this does not result in any rebuilds.
-
-[1]: https://github.com/NixOS/nixpkgs/blob/07dc8ecd7893b1b3b08b6b96ccd29e11b925fd23/doc/languages-frameworks/rust.section.md?plain=1#L229-L234
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190697
-base-commit: 8e9a77e2b52fe5dda0121594b6e15d970cf60723
+ pkgs/build-support/rust/lib/default.nix     | 5 +++++
+ pkgs/development/compilers/rust/default.nix | 2 +-
+ pkgs/development/compilers/rust/rustc.nix   | 2 ++
+ 3 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+index 2be0c2567879..5eac208cc31c 100644
+--- a/pkgs/build-support/rust/lib/default.nix
++++ b/pkgs/build-support/rust/lib/default.nix
+@@ -38,4 +38,9 @@ rec {
+     if platform ? rustc.platform
+     then builtins.toFile (toRustTarget platform + ".json") (builtins.toJSON platform.rustc.platform)
+     else toRustTarget platform;
++
++  # Returns true if the target is no_std
++  # https://github.com/rust-lang/rust/blob/2e44c17c12cec45b6a682b1e53a04ac5b5fcc9d2/src/bootstrap/config.rs#L415-L421
++  IsNoStdTarget = platform: let rustTarget = toRustTarget platform; in
++    builtins.any (t: lib.hasInfix t rustTarget) ["-none" "nvptx" "switch" "-uefi"];
+ }
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index 7c78a784575a..ef01cbf2abc1 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -28,7 +28,7 @@ in
+   lib = lib';
+ 
+   # Backwards compat before `lib` was factored out.
+-  inherit (lib') toTargetArch toTargetOs toRustTarget toRustTargetSpec;
++  inherit (lib') toTargetArch toTargetOs toRustTarget toRustTargetSpec IsNoStdTarget;
+ 
+   # This just contains tools for now. But it would conceivably contain
+   # libraries too, say if we picked some default/recommended versions from
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index bb5bc1bb1d73..94b7171c02d3 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -107,6 +107,8 @@ in stdenv.mkDerivation rec {
+     "${setHost}.musl-root=${pkgsBuildHost.targetPackages.stdenv.cc.libc}"
+   ] ++ optionals stdenv.targetPlatform.isMusl [
+     "${setTarget}.musl-root=${pkgsBuildTarget.targetPackages.stdenv.cc.libc}"
++  ] ++ optionals (rust.IsNoStdTarget stdenv.targetPlatform) [
++    "--disable-docs"
+   ];
+ 
+   # The bootstrap.py will generated a Makefile that then executes the build.
