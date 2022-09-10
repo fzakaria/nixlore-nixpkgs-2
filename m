@@ -1,13 +1,13 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fetch Mix packages in buildPhase
-Date: Sat, 10 Sep 2022 12:32:52 +0000
-Message-ID: <190477.rc967645620@nixpkgs.nixlore.dev>
-In-Reply-To: <190477.patch.b92e2fc90f40@nixpkgs.nixlore.dev>
-References: <190477@nixpkgs.nixlore.dev> <190477.patch.b92e2fc90f40@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 12:36:45 +0000
+Message-ID: <190477.rc967646869@nixpkgs.nixlore.dev>
+In-Reply-To: <190477.rc967645620@nixpkgs.nixlore.dev>
+References: <190477@nixpkgs.nixlore.dev> <190477.rc967645620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190477#discussion_r967645620
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190477#discussion_r967646869
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    runHoop preBuild
 
-Possible typo?
-```suggestion
-    runHook preBuild
-```
+Indeed.
