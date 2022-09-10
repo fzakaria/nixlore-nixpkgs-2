@@ -1,15 +1,31 @@
-From: "stnert" <stnert@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Merge staging-next into staging
-Date: Sat, 10 Sep 2022 14:57:50 +0000
-Message-ID: <190688.patch.556884e3659b@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.nose: fix cross-compiling
+Date: Sat, 10 Sep 2022 14:57:51 +0000
+Message-ID: <190688.patch.27ff1af1cbf2@nixpkgs.nixlore.dev>
 In-Reply-To: <190688@nixpkgs.nixlore.dev>
 References: <190688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/556884e3659bf284a6c223f005af0cb5e0095067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/27ff1af1cbf21eb4e24f6d4ac3598bb3c986ba45
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 556884e3659bf284a6c223f005af0cb5e0095067 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/nose/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+index 31fd824ee3da..961de55f5dad 100644
+--- a/pkgs/development/python-modules/nose/default.nix
++++ b/pkgs/development/python-modules/nose/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   preBuild = lib.optionalString
+       ((python.isPy3k or false) && (python.pname != "pypy3"))
+   ''
+-    2to3 -wn nose functional_tests unit_tests
++    ${python.pythonForBuild}/bin/2to3 -wn nose functional_tests unit_tests
+   '';
+ 
+   propagatedBuildInputs = [ coverage ];
