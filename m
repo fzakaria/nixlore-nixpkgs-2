@@ -1,60 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nerd-font-patcher: 2.1.0 -> 2.2.2
-Date: Sat, 10 Sep 2022 16:54:39 +0000
-Message-ID: <190701.patch.f287660cdcde@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] fioctl: 0.27 -> 0.28
+Date: Sat, 10 Sep 2022 16:54:40 +0000
+Message-ID: <190701.patch.7eae58917885@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/f287660cdcde537e64fac5bba64586c98337164c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/7eae589178859e7d2fb0e4a79152a9a0954d9223
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/nerd-font-patcher/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/admin/fioctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/nerd-font-patcher/default.nix b/pkgs/applications/misc/nerd-font-patcher/default.nix
-index 9912c3231c7e..e865479f8da0 100644
---- a/pkgs/applications/misc/nerd-font-patcher/default.nix
-+++ b/pkgs/applications/misc/nerd-font-patcher/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
+index 5f64adfaff26..db6740838484 100644
+--- a/pkgs/tools/admin/fioctl/default.nix
++++ b/pkgs/tools/admin/fioctl/default.nix
+@@ -2,13 +2,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "nerd-font-patcher";
--  version = "2.1.0";
-+  version = "2.2.2";
+ buildGoModule rec {
+   pname = "fioctl";
+-  version = "0.27";
++  version = "0.28";
  
-   # This uses a sparse checkout because the repo is >2GB without it
    src = fetchFromGitHub {
-@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
-       font-patcher
-       /src/glyphs
-     '';
--    sha256 = "sha256-06dn6M2wCFO/uBHDR7VZHNHIybT4h/VGD9nHc4G0EKA=";
-+    sha256 = "sha256-boZUd1PM8puc9BTgOwCJpkfk6VMdXLsIyp+fQmW/ZqI=";
+     owner = "foundriesio";
+     repo = "fioctl";
+     rev = "v${version}";
+-    sha256 = "sha256-RnVwvD/Iy6UvztnQ03LFaCLWHrS6Aw5Ir4e033bBW7g=";
++    sha256 = "sha256-ki00uIGStRRGEG2cEGPJWgt4Vc3pEIpCr37g0SMPc9o=";
    };
  
-   propagatedBuildInputs = with python3Packages; [ fontforge ];
-@@ -22,15 +22,15 @@ python3Packages.buildPythonApplication rec {
- 
-   postPatch = ''
-     sed -i font-patcher \
--      -e 's,__dir__ + "/src,"'$out'/share/${pname},'
-+      -e 's,__dir__ + "/src,"'$out'/share/nerd-font-patcher,'
-   '';
- 
-   dontBuild = true;
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/${pname}
--    install -Dm755 font-patcher $out/bin/${pname}
--    cp -ra src/glyphs $out/share/${pname}
-+    mkdir -p $out/bin $out/share/nerd-font-patcher
-+    install -Dm755 font-patcher $out/bin/nerd-font-patcher
-+    cp -ra src/glyphs $out/share/nerd-font-patcher
-   '';
- 
-   meta = with lib; {
+   vendorSha256 = "sha256-ObS/100Tfq4rhOrwU+PPBzDwY3tKwH+Z0wm0bX0W8cE=";
