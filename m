@@ -1,17 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discord-canary: 0.0.138 -> 0.0.139
-Date: Sat, 10 Sep 2022 15:02:17 +0000
-Message-ID: <190492.c1242747639@nixpkgs.nixlore.dev>
-In-Reply-To: <190492@nixpkgs.nixlore.dev>
-References: <190492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylink-square: 0.14.1 -> 0.14.2
+Date: Sat, 10 Sep 2022 15:12:31 +0000
+Message-ID: <190512.r1103142670@nixpkgs.nixlore.dev>
+In-Reply-To: <190512@nixpkgs.nixlore.dev>
+References: <190512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190492#issuecomment-1242747639
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190512#pullrequestreview-1103142670
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added a commit that adds myself to discord maintainers so I get notified about these PRs
+Approved.
 
-btw this is how to run discord from master in case someone doesn't know `NIXPKGS_ALLOW_UNFREE=1 nix run "github:nixos/nixpkgs#discord-canary" --impure`
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/190512
+
+1 package failed to build:
+python39Packages.spsdk
+
+5 packages built:
+pynitrokey pyocd python310Packages.pylink-square python310Packages.spsdk python39Packages.pylink-square
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
