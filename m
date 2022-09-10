@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ultraheat-api: 0.4.1 -> 0.4.2
-Date: Sat, 10 Sep 2022 03:20:39 +0000
-Message-ID: <190618.patch.f7285e261ace@nixpkgs.nixlore.dev>
-In-Reply-To: <190618@nixpkgs.nixlore.dev>
-References: <190618@nixpkgs.nixlore.dev>
+Subject: ROS2 Humble
+Date: Sat, 10 Sep 2022 03:24:58 +0000
+Message-ID: <190619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190618/commits/f7285e261ace080473dc917701359761e9eb173f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190619
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ultraheat-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The Robot Operating System, is a meta operating system for robots.
 
-diff --git a/pkgs/development/python-modules/ultraheat-api/default.nix b/pkgs/development/python-modules/ultraheat-api/default.nix
-index 9eee34d15431..71ebda7f79f0 100644
---- a/pkgs/development/python-modules/ultraheat-api/default.nix
-+++ b/pkgs/development/python-modules/ultraheat-api/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "ultraheat-api";
--  version = "0.4.1";
-+  version = "0.4.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ultraheat_api";
-     inherit version;
--    hash = "sha256-6idbapqxPgA6st2ayuEiHc6WDDmsb3AJU1FnJjOukaM=";
-+    hash = "sha256-UzDGkLvFqqiBuiCgMA0BItmUhrY0b963o05WDHxsS0Q=";
-   };
- 
-   propagatedBuildInputs = [
+* homepage URL: https://ros.org/
+* source URL: https://github.com/ros2 
+* license: Creative Commons Attribution 4.0 International
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190619
