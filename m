@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bun: 0.1.6 -> 0.1.11
-Date: Sat, 10 Sep 2022 18:56:31 +0000
-Message-ID: <190479.rc967690172@nixpkgs.nixlore.dev>
-In-Reply-To: <190479.patch.8fef18c4b7ea@nixpkgs.nixlore.dev>
-References: <190479@nixpkgs.nixlore.dev> <190479.patch.8fef18c4b7ea@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 19:29:23 +0000
+Message-ID: <190479.rc967694051@nixpkgs.nixlore.dev>
+In-Reply-To: <190479.rc967690172@nixpkgs.nixlore.dev>
+References: <190479@nixpkgs.nixlore.dev> <190479.rc967690172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190479#discussion_r967690172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190479#discussion_r967694051
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "3430f3ff456ee86ddb607a46ee937c9c1a02b8e4d2546de52b4493878f66afb8";
 > +      sha256 = "14x31bbnm2yra0fxyy4c4r7y0q605m3q3c2dfkpd8w2jyqz8anh9";
 
-```suggestion
-      sha256 = "sha256-KSC4gdsJZJoPjMEs+VigVuqlUDhg4sL054WRlAbB+eA=";
+I see, so instead of `nix-prefetch-url $URL` one has to use:
+```bash
+nix store prefetch-file --json $URL | jq '.hash
 ```
+I'll patch the other hashes as well. Thanks!
