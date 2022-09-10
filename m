@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] opencascade-occt_7-4 init version freeze at 7.4.0p1
-Date: Sat, 10 Sep 2022 13:20:26 +0000
-Message-ID: <189762.closed.1662816026@nixpkgs.nixlore.dev>
-In-Reply-To: <189762@nixpkgs.nixlore.dev>
-References: <189762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.46.0 -> 2.46.2
+Date: Sat, 10 Sep 2022 13:29:28 +0000
+Message-ID: <189842.merged.1662816568@nixpkgs.nixlore.dev>
+In-Reply-To: <189842@nixpkgs.nixlore.dev>
+References: <189842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189762
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189842
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 150137c137fe549374c55fb7464e2e9492ee0f31.
