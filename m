@@ -1,39 +1,72 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.certbot-dns-inwx: init at 2.1.3
-Date: Sat, 10 Sep 2022 13:11:43 +0000
-Message-ID: <190677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.certbot-dns-inwx: init at 2.1.3
+Date: Sat, 10 Sep 2022 13:11:44 +0000
+Message-ID: <190677.patch.4a14bde4e4a7@nixpkgs.nixlore.dev>
+In-Reply-To: <190677@nixpkgs.nixlore.dev>
+References: <190677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190677/commits/4a14bde4e4a7e4c04afd397d811a009c60df1603
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190677
-base-commit: aedf5a31db15d470ec51dbb698567911618c2699
+ .../certbot-dns-inwx/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/certbot-dns-inwx/default.nix
+
+diff --git a/pkgs/development/python-modules/certbot-dns-inwx/default.nix b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
+new file mode 100644
+index 000000000000..7c24a042c95c
+--- /dev/null
++++ b/pkgs/development/python-modules/certbot-dns-inwx/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, acme
++, certbot
++}:
++
++buildPythonPackage rec {
++  pname = "certbot-dns-inwx";
++  version = "2.1.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-yAgualY4J92pJ8PIkICg8w0eYHmT5L3qAUOCW/cAitw=";
++  };
++
++  propagatedBuildInputs = [
++    acme
++    certbot
++  ];
++
++  # Doesn't have any tests
++  doCheck = false;
++
++  pytestCheckHook = [ "certbot_dns_inwx" ];
++
++  meta = with lib; {
++    description = "INWX DNS Authenticator plugin for Certbot";
++    homepage = "https://github.com/oGGy990/certbot-dns-inwx";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7b64d3225645..3a4a757d85cf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1691,6 +1691,8 @@ in {
+ 
+   certbot-dns-cloudflare = callPackage ../development/python-modules/certbot-dns-cloudflare { };
+ 
++  certbot-dns-inwx = callPackage ../development/python-modules/certbot-dns-inwx { };
++
+   certbot-dns-rfc2136 = callPackage ../development/python-modules/certbot-dns-rfc2136 { };
+ 
+   certbot-dns-google = callPackage ../development/python-modules/certbot-dns-google { };
