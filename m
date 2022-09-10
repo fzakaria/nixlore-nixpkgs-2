@@ -1,17 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: migrate buildDotnetModule update scripts to use fetch-deps
-Date: Sat, 10 Sep 2022 23:07:31 +0000
-Message-ID: <187359.c1242817557@nixpkgs.nixlore.dev>
-In-Reply-To: <187359@nixpkgs.nixlore.dev>
-References: <187359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: 1.38.4 -> 1.40.0
+Date: Sat, 10 Sep 2022 23:10:40 +0000
+Message-ID: <187181.c1242817847@nixpkgs.nixlore.dev>
+In-Reply-To: <187181@nixpkgs.nixlore.dev>
+References: <187181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187359#issuecomment-1242817557
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187181#issuecomment-1242817847
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe you need to wrap the throw in parenthesis @IvarWithoutBones (I did the same in https://github.com/NixOS/nixpkgs/pull/183385)
+Thank you for pointing that out, it looks like NM switched to gettext at least a year ago. This means we need to add perl to build inputs for introspection, as it no longer is happily included through intltool.
 
-Ah, I wasn't aware `throw` returns a string. Done :+1:
+(sorry for leaving this for so long, it seems like some time off coincided with 1.40.0 coming out)
