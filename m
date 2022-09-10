@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-client: 3.5.4 -> 3.6.0
-Date: Sat, 10 Sep 2022 16:07:43 +0000
-Message-ID: <190155.c1242760246@nixpkgs.nixlore.dev>
-In-Reply-To: <190155@nixpkgs.nixlore.dev>
-References: <190155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Tree-sitter: rewrite update script partially in python
+Date: Sat, 10 Sep 2022 16:07:50 +0000
+Message-ID: <190083.c1242760269@nixpkgs.nixlore.dev>
+In-Reply-To: <190083@nixpkgs.nixlore.dev>
+References: <190083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190155#issuecomment-1242760246
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190083#issuecomment-1242760269
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this workaround still required?
+> (eg, one python script without spawning)
 
-According to my test, it isn't.
+That’s a hefty assumption though. How would you replace shelling `nix-prefetch-git` in the python script?
