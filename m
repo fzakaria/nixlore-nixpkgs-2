@@ -1,17 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam: dont use 'with beam' and 'with beam.interpreters'
-Date: Sat, 10 Sep 2022 20:52:00 +0000
-Message-ID: <190576.r1103175694@nixpkgs.nixlore.dev>
-In-Reply-To: <190576@nixpkgs.nixlore.dev>
-References: <190576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coyim: 0.3.11 -> 0.4
+Date: Sat, 10 Sep 2022 21:06:43 +0000
+Message-ID: <190665.c1242804812@nixpkgs.nixlore.dev>
+In-Reply-To: <190665@nixpkgs.nixlore.dev>
+References: <190665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190576#pullrequestreview-1103175694
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190665#issuecomment-1242804812
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gleber <gleber@users.noreply.github.com>
+Fair enough, GTK has regressed beyond something fixable years ago.
