@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Extensions.grpc: 1.48.0 -> 1.48.1
-Date: Sat, 10 Sep 2022 05:30:06 +0000
-Message-ID: <190553.r1103077196@nixpkgs.nixlore.dev>
-In-Reply-To: <190553@nixpkgs.nixlore.dev>
-References: <190553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerd-font-patcher: 2.1.0 -> 2.2.2
+Date: Sat, 10 Sep 2022 05:52:29 +0000
+Message-ID: <190523.c1242638914@nixpkgs.nixlore.dev>
+In-Reply-To: <190523@nixpkgs.nixlore.dev>
+References: <190523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190553#pullrequestreview-1103077196
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190523#issuecomment-1242638914
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 190523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+  1 package built:
+
+- nerd-font-patcher
