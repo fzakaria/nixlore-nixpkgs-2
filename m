@@ -1,42 +1,33 @@
 From: "sepiabrown" <sepiabrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Sat, 10 Sep 2022 17:17:47 +0000
-Message-ID: <186697.rc967679864@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.patch.3be64031269c@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.patch.3be64031269c@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 17:21:52 +0000
+Message-ID: <186697.rc967680987@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r967679864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r967680987
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quarto/fix-deno-path.patch b/pkgs/development/libraries/quarto/fix-deno-path.patch
-> @@ -0,0 +1,8 @@
-> +--- a/bin/quarto
-> ++++ b/bin/quarto
-> +@@ -103,4 +103,4 @@
-> + # Be sure to include any already defined QUARTO_DENO_OPTIONS
-> + QUARTO_DENO_OPTIONS="--unstable --no-config --cached-only --allow-read --allow-write --allow-run --allow-env --allow-net --allow-ffi ${QUARTO_DENO_OPTIONS}"
-> + 
-> +-"${SCRIPT_PATH}/tools/deno" ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"
-> ++deno ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"
+> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "quarto";
+> +  version = "1.0.38";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";
+> +    sha256 = "sha256-bqEGRX6ihyrgmIxqkV9jr/2QfWM5LWnsjoGpTqK9qOc=";
+> +  };
 
 ```suggestion
-@@ -80,7 +80,7 @@ else
-   QUARTO_TARGET=${SCRIPT_PATH}/quarto.js
-   export QUARTO_BIN_PATH=$SCRIPT_PATH
- 
--  QUARTO_IMPORT_ARGMAP=--importmap=$SCRIPT_PATH/vendor/import_map.json
-+  QUARTO_IMPORT_ARGMAP=--importmap=$SCRIPT_PATH/import_map.json
- 
-   # Turn of type checking for bundled version
-   QUARTO_DENO_OPTIONS=--no-check
-@@ -125,4 +125,4 @@ fi
- # Be sure to include any already defined QUARTO_DENO_OPTIONS
- QUARTO_DENO_OPTIONS="--unstable --no-config --cached-only --allow-read --allow-write --allow-run --allow-env --allow-net --allow-ffi ${QUARTO_DENO_OPTIONS}"
- 
--"${QUARTO_DENO}" ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"
-+deno ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"
+  version = "1.1.189";
+  src = fetchurl {
+    url = "https://github.com/quarto-dev/${pname}/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";;
+    sha256 = "1a3xsgqdccm4ky1xjnin1idpp8gsansskq37c00mrxz1raxn1mi7";
+  };
 ```
