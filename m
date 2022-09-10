@@ -1,98 +1,40 @@
-From: "zendo" <linzway@qq.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] eyedropper: init at 0.2.0
-Date: Sat, 10 Sep 2022 16:54:57 +0000
-Message-ID: <190701.patch.f6a34494ebef@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python310Packages.uproot: 4.3.3 -> 4.3.5
+Date: Sat, 10 Sep 2022 16:54:58 +0000
+Message-ID: <190701.patch.121fcfc9c3a7@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/f6a34494ebeff5d80f75f2ee382a6e3f14a67f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/121fcfc9c3a77eaf01d284305b5ef99ca2e77791
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/eyedropper/default.nix           | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/applications/graphics/eyedropper/default.nix
+ pkgs/development/python-modules/uproot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/eyedropper/default.nix b/pkgs/applications/graphics/eyedropper/default.nix
-new file mode 100644
-index 000000000000..634483522234
---- /dev/null
-+++ b/pkgs/applications/graphics/eyedropper/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, meson
-+, ninja
-+, glib
-+, gtk4
-+, libadwaita
-+, wrapGAppsHook4
-+, appstream-glib
-+, desktop-file-utils
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "eyedropper";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "FineFindus";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-xyvnnWts+VuUFlV/o1cGOM7482ReiHVsn+AfdExYBTM=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-8G1fJ5YiUAzMqDoIjWGDTvtPw8chkxPrOz/c9WZRbhM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+    appstream-glib
-+    desktop-file-utils
-+  ] ++ (with rustPlatform; [
-+    rust.cargo
-+    rust.rustc
-+    cargoSetupHook
-+  ]);
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  meta = with lib; {
-+    description = "An easy-to-use color picker and editor";
-+    homepage = "https://github.com/FineFindus/eyedropper";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ zendo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 167e178e3f3f..2f33aa439d6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5130,6 +5130,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index 50bbb8b6fd21..81a6cf99da0b 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -13,14 +13,14 @@
  
-   evdevremapkeys = callPackage ../tools/inputmethods/evdevremapkeys { };
+ buildPythonPackage rec {
+   pname = "uproot";
+-  version = "4.3.3";
++  version = "4.3.5";
  
-+  eyedropper = callPackage ../applications/graphics/eyedropper { };
-+
-   persistent-evdev = python3Packages.callPackage ../servers/persistent-evdev { };
+   # fetch from github for tests
+   src = fetchFromGitHub {
+     owner = "scikit-hep";
+     repo = "uproot4";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-7wc5KmnjCA90zOaq3qi5V1vvXi4tPwor8tK20i9WrTY=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-oAL4FjrNNm7xCQq275pnY/UjfAxRWgLgYBS/lCq+uwE=";
+   };
  
-   evscript = callPackage ../tools/inputmethods/evscript { };
+   propagatedBuildInputs = [
