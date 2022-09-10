@@ -1,43 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-template: 0.3.0 -> 0.4.0
-Date: Sat, 10 Sep 2022 18:50:38 +0000
-Message-ID: <190708.patch.5e13cdfe70ed@nixpkgs.nixlore.dev>
-In-Reply-To: <190708@nixpkgs.nixlore.dev>
-References: <190708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.31.3 -> 0.31.4
+Date: Sat, 10 Sep 2022 18:54:05 +0000
+Message-ID: <190700.r1103165873@nixpkgs.nixlore.dev>
+In-Reply-To: <190700@nixpkgs.nixlore.dev>
+References: <190700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190708/commits/5e13cdfe70ed72392f9a0bdfccea2ed850767399
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190700#pullrequestreview-1103165873
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-template/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/package-management/nix-template/default.nix b/pkgs/tools/package-management/nix-template/default.nix
-index 948f1b8008e0..034641ab4875 100644
---- a/pkgs/tools/package-management/nix-template/default.nix
-+++ b/pkgs/tools/package-management/nix-template/default.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nix-template";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     name = "${pname}-${version}-src";
-     owner = "jonringer";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5redgssfwbNEgpjmakIcU8cL4Xg1kPvyK88v+xMqAtw=";
-+    sha256 = "sha256-5Xxv9TH5rGA4VU/64YarrBIOrROWjFu3RYRcoNo70UA=";
-   };
- 
--  cargoSha256 = "sha256-d4gxOIpgtVBpqy4QGW4/UB/FP94CS+yzS8GCjRVaXOM=";
-+  cargoSha256 = "sha256-GvIE46NXNWg1kSEbffvOCwVDr0YmVMo8C8+52RDEwco=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
