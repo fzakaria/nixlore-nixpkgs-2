@@ -1,15 +1,17 @@
-From: "Algram" <Algram@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-hyperion: fix build
-Date: Sat, 10 Sep 2022 22:26:50 +0000
-Message-ID: <190721.c1242813709@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 22:28:25 +0000
+Message-ID: <190721.c1242813862@nixpkgs.nixlore.dev>
 In-Reply-To: <190721@nixpkgs.nixlore.dev>
 References: <190721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190721#issuecomment-1242813709
-X-GitHub-Login: Algram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190721#issuecomment-1242813862
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj  Any pointers on how to test that locally? I can test flatbuffers to master, but how to make my package use that then?
+Notice: I am lacking context on this.
+
+You could bump flatbuffers (in general). No?
