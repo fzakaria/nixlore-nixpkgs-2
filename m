@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: Update redis configuration
-Date: Sat, 10 Sep 2022 16:11:50 +0000
-Message-ID: <186421.closed.1662826310@nixpkgs.nixlore.dev>
-In-Reply-To: <186421@nixpkgs.nixlore.dev>
-References: <186421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.fzf-tmux-url: unstable-2019-12-02 -> unstable-2021-12-27
+Date: Sat, 10 Sep 2022 21:38:40 +0000
+Message-ID: <186403.merged.1662845920@nixpkgs.nixlore.dev>
+In-Reply-To: <186403@nixpkgs.nixlore.dev>
+References: <186403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186421
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6db65858de57de367ad17a5199c20aa924092731.
