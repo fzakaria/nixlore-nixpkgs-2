@@ -1,59 +1,67 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nateberkopec" <nateberkopec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.tensorflow-datasets` build failure on x86_64-linux as of `eb1f0837`
-Date: Sat, 10 Sep 2022 02:49:49 +0000
-Message-ID: <190611@nixpkgs.nixlore.dev>
+Subject: ruby-3.2.0-preview2 fails to build
+Date: Sat, 10 Sep 2022 02:51:36 +0000
+Message-ID: <190612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190611
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190612
+X-GitHub-Login: nateberkopec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+Ruby 3.2 preview 2 does not build due to a forbidden reference to /build/
 
-## Issue description
-Build of `python39Packages.tensorflow-datasets` failed on x86_64-linux as of eb1f0837a05b77e4e771ae9c687af47391df2981. This is currently breaking `python39Packages.tensorflow-datasets`.
-
+### Steps To Reproduce
 ```
-error: builder for '/nix/store/q0i66d87j1v36nkiz90zrrbwzlxgvdaj-python3.9-tensorflow-datasets-4.6.0.drv' failed with exit code 1;
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+  ruby = pkgs.ruby.overrideAttrs(attrs: {
+    version = "3.2.0-preview2";
+    src = pkgs.fetchurl {
+      url = "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.0-preview2.tar.gz";
+      sha256 = "8a78fd7a221b86032f96f25c1d852954c94d193b9d21388a9b434e160b7ed891";
+    };
+    patches = [];
+    postPatch = "";
+  });
+in pkgs.mkShell {
+  buildInputs = with pkgs; [
+    ruby
+  ];
+}
+```
+Fails with:
+```
+error: builder for '/nix/store/71rkdsgqm8hph32sgprsqyz3rli6palx-ruby-3.2.0-preview2.drv' failed with exit code 1;
        last 10 log lines:
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > FAILED tensorflow_datasets/structured/ble_wind_field/ble_wind_field_test.py::BLEWindFieldTest::test_download_and_prepare_as_dataset
-       > FAILED tensorflow_datasets/rlds/locomotion/locomotion_test.py::AntTest::test_download_and_prepare_as_dataset
-       > FAILED tensorflow_datasets/rlds/locomotion/locomotion_test.py::Walker2dTest::test_download_and_prepare_as_dataset
-       > FAILED tensorflow_datasets/rlds/locomotion/locomotion_test.py::HopperTest::test_download_and_prepare_as_dataset
-       > FAILED tensorflow_datasets/rlds/locomotion/locomotion_test.py::HalfCheetahTest::test_download_and_prepare_as_dataset
-       > FAILED tensorflow_datasets/rlds/locomotion/locomotion_test.py::HumanoidTest::test_download_and_prepare_as_dataset
-       > ===== 6 failed, 2586 passed, 558 skipped, 4 warnings in 2010.93s (0:33:30) =====
-       For full logs, run 'nix log /nix/store/q0i66d87j1v36nkiz90zrrbwzlxgvdaj-python3.9-tensorflow-datasets-4.6.0.drv'.
+       > shrinking /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/lib/ruby/3.2.0+2/aarch64-linux/json/ext/parser.so
+       > shrinking /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/lib/ruby/3.2.0+2/aarch64-linux/json/ext/generator.so
+       > shrinking /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/lib/ruby/3.2.0+2/aarch64-linux/stringio.so
+       > shrinking /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/bin/ruby
+       > gzipping man pages under /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/share/man/
+       > strip is /nix/store/lsm1agffk0qv9yym55b3zdzx76gjkxcq-gcc-wrapper-9.5.0/bin/strip
+       > stripping (with command strip and flags -S) in /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/lib  /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/bin
+       > patching script interpreter paths in /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2
+       > checking for references to /build/ in /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2...
+       > RPATH of binary /nix/store/wvcqqn64fijh0w6wy3fp2x6kiaizscyc-ruby-3.2.0-preview2/lib/ruby/3.2.0+2/aarch64-linux/enc/iso_8859_15.so contains a forbidden reference to /build/
 ```
+### Notify maintainers
+@vrthra @manveru @marsam
 
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3026064760)
-
-python39Packages.tensorflow-datasets maintainers cc: @ndl
-python39Packages.tensorflow-datasets maintainers cc: @ndl
-Other cc: n/a
-
-### Steps to reproduce
-1. Checkout nixpkgs at commit eb1f0837a05b77e4e771ae9c687af47391df2981
-2. Run `nix-build -A python39Packages.tensorflow-datasets`
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1019-azure, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.19.1, NixOS, 22.05 (Quokka), 22.05.20220822.491c37a`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/store/ivn6xjm5pgcv5bkblwabm244y1z710ms-source`
+ - version: `nix-env (Nix) 2.9.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3026064760) that created this issue.
-- Internal tags: 6474425642885863138 -5901974656458221928
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/190611
+GitHub: https://github.com/NixOS/nixpkgs/issues/190612
