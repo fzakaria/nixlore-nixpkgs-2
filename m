@@ -1,96 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_libxml2:_2.9.14_=E2=86=92_2.10.0?=
-Date: Sat, 10 Sep 2022 14:57:52 +0000
-Message-ID: <190688.patch.1c93ab362bc9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_libxslt:_1.1.35_=E2=86=92_1.1.36?=
+Date: Sat, 10 Sep 2022 14:57:53 +0000
+Message-ID: <190688.patch.16a848885ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <190688@nixpkgs.nixlore.dev>
 References: <190688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/1c93ab362bc9c2a9275d7d2dd0a6268be86e495a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/16a848885ebc8bdb02f0816df7c7d09d0457364a
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Massive cleanups
-- CVE-2022-2309
-- More security fixes
-- Removal of outdated development manpage libxml.3
+https://gitlab.gnome.org/GNOME/libxslt/-/compare/v1.1.35...v1.1.36
 
-https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.9.14...v2.10.0
+Additionally:
 
-- Python detection is broken by `strictDeps` for unknown reasons.
-- Also replaced `moveToOutput` with more declarative `outputMan`.
+- Fix installing Python module into a separate output.
+- Install gtk-doc documentation for devhelp to `devdoc` output.
+- Move the `devman` from `man3` to `devdoc` output.
+- Replace `moveToOutput` with more declarative `outputMan`.
 ---
- .../development/libraries/libxml2/default.nix | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libxslt/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index c4571feb81ef..474afc4ba6ca 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, fetchpatch
- , zlib
- , pkg-config
- , autoreconfHook
-@@ -21,15 +22,16 @@
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index a8ed68b088bd..ecca3fd4d2a8 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -16,13 +16,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "libxml2";
--  version = "2.9.14";
-+  version = "2.10.0";
+   pname = "libxslt";
+-  version = "1.1.35";
++  version = "1.1.36";
  
--  outputs = [ "bin" "dev" "out" "man" "doc" ]
-+  outputs = [ "bin" "dev" "out" "doc" ]
-     ++ lib.optional pythonSupport "py"
-     ++ lib.optional (enableStatic && enableShared) "static";
+-  outputs = [ "bin" "dev" "out" "man" "doc" ] ++ lib.optional pythonSupport "py";
++  outputs = [ "bin" "dev" "out" "doc" "devdoc" ] ++ lib.optional pythonSupport "py";
 +  outputMan = "bin";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1vnzk33wfms348lgz9pvkq9li7jm44pvm73lbr3w1khwgljlmmv0";
-+    sha256 = "LdMxEOp3hnbeFL6kmZ7hFzxMpV1f8UUryiJOBvAVJZU=";
+-    sha256 = "gkfzPpqHLGrIWapFAYvExNALl+L+rJ7rwQyTzh803Xk=";
++    sha256 = "EoSPCkQI9ltTDTlizZ/2cLaueWGRz+/zdSK1dy3o3I4=";
    };
  
-   patches = [
-@@ -45,9 +47,18 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
--  ];
- 
--  strictDeps = true;
-+    # Fix PostgreSQL tests
-+    # https://gitlab.gnome.org/GNOME/libxml2/-/issues/397
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/4ad71c2d72beef0d10cf75aa417db10d77846f75.patch";
-+      sha256 = "gubGDhBhHNYdEty+sFQFd3pSWB9isN5AjD//ksujGQk=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/5b2d07a72670513e41b481a9d922c983a64027ca.patch";
-+      sha256 = "7jYvMW6bgImXubbaWpQhrIw3xBBnaNn+iJt3EQiW3yU=";
-+    })
-+  ];
- 
    nativeBuildInputs = [
-     pkg-config
-@@ -88,6 +99,7 @@ stdenv.mkDerivation rec {
- 
-   installFlags = lib.optionals pythonSupport [
-     "pythondir=\"${placeholder "py"}/${python.sitePackages}\""
-+    "pyexecdir=\"${placeholder "py"}/${python.sitePackages}\""
-   ];
- 
-   enableParallelBuilding = true;
-@@ -110,7 +122,6 @@ stdenv.mkDerivation rec {
+@@ -59,11 +60,10 @@ stdenv.mkDerivation rec {
    postFixup = ''
-     moveToOutput bin/xml2-config "$dev"
-     moveToOutput lib/xml2Conf.sh "$dev"
+     moveToOutput bin/xslt-config "$dev"
+     moveToOutput lib/xsltConf.sh "$dev"
 -    moveToOutput share/man/man1 "$bin"
-   '' + lib.optionalString (enableStatic && enableShared) ''
-     moveToOutput lib/libxml2.a "$static"
+   '' + lib.optionalString pythonSupport ''
+     mkdir -p $py/nix-support
+     echo ${libxml2.py} >> $py/nix-support/propagated-build-inputs
+-    moveToOutput ${python.libPrefix} "$py"
++    moveToOutput ${python.sitePackages} "$py"
    '';
+ 
+   passthru = {
