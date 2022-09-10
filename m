@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Micha=C5=82_Mieszczak?= <michal@mieszczak.com.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] sqlfluff: 1.3.0 -> 1.3.1
-Date: Sat, 10 Sep 2022 16:55:05 +0000
-Message-ID: <190701.patch.4193bc7b4e84@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] qmk: 1.1.0 -> 1.1.1
+Date: Sat, 10 Sep 2022 16:55:06 +0000
+Message-ID: <190701.patch.eb990ed56d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/4193bc7b4e846079d554a4ad1199930f1eb05578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/eb990ed56d7b9803737afba49ed310c79ebf4f25
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/qmk/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index 9a91278608fc..9bd6dfd75c96 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
+index e7c02c6942d0..144038f60f41 100644
+--- a/pkgs/tools/misc/qmk/default.nix
++++ b/pkgs/tools/misc/qmk/default.nix
+@@ -5,16 +5,17 @@
+ , dfu-programmer
+ , dfu-util
+ , gcc-arm-embedded
++, gnumake
+ , teensy-loader-cli
+ }:
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "qmk";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-IPBq1jFUCJXG/XW1M1AoD3pfj2/jnGR1NLgbO5zcqFg=";
-+    hash = "sha256-IUHV08X6U5GHuKsFh6yYetKX+nRf7C6PIXb+b7AD9po=";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-dxV3yeaOt/4IlpurNq60IHE6UlBi3OUqBu2kDajNpeE=";
++    sha256 = "sha256-3QKOCevNYfi9+MuCkp36/A4AfZelo4A7RYGbRkF3Mmk=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   nativeBuildInputs = with python3.pkgs; [
+@@ -27,12 +28,13 @@ python3.pkgs.buildPythonApplication rec {
+     appdirs
+     argcomplete
+     colorama
+-    qmk-dotty-dict
++    dotty-dict
+     hid
+     hjson
+     jsonschema
+     milc
+     pygments
++    pyserial
+     pyusb
+     pillow
+   ] ++ [ # Binaries need to be in the path so this is in propagatedBuildInputs
+@@ -41,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
+     dfu-util
+     teensy-loader-cli
+     gcc-arm-embedded
++    gnumake
+     pkgsCross.avr.buildPackages.binutils
+     pkgsCross.avr.buildPackages.binutils.bintools
+     pkgsCross.avr.buildPackages.gcc8
