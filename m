@@ -1,15 +1,17 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "unkn" <unkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zix: init at unstable-2022-09-08
-Date: Sat, 10 Sep 2022 22:25:09 +0000
-Message-ID: <190526.closed.1662848709@nixpkgs.nixlore.dev>
-In-Reply-To: <190526@nixpkgs.nixlore.dev>
-References: <190526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdepim-runtime: fixup SASL_PATH
+Date: Sat, 10 Sep 2022 22:32:34 +0000
+Message-ID: <190502.c1242814234@nixpkgs.nixlore.dev>
+In-Reply-To: <190502@nixpkgs.nixlore.dev>
+References: <190502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190526
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190502#issuecomment-1242814234
+X-GitHub-Login: unkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> ping @unkn
+
+?
