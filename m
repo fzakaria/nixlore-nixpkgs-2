@@ -1,35 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] hubstaff: 1.6.6-61e2338c -> 1.6.7-5c6fee47
-Date: Sat, 10 Sep 2022 16:55:55 +0000
-Message-ID: <190701.patch.5a8853bcf133@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] boundary: 0.10.1 -> 0.10.3
+Date: Sat, 10 Sep 2022 16:55:56 +0000
+Message-ID: <190701.patch.244313135531@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/5a8853bcf1335d12c90765c7c201a7c8dc21c074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/244313135531d711d328d4909158e168d6a3911b
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/boundary/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index a446c37aeacb..3916e97a6962 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
+diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+index 2b96be63dbf9..c1db56b067a8 100644
+--- a/pkgs/tools/networking/boundary/default.nix
++++ b/pkgs/tools/networking/boundary/default.nix
+@@ -2,7 +2,7 @@
  
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.6-61e2338c/Hubstaff-1.6.6-61e2338c.sh";
--  version = "1.6.6-61e2338c";
--  sha256 = "0i5wxwnrgabirk1x9aii7m428dkr745sfm1lcql4yhlqx4mw6qn1";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.7-5c6fee47/Hubstaff-1.6.7-5c6fee47.sh";
-+  version = "1.6.7-5c6fee47";
-+  sha256 = "0i0xlabdi4xhjkfwb6s4bwjnl4k3dj15k7aqjilmq5wb4rhhfpws";
+ stdenv.mkDerivation rec {
+   pname = "boundary";
+-  version = "0.10.1";
++  version = "0.10.3";
  
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+   src =
+     let
+@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
+         aarch64-darwin = "darwin_arm64";
+       };
+       sha256 = selectSystem {
+-        x86_64-linux = "sha256-JAwJOu90mrZhWhxQvfRlaWk7dYTC21Z5KQlKWCDJMQg=";
+-        aarch64-linux = "sha256-nUIWMt5HPexIlQu5n6LFt1I0WogEdnEhLav6UuLRBXo=";
+-        x86_64-darwin = "sha256-rZ2WqbcdcWZ7WXfYowmLZPer3pm74ssK15DEPRA9pPw=";
+-        aarch64-darwin = "sha256-zpxdm1Ix+AUl2YCfgI7U9HC01tXtMEV4T/jSDNGDaq8=";
++        x86_64-linux = "sha256-MflcfTX0Ap8KEP0NDSZMHKM+fPsCoorUcUHV3WDXmBE=";
++        aarch64-linux = "sha256-WeSmRpi50dfnv5quLPQTYNKQcQlBwno1iwPUyTeJrW4=";
++        x86_64-darwin = "sha256-Ff4mu/g2K1wAeBj2IpOMT80gKcIP/dZjhWA8czokpxc=";
++        aarch64-darwin = "sha256-Ove3Tgj7FnR5ZTzVZlmFDRoUaVlO2xA6CzMqIdobZxQ=";
+       };
+     in
+     fetchzip {
