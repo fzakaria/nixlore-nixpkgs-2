@@ -1,27 +1,22 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scheme-bytestructures: add tests and make flags
-Date: Sat, 10 Sep 2022 03:58:58 +0000
-Message-ID: <189428.rc967578705@nixpkgs.nixlore.dev>
-In-Reply-To: <189428.rc962313801@nixpkgs.nixlore.dev>
-References: <189428@nixpkgs.nixlore.dev> <189428.rc962313801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atmos: init at 1.4.28
+Date: Sat, 10 Sep 2022 09:53:01 +0000
+Message-ID: <189186.c1242688433@nixpkgs.nixlore.dev>
+In-Reply-To: <189186@nixpkgs.nixlore.dev>
+References: <189186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189428#discussion_r967578705
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189186#issuecomment-1242688433
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/scheme-modules/scheme-bytestructures/default.nix b/pkgs/development/scheme-modules/scheme-bytestructures/default.nix
-> @@ -17,18 +17,16 @@ stdenv.mkDerivation rec {
-> [...]
->      autoreconfHook pkg-config
->    ];
->    buildInputs = [
->      guile
->    ];
->  
-> +  doCheck = true;
-> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
+> @onny when will I be able to run `nix-shell -p atmos` for example? Does it take a while to get into the 22.05 repo channel?
 
-This is addressed at a review with similar changes at #189421 ([comment link](https://github.com/NixOS/nixpkgs/pull/189421#discussion_r962424917)).
+Currently it is only available in unstable channel. We could backport it or wait for 21.11 release.
+
+But you can run it from unstable anytime
+```
+nix run github:NixOS/nixpkgs#atmos
+```
