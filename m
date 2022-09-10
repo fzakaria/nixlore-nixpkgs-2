@@ -1,37 +1,57 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wdomirror: fix failing build
-Date: Sat, 10 Sep 2022 12:30:21 +0000
-Message-ID: <190670.patch.546066a38ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <190670@nixpkgs.nixlore.dev>
-References: <190670@nixpkgs.nixlore.dev>
+Subject: Korganizer can't add calendars
+Date: Sat, 10 Sep 2022 12:33:34 +0000
+Message-ID: <190671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190670/commits/546066a38ffbf2f7cf1c772993c9cbb6658930b1
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190671
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wdomirror/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/tools/wayland/wdomirror/default.nix b/pkgs/tools/wayland/wdomirror/default.nix
-index 5d69ce66f6d4..10facbca50c1 100644
---- a/pkgs/tools/wayland/wdomirror/default.nix
-+++ b/pkgs/tools/wayland/wdomirror/default.nix
-@@ -40,8 +40,14 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace "werror=true" "werror=false"
-+  '';
-+
-   meta = with lib; {
-     description = "Mirrors an output of a wlroots compositor to a window";
-+    homepage = "https://github.com/progandy/wdomirror";
-     license = licenses.mit;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ jpas ];
+After installing Korganizer, it's not possible to add a calendar. Only the "Knut" for debugging is available.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `libsForQt5.korganizer`
+2. Open `korganizer`
+3. Got to settings > General > Calendar
+4. Try to add calendar with "Add..."
+
+### Expected behavior
+
+Ability to add calendars just like on ubuntu.
+
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/2829538/189483465-d8bc67a0-017b-4b7e-a78c-ef3dac5906b6.png)
+
+
+### Additional context
+
+`-`
+
+### Notify maintainers
+
+@alyssais @ttuegel 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.64, NixOS, 22.05 (Quokka), 22.05.2889.67e45078141`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190671
