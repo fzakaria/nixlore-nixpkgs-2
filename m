@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud23: 23.0.8 -> 23.0.9, nextcloud24: 24.0.4 -> 24.0.5
-Date: Sat, 10 Sep 2022 08:43:03 +0000
-Message-ID: <190646.c1242670670@nixpkgs.nixlore.dev>
-In-Reply-To: <190646@nixpkgs.nixlore.dev>
-References: <190646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala-lint: unstable-2022-02-16 -> unstable-2022-05-20
+Date: Sat, 10 Sep 2022 08:44:45 +0000
+Message-ID: <190651.merged.1662799485@nixpkgs.nixlore.dev>
+In-Reply-To: <190651@nixpkgs.nixlore.dev>
+References: <190651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190646#issuecomment-1242670670
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190651
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `with-mysql-and-memcached` test failed: [nextcloud.log](https://github.com/NixOS/nixpkgs/files/9539860/nextcloud.log)
+Merged into master as d7380f558734b4dc91fdc8997d1f62bbd297fcc0.
