@@ -1,34 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "stnert" <stnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nss: 3.68.4 -> 3.79.1
-Date: Sat, 10 Sep 2022 14:57:48 +0000
-Message-ID: <190688.patch.d1e2a371f039@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Merge master into staging-next
+Date: Sat, 10 Sep 2022 14:57:49 +0000
+Message-ID: <190688.patch.e0f3de2dc629@nixpkgs.nixlore.dev>
 In-Reply-To: <190688@nixpkgs.nixlore.dev>
 References: <190688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/d1e2a371f039a448806472664a0ac89ae8b89f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/e0f3de2dc629d2d5d01bcbbb7f94ddca5f9469bb
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 3.68.4 release was the last of the 3.68 ESR series and 3.79 is the
-new ESR series.
-
-https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_79.html
-https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_79_1.html
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index a789f0306d32..b4a566030d07 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.68.4";
--  hash = "sha256-K5/T9aG0nzs7KdEgAmdPcEgRViV1b7R3KELsfDm+Fgs=";
-+  version = "3.79.1";
-+  hash = "sha256-NwxS5niE0dnCG5d+lzPcwYzIR2WmsgGBT77VDCbfThQ=";
- }
+[nixlore: commit e0f3de2dc629d2d5d01bcbbb7f94ddca5f9469bb is a merge and has no patch of its own.]
