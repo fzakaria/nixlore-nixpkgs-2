@@ -1,15 +1,20 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix build for embedded targets
-Date: Sat, 10 Sep 2022 16:10:19 +0000
-Message-ID: <190694.c1242760670@nixpkgs.nixlore.dev>
-In-Reply-To: <190694@nixpkgs.nixlore.dev>
-References: <190694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] thunderbird*: 102.2.1 -> 102.2.2
+Date: Sat, 10 Sep 2022 16:11:46 +0000
+Message-ID: <190698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190694#issuecomment-1242760670
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190698
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR: #190697
+Bot-based backport to `release-22.05`, triggered by a label in #190456.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190698
+base-commit: 15493135c0af2e5562500ab5225f2bd75b38af09
