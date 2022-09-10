@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librepo: 1.14.4 -> 1.14.5
-Date: Sat, 10 Sep 2022 00:05:58 +0000
-Message-ID: <190588.patch.2511b166de30@nixpkgs.nixlore.dev>
-In-Reply-To: <190588@nixpkgs.nixlore.dev>
-References: <190588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] inetutils: add patch for CVE-2022-39028
+Date: Sat, 10 Sep 2022 00:07:55 +0000
+Message-ID: <190586.c1242567681@nixpkgs.nixlore.dev>
+In-Reply-To: <190586@nixpkgs.nixlore.dev>
+References: <190586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190588/commits/2511b166de3067fcb2cbe3d14de8fb62670b3d64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190586#issuecomment-1242567681
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/librepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/librepo/default.nix b/pkgs/tools/package-management/librepo/default.nix
-index 9d7683647e82..d19b1f868c0c 100644
---- a/pkgs/tools/package-management/librepo/default.nix
-+++ b/pkgs/tools/package-management/librepo/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.14.4";
-+  version = "1.14.5";
-   pname = "librepo";
- 
-   outputs = [ "out" "dev" "py" ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "rpm-software-management";
-     repo = "librepo";
-     rev = version;
--    sha256 = "sha256-CdYV/Dj8tqD/4qYvjWo2d1q9TiD7mYZtHNssxOvdIdI=";
-+    sha256 = "sha256-4Y6ht/mKQmjBI9CZuQg4DmuyTM4KbqQcCb9jmUtapLY=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg build inetutils
