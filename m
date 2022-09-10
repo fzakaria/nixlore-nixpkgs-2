@@ -1,27 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "noahdotpy" <noahdotpy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.4.2 -> 2.5.0
-Date: Sat, 10 Sep 2022 02:10:55 +0000
-Message-ID: <190138.rc967566558@nixpkgs.nixlore.dev>
-In-Reply-To: <190138.rc967529087@nixpkgs.nixlore.dev>
-References: <190138@nixpkgs.nixlore.dev> <190138.rc967529087@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Budgie Desktop
+Date: Sat, 10 Sep 2022 04:35:34 +0000
+Message-ID: <190192.c1242626168@nixpkgs.nixlore.dev>
+In-Reply-To: <190192@nixpkgs.nixlore.dev>
+References: <190192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190138#discussion_r967566558
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190192#issuecomment-1242626168
+X-GitHub-Login: noahdotpy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
-> @@ -12,18 +12,18 @@
-> [...]
-> -, swig
-> +, swig4
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "pythonocc-core";
-> -  version = "7.5.1";
-> +  version = "7.6.2";
-
-Done.
+I would love this aswell!
