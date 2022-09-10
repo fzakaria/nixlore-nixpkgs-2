@@ -1,23 +1,22 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniplayer: init at 1.7.0
-Date: Sat, 10 Sep 2022 21:54:24 +0000
-Message-ID: <190380.rc967707039@nixpkgs.nixlore.dev>
-In-Reply-To: <190380.rc967695389@nixpkgs.nixlore.dev>
-References: <190380@nixpkgs.nixlore.dev> <190380.rc967695389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {jam,ftjam}: set target-specific macros correctly when cross compiling
+Date: Sat, 10 Sep 2022 21:54:51 +0000
+Message-ID: <190248.rc967707079@nixpkgs.nixlore.dev>
+In-Reply-To: <190248.rc967671486@nixpkgs.nixlore.dev>
+References: <190248@nixpkgs.nixlore.dev> <190248.rc967671486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190380#discussion_r967707039
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190248#discussion_r967707079
+X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8276,6 +8276,10 @@ with pkgs;
->  
->    minidlna = callPackage ../tools/networking/minidlna { };
->  
-> +  miniplayer = callPackage ../applications/audio/miniplayer {
-> +    python3Packages = python39Packages;
+> diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+> @@ -1,7 +1,9 @@
+> -{ lib, stdenv, fetchurl, bison, buildPackages }:
+> +{ lib, stdenv, fetchurl, bison, buildPackages, pkgsBuildTarget }:
 
-I've removed that override. Strangely enough it didn't work for 3.10 [before](https://github.com/NixOS/nixpkgs/pull/190380#issuecomment-1241692956). I guess I've messed up with wrapping or something like that because while the wrapper itself was 3.10, internals where 3.9.
+Hmm, I'm not sure I understand what you're asking for -- should I have to set `pkgsBuildTarget` to something explicitly in the `callPackage` for this package in `all-packages.nix`?
+
+`pkgsBuildTarget` seems to work as-is for me, i.e., when I include `jam` in a `nativeBuildInputs` for another package and then cross-compile that package, it correctly represents the set of packages that run on the builder and produce binaries for the cross-compilation target. Does that not work for you? :< If it helps, I was building #190105 as e.g. `pkgsCross.s390x.p4`.
