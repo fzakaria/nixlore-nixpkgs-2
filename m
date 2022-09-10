@@ -1,67 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nil: init at unstable-2022-09-10
-Date: Sat, 10 Sep 2022 01:14:45 +0000
-Message-ID: <190594.patch.da591641de51@nixpkgs.nixlore.dev>
-In-Reply-To: <190594@nixpkgs.nixlore.dev>
-References: <190594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.05] blightmud: 3.6.2 -> 4.0.0
+Date: Sat, 10 Sep 2022 01:15:00 +0000
+Message-ID: <190595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190594/commits/da591641de51aa938aa1f2454b0e53e4b6bf2e73
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190595
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nil/default.nix | 28 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/nil/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/nil/default.nix b/pkgs/development/tools/nil/default.nix
-new file mode 100644
-index 000000000000..72684f89e1d4
---- /dev/null
-+++ b/pkgs/development/tools/nil/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+
-+let
-+  date = "2022-09-10";
-+in
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nil";
-+  version = "unstable-${date}";
-+
-+  src = fetchFromGitHub {
-+    owner = "oxalica";
-+    repo = pname;
-+    rev = date;
-+    sha256 = "sha256-yqg46An5TPl6wsv5xflK4T90fTho4KXIILoV71jSl28=";
-+  };
-+
-+  cargoSha256 = "sha256-MabVHbNGWpeUztwedXRXHBfgEostxk0aWpGCHlpnhJo=";
-+
-+  CFG_DATE = date;
-+
-+  meta = with lib; {
-+    description = "A language server for Nix Expression Language";
-+    homepage = "https://github.com/oxalica/nil";
-+    license = with licenses; [ mit asl20 ];
-+    maintainers = with maintainers; [ figsoda oxalica ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ad70e1a4d6d..f63c0a1a4187 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16748,6 +16748,8 @@ with pkgs;
- 
-   nailgun = callPackage ../development/tools/nailgun { };
- 
-+  nil = callPackage ../development/tools/nil { };
-+
-   ninja = callPackage ../development/tools/build-managers/ninja { };
- 
-   nimbo = with python3Packages; callPackage ../applications/misc/nimbo { };
+_This is a backport of an update to Blightmud with no breaking changes, merged to master in https://github.com/NixOS/nixpkgs/pull/190388_
+
+Updates blightmud derivation to v4.0.0. See the [upstream project](https://github.com/Blightmud/Blightmud/releases/tag/v4.0.0) for full release notes.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [X] (Package updates) Added a release notes entry if the change is major or breaking
+  - [X] (Module updates) Added a release notes entry if the change is significant
+  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190595
+base-commit: 45b56b5321aed52d4464dc9af94dc1b20d477ac5
