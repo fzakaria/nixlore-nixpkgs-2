@@ -1,72 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] glib: use finalAttrs instead of rec
-Date: Sat, 10 Sep 2022 14:58:17 +0000
-Message-ID: <190688.patch.2be1bcb3d229@nixpkgs.nixlore.dev>
-In-Reply-To: <190688@nixpkgs.nixlore.dev>
-References: <190688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papirus-icon-theme: 20220808 -> 20220910
+Date: Sat, 10 Sep 2022 15:00:00 +0000
+Message-ID: <190689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/2be1bcb3d2291d406a280d38860e42706e5bcf76
-X-GitHub-Login: stnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190689
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be important when we replace the doCheck option with an
-overrideAttrs, because then we can use it in passthru.tests.
----
- pkgs/development/libraries/glib/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
+https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/releases/tag/20220910
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 268ba985f944..f625ea4e67cb 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -43,12 +43,12 @@ let
-   '';
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "glib";
-   version = "2.72.3";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
-     sha256 = "Sjmi9iS4US1QDVhAFz7af6hfUcEJBS6ugGrOzoXTRfA=";
-   };
- 
-@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
-   setupHook = ./setup-hook.sh;
- 
-   buildInputs = [
--    libelf setupHook pcre
-+    libelf finalAttrs.setupHook pcre
-   ] ++ optionals (!stdenv.hostPlatform.isWindows) [
-     bash gnum4 # install glib-gettextize and m4 macros for other apps to use
-   ] ++ optionals stdenv.isLinux [
-@@ -190,7 +190,7 @@ stdenv.mkDerivation rec {
-     sed -i "$dev/bin/glib-gettextize" -e "s|^gettext_dir=.*|gettext_dir=$dev/share/glib-2.0/gettext|"
- 
-     # This file is *included* in gtk3 and would introduce runtime reference via __FILE__.
--    sed '1i#line 1 "${pname}-${version}/include/glib-2.0/gobject/gobjectnotifyqueue.c"' \
-+    sed '1i#line 1 "glib-${finalAttrs.version}/include/glib-2.0/gobject/gobjectnotifyqueue.c"' \
-       -i "$dev"/include/glib-2.0/gobject/gobjectnotifyqueue.c
-     for i in $bin/bin/*; do
-       moveToOutput "share/bash-completion/completions/''${i##*/}" "$bin"
-@@ -214,7 +214,7 @@ stdenv.mkDerivation rec {
-   checkInputs = [ tzdata desktop-file-utils shared-mime-info ];
- 
-   preCheck = optionalString doCheck ''
--    export LD_LIBRARY_PATH="$NIX_BUILD_TOP/${pname}-${version}/glib/.libs''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-+    export LD_LIBRARY_PATH="$NIX_BUILD_TOP/glib-${finalAttrs.version}/glib/.libs''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-     export TZDIR="${tzdata}/share/zoneinfo"
-     export XDG_CACHE_HOME="$TMP"
-     export XDG_RUNTIME_HOME="$TMP"
-@@ -258,4 +258,4 @@ stdenv.mkDerivation rec {
-       set of utility functions for strings and common data structures.
-     '';
-   };
--}
-+})
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190689
+base-commit: 93a0067a9c85c17764f7755947e6ecf52dc47d8a
