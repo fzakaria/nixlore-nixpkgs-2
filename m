@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Tree-sitter: rewrite update script partially in python
-Date: Sat, 10 Sep 2022 16:07:50 +0000
-Message-ID: <190083.c1242760269@nixpkgs.nixlore.dev>
-In-Reply-To: <190083@nixpkgs.nixlore.dev>
-References: <190083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.networkmanager-openvpn: 1.8.18 -> 1.10.0
+Date: Sat, 10 Sep 2022 16:18:10 +0000
+Message-ID: <190286.merged.1662826690@nixpkgs.nixlore.dev>
+In-Reply-To: <190286@nixpkgs.nixlore.dev>
+References: <190286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190083#issuecomment-1242760269
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190286
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (eg, one python script without spawning)
-
-That’s a hefty assumption though. How would you replace shelling `nix-prefetch-git` in the python script?
+Merged into master as 8c309aa43ae9e5e4dbdd542e4e5e49253d3dd763.
