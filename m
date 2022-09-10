@@ -1,31 +1,29 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mongodb-6_0: init at 6.0.1
-Date: Sat, 10 Sep 2022 18:49:32 +0000
-Message-ID: <190548.rc967689526@nixpkgs.nixlore.dev>
-In-Reply-To: <190548.rc967687509@nixpkgs.nixlore.dev>
-References: <190548@nixpkgs.nixlore.dev> <190548.rc967687509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 0.1.6 -> 0.1.11
+Date: Sat, 10 Sep 2022 18:56:31 +0000
+Message-ID: <190479.rc967690172@nixpkgs.nixlore.dev>
+In-Reply-To: <190479.patch.8fef18c4b7ea@nixpkgs.nixlore.dev>
+References: <190479@nixpkgs.nixlore.dev> <190479.patch.8fef18c4b7ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190548#discussion_r967689526
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190479#discussion_r967690172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-> @@ -11,17 +30,49 @@ with lib;
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -4,31 +4,31 @@ let
 > [...]
-> +        setuptools
-> +      ]);
-> +
-> +      # 4.2 < mongodb <= 5.0.x needs scons 3.x built with python3
-> +      scons = sconsPackages.scons_3_1_2.override { python = python3; };
-> +
-> +      mozjsVersion = "60";
-> +      mozjsReplace = "defined(HAVE___SINCOS)";
+> +      sha256 = "1pi9k5bipcgay8r2vppxclb5hiy7cf0fiwsn5xgjqgdsh1mwcpj7";
+>      };
+>  
+>      aarch64-linux = {
+>        arch = "aarch64";
+>        shortName = "linux";
+> -      sha256 = "3430f3ff456ee86ddb607a46ee937c9c1a02b8e4d2546de52b4493878f66afb8";
+> +      sha256 = "14x31bbnm2yra0fxyy4c4r7y0q605m3q3c2dfkpd8w2jyqz8anh9";
 
-It's different for versions <4.2 (one underscore instead of three for
-`mozjsReplace` for example).
-
-Dropping the old versions should simplify things but this is out of the scope
-of this pull request.
+```suggestion
+      sha256 = "sha256-KSC4gdsJZJoPjMEs+VigVuqlUDhg4sL054WRlAbB+eA=";
+```
