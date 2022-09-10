@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hickle: 4.0.4 -> 5.0.2
-Date: Sat, 10 Sep 2022 22:20:45 +0000
-Message-ID: <189578.closed.1662848445@nixpkgs.nixlore.dev>
-In-Reply-To: <189578@nixpkgs.nixlore.dev>
-References: <189578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rls: remove
+Date: Sat, 10 Sep 2022 23:58:27 +0000
+Message-ID: <190028.r1103186163@nixpkgs.nixlore.dev>
+In-Reply-To: <190028@nixpkgs.nixlore.dev>
+References: <190028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190028#pullrequestreview-1103186163
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fogti <fogti@users.noreply.github.com>
