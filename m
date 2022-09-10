@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] librepo: 1.14.4 -> 1.14.5
-Date: Sat, 10 Sep 2022 16:54:50 +0000
-Message-ID: <190701.patch.2511b166de30@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nanovna-saver: 0.4.0 -> 0.5.1
+Date: Sat, 10 Sep 2022 16:54:51 +0000
+Message-ID: <190701.patch.6e55797c645a@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/2511b166de3067fcb2cbe3d14de8fb62670b3d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/6e55797c645ae368a68f1c1b4982949ad1c57993
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/librepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/electronics/nanovna-saver/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/librepo/default.nix b/pkgs/tools/package-management/librepo/default.nix
-index 9d7683647e82..d19b1f868c0c 100644
---- a/pkgs/tools/package-management/librepo/default.nix
-+++ b/pkgs/tools/package-management/librepo/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+index 06b77294da7e..67b600b19f17 100644
+--- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
++++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+@@ -6,13 +6,13 @@
  }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nanovna-saver";
+-  version = "0.4.0";
++  version = "0.5.1";
  
- stdenv.mkDerivation rec {
--  version = "1.14.4";
-+  version = "1.14.5";
-   pname = "librepo";
- 
-   outputs = [ "out" "dev" "py" ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "rpm-software-management";
-     repo = "librepo";
-     rev = version;
--    sha256 = "sha256-CdYV/Dj8tqD/4qYvjWo2d1q9TiD7mYZtHNssxOvdIdI=";
-+    sha256 = "sha256-4Y6ht/mKQmjBI9CZuQg4DmuyTM4KbqQcCb9jmUtapLY=";
+   src = fetchFromGitHub {
+     owner = "NanoVNA-Saver";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1n1bh46spdyk7kgvv95hyfy9f904czhzlvk41vliqkak56hj2ss1";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-2/A9uFYa682cvK2uzvBLZBDouhS6C6Q91v8Pun7GgSw=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ wrapQtAppsHook ];
