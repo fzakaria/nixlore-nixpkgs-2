@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] open-isns: 0.101 -> 0.102
-Date: Sat, 10 Sep 2022 16:54:59 +0000
-Message-ID: <190701.patch.e30662e11086@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python310Packages.vulcan-api: 2.1.1 -> 2.2.0
+Date: Sat, 10 Sep 2022 16:55:00 +0000
+Message-ID: <190701.patch.077092f0712c@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/e30662e1108628cc444c42e251a390ebabf6477a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/077092f0712c9e688b8e678746735570da4bc473
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/open-isns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/vulcan-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/open-isns/default.nix b/pkgs/os-specific/linux/open-isns/default.nix
-index 3f939024a48f..7afe13eea86a 100644
---- a/pkgs/os-specific/linux/open-isns/default.nix
-+++ b/pkgs/os-specific/linux/open-isns/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/vulcan-api/default.nix b/pkgs/development/python-modules/vulcan-api/default.nix
+index b1dc6ac48cf2..a9a07d738d27 100644
+--- a/pkgs/development/python-modules/vulcan-api/default.nix
++++ b/pkgs/development/python-modules/vulcan-api/default.nix
+@@ -16,7 +16,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "open-isns";
--  version = "0.101";
-+  version = "0.102";
+ buildPythonPackage rec {
+   pname = "vulcan-api";
+-  version = "2.1.1";
++  version = "2.2.0";
+   format = "setuptools";
  
+   disabled = pythonOlder "3.6";
+@@ -24,8 +24,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "open-iscsi";
-     repo = "open-isns";
-     rev = "v${version}";
--    sha256 = "1g7kp1j2f8afsach6sbl4k05ybz1yz2s8yg073bv4gnv48gyxb2p";
-+    sha256 = "sha256-Vz6VqqvEr0f8AdN9NcVnruapswmoOgvAXxXSfrM3yRA=";
+     owner = "kapi2289";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-XYpQ1uqRmdqsGeKyHKGxFyXMN9HugTiPUx9tFUiGSpU=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-decp3wq/O4QTBE40iSkMaCTJYM6XPP7nLlSAEL1bemY=";
    };
  
-   propagatedBuildInputs = [ openssl ];
+   propagatedBuildInputs = [
