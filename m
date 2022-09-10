@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-requests: 2.28.9 -> 2.28.10
-Date: Sat, 10 Sep 2022 02:58:30 +0000
-Message-ID: <190615.patch.8ab992bb0020@nixpkgs.nixlore.dev>
-In-Reply-To: <190615@nixpkgs.nixlore.dev>
-References: <190615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.21.2 -> 3.22.0
+Date: Sat, 10 Sep 2022 03:00:56 +0000
+Message-ID: <190598.rc967571674@nixpkgs.nixlore.dev>
+In-Reply-To: <190598@nixpkgs.nixlore.dev>
+References: <190598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190615/commits/8ab992bb002038f26030fbde60c8da510cbb3a67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190598#discussion_r967571674
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/meld/fix-path.patch b/pkgs/applications/version-management/meld/fix-path.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +--- a/bin/meson.build
+> ++++ b/bin/meson.build
+> +@@ -2,6 +2,6 @@
+> + configure_file(
+> +     input: 'meld',
+> +     output: 'meld',
+> +-    command: ['../meson_shebang_normalisation.py', '@INPUT@', '@OUTPUT@'],
+> ++    command: [python3, join_paths(meson.current_source_dir(), '../meson_shebang_normalisation.py'), '@INPUT@', '@OUTPUT@'],
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 12b38156473b..6cd1168e347c 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.28.9";
-+  version = "2.28.10";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-/q9YG9WASXpH/oRdUG+juRtITPcG/yd3TodlmDfemWI=";
-+    sha256 = "sha256-l9j0CqH/4eWMNybHfWPBgtrqmnLZ8fosr96nVrKhnyw=";
-   };
- 
-   propagatedBuildInputs = [
+We do not want this, see the meld changes in #182618.
