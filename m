@@ -1,45 +1,47 @@
-From: "andreoss" <andreoss@users.noreply.github.com>
+From: "andreoss" <andreoss@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] terminus_font: make possible to use variants
-Date: Sat, 10 Sep 2022 01:04:46 +0000
-Message-ID: <190593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] terminus-font: make variants customisable
+Date: Sat, 10 Sep 2022 01:04:47 +0000
+Message-ID: <190593.patch.64e458d4db32@nixpkgs.nixlore.dev>
+In-Reply-To: <190593@nixpkgs.nixlore.dev>
+References: <190593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190593/commits/64e458d4db32c0fc4b46710fcfc831ebe849b60f
 X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- terminus-font: make variants customisable
-- maintainers: add andreoss
-
-###### Description of changes
-
-the source code contains extra variants for several glyphs
-this change makes them available for customization
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190593
-base-commit: c34e72182fa2a19a471014b849430b84fdedfb3d
+ pkgs/data/fonts/terminus-font/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/terminus-font/default.nix b/pkgs/data/fonts/terminus-font/default.nix
+index 9ccf0371f192..be1a7c66c1ce 100644
+--- a/pkgs/data/fonts/terminus-font/default.nix
++++ b/pkgs/data/fonts/terminus-font/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, python3
+ , bdftopcf, mkfontscale
++, variants ? []
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "terminus-font";
+   version = "4.49.1";
+@@ -19,8 +19,13 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
+-    substituteInPlace Makefile --replace 'fc-cache' '#fc-cache'
+-    substituteInPlace Makefile --replace 'gzip'     'gzip -n'
++    substituteInPlace Makefile \
++      --replace 'fc-cache' '#fc-cache' \
++      --replace 'gzip' 'gzip -n'
++    for variant in ${builtins.concatStringsSep " " (map (s: ''"${s}"'' ) variants)}
++    do
++      patch -p1 -i alt/"$variant".diff
++    done
+   '';
+ 
+   installTargets = [ "install" "install-otb" "fontdir" ];
