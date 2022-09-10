@@ -1,24 +1,19 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
-Date: Sat, 10 Sep 2022 08:07:31 +0000
-Message-ID: <190496.c1242663843@nixpkgs.nixlore.dev>
-In-Reply-To: <190496@nixpkgs.nixlore.dev>
-References: <190496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-benedict: 0.25.3 -> 0.25.4
+Date: Sat, 10 Sep 2022 08:22:33 +0000
+Message-ID: <190543.r1103097521@nixpkgs.nixlore.dev>
+In-Reply-To: <190543@nixpkgs.nixlore.dev>
+References: <190543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1242663843
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190543#pullrequestreview-1103097521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages blacklisted:
+Change looks good to me.
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- kthxbye
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
