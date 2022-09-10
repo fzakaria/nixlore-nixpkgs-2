@@ -1,33 +1,17 @@
 From: "sepiabrown" <sepiabrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Sat, 10 Sep 2022 17:21:52 +0000
-Message-ID: <186697.rc967680987@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.patch.e7a66a4a2200@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 17:28:50 +0000
+Message-ID: <186697.r1103153991@nixpkgs.nixlore.dev>
+In-Reply-To: <186697@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r967680987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#pullrequestreview-1103153991
 X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "quarto";
-> +  version = "1.0.38";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";
-> +    sha256 = "sha256-bqEGRX6ihyrgmIxqkV9jr/2QfWM5LWnsjoGpTqK9qOc=";
-> +  };
+Changes requested.
 
-```suggestion
-  version = "1.1.189";
-  src = fetchurl {
-    url = "https://github.com/quarto-dev/${pname}/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";;
-    sha256 = "1a3xsgqdccm4ky1xjnin1idpp8gsansskq37c00mrxz1raxn1mi7";
-  };
-```
+Updated `src` and `version`. Edited according to comments by @smancill and @SuperSandro2000. Adjusted `QUARTO_IMPORT_ARGMAP` accordingly. Partially tested with `quarto preview`.
