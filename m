@@ -1,55 +1,58 @@
-From: "KenMacD" <KenMacD@users.noreply.github.com>
+From: "Kenny MacDermid" <kenny@macdermid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meld: 3.21.2 -> 3.22.0
-Date: Sat, 10 Sep 2022 01:36:30 +0000
-Message-ID: <190598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meld: 3.21.2 -> 3.22.0
+Date: Sat, 10 Sep 2022 01:36:31 +0000
+Message-ID: <190598.patch.25accd2a11f7@nixpkgs.nixlore.dev>
+In-Reply-To: <190598@nixpkgs.nixlore.dev>
+References: <190598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190598/commits/25accd2a11f71d336d3b2ea636e191e16fcca75a
 X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade `meld` version. [Upstream Release Notes](https://gitlab.gnome.org/GNOME/meld/-/releases/3.22.0):
-
 ---
-Fixes:
+ pkgs/applications/version-management/meld/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-* Fix text filter changes on existing comparisons (Kai Willadsen)
-* Build fixes (Kai Willadsen)
-* Documentation updates (Kai Willadsen)
-
-Translations:
-
-* Anders Jonsson (sv)
-* Emin Tufan Çetin (tr)
-* Piotr Drąg (pl)
----
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/190598
-base-commit: 5b5799403ecf1e80d0052652a764c2f397d80c69
+diff --git a/pkgs/applications/version-management/meld/default.nix b/pkgs/applications/version-management/meld/default.nix
+index 88af6b0ceae5..121a0cdf7731 100644
+--- a/pkgs/applications/version-management/meld/default.nix
++++ b/pkgs/applications/version-management/meld/default.nix
+@@ -18,13 +18,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meld";
+-  version = "3.21.2";
++  version = "3.22.0";
+ 
+   format = "other";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "IV+odABTZ5TFllddE6nIfijxjdNyW43/mG2y4pM6cU4=";
++    sha256 = "sha256-P8EHyY7251NY/9Kw0UyF3bSP4UoR6TmpQyL6qo6QxA0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -56,6 +56,10 @@ python3.pkgs.buildPythonApplication rec {
+   # https://github.com/NixOS/nixpkgs/issues/56943
+   strictDeps = false;
+ 
++  postPatch = ''
++    patchShebangs meson_shebang_normalisation.py
++  '';
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
+@@ -65,7 +69,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "Visual diff and merge tool";
+-    homepage = "http://meldmerge.org/";
++    homepage = "https://meld.app/";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ jtojnar mimame ];
