@@ -1,21 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hydrus: 497 -> 500
-Date: Sat, 10 Sep 2022 09:44:25 +0000
-Message-ID: <190204.rc967627603@nixpkgs.nixlore.dev>
-In-Reply-To: <190204.patch.482999e6fce6@nixpkgs.nixlore.dev>
-References: <190204@nixpkgs.nixlore.dev> <190204.patch.482999e6fce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.4 -> 1.9.5
+Date: Sat, 10 Sep 2022 09:44:40 +0000
+Message-ID: <190251.merged.1662803080@nixpkgs.nixlore.dev>
+In-Reply-To: <190251@nixpkgs.nixlore.dev>
+References: <190251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190204#discussion_r967627603
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190251
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-> @@ -28,9 +28,12 @@ python3Packages.buildPythonApplication rec {
->    nativeBuildInputs = [
-
-```suggestion
-  nativeBuildInputs = with python3Packages; [
-```
+Merged into master as e488fbcc468d62e2f2dd7b16f81e7054b8e9e82a.
