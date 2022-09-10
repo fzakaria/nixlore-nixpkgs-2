@@ -1,48 +1,59 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.flask-wtf: fix failing build
-Date: Sat, 10 Sep 2022 13:18:51 +0000
-Message-ID: <190680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.flask-wtf: fix failing build
+Date: Sat, 10 Sep 2022 13:18:52 +0000
+Message-ID: <190680.patch.0ad235a42b19@nixpkgs.nixlore.dev>
+In-Reply-To: <190680@nixpkgs.nixlore.dev>
+References: <190680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190680/commits/0ad235a42b197831030fd54195de979aa3a16390
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Fix failing build of flask-wtf
-  * Caused by a failing test since Flask has been upgraded to 2.2
-  * Disabled the failing test and we should wait for a fix to patch this issue upstream
-  * I will create a PR soon on the Flask WTF repository to fix that: https://github.com/wtforms/flask-wtf/commit/ea0ba030d8f3e27c616ed666b4c618b15aea14e7
-
-* Added myself to maintainers
-
-Fixes the flask-wtf failing build on the staging-next PR/branch: https://github.com/NixOS/nixpkgs/pull/188284
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190680
-base-commit: 48979026bbfbf295c756ee16f99a33f9f521ca89
+ .../python-modules/flask-wtf/default.nix        | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
+index 014f250128c3..e32877385b8b 100644
+--- a/pkgs/development/python-modules/flask-wtf/default.nix
++++ b/pkgs/development/python-modules/flask-wtf/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchPypi
++, fetchpatch
+ , buildPythonPackage
+ , flask
+ , itsdangerous
+@@ -18,6 +19,20 @@ buildPythonPackage rec {
+     sha256 = "34fe5c6fee0f69b50e30f81a3b7ea16aa1492a771fe9ad0974d164610c09a6c9";
+   };
+ 
++ patches = [
++    # Fix failing `test_set_default_message_language` test
++    #
++    # Caused by Flask 2.2 that throws an error when setup methods are
++    # mistakenly called before the first request.
++    #
++    # Will be fixed upstream with: https://github.com/wtforms/flask-wtf/pull/533
++    #
++    (fetchpatch {
++      url = "https://github.com/wtforms/flask-wtf/commit/36a53fadf7bc42c79a1428657531961ec30ca003.patch";
++      hash = "sha256-bgLwDG9Wpufm6fd/6PS83Jvvuk1Ha6XdyaWngluPs30=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     flask
+     itsdangerous
+@@ -35,7 +50,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Simple integration of Flask and WTForms.";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.mic92 ];
++    maintainers = with maintainers; [ mic92 ];
+     homepage = "https://github.com/lepture/flask-wtf/";
+   };
+ }
