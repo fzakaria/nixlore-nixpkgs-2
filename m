@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python310Packages.uproot: 4.3.3 -> 4.3.5
-Date: Sat, 10 Sep 2022 16:54:58 +0000
-Message-ID: <190701.patch.121fcfc9c3a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] open-isns: 0.101 -> 0.102
+Date: Sat, 10 Sep 2022 16:54:59 +0000
+Message-ID: <190701.patch.e30662e11086@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/121fcfc9c3a77eaf01d284305b5ef99ca2e77791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/e30662e1108628cc444c42e251a390ebabf6477a
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uproot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/open-isns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 50bbb8b6fd21..81a6cf99da0b 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/os-specific/linux/open-isns/default.nix b/pkgs/os-specific/linux/open-isns/default.nix
+index 3f939024a48f..7afe13eea86a 100644
+--- a/pkgs/os-specific/linux/open-isns/default.nix
++++ b/pkgs/os-specific/linux/open-isns/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "4.3.3";
-+  version = "4.3.5";
+ stdenv.mkDerivation rec {
+   pname = "open-isns";
+-  version = "0.101";
++  version = "0.102";
  
-   # fetch from github for tests
    src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot4";
--    rev = "refs/tags/${version}";
--    sha256 = "sha256-7wc5KmnjCA90zOaq3qi5V1vvXi4tPwor8tK20i9WrTY=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-oAL4FjrNNm7xCQq275pnY/UjfAxRWgLgYBS/lCq+uwE=";
+     owner = "open-iscsi";
+     repo = "open-isns";
+     rev = "v${version}";
+-    sha256 = "1g7kp1j2f8afsach6sbl4k05ybz1yz2s8yg073bv4gnv48gyxb2p";
++    sha256 = "sha256-Vz6VqqvEr0f8AdN9NcVnruapswmoOgvAXxXSfrM3yRA=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ openssl ];
