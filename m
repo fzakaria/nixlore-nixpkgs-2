@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud23: 23.0.8 -> 23.0.9, nextcloud24: 24.0.4 -> 24.0.5
-Date: Sat, 10 Sep 2022 16:22:48 +0000
-Message-ID: <190646.r1103151048@nixpkgs.nixlore.dev>
-In-Reply-To: <190646@nixpkgs.nixlore.dev>
-References: <190646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.flask-wtf: fix failing build
+Date: Sat, 10 Sep 2022 16:23:25 +0000
+Message-ID: <190680.c1242762646@nixpkgs.nixlore.dev>
+In-Reply-To: <190680@nixpkgs.nixlore.dev>
+References: <190680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190646#pullrequestreview-1103151048
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190680#issuecomment-1242762646
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests pass, thank you!
-
-While we are at it, change the redis configuration in `nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix` as well. Otherwise, you have my approval! :)
+Arguably you could just pull your fix as a patch, we may forget to ever remove the test disablement.
