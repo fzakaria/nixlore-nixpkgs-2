@@ -1,26 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coyim: 0.3.11 -> 0.4
-Date: Sat, 10 Sep 2022 15:27:31 +0000
-Message-ID: <190665.c1242753162@nixpkgs.nixlore.dev>
-In-Reply-To: <190665@nixpkgs.nixlore.dev>
-References: <190665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.7.8 -> 0.4.7.10
+Date: Sat, 10 Sep 2022 15:29:08 +0000
+Message-ID: <190647.r1103144655@nixpkgs.nixlore.dev>
+In-Reply-To: <190647@nixpkgs.nixlore.dev>
+References: <190647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190665#issuecomment-1242753162
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190647#pullrequestreview-1103144655
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a Glib fuckup:
+Approved.
 
-```
-INFO[0000] Welcome to CoyIM!                             version=UNKNOWN
-INFO[0000] translations already exists for this version - no need to unpack again  dir=/home/emery/.local/share/coyim/translations where=i18n
-INFO[0000] Using translations from                       dir=/home/emery/.local/share/coyim/translations
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `pkgsCross.aarch64-multiplatform` variant builds. `passthru.tests` pass, x86_64.
 
-(CoyIM:43140): GLib-GIO-ERROR **: 10:25:55.696: No GSettings schemas are installed on the system
-SIGTRAP: trace trap
-PC=0x7f71df96e19f m=0 sigcode=128
-signal arrived during cgo execution
-```
+Reviewed-by: risicle <risicle@users.noreply.github.com>
