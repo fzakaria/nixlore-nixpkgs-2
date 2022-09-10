@@ -1,23 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firebird: refactor
-Date: Sat, 10 Sep 2022 20:25:36 +0000
-Message-ID: <189495.c1242799891@nixpkgs.nixlore.dev>
-In-Reply-To: <189495@nixpkgs.nixlore.dev>
-References: <189495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guile-modules: clean up various packages and add tests
+Date: Sat, 10 Sep 2022 20:50:32 +0000
+Message-ID: <189421.rc967701610@nixpkgs.nixlore.dev>
+In-Reply-To: <189421.rc962313459@nixpkgs.nixlore.dev>
+References: <189421@nixpkgs.nixlore.dev> <189421.rc962313459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#issuecomment-1242799891
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189421#discussion_r967701610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/guile-modules/guile-gcrypt/default.nix b/pkgs/development/guile-modules/guile-gcrypt/default.nix
+> @@ -34,6 +29,8 @@ stdenv.mkDerivation rec {
+>    propagatedBuildInputs = [
+>      libgcrypt
+>    ];
+> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
 
-  5 packages built:
+That read to me like we want to add ``export HOME=$(mktemp -d)`` rather than disabling compiling the schemes or am I missing something else?
 
-- fileshelter
-- firebird (firebird_4)
-- flamerobin
-- wt (wt4)
-- wt3
+and fair point with the tests. Since all the PRs handle a very similar topic I would prefer to combine them all into one. Preferable this one.
