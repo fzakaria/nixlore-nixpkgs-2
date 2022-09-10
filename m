@@ -1,41 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] git: 2.37.2 -> 2.37.3
-Date: Sat, 10 Sep 2022 14:57:19 +0000
-Message-ID: <190688.patch.f3ac787b7a37@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nghttp3: 0.6.0 -> 0.7.0
+Date: Sat, 10 Sep 2022 14:57:20 +0000
+Message-ID: <190688.patch.1cf70d770d18@nixpkgs.nixlore.dev>
 In-Reply-To: <190688@nixpkgs.nixlore.dev>
 References: <190688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/f3ac787b7a3734d6e6c3e252b4dc76438cbb303c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/1cf70d770d189ff13248d8e99fed6c561139de24
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lore.kernel.org/git/xmqqzgflk211.fsf@gitster.g/T/#u
 ---
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ pkgs/development/libraries/nghttp3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 20cc283af989..95327f31ddcd 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -28,7 +28,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
+diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
+index 41bf84c5b69b..1633de12e434 100644
+--- a/pkgs/development/libraries/nghttp3/default.nix
++++ b/pkgs/development/libraries/nghttp3/default.nix
+@@ -5,13 +5,13 @@
  
- let
--  version = "2.37.2";
-+  version = "2.37.3";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "nghttp3";
+-  version = "0.6.0";
++  version = "0.7.0";
  
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "sha256-HD2cghxFOOem2sMKSvi9jc/k9lH5VHTFJrUvg0BtsAM=";
-+    sha256 = "sha256-gUZB1/YWWc+8F4JdBGJJnKFAPjn/U9dqhRIFDmSD6Ho=";
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-q9rXvMeCXhyytiaGekRlowCYKzvq8aktfN0lk+VPG78=";
++    sha256 = "sha256-MZ5ynaGZTzO2w0hGHII19PFC0+kjfd+IlcsenGGgMgg=";
    };
  
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+   outputs = [ "out" "dev" "doc" ];
