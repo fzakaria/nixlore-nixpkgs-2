@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdgmenumaker: 1.6 -> 2.0
-Date: Sat, 10 Sep 2022 08:41:05 +0000
-Message-ID: <190653.patch.949ebbd9fb47@nixpkgs.nixlore.dev>
-In-Reply-To: <190653@nixpkgs.nixlore.dev>
-References: <190653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud23: 23.0.8 -> 23.0.9, nextcloud24: 24.0.4 -> 24.0.5
+Date: Sat, 10 Sep 2022 08:43:03 +0000
+Message-ID: <190646.c1242670670@nixpkgs.nixlore.dev>
+In-Reply-To: <190646@nixpkgs.nixlore.dev>
+References: <190646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190653/commits/949ebbd9fb47f202de8afe742f71869cd5df1157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190646#issuecomment-1242670670
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xdgmenumaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
-index 357fa7f59648..e0700263512d 100644
---- a/pkgs/applications/misc/xdgmenumaker/default.nix
-+++ b/pkgs/applications/misc/xdgmenumaker/default.nix
-@@ -12,13 +12,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "xdgmenumaker";
--  version = "1.6";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gapan";
-     repo = pname;
-     rev = version;
--    sha256 = "Q38m8YrvkkTCY2dByvPj+Ee1DMSUbWvwSDI0kW182bU=";
-+    sha256 = "CLFFsc/F6I8UOY/XbViWCAlnnu32E5gtEXg9+KSJqI0=";
-   };
- 
-   format = "other";
+The `with-mysql-and-memcached` test failed: [nextcloud.log](https://github.com/NixOS/nixpkgs/files/9539860/nextcloud.log)
