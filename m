@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyan: init at 1.2.4
-Date: Sat, 10 Sep 2022 15:19:46 +0000
-Message-ID: <190027.r1103143244@nixpkgs.nixlore.dev>
-In-Reply-To: <190027@nixpkgs.nixlore.dev>
-References: <190027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: 1.0.24 -> 1.0.25
+Date: Sat, 10 Sep 2022 15:21:46 +0000
+Message-ID: <189618.merged.1662823306@nixpkgs.nixlore.dev>
+In-Reply-To: <189618@nixpkgs.nixlore.dev>
+References: <189618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190027#pullrequestreview-1103143244
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189618
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 04de14ead39407fa18d195dc9ccb54f6ce8486bd.
