@@ -1,48 +1,113 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/invoiceplane: Add cron option
-Date: Sat, 10 Sep 2022 12:57:55 +0000
-Message-ID: <190674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/invoiceplane: Add cron option
+Date: Sat, 10 Sep 2022 12:57:56 +0000
+Message-ID: <190674.patch.dc3ad4960c3f@nixpkgs.nixlore.dev>
+In-Reply-To: <190674@nixpkgs.nixlore.dev>
+References: <190674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190674/commits/dc3ad4960c3f30c4982b76db5aa0538d7a55240f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds support for cron tasks which are required for recurring invoices, [see upstream documentation](https://wiki.invoiceplane.com/en/1.5/modules/recurring-invoices).
-
-Configuring cron job like this
-```
-services.invoiceplane.sites."localhost" = {
-  cron.enable = true;
-  cron.key = "1234";
-};
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190674
-base-commit: 79e84ba085c152323f9f960d7b7e34730731f2bf
+ .../services/web-apps/invoiceplane.nix        | 57 ++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+index c54915b10a2d..8f0acbea4ee2 100644
+--- a/nixos/modules/services/web-apps/invoiceplane.nix
++++ b/nixos/modules/services/web-apps/invoiceplane.nix
+@@ -184,6 +184,26 @@ let
+           '';
+         };
+ 
++        cron = {
++
++          enable = mkOption {
++            type = types.bool;
++            default = false;
++            description = lib.mdDoc ''
++              Enable cron service which periodically runs Invoiceplane tasks.
++              Requires key taken from the administration page. Refer to
++              <https://wiki.invoiceplane.com/en/1.0/modules/recurring-invoices>
++              on how to configure it.
++            '';
++          };
++
++          key = mkOption {
++            type = types.str;
++            description = lib.mdDoc "Cron key taken from the administration page.";
++          };
++
++        };
++
+       };
+ 
+     };
+@@ -224,8 +244,11 @@ in
+       }
+       { assertion = cfg.database.createLocally -> cfg.database.passwordFile == null;
+         message = ''services.invoiceplane.sites."${hostName}".database.passwordFile cannot be specified if services.invoiceplane.sites."${hostName}".database.createLocally is set to true.'';
+-      }]
+-    ) eachSite);
++      }
++      { assertion = cfg.cron.enable -> cfg.cron.key != null;
++        message = ''services.invoiceplane.sites."${hostName}".cron.key must be set in order to use cron service.'';
++      }
++    ]) eachSite);
+ 
+     services.mysql = mkIf (any (v: v.database.createLocally) (attrValues eachSite)) {
+       enable = true;
+@@ -255,6 +278,7 @@ in
+   }
+ 
+   {
++
+     systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
+       "d ${cfg.stateDir} 0750 ${user} ${webserver.group} - -"
+       "f ${cfg.stateDir}/ipconfig.php 0750 ${user} ${webserver.group} - -"
+@@ -284,6 +308,34 @@ in
+       group = webserver.group;
+       isSystemUser = true;
+     };
++
++  }
++  {
++
++    # Cron service implementation
++
++    systemd.timers = mapAttrs' (hostName: cfg: (
++      nameValuePair "invoiceplane-cron-${hostName}" (mkIf cfg.cron.enable {
++        wantedBy = [ "timers.target" ];
++        timerConfig = {
++          OnBootSec = "5m";
++          OnUnitActiveSec = "5m";
++          Unit = "invoiceplane-cron-${hostName}.service";
++        };
++      })
++    )) eachSite;
++
++    systemd.services =
++      (mapAttrs' (hostName: cfg: (
++        nameValuePair "invoiceplane-cron-${hostName}" (mkIf cfg.cron.enable {
++          serviceConfig = {
++            Type = "oneshot";
++            User = user;
++            ExecStart = "${pkgs.curl}/bin/curl --header 'Host: ${hostName}' http://localhost/index.php/invoices/cron/recur/${cfg.cron.key}";
++          };
++        })
++    )) eachSite);
++
+   }
+ 
+   (mkIf (cfg.webserver == "caddy") {
+@@ -302,6 +354,5 @@ in
+     };
+   })
+ 
+-
+   ]);
+ }
