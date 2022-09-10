@@ -1,41 +1,117 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eartag: init at 0.2.1
-Date: Sat, 10 Sep 2022 15:27:22 +0000
-Message-ID: <190693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eartag: init at 0.2.1
+Date: Sat, 10 Sep 2022 15:27:23 +0000
+Message-ID: <190693.patch.ce8874a16cb9@nixpkgs.nixlore.dev>
+In-Reply-To: <190693@nixpkgs.nixlore.dev>
+References: <190693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190693/commits/ce8874a16cb9fc5d9d47203745f9250d5cdde1ef
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [Ear Tag](https://github.com/knuxify/eartag/), a simple tag editor for your music files.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190693
-base-commit: 0ba44a03f620806a2558a699dba143e6cf9858db
+ pkgs/applications/audio/eartag/default.nix | 78 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/applications/audio/eartag/default.nix
+
+diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
+new file mode 100644
+index 000000000000..aad765041e4b
+--- /dev/null
++++ b/pkgs/applications/audio/eartag/default.nix
+@@ -0,0 +1,78 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook4
++, libadwaita
++, gettext
++, glib
++, gobject-introspection
++, desktop-file-utils
++, appstream-glib
++, gtk4
++, librsvg
++, python3Packages
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "eartag";
++  version = "0.2.1";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "knuxify";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-TlY2F2y7ZZ9f+vkYYkES5zoIGcuTWP1+rOJI62wc4SU=";
++  };
++
++  postPatch = ''
++    chmod +x ./build-aux/meson/postinstall.py
++    patchShebangs ./build-aux/meson/postinstall.py
++    substituteInPlace ./build-aux/meson/postinstall.py \
++      --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    glib
++    desktop-file-utils
++    appstream-glib
++    pkg-config
++    gettext
++    gobject-introspection
++    wrapGAppsHook4
++  ] ++ lib.optional stdenv.isDarwin gtk4; # for gtk4-update-icon-cache
++
++  buildInputs = [
++    librsvg
++    libadwaita
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    eyeD3
++    pillow
++    mutagen
++    pytaglib
++    python-magic
++  ];
++
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/knuxify/eartag";
++    description = "Simple music tag editor";
++    # This seems to be using ICU license but we're flagging it to MIT license
++    # since ICU license is a modified version of MIT and to prevent it from
++    # being incorrectly identified as unfree software.
++    license = licenses.mit;
++    maintainers = with maintainers; [ foo-dogsquared ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b0266aa4d03f..b75662783b4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2501,6 +2501,8 @@ with pkgs;
+ 
+   droidmote = callPackage ../tools/inputmethods/droidmote { };
+ 
++  eartag = callPackage ../applications/audio/eartag { };
++
+   ecdsautils = callPackage ../tools/security/ecdsautils { };
+ 
+   echidna = haskell.lib.compose.justStaticExecutables (haskellPackages.callPackage (../tools/security/echidna) { });
