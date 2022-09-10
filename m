@@ -1,77 +1,159 @@
 From: "Alain Zscheile" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zix: init at unstable-2022-09-08
-Date: Sat, 10 Sep 2022 23:36:25 +0000
-Message-ID: <190730.patch.a790c6c6eae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.4.1
+Date: Sat, 10 Sep 2022 23:36:26 +0000
+Message-ID: <190730.patch.31360c6be39d@nixpkgs.nixlore.dev>
 In-Reply-To: <190730@nixpkgs.nixlore.dev>
 References: <190730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190730/commits/a790c6c6eae3e0b9ba3aed10369b4b0d0ea83f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190730/commits/31360c6be39d8c2908ee31611f37e678f57bf783
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- fix #184839
+- use dontUseCmakeConfigure
 ---
- pkgs/development/libraries/zix/default.nix | 38 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/zix/default.nix
+ pkgs/applications/audio/zrythm/default.nix | 29 ++++++++++++++++------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/zix/default.nix b/pkgs/development/libraries/zix/default.nix
-new file mode 100644
-index 000000000000..1d609eb07e70
---- /dev/null
-+++ b/pkgs/development/libraries/zix/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, meson
-+, ninja
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "zix";
-+  version = "unstable-2022-09-08";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitLab {
-+    owner = "drobilla";
-+    repo = "zix";
-+    # the repo doesn't have any releases yet
-+    rev = "a0293511f4d82d7cb800f568ff5c0d82be5c40c7";
-+    hash = "sha256-HxFIb/ux2YLVHrlgNOtxQsoQzCEPvAEG8UVXU2qN9Io=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-+  mesonFlags = [ "-Dbenchmarks=disabled" ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "http://drobilla.net/software/zix";
-+    description = "A lightweight C99 portability and data structure library";
-+    license = licenses.isc;
-+    maintainers = [ maintainers.zseri ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 743a244d5a4f..e4e7fd057233 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23002,6 +23002,8 @@ with pkgs;
+diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+index 9500c63a7af3..81f77e153995 100644
+--- a/pkgs/applications/audio/zrythm/default.nix
++++ b/pkgs/applications/audio/zrythm/default.nix
+@@ -3,14 +3,15 @@
+ , fetchFromGitHub
+ , SDL2
+ , alsa-lib
+-, libaudec
+ , bash-completion
++, boost
+ , breeze-icons
+ , carla
+ , chromaprint
+ , cmake
+ , curl
+ , dconf
++, dbus
+ , libepoxy
+ , fftw
+ , fftwFloat
+@@ -23,10 +24,13 @@
+ , help2man
+ , json-glib
+ , jq
++, libadwaita
++, libaudec
+ , libbacktrace
+ , libcyaml
+ , libgtop
+ , libjack2
++, libpanel
+ , libpulseaudio
+ , libsamplerate
+ , libsndfile
+@@ -48,29 +52,34 @@
+ , rubberband
+ , serd
+ , sord
++, sox
+ , sratom
+ , texi2html
+ , wrapGAppsHook
+ , xdg-utils
+ , xxHash
+ , vamp-plugin-sdk
++, zix
+ , zstd
+-, libadwaita
+ , sassc
+ }:
  
-   zita-resampler = callPackage ../development/libraries/audio/zita-resampler { };
+ stdenv.mkDerivation rec {
+   pname = "zrythm";
+-  version = "1.0.0-alpha.28.1.3";
++  version = "1.0.0-beta.3.4.1";
  
-+  zix = callPackage ../development/libraries/zix { };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ERE7I6E3+RmmpnZEtcJL/1v9a37IwFauVsbJvI9gsRQ=";
++    hash = "sha256-J5yS33vShq/xQI2lNWGvskXp8fCBn0gqb4adG16Fnnw=";
+   };
+ 
++  # this uses meson to build, but requires cmake for dependency detection
++  dontUseCmakeConfigure = true;
 +
-   zz = callPackage ../development/compilers/zz { };
+   nativeBuildInputs = [
++    cmake
+     help2man
+     jq
+     libaudec
+@@ -83,17 +92,18 @@ stdenv.mkDerivation rec {
+     python3.pkgs.sphinx
+     texi2html
+     wrapGAppsHook
+-    cmake
+   ];
  
-   zziplib = callPackage ../development/libraries/zziplib { };
+   buildInputs = [
+     SDL2
+     alsa-lib
+     bash-completion
++    boost
+     carla
+     chromaprint
+     curl
+     dconf
++    dbus
+     libepoxy
+     fftw
+     fftwFloat
+@@ -105,10 +115,12 @@ stdenv.mkDerivation rec {
+     graphviz
+     guile
+     json-glib
++    libadwaita
+     libbacktrace
+     libcyaml
+     libgtop
+     libjack2
++    libpanel
+     libpulseaudio
+     libsamplerate
+     libsndfile
+@@ -124,12 +136,13 @@ stdenv.mkDerivation rec {
+     rubberband
+     serd
+     sord
++    sox
+     sratom
+     vamp-plugin-sdk
+     xdg-utils
+     xxHash
++    zix
+     zstd
+-    libadwaita
+     sassc
+   ];
+ 
+@@ -148,6 +161,7 @@ stdenv.mkDerivation rec {
+   NIX_LDFLAGS = ''
+     -lfftw3_threads -lfftw3f_threads
+   '';
++  GUILE_AUTO_COMPILE = 0;
+ 
+   dontStrip = true;
+ 
+@@ -160,7 +174,8 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix GSETTINGS_SCHEMA_DIR : "$out/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas/"
+-             )
++      --prefix XDG_DATA_DIRS : "${breeze-icons}/share"
++    )
+   '';
+ 
+   meta = with lib; {
