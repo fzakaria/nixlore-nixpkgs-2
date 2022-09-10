@@ -1,40 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python310Packages.bthome-ble: 0.5.1 -> 1.0.0
-Date: Sat, 10 Sep 2022 16:55:28 +0000
-Message-ID: <190701.patch.be40734b24d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python310Packages.govee-ble: 0.14.1 -> 0.17.2
+Date: Sat, 10 Sep 2022 16:55:29 +0000
+Message-ID: <190701.patch.959da03e62ab@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/be40734b24d9c1c946eba94c60c7a0b7f16bfd3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/959da03e62ab1b3961833fd8f3e55979866dbada
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/govee-ble/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 268f5b2ca7b6..4f216bd2eee1 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
+index 99964db9806e..4e0b2ef7b08e 100644
+--- a/pkgs/development/python-modules/govee-ble/default.nix
++++ b/pkgs/development/python-modules/govee-ble/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, bluetooth-data-tools
+ , bluetooth-sensor-state-data
+ , buildPythonPackage
+ , fetchFromGitHub
+@@ -11,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "0.5.1";
-+  version = "1.0.0";
+   pname = "govee-ble";
+-  version = "0.14.1";
++  version = "0.17.2";
    format = "pyproject";
  
    disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-G3EZ23bpvt0HBjHtxJnpXgOzv+3/Rl8yWrVR5s3iZQA=";
-+    hash = "sha256-yTbJ69FPMIsc/w7UXfvXPLXGRs9s0F4YiccljRyI5Ek=";
+-    hash = "sha256-gAhrhHTPwNipAFS22GXKjeVXqx0AGorvsqqEWKwRLzA=";
++    hash = "sha256-Kj1RCDQiDAt01yjoRVPdpi2dlF8V1rwnx+n7WGTRdQ0=";
    };
  
    nativeBuildInputs = [
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    bluetooth-data-tools
+     bluetooth-sensor-state-data
+     home-assistant-bluetooth
+     sensor-state-data
