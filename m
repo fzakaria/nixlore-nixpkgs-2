@@ -1,21 +1,17 @@
-From: "catap" <catap@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 18.0.0-53049 -> 18.0.1-53056
-Date: Sat, 10 Sep 2022 10:57:49 +0000
-Message-ID: <190659.r1103113572@nixpkgs.nixlore.dev>
-In-Reply-To: <190659@nixpkgs.nixlore.dev>
-References: <190659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdgmenumaker: 1.6 -> 2.0
+Date: Sat, 10 Sep 2022 11:08:07 +0000
+Message-ID: <190653.r1103114361@nixpkgs.nixlore.dev>
+In-Reply-To: <190653@nixpkgs.nixlore.dev>
+References: <190653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190659#pullrequestreview-1103113572
-X-GitHub-Login: catap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190653#pullrequestreview-1103114361
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Seems like clean and easy update!
-
-Yahoo!
-
-Reviewed-by: catap <catap@users.noreply.github.com>
+Reviewed-by: romildo <romildo@users.noreply.github.com>
