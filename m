@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpi-imager: 1.7.2 -> 1.7.3
-Date: Sat, 10 Sep 2022 06:25:30 +0000
-Message-ID: <190636.patch.e66c3076a362@nixpkgs.nixlore.dev>
-In-Reply-To: <190636@nixpkgs.nixlore.dev>
-References: <190636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: init at unstable-2022-09-10
+Date: Sat, 10 Sep 2022 06:29:57 +0000
+Message-ID: <190594.rc967605590@nixpkgs.nixlore.dev>
+In-Reply-To: <190594.patch.da591641de51@nixpkgs.nixlore.dev>
+References: <190594@nixpkgs.nixlore.dev> <190594.patch.da591641de51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190636/commits/e66c3076a36288677357354046e2d28e0ded0701
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190594#discussion_r967605590
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rpi-imager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/nil/default.nix b/pkgs/development/tools/nil/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "nil";
+> +  version = "0.0.0-unstable-2022-09-06";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oxalica";
+> +    repo = pname;
+> +    rev = "b469b939f1ab2550cddbff1a289043c680969d84";
 
-diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index 56899ae3c343..ab4933f52d88 100644
---- a/pkgs/tools/misc/rpi-imager/default.nix
-+++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -16,13 +16,13 @@
- 
- mkDerivation rec {
-   pname = "rpi-imager";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9/kZ9GVfLRdKxzyZ3E11aILkJWIeojt9Ew+vKktveoU=";
-+    sha256 = "sha256-D2FNg8SEUDQA466jfxBFhK0t8/5WJHx1fBTaCH0N+UQ=";
-   };
- 
-   nativeBuildInputs = [ cmake util-linux ];
+I just created a date tag for this.
+
+https://github.com/oxalica/nil/releases/tag/2022-09-10
