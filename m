@@ -1,54 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python310Packages.nettigo-air-monitor: 1.3.0 -> 1.4.2
-Date: Sat, 10 Sep 2022 16:55:34 +0000
-Message-ID: <190701.patch.54d6f57ffaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python310Packages.nextdns: 1.0.2 -> 1.1.1
+Date: Sat, 10 Sep 2022 16:55:35 +0000
+Message-ID: <190701.patch.91f0374aeca6@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/54d6f57ffaafecb5e00383a63f7c7ac4598ef234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/91f0374aeca6d40257179d8738176affa5283bf0
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nettigo-air-monitor/default.nix          | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nextdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 81d80dcd7b2e..3ae81a4afed6 100644
---- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -4,6 +4,7 @@
- , buildPythonPackage
- , dacite
- , fetchFromGitHub
-+, aqipy-atmotech
- , pytest-asyncio
- , pytest-error-for-skips
- , pytestCheckHook
-@@ -12,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
+index c99e7c909cbb..a0aac69df9e1 100644
+--- a/pkgs/development/python-modules/nextdns/default.nix
++++ b/pkgs/development/python-modules/nextdns/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "1.3.0";
-+  version = "1.4.2";
+   pname = "nextdns";
+-  version = "1.0.2";
++  version = "1.1.1";
    format = "setuptools";
  
    disabled = pythonOlder "3.8";
-@@ -21,12 +22,13 @@ buildPythonPackage rec {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "bieniu";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-O/HJTqmNmnx85AVuhRRxNqS1W0dZyKFSPVFqaBXAuhU=";
-+    hash = "sha256-UbknJ+dX+4kzfe6/gg/Nj1Ay8YXtIRj203B6NkhGVys=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-joPg5XZ5qEDnON96XCy5j4/OC+EkFw09Db4TH+ThsTY=";
++    hash = "sha256-hMTafmG3mk6jyrqxI7L/rQxKGpgNgEZ+b6d6/yISCng=";
    };
  
    propagatedBuildInputs = [
-     aiohttp
-     dacite
-+    aqipy-atmotech
-   ];
- 
-   checkInputs = [
