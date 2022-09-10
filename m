@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libAfterImage: fix compatibility with giflib 5
-Date: Sat, 10 Sep 2022 14:00:21 +0000
-Message-ID: <189675.merged.1662818421@nixpkgs.nixlore.dev>
-In-Reply-To: <189675@nixpkgs.nixlore.dev>
-References: <189675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyan: init at 1.2.4
+Date: Sat, 10 Sep 2022 15:19:39 +0000
+Message-ID: <190027.rc967666417@nixpkgs.nixlore.dev>
+In-Reply-To: <190027.patch.5cf499310fbd@nixpkgs.nixlore.dev>
+References: <190027@nixpkgs.nixlore.dev> <190027.patch.5cf499310fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189675
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190027#discussion_r967666417
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80d4d591522bf3d31e0fe4703bbc30388f7fc8f2.
+> diff --git a/pkgs/applications/graphics/cyan/default.nix b/pkgs/applications/graphics/cyan/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Image viewer and converter, designed for prepress (print) work";
+> +    homepage = "https://github.com/rodlie/cyan";
+> +    license = licenses.cecill21;
+> +    mainProgram = "Cyan";
+> +    maintainers = with maintainers; [ zendo ];
+> +  };
+
+`platforms`?
