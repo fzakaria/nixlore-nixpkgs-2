@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redmine: 4.2.5 -> 4.2.7
-Date: Fri, 09 Sep 2022 23:55:27 +0000
-Message-ID: <190454.c1242564053@nixpkgs.nixlore.dev>
-In-Reply-To: <190454@nixpkgs.nixlore.dev>
-References: <190454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.3.21 -> 2.3.22
+Date: Sat, 10 Sep 2022 01:46:13 +0000
+Message-ID: <190522.merged.1662774373@nixpkgs.nixlore.dev>
+In-Reply-To: <190522@nixpkgs.nixlore.dev>
+References: <190522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190454#issuecomment-1242564053
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190522
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #190585 for `release-22.05`.
+Merged into staging as 621930643371e84a2bff521ca1ebddc43d12abca.
