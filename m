@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.4.2 -> 2.5.0
-Date: Sat, 10 Sep 2022 19:47:04 +0000
-Message-ID: <190138.merged.1662839224@nixpkgs.nixlore.dev>
-In-Reply-To: <190138@nixpkgs.nixlore.dev>
-References: <190138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubespy: fix version command and install completion files
+Date: Sat, 10 Sep 2022 20:11:23 +0000
+Message-ID: <190231.c1242798187@nixpkgs.nixlore.dev>
+In-Reply-To: <190231@nixpkgs.nixlore.dev>
+References: <190231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190231#issuecomment-1242798187
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as accf3b38d5e8f0745ed79f643a78a3f7b6ebb25e.
+cc @blaggacao
