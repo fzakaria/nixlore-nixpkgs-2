@@ -1,15 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.4.2 -> 2.5.0
-Date: Sat, 10 Sep 2022 18:00:54 +0000
-Message-ID: <190138.c1242777650@nixpkgs.nixlore.dev>
-In-Reply-To: <190138@nixpkgs.nixlore.dev>
-References: <190138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pizarra: init at 1.7.3
+Date: Sat, 10 Sep 2022 18:00:56 +0000
+Message-ID: <190190.rc967684595@nixpkgs.nixlore.dev>
+In-Reply-To: <190190.patch.141b733bf0a3@nixpkgs.nixlore.dev>
+References: <190190@nixpkgs.nixlore.dev> <190190.patch.141b733bf0a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190138#issuecomment-1242777650
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190190#discussion_r967684595
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+> diff --git a/pkgs/applications/graphics/pizarra/default.nix b/pkgs/applications/graphics/pizarra/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, gtk3-x11
+> +, atk
+> +, glib
+> +, librsvg
+> +, gdk-pixbuf
+> +, wrapGAppsHook
+> +}:
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+}:
+
+rustPlatform.buildRustPackage rec {
+```
