@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sticky: 1.12 -> 21
-Date: Sat, 10 Sep 2022 11:11:20 +0000
-Message-ID: <190642.c1242706522@nixpkgs.nixlore.dev>
-In-Reply-To: <190642@nixpkgs.nixlore.dev>
-References: <190642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-isns: 0.101 -> 0.102
+Date: Sat, 10 Sep 2022 11:17:36 +0000
+Message-ID: <190624.merged.1662808656@nixpkgs.nixlore.dev>
+In-Reply-To: <190624@nixpkgs.nixlore.dev>
+References: <190624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190642#issuecomment-1242706522
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190624
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try adding a update script (instead of using the default one provided by `buildPythonApplication`), a `gitUpdater` with `ignoredVersions` properly set should be fine.
+Merged into master as c4644fe63bd092f03e23eda5ef74d3561e5af9ed.
