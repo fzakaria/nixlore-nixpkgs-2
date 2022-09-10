@@ -1,44 +1,19 @@
-From: "linsui" <linsui555@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sticky: fix updateScript
-Date: Sat, 10 Sep 2022 11:26:30 +0000
-Message-ID: <190662.patch.6bc326f08d16@nixpkgs.nixlore.dev>
-In-Reply-To: <190662@nixpkgs.nixlore.dev>
-References: <190662@nixpkgs.nixlore.dev>
+Subject: Re: testVersion: automatically detect package
+Date: Sat, 10 Sep 2022 11:27:53 +0000
+Message-ID: <190577.c1242709726@nixpkgs.nixlore.dev>
+In-Reply-To: <190577@nixpkgs.nixlore.dev>
+References: <190577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190662/commits/6bc326f08d163074800f8fc16731436eedc44fb6
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190577#issuecomment-1242709726
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sticky/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> passthru.tests.version = testers.testVersion {};
 
-diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
-index 98c844c696ce..9710399ab635 100644
---- a/pkgs/applications/misc/sticky/default.nix
-+++ b/pkgs/applications/misc/sticky/default.nix
-@@ -7,6 +7,7 @@
- , gspell
- , gtk3
- , gobject-introspection
-+, gitUpdater
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -73,6 +74,13 @@ python3.pkgs.buildPythonApplication rec {
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
-+  passthru = {
-+    updateScript = gitUpdater {
-+      inherit pname version;
-+      ignoredVersions = ''master.*'';
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "A sticky notes app for the linux desktop";
-     homepage = "https://github.com/linuxmint/sticky";
+The purpose of `passthru` is to humbly set attributes on the package attrset, so unless we change it to do something it wasn't designed to do, it shouldn't work, because the expression `testers.testVersion {}` has no reference to the package.
+
+I can imagine a module-system-like module that can express your intent even more concisely, but for now we don't have such a feature in `mkDerivation`.
