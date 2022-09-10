@@ -1,17 +1,15 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "LongerHV" <LongerHV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prusa-slicer: 2.4.2 -> 2.5.0
-Date: Sat, 10 Sep 2022 07:39:28 +0000
-Message-ID: <190138.r1103093363@nixpkgs.nixlore.dev>
-In-Reply-To: <190138@nixpkgs.nixlore.dev>
-References: <190138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: 1.1.0 -> 1.1.1
+Date: Sat, 10 Sep 2022 08:15:23 +0000
+Message-ID: <190147.c1242665484@nixpkgs.nixlore.dev>
+In-Reply-To: <190147@nixpkgs.nixlore.dev>
+References: <190147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190138#pullrequestreview-1103093363
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190147#issuecomment-1242665484
+X-GitHub-Login: LongerHV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thorstenweber83 <thorstenweber83@users.noreply.github.com>
+Thanks, that makes much more sense. I'll change this PR to version upgrade, as suggested.
