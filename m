@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyan: init at 1.2.4
-Date: Sat, 10 Sep 2022 18:13:16 +0000
-Message-ID: <190027.rc967685904@nixpkgs.nixlore.dev>
-In-Reply-To: <190027.rc964419611@nixpkgs.nixlore.dev>
-References: <190027@nixpkgs.nixlore.dev> <190027.rc964419611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: add version test & shell completion
+Date: Sat, 10 Sep 2022 18:38:45 +0000
+Message-ID: <189783.rc967688471@nixpkgs.nixlore.dev>
+In-Reply-To: <189783.rc967682787@nixpkgs.nixlore.dev>
+References: <189783@nixpkgs.nixlore.dev> <189783.rc967682787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190027#discussion_r967685904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189783#discussion_r967688471
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26614,6 +26614,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Carbon;
->    };
->  
-> +  cyan = callPackage ../applications/graphics/cyan {};
+> diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
+> @@ -13,15 +19,29 @@ buildGoModule rec {
+> [...]
+> 
+>    postInstall = ''
+> -    mv $out/bin/cli $out/bin/doppler
+> +    mv $out/bin/cli $out/bin/${pname}
+> +    installShellCompletion --cmd ${pname} \
+> +      --bash <($out/bin/${pname} completion bash) \
+> +      --fish <($out/bin/${pname} completion fish) \
+> +      --zsh <($out/bin/${pname} completion zsh)
 
-If it is a qt5 application requiring qt5 frameworks it must use it. I think not using it for only the wrapper should be fine
+Done
