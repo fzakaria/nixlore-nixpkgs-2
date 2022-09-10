@@ -1,33 +1,37 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Marek Generowicz" <generowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] libAfterImage: pass --without-x explicitly
-Date: Sat, 10 Sep 2022 16:54:24 +0000
-Message-ID: <190701.patch.fa5155a4e599@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ledger-live-desktop: 2.46.0 -> 2.46.2
+Date: Sat, 10 Sep 2022 16:54:25 +0000
+Message-ID: <190701.patch.a1b37896b5f2@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/fa5155a4e5994774267a6bd529e5f175d203fd4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/a1b37896b5f286cfd5abf5083a6b1fa5559e49b8
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes build on GitHub Actions macOS machines.
+ ledger-live-desktop: 2.46.0 -> 2.46.2
 ---
- pkgs/development/libraries/libAfterImage/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
-index 3bbbe49eb294..a569b59621e0 100644
---- a/pkgs/development/libraries/libAfterImage/default.nix
-+++ b/pkgs/development/libraries/libAfterImage/default.nix
-@@ -81,7 +81,8 @@ stdenv.mkDerivation {
-     "--disable-mmx-optimization"
-     "--${if static then "enable" else "disable"}-staticlibs"
-     "--${if !static then "enable" else "disable"}-sharedlibs"
--  ] ++ lib.optional withX "--with-x";
-+    "--${if withX then "with" else "without"}-x"
-+  ];
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 7e84dd43893f..10c95a91eda2 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -2,11 +2,11 @@
  
-   meta = with lib; {
-     homepage = "http://www.afterstep.org/afterimage/";
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.46.0";
++  version = "2.46.2";
+ 
+   src = fetchurl {
+     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
+-    hash = "sha256-QbCiOzASqicd0Tns1sV9ZVoc/GmuoohB9wB/g0Z6uFA=";
++    hash = "sha256-fSfES+6+LCRTLdOy3RJaHzv0zRXkqT+0Rsdt2kSeU18=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
