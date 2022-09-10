@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nats-server: 2.8.4 -> 2.9.0
-Date: Sat, 10 Sep 2022 16:54:52 +0000
-Message-ID: <190701.patch.5d1454bbc5e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] natscli: 0.0.33 -> 0.0.34
+Date: Sat, 10 Sep 2022 16:54:53 +0000
+Message-ID: <190701.patch.a6f6e530c1cc@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/5d1454bbc5e9621ab62c81585ab2ae8d7ae03d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/a6f6e530c1cc14816497741c9487088f95f0f3ce
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nats-server/default.nix | 6 +++---
+ pkgs/tools/system/natscli/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 9e13e3e9c19b..ea7ea53c8753 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/system/natscli/default.nix b/pkgs/tools/system/natscli/default.nix
+index 4b9b31349579..8b461fa7f3c6 100644
+--- a/pkgs/tools/system/natscli/default.nix
++++ b/pkgs/tools/system/natscli/default.nix
+@@ -5,16 +5,16 @@
  
  buildGoModule rec {
-   pname = "nats-server";
--  version = "2.8.4";
-+  version = "2.9.0";
+   pname = "natscli";
+-  version = "0.0.33";
++  version = "0.0.34";
  
    src = fetchFromGitHub {
      owner = "nats-io";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-hybCAVgHSwby8oSO0T2ZuqAYbqtZDc/adSPMOTdeI+w=";
-+    sha256 = "sha256-zKDaem388xngSbpF1cK/hffLWMlrROJ00OBBSjzeMqk=";
+-    sha256 = "sha256-x1alZ+184dXXL2GeDSnvRjTW5P6GlJCrWL50663/pDo=";
++    sha256 = "sha256-tDs0OrMeWLhBUnngJRBmAauwMA/zdMC4ED7xcCED4Zs=";
    };
  
--  vendorSha256 = "sha256-sK79szerxz42Y6V6NyDAveeMOx0XFq28Tjx27JkEWW4=";
-+  vendorSha256 = "sha256-p+UMKVHDm6ypr1ftwb6L/kPocUrSp05un71T1WlLWbA=";
+-  vendorSha256 = "sha256-f5ozwXpryB7+alJ/ydfpZowJGowcOn6dOHK9pmUSf5c=";
++  vendorSha256 = "sha256-Wv0V1/BbO8cP9Qj1TBCDpPTpbv3xzT8eCLPBhCPxRKo=";
  
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "NATS Command Line Interface";
