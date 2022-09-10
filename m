@@ -1,64 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "stnert" <stnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] gtk4: fix cross
-Date: Sat, 10 Sep 2022 14:57:24 +0000
-Message-ID: <190688.patch.237da4a2c046@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge branch 'master' into staging-next
+Date: Sat, 10 Sep 2022 14:57:25 +0000
+Message-ID: <190688.patch.11656ec9a93a@nixpkgs.nixlore.dev>
 In-Reply-To: <190688@nixpkgs.nixlore.dev>
 References: <190688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/237da4a2c046b26f20614ae62b2b24fbfa759358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190688/commits/11656ec9a93ada685e5a6a35d9efadcd24ab66bb
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/4.x.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index fc3e39b02261..07472e736e5d 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -42,6 +42,7 @@
- , vulkan-headers
- , wayland
- , wayland-protocols
-+, wayland-scanner
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux
- , cups
-@@ -77,6 +78,10 @@ stdenv.mkDerivation rec {
-     sha256 = "e7/k0TVp98KX7UmDSscmPjGLe/EC0ycctGbVlx9ZrnA=";
-   };
- 
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     gettext
-     gobject-introspection
-@@ -88,6 +93,7 @@ stdenv.mkDerivation rec {
-     sassc
-     gi-docgen
-     libxml2 # for xmllint
-+    wayland-scanner
-   ] ++ setupHooks;
- 
-   buildInputs = [
-@@ -183,6 +189,14 @@ stdenv.mkDerivation rec {
- 
-     chmod +x ''${files[@]}
-     patchShebangs ''${files[@]}
-+
-+  '' +
-+  # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
-+  # it should be a build-time dep for build
-+  # TODO: send upstream
-+  ''
-+    substituteInPlace meson.build \
-+      --replace "'gi-docgen', ver" "'gi-docgen', native:true, ver"
-   '';
- 
-   preInstall = ''
+[nixlore: commit 11656ec9a93ada685e5a6a35d9efadcd24ab66bb is a merge and has no patch of its own.]
