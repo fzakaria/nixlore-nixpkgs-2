@@ -1,12 +1,12 @@
 From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
-Date: Sat, 10 Sep 2022 07:50:25 +0000
-Message-ID: <190496.c1242660602@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 08:07:31 +0000
+Message-ID: <190496.c1242663843@nixpkgs.nixlore.dev>
 In-Reply-To: <190496@nixpkgs.nixlore.dev>
 References: <190496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1242660602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1242663843
 X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
