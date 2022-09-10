@@ -1,27 +1,27 @@
 From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-json: add tests and make flags
-Date: Sat, 10 Sep 2022 03:57:44 +0000
-Message-ID: <189423.rc967578611@nixpkgs.nixlore.dev>
-In-Reply-To: <189423.rc962313785@nixpkgs.nixlore.dev>
-References: <189423@nixpkgs.nixlore.dev> <189423.rc962313785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scheme-bytestructures: add tests and make flags
+Date: Sat, 10 Sep 2022 03:58:58 +0000
+Message-ID: <189428.rc967578705@nixpkgs.nixlore.dev>
+In-Reply-To: <189428.rc962313801@nixpkgs.nixlore.dev>
+References: <189428@nixpkgs.nixlore.dev> <189428.rc962313801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189423#discussion_r967578611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189428#discussion_r967578705
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-json/default.nix b/pkgs/development/guile-modules/guile-json/default.nix
-> @@ -15,19 +15,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/scheme-modules/scheme-bytestructures/default.nix b/pkgs/development/scheme-modules/scheme-bytestructures/default.nix
+> @@ -17,18 +17,16 @@ stdenv.mkDerivation rec {
 > [...]
->    nativeBuildInputs = [
->      pkg-config texinfo
+>      autoreconfHook pkg-config
 >    ];
 >    buildInputs = [
 >      guile
 >    ];
+>  
 > +  doCheck = true;
 > +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
 
-This is addressed in the review with similar changes at #189421 ([comment link](https://github.com/NixOS/nixpkgs/pull/189421#discussion_r962424917)).
+This is addressed at a review with similar changes at #189421 ([comment link](https://github.com/NixOS/nixpkgs/pull/189421#discussion_r962424917)).
