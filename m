@@ -1,15 +1,18 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: support multiple `cargo` invocations
-Date: Thu, 25 Aug 2022 10:58:10 +0000
-Message-ID: <105825.closed.1661425090@nixpkgs.nixlore.dev>
-In-Reply-To: <105825@nixpkgs.nixlore.dev>
-References: <105825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
+Date: Sat, 10 Sep 2022 00:38:44 +0000
+Message-ID: <106031.c1242576379@nixpkgs.nixlore.dev>
+In-Reply-To: <106031@nixpkgs.nixlore.dev>
+References: <106031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105825
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031#issuecomment-1242576379
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've started picking this up in https://github.com/voidus/nixpkgs/tree/sd-image-f2fs
+I got it built with f2fs as the file system but I still need to deal with the fact that U-boot doesn't speak f2fs, I don't think I've 100% understood what the issue here is.
+
+I guess I'll create a new PR in the next few days to discuss these things.
