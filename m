@@ -1,20 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {jam,ftjam}: set target-specific macros correctly when cross compiling
-Date: Sat, 10 Sep 2022 15:58:59 +0000
-Message-ID: <190248.rc967671486@nixpkgs.nixlore.dev>
-In-Reply-To: <190248.patch.60f2de820d4f@nixpkgs.nixlore.dev>
-References: <190248@nixpkgs.nixlore.dev> <190248.patch.60f2de820d4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Tree-sitter: rewrite update script partially in python
+Date: Sat, 10 Sep 2022 16:06:21 +0000
+Message-ID: <190083.c1242760028@nixpkgs.nixlore.dev>
+In-Reply-To: <190083@nixpkgs.nixlore.dev>
+References: <190083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190248#discussion_r967671486
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190083#issuecomment-1242760028
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
-> @@ -1,7 +1,9 @@
-> -{ lib, stdenv, fetchurl, bison, buildPackages }:
-> +{ lib, stdenv, fetchurl, bison, buildPackages, pkgsBuildTarget }:
+> IMO the current change does NOT simplify things but adding more complexity.
 
-Where is the patch on `all-packages.nix`?
+yes of course, that’s the whole idea behind incremental refactoring. First the complexity increases, then it shrinks.
+
+> and actually-two-lines-of-python `atomically-write`.
+
+I’d like to switch to a two lines python implementation, but first all uses have to move to the python script.
+
+
+
+> BTW: The style config [pkgs/development/tools/parsing/tree-sitter/mypy.ini](https://github.com/NixOS/nixpkgs/pull/190083/files#diff-7225638ac7db2fab0adabb3f558c29beeb0037aedfbeed0924d520989a217e43) should not be included in tree.
+
+Why is that?
