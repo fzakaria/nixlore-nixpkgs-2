@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pscale: add shell completion and version test
-Date: Sat, 10 Sep 2022 18:40:22 +0000
-Message-ID: <189811.rc967688657@nixpkgs.nixlore.dev>
-In-Reply-To: <189811.rc967682751@nixpkgs.nixlore.dev>
-References: <189811@nixpkgs.nixlore.dev> <189811.rc967682751@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 19:40:48 +0000
+Message-ID: <189811.merged.1662838848@nixpkgs.nixlore.dev>
+In-Reply-To: <189811@nixpkgs.nixlore.dev>
+References: <189811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189811#discussion_r967688657
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pscale/default.nix b/pkgs/development/tools/pscale/default.nix
-> @@ -20,10 +26,23 @@ buildGoModule rec {
-> [...]
-> 
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
-> +    installShellCompletion --cmd ${pname} \
-> +      --bash <($out/bin/{pname} completion bash) \
-> +      --fish <($out/bin/{pname} completion fish) \
-> +      --zsh <($out/bin/{pname} completion zsh)
-
-Done
+Merged into master as 6681a71843d06323e1be3f279f58306cade62c84.
