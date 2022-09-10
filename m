@@ -1,15 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 1.1.0 -> 1.1.1
-Date: Sat, 10 Sep 2022 15:47:06 +0000
-Message-ID: <190147.c1242757000@nixpkgs.nixlore.dev>
-In-Reply-To: <190147@nixpkgs.nixlore.dev>
-References: <190147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shapely: 1.8.2 -> 1.8.4
+Date: Sat, 10 Sep 2022 15:52:09 +0000
+Message-ID: <190157.rc967670608@nixpkgs.nixlore.dev>
+In-Reply-To: <190157.rc967641228@nixpkgs.nixlore.dev>
+References: <190157@nixpkgs.nixlore.dev> <190157.rc967641228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190147#issuecomment-1242757000
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190157#discussion_r967670608
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the upgrade and help maintaining nixpkgs, @LongerHV !
+> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+> @@ -58,6 +52,12 @@ buildPythonPackage rec {
+> [...]
+>    disabledTests = [
+>      "test_collection"
+> +
+> +    # FIXME(lf-): these logging tests are broken, which is definitely our
+> +    # fault. I've tried figuring out the cause and failed.
+> +    "test_error_handler_exception"
+> +    "test_error_handler"
+> +    "test_info_handler"
+
+My point is we could probably downgrade these to a darwin-only disable, which is quite a common thing to do.
