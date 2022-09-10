@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] firebird: refactor
-Date: Sat, 10 Sep 2022 19:56:43 +0000
-Message-ID: <189495.rc967696761@nixpkgs.nixlore.dev>
+Date: Sat, 10 Sep 2022 19:57:21 +0000
+Message-ID: <189495.rc967696813@nixpkgs.nixlore.dev>
 In-Reply-To: <189495.rc967683003@nixpkgs.nixlore.dev>
 References: <189495@nixpkgs.nixlore.dev> <189495.rc967683003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#discussion_r967696761
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#discussion_r967696813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  LD_LIBRARY_PATH = lib.makeLibraryPath [ icu ];
 
-I was able to build using:
-```
-  preBuild = ''
-    export LD_LIBRARY_PATH=${lib.makeLibraryPath [ icu ]}
-  '';
-```
+That shouldn't be required but I don't really have time to dig into this.
