@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python310Packages.scrap-engine: 1.3.0 -> 1.4.0
-Date: Sat, 10 Sep 2022 16:54:45 +0000
-Message-ID: <190701.patch.0b982bdce596@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] libdnf: 0.68.0 -> 0.69.0
+Date: Sat, 10 Sep 2022 16:54:46 +0000
+Message-ID: <190701.patch.d8bb664e1fff@nixpkgs.nixlore.dev>
 In-Reply-To: <190701@nixpkgs.nixlore.dev>
 References: <190701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/0b982bdce5966381d5830cd1df0974b1c17f595d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190701/commits/d8bb664e1fffdb6fbd252e4eff0c695af479570e
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scrap-engine/default.nix | 4 ++--
+ pkgs/tools/package-management/libdnf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scrap-engine/default.nix b/pkgs/development/python-modules/scrap-engine/default.nix
-index 69351e2e6ab6..5fe1c2a464ff 100644
---- a/pkgs/development/python-modules/scrap-engine/default.nix
-+++ b/pkgs/development/python-modules/scrap-engine/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/tools/package-management/libdnf/default.nix b/pkgs/tools/package-management/libdnf/default.nix
+index 1cfccdd098f3..53f7fceb16c6 100644
+--- a/pkgs/tools/package-management/libdnf/default.nix
++++ b/pkgs/tools/package-management/libdnf/default.nix
+@@ -3,13 +3,13 @@
  
- buildPythonPackage rec {
-   pname = "scrap_engine";
--  version = "1.3.0";
-+  version = "1.4.0";
+ stdenv.mkDerivation rec {
+   pname = "libdnf";
+-  version = "0.68.0";
++  version = "0.69.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-rMZRD/fE1ed8R5GwS3aZcHLScQ1+uSpX29LwBXtXEao=";
-+    sha256 = "sha256-5OlnBRFhjFAcVkuuKM5hpeRxi+uvjpzfdhp1+5Nx1IU=";
+   src = fetchFromGitHub {
+     owner = "rpm-software-management";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-vXk+ob2lBCXF0+VUSxUpZL60Vn1dJTdyQAgsJkCnml8=";
++    sha256 = "sha256-Mc9yI18D4OYv8l4axQ8W0XZ8HfmEZ5IhHC6/uKkv0Ec=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   nativeBuildInputs = [
