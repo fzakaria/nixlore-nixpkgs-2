@@ -1,22 +1,30 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Sun, 11 Sep 2022 09:52:10 +0000
-Message-ID: <172009.c1242928947@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Date: Sun, 11 Sep 2022 15:22:43 +0000
+Message-ID: <172009.rc967845943@nixpkgs.nixlore.dev>
+In-Reply-To: <172009.patch.393ebcd5ccb4@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev> <172009.patch.393ebcd5ccb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1242928947
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r967845943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
+> @@ -121,6 +120,15 @@ in
+> [...]
+> +    services.mongodb.package =
+> +     # Note: when changing the default, make it conditional on
+> +     # ‘system.stateVersion’ to maintain compatibility with existing
+> +     # systems!
+> +     # Remember to change the default version at pkgs/top-level/all-packages.nix too between NixOS versions
+> +     mkDefault (if versionAtLeast config.system.stateVersion "22.11" then pkgs.mongodb-5_0
+> +           else if versionAtLeast config.system.stateVersion "22.05" then pkgs.mongodb-3_4
+> +           else throw "please set your desired package for state version ${config.system.stateVersion}");
 
-
-
-> I tested my PR #180620 on both linux and mac 2 months ago and all builded. I didn't retested recently but it should still be in good shape. If you @kfiz mind reviewing. It is a full PR done.
-
-I tested the v5 patch on darwin and that worked. I'll have a look at the other adjustments later, but would give @bryanasdev000  the lead here as he has the best overview.
-
-If we think we are good to go, we can consider updating the v5 build to 5.0.12 which is the latest patch release. I have a version of that here https://github.com/kfiz/nixpkgs/commit/b48aa952ab788e14e5af5e44055d19fc9716d185
+```suggestion
+     mkDefault (if versionAtLeast config.system.stateVersion "22.11" then pkgs.mongodb-5_0
+           else pkgs.mongodb-3_4;
+```
