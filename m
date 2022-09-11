@@ -1,43 +1,37 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless: use `imagemagickBig`
-Date: Sun, 11 Sep 2022 19:58:42 +0000
-Message-ID: <190836.patch.a611c674c211@nixpkgs.nixlore.dev>
-In-Reply-To: <190836@nixpkgs.nixlore.dev>
-References: <190836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ludusavi: init at 0.15.0
+Date: Sun, 11 Sep 2022 20:05:34 +0000
+Message-ID: <190834.rc967881705@nixpkgs.nixlore.dev>
+In-Reply-To: <190834.patch.207e7e254e25@nixpkgs.nixlore.dev>
+References: <190834@nixpkgs.nixlore.dev> <190834.patch.207e7e254e25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190836/commits/a611c674c211fe776588dda9a9df88cb914046da
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190834#discussion_r967881705
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`imagemagickBig` has `gs` support. This fixes a warning during
-thumbnail generation (`convert: no images defined`).
-The type of thumbnails that are generated is unchanged.
----
- pkgs/applications/office/paperless-ngx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/backup/ludusavi/default.nix b/pkgs/applications/backup/ludusavi/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, rustPlatform, fetchCrate, cmake, pkg-config, freetype, expat,libX11 ,xorg,fontconfig}:
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index d9a9cef77552..e85f13b892f7 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -3,7 +3,7 @@
- , nixosTests
- , python3
- , ghostscript
--, imagemagick
-+, imagemagickBig
- , jbig2enc
- , optipng
- , pngquant
-@@ -51,7 +51,7 @@ let
- 
-   path = lib.makeBinPath [
-     ghostscript
--    imagemagick
-+    imagemagickBig
-     jbig2enc
-     optipng
-     pngquant
+```suggestion
+{ lib
+, rustPlatform
+, fetchCrate
+, cmake
+, expat
+, fontconfig
+, freetype
+, libX11
+, libXcursor
+, libXi
+, libXrandr
+, libxcb
+, pkg-config
+}:
+
+rustPlatform.buildRustPackage rec {
+```
