@@ -1,110 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: 0.10.0 -> 0.10.1-1
+Subject: Re: [PATCH 0/3] [22.05] cachix-agent: add host
 Date: Sun, 11 Sep 2022 21:08:08 +0000
-Message-ID: <190714.c1243043284@nixpkgs.nixlore.dev>
-In-Reply-To: <190714@nixpkgs.nixlore.dev>
-References: <190714@nixpkgs.nixlore.dev>
+Message-ID: <190846.rc967888370@nixpkgs.nixlore.dev>
+In-Reply-To: <190846.patch.1421fea312e0@nixpkgs.nixlore.dev>
+References: <190846@nixpkgs.nixlore.dev> <190846.patch.1421fea312e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190714#issuecomment-1243043284
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190846#discussion_r967888370
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crashes for me when closing the window (so actually it works when I try to use it...)
-```
-Error: signal 11:
-result/bin/nheko[0x9568cb]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x3dbf0)[0x7f0f44b8abf0]
-/nix/store/lk84rvw52b46wwp9wv7z4py0d348dx93-qtbase-5.15.5-bin/lib/qt-5.15.5/plugins/platformthemes/libqgtk3.so(+0x1a6be)[0x7f0f326af6be]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x23888)[0x7f0ef05e5888]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x242ad)[0x7f0ef05e62ad]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x25e81)[0x7f0ef05e7e81]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x26097)[0x7f0ef05e8097]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12dfb)[0x7f0ef05d4dfb]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12ef3)[0x7f0ef05d4ef3]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12ef3)[0x7f0ef05d4ef3]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e4ca5)[0x7f0f47160ca5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x382e5)[0x7f0ef041f2e5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e3ef5)[0x7f0f4715fef5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x38665)[0x7f0ef041f665]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/25kbm12ni04mr25mslr47xad8wfa2iwg-qtdeclarative-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Layouts/libqquicklayoutsplugin.so(+0x1a7e1)[0x7f0ef80247e1]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e535e)[0x7f0f4716135e]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x38125)[0x7f0ef041f125]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x384a5)[0x7f0ef041f4a5]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(_ZN10QQuickViewD2Ev+0x45)[0x7f0f47063fe5]
-result/bin/nheko(main+0xd56)[0x58e466]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x2924e)[0x7f0f44b7624e]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(__libc_start_main+0x89)[0x7f0f44b76309]
-result/bin/nheko[0x58ed15]
-Error: signal 6:
-result/bin/nheko[0x9568cb]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x3dbf0)[0x7f0f44b8abf0]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x8abc7)[0x7f0f44bd7bc7]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(raise+0x16)[0x7f0f44b8ab46]
-result/bin/nheko[0x956981]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x3dbf0)[0x7f0f44b8abf0]
-/nix/store/lk84rvw52b46wwp9wv7z4py0d348dx93-qtbase-5.15.5-bin/lib/qt-5.15.5/plugins/platformthemes/libqgtk3.so(+0x1a6be)[0x7f0f326af6be]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x23888)[0x7f0ef05e5888]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x242ad)[0x7f0ef05e62ad]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x25e81)[0x7f0ef05e7e81]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x26097)[0x7f0ef05e8097]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12dfb)[0x7f0ef05d4dfb]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12ef3)[0x7f0ef05d4ef3]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/Qt/labs/platform/libqtlabsplatformplugin.so(+0x12ef3)[0x7f0ef05d4ef3]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e4ca5)[0x7f0f47160ca5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x382e5)[0x7f0ef041f2e5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e3ef5)[0x7f0f4715fef5]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x38665)[0x7f0ef041f665]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/25kbm12ni04mr25mslr47xad8wfa2iwg-qtdeclarative-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Layouts/libqquicklayoutsplugin.so(+0x1a7e1)[0x7f0ef80247e1]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(+0x3e535e)[0x7f0f4716135e]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x38125)[0x7f0ef041f125]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN14QObjectPrivate14deleteChildrenEv+0x78)[0x7f0f456b33d8]
-/nix/store/dmj5kndgbkr2p159wsjw15551da5r70p-qtbase-5.15.5/lib/libQt5Core.so.5(_ZN7QObjectD2Ev+0x3b4)[0x7f0f456be184]
-/nix/store/jmrv3kxpihai23k7mvflr6x7j28ajgrz-qtquickcontrols2-5.15.5-bin/lib/qt-5.15.5/qml/QtQuick/Templates.2/libqtquicktemplates2plugin.so(+0x384a5)[0x7f0ef041f4a5]
-/nix/store/yv17rn8s32y7r0c2dv4m1nwhbl31sw4b-qtdeclarative-5.15.5/lib/libQt5Quick.so.5(_ZN10QQuickViewD2Ev+0x45)[0x7f0f47063fe5]
-result/bin/nheko(main+0xd56)[0x58e466]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(+0x2924e)[0x7f0f44b7624e]
-/nix/store/fz54faknl123dimzz6jsppw193lx2mip-glibc-2.35-163/lib/libc.so.6(__libc_start_main+0x89)[0x7f0f44b76309]
-result/bin/nheko[0x58ed15]
-zsh: abort (core dumped)  result/bin/nheko
+> diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
+> @@ -29,6 +29,12 @@ in {
+>        description = "Profile name, defaults to 'system' (NixOS).";
+>      };
+>  
+> +    host = mkOption {
+> +      type = types.str;
+> +      default = null;
+> +      description = lib.mdDoc "Cachix uri to use.";
+
+```suggestion
+      description = "Cachix uri to use.";
 ```
