@@ -1,44 +1,106 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dotnet-sdk: fix elf auto patching, add tests, misc cleanup
-Date: Sun, 11 Sep 2022 15:50:12 +0000
-Message-ID: <190803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dotnet-sdk: patch shared libraries to find icu/libkrb5
+Date: Sun, 11 Sep 2022 15:50:13 +0000
+Message-ID: <190803.patch.747c5ca34042@nixpkgs.nixlore.dev>
+In-Reply-To: <190803@nixpkgs.nixlore.dev>
+References: <190803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190803/commits/747c5ca3404241489f9cc27234cdf3844edb5da0
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Here are some things I split off from my work on building dotnet-sdk from source (https://github.com/NixOS/nixpkgs/pull/190129).
-
-@GGG-KILLER
-@IvarWithoutBones
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190803
-base-commit: a30eeb16a07262f57fc51aa64f1012d7f6aa6db0
+ .../compilers/dotnet/build-dotnet.nix         | 52 ++++++++++---------
+ 1 file changed, 28 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 37be33c2263c..96713c2055ac 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -18,6 +18,7 @@ assert if type == "sdk" then packages != null else true;
+ , openssl_1_1
+ , libuuid
+ , zlib
++, libkrb5
+ , curl
+ , lttng-ust_2_12
+ }:
+@@ -41,23 +42,20 @@ stdenv.mkDerivation rec {
+   inherit pname version;
+ 
+   # Some of these dependencies are `dlopen()`ed.
+-  rpath = lib.makeLibraryPath ([
+-    stdenv.cc.cc
+-    zlib
+-    curl
+-    icu
+-    libunwind
+-    libuuid
+-    openssl_1_1
+-  ] ++ lib.optional stdenv.isLinux lttng-ust_2_12);
+-
+   nativeBuildInputs = [
+     makeWrapper
+   ] ++ lib.optional stdenv.isLinux autoPatchelfHook;
+ 
+   buildInputs = [
+     stdenv.cc.cc
+-  ];
++    zlib
++    icu
++    libkrb5
++    # this must be before curl for autoPatchElf to find it
++    # curl brings in its own openssl
++    openssl_1_1
++    curl
++  ] ++ lib.optional stdenv.isLinux lttng-ust_2_12;
+ 
+   src = fetchurl (
+     srcs."${stdenv.hostPlatform.system}" or (throw
+@@ -77,24 +75,30 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  postFixup = lib.optionalString stdenv.isLinux ''
+-    patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/dotnet
+-    patchelf --set-rpath "${rpath}" $out/dotnet
+-    find $out -type f -name "*.so" -exec patchelf --set-rpath '$ORIGIN:${rpath}' {} \;
+-    find $out -type f \( -name "apphost" -or -name "createdump" \) -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
+-
+-    wrapProgram $out/bin/dotnet \
+-      --prefix LD_LIBRARY_PATH : ${icu}/lib
+-  '';
+-
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    # Fixes cross
+-    export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+-
+     $out/bin/dotnet --info
+   '';
+ 
++  # Tell autoPatchelf about runtime dependencies.
++  # (postFixup phase is run before autoPatchelfHook.)
++  postFixup = lib.optionalString stdenv.isLinux ''
++    patchelf \
++      --add-needed libicui18n.so \
++      --add-needed libicuuc.so \
++      $out/shared/Microsoft.NETCore.App/*/libcoreclr.so \
++      $out/shared/Microsoft.NETCore.App/*/*System.Globalization.Native.so \
++      $out/packs/Microsoft.NETCore.App.Host.linux-x64/*/runtimes/linux-x64/native/singlefilehost
++    patchelf \
++      --add-needed libgssapi_krb5.so \
++      $out/shared/Microsoft.NETCore.App/*/*System.Net.Security.Native.so \
++      $out/packs/Microsoft.NETCore.App.Host.linux-x64/*/runtimes/linux-x64/native/singlefilehost
++    patchelf \
++      --add-needed libssl.so \
++      $out/shared/Microsoft.NETCore.App/*/*System.Security.Cryptography.Native.OpenSsl.so \
++      $out/packs/Microsoft.NETCore.App.Host.linux-x64/*/runtimes/linux-x64/native/singlefilehost
++  '';
++
+   setupHook = writeText "dotnet-setup-hook" ''
+     if [ ! -w "$HOME" ]; then
+       export HOME=$(mktemp -d) # Dotnet expects a writable home directory for its configuration files
