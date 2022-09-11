@@ -1,47 +1,39 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] http-prompt: 1.0.0 -> 2.1.0
-Date: Sun, 11 Sep 2022 08:46:05 +0000
-Message-ID: <190756.patch.2a06ce227080@nixpkgs.nixlore.dev>
-In-Reply-To: <190756@nixpkgs.nixlore.dev>
-References: <190756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.14.5 -> 1.14.6
+Date: Sun, 11 Sep 2022 08:54:17 +0000
+Message-ID: <190757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190756/commits/2a06ce227080bae11761fd32bb83ff3cb1d05a73
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190757
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/networking/http-prompt/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/gopasspw/gopass/releases/tag/v1.14.6
 
-diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
-index e0f2d33623aa..8fce232cdb17 100644
---- a/pkgs/tools/networking/http-prompt/default.nix
-+++ b/pkgs/tools/networking/http-prompt/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "http-prompt";
--  version = "1.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     repo = "http-prompt";
-     owner = "httpie";
--    sha256 = "0kngz2izcqjphbrdkg489p0xmf65xjc8ki1a2szcc8sgwc7z74xy";
-+    sha256 = "sha256-e4GyuxCeXYNsnBXyjIJz1HqSrqTGan0N3wxUFS+Hvkw=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -18,6 +18,7 @@ python3Packages.buildPythonApplication rec {
-     (python.pkgs.callPackage ../../../development/python-modules/prompt-toolkit/1.nix {})
-     pygments
-     six
-+    pyyaml
-   ];
- 
-   checkPhase = ''
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190757
+base-commit: 422677ccdcf6a2a075c43f356480dbdd70dcb5ad
