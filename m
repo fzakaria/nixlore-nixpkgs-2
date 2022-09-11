@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.fzf-tmux-url: unstable-2019-12-02 -> unstable-2021-12-27
-Date: Sat, 10 Sep 2022 21:38:40 +0000
-Message-ID: <186403.merged.1662845920@nixpkgs.nixlore.dev>
-In-Reply-To: <186403@nixpkgs.nixlore.dev>
-References: <186403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python310Packages.python-fsutil: Unmark broken on Darwin
+Date: Sun, 11 Sep 2022 15:54:24 +0000
+Message-ID: <186539.merged.1662911664@nixpkgs.nixlore.dev>
+In-Reply-To: <186539@nixpkgs.nixlore.dev>
+References: <186539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186539
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6db65858de57de367ad17a5199c20aa924092731.
+Merged into release-22.05 as 68dfacf253d3e1618c4f7793b0fe519083e7d93e.
