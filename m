@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutter: 2.1.0 -> 2.1.2
-Date: Sun, 11 Sep 2022 15:42:39 +0000
-Message-ID: <190798.patch.588a2551a676@nixpkgs.nixlore.dev>
-In-Reply-To: <190798@nixpkgs.nixlore.dev>
-References: <190798@nixpkgs.nixlore.dev>
+Subject: PySolFC: does not start: "ModuleNotFoundError: No module named 'time.clock'; 'time' is not a package"
+Date: Sun, 11 Sep 2022 15:43:14 +0000
+Message-ID: <190799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190798/commits/588a2551a676983a6ef34a25b27a5d087c1ade43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190799
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rizin/cutter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The package PySolFC is broken: It does not even start but throws an exception.
+Looks like noone has ever tested this. :(
 
-diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
-index f7c5eae72a84..3eb953bd4803 100644
---- a/pkgs/development/tools/analysis/rizin/cutter.nix
-+++ b/pkgs/development/tools/analysis/rizin/cutter.nix
-@@ -11,13 +11,13 @@
- 
- mkDerivation rec {
-   pname = "cutter";
--  version = "2.1.0";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     repo = "cutter";
-     rev = "v${version}";
--    sha256 = "sha256-JfJQuEUeLXCjzm4d0ZNHRVazF0Bk6fVAsNvBb+okoXs=";
-+    sha256 = "sha256-rJYnKQYrwj2zSg3dBHOI7zxwXTAO7ImAj0dkbVmUvHU=";
-     fetchSubmodules = true;
-   };
- 
+### Steps To Reproduce
+1. nix-shell -p pysolfc
+2. pysol.py
+Traceback (most recent call last):
+  File "/nix/store/y3xs17qmzs898jyjcbp9vbcj2kkjqhgz-PySolFC-2.6.4/bin/.pysol.py-wrapped", line 37, in <module>
+    from pysollib.main import main  # noqa: E402,I202
+  File "/nix/store/y3xs17qmzs898jyjcbp9vbcj2kkjqhgz-PySolFC-2.6.4/lib/python3.9/site-packages/pysollib/main.py", line 30, in <module>
+    from pysollib.app import Application
+  File "/nix/store/y3xs17qmzs898jyjcbp9vbcj2kkjqhgz-PySolFC-2.6.4/lib/python3.9/site-packages/pysollib/app.py", line 31, in <module>
+    from pysollib.gamedb import GAME_DB, GI, loadGame
+  File "/nix/store/y3xs17qmzs898jyjcbp9vbcj2kkjqhgz-PySolFC-2.6.4/lib/python3.9/site-packages/pysollib/gamedb.py", line 28, in <module>
+    from pysollib.mfxutil import Struct, print_err
+  File "/nix/store/y3xs17qmzs898jyjcbp9vbcj2kkjqhgz-PySolFC-2.6.4/lib/python3.9/site-packages/pysollib/mfxutil.py", line 146, in <module>
+    uclock = time.clock
+AttributeError: module 'time' has no attribute 'clock'
+
+### Notify maintainers
+@kierdavis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190799
