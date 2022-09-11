@@ -1,100 +1,41 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v8: fix darwin build
-Date: Sun, 11 Sep 2022 01:19:54 +0000
-Message-ID: <190734.patch.3b6a21bbd096@nixpkgs.nixlore.dev>
-In-Reply-To: <190734@nixpkgs.nixlore.dev>
-References: <190734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch: fix prefetching when using the hash key
+Date: Sun, 11 Sep 2022 01:21:37 +0000
+Message-ID: <190735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190734/commits/3b6a21bbd096f3eb258586ee9ed9e9c0a01787e8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190735
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 099df1f9acb776b45f91570a3d7de642aacd7993)
----
- pkgs/development/libraries/v8/default.nix            | 11 +++++++----
- pkgs/development/ruby-modules/gem-config/default.nix |  6 ++++++
- pkgs/top-level/all-packages.nix                      |  2 +-
- 3 files changed, 14 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-index 2b56d2e5dcf8..57bb16faecbb 100644
---- a/pkgs/development/libraries/v8/default.nix
-+++ b/pkgs/development/libraries/v8/default.nix
-@@ -2,6 +2,8 @@
- , gn, ninja, python3, glib, pkg-config, icu
- , xcbuild, darwin
- , fetchpatch
-+, llvmPackages
-+, symlinkJoin
- }:
- 
- # Use update.sh to update all checksums.
-@@ -106,6 +108,8 @@ stdenv.mkDerivation rec {
-     touch build/config/gclient_args.gni
-   '';
- 
-+  llvmCcAndBintools = symlinkJoin { name = "llvmCcAndBintools"; paths = [ stdenv.cc llvmPackages.llvm ]; };
-+
-   gnFlags = [
-     "use_custom_libcxx=false"
-     "is_clang=${lib.boolToString stdenv.cc.isClang}"
-@@ -123,7 +127,8 @@ stdenv.mkDerivation rec {
-     # ''custom_toolchain="//build/toolchain/linux/unbundle:default"''
-     ''host_toolchain="//build/toolchain/linux/unbundle:default"''
-     ''v8_snapshot_toolchain="//build/toolchain/linux/unbundle:default"''
--  ] ++ lib.optional stdenv.cc.isClang ''clang_base_path="${stdenv.cc}"'';
-+  ] ++ lib.optional stdenv.cc.isClang ''clang_base_path="${llvmCcAndBintools}"''
-+  ++ lib.optional stdenv.isDarwin ''use_lld=false'';
- 
-   NIX_CFLAGS_COMPILE = "-O2";
-   FORCE_MAC_SDK_MIN = stdenv.targetPlatform.sdkVer or "10.12";
-@@ -135,7 +140,7 @@ stdenv.mkDerivation rec {
-     python3
-   ] ++ lib.optionals stdenv.isDarwin [
-     xcbuild
--    darwin.DarwinTools
-+    llvmPackages.llvm
-     python3.pkgs.setuptools
-   ];
-   buildInputs = [ glib icu ];
-@@ -165,7 +170,5 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ cstrahan proglodyte matthewbauer ];
-     platforms = platforms.unix;
-     license = licenses.bsd3;
--    # Fails to build on Darwin, see https://github.com/NixOS/nixpkgs/issues/158076
--    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 6f9da13f5034..995dc1bb5e96 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -357,6 +357,12 @@ in
-     buildInputs = [ which v8 python2 ];
-     buildFlags = [ "--with-system-v8=true" ];
-     dontBuild = false;
-+    # The gem includes broken symlinks which are ignored during unpacking, but
-+    # then fail during build. Since the content is missing anyway, touching the
-+    # files is enough to unblock the build.
-+    preBuild = ''
-+      touch vendor/depot_tools/cbuildbot vendor/depot_tools/chrome_set_ver vendor/depot_tools/cros_sdk
-+    '';
-     postPatch = ''
-       substituteInPlace ext/libv8/extconf.rb \
-         --replace "location = Libv8::Location::Vendor.new" \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24e0730bf80e..988b84218ea6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21044,7 +21044,7 @@ with pkgs;
-     zlib = null;
-   };
- 
--  v8 = callPackage ../development/libraries/v8 { };
-+  v8 = darwin.apple_sdk_11_0.callPackage ../development/libraries/v8 { };
- 
-   v8_8_x = callPackage ../development/libraries/v8/8_x.nix { };
- 
+Backporting https://github.com/msteen/nix-prefetch/pull/43 since it seems that the author/maintainer is MIA, and this is somewhat important.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190735
+base-commit: f81206f930d6b8929206d80070cfadd8e431a1f6
