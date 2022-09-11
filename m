@@ -1,15 +1,15 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "posch" <posch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.10.2 -> 1.10.3
-Date: Sun, 11 Sep 2022 15:24:45 +0000
-Message-ID: <190404.c1242987787@nixpkgs.nixlore.dev>
-In-Reply-To: <190404@nixpkgs.nixlore.dev>
-References: <190404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] debian-hostname: init at 3.23
+Date: Sun, 11 Sep 2022 15:29:58 +0000
+Message-ID: <190312.c1242988672@nixpkgs.nixlore.dev>
+In-Reply-To: <190312@nixpkgs.nixlore.dev>
+References: <190312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190404#issuecomment-1242987787
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190312#issuecomment-1242988672
+X-GitHub-Login: posch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be closed now, as the other pull request was merged?
+I'm fine with postPatch and "If there is a patch that touches the surrounding lines then it wouldn't apply any longer" is a good argument.
