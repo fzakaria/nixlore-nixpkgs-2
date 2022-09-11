@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx: PIL import error when editing documents
-Date: Sun, 11 Sep 2022 23:40:57 +0000
-Message-ID: <190850.reopened.1662939657@nixpkgs.nixlore.dev>
-In-Reply-To: <190850@nixpkgs.nixlore.dev>
-References: <190850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.rum: 1.3.11 -> 1.3.12
+Date: Sun, 11 Sep 2022 23:41:46 +0000
+Message-ID: <190843.c1243069653@nixpkgs.nixlore.dev>
+In-Reply-To: <190843@nixpkgs.nixlore.dev>
+References: <190843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190850
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190843#issuecomment-1243069653
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@GrahamcOfBorg eval
