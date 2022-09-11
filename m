@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: convert patchPhase to postPatch
-Date: Sun, 11 Sep 2022 19:56:00 +0000
-Message-ID: <190790.c1243031916@nixpkgs.nixlore.dev>
-In-Reply-To: <190790@nixpkgs.nixlore.dev>
-References: <190790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paperless: use `imagemagickBig`
+Date: Sun, 11 Sep 2022 19:58:40 +0000
+Message-ID: <190836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190790#issuecomment-1243031916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190836
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was supposed to be a draft. Upsi.
+#### Copy of commit msg
+`imagemagickBig` has `gs` support. This fixes a warning during thumbnail generation (`convert: no images defined`).
+The type of thumbnails that are generated is unchanged.
 
-And yeah, I did a mass replace.
-
-> Please redo this change and review every replaced match before submitting it.
-
-Just did that. Sorry about the noise. 😅 It wasn't the plan.
-
-----
-
-@ofborg eval
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190836
+base-commit: 44ef157f555e57f529326a6e96a8b9aaedd3413a
