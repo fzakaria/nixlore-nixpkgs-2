@@ -1,115 +1,69 @@
 From: "Andriyansyah Nurrachman" <58850480+LazyGeniusMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] fusuma: 1.3.0 -> 2.4.1
-Date: Sun, 11 Sep 2022 14:28:57 +0000
-Message-ID: <190783.patch.90f10bdacd85@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fusumaPlugins.appmatcher: init at 0.4.0
+Date: Sun, 11 Sep 2022 14:28:58 +0000
+Message-ID: <190783.patch.e8b45ae378dc@nixpkgs.nixlore.dev>
 In-Reply-To: <190783@nixpkgs.nixlore.dev>
 References: <190783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783/commits/90f10bdacd85ec6ce5f151de16653faedd0b56c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783/commits/e8b45ae378dcb02ea8fa44393b90941c3ee14dee
 X-GitHub-Login: LazyGeniusMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fusuma/Gemfile             |  2 --
- pkgs/tools/inputmethods/fusuma/Gemfile.lock        | 13 -------------
- pkgs/tools/inputmethods/fusuma/default.nix         |  4 ++--
- pkgs/tools/inputmethods/fusuma/fusuma/Gemfile      |  2 ++
- pkgs/tools/inputmethods/fusuma/fusuma/Gemfile.lock | 13 +++++++++++++
- pkgs/tools/inputmethods/fusuma/fusuma/gemset.nix   | 12 ++++++++++++
- pkgs/tools/inputmethods/fusuma/gemset.nix          | 12 ------------
- 7 files changed, 29 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/tools/inputmethods/fusuma/Gemfile
- delete mode 100644 pkgs/tools/inputmethods/fusuma/Gemfile.lock
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma/Gemfile
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma/Gemfile.lock
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma/gemset.nix
- delete mode 100644 pkgs/tools/inputmethods/fusuma/gemset.nix
+ .../fusuma/fusuma-plugin-appmatcher/Gemfile   |  2 +
+ .../fusuma-plugin-appmatcher/Gemfile.lock     | 20 +++++++++
+ .../fusuma-plugin-appmatcher/gemset.nix       | 44 +++++++++++++++++++
+ pkgs/tools/inputmethods/fusuma/plugins.nix    | 25 +++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 5 files changed, 92 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile.lock
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/gemset.nix
+ create mode 100644 pkgs/tools/inputmethods/fusuma/plugins.nix
 
-diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile b/pkgs/tools/inputmethods/fusuma/Gemfile
-deleted file mode 100644
-index 9aa2c3ac71a8..000000000000
---- a/pkgs/tools/inputmethods/fusuma/Gemfile
-+++ /dev/null
-@@ -1,2 +0,0 @@
--source 'https://rubygems.org'
--gem "fusuma"
-diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-deleted file mode 100644
-index 1ca313c6cd54..000000000000
---- a/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-+++ /dev/null
-@@ -1,13 +0,0 @@
--GEM
--  remote: https://rubygems.org/
--  specs:
--    fusuma (1.3.0)
--
--PLATFORMS
--  ruby
--
--DEPENDENCIES
--  fusuma
--
--BUNDLED WITH
--   2.1.4
-diff --git a/pkgs/tools/inputmethods/fusuma/default.nix b/pkgs/tools/inputmethods/fusuma/default.nix
-index 7ed5bc99f46b..3fa1b0d70aa5 100644
---- a/pkgs/tools/inputmethods/fusuma/default.nix
-+++ b/pkgs/tools/inputmethods/fusuma/default.nix
-@@ -2,7 +2,7 @@
- 
- bundlerApp {
-   pname = "fusuma";
--  gemdir = ./.;
-+  gemdir = ./fusuma;
-   exes = [ "fusuma" ];
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -18,7 +18,7 @@ bundlerApp {
-     description = "Multitouch gestures with libinput driver on X11, Linux";
-     homepage = "https://github.com/iberianpig/fusuma";
-     license = licenses.mit;
--    maintainers = with maintainers; [ jfrankenau nicknovitski Br1ght0ne ];
-+    maintainers = with maintainers; [ jfrankenau nicknovitski Br1ght0ne lazygeniusman ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile b/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile
 new file mode 100644
-index 000000000000..d748dc05815c
+index 000000000000..e7f73d2c40ac
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile
 @@ -0,0 +1,2 @@
 +source 'https://rubygems.org'
-+gem 'fusuma'
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile.lock
++gem 'fusuma-plugin-appmatcher'
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile.lock
 new file mode 100644
-index 000000000000..fca7f77f9071
+index 000000000000..2f4f07df062b
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma/Gemfile.lock
-@@ -0,0 +1,13 @@
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/Gemfile.lock
+@@ -0,0 +1,20 @@
 +GEM
 +  remote: https://rubygems.org/
 +  specs:
 +    fusuma (2.4.1)
++    fusuma-plugin-appmatcher (0.4.0)
++      fusuma (~> 2.4)
++      rexml
++      ruby-dbus
++    rexml (3.2.5)
++    ruby-dbus (0.18.1)
++      rexml
 +
 +PLATFORMS
 +  ruby
 +
 +DEPENDENCIES
-+  fusuma
++  fusuma-plugin-appmatcher
 +
 +BUNDLED WITH
 +   2.1.4
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma/gemset.nix b/pkgs/tools/inputmethods/fusuma/fusuma/gemset.nix
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/gemset.nix b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/gemset.nix
 new file mode 100644
-index 000000000000..042ba614c76d
+index 000000000000..7aeb42add96e
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma/gemset.nix
-@@ -0,0 +1,12 @@
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-appmatcher/gemset.nix
+@@ -0,0 +1,44 @@
 +{
 +  fusuma = {
 +    groups = ["default"];
@@ -121,22 +75,79 @@ index 000000000000..042ba614c76d
 +    };
 +    version = "2.4.1";
 +  };
++  fusuma-plugin-appmatcher = {
++    dependencies = ["fusuma" "rexml" "ruby-dbus"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0mfl51a5v3ym3v68z94rv92i0g5kkbaqb8f4z5gnbfqdw1gkqi1n";
++      type = "gem";
++    };
++    version = "0.4.0";
++  };
++  rexml = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
++      type = "gem";
++    };
++    version = "3.2.5";
++  };
++  ruby-dbus = {
++    dependencies = ["rexml"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1zbxmxq4q1c1hm0bh3vc78d39bcg7w886d11d8rjas6vgw8cdi18";
++      type = "gem";
++    };
++    version = "0.18.1";
++  };
 +}
-diff --git a/pkgs/tools/inputmethods/fusuma/gemset.nix b/pkgs/tools/inputmethods/fusuma/gemset.nix
-deleted file mode 100644
-index 87e0ae14da8c..000000000000
---- a/pkgs/tools/inputmethods/fusuma/gemset.nix
-+++ /dev/null
-@@ -1,12 +0,0 @@
--{
--  fusuma = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "150jc8jyqj3w4k13lf1ihqmm2sld1yawp4jwnf43jixnc9rmzx6f";
--      type = "gem";
--    };
--    version = "1.3.0";
--  };
--}
+diff --git a/pkgs/tools/inputmethods/fusuma/plugins.nix b/pkgs/tools/inputmethods/fusuma/plugins.nix
+new file mode 100644
+index 000000000000..57b73f28a4bc
+--- /dev/null
++++ b/pkgs/tools/inputmethods/fusuma/plugins.nix
+@@ -0,0 +1,25 @@
++{ lib, bundlerApp, bundlerUpdateScript, makeWrapper, fusuma, libinput }:
++{
++  appmatcher = bundlerApp {
++    pname = "fusuma-plugin-appmatcher";
++    gemdir = ./fusuma-plugin-appmatcher;
++    exes = [ "fusuma-appmatcher" ];
++    
++    nativeBuildInputs = [ makeWrapper ];
++    
++    postBuild = ''
++    wrapProgram "$out/bin/fusuma-appmatcher" \
++      --prefix PATH : ${lib.makeBinPath [ libinput fusuma ]}
++      '';
++      
++    passthru.updateScript = bundlerUpdateScript "fusuma-plugin-appmatcher";
++    
++    meta = with lib; {
++      description = "Configure app-specific gestures plugin for Fusuma";
++      homepage = "https://github.com/iberianpig/fusuma-plugin-appmatcher";
++      license = licenses.mit;
++      maintainers = with maintainers; [ lazygeniusman ];
++      platforms = platforms.linux;
++    };
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 684f415348ba..654d826c05ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6549,6 +6549,7 @@ with pkgs;
+   fuseiso = callPackage ../tools/filesystems/fuseiso { };
+ 
+   fusuma = callPackage ../tools/inputmethods/fusuma {};
++  fusumaPlugins = recurseIntoAttrs (callPackage ../tools/inputmethods/fusuma/plugins.nix { });
+ 
+   fdbPackages = dontRecurseIntoAttrs (callPackage ../servers/foundationdb {
+     openjdk = openjdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
