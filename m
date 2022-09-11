@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
-Date: Thu, 08 Sep 2022 20:19:47 +0000
-Message-ID: <182618.c1241191777@nixpkgs.nixlore.dev>
-In-Reply-To: <182618@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencolorio: 2.0.2 -> 2.1.2
+Date: Sun, 11 Sep 2022 14:20:11 +0000
+Message-ID: <182695.c1242975275@nixpkgs.nixlore.dev>
+In-Reply-To: <182695@nixpkgs.nixlore.dev>
+References: <182695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#issuecomment-1241191777
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182695#issuecomment-1242975275
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is https://gitlab.gnome.org/GNOME/gtksourceview/-/issues/283.
+This broke x86_64-darwin.
