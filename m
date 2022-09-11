@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows: fix permissions
-Date: Sun, 11 Sep 2022 07:12:58 +0000
-Message-ID: <190749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows: fix permissions
+Date: Sun, 11 Sep 2022 07:12:59 +0000
+Message-ID: <190749.patch.104dd6ce7e45@nixpkgs.nixlore.dev>
+In-Reply-To: <190749@nixpkgs.nixlore.dev>
+References: <190749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190749/commits/104dd6ce7e452c38815d0c2c5f0554b0f48f1a60
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,63 @@ the merge actions comment on pull requests, seems this was broken by 2c71278a239
 also:
 - fix permissions on new manual rendering action
 - drop unnecessary issues permission from the terraform action
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190749
-base-commit: 0fcee2222d74c1482f087d99cf786c552dd3fa78
+ .github/workflows/manual-rendering.yml           | 2 +-
+ .github/workflows/periodic-merge-24h.yml         | 2 +-
+ .github/workflows/periodic-merge-6h.yml          | 2 +-
+ .github/workflows/update-terraform-providers.yml | 3 +--
+ 4 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/manual-rendering.yml b/.github/workflows/manual-rendering.yml
+index 4f5486f2acff..5d2518dffc04 100644
+--- a/.github/workflows/manual-rendering.yml
++++ b/.github/workflows/manual-rendering.yml
+@@ -13,7 +13,7 @@ permissions:
+ jobs:
+   check-rendering-equivalence:
+     permissions:
+-      issues: write  # for peter-evans/create-or-update-comment to create or update comment
++      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+     if: github.repository_owner == 'NixOS'
+     runs-on: ubuntu-latest
+     steps:
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 2eec69f65257..e8ec13496025 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -21,7 +21,7 @@ jobs:
+   periodic-merge:
+     permissions:
+       contents: write  # for devmasx/merge-branch to merge branches
+-      issues: write  # for peter-evans/create-or-update-comment to create or update comment
++      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+     if: github.repository_owner == 'NixOS'
+     runs-on: ubuntu-latest
+     strategy:
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index bcc9f4883588..764ccaec0dfc 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -21,7 +21,7 @@ jobs:
+   periodic-merge:
+     permissions:
+       contents: write  # for devmasx/merge-branch to merge branches
+-      issues: write  # for peter-evans/create-or-update-comment to create or update comment
++      pull-requests: write  # for peter-evans/create-or-update-comment to create or update comment
+     if: github.repository_owner == 'NixOS'
+     runs-on: ubuntu-latest
+     strategy:
+diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+index 1650f537b7bc..1ae78a4fb8f8 100644
+--- a/.github/workflows/update-terraform-providers.yml
++++ b/.github/workflows/update-terraform-providers.yml
+@@ -12,8 +12,7 @@ jobs:
+   tf-providers:
+     permissions:
+       contents: write  # for peter-evans/create-pull-request to create branch
+-      issues: write  # for peter-evans/create-or-update-comment to create or update comment
+-      pull-requests: write  # for peter-evans/create-pull-request to create a PR
++      pull-requests: write  # for peter-evans/create-pull-request to create a PR, for peter-evans/create-or-update-comment to create or update comment
+     if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
+     runs-on: ubuntu-latest
+     steps:
