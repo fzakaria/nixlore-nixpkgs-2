@@ -1,17 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "ul" <ul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.rider: fix startup
-Date: Sun, 11 Sep 2022 02:47:50 +0000
-Message-ID: <189412.r1103223855@nixpkgs.nixlore.dev>
-In-Reply-To: <189412@nixpkgs.nixlore.dev>
-References: <189412@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install packages in user environment anymore on NixOS (22.05) `error: this derivation has bad 'meta.outputsToInstall' `
+Date: Sun, 11 Sep 2022 05:46:08 +0000
+Message-ID: <189555.c1242892415@nixpkgs.nixlore.dev>
+In-Reply-To: <189555@nixpkgs.nixlore.dev>
+References: <189555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189412#pullrequestreview-1103223855
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189555#issuecomment-1242892415
+X-GitHub-Login: ul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+FWIW my problem was resolved by running `nix-env -u --always` (the `--always` flag is what made the difference and fixed the setup).
