@@ -1,19 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coqPackages.mkCoqDerivation: add a lib.overrideCoqDerivation function
-Date: Sat, 10 Sep 2022 22:43:03 +0000
-Message-ID: <188766.c1242815240@nixpkgs.nixlore.dev>
-In-Reply-To: <188766@nixpkgs.nixlore.dev>
-References: <188766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/listmonk: init module
+Date: Sun, 11 Sep 2022 02:28:46 +0000
+Message-ID: <188949.r1103220980@nixpkgs.nixlore.dev>
+In-Reply-To: <188949@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188766#issuecomment-1242815240
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#pullrequestreview-1103220980
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Agreed that adding such a function makes sense. Shouldn't it be mentioned in https://nixos.org/manual/nixpkgs/unstable/#sec-language-coq?
+Approved.
 
-Yeah, that sounds like a good idea.
+LGTM with the caveat that I hate when software forces us into adding a setting called `mutableSettings` because there is never a really good answer for that :man_shrugging:
 
-This PR should be ready to go, so how about we merge it in, and then I'll send a follow-up PR updating the Coq section of the Nixpkgs manual with an explanation of this `overrideCoqDerivation` function.
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
