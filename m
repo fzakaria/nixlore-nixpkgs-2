@@ -1,20 +1,56 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sheldon Neuberger" <sneuberger@snapchat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] liblqr: fix compilation on x86_64_darwin
-Date: Sun, 11 Sep 2022 23:27:25 +0000
-Message-ID: <190858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblqr: fix compilation on x86_64_darwin
+Date: Sun, 11 Sep 2022 23:27:26 +0000
+Message-ID: <190858.patch.c6664eda2f98@nixpkgs.nixlore.dev>
+In-Reply-To: <190858@nixpkgs.nixlore.dev>
+References: <190858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190858/commits/c6664eda2f98a0d45484e736f11d31101b10b37a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #190741.
+Add AppKit dependency, fixes error: "ld: file not found:
+/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit for
+architecture x86_64".
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 62020a5be1a4adde90f4599178d39ef41e652134)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190858
-base-commit: 68dfacf253d3e1618c4f7793b0fe519083e7d93e
+ pkgs/development/libraries/liblqr-1/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/liblqr-1/default.nix b/pkgs/development/libraries/liblqr-1/default.nix
+index 914cc0c2ab69..8986a03f5a6f 100644
+--- a/pkgs/development/libraries/liblqr-1/default.nix
++++ b/pkgs/development/libraries/liblqr-1/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon, AppKit }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblqr-1";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ Carbon ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Carbon AppKit ];
+   propagatedBuildInputs = [ glib ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24e0730bf80e..bae0a64d7456 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18805,7 +18805,7 @@ with pkgs;
+   libliftoff = callPackage ../development/libraries/libliftoff { };
+ 
+   liblqr1 = callPackage ../development/libraries/liblqr-1 {
+-    inherit (darwin.apple_sdk.frameworks) Carbon;
++    inherit (darwin.apple_sdk.frameworks) Carbon AppKit;
+   };
+ 
+   liblockfile = callPackage ../development/libraries/liblockfile { };
