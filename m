@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coqPackages.mkCoqDerivation: add a lib.overrideCoqDerivation function
-Date: Sun, 11 Sep 2022 08:45:40 +0000
-Message-ID: <188766.c1242918732@nixpkgs.nixlore.dev>
-In-Reply-To: <188766@nixpkgs.nixlore.dev>
-References: <188766@nixpkgs.nixlore.dev>
+Subject: Re: PrivateUserOwnership should be PrivateUsersOwnership in the systemd-nspawn module
+Date: Sun, 11 Sep 2022 11:11:05 +0000
+Message-ID: <189046.c1242940889@nixpkgs.nixlore.dev>
+In-Reply-To: <189046@nixpkgs.nixlore.dev>
+References: <189046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188766#issuecomment-1242918732
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189046#issuecomment-1242940889
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me.
+Thanks for reporting the issue. I created a PR to fix it.
