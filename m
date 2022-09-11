@@ -1,43 +1,60 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] multitail: 6.5.0 -> 6.5.2
-Date: Sun, 11 Sep 2022 08:45:36 +0000
-Message-ID: <190755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] multitail: 6.5.0 -> 6.5.2
+Date: Sun, 11 Sep 2022 08:45:37 +0000
+Message-ID: <190755.patch.fe87f6ee53bd@nixpkgs.nixlore.dev>
+In-Reply-To: <190755@nixpkgs.nixlore.dev>
+References: <190755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190755/commits/fe87f6ee53bd8093fce5b4a7dcfbf9f4d9f9204b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch also moves to use the github fork of multitail, which seems to be the maintained version of the project now.
+This patch also moves to use the github fork of multitail, which seems
+to be the maintained version of the project now.
 
 This update removes the need for patches.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190755
-base-commit: ecb8cf9f68b85b851a2d9c4aae061e7ba056c35e
+ pkgs/tools/misc/multitail/default.nix | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
+index b551d16480d4..4c48f102f497 100644
+--- a/pkgs/tools/misc/multitail/default.nix
++++ b/pkgs/tools/misc/multitail/default.nix
+@@ -1,24 +1,16 @@
+-{ lib, stdenv, fetchurl, fetchpatch, ncurses, pkg-config }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, ncurses, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.5.0";
++  version = "6.5.2";
+   pname = "multitail";
+ 
+-  src = fetchurl {
+-    url = "https://www.vanheusden.com/multitail/${pname}-${version}.tgz";
+-    sha256 = "1vd9vdxyxsccl64ilx542ya5vlw2bpg6gnkq1x8cfqy6vxvmx7dj";
++  src = fetchFromGitHub {
++    owner = "halturin";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-DMYcoHOaX4bToDE8qpXmg5tbTYGkiwtPJd0/qy4uD54=";
+   };
+ 
+-  patches = [
+-    # Fix pending upstream inclusion for ncurses-6.3:
+-    #  https://github.com/halturin/multitail/pull/4
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/halturin/multitail/commit/d7d10f3bce261074c116eba9f924b61f43777662.patch";
+-      sha256 = "0kyp9l6v92mz6d3h34j11gs5kh3sf2nv76mygqfxb800vd8r0cgg";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ ncurses ];
