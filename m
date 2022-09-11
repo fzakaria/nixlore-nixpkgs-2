@@ -1,25 +1,15 @@
-From: "jawuku" <jawuku@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: beautysh - a shell-script formatter for bash, written in Python
-Date: Sun, 11 Sep 2022 11:45:47 +0000
-Message-ID: <190774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-testmon: 1.3.5 -> 1.3.6
+Date: Sun, 11 Sep 2022 11:53:34 +0000
+Message-ID: <190745.merged.1662897214@nixpkgs.nixlore.dev>
+In-Reply-To: <190745@nixpkgs.nixlore.dev>
+References: <190745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190774
-X-GitHub-Login: jawuku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-From the website : "_This program takes upon itself the hard task of beautifying Bash scripts_"
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/beautysh/
-* source URL: https://github.com/lovesegfault/beautysh
-* license: MIT
-* platforms: any
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190774
+Merged into master as f220dd6c5d701a6f983c558cab83b91739874f6d.
