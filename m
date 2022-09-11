@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastcore: 1.5.25 -> 1.5.26
-Date: Sun, 11 Sep 2022 17:48:49 +0000
-Message-ID: <190715.merged.1662918529@nixpkgs.nixlore.dev>
-In-Reply-To: <190715@nixpkgs.nixlore.dev>
-References: <190715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.27.2 -> 0.27.3
+Date: Sun, 11 Sep 2022 17:49:10 +0000
+Message-ID: <190808.r1103335361@nixpkgs.nixlore.dev>
+In-Reply-To: <190808@nixpkgs.nixlore.dev>
+References: <190808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190715
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190808#pullrequestreview-1103335361
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b929c52377aafd4b94653d4e2f0dc66bc288357.
+Approved.
+
+Reviewed-by: cyounkins <cyounkins@users.noreply.github.com>
