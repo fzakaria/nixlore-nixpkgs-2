@@ -1,33 +1,38 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackages.buildPython*: also output dist when using wheel
-Date: Sun, 11 Sep 2022 18:22:58 +0000
-Message-ID: <190824.patch.69ea4c8696f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] numactl: 2.0.15 -> 2.0.16
+Date: Sun, 11 Sep 2022 18:22:59 +0000
+Message-ID: <190824.patch.0afebbb8f85d@nixpkgs.nixlore.dev>
 In-Reply-To: <190824@nixpkgs.nixlore.dev>
 References: <190824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/69ea4c8696f175fb2f40dcbc40e598e10a29346d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/0afebbb8f85dabc00857c2575d05b74d57ea388c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typically the actual wheel will be unchanged, but it is possible we use
-the relax deps hook modifying the wheel.
 ---
- pkgs/development/interpreters/python/mk-python-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/numactl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index abb1ceb7879e..bdb4969bf164 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -109,7 +109,7 @@ else
- let
-   inherit (python) stdenv;
+diff --git a/pkgs/os-specific/linux/numactl/default.nix b/pkgs/os-specific/linux/numactl/default.nix
+index ac17a18273a7..28157ffe1677 100644
+--- a/pkgs/os-specific/linux/numactl/default.nix
++++ b/pkgs/os-specific/linux/numactl/default.nix
+@@ -2,13 +2,13 @@
  
--  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit"];
-+  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit" "wheel"];
+ stdenv.mkDerivation rec {
+   pname = "numactl";
+-  version = "2.0.15";
++  version = "2.0.16";
  
-   name_ = name;
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-mowDqCkAHDEV9AWCgAEWL0//sNMUk/K8w3eO7Wg+AwQ=";
++    sha256 = "sha256-aDKzkmvrPDzQl4n0KgeiU5LOLhQA0tmwzGiXvJDp7ZI=";
+   };
  
+   nativeBuildInputs = [ autoreconfHook ];
