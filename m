@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlib: init at 0.6.0
-Date: Sun, 11 Sep 2022 21:17:22 +0000
-Message-ID: <190765.merged.1662931042@nixpkgs.nixlore.dev>
-In-Reply-To: <190765@nixpkgs.nixlore.dev>
-References: <190765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: remove remaining nix store references from deps
+Date: Sun, 11 Sep 2022 21:28:05 +0000
+Message-ID: <190742.merged.1662931685@nixpkgs.nixlore.dev>
+In-Reply-To: <190742@nixpkgs.nixlore.dev>
+References: <190742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190742
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd7fb8d0208b3533f271a45297f501a131d9b923.
+Merged into master as f9544df64514e24bf2913a5462e69fdc1a89e08e.
