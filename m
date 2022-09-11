@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dendrite: 0.9.6 -> 0.9.7
-Date: Sun, 11 Sep 2022 16:11:30 +0000
-Message-ID: <190804.patch.f7e287cfd538@nixpkgs.nixlore.dev>
-In-Reply-To: <190804@nixpkgs.nixlore.dev>
-References: <190804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/language-frameworks/coq: add explanation of how to override packages
+Date: Sun, 11 Sep 2022 16:12:32 +0000
+Message-ID: <190795.rc967852605@nixpkgs.nixlore.dev>
+In-Reply-To: <190795.rc967849646@nixpkgs.nixlore.dev>
+References: <190795@nixpkgs.nixlore.dev> <190795.rc967849646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190804/commits/f7e287cfd5382f6746b7da35e8602952c014ea32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190795#discussion_r967852605
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+> @@ -88,3 +88,58 @@ with lib; mkCoqDerivation {
+> [...]
+> +
+> +```nix
+> +coqPackages.multinomials.override {
+> +  version = "1.5.1";
+> +}
+> +```
+> +
+> +Note that the derivation has to already know about the version you're trying to pass in.  For instance, the `multinomials` derivation above knows about the versions `1.5.2`, `1.5.1`, `1.5.0`, `1.5.0`, `1.4`, `1.3`, `1.2`, `1.1`, and `1.0`.  But if you tried to pass in version `2.0`, you would get a failure when you tried to build.  See the next section for how to add new versions.
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index cd7b56e12706..299e4e60ab61 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    sha256 = "sha256-IkskR/30vu/RYuCvIH3trPte0MkYhgWzHLBmb325bhM=";
-+    sha256 = "sha256-Q9HqXy9f2pISFG7peMEzcndIKzNT1Nh1zU1XEUnJ00c=";
-   };
- 
--  vendorSha256 = "sha256-U3buvPu2mZh79DwKYrSj1Y0x3gNjuKscOyAWNKeloXQ=";
-+  vendorSha256 = "sha256-Wi2Sy9cSKAawjZUFRE8ydRjQx5mcSGcIGSsTWgbVr7s=";
- 
-   # some tests are racy, re-enable once upstream has fixed them
-   doCheck = false;
+This kind of stuff should definitely be noted.
