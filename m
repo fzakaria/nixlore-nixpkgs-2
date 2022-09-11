@@ -1,17 +1,23 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fetch Mix packages in buildPhase
-Date: Sun, 11 Sep 2022 03:34:19 +0000
-Message-ID: <190477.r1103230122@nixpkgs.nixlore.dev>
-In-Reply-To: <190477@nixpkgs.nixlore.dev>
-References: <190477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix: inline forAllSystems
+Date: Sun, 11 Sep 2022 05:38:28 +0000
+Message-ID: <190527.rc967761743@nixpkgs.nixlore.dev>
+In-Reply-To: <190527.rc967292102@nixpkgs.nixlore.dev>
+References: <190527@nixpkgs.nixlore.dev> <190527.rc967292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190477#pullrequestreview-1103230122
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527#discussion_r967761743
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/flake.nix b/flake.nix
+> @@ -10,9 +10,6 @@
+>        };
+>  
+>        lib = import ./lib;
+> -
+> -      forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f system);
 
-Reviewed-by: bhankas <bhankas@users.noreply.github.com>
+I do not like unused code in code bases.
