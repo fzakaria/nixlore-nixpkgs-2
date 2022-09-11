@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `7554374d`
-Date: Sat, 10 Sep 2022 06:17:32 +0000
-Message-ID: <183172.closed.1662790652@nixpkgs.nixlore.dev>
-In-Reply-To: <183172@nixpkgs.nixlore.dev>
-References: <183172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vte: fix cross
+Date: Sun, 11 Sep 2022 07:45:48 +0000
+Message-ID: <183278.c1242909310@nixpkgs.nixlore.dev>
+In-Reply-To: <183278@nixpkgs.nixlore.dev>
+References: <183278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183172
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183278#issuecomment-1242909310
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is not a good change, as explained above.  Really it should just be marked broken on old GCC.  There's nothing we can do apart from manually override GCC to a newer version for all dependents, or update GCC on aarch64.
