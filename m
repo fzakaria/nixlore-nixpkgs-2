@@ -1,23 +1,30 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: convert patchPhase to postPatch
-Date: Sun, 11 Sep 2022 15:08:03 +0000
-Message-ID: <190790.rc967843776@nixpkgs.nixlore.dev>
-In-Reply-To: <190790.patch.54bac09fa795@nixpkgs.nixlore.dev>
-References: <190790@nixpkgs.nixlore.dev> <190790.patch.54bac09fa795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fusuma: 1.3.0 -> 2.4.1, fusumaPlugins init
+Date: Sun, 11 Sep 2022 15:09:36 +0000
+Message-ID: <190783.rc967844005@nixpkgs.nixlore.dev>
+In-Reply-To: <190783.patch.758f1ec30dee@nixpkgs.nixlore.dev>
+References: <190783@nixpkgs.nixlore.dev> <190783.patch.758f1ec30dee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190790#discussion_r967843776
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783#discussion_r967844005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/3/common.nix b/pkgs/applications/editors/sublime/3/common.nix
-> @@ -43,7 +43,7 @@ in let
->      nativeBuildInputs = [ zip unzip makeWrapper wrapGAppsHook ];
->  
->      # make exec.py in Default.sublime-package use own bash with an LD_PRELOAD instead of "/bin/bash"
-> -    patchPhase = ''
-> +    postPatch = ''
+> diff --git a/pkgs/tools/inputmethods/fusuma/plugins.nix b/pkgs/tools/inputmethods/fusuma/plugins.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    gemdir = ./fusuma-plugin-wmctrl;
+> +    exes = [ "fusuma-wmctrl" ];
+> +
+> +    nativeBuildInputs = [ makeWrapper ];
+> +
+> +    postBuild = ''
+> +    wrapProgram "$out/bin/fusuma-wmctrl" \
+> +      --prefix PATH : ${lib.makeBinPath [ libinput fusuma ]}
 
-This shouldn't run the hooks if it isn't a phase.
+```suggestion
+      wrapProgram "$out/bin/fusuma-wmctrl" \
+        --prefix PATH : ${lib.makeBinPath [ libinput fusuma ]}
+```
