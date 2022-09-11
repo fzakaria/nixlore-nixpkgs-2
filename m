@@ -1,19 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Sun, 11 Sep 2022 12:21:08 +0000
-Message-ID: <189539.c1242952971@nixpkgs.nixlore.dev>
-In-Reply-To: <189539@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Systemd journal remote and related
+Date: Sun, 11 Sep 2022 13:21:21 +0000
+Message-ID: <189277.rc967828070@nixpkgs.nixlore.dev>
+In-Reply-To: <189277.rc960743677@nixpkgs.nixlore.dev>
+References: <189277@nixpkgs.nixlore.dev> <189277.rc960743677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1242952971
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277#discussion_r967828070
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka Firstly, Node 14 does not support using Git dependencies from a cache, see https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1238844236 -- that's why it's trying to run Git. This should probably be made clear somehow so this isn't confusing people.
+> diff --git a/nixos/tests/common/systemd-journal-remote/ca.cert.pem b/nixos/tests/common/systemd-journal-remote/ca.cert.pem
+> @@ -0,0 +1,20 @@
+> +-----BEGIN CERTIFICATE-----
 
-Secondly, the error you're receiving on Node 18 is actually covering up another error. Can you provide full logs? There should be an error right above it, which is the actual error you're running into. This should also probably be made clearer, to avoid confusion.
-
-Without looking at the full logs, I'm guessing this is failing on Node 18 because the lockfile you're using is for a version 1 lockfile. Can you try updating it to version 2 (run `npm install` with a recent version of npm) and try again?
+I think the expiry date on these is waaay in the future. Iirc the main reason to commit these to git is that you want to be able to add the same set of trusted CA certs to each test VM on creation. However, I'm in full agreement that we should avoid this. We can probably make it so that the CA certs can be generated + distributed at build time. I'll look into this for the acme tests and report back
