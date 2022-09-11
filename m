@@ -1,33 +1,26 @@
-From: "Tomasz Hanc" <7013293+tomaszhanc@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: 8.1.9 -> 8.1.10
-Date: Sun, 11 Sep 2022 20:56:19 +0000
-Message-ID: <190848.patch.0a586cd4d5e8@nixpkgs.nixlore.dev>
-In-Reply-To: <190848@nixpkgs.nixlore.dev>
-References: <190848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ludusavi: init at 0.15.0
+Date: Sun, 11 Sep 2022 21:01:26 +0000
+Message-ID: <190834.rc967887559@nixpkgs.nixlore.dev>
+In-Reply-To: <190834.rc967881735@nixpkgs.nixlore.dev>
+References: <190834@nixpkgs.nixlore.dev> <190834.rc967881735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190848/commits/0a586cd4d5e82bcf949a3734c0cf48b73c03bfe1
-X-GitHub-Login: tomaszhanc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190834#discussion_r967887559
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/backup/ludusavi/default.nix b/pkgs/applications/backup/ludusavi/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, rustPlatform, fetchCrate, cmake, pkg-config, freetype, expat,libX11 ,xorg,fontconfig}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "ludusavi";
+> +  version = "0.12.1";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-ipZW3p+/Pqam4sAYLXMKMibjEH0pMCDfOFAZaCqes3k=";
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 37e471601ddb..8f3f41248309 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.9";
--    hash = "sha256-nrsOLlcdtv1ZMEKNyy0Z7T4FAzjsHxNHwoLK6S/Ahv8=";
-+    version = "8.1.10";
-+    hash = "sha256-LejgQCKF98Voh97+ZRkiMIre1YumC+/PO3dyAgnjHxA=";
-   });
- 
- in
+`fetchCrate` does not have a `hash` input
