@@ -1,34 +1,27 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install packages in user environment anymore on NixOS (22.05) `error: this derivation has bad 'meta.outputsToInstall' `
-Date: Sun, 11 Sep 2022 07:02:10 +0000
-Message-ID: <189555.c1242901397@nixpkgs.nixlore.dev>
-In-Reply-To: <189555@nixpkgs.nixlore.dev>
-References: <189555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gnome shell extension pano
+Date: Sun, 11 Sep 2022 07:20:11 +0000
+Message-ID: <189091.rc967774264@nixpkgs.nixlore.dev>
+In-Reply-To: <189091.rc959408442@nixpkgs.nixlore.dev>
+References: <189091@nixpkgs.nixlore.dev> <189091.rc959408442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189555#issuecomment-1242901397
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r967774264
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW my problem was resolved by running `nix-env -u --always` (the `--always` flag is what made the difference and fixed the setup).
+> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    mkdir -p "$out/share/gnome-shell/extensions/${uuid}"
+> +    cp -r dist/* "$out/share/gnome-shell/extensions/${uuid}/"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Next-gen Clipboard Manager for Gnome Shell";
+> +    license = licenses.gpl2;
 
-It worked here too !
-
-```console
-[remy@typhoon:~]$ nix-env -iA nixos.jq
-installing 'jq-1.6'
-building '/nix/store/3wjvna39byy1h06yaw2dm2zgb2wb8ixg-user-environment.drv'...
-
-```
-
-Looking at the manual, it says:
-
-```
-• --always
-  In addition to upgrading to newer versions, also “upgrade” to derivations that have the same or a lower version. I.e., derivations may actually be downgraded depending on what is available  in  the
-  active Nix expression.
-```
-
-So I guess at some point, there was something broken in nix (weird, because my new nix has not been upgraded, it's still "nix (Nix) 2.9.1"), and it was not updating…
+fixed
