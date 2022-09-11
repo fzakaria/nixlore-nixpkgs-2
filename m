@@ -1,22 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatip: init at 1.1
-Date: Sun, 11 Sep 2022 01:23:22 +0000
-Message-ID: <190733.rc967728319@nixpkgs.nixlore.dev>
-In-Reply-To: <190733.patch.208d98a79e23@nixpkgs.nixlore.dev>
-References: <190733@nixpkgs.nixlore.dev> <190733.patch.208d98a79e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows: fix manual-rendering.yml
+Date: Sun, 11 Sep 2022 01:24:27 +0000
+Message-ID: <190736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190733#discussion_r967728319
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190736
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/whatip/default.nix b/pkgs/tools/networking/whatip/default.nix
-> @@ -0,0 +1,64 @@
-> +{ lib
-> +, stdenv
+the check command didn't set NIX_PATH, so compare-manuals.sh (which is a nix-shell script) failed.
 
-This one's unused
-```suggestion
-```
+checked that the resuting workflow runs properly on a fork that skips the cachix actions because credentials are missing there, it ran fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190736
+base-commit: f81206f930d6b8929206d80070cfadd8e431a1f6
