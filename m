@@ -1,21 +1,32 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Systemd journal remote and related
-Date: Sun, 11 Sep 2022 18:07:26 +0000
-Message-ID: <189277.rc967866474@nixpkgs.nixlore.dev>
-In-Reply-To: <189277.rc960743677@nixpkgs.nixlore.dev>
-References: <189277@nixpkgs.nixlore.dev> <189277.rc960743677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firebird: refactor
+Date: Sun, 11 Sep 2022 18:35:49 +0000
+Message-ID: <189495.c1243019081@nixpkgs.nixlore.dev>
+In-Reply-To: <189495@nixpkgs.nixlore.dev>
+References: <189495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189277#discussion_r967866474
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#issuecomment-1243019081
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/systemd-journal-remote/ca.cert.pem b/nixos/tests/common/systemd-journal-remote/ca.cert.pem
-> @@ -0,0 +1,20 @@
-> +-----BEGIN CERTIFICATE-----
+Result of `nixpkgs-review pr 189495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Heh and I was quickly reminded why it was done this way: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505410235 
+  6 packages marked as broken and skipped:
 
-So I'm indifferent about keeping or not keeping the certs in the store. On one hand, it avoids the issue described in that linked comment chain, on the other it's very unlikely that the tests would run across hosts in such a way that two different sources of that derivation may be used in a single execution? The test suite and VM images are all built at once, so despite the possibility of the derivation being impure surely it'll never cause an issue in practise?
+- fileshelter
+- firebird
+- firebird_3
+- flamerobin
+- wt
+- wt3
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package built:
+
+- firebird_2_5
