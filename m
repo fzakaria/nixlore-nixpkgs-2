@@ -1,49 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] cpython: fix build with libxcrypt
-Date: Sun, 11 Sep 2022 18:24:31 +0000
-Message-ID: <190824.patch.194d85224292@nixpkgs.nixlore.dev>
-In-Reply-To: <190824@nixpkgs.nixlore.dev>
-References: <190824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostwriter: 2.1.4 -> 2.1.5
+Date: Sun, 11 Sep 2022 18:25:33 +0000
+Message-ID: <190816.merged.1662920733@nixpkgs.nixlore.dev>
+In-Reply-To: <190816@nixpkgs.nixlore.dev>
+References: <190816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/194d852242928d46be6313dc82821ee13b25114f
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190816
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/cpython/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index ddf0a5548475..424258167150 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -14,6 +14,7 @@
- , bluez ? null, bluezSupport ? false
- , zlib
- , tzdata ? null
-+, libxcrypt
- , self
- , configd
- , autoreconfHook
-@@ -353,6 +354,9 @@ in with passthru; stdenv.mkDerivation {
-     # Never even try to use lchmod on linux,
-     # don't rely on detecting glibc-isms.
-     "ac_cv_func_lchmod=no"
-+  ] ++ optionals (libxcrypt != null) [
-+    "CFLAGS=-I${libxcrypt}/include"
-+    "LIBS=-L${libxcrypt}/lib"
-   ] ++ optionals tzdataSupport [
-     "--with-tzpath=${tzdata}/share/zoneinfo"
-   ] ++ optional static "LDFLAGS=-static";
-@@ -388,7 +392,7 @@ in with passthru; stdenv.mkDerivation {
-   postInstall = let
-     # References *not* to nuke from (sys)config files
-     keep-references = concatMapStringsSep " " (val: "-e ${val}") ([
--      (placeholder "out")
-+      (placeholder "out") libxcrypt
-     ] ++ optionals tzdataSupport [
-       tzdata
-     ]);
+Merged into master as aedf5a31db15d470ec51dbb698567911618c2699.
