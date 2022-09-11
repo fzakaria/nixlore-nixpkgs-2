@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fix darwin build
-Date: Sun, 11 Sep 2022 01:19:55 +0000
-Message-ID: <189222.c1242835060@nixpkgs.nixlore.dev>
-In-Reply-To: <189222@nixpkgs.nixlore.dev>
-References: <189222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.rider: fix startup
+Date: Sun, 11 Sep 2022 02:47:50 +0000
+Message-ID: <189412.r1103223855@nixpkgs.nixlore.dev>
+In-Reply-To: <189412@nixpkgs.nixlore.dev>
+References: <189412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189222#issuecomment-1242835060
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189412#pullrequestreview-1103223855
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #190734 for `release-22.05`.
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>
