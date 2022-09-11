@@ -1,20 +1,16 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblqr1: fix build on Darwin
-Date: Sun, 11 Sep 2022 19:29:12 +0000
-Message-ID: <190831.patch.09a8c1b440a6@nixpkgs.nixlore.dev>
-In-Reply-To: <190831@nixpkgs.nixlore.dev>
-References: <190831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblqr1: fix build on Darwin
+Date: Sun, 11 Sep 2022 19:31:38 +0000
+Message-ID: <190832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190831/commits/09a8c1b440a6afc4d7ddbd2d2369436a45d17b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190832
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this patch, we sometimes get the following error when building
-this derivation:
-
+Without this patch, we sometimes get the following error when building this derivation:
 ```
 error: builder for '/nix/store/yhfv2ng67l39z4ycs3ik733ammssm90l-liblqr-1-0.4.2.drv' failed with exit code 2;
        last 10 log lines:
@@ -29,47 +25,36 @@ error: builder for '/nix/store/yhfv2ng67l39z4ycs3ik733ammssm90l-liblqr-1-0.4.2.d
        > make[1]: Leaving directory '/private/tmp/nix-build-liblqr-1-0.4.2.drv-0/source'
        > make: *** [Makefile:242: all] Error 2
 ```
+It is not reproducible under all circumstances, but under the conditions where it can be reproduced is stable, and adding `AppKit` as a dependency helps fixing this issue.
 
-It is not reproducible under all circumstances, but under the
-conditions where it can be reproduced is stable, and adding `AppKit`
-as a dependency helps fixing this issue.
+This has happened before, but with the Carbon framework back then with this same derivation: https://github.com/NixOS/nixpkgs/pull/135630
 
-This has happened before, but with the Carbon framework back then with
-this same derivation: https://github.com/NixOS/nixpkgs/pull/135630
+(cherry picked from commit 09a8c1b440a6afc4d7ddbd2d2369436a45d17b9b)
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/liblqr-1/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                 | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/liblqr-1/default.nix b/pkgs/development/libraries/liblqr-1/default.nix
-index b9e6eeba0f3f..6b8c2ebeaa94 100644
---- a/pkgs/development/libraries/liblqr-1/default.nix
-+++ b/pkgs/development/libraries/liblqr-1/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon }:
-+{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon, AppKit }:
- 
- stdenv.mkDerivation rec {
-   pname = "liblqr-1";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = lib.optionals stdenv.isDarwin [ Carbon ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ Carbon AppKit ];
-   propagatedBuildInputs = [ glib ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1733a14dbb4..68f6aecac6e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19653,7 +19653,7 @@ with pkgs;
-   libliftoff = callPackage ../development/libraries/libliftoff { };
- 
-   liblqr1 = callPackage ../development/libraries/liblqr-1 {
--    inherit (darwin.apple_sdk.frameworks) Carbon;
-+    inherit (darwin.apple_sdk.frameworks) Carbon AppKit;
-   };
- 
-   liblockfile = callPackage ../development/libraries/liblockfile { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/190832
+base-commit: 68dfacf253d3e1618c4f7793b0fe519083e7d93e
