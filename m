@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ranfdev" <ranfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] go_1_18: 1.18.5 -> 1.18.6
-Date: Sun, 11 Sep 2022 05:44:43 +0000
-Message-ID: <190102.merged.1662875083@nixpkgs.nixlore.dev>
-In-Reply-To: <190102@nixpkgs.nixlore.dev>
-References: <190102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.2.0 -> 0.4.0
+Date: Sun, 11 Sep 2022 07:05:33 +0000
+Message-ID: <190223.c1242901946@nixpkgs.nixlore.dev>
+In-Reply-To: <190223@nixpkgs.nixlore.dev>
+References: <190223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190102
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190223#issuecomment-1242901946
+X-GitHub-Login: ranfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 3b46a31bc169713c566496bec1b9cd9f4929db58.
+For some reason `video-trimmer` doesn't build.
+```
+error: builder for '/nix/store/3q20a29gsqfwv95i3pid2z7cjl0jk54m-video-trimmer-0.7.1.drv' failed with exit code 1;
+       last 10 log lines:
+       >     from .lsp import LanguageServer
+       >   File "/nix/store/1ni6rqbzmgrvd9pah4rq2rz6vhlvjpwa-blueprint-compiler-0.4.0/lib/python3.10/site-packages/blueprintcompiler/lsp.py", line 24, in <module>
+       >     from .completions import complete
+       >   File "/nix/store/1ni6rqbzmgrvd9pah4rq2rz6vhlvjpwa-blueprint-compiler-0.4.0/lib/python3.10/site-packages/blueprintcompiler/completions.py", line 22, in <module>
+       >     from . import gir, language
+       >   File "/nix/store/1ni6rqbzmgrvd9pah4rq2rz6vhlvjpwa-blueprint-compiler-0.4.0/lib/python3.10/site-packages/blueprintcompiler/gir.py", line 24, in <module>
+       >     import gi # type: ignore
+       > ModuleNotFoundError: No module named 'gi'
+       > [21/23] Generating data/org.gnome.gitlab.YaLTeR.VideoTrimmer.metainfo.xml with a custom command
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/3q20a29gsqfwv95i3pid2z7cjl0jk54m-video-trimmer-0.7.1.drv'.
+error: 1 dependencies of derivation '/nix/store/hcd1hfx7fvhzcz09lxs3ixybbd5im0pj-review-shell.drv' failed to build
+```
+The app `dialect` builds fine though
