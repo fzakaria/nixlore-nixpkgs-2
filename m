@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fusuma: 1.3.0 -> 2.4.1, fusumaPlugins init
-Date: Sun, 11 Sep 2022 15:10:25 +0000
-Message-ID: <190783.r1103317427@nixpkgs.nixlore.dev>
-In-Reply-To: <190783@nixpkgs.nixlore.dev>
-References: <190783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cachix-agent: fix a typo
+Date: Sun, 11 Sep 2022 15:11:01 +0000
+Message-ID: <190792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783#pullrequestreview-1103317427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190792
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190792
+base-commit: 5b5799403ecf1e80d0052652a764c2f397d80c69
