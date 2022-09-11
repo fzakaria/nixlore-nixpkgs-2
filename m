@@ -1,12 +1,12 @@
 From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pizarra: init at 1.7.3
-Date: Sun, 11 Sep 2022 07:25:07 +0000
-Message-ID: <190190.rc967774833@nixpkgs.nixlore.dev>
+Date: Sun, 11 Sep 2022 07:31:15 +0000
+Message-ID: <190190.rc967775652@nixpkgs.nixlore.dev>
 In-Reply-To: <190190.rc967684683@nixpkgs.nixlore.dev>
 References: <190190@nixpkgs.nixlore.dev> <190190.rc967684683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190190#discussion_r967774833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190190#discussion_r967775652
 X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ wrapGAppsHook glib pkg-config gdk-pixbuf ];
 
-As far as I've managed to figure out, `gdk-pixbuf` needs to be present, otherwise I don't get the SVG support for the icons.
-I'm not sure if `glib` is needed or not (testing it out right now).
+`glib` isn't needed for compilation, as it compiles successfully and runs fine.
