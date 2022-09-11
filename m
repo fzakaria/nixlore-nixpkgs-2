@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.25.35 -> 0.25.40, patch & optional dependencies
-Date: Sun, 11 Sep 2022 09:04:13 +0000
-Message-ID: <187983.c1242921613@nixpkgs.nixlore.dev>
-In-Reply-To: <187983@nixpkgs.nixlore.dev>
-References: <187983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nbclient: 0.6.6 -> 0.6.8
+Date: Sun, 11 Sep 2022 11:04:47 +0000
+Message-ID: <187996.c1242939886@nixpkgs.nixlore.dev>
+In-Reply-To: <187996@nixpkgs.nixlore.dev>
+References: <187996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187983#issuecomment-1242921613
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187996#issuecomment-1242939886
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Coolio, thanks
+@SuperSandro2000 Done
