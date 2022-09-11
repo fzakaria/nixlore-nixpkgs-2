@@ -1,62 +1,64 @@
 From: "Andriyansyah Nurrachman" <58850480+LazyGeniusMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fusumaPlugins.keypress: init at 0.5.0
-Date: Sun, 11 Sep 2022 14:28:59 +0000
-Message-ID: <190783.patch.a094eba9af42@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] fusumaPlugins.sendkey: init at 0.6.4
+Date: Sun, 11 Sep 2022 14:29:00 +0000
+Message-ID: <190783.patch.8debbfe20ada@nixpkgs.nixlore.dev>
 In-Reply-To: <190783@nixpkgs.nixlore.dev>
 References: <190783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783/commits/a094eba9af42a95f74e8943e7b6b1e27d3ecf92e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783/commits/8debbfe20ada0885df44c9f69143fa3022be0957
 X-GitHub-Login: LazyGeniusMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fusuma/fusuma-plugin-keypress/Gemfile     |  2 ++
- .../fusuma-plugin-keypress/Gemfile.lock       | 15 ++++++++++++
- .../fusuma/fusuma-plugin-keypress/gemset.nix  | 23 +++++++++++++++++++
- pkgs/tools/inputmethods/fusuma/plugins.nix    | 16 +++++++++++++
- 4 files changed, 56 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile.lock
- create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/gemset.nix
+ .../fusuma/fusuma-plugin-sendkey/Gemfile      |  2 ++
+ .../fusuma/fusuma-plugin-sendkey/Gemfile.lock | 17 ++++++++++
+ .../fusuma/fusuma-plugin-sendkey/gemset.nix   | 33 +++++++++++++++++++
+ pkgs/tools/inputmethods/fusuma/plugins.nix    | 23 +++++++++++++
+ 4 files changed, 75 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile.lock
+ create mode 100644 pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/gemset.nix
 
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile
 new file mode 100644
-index 000000000000..e7f73d2c40ac
+index 000000000000..30f13f095710
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile
 @@ -0,0 +1,2 @@
 +source 'https://rubygems.org'
-+gem 'fusuma-plugin-appmatcher'
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile.lock
++gem 'fusuma-plugin-sendkey'
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile.lock
 new file mode 100644
-index 000000000000..8370b5eb7032
+index 000000000000..8685d84bbe9e
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/Gemfile.lock
-@@ -0,0 +1,15 @@
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/Gemfile.lock
+@@ -0,0 +1,17 @@
 +GEM
 +  remote: https://rubygems.org/
 +  specs:
 +    fusuma (2.4.1)
-+    fusuma-plugin-keypress (0.5.0)
++    fusuma-plugin-sendkey (0.6.4)
 +      fusuma (~> 2.0)
++      revdev
++    revdev (0.2.1)
 +
 +PLATFORMS
 +  ruby
 +
 +DEPENDENCIES
-+  fusuma-plugin-keypress
++  fusuma-plugin-sendkey
 +
 +BUNDLED WITH
 +   2.1.4
-diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/gemset.nix b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/gemset.nix
+diff --git a/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/gemset.nix b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/gemset.nix
 new file mode 100644
-index 000000000000..34ad36492920
+index 000000000000..774b4e1499e0
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-keypress/gemset.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/tools/inputmethods/fusuma/fusuma-plugin-sendkey/gemset.nix
+@@ -0,0 +1,33 @@
 +{
 +  fusuma = {
 +    groups = ["default"];
@@ -68,37 +70,54 @@ index 000000000000..34ad36492920
 +    };
 +    version = "2.4.1";
 +  };
-+  fusuma-plugin-keypress = {
-+    dependencies = ["fusuma"];
++  fusuma-plugin-sendkey = {
++    dependencies = ["fusuma" "revdev"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "150b9pjwyws8fscgpsrqvljs1q5hs7g0yxvj0z185f27m6vfc0vr";
++      sha256 = "091w1mjankn5iymawqjsn23qmjl7alvlrjsy602d77xsmakbv582";
 +      type = "gem";
 +    };
-+    version = "0.5.0";
++    version = "0.6.4";
++  };
++  revdev = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1b6zg6vqlaik13fqxxcxhd4qnkfgdjnl4wy3a1q67281bl0qpsz9";
++      type = "gem";
++    };
++    version = "0.2.1";
 +  };
 +}
 diff --git a/pkgs/tools/inputmethods/fusuma/plugins.nix b/pkgs/tools/inputmethods/fusuma/plugins.nix
-index 57b73f28a4bc..2a4b9cfbd47e 100644
+index 2a4b9cfbd47e..bd73de549924 100644
 --- a/pkgs/tools/inputmethods/fusuma/plugins.nix
 +++ b/pkgs/tools/inputmethods/fusuma/plugins.nix
-@@ -22,4 +22,20 @@
+@@ -38,4 +38,27 @@
        platforms = platforms.linux;
      };
    };
 +
-+  keypress = bundlerApp {
-+    pname = "fusuma-plugin-keypress";
-+    gemdir = ./fusuma-plugin-keypress;
-+    exes = [ "fusuma-keypress" ];
-+                            
-+    passthru.updateScript = bundlerUpdateScript "fusuma-plugin-keypress";
++  sendkey = bundlerApp {
++    pname = "fusuma-plugin-sendkey";
++    gemdir = ./fusuma-plugin-sendkey;
++    exes = [ "fusuma-sendkey" ];
++    
++    nativeBuildInputs = [ makeWrapper ];
++    
++    postBuild = ''
++    wrapProgram "$out/bin/fusuma-sendkey" \
++      --prefix PATH : ${lib.makeBinPath [ libinput fusuma ]}
++    '';
++    
++    passthru.updateScript = bundlerUpdateScript "fusuma-plugin-sendkey";
 +    
 +    meta = with lib; {
-+      description = "Keypress combination plugin for Fusuma";
-+      homepage = "https://github.com/iberianpig/fusuma-plugin-keypress";
++      description = "Send virtual keyboard events plugin for Fusuma";
++      homepage = "https://github.com/iberianpig/fusuma-plugin-sendkey";
 +      license = licenses.mit;
 +      maintainers = with maintainers; [ lazygeniusman ];
 +      platforms = platforms.linux;
