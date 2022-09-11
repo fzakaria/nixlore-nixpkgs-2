@@ -1,42 +1,69 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/testers: testVersion -> testers.testVersion, add example
-Date: Sun, 11 Sep 2022 17:53:28 +0000
-Message-ID: <190818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/testers: testVersion -> testers.testVersion, add example
+Date: Sun, 11 Sep 2022 17:53:29 +0000
+Message-ID: <190818.patch.6c40872147f3@nixpkgs.nixlore.dev>
+In-Reply-To: <190818@nixpkgs.nixlore.dev>
+References: <190818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190818/commits/6c40872147f3159634e7c9db64229e9ae1f76090
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This fixes the invocation of `testVersion` in the manual, it got moved to `testers` a bit ago. Also adds an example which explains the output needs to match `version` exactly, as that wasn't immediately apparent to me.
-
-Fixes #190524
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190818
-base-commit: 742604c1056b026257c9f0bd08da23f371e4ee3a
+ doc/builders/testers.chapter.md | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/doc/builders/testers.chapter.md b/doc/builders/testers.chapter.md
+index c6fb71de0180..ad1e1036d508 100644
+--- a/doc/builders/testers.chapter.md
++++ b/doc/builders/testers.chapter.md
+@@ -14,19 +14,25 @@ for example when using an 'old' hash in a fixed-output derivation.
+ Examples:
+ 
+ ```nix
+-passthru.tests.version = testVersion { package = hello; };
++passthru.tests.version = testers.testVersion { package = hello; };
+ 
+-passthru.tests.version = testVersion {
++passthru.tests.version = testers.testVersion {
+   package = seaweedfs;
+   command = "weed version";
+ };
+ 
+-passthru.tests.version = testVersion {
++passthru.tests.version = testers.testVersion {
+   package = key;
+   command = "KeY --help";
+   # Wrong '2.5' version in the code. Drop on next version.
+   version = "2.5";
+ };
++
++passthru.tests.version = testers.testVersion {
++  package = ghr;
++  # The output needs to contain the 'version' string without any prefix or suffix.
++  version = "v${version}";
++};
+ ```
+ 
+ ## `testEqualDerivation` {#tester-testEqualDerivation}
+@@ -42,7 +48,7 @@ Otherwise, the build log explains the difference via `nix-diff`.
+ Example:
+ 
+ ```nix
+-testEqualDerivation
++testers.testEqualDerivation
+   "The hello package must stay the same when enabling checks."
+   hello
+   (hello.overrideAttrs(o: { doCheck = true; }))
+@@ -73,7 +79,7 @@ fixed output derivation.
+ Example:
+ 
+ ```nix
+-tests.fetchgit = invalidateFetcherByDrvHash fetchgit {
++tests.fetchgit = testers.invalidateFetcherByDrvHash fetchgit {
+   name = "nix-source";
+   url = "https://github.com/NixOS/nix";
+   rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
