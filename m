@@ -1,36 +1,17 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.sqlite3: simplify build flags
-Date: Sun, 11 Sep 2022 23:31:12 +0000
-Message-ID: <190859.patch.5f4bfbbe11d5@nixpkgs.nixlore.dev>
-In-Reply-To: <190859@nixpkgs.nixlore.dev>
-References: <190859@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx: PIL import error when editing documents
+Date: Sun, 11 Sep 2022 23:35:23 +0000
+Message-ID: <190850.c1243068316@nixpkgs.nixlore.dev>
+In-Reply-To: <190850@nixpkgs.nixlore.dev>
+References: <190850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190859/commits/5f4bfbbe11d5042071b41b9fc361daf24366682c
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190850#issuecomment-1243068316
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+It looks like it's an issue specific to using the unstable package on the stable release. My guess is that the service config invokes the webserver with stable gunicorn (with gunicorn) but with the unstable paperless package environment, which doesn't mix well (esp. when they both use different Python versions).
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index c266319fa345..14d6cb3a9687 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -641,11 +641,10 @@ in
- 
-   sqlite3 = attrs: if lib.versionAtLeast attrs.version "1.5.0"
-   then {
--    nativeBuildInputs = [ pkg-config sqlite.dev ];
--    buildInputs = [ sqlite.out ];
-+    nativeBuildInputs = [ pkg-config ];
-+    buildInputs = [ sqlite ];
-     buildFlags = [
-       "--enable-system-libraries"
--      "--with-pkg-config=${pkg-config}/bin/pkg-config"
-     ];
-   }
-   else {
+See https://github.com/NixOS/nixpkgs/blob/3a0710d12a9cf4dc07812b54f8d9f3a344445ee5/nixos/modules/services/misc/paperless.nix#L285 and https://github.com/NixOS/nixpkgs/blob/3a0710d12a9cf4dc07812b54f8d9f3a344445ee5/nixos/modules/services/misc/paperless.nix#L300
