@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Sun, 11 Sep 2022 11:46:23 +0000
-Message-ID: <189091.rc967812931@nixpkgs.nixlore.dev>
-In-Reply-To: <189091.rc959410891@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev> <189091.rc959410891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Sun, 11 Sep 2022 12:21:08 +0000
+Message-ID: <189539.c1242952971@nixpkgs.nixlore.dev>
+In-Reply-To: <189539@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r967812931
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1242952971
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    libgda
-> +    pango
-> +  ];
-> +
-> +  nodeModules = mkYarnModules {
-> +    inherit pname version;
-> +    name = "${pname}-modules-${version}";
-> +    packageJSON = ./package.json;
+@yu-re-ka Firstly, Node 14 does not support using Git dependencies from a cache, see https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1238844236 -- that's why it's trying to run Git. This should probably be made clear somehow so this isn't confusing people.
 
-I meant something like this: https://github.com/NixOS/nixpkgs/blob/0b00606cf7509ab568e541ac00ce6a4e605ee95b/pkgs/tools/misc/sharedown/default.nix#L88-L90
+Secondly, the error you're receiving on Node 18 is actually covering up another error. Can you provide full logs? There should be an error right above it, which is the actual error you're running into. This should also probably be made clearer, to avoid confusion.
+
+Without looking at the full logs, I'm guessing this is failing on Node 18 because the lockfile you're using is for a version 1 lockfile. Can you try updating it to version 2 (run `npm install` with a recent version of npm) and try again?
