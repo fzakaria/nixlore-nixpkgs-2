@@ -1,19 +1,20 @@
-From: "Snektron" <Snektron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hip: fix hip-config.cmake
-Date: Sun, 11 Sep 2022 22:20:34 +0000
-Message-ID: <190852.c1243054644@nixpkgs.nixlore.dev>
-In-Reply-To: <190852@nixpkgs.nixlore.dev>
-References: <190852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] xmind: 8-update8 -> 8-update9
+Date: Sun, 11 Sep 2022 22:24:10 +0000
+Message-ID: <190854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190852#issuecomment-1243054644
-X-GitHub-Login: Snektron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190854
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review found no issues on x86_64-linux:
-```
-2 packages built:
-blender-hip hip
-```
+Bot-based backport to `release-22.05`, triggered by a label in #190136.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190854
+base-commit: 68dfacf253d3e1618c4f7793b0fe519083e7d93e
