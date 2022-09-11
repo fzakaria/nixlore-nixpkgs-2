@@ -1,27 +1,15 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Sun, 11 Sep 2022 14:21:42 +0000
-Message-ID: <189091.rc967836888@nixpkgs.nixlore.dev>
-In-Reply-To: <189091.rc967780091@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev> <189091.rc967780091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legendary-gl: 0.20.27 -> 0.20.28
+Date: Sun, 11 Sep 2022 15:34:03 +0000
+Message-ID: <189456.c1242989334@nixpkgs.nixlore.dev>
+In-Reply-To: <189456@nixpkgs.nixlore.dev>
+References: <189456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r967836888
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189456#issuecomment-1242989334
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    hash = "sha256-VFJcPemwlucwUOCW4CNit6EB2CAmX1kYQeziAYP03os=";
-> +  };
-> +
-> +  yarnNix = stdenv.mkDerivation {
-> +    pname = "gnome-shell-extension-pano-yarn-nix";
-> +    name = "gnome-shell-extension-pano-yarn-nix-${version}";
-> +    version = "${version}";
-> +    src = panoSource;
-
-I see. Thank you for your help. I reverted back to using pre-generated yarn.nix.
+[There are reports of login not working on stable](https://matrix.to/#/!KEJUbONnoBpiYKGWEq:nixos.org/$xzqA5uQdvgJ7n3zetFRWAu9jcJDfDq4nLY0TArpu6Ew?via=nixos.org&via=matrix.org&via=tchncs.de), I think therefore this should be backported.
