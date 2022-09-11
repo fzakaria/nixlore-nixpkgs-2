@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pulumi-aws: 5.10.0 -> 5.13.0
-Date: Sun, 11 Sep 2022 15:36:20 +0000
-Message-ID: <190500.merged.1662910580@nixpkgs.nixlore.dev>
-In-Reply-To: <190500@nixpkgs.nixlore.dev>
-References: <190500@nixpkgs.nixlore.dev>
+Subject: Re: testVersion: no one follows the manual :(
+Date: Sun, 11 Sep 2022 17:21:51 +0000
+Message-ID: <190524.c1243007209@nixpkgs.nixlore.dev>
+In-Reply-To: <190524@nixpkgs.nixlore.dev>
+References: <190524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190500
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190524#issuecomment-1243007209
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f922870cbb337b15c75d0a6c279901709946facc.
+`testVersion` used to be it's own attribute before it got moved to `testers.testVersion`, I'm guessing the manual was just forgotten to be updated.
