@@ -1,36 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] go_1_18: 1.18.6 -> 1.18.7
-Date: Sun, 11 Sep 2022 18:23:08 +0000
-Message-ID: <190824.patch.b0d7504e82ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gnome2.libgnomeui: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sun, 11 Sep 2022 18:23:09 +0000
+Message-ID: <190824.patch.90c083ffba01@nixpkgs.nixlore.dev>
 In-Reply-To: <190824@nixpkgs.nixlore.dev>
 References: <190824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/b0d7504e82ab300d0bcef59f9afd02d1699d7bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/90c083ffba01efd0d144218e28bde930ec7ba95c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Validated as no change in `out` and `dev` outputs with diffoscope on
+`gnome2.libgnomeui` expression.
 ---
- pkgs/development/compilers/go/1.18.nix | 4 ++--
+ pkgs/desktops/gnome-2/platform/libgnomeui/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index c3ec8ceac009..7490aa8a2484 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.18.6";
-+  version = "1.18.7";
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+index f59bee32929b..29ed44431c31 100644
+--- a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
++++ b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libxml2, xlibsWrapper, glib, pango
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libxml2, xorg, glib, pango
+ , intltool, libgnome, libgnomecanvas, libbonoboui, GConf, libtool
+ , gnome_vfs, libgnome-keyring, libglade }:
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    sha256 = "sha256-p/HVBCQ1XavOZtERKxyuQ5tu5eTxXtum8QTApLFz6JU=";
-+    sha256 = "sha256-lGfjO4Gfcb67IfsO4d1nlP0iRK6UkHqYQoZxL5g5qUQ=";
-   };
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
  
-   strictDeps = true;
+   nativeBuildInputs = [ pkg-config intltool ];
+   buildInputs =
+-    [ xlibsWrapper libxml2 GConf pango glib libgnome-keyring libglade libtool ];
++    [ xorg.libX11 xorg.libSM xorg.libICE libxml2 GConf pango glib libgnome-keyring libglade libtool ];
+ 
+   propagatedBuildInputs = [ libgnome libbonoboui libgnomecanvas gnome_vfs ];
+ }
