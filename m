@@ -1,47 +1,96 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trafficserver: 9.1.2 -> 9.1.3
-Date: Sun, 11 Sep 2022 12:19:57 +0000
-Message-ID: <190778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trafficserver: 9.1.2 -> 9.1.3
+Date: Sun, 11 Sep 2022 12:19:58 +0000
+Message-ID: <190778.patch.618883d37c27@nixpkgs.nixlore.dev>
+In-Reply-To: <190778@nixpkgs.nixlore.dev>
+References: <190778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190778/commits/618883d37c27392975607d08aa295126c5dd8575
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2021-37150
-https://nvd.nist.gov/vuln/detail/CVE-2022-25763
-https://nvd.nist.gov/vuln/detail/CVE-2022-28129
-https://nvd.nist.gov/vuln/detail/CVE-2022-31779
-https://nvd.nist.gov/vuln/detail/CVE-2022-31780
-
-`nixosTests.trafficserver` already broken :(
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190778
-base-commit: ebd14bcb54ee588b357323dec42a82c2022066fc
+ pkgs/servers/http/trafficserver/default.nix   |  6 +--
+ .../fix-catch2-version-incompatibility.patch  | 43 -------------------
+ 2 files changed, 2 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
+
+diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
+index 083d165d5ba0..6beb81b9a229 100644
+--- a/pkgs/servers/http/trafficserver/default.nix
++++ b/pkgs/servers/http/trafficserver/default.nix
+@@ -50,11 +50,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "trafficserver";
+-  version = "9.1.2";
++  version = "9.1.3";
+ 
+   src = fetchzip {
+     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
+-    sha256 = "sha256-eRpyTdwwO5EzrVpt9fF6VEYGZjHb905nQJd065wY5RU=";
++    sha256 = "sha256-Ihhsbn4PvIjWskmbWKajThIwtuiEyldBpmtuQ8RdyHA=";
+   };
+ 
+   patches = [
+@@ -64,8 +64,6 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/apache/trafficserver/commit/19d3af481cf74c91fbf713fc9d2f8b138ed5fbaf.diff";
+       sha256 = "0z1ikgpp00rzrrcqh97931586yn9wbksgai9xlkcjd5cg8gq0150";
+     })
+-
+-    ./fix-catch2-version-incompatibility.patch
+   ];
+ 
+   # NOTE: The upstream README indicates that flex is needed for some features,
+diff --git a/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch b/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
+deleted file mode 100644
+index 248f9d4ef31a..000000000000
+--- a/pkgs/servers/http/trafficserver/fix-catch2-version-incompatibility.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-diff --git a/src/tscore/unit_tests/test_History.cc b/src/tscore/unit_tests/test_History.cc
+-index 3e699139da0..7505f10aa4c 100644
+---- a/src/tscore/unit_tests/test_History.cc
+-+++ b/src/tscore/unit_tests/test_History.cc
+-@@ -59,10 +59,10 @@ TEST_CASE("History", "[libts][History]")
+-   REQUIRE(history[2].reentrancy == static_cast<short>(NO_REENTRANT));
+- 
+-   history[0].location.str(buf, sizeof(buf));
+--  REQUIRE(string_view{buf} == "test_History.cc:48 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(string_view{buf} == "test_History.cc:48 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   history[1].location.str(buf, sizeof(buf));
+--  REQUIRE(string_view{buf} == "test_History.cc:49 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(string_view{buf} == "test_History.cc:49 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   ts::LocalBufferWriter<128> w;
+-   SM<HISTORY_DEFAULT_SIZE> *sm = new SM<HISTORY_DEFAULT_SIZE>;
+-@@ -71,10 +71,10 @@ TEST_CASE("History", "[libts][History]")
+-   SM_REMEMBER(sm, 3, NO_REENTRANT);
+- 
+-   w.print("{}", sm->history[0].location);
+--  REQUIRE(w.view() == "test_History.cc:69 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(w.view() == "test_History.cc:69 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   w.reset().print("{}", sm->history[1].location);
+--  REQUIRE(w.view() == "test_History.cc:70 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(w.view() == "test_History.cc:70 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   REQUIRE(sm->history[0].event == 1);
+-   REQUIRE(sm->history[0].reentrancy == 1);
+-@@ -106,10 +106,10 @@ TEST_CASE("History", "[libts][History]")
+-   REQUIRE(sm2->history.overflowed() == true);
+- 
+-   w.reset().print("{}", sm2->history[0].location);
+--  REQUIRE(w.view() == "test_History.cc:103 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(w.view() == "test_History.cc:103 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   w.reset().print("{}", sm2->history[1].location);
+--  REQUIRE(w.view() == "test_History.cc:98 (____C_A_T_C_H____T_E_S_T____0)");
+-+  REQUIRE(w.view() == "test_History.cc:98 (C_A_T_C_H_T_E_S_T_0)");
+- 
+-   sm2->history.clear();
+-   REQUIRE(sm2->history.size() == 0);
