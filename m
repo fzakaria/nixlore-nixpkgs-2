@@ -1,29 +1,20 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] merecat: init at 2.31
-Date: Sun, 11 Sep 2022 03:40:04 +0000
-Message-ID: <190325.rc967750660@nixpkgs.nixlore.dev>
-In-Reply-To: <190325.rc966271813@nixpkgs.nixlore.dev>
-References: <190325@nixpkgs.nixlore.dev> <190325.rc966271813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {jam,ftjam}: set target-specific macros correctly when cross compiling
+Date: Sun, 11 Sep 2022 03:45:24 +0000
+Message-ID: <190248.rc967751125@nixpkgs.nixlore.dev>
+In-Reply-To: <190248.rc967671486@nixpkgs.nixlore.dev>
+References: <190248@nixpkgs.nixlore.dev> <190248.rc967671486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190325#discussion_r967750660
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190248#discussion_r967751125
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/merecat/default.nix b/pkgs/servers/http/merecat/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "merecat";
-> +  version = "2.31";
-> +
-> +  src = fetchzip {
-> +    url = "ftp://ftp.troglobit.com/merecat/merecat-${version}.tar.xz";
+> diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+> @@ -1,7 +1,9 @@
+> -{ lib, stdenv, fetchurl, bison, buildPackages }:
+> +{ lib, stdenv, fetchurl, bison, buildPackages, pkgsBuildTarget }:
 
-The official release is also linked here https://github.com/troglobit/merecat/releases/tag/v2.31
-
-But another question is - is there a reason to pull the package specifically from the url instead of `fetchFromGitHub`? It's a bit safer given their project site is down right now (ftp host isn't, but still, not a great sign for reliability).
+Sorry, I was confused. I believed the `ftjam = callPackage ...` line was absent.
