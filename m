@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.gatsby-cli: disable telemetry
-Date: Sun, 11 Sep 2022 14:27:36 +0000
-Message-ID: <176572.c1242976792@nixpkgs.nixlore.dev>
-In-Reply-To: <176572@nixpkgs.nixlore.dev>
-References: <176572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinniped: init at 0.17.0
+Date: Sun, 11 Sep 2022 15:16:55 +0000
+Message-ID: <176882.c1242986424@nixpkgs.nixlore.dev>
+In-Reply-To: <176882@nixpkgs.nixlore.dev>
+References: <176882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176572#issuecomment-1242976792
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882#issuecomment-1242986424
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... I wonder how it's working on the default branch if you can't do a simple wrap
+Result of `nixpkgs-review pr 176882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pinniped
