@@ -1,19 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: init module
-Date: Sat, 10 Sep 2022 23:45:19 +0000
-Message-ID: <189269.rc967716180@nixpkgs.nixlore.dev>
-In-Reply-To: <189269.patch.bbf5ba11b488@nixpkgs.nixlore.dev>
-References: <189269@nixpkgs.nixlore.dev> <189269.patch.bbf5ba11b488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trdl-client: init at 0.5.0
+Date: Sun, 11 Sep 2022 00:24:48 +0000
+Message-ID: <189508.rc967719251@nixpkgs.nixlore.dev>
+In-Reply-To: <189508.patch.e2840c584041@nixpkgs.nixlore.dev>
+References: <189508@nixpkgs.nixlore.dev> <189508.patch.e2840c584041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189269#discussion_r967716180
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189508#discussion_r967719251
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-> @@ -0,0 +1,21 @@
-> +import ./make-test-python.nix {
+> diff --git a/pkgs/tools/misc/trdl-client/default.nix b/pkgs/tools/misc/trdl-client/default.nix
+> @@ -0,0 +1,71 @@
+> +{ lib
+> +, stdenv
 
-Please add this test in the test list (where `handleTests` are).
+Unused
+```suggestion
+```
