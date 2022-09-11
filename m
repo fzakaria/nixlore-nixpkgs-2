@@ -1,18 +1,17 @@
-From: "abeforgit" <abeforgit@users.noreply.github.com>
+From: "matta" <matta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains JDK does not support JCEF
-Date: Tue, 06 Sep 2022 12:09:16 +0000
-Message-ID: <160468.c1238060365@nixpkgs.nixlore.dev>
-In-Reply-To: <160468@nixpkgs.nixlore.dev>
-References: <160468@nixpkgs.nixlore.dev>
+Subject: Re: git: Bad configuration option: gssapikexalgorithms (on Fedora)
+Date: Sun, 11 Sep 2022 21:49:01 +0000
+Message-ID: <160527.c1243049574@nixpkgs.nixlore.dev>
+In-Reply-To: <160527@nixpkgs.nixlore.dev>
+References: <160527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160468#issuecomment-1238060365
-X-GitHub-Login: abeforgit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160527#issuecomment-1243049574
+X-GitHub-Login: matta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to chime in and say I've also managed to get the setup @pschyska described working (the patched binary)
-Works like a charm with the (as of now) latest 17.0.4  binaries
-I just had to add `pango` and `cairo` to the dependencies in the `makeLibraryPath` argument
-Thank you!
+FYI this issue still occurs for me when I use `pkgs.gitFull` on Fedora 35, but `pkgs.git` works okay. Baffling behavior for a novice user like me. :-)
+
+Problem is, I do occasionally need `git send-email` so I think I need `pkgs.gitFull` if I'm going to use Nix's git. I worked around this by not using Nix's git, reluctantly.
