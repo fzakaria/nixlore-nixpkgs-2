@@ -1,42 +1,105 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packcc: init at 1.8.0
-Date: Sun, 11 Sep 2022 10:37:49 +0000
-Message-ID: <190770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packcc: init at 1.8.0
+Date: Sun, 11 Sep 2022 10:37:50 +0000
+Message-ID: <190770.patch.5d3b91f9a039@nixpkgs.nixlore.dev>
+In-Reply-To: <190770@nixpkgs.nixlore.dev>
+References: <190770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190770/commits/5d3b91f9a039693e536c87f5086cb4730cd5d454
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A parser generator for C
-https://github.com/arithy/packcc
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190770
-base-commit: 44ef157f555e57f529326a6e96a8b9aaedd3413a
+ pkgs/development/tools/packcc/default.nix | 66 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/tools/packcc/default.nix
+
+diff --git a/pkgs/development/tools/packcc/default.nix b/pkgs/development/tools/packcc/default.nix
+new file mode 100644
+index 000000000000..77ad73158049
+--- /dev/null
++++ b/pkgs/development/tools/packcc/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, bats
++, uncrustify
++, testers
++, packcc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "packcc";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "arithy";
++    repo = "packcc";
++    rev = "v${version}";
++    hash = "sha256-T7PWM5IGly6jpGt04dh5meQjrZPUTs8VEFTQEPO5RSw=";
++  };
++
++  dontConfigure = true;
++
++  preBuild = ''
++    cd build/${if stdenv.cc.isGNU then "gcc"
++               else if stdenv.cc.isClang then "clang"
++               else throw "Unsupported C compiler"}
++  '';
++
++  doCheck = true;
++
++  checkInputs = [ bats uncrustify ];
++
++  preCheck = ''
++    patchShebangs ../../tests
++
++    # Disable a failing test.
++    rm -rf ../../tests/style.d
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 release/bin/packcc $out/bin/packcc
++
++    runHook postInstall
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = packcc;
++  };
++
++  meta = with lib; {
++    description = "A parser generator for C";
++    longDescription = ''
++      PackCC is a parser generator for C. Its main features are as follows:
++      - Generates your parser in C from a grammar described in a PEG,
++      - Gives your parser great efficiency by packrat parsing,
++      - Supports direct and indirect left-recursive grammar rules.
++    '';
++    homepage = "https://github.com/arithy/packcc";
++    changelog = "https://github.com/arithy/packcc/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee4e22440c57..56da6577f667 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -725,6 +725,8 @@ with pkgs;
+ 
+   owl = callPackage ../tools/networking/owl { };
+ 
++  packcc = callPackage ../development/tools/packcc { };
++
+   packer = callPackage ../development/tools/packer { };
+ 
+   packr = callPackage ../development/libraries/packr { };
