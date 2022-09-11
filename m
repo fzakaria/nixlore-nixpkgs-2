@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyintesishome: 1.8.1 -> 1.8.3
-Date: Sun, 11 Sep 2022 17:50:51 +0000
-Message-ID: <190396.merged.1662918651@nixpkgs.nixlore.dev>
-In-Reply-To: <190396@nixpkgs.nixlore.dev>
-References: <190396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add lua plugins
+Date: Sun, 11 Sep 2022 18:20:01 +0000
+Message-ID: <190067.c1243016525@nixpkgs.nixlore.dev>
+In-Reply-To: <190067@nixpkgs.nixlore.dev>
+References: <190067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190067#issuecomment-1243016525
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01582a7cd0f8b93a3a7e4139a09adb0ca1e2924d.
+this passes nixpkgs-review well.
