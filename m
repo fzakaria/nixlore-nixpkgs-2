@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] legendary-gl: 0.20.27 -> 0.20.28
-Date: Sun, 11 Sep 2022 15:39:51 +0000
-Message-ID: <189456.c1242990274@nixpkgs.nixlore.dev>
+Date: Sun, 11 Sep 2022 15:43:28 +0000
+Message-ID: <189456.c1242990906@nixpkgs.nixlore.dev>
 In-Reply-To: <189456@nixpkgs.nixlore.dev>
 References: <189456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189456#issuecomment-1242990274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189456#issuecomment-1242990906
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
