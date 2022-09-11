@@ -1,64 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virt-manager: 4.0.0 -> 4.1.0
-Date: Sun, 11 Sep 2022 06:32:39 +0000
-Message-ID: <190748.patch.cd0dec49eb32@nixpkgs.nixlore.dev>
-In-Reply-To: <190748@nixpkgs.nixlore.dev>
-References: <190748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/workflows: fix permissions
+Date: Sun, 11 Sep 2022 07:12:58 +0000
+Message-ID: <190749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190748/commits/cd0dec49eb3235961e80cd74efa238d735b149bf
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190749
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/virt-manager/default.nix      | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+the merge actions comment on pull requests, seems this was broken by 2c71278a2395d6d8c4e06d1ebe4de1ffdae727c7
 
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 65bd4bcecb44..03aba1c41218 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "virt-manager";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3ycXNBuf91kI2cJCRw0ZzaWkaIVwb/lmkOKeHNwpH9Y=";
-+    hash = "sha256-UgZ58WLXq0U3EDt4311kv0kayVU17In4kwnQ+QN1E7A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,16 +33,6 @@ python3.pkgs.buildPythonApplication rec {
-     pygobject3 libvirt libxml2 requests cdrtools
-   ];
- 
--   patches = [
--     # due to a recent change in setuptools-61, "packages=[]" needs to be included
--     # this patch can hopefully be removed, once virt-manager has an upstream version bump
--    (fetchpatch {
--      name = "fix-for-setuptools-61.patch";
--      url = "https://github.com/virt-manager/virt-manager/commit/46dc0616308a73d1ce3ccc6d716cf8bbcaac6474.patch";
--      sha256 = "sha256-/RZG+7Pmd7rmxMZf8Fvg09dUggs2MqXZahfRQ5cLcuM=";
--    })
--  ];
--
-   postPatch = ''
-     sed -i 's|/usr/share/libvirt/cpu_map.xml|${system-libvirt}/share/libvirt/cpu_map.xml|g' virtinst/capabilities.py
-     sed -i "/'install_egg_info'/d" setup.py
-@@ -80,6 +70,8 @@ python3.pkgs.buildPythonApplication rec {
-   disabledTests = [
-     "testAlterDisk"
-     "test_misc_nonpredicatble_generate"
-+    "test_disk_dir_searchable"  # does something strange with permissions
-+    "testCLI0001virt_install_many_devices"  # expects /var to exist
-   ];
- 
-   preCheck = ''
+also:
+- fix permissions on new manual rendering action
+- drop unnecessary issues permission from the terraform action
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190749
+base-commit: 0fcee2222d74c1482f087d99cf786c552dd3fa78
