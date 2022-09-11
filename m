@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Merge pull request #194698 from Ericson2314/freebsd-prep
-Date: Sun, 11 Sep 2022 18:23:45 +0000
-Message-ID: <190824.patch.9a5fa3bc231a@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge pull request #194760 from anthonyroussel/bundler_2_3_23
+Date: Sun, 11 Sep 2022 18:23:46 +0000
+Message-ID: <190824.patch.f470c10d7b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <190824@nixpkgs.nixlore.dev>
 References: <190824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/9a5fa3bc231a78f6106c249b6d2b86b69f097717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190824/commits/f470c10d7b5a8381ad08f8454c458bdd160cb2f8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9a5fa3bc231a78f6106c249b6d2b86b69f097717 is a merge and has no patch of its own.]
+[nixlore: commit f470c10d7b5a8381ad08f8454c458bdd160cb2f8 is a merge and has no patch of its own.]
