@@ -1,15 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.3165 -> 1.7.3272
-Date: Sun, 11 Sep 2022 02:30:02 +0000
-Message-ID: <187656.c1242852075@nixpkgs.nixlore.dev>
-In-Reply-To: <187656@nixpkgs.nixlore.dev>
-References: <187656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Support adding a list of credentials to fido2luks
+Date: Sun, 11 Sep 2022 05:42:58 +0000
+Message-ID: <188009.merged.1662874978@nixpkgs.nixlore.dev>
+In-Reply-To: <188009@nixpkgs.nixlore.dev>
+References: <188009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187656#issuecomment-1242852075
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188009
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed because of https://github.com/NixOS/nixpkgs/pull/190739
+Merged into master as 0ea763fab6c73634e11cb9cfbbe1b69372f1fbb0.
