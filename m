@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: init at 0.8.11
-Date: Sun, 11 Sep 2022 16:04:09 +0000
-Message-ID: <188987.rc967851548@nixpkgs.nixlore.dev>
-In-Reply-To: <188987.rc962330378@nixpkgs.nixlore.dev>
-References: <188987@nixpkgs.nixlore.dev> <188987.rc962330378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aptos: init at unstable-2022-08-26
+Date: Sun, 11 Sep 2022 16:07:06 +0000
+Message-ID: <188850.rc967851937@nixpkgs.nixlore.dev>
+In-Reply-To: <188850.patch.85200fa38b22@nixpkgs.nixlore.dev>
+References: <188850@nixpkgs.nixlore.dev> <188850.patch.85200fa38b22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#discussion_r967851548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188850#discussion_r967851937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14593,9 +14593,10 @@ with pkgs;
+> diff --git a/pkgs/applications/blockchains/aptos/default.nix b/pkgs/applications/blockchains/aptos/default.nix
+> @@ -0,0 +1,156 @@
 > [...]
->    smlpkg = callPackage ../tools/package-management/smlpkg { };
->  
-> -  solc = callPackage ../development/compilers/solc {
-> +  inherit (callPackages ../development/compilers/solc {
->      boost = boost172;
-> -  };
-> +  }) solc_0_8_11 solc_0_8_13;
-> +  solc = solc_0_8_13;
+> +
+> +let
+> +  cargoHashes = {
+> +    aptos = "sha256-y9wCwMCtvCu4MzW18MXZ2V+wwhuMkHF2hcevdvW17k4=";
+> +    aptos-node = "sha256-gQabtMi7FpVCJJYeTLebL4d4fQMO6qf9Hhgj1vltR90=";
+> +    aptos-tools = "sha256-FtSOkhHghhnIrrInpGi8n9rWjOB73fjHEBs3lpWbr20=";
+> +  };
+> +
 
-Can we happily ignore those pinnings? A specific patch version shouldn't really make a difference. Also if some package needs a specific version we can add it only for that package, to prevent adding to many versions in top-level.
+Why are we not just inlining this?
