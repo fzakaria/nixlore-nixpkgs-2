@@ -1,27 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eartag: init at 0.2.1
-Date: Sun, 11 Sep 2022 02:10:42 +0000
-Message-ID: <190693.rc967739376@nixpkgs.nixlore.dev>
-In-Reply-To: <190693.patch.ce8874a16cb9@nixpkgs.nixlore.dev>
-References: <190693@nixpkgs.nixlore.dev> <190693.patch.ce8874a16cb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.05] redmine: 4.2.5 -> 4.2.7
+Date: Sun, 11 Sep 2022 02:35:25 +0000
+Message-ID: <190585.merged.1662863725@nixpkgs.nixlore.dev>
+In-Reply-To: <190585@nixpkgs.nixlore.dev>
+References: <190585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190693#discussion_r967739376
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190585
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    pygobject3
-> +    eyeD3
-> +    pillow
-> +    mutagen
-> +    pytaglib
-> +    python_magic
-
-`error: undefined variable 'python_magic'`
+Merged into release-22.05 as 7d902585019f7d2fa08c392a611c3177eaf75eb2.
