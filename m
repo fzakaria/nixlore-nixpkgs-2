@@ -1,41 +1,54 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuzu-{ea,mainline}: {2907,1137} -> {2946,1162}
-Date: Sun, 11 Sep 2022 10:20:55 +0000
-Message-ID: <190766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuzu-{ea,mainline}: {2907,1137} -> {2946,1162}
+Date: Sun, 11 Sep 2022 10:20:56 +0000
+Message-ID: <190766.patch.241ce7a66c0f@nixpkgs.nixlore.dev>
+In-Reply-To: <190766@nixpkgs.nixlore.dev>
+References: <190766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190766/commits/241ce7a66c0fdb05aad0b8cdd48ad835f831408c
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This version adds [Local Wireless Multiplayer support](https://yuzu-emu.org/entry/ldn-is-here/) to the early-access release.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190766
-base-commit: b513a55c2277179e1ed3757cc70d267ea8c1336b
+ pkgs/applications/emulators/yuzu/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
+index b4441cddfd8f..7650ebad343d 100644
+--- a/pkgs/applications/emulators/yuzu/default.nix
++++ b/pkgs/applications/emulators/yuzu/default.nix
+@@ -15,13 +15,13 @@ let
+ in {
+   mainline = libsForQt5.callPackage ./generic.nix rec {
+     pname = "yuzu-mainline";
+-    version = "1137";
++    version = "1162";
+ 
+     src = fetchFromGitHub {
+       owner = "yuzu-emu";
+       repo = "yuzu-mainline";
+       rev = "mainline-0-${version}";
+-      sha256 = "sha256-DLU5hmjTnlpRQ6sbcU7as/KeI9dDJAFUzVLciql5niE=";
++      sha256 = "sha256-1UNgB/3l6RN0OLRrmXqzwcEUgXlWGSE7PvHbZ8YSDro=";
+       fetchSubmodules = true;
+     };
+ 
+@@ -30,13 +30,13 @@ in {
+ 
+   early-access = libsForQt5.callPackage ./generic.nix rec {
+     pname = "yuzu-ea";
+-    version = "2907";
++    version = "2945";
+ 
+     src = fetchFromGitHub {
+       owner = "pineappleEA";
+       repo = "pineapple-src";
+       rev = "EA-${version}";
+-      sha256 = "sha256-spPW2/qeVyd1P1/Z2lcuA69igS3xV4KtcJ59yf9X4JI=";
++      sha256 = "sha256-/051EtQxhB5oKH/JxZZ2AjnxOBcRxCBIwd4Qr8lq7Ok=";
+       fetchSubmodules = true;
+     };
+ 
