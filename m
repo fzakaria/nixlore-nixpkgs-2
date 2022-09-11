@@ -1,38 +1,15 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icinga2: 2.13.3 -> 2.13.5
-Date: Sun, 11 Sep 2022 20:20:10 +0000
-Message-ID: <190840.patch.5c7f84b7837b@nixpkgs.nixlore.dev>
-In-Reply-To: <190840@nixpkgs.nixlore.dev>
-References: <190840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlib: init at 0.6.0
+Date: Sun, 11 Sep 2022 20:26:35 +0000
+Message-ID: <190765.c1243036800@nixpkgs.nixlore.dev>
+In-Reply-To: <190765@nixpkgs.nixlore.dev>
+References: <190765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190840/commits/5c7f84b7837b9ad758599834838ae1ec8cd6a670
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190765#issuecomment-1243036800
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/icinga2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
-index 643e505d794b..55b57e90cbe1 100644
---- a/pkgs/servers/monitoring/icinga2/default.nix
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "icinga2${nameSuffix}";
--  version = "2.13.3";
-+  version = "2.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "icinga";
-     repo = "icinga2";
-     rev = "v${version}";
--    sha256 = "sha256:1z8wzhlhl8vb7m8axvayfyqgf86lz67gaa02n3r17049vwswdgmb";
-+    sha256 = "sha256-XVA3VIGmj3mXfx2eIJ5X4hfjRrnZaAHYMPRyy9+9QGc=";
-   };
- 
-   patches = [
+Should work now. This is very annoying, though. Why `CC` isn't defined properly for `pkgsStatic` by default?
