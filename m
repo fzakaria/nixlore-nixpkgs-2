@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ntfy-sh: init module
-Date: Sun, 11 Sep 2022 01:02:17 +0000
-Message-ID: <189269.r1103194167@nixpkgs.nixlore.dev>
+Date: Sun, 11 Sep 2022 01:04:11 +0000
+Message-ID: <189269.c1242831060@nixpkgs.nixlore.dev>
 In-Reply-To: <189269@nixpkgs.nixlore.dev>
 References: <189269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189269#pullrequestreview-1103194167
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189269#issuecomment-1242831060
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good to me.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/599
