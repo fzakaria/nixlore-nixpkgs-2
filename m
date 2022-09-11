@@ -1,8 +1,8 @@
 From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: paperless-ngx: PIL import error when editing documents
-Date: Sun, 11 Sep 2022 23:35:23 +0000
-Message-ID: <190850.closed.1662939323@nixpkgs.nixlore.dev>
+Date: Sun, 11 Sep 2022 23:40:57 +0000
+Message-ID: <190850.reopened.1662939657@nixpkgs.nixlore.dev>
 In-Reply-To: <190850@nixpkgs.nixlore.dev>
 References: <190850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
