@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinniped: init at 0.17.0
-Date: Sun, 11 Sep 2022 15:17:06 +0000
-Message-ID: <176882.c1242986457@nixpkgs.nixlore.dev>
-In-Reply-To: <176882@nixpkgs.nixlore.dev>
-References: <176882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.10.4 -> unstable-2022-09-06
+Date: Sun, 11 Sep 2022 17:30:13 +0000
+Message-ID: <176895.c1243008506@nixpkgs.nixlore.dev>
+In-Reply-To: <176895@nixpkgs.nixlore.dev>
+References: <176895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882#issuecomment-1242986457
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176895#issuecomment-1243008506
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+It might've. Given that it's been a while since the last release, I suppose it would make sense to switch to `master` branch instead.
