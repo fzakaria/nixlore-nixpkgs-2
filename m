@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3: Fix clang / llvm build with optimizations
-Date: Fri, 12 Aug 2022 16:15:39 +0000
-Message-ID: <103715.closed.1660320939@nixpkgs.nixlore.dev>
-In-Reply-To: <103715@nixpkgs.nixlore.dev>
-References: <103715@nixpkgs.nixlore.dev>
+Subject: Re: openjdk11: package is huger than expected
+Date: Sun, 11 Sep 2022 16:10:35 +0000
+Message-ID: <104038.c1242995698@nixpkgs.nixlore.dev>
+In-Reply-To: <104038@nixpkgs.nixlore.dev>
+References: <104038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104038#issuecomment-1242995698
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still relevant for most recent LTS version (17).
