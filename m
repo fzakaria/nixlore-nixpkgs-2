@@ -1,27 +1,27 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pdfstudio/pdfstudioviewer: improve package naming schemes and add/uprade to 2022.0.2
-Date: Sun, 11 Sep 2022 20:02:54 +0000
-Message-ID: <189813.rc967881362@nixpkgs.nixlore.dev>
-In-Reply-To: <189813.rc966836359@nixpkgs.nixlore.dev>
-References: <189813@nixpkgs.nixlore.dev> <189813.rc966836359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grb unstable init, vul 2020-02-15 -> 2022-07-02
+Date: Sun, 11 Sep 2022 20:10:56 +0000
+Message-ID: <189873.rc967882411@nixpkgs.nixlore.dev>
+In-Reply-To: <189873.patch.441730b4e8b1@nixpkgs.nixlore.dev>
+References: <189873@nixpkgs.nixlore.dev> <189873.patch.441730b4e8b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189813#discussion_r967881362
-X-GitHub-Login: PhilippWoelfel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189873#discussion_r967882411
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-> @@ -1,42 +1,68 @@
-> [...]
-> +    jdk = jdk11;
-> +  };
-> +
-> +  pdfstudio2022 = callPackage ./common.nix rec {
-> +    inherit desktopName longDescription pname program year;
-> +    version = "${year}.0.2";
-> +    src = fetchurl {
-> +      url = "https://download.qoppa.com/pdfstudio/v2022/PDFStudio_v2022_0_2_linux64_adoptium17.deb";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2726,6 +2726,8 @@ with pkgs;
+>  
+>    goku = callPackage ../os-specific/darwin/goku { };
+>  
+> +  grb = callPackage ../applications/misc/grb { };
 
-I assume you meant in the URL? Done!
+Split the commit TODO:
+
+- [x] The new package (including this `grb = callPackage ...` line and the new file) should be in a separate commit.
+- [x] Each package you have updated should be in its own separate commit.
+
+Otherwise the code is OK.
