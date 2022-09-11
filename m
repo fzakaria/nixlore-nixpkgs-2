@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTux: explicitly link X libraries
-Date: Sat, 10 Sep 2022 19:31:15 +0000
-Message-ID: <188056.c1242793194@nixpkgs.nixlore.dev>
-In-Reply-To: <188056@nixpkgs.nixlore.dev>
-References: <188056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: 3.3.10 -> 4.0.4
+Date: Sun, 11 Sep 2022 15:49:11 +0000
+Message-ID: <188322.rc967849542@nixpkgs.nixlore.dev>
+In-Reply-To: <188322.rc962298951@nixpkgs.nixlore.dev>
+References: <188322@nixpkgs.nixlore.dev> <188322.rc962298951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188056#issuecomment-1242793194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188322#discussion_r967849542
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should already be https://nixpk.gs/pr-tracker.html?pr=188056
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36238,7 +36238,10 @@ with pkgs;
+>  
+>    xzoom = callPackage ../tools/X11/xzoom {};
+>  
+> -  yabai = callPackage ../os-specific/darwin/yabai { };
+> +  yabai = callPackage ../os-specific/darwin/yabai {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa Carbon ScriptingBridge;
+> +    inherit (darwin.apple_sdk_11_0.frameworks) SkyLight;
+> +  };
+
+It is just a thin wrapper around callPackage to make sure all the frameworks work and is required to use the new 11 sdk.
