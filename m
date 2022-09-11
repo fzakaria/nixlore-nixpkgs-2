@@ -1,46 +1,46 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] baresip: Build the GTK module
-Date: Sun, 11 Sep 2022 19:26:22 +0000
-Message-ID: <190830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] baresip: Build the GTK module
+Date: Sun, 11 Sep 2022 19:26:23 +0000
+Message-ID: <190830.patch.f7723d082d21@nixpkgs.nixlore.dev>
+In-Reply-To: <190830@nixpkgs.nixlore.dev>
+References: <190830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190830/commits/f7723d082d210bb0e7454f4487d379294997fac2
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds the GTK module to baresip.
-
-The defaults AFAICT still don't change; it's not enabled by default. So the behaviour won't change for most use cases. It will affect the runtime closure somewhat.
-
-This makes baresip usable as a GUI application.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-    - [x] successfully made a call
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190830
-base-commit: 3d38c88e8fe5971b64dbf8f332897516aa058e20
+ .../networking/instant-messengers/baresip/default.nix          | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+index 0644b431cc87..e310b2c0ba61 100644
+--- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+@@ -8,6 +8,7 @@
+ , pkg-config
+ , gst_all_1
+ , cairo
++, gtk3
+ , mpg123
+ , alsa-lib
+ , SDL2
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+     libre
+     librem
+     cairo
++    gtk3
+     mpg123
+     alsa-lib
+     SDL2
+@@ -75,6 +77,7 @@ stdenv.mkDerivation rec {
+     "USE_FFMPEG=1"
+     "USE_GSM=1"
+     "USE_GST1=1"
++    "USE_GTK=1"
+     "USE_L16=1"
+     "USE_MPG123=1"
+     "USE_OSS=1"
