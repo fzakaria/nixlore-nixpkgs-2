@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krunvm: add support for darwin
-Date: Sun, 11 Sep 2022 15:55:07 +0000
-Message-ID: <187003.merged.1662911707@nixpkgs.nixlore.dev>
-In-Reply-To: <187003@nixpkgs.nixlore.dev>
-References: <187003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Sun, 11 Sep 2022 16:20:38 +0000
+Message-ID: <187032.rc967853530@nixpkgs.nixlore.dev>
+In-Reply-To: <187032.rc950769436@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev> <187032.rc950769436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187003
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r967853530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e63de944b8387b1ce67d73b4cf07ce225dc5fff.
+> diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+> @@ -27,19 +28,31 @@ buildPythonPackage rec {
+> [...]
+> +    # This only affects projects that depend on 'markdown-it-py[linkify]'
+> +    (fetchpatch {
+> +      # https://github.com/executablebooks/markdown-it-py/pull/218
+> +      url = "https://github.com/executablebooks/markdown-it-py/commit/96931bbc2afa4aafb321e24e64af20ec14a7187f.patch";
+> +      name = "hukkin-allow-linkify-v2.patch";
+> +      sha256 = "SqOtM0PXd8ZtSurqCqNEbJd9XoEAKl8B4D7kSC3Fq/Q=";
+> +    })
+>    ];
+
+It will not error and also not complain if the surrounding lines change.
