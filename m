@@ -1,19 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] treewide: pin failing packages to openssl_1_1
-Date: Sun, 11 Sep 2022 01:15:03 +0000
-Message-ID: <190667.r1103198323@nixpkgs.nixlore.dev>
-In-Reply-To: <190667@nixpkgs.nixlore.dev>
-References: <190667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.certbot-dns-inwx: init at 2.1.3
+Date: Sun, 11 Sep 2022 01:59:14 +0000
+Message-ID: <190677.c1242844958@nixpkgs.nixlore.dev>
+In-Reply-To: <190677@nixpkgs.nixlore.dev>
+References: <190677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190667#pullrequestreview-1103198323
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190677#issuecomment-1242844958
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-perl534Packages.ZonemasterLDNS seems fine with this!
-
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+I don't quite understand why anyone would want to use certbot when we have a proper nixos module for ACME backed by lego, that also supports INWX, See https://go-acme.github.io/lego/dns/inwx/.
