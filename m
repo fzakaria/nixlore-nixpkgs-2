@@ -1,29 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "sheldonneuberger-sc" <sheldonneuberger-sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.sqlite3: fix building for >= 1.5.0
-Date: Sun, 11 Sep 2022 23:15:20 +0000
-Message-ID: <190740.rc967902751@nixpkgs.nixlore.dev>
-In-Reply-To: <190740.rc967837662@nixpkgs.nixlore.dev>
-References: <190740@nixpkgs.nixlore.dev> <190740.rc967837662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblqr: fix compilation on x86_64_darwin
+Date: Sun, 11 Sep 2022 23:18:56 +0000
+Message-ID: <190741.c1243064772@nixpkgs.nixlore.dev>
+In-Reply-To: <190741@nixpkgs.nixlore.dev>
+References: <190741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190740#discussion_r967902751
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190741#issuecomment-1243064772
+X-GitHub-Login: sheldonneuberger-sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -639,7 +639,16 @@ in
-> [...]
-> -  sqlite3 = attrs: {
-> +  sqlite3 = attrs: if lib.versionAtLeast attrs.version "1.5.0"
-> +  then {
-> +    nativeBuildInputs = [ pkg-config sqlite.dev ];
-> +    buildInputs = [ sqlite.out ];
-> +    buildFlags = [
-> +      "--enable-system-libraries"
-> +      "--with-pkg-config=${pkg-config}/bin/pkg-config"
-
-Could you explain what "is not cross fields." means here?
-
-Anyway, I did confirm the entry is not needed. I got confused because `--with-pkg-config` on its own was failing :( But we seem to be ok without it.
+`nix-build ./nixpkgs -A liblqr1` succeeds on my aarch64-darwin box at revision 62020a5be1a4
