@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-gcr: 2.1.5 -> 2.1.6
-Date: Sun, 11 Sep 2022 11:15:56 +0000
-Message-ID: <190311.merged.1662894956@nixpkgs.nixlore.dev>
-In-Reply-To: <190311@nixpkgs.nixlore.dev>
-References: <190311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] merecat: init at 2.31
+Date: Sun, 11 Sep 2022 11:25:40 +0000
+Message-ID: <190325.c1242943265@nixpkgs.nixlore.dev>
+In-Reply-To: <190325@nixpkgs.nixlore.dev>
+References: <190325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190311
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190325#issuecomment-1242943265
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5a836c2d3e575c430754dd731428d474fb4eb2.
+It seems to have some really weird header issues on darwin. Both string and fcntl are included but partially unavailable, it may be some stray _XOPEN_SOURCE or similar define. Either way, darwin should be fixed or marked broken.
