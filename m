@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsduck: init at 3.31-2761
-Date: Sun, 11 Sep 2022 14:49:46 +0000
-Message-ID: <190692.c1242981071@nixpkgs.nixlore.dev>
-In-Reply-To: <190692@nixpkgs.nixlore.dev>
-References: <190692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 0.4.4.1947 -> 0.4.5.1960
+Date: Sun, 11 Sep 2022 14:51:13 +0000
+Message-ID: <190691.c1242981355@nixpkgs.nixlore.dev>
+In-Reply-To: <190691@nixpkgs.nixlore.dev>
+References: <190691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190692#issuecomment-1242981071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190691#issuecomment-1242981355
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change PR and commit title to `tsduck: init at 3.31-2761` without the `v`-prefix
+Result of `nixpkgs-review pr 190691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prowlarr
