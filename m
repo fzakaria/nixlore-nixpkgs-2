@@ -1,15 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] cachix-agent: add host
-Date: Mon, 12 Sep 2022 14:31:13 +0000
-Message-ID: <190846.merged.1662993073@nixpkgs.nixlore.dev>
-In-Reply-To: <190846@nixpkgs.nixlore.dev>
-References: <190846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hip: fix hip-config.cmake
+Date: Mon, 12 Sep 2022 14:32:36 +0000
+Message-ID: <190852.r1104254992@nixpkgs.nixlore.dev>
+In-Reply-To: <190852@nixpkgs.nixlore.dev>
+References: <190852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190846
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190852#pullrequestreview-1104254992
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 45e3ff758ed7de5e45bb24425079f837be73df59.
+Approved.
+
+Thanks!
+
+This LGTM but, before I merge, did you consider an approach that did not involve patches?
+
+Why couldn't you use `substituteInPlace` during `postPatch` to replace, for example, `${_IMPORT_PREFIX}` with `placeholder "out"`?
+
+I'm asking just because maintaining patches is more painful than simple substituteInPlace calls.
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
