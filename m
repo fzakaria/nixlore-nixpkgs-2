@@ -1,24 +1,26 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packaging request: signal-desktop for aarch64-linux
-Date: Mon, 12 Sep 2022 08:33:57 +0000
-Message-ID: <190896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] konf: init at 0.2.0
+Date: Mon, 12 Sep 2022 08:35:19 +0000
+Message-ID: <190760.c1243399440@nixpkgs.nixlore.dev>
+In-Reply-To: <190760@nixpkgs.nixlore.dev>
+References: <190760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190896
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190760#issuecomment-1243399440
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Also, I would advise you not to change the upstream name where possible. We probably should go with `konf-go` instead of `konf`.
 
-https://github.com/signalapp/Signal-Desktop
+Picking `konf` instead of `konf-go` was intentional.
+Konf consists of a Go binary, which is referred to as `konf-go`, and a corresponding shell wrapper, which is essentially the shell function `konf`.
+The Go binary is not intended to be invoked directly, only through the particular shell function.
+I guess the name `konf-go` was therefore only introduced to differentiate the shell function from the binary.
 
-nixpkgs has this packaged, but as a x86_64 binary only: https://github.com/NixOS/nixpkgs/blob/276b680c8f9b5e36e2f489c4e746273f7e7f8fb5/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+However, in this Nix package konf should be eventually bundled completely, covering both the Go binary and the shell function.
+I would consider the integration of the latter as a follow-up issue.
 
-Signal doesn't publish aarch64 binaries, so we'd have to compile these ourselves.
-
-Arch Linux has a package for building Signal x86_64 from source, https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=signal-desktop-beta , with reports that only a small patch is needed to make it build on aarch64: https://aur.archlinux.org/packages/signal-desktop-beta#comment-880073.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190896
+Therefore, I am convinced that konf suits as the name the best.
+If there are any doubts or background information lacking, I am happy to reach out to the author of the upstream project.
