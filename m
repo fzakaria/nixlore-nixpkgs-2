@@ -1,19 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 2022.8.1 -> 2022.10.0
-Date: Mon, 12 Sep 2022 17:00:40 +0000
-Message-ID: <190951.c1244028852@nixpkgs.nixlore.dev>
-In-Reply-To: <190951@nixpkgs.nixlore.dev>
-References: <190951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.0.1 -> 6.1.0
+Date: Mon, 12 Sep 2022 17:02:01 +0000
+Message-ID: <190860.c1244030079@nixpkgs.nixlore.dev>
+In-Reply-To: <190860@nixpkgs.nixlore.dev>
+References: <190860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190951#issuecomment-1244028852
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190860#issuecomment-1244030079
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- bitwarden
+https://discourse.nixos.org/t/prs-already-reviewed/2617/603
