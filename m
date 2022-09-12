@@ -1,18 +1,24 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "LazyGeniusMan" <LazyGeniusMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: allow not passing a FOD hash
-Date: Mon, 12 Sep 2022 12:21:41 +0000
-Message-ID: <190925.c1243659573@nixpkgs.nixlore.dev>
-In-Reply-To: <190925@nixpkgs.nixlore.dev>
-References: <190925@nixpkgs.nixlore.dev>
+Subject: [Request] kdeGear: Add Package Subset
+Date: Mon, 12 Sep 2022 12:21:49 +0000
+Message-ID: <190926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#issuecomment-1243659573
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190926
+X-GitHub-Login: LazyGeniusMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Note that this will currently break two packages, which for some reason depend on `cargoDepsCopy` even though its unset later in the hook. The fix is very simple for both of them (`$NIX_BUILD_TOP/$cargoDepsCopy` -> `$cargoDepsCopy`), but im not sure if its preferable to do that in another PR. Figured I'd ask for some feedback.~~
+## Issue description
 
+As far I understand, all KDE Applications is under `libForQt5.kdeGear` or `plasma5Packages.kdeGear` package set. IMHO it would be nice if those app have some kind of "Subset" for each category. KDE Applications listed categories for their apps [^1]. Some other distro also put them into each category [^2] [^3]. If it's implemented, it would be possible to install or exclude KDE Application based on their category. 
 
-Edit: doesn't apply to this PR anymore.
+I wonder which one is easier? create/rearrange package set or create an option/module (that contain `environment.systemPackages`) for that?
+
+[^1]: https://apps.kde.org/categories/
+[^2]: https://archlinux.org/packages/extra/any/kde-applications-meta/
+[^3]: https://packages.debian.org/source/sid/meta-kde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190926
