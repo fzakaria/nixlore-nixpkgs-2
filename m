@@ -1,17 +1,21 @@
-From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
+From: "0x715C" <0x715C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bash not found when running nextflow project in NixOs
-Date: Mon, 12 Sep 2022 13:29:12 +0000
-Message-ID: <188221.c1243745616@nixpkgs.nixlore.dev>
-In-Reply-To: <188221@nixpkgs.nixlore.dev>
-References: <188221@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: CEMU
+Date: Mon, 12 Sep 2022 14:15:27 +0000
+Message-ID: <188187.c1243807970@nixpkgs.nixlore.dev>
+In-Reply-To: <188187@nixpkgs.nixlore.dev>
+References: <188187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188221#issuecomment-1243745616
-X-GitHub-Login: IllustratedMan-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1243807970
+X-GitHub-Login: 0x715C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, looks like I've done this work for nothing. It was already packaged!: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/nextflow/default.nix
+> Just found this PR to make cemu use XDG directories: [cemu-project/Cemu#130](https://github.com/cemu-project/Cemu/pull/130) If that gets merged, we wouldn't need to do anything special.
 
-@apraga you should close this issue.
+Seems to [work](https://github.com/0x715C/CemuFlake/blob/xdgDirs/flake.nix).
+You need to edit $XDG_CONFIG_HOME/cemu/settings.xml,
+In `<Graphic>` change `<api>1</api>` to `<api>0</api>`
+
+Sound appears non-functional?
