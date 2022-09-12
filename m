@@ -1,57 +1,43 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-valgrind: 2.0.3 -> 2.1.0
-Date: Mon, 12 Sep 2022 19:13:03 +0000
-Message-ID: <190963.patch.f44aef1c16ee@nixpkgs.nixlore.dev>
-In-Reply-To: <190963@nixpkgs.nixlore.dev>
-References: <190963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] schildichat-web: allow older openssl codecs
+Date: Mon, 12 Sep 2022 19:15:14 +0000
+Message-ID: <190964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190963/commits/f44aef1c16ee43ff4b4a65e4081a69154e30a31a
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190964
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- .../tools/rust/cargo-valgrind/default.nix          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+fix build error on current staging-next due to openssl upgrade
 
-diff --git a/pkgs/development/tools/rust/cargo-valgrind/default.nix b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-index ac54657c8af0..b21db0d6205f 100644
---- a/pkgs/development/tools/rust/cargo-valgrind/default.nix
-+++ b/pkgs/development/tools/rust/cargo-valgrind/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-valgrind";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "jfrimmel";
-     repo = "cargo-valgrind";
--    rev = version;
--    sha256 = "sha256-PEGDao010COqSJGha7GQvR7vNOV+C7faduijVNjB5DE=";
-+    rev = "v${version}";
-+    sha256 = "sha256-FCz15kMSKckifYWSTMGqJbRpZ8X/AM5dSw46dg8ERcY=";
-   };
- 
--  cargoSha256 = "sha256-00WUYrkKKJOEN9jXKQ3YraTq89U+3djdvLRuZSbeNHk=";
-+  cargoSha256 = "sha256-csSUe2qUIN2xKOMHWyM56FZyCwKPdfAI0NrFiDOtRiE=";
- 
-   passthru = {
-     updateScript = nix-update-script {
-@@ -31,8 +31,10 @@ rustPlatform.buildRustPackage rec {
-     wrapProgram $out/bin/cargo-valgrind --prefix PATH : ${lib.makeBinPath [ valgrind ]}
-   '';
- 
--  # Disable check phase as there are failures (2 tests fail)
--  doCheck = false;
-+  checkFlags = [
-+    "--skip examples_are_runnable"
-+    "--skip tests_are_runnable"
-+  ];
- 
-   meta = with lib; {
-     description = ''Cargo subcommand "valgrind": runs valgrind and collects its output in a helpful manner'';
+This applies the fix from #190950 to schildichat, as it suffers from the same issue
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190964
+base-commit: bd437dd30bae322378e83958c3bef373c948e6df
