@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvc: 2017-03-18 -> 1.3
-Date: Mon, 12 Sep 2022 12:04:59 +0000
-Message-ID: <190433.merged.1662984299@nixpkgs.nixlore.dev>
-In-Reply-To: <190433@nixpkgs.nixlore.dev>
-References: <190433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: 0.7.7 -> 0.8.2
+Date: Mon, 12 Sep 2022 13:28:59 +0000
+Message-ID: <190461.c1243745233@nixpkgs.nixlore.dev>
+In-Reply-To: <190461@nixpkgs.nixlore.dev>
+References: <190461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190433
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190461#issuecomment-1243745233
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac25d07909ea3ab23d6d162725c86a87f14a4a6.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/189906
