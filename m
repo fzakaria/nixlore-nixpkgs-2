@@ -1,17 +1,15 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Mon, 12 Sep 2022 12:24:35 +0000
-Message-ID: <176557.c1243663617@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
+Date: Mon, 12 Sep 2022 12:25:24 +0000
+Message-ID: <176691.c1243665076@nixpkgs.nixlore.dev>
+In-Reply-To: <176691@nixpkgs.nixlore.dev>
+References: <176691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1243663617
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#issuecomment-1243665076
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to separate reference documentation from guides?
-Reference is for example https://nixos.org/manual/nixos/stable/index.html#ssec-machine-objects
-But also configuration of VMs and the test options section.
+This looks nice. I was actually thinking of adding the ability to run multiple runners myself, as I had previously done the same for buildkite. I'll subscribe so I get notified when you get around to rebasing it, and I'll test it.
