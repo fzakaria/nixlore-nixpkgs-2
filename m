@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "LazyGeniusMan" <LazyGeniusMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: 0.10.0 -> 0.10.1-1
-Date: Mon, 12 Sep 2022 11:21:46 +0000
-Message-ID: <190714.merged.1662981706@nixpkgs.nixlore.dev>
-In-Reply-To: <190714@nixpkgs.nixlore.dev>
-References: <190714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fusuma: 1.3.0 -> 2.4.1, fusumaPlugins init
+Date: Mon, 12 Sep 2022 11:22:59 +0000
+Message-ID: <190783.c1243596185@nixpkgs.nixlore.dev>
+In-Reply-To: <190783@nixpkgs.nixlore.dev>
+References: <190783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190714
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783#issuecomment-1243596185
+X-GitHub-Login: LazyGeniusMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3e9922035b1e643866f270706e1f87b930c0fc9.
+oops, I misclicked and it's removed the other reviewer (previous maintainer)
