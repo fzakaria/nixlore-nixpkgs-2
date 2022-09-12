@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution-ews: fix missing schemas
-Date: Mon, 12 Sep 2022 21:56:46 +0000
-Message-ID: <190960.rc968967669@nixpkgs.nixlore.dev>
-In-Reply-To: <190960.patch.e09449491576@nixpkgs.nixlore.dev>
-References: <190960@nixpkgs.nixlore.dev> <190960.patch.e09449491576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgewars: 1.0.0 -> 1.0.2
+Date: Mon, 12 Sep 2022 22:01:20 +0000
+Message-ID: <190983.c1244565830@nixpkgs.nixlore.dev>
+In-Reply-To: <190983@nixpkgs.nixlore.dev>
+References: <190983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190960#discussion_r968967669
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190983#issuecomment-1244565830
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-> @@ -27,10 +40,39 @@ stdenv.mkDerivation rec {
-> [...]
-> +        ''
-> +          unpackPhase
-> +          cd "''${sourceRoot:-.}"
-> +          git init
-> +          git add -A
-> +          spatch --sp-file "${./hardcode-gsettings.cocci}" --dir . --in-place
-> +          git diff > "$out"
-> +        '';
+Thanks! I noticed 1.0.1 was released 5 days ago and tagged in the hg repo. The updated source is also linked from the website but the text wasn't updated yet: https://www.hedgewars.org/download.html
 
-We could even move this as a helper into `gnome` or top-level namespace.
+Could you please just update to 1.0.1?
