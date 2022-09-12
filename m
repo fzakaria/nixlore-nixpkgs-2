@@ -1,71 +1,61 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
-Date: Mon, 12 Sep 2022 14:29:17 +0000
-Message-ID: <190935.patch.46f4aae6f598@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] schildichat-{web,desktop}: meta with lib
+Date: Mon, 12 Sep 2022 14:29:18 +0000
+Message-ID: <190935.patch.41e2aa7cb5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <190935@nixpkgs.nixlore.dev>
 References: <190935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935/commits/46f4aae6f598abdd1ac9b5807bd58ee56cdbcafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935/commits/41e2aa7cb5fb1a572d846c669842b3957f9faf7e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/schildichat/pin.json        | 14 +++++++-------
- .../schildichat/schildichat-web.nix                |  6 ++++--
- pkgs/top-level/all-packages.nix                    |  2 +-
- 3 files changed, 12 insertions(+), 10 deletions(-)
+ .../schildichat/schildichat-desktop.nix                   | 8 ++++----
+ .../instant-messengers/schildichat/schildichat-web.nix    | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/pin.json b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-index ef981716ef1d..9ad6237af2df 100644
---- a/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-@@ -1,9 +1,9 @@
- {
--  "version": "1.10.12-sc.1",
--  "rev": "v1.10.12-sc.1",
--  "srcHash": "1rpfax6xx731w59a2i7v6jr17l3rnrn79d666f0cjchg36nkqqg9",
--  "webYarnHash": "0m5dnz3m68iz94siwmavzj50wxd6w6wanjsm1zhq76lgymgcbqc2",
--  "jsSdkYarnHash": "1k1jvavbqr7vcbdaxc6yqiq5254kxhywn1s2zndrfny7ap8z5c1c",
--  "reactSdkYarnHash": "0cz7pgrbysljmhpf4m0wqwqjqijxahl3wz5qhczlkj46dvq6qyxb",
--  "desktopYarnHash": "09ri87ynfgxrv22sykggiy6nlcf20qwj7zj9qq0rz3c2acr6g9mn"
-+  "version": "1.11.4-sc.1",
-+  "rev": "v1.11.4-sc.1",
-+  "srcHash": "05h7zcgnq8xi1hs5wqhjbm173y56zyz8g9l6ii8nbkzjrggif37w",
-+  "webYarnHash": "1yji94xcigz54bbhvssj2pgncw9fgal7mzw9h9bfwmny0pjh8c4p",
-+  "jsSdkYarnHash": "11yaii6srq6fysipsr083g4ac3k1rxhclprj4q60xwk39fl4qfpb",
-+  "reactSdkYarnHash": "0riz037rigpqybyf1jnfchzxyalajfc37l6xwdn5zb9avf730bms",
-+  "desktopYarnHash": "0m0zzq2wbk7h7anjmj586089j2qgsd5cj99rmi2hmsmssq63fmwk"
+diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix
+index d1a1c8d64690..fcf0308da9f6 100644
+--- a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix
+@@ -116,12 +116,12 @@ stdenv.mkDerivation rec {
+ 
+   passthru.updateScript = ./update.sh;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Matrix client / Element Desktop fork";
+     homepage = "https://schildi.chat/";
+     changelog = "https://github.com/SchildiChat/schildichat-desktop/releases";
+-    maintainers = lib.teams.matrix.members ++ [ lib.maintainers.kloenk ];
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.all;
++    maintainers = teams.matrix.members ++ with maintainers; [ kloenk ];
++    license = licenses.asl20;
++    platforms = platforms.all;
+   };
  }
 diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
-index 7041a19684c3..a9cd9d0bb0c0 100644
+index a9cd9d0bb0c0..e27dd5ef4271 100644
 --- a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
 +++ b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
-@@ -79,8 +79,10 @@ in stdenv.mkDerivation rec {
-     runHook preBuild
+@@ -97,12 +97,12 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-     pushd element-web
--    node scripts/copy-res.js
--    node_modules/.bin/webpack --progress --mode production
-+    export VERSION=${version}
-+    yarn build:res --offline
-+    yarn build:module_system --offline
-+    yarn build:bundle --offline
-     popd
- 
-     runHook postBuild
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df1528961255..27d0892b7576 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5922,7 +5922,7 @@ with pkgs;
- 
-   schildichat-desktop = callPackage ../applications/networking/instant-messengers/schildichat/schildichat-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_17;
-+    electron = electron_20;
+-  meta = {
++  meta = with lib; {
+     description = "Matrix client / Element Web fork";
+     homepage = "https://schildi.chat/";
+     changelog = "https://github.com/SchildiChat/schildichat-desktop/releases";
+-    maintainers = lib.teams.matrix.members ++ [ lib.maintainers.kloenk ];
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.all;
++    maintainers = teams.matrix.members ++ with maintainers; [ kloenk ];
++    license = licenses.asl20;
++    platforms = platforms.all;
    };
-   schildichat-desktop-wayland = writeScriptBin "schildichat-desktop" ''
-     #!/bin/sh
+ }
