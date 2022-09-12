@@ -1,37 +1,19 @@
-From: "0xr0bert" <0xr0bert@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: evolution-ews: Adding accounts doesn't work
-Date: Mon, 12 Sep 2022 07:24:13 +0000
-Message-ID: <190887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-ytmusic: 0.3.5 -> 0.3.7
+Date: Mon, 12 Sep 2022 07:25:45 +0000
+Message-ID: <190817.c1243323672@nixpkgs.nixlore.dev>
+In-Reply-To: <190817@nixpkgs.nixlore.dev>
+References: <190817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190887
-X-GitHub-Login: 0xr0bert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190817#issuecomment-1243323672
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Can't add accounts with evolution-ews
+Result of `nixpkgs-review pr 190817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-1. Install evolution with ews like so:
-```
-progams.evolution = {
-  enable = true;
-  plugins = [ pkgs.evolution-ews ];
-}
-```
-2. Try to add an office 365 account (anything doesn't really matter) using the https://outlook.office365.com/EWS/Exchange.asmx url.
-3. Set authentication to OAuth2 (haven't tried any others).
-4. Save account
+  1 package built:
 
-### Expected behavior
-It should ask you to log in. It doesn't. It also doesn't  show the account at all, almost like it doesn't save.
-
-Works ok on flatpak version, so probably not a bug upstream.
-
-### Notify maintainers
-@dasj19
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190887
+- mopidy-ytmusic
