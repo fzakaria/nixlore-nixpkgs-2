@@ -1,23 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: enable AMD touchpads with kernel 5.18.18+
-Date: Mon, 12 Sep 2022 02:26:41 +0000
-Message-ID: <185890.rc967940915@nixpkgs.nixlore.dev>
-In-Reply-To: <185890.rc967639704@nixpkgs.nixlore.dev>
-References: <185890@nixpkgs.nixlore.dev> <185890.rc967639704@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation Fault in webkitgtk-2.36.5 build for 22.05
+Date: Mon, 12 Sep 2022 09:09:56 +0000
+Message-ID: <185695.c1243439770@nixpkgs.nixlore.dev>
+In-Reply-To: <185695@nixpkgs.nixlore.dev>
+References: <185695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185890#discussion_r967940915
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185695#issuecomment-1243439770
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -846,6 +846,8 @@ let
->        MOUSE_PS2_VMMOUSE  = yes;
->        MTRR_SANITIZER     = yes;
->        NET_FC             = yes; # Fibre Channel driver support
-> +      # Needed for touchpads to work on some AMD laptops
-> +      PINCTRL_AMD        = whenAtLeast "5.19" yes;
+The terminal is generally built on Hydra, too: https://hydra.nixos.org/job/nixos/release-22.05/nixpkgs.gnome.gnome-terminal.x86_64-linux
 
-`whenAtLeast` uses `lib.versionAtLeast` under the hood which will happily take a 3 component version. Feel like whipping up a PR?
+I recommend that you check your channel/nixpkgs version.  You posted 5fb3a179605 above but that's a commit from April.
