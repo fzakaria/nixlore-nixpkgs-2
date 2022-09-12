@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox wrapper: write extraPrefsFiles before extraPrefs
-Date: Mon, 12 Sep 2022 12:00:26 +0000
-Message-ID: <190135.merged.1662984026@nixpkgs.nixlore.dev>
-In-Reply-To: <190135@nixpkgs.nixlore.dev>
-References: <190135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/plasma: 5.25.4 -> 5.25.5
+Date: Mon, 12 Sep 2022 13:57:54 +0000
+Message-ID: <190071.c1243783751@nixpkgs.nixlore.dev>
+In-Reply-To: <190071@nixpkgs.nixlore.dev>
+References: <190071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190135
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190071#issuecomment-1243783751
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0868c44f3c3f82a38b79695cac80e220cc3188bc.
+@SuperSandro2000 could you please review this one? should be trivial. Thanks
