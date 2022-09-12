@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2: 2.0.22 -> 2.24.0
-Date: Mon, 12 Sep 2022 08:56:18 +0000
-Message-ID: <189911.c1243422863@nixpkgs.nixlore.dev>
-In-Reply-To: <189911@nixpkgs.nixlore.dev>
-References: <189911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.vts: 0.1.18 -> 0.2.0
+Date: Mon, 12 Sep 2022 09:31:37 +0000
+Message-ID: <190021.merged.1662975097@nixpkgs.nixlore.dev>
+In-Reply-To: <190021@nixpkgs.nixlore.dev>
+References: <190021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189911#issuecomment-1243422863
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's the regular `ffmpeg` derivation. `SDL2` itself builds just fine.
+Merged into master as cba9a57562f98c536a4e48e6d107aedf04d8c0b5.
