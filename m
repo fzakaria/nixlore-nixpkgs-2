@@ -1,27 +1,24 @@
-From: "gbpdt" <gbpdt@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
-Date: Mon, 12 Sep 2022 08:24:49 +0000
-Message-ID: <188306.rc968124667@nixpkgs.nixlore.dev>
-In-Reply-To: <188306.rc967532723@nixpkgs.nixlore.dev>
-References: <188306@nixpkgs.nixlore.dev> <188306.rc967532723@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: CEMU
+Date: Mon, 12 Sep 2022 08:28:25 +0000
+Message-ID: <188187.c1243391952@nixpkgs.nixlore.dev>
+In-Reply-To: <188187@nixpkgs.nixlore.dev>
+References: <188187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#discussion_r968124667
-X-GitHub-Login: gbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1243391952
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
-> @@ -102,6 +122,13 @@ let
-> [...]
->  
-> +  # Import generated file with metadata for provider dependencies and imports.
-> +  # Enable additional providers using enabledProviders above.
-> +  providers = import ./providers.nix;
-> +  getProviderDeps = provider: map (dep: python.pkgs.${dep}) providers.${provider}.deps;
-> +  getProviderImports = provider: providers.${provider}.imports;
-> +  providerDependencies = lib.concatMap getProviderDeps enabledProviders;
-> +  providerImports = lib.concatMap getProviderImports enabledProviders;
-
-I'm again following the prior art in Home Assistant.  My hope was to minimise the amount of logic generating Nix code from Python, and do as much of it in Nix as possible.
+@zaethan  `/dev/shm/` is always available, but yes if the files are supposed to be available across runs or will take a lot of space is better to use a xdg folder,
+Can you test if this works?, I'm not sure if libredirect resolves `~`.
+ ```
+ postFixup = ''
+  wrapProgram $out/bin/Cemu_release \
+    --set LD_PRELOAD "${pkgs.libredirect}/lib/libredirect.so" \
+    --set NIX_REDIRECTS ${builtins.concatStringsSep ":" [ "$out/bin=~/.config/cemu" ]} \
+    --run "mkdir -p ~/.config/cemu"
+'';
+```
