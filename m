@@ -1,25 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] cachix-agent: add host
-Date: Mon, 12 Sep 2022 14:03:07 +0000
-Message-ID: <190846.rc968462544@nixpkgs.nixlore.dev>
-In-Reply-To: <190846.rc967888370@nixpkgs.nixlore.dev>
-References: <190846@nixpkgs.nixlore.dev> <190846.rc967888370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.4.0 -> 1.5.0
+Date: Mon, 12 Sep 2022 14:06:08 +0000
+Message-ID: <190871.c1243794776@nixpkgs.nixlore.dev>
+In-Reply-To: <190871@nixpkgs.nixlore.dev>
+References: <190871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190846#discussion_r968462544
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190871#issuecomment-1243794776
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
-> @@ -29,6 +29,12 @@ in {
->        description = "Profile name, defaults to 'system' (NixOS).";
->      };
->  
-> +    host = mkOption {
-> +      type = types.str;
-> +      default = null;
-> +      description = lib.mdDoc "Cachix uri to use.";
+Result of `nixpkgs-review pr 190871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This fails because it requires mdDoc for some reason :thinking:
+  3 packages built:
+
+- dogdns
+- just
+- kabeljau
