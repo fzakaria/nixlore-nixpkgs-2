@@ -1,31 +1,20 @@
-From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli: Set meta.mainProgram
-Date: Mon, 12 Sep 2022 15:20:57 +0000
-Message-ID: <190941.patch.5c3e0c326656@nixpkgs.nixlore.dev>
-In-Reply-To: <190941@nixpkgs.nixlore.dev>
-References: <190941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcifpp: 4.2.0 -> 4.2.2
+Date: Mon, 12 Sep 2022 15:28:00 +0000
+Message-ID: <190939.c1243911047@nixpkgs.nixlore.dev>
+In-Reply-To: <190939@nixpkgs.nixlore.dev>
+References: <190939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190941/commits/5c3e0c32665672faaaab2b535ef1762b0192de22
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190939#issuecomment-1243911047
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… so that `nix run nixpkgs#awscli` works
----
- pkgs/tools/admin/awscli/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 190939` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index df3953b030fd..92f166c9cfbf 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -90,6 +90,7 @@ with py.pkgs; buildPythonApplication rec {
-     homepage = "https://aws.amazon.com/cli/";
-     description = "Unified tool to manage your AWS services";
-     license = licenses.asl20;
-+    mainProgram = "aws";
-     maintainers = with maintainers; [ ];
-   };
- }
+  2 packages built:
+
+- dssp
+- libcifpp
