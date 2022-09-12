@@ -1,79 +1,41 @@
-From: "The Hedgehog" <me@thehedgehog.me>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-plugin-git: init at 1.4.0
-Date: Mon, 12 Sep 2022 12:26:39 +0000
-Message-ID: <190927.patch.a1f8489fe32c@nixpkgs.nixlore.dev>
-In-Reply-To: <190927@nixpkgs.nixlore.dev>
-References: <190927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir_1_14: init at 1.14.0
+Date: Mon, 12 Sep 2022 12:31:57 +0000
+Message-ID: <190928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190927/commits/a1f8489fe32ce041a62dda023014349fab61cb7c
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190928
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../woodpecker/common.nix                     |  2 +-
- .../woodpecker/plugin-git.nix                 | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 30 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/continuous-integration/woodpecker/plugin-git.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 932fa934b1bc..6e3bde0aa5bb 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -31,6 +31,6 @@ in
-   meta = with lib; {
-     homepage = "https://woodpecker-ci.org/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ambroisie ];
-+    maintainers = with maintainers; [ ambroisie thehedgeh0g ];
-   };
- }
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/plugin-git.nix b/pkgs/development/tools/continuous-integration/woodpecker/plugin-git.nix
-new file mode 100644
-index 000000000000..e4a5746a015e
---- /dev/null
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/plugin-git.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+buildGoModule rec {
-+  pname = "woodpecker-plugin-git";
-+  version = "1.4.0";
-+  CGO_ENABLED = "0";
-+
-+  src = fetchFromGitHub {
-+    owner = "woodpecker-ci";
-+    repo = "plugin-git";
-+    rev = "v${version}";
-+    sha256 = "sha256-yKPWzHk7kbdFuRS+oO9iKFQUQbD1gJuaMAFVcL5elDM=";
-+  };
-+
-+  vendorSha256 = "oIGYARXDVcFBxoapMGZMvcCYIc7LHHQIEhugDxRZeU4=";
-+
-+  # Checks fail because they require network access.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Woodpecker plugin for cloning Git repositories.";
-+    homepage = "https://woodpecker-ci.org/";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [thehedgeh0g];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df1528961255..060a8ddc8164 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12124,6 +12124,8 @@ with pkgs;
- 
-   woodpecker-cli = callPackage ../development/tools/continuous-integration/woodpecker/cli.nix { };
- 
-+  woodpecker-plugin-git = callPackage ../development/tools/continuous-integration/woodpecker/plugin-git.nix { };
-+
-   woodpecker-server = callPackage ../development/tools/continuous-integration/woodpecker/server.nix {
-     woodpecker-frontend = callPackage ../development/tools/continuous-integration/woodpecker/frontend.nix { };
-   };
+Backport of part of the PR https://github.com/NixOS/nixpkgs/pull/189355
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190928
+base-commit: bf014cad818ecd1b28e68c1e7138fb988f504fdc
