@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: 1.0.0 -> 1.0.2
-Date: Mon, 12 Sep 2022 22:01:20 +0000
-Message-ID: <190983.c1244565830@nixpkgs.nixlore.dev>
-In-Reply-To: <190983@nixpkgs.nixlore.dev>
-References: <190983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat-web: allow older openssl codecs
+Date: Mon, 12 Sep 2022 22:03:33 +0000
+Message-ID: <190964.c1244569452@nixpkgs.nixlore.dev>
+In-Reply-To: <190964@nixpkgs.nixlore.dev>
+References: <190964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190983#issuecomment-1244565830
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190964#issuecomment-1244569452
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I noticed 1.0.1 was released 5 days ago and tagged in the hg repo. The updated source is also linked from the website but the text wasn't updated yet: https://www.hedgewars.org/download.html
-
-Could you please just update to 1.0.1?
+@gador since the detected issues are all completely unrelated to the change, I would prefer to deal with them in a separate PR
