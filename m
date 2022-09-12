@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml2rfc: 3.14.1 -> 3.14.2
-Date: Mon, 12 Sep 2022 07:53:05 +0000
-Message-ID: <188910.merged.1662969185@nixpkgs.nixlore.dev>
-In-Reply-To: <188910@nixpkgs.nixlore.dev>
-References: <188910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/listmonk: init module
+Date: Mon, 12 Sep 2022 13:57:15 +0000
+Message-ID: <188949.rc968455581@nixpkgs.nixlore.dev>
+In-Reply-To: <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev> <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188910
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r968455581
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f2db1522f4bdcd2f372fa2ba6152c06faebaad.
+> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +    };
+> +  };
+> +in {
+> +  ###### interface
+> +  options = {
+> +    services.listmonk = {
+> +      enable = mkEnableOption
+> +        "Listmonk, this module assumes a reverse proxy to be set";
+
+no longer legal (multiple occurences)
+```suggestion
+      enable = mkEnableOption
+        (mdDoc "Listmonk, this module assumes a reverse proxy to be set");
+```
