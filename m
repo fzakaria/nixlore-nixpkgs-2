@@ -1,29 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firebird: refactor
-Date: Mon, 12 Sep 2022 18:35:46 +0000
-Message-ID: <189495.c1244141032@nixpkgs.nixlore.dev>
-In-Reply-To: <189495@nixpkgs.nixlore.dev>
-References: <189495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 90.0.4480.48 -> 90.0.4480.84
+Date: Mon, 12 Sep 2022 19:36:33 +0000
+Message-ID: <189359.merged.1663011393@nixpkgs.nixlore.dev>
+In-Reply-To: <189359@nixpkgs.nixlore.dev>
+References: <189359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189495#issuecomment-1244141032
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189359
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  6 packages built:
-
-- fileshelter
-- firebird (firebird_4)
-- firebird-client-lib
-- flamerobin
-- wt (wt4)
-- wt3
+Merged into master as a0bf05315c910dd600fe3932009993067c1036b4.
