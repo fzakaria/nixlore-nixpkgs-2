@@ -1,27 +1,15 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imapsync: 1.727 -> 2.200
-Date: Mon, 12 Sep 2022 04:31:29 +0000
-Message-ID: <190558.rc967976670@nixpkgs.nixlore.dev>
-In-Reply-To: <190558.rc967524336@nixpkgs.nixlore.dev>
-References: <190558@nixpkgs.nixlore.dev> <190558.rc967524336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meerk40t: init at 0.8.0031
+Date: Mon, 12 Sep 2022 05:04:05 +0000
+Message-ID: <190587.c1243224768@nixpkgs.nixlore.dev>
+In-Reply-To: <190587@nixpkgs.nixlore.dev>
+References: <190587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190558#discussion_r967976670
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190587#issuecomment-1243224768
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
-> @@ -19,18 +27,44 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
->    meta = with lib; {
-> -    homepage = "http://www.linux-france.org/prj/imapsync/";
-> +    homepage = "https://imapsync.lamiral.info/";
->      description = "Mail folder synchronizer between IMAP servers";
-> -    license = licenses.gpl2Plus;
-> -    platforms = platforms.linux;
-
-Thanks, done. perlPackages.CryptOpenSSLRandom is already marked as broken on Darwin.
+Shouldn't the update for `ezdxf` go into a separate PR?
