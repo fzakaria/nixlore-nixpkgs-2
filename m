@@ -1,17 +1,17 @@
-From: "nitrocode" <nitrocode@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.4.28 -> 1.7.0
-Date: Mon, 12 Sep 2022 16:42:17 +0000
-Message-ID: <190245.r1104470645@nixpkgs.nixlore.dev>
-In-Reply-To: <190245@nixpkgs.nixlore.dev>
-References: <190245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] o: 2.55.1 -> 2.56.0
+Date: Mon, 12 Sep 2022 17:11:39 +0000
+Message-ID: <190158.c1244040658@nixpkgs.nixlore.dev>
+In-Reply-To: <190158@nixpkgs.nixlore.dev>
+References: <190158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190245#pullrequestreview-1104470645
-X-GitHub-Login: nitrocode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190158#issuecomment-1244040658
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The binary `ko` doesn't work for me, is this just my setup?
 
-Reviewed-by: nitrocode <nitrocode@users.noreply.github.com>
+It works for me, no core dump.
