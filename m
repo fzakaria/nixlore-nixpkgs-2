@@ -1,15 +1,15 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: z3: missing Z3Config.cmake
-Date: Sat, 27 Aug 2022 02:44:09 +0000
-Message-ID: <105358.c1229106278@nixpkgs.nixlore.dev>
-In-Reply-To: <105358@nixpkgs.nixlore.dev>
-References: <105358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Mon, 12 Sep 2022 06:25:07 +0000
+Message-ID: <105153.c1243273453@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105358#issuecomment-1229106278
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1243273453
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also interested in z3 moving to cmake so that I can package the [rellic](https://github.com/lifting-bits/rellic) decompiler
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/3035086793).
