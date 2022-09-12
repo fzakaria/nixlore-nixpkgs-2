@@ -1,45 +1,66 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPlugins.visualization-waveform: init at 19.0.2
-Date: Mon, 12 Sep 2022 22:42:36 +0000
-Message-ID: <190987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPlugins.waveform-visualization: init at 19.0.2
+Date: Mon, 12 Sep 2022 22:42:37 +0000
+Message-ID: <190987.patch.3588521718c3@nixpkgs.nixlore.dev>
+In-Reply-To: <190987@nixpkgs.nixlore.dev>
+References: <190987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190987/commits/3588521718c3869aec53458e68776672ce0dba16
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I notices `kodi` didn't have any visualizations. After digging a bit, I found out they are referenced in the [binary-addons-repo](https://github.com/xbmc/repo-binary-addons). Just to get the hang of it, I packaged [visualization.waveform](https://github.com/xbmc/visualization.waveform) and made sure it works.
-
-For testing purposes, it can be build with `nix-build -A kodiPlugins.visualization-waveform .` and activated within kodi with `pkgs.kodi.withPackages (p: with p; [ visualization-waveform])`
-
-@NixOS/kodi shall I leave you as maintainers, or shall I add myself?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190987
-base-commit: b515e72bd7e9613021d62f7604c43e3d9efaf051
+ .../addons/visualization-waveform/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
+
+diff --git a/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix b/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
+new file mode 100644
+index 000000000000..851289bc06d4
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
+@@ -0,0 +1,25 @@
++{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, pkg-config, glm, libGL }:
++
++buildKodiBinaryAddon rec {
++  pname = "visualization-waveform";
++  namespace = "visualization.waveform";
++  version = "19.0.2";
++
++  src = fetchFromGitHub {
++    owner = "xbmc";
++    repo = namespace;
++    rev = "${version}-${rel}";
++    hash = "sha256-IQLW4CDNtt/ptE679hnoXbharq61Ru9S2m7QbJLtNSI=";
++  };
++
++  extraBuildInputs = [ pkg-config libGL ];
++
++  propagatedBuildInputs = [ glm ];
++  meta = with lib; {
++    homepage = "https://github.com/xbmc/visualization.waveform";
++    description = "Waveform visualization for kodi";
++    platforms = platforms.all;
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index 11dd5270e63d..7891669e0fce 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -100,6 +100,8 @@ let self = rec {
+ 
+   vfs-libarchive = callPackage ../applications/video/kodi/addons/vfs-libarchive { };
+ 
++  visualization-waveform = callPackage ../applications/video/kodi/addons/visualization-waveform { };
++
+   youtube = callPackage ../applications/video/kodi/addons/youtube { };
+ 
+   # addon packages (dependencies)
