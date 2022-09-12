@@ -1,19 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-ytmusic: 0.3.5 -> 0.3.7
-Date: Mon, 12 Sep 2022 07:25:45 +0000
-Message-ID: <190817.c1243323672@nixpkgs.nixlore.dev>
-In-Reply-To: <190817@nixpkgs.nixlore.dev>
-References: <190817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/paperless: use python from pkg for gunicorn
+Date: Mon, 12 Sep 2022 07:25:52 +0000
+Message-ID: <190888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190817#issuecomment-1243323672
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190888
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+#### Copy of commit msg
+This ensures that a compatible `gunicorn` is used when `pkg` is overridden.
 
-  1 package built:
+Potentially fixes #190850 (needs backport).
 
-- mopidy-ytmusic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/190888
+base-commit: 71bd9f638c10bd9f9c1f207b2475aab04f50e9e6
