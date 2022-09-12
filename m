@@ -1,41 +1,50 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lkl: 2019-10-04 -> 2022-05-18
-Date: Mon, 12 Sep 2022 20:39:32 +0000
-Message-ID: <190976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lkl: 2019-10-04 -> 2022-05-18
+Date: Mon, 12 Sep 2022 20:39:33 +0000
+Message-ID: <190976.patch.bbfa115ea837@nixpkgs.nixlore.dev>
+In-Reply-To: <190976@nixpkgs.nixlore.dev>
+References: <190976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190976/commits/bbfa115ea8378f060c251e7a2e9428184246af54
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates lkl to the version based on 5.10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190976
-base-commit: 99e71eee21a2b8c5b2b0258a4e8d599b763c0b9a
+ pkgs/applications/virtualization/lkl/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
+index 3bb12836a032..1a6d80220e21 100644
+--- a/pkgs/applications/virtualization/lkl/default.nix
++++ b/pkgs/applications/virtualization/lkl/default.nix
+@@ -3,15 +3,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lkl";
+-  version = "2019-10-04";
++  version = "2022-05-18";
+ 
+   outputs = [ "dev" "lib" "out" ];
+ 
+   src = fetchFromGitHub {
+     owner  = "lkl";
+     repo   = "linux";
+-    rev  = "06ca3ddb74dc5b84fa54fa1746737f2df502e047";
+-    sha256 = "0qjp0r338bwgrqdsvy5mkdh7ryas23m47yvxfwdknfyl0k3ylq62";
++    rev  = "10c7b5dee8c424cc2ab754e519ecb73350283ff9";
++    sha256 = "sha256-D3HQdKzhB172L62a+8884bNhcv7vm/c941wzbYtbf4I=";
+   };
+ 
+   nativeBuildInputs = [ bc bison flex python3 ];
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     # Fix a /usr/bin/env reference in here that breaks sandboxed builds
+     patchShebangs arch/lkl/scripts
+ 
++    patchShebangs scripts/ld-version.sh
++
+     # Fixup build with newer Linux headers: https://github.com/lkl/linux/pull/484
+     sed '1i#include <linux/sockios.h>' -i tools/lkl/lib/hijack/xlate.c
+   '';
