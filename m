@@ -1,45 +1,54 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] usql: 0.12.0 -> 0.12.13
-Date: Mon, 12 Sep 2022 21:02:04 +0000
-Message-ID: <190977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] usql: 0.12.0 -> 0.12.13
+Date: Mon, 12 Sep 2022 21:02:05 +0000
+Message-ID: <190977.patch.e8db71f5f8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <190977@nixpkgs.nixlore.dev>
+References: <190977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190977/commits/e8db71f5f8e95e20e28b735b29afe7b2fe925bad
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Upgrade usql from 0.12.0 to 0.12.13
-  * Release notes: https://github.com/xo/usql/compare/v0.12.0...v0.12.13
-
-* Build usql on aarch64-darwin + aarch64-linux
-* Added myself to maintainers (I use usql very often)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190977
-base-commit: 99e71eee21a2b8c5b2b0258a4e8d599b763c0b9a
+ pkgs/applications/misc/usql/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+index edd1bd588dc7..201eefe17505 100644
+--- a/pkgs/applications/misc/usql/default.nix
++++ b/pkgs/applications/misc/usql/default.nix
+@@ -7,19 +7,28 @@
+ 
+ buildGoModule rec {
+   pname = "usql";
+-  version = "0.12.0";
++  version = "0.12.13";
+ 
+   src = fetchFromGitHub {
+     owner = "xo";
+     repo = "usql";
+     rev = "v${version}";
+-    sha256 = "sha256-OOu3zWK/ccmaEVriXKl7SZUJLLYaJB3tgF+eR9p+TmM=";
++    hash = "sha256-F/eOD7/w8HjJBeiXagaf4yBLZcZVuy93rfVFeSESlZo=";
+   };
+ 
+-  vendorSha256 = "sha256-9XyG0Fu3idxGG01MoBr5BMoQSz+dyZFEXRNvvb+XWjA=";
++  vendorHash = "sha256-7rMCqTfUs89AX0VP689BmKsuvLJWU5ANJVki+JMVf7g=";
+ 
+   buildInputs = [ unixODBC icu ];
+ 
++  # Exclude broken impala driver
++  # The driver breaks too often and is not used.
++  #
++  # See https://github.com/xo/usql/pull/347
++  #
++  excludedPackages = [
++    "impala"
++  ];
++
+   # These tags and flags are copied from build-release.sh
+   tags = [
+     "most"
