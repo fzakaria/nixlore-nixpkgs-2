@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uniffi-bindgen: 0.19.3 -> 0.19.6
-Date: Mon, 12 Sep 2022 04:09:38 +0000
-Message-ID: <190648.closed.1662955778@nixpkgs.nixlore.dev>
-In-Reply-To: <190648@nixpkgs.nixlore.dev>
-References: <190648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imapsync: 1.727 -> 2.200
+Date: Mon, 12 Sep 2022 04:31:29 +0000
+Message-ID: <190558.rc967976670@nixpkgs.nixlore.dev>
+In-Reply-To: <190558.rc967524336@nixpkgs.nixlore.dev>
+References: <190558@nixpkgs.nixlore.dev> <190558.rc967524336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190648
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190558#discussion_r967976670
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
+> @@ -19,18 +27,44 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+>    meta = with lib; {
+> -    homepage = "http://www.linux-france.org/prj/imapsync/";
+> +    homepage = "https://imapsync.lamiral.info/";
+>      description = "Mail folder synchronizer between IMAP servers";
+> -    license = licenses.gpl2Plus;
+> -    platforms = platforms.linux;
+
+Thanks, done. perlPackages.CryptOpenSSLRandom is already marked as broken on Darwin.
