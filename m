@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2022-09-08 -> 2022-09-10
-Date: Mon, 12 Sep 2022 23:16:24 +0000
-Message-ID: <190990.patch.c665ac0b9d25@nixpkgs.nixlore.dev>
-In-Reply-To: <190990@nixpkgs.nixlore.dev>
-References: <190990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_rpcsvc-proto:_pull_patch_to_follow_RPCGEN=5FCPP?= =?utf-8?q?_env_var_and_replace_fal=E2=80=A6?=
+Date: Mon, 12 Sep 2022 23:29:04 +0000
+Message-ID: <190949.rc969012827@nixpkgs.nixlore.dev>
+In-Reply-To: <190949.patch.9fa0e55f243d@nixpkgs.nixlore.dev>
+References: <190949@nixpkgs.nixlore.dev> <190949.patch.9fa0e55f243d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190990/commits/c665ac0b9d250639e0b2bc5545e1a0537132b60b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190949#discussion_r969012827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/rpcsvc-proto/default.nix b/pkgs/tools/misc/rpcsvc-proto/default.nix
+> @@ -11,12 +11,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +  RPCGEN_CPP = "${stdenv.cc.targetPrefix}cpp";
+> +
+> +  postPatch = ''
+> +    # replace fallback cpp with the target prefixed cpp
+> +    substituteInPlace rpcgen/rpc_main.c \
+> +      --replace 'CPP = "cpp"' \
+> +                'CPP = "${targetPackages.stdenv.cc.targetPrefix}cpp"'
+> +  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index c862ffaed4c7..d3e6c5978f8b 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2022-09-08";
-+  version = "2022-09-10";
-   pname = "oh-my-zsh";
--  rev = "dfa88b4d369f6afc7205af0b399a0ef05a4bef2e";
-+  rev = "7dcabbe6826073ef6069c8a4b6f9a943f00d2df0";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "BzJAQIZXKoj1LtQQvM4LEA0V8yKoND4hVxzQA+weESk=";
-+    sha256 = "Mk2GQh7Yh0cyklSEIutIIUEQNMAcPC1i3QT5K6lCEt8=";
-   };
- 
-   strictDeps = true;
+How about we do this always? I hope this would prevent cross regressions when updating.
