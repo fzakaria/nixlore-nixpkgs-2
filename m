@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-dns: 3.2.0 -> 3.2.1
-Date: Mon, 12 Sep 2022 10:15:37 +0000
-Message-ID: <190451.c1243519742@nixpkgs.nixlore.dev>
-In-Reply-To: <190451@nixpkgs.nixlore.dev>
-References: <190451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mongodb-6_0: init at 6.0.1
+Date: Mon, 12 Sep 2022 10:38:48 +0000
+Message-ID: <190548.rc968255589@nixpkgs.nixlore.dev>
+In-Reply-To: <190548.rc967913664@nixpkgs.nixlore.dev>
+References: <190548@nixpkgs.nixlore.dev> <190548.rc967913664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190451#issuecomment-1243519742
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190548#discussion_r968255589
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This force-push is just moving `knot-dns.tests.deps` to linux-only section.  I didn't realize that `ldd` is missing on darwin and I don't know a good replacement.  (That also collapsed a conditional on linux-only deps in there.)
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -121,7 +174,10 @@ in stdenv.mkDerivation rec {
+>      runHook postInstallCheck
+>    '';
+>  
+> -  installTargets = if (versionAtLeast version "4.4") then "install-core" else "install";
+> +  installTargets =
+> +    if (versionAtLeast version "6.0") then "install-devcore"
+
+We can't they changed default name during version it seems. We can have a slimmer mongo v5 with different target but don't know if people were relying on it so didn't changed the name.
