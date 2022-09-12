@@ -1,27 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ninja: reformat expression
-Date: Mon, 12 Sep 2022 01:13:34 +0000
-Message-ID: <189773.rc967922388@nixpkgs.nixlore.dev>
-In-Reply-To: <189773.rc967684314@nixpkgs.nixlore.dev>
-References: <189773@nixpkgs.nixlore.dev> <189773.rc967684314@nixpkgs.nixlore.dev>
+Subject: Re: Two CoreFoundations lead to redefinition errors
+Date: Mon, 12 Sep 2022 03:44:14 +0000
+Message-ID: <189687.c1243182902@nixpkgs.nixlore.dev>
+In-Reply-To: <189687@nixpkgs.nixlore.dev>
+References: <189687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189773#discussion_r967922388
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189687#issuecomment-1243182902
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
-> @@ -1,39 +1,67 @@
-> [...]
->    version = "1.11.1";
->  
->    src = fetchFromGitHub {
->      owner = "ninja-build";
->      repo = "ninja";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
-> +    rev = "v${finalAttrs.version}";
+The ideal state would be for CoreFoundation to appear once when compiling and linking. Today, CoreFoundation appears once from stdenv and again when some derivation depends on linking to the (impure) system CoreFoundation. In addition, dependencies of CoreFoundation (in this case, libobjc on aarch64-darwin) can appear twice for the same reason. It is this repeating of libobjc that surfaces the redefinition errors.
 
-@roberth ping as a new bad case
+As an intermediate step, I currently envision removing CoreFoundation from stdenv and declaring the dependency explicitly in derivations that need it. The removed CoreFoundation is from a bootstrap stage, while the explicit one won't be, which should solve the redefinition errors because there will only be one libobjc available.
+
+The CoreFoundation in the stdenv is currently pure, so we'd need to introduce a PureCoreFoundation derivation (which exists, currently called CF by convention) for this purpose.
+
+I plan to start experimenting with this.
+
+/cc @LnL7 @thefloweringash @toonn in case they already know this won't work or have other ideas in the meantime
