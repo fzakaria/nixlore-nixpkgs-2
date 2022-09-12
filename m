@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjcat: 0.1.11 -> 0.1.12
-Date: Mon, 12 Sep 2022 08:20:47 +0000
-Message-ID: <190895.patch.d9eaee634022@nixpkgs.nixlore.dev>
-In-Reply-To: <190895@nixpkgs.nixlore.dev>
-References: <190895@nixpkgs.nixlore.dev>
+Subject: packaging request: signal-desktop for aarch64-linux
+Date: Mon, 12 Sep 2022 08:33:57 +0000
+Message-ID: <190896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190895/commits/d9eaee634022b59fc228bd13462b3cf5a2485f7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190896
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/libjcat/default.nix b/pkgs/development/libraries/libjcat/default.nix
-index ca4509ff3cc2..99de3acb38c7 100644
---- a/pkgs/development/libraries/libjcat/default.nix
-+++ b/pkgs/development/libraries/libjcat/default.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libjcat";
--  version = "0.1.11";
-+  version = "0.1.12";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" "man" "installedTests" ];
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "hughsie";
-     repo = "libjcat";
-     rev = version;
--    sha256 = "2kdoOwgaLpo/Cp3wkCMgdyQ++BC3Cn7CRhXhVCHn/iM=";
-+    sha256 = "sha256-9+wtCJzvT9uAXRXj/koFG7asxm5JIDw0Ffp4wK6tbDk=";
-   };
- 
-   patches = [
+https://github.com/signalapp/Signal-Desktop
+
+nixpkgs has this packaged, but as a x86_64 binary only: https://github.com/NixOS/nixpkgs/blob/276b680c8f9b5e36e2f489c4e746273f7e7f8fb5/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+
+Signal doesn't publish aarch64 binaries, so we'd have to compile these ourselves.
+
+Arch Linux has a package for building Signal x86_64 from source, https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=signal-desktop-beta , with reports that only a small patch is needed to make it build on aarch64: https://aur.archlinux.org/packages/signal-desktop-beta#comment-880073.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/190896
