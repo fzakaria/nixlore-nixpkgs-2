@@ -1,26 +1,28 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Mon, 12 Sep 2022 00:41:45 +0000
-Message-ID: <172009.c1243085896@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Date: Mon, 12 Sep 2022 11:18:17 +0000
+Message-ID: <172009.rc968291049@nixpkgs.nixlore.dev>
+In-Reply-To: <172009.rc967694995@nixpkgs.nixlore.dev>
+References: <172009@nixpkgs.nixlore.dev> <172009.rc967694995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1243085896
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#discussion_r968291049
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thanks to @Et7f3 and @kfiz we now should have all mongodb versions in tree building (with exception being the v6.x per https://github.com/NixOS/nixpkgs/pull/190548#issuecomment-1242796859) in Darwin, thanks a lot!
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22594,14 +22594,14 @@ with pkgs;
+> [...]
+>      boost = boost17x.override { enableShared = false; };
+>      inherit (darwin) cctools;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+>    };
+>  
+> -  mongodb-5_0 = callPackage ../servers/nosql/mongodb/5.0.nix {
+> +  mongodb-5_0 = callPackage ../servers/nosql/mongodb/v5_0.nix {
+>      sasl = cyrus_sasl;
 
-Now, I think we should merge PR https://github.com/NixOS/nixpkgs/pull/190548 first and then focus on this one with all needed decisions, that include:
-
-- Fix all builds on Linux
-- Chose what, when and how to deprecate EOL Mongo versions
-- Changelog
-- Fix conflicts
-- Release update (if any)
-- Refactors (if any)
-
-This PR is also a little bit old and big, if needed we can split it in multiples, each one addressing some of the above points.
+I think it would be possible to use gsasl:
+https://www.mongodb.com/docs/manual/reference/program/mongos/#std-option-mongos.--ldapBindSaslMechanisms
