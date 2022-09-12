@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildRustPackage: allow not passing a FOD hash
-Date: Mon, 12 Sep 2022 12:18:26 +0000
-Message-ID: <190925.c1243655863@nixpkgs.nixlore.dev>
+Date: Mon, 12 Sep 2022 12:21:41 +0000
+Message-ID: <190925.c1243659573@nixpkgs.nixlore.dev>
 In-Reply-To: <190925@nixpkgs.nixlore.dev>
 References: <190925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#issuecomment-1243655863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#issuecomment-1243659573
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+~~Note that this will currently break two packages, which for some reason depend on `cargoDepsCopy` even though its unset later in the hook. The fix is very simple for both of them (`$NIX_BUILD_TOP/$cargoDepsCopy` -> `$cargoDepsCopy`), but im not sure if its preferable to do that in another PR. Figured I'd ask for some feedback.~~
 
-https://discourse.nixos.org/t/use-of-nix-build-top-considered-harmful/21443/4
+
+Edit: doesn't apply to this PR anymore.
