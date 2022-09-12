@@ -1,15 +1,21 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crow-translate:_2.9.12_=E2=86=92_2.10.0?=
-Date: Mon, 12 Sep 2022 14:58:33 +0000
-Message-ID: <189886.c1243869815@nixpkgs.nixlore.dev>
-In-Reply-To: <189886@nixpkgs.nixlore.dev>
-References: <189886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 16.3.1 -> 16.3.2
+Date: Mon, 12 Sep 2022 17:01:17 +0000
+Message-ID: <189833.c1244029429@nixpkgs.nixlore.dev>
+In-Reply-To: <189833@nixpkgs.nixlore.dev>
+References: <189833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189886#issuecomment-1243869815
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189833#issuecomment-1244029429
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried that, it doesn't work.
+Result of `nixpkgs-review pr 189833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ddnet
+
+Game starts, diff looks good
