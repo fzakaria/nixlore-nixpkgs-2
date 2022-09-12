@@ -1,39 +1,42 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/36] python3Packages.Mako: 1.2.1 -> 1.2.2
-Date: Mon, 12 Sep 2022 07:47:24 +0000
-Message-ID: <190891.patch.34c6af02c99d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/36] inetutils: add patch for CVE-2022-39028
+Date: Mon, 12 Sep 2022 07:47:25 +0000
+Message-ID: <190891.patch.9241e888d533@nixpkgs.nixlore.dev>
 In-Reply-To: <190891@nixpkgs.nixlore.dev>
 References: <190891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190891/commits/34c6af02c99deb544c614e9f63ef933448d601d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190891/commits/9241e888d533db0caf42c0a2f16a64d9723cb7dc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 520042472c5b150838adceff26be93076f214552)
+(cherry picked from commit 72d2cd3208e8e293f7addb115f001405f6aee74c)
 ---
- pkgs/development/python-modules/Mako/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/inetutils/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
-index 694f3138c928..9118f5a6fcf3 100644
---- a/pkgs/development/python-modules/Mako/default.nix
-+++ b/pkgs/development/python-modules/Mako/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index f5c9ff00d924..864b055fc8e9 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, ncurses, perl, help2man
+-, apparmorRulesFromClosure
++, apparmorRulesFromClosure, fetchpatch
+ }:
  
- buildPythonPackage rec {
-   pname = "Mako";
--  version = "1.2.1";
-+  version = "1.2.2";
+ stdenv.mkDerivation rec {
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+     ./inetutils-1_9-PATH_PROCNET_DEV.patch
++    (fetchpatch {
++      name = "CVE-2022-39028.patch";
++      url = "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch";
++      sha256 = "sha256-NYNDbEk3q3EhQdJaR12JBbnjJIRRpOcKLBF/EJJPiGU=";
++    })
+   ];
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8FSl/0dDSS8aqezEcXLLM7QrnZk8/8wUbJ3hfnF7Awc=";
-+    sha256 = "sha256-NySGmzY7pjCicqX4n2jAcDUhN7j9F1dlABe34G/aFj8=";
-   };
- 
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ help2man perl /* for `whois' */ ];
