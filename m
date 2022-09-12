@@ -1,24 +1,19 @@
-From: "LazyGeniusMan" <LazyGeniusMan@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Request] kdeGear: Add Package Subset
-Date: Mon, 12 Sep 2022 12:21:49 +0000
-Message-ID: <190926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jql: 5.0.1 -> 5.0.2
+Date: Mon, 12 Sep 2022 12:22:40 +0000
+Message-ID: <190828.c1243660769@nixpkgs.nixlore.dev>
+In-Reply-To: <190828@nixpkgs.nixlore.dev>
+References: <190828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190926
-X-GitHub-Login: LazyGeniusMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190828#issuecomment-1243660769
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 190828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As far I understand, all KDE Applications is under `libForQt5.kdeGear` or `plasma5Packages.kdeGear` package set. IMHO it would be nice if those app have some kind of "Subset" for each category. KDE Applications listed categories for their apps [^1]. Some other distro also put them into each category [^2] [^3]. If it's implemented, it would be possible to install or exclude KDE Application based on their category. 
+  1 package built:
 
-I wonder which one is easier? create/rearrange package set or create an option/module (that contain `environment.systemPackages`) for that?
-
-[^1]: https://apps.kde.org/categories/
-[^2]: https://archlinux.org/packages/extra/any/kde-applications-meta/
-[^3]: https://packages.debian.org/source/sid/meta-kde
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/190926
+- jql
