@@ -1,15 +1,17 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zrythm: crashes on startup
-Date: Wed, 07 Sep 2022 21:26:13 +0000
-Message-ID: <184839.c1239907456@nixpkgs.nixlore.dev>
-In-Reply-To: <184839@nixpkgs.nixlore.dev>
-References: <184839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-autoconfig: init module
+Date: Mon, 12 Sep 2022 23:54:25 +0000
+Message-ID: <184973.c1244722622@nixpkgs.nixlore.dev>
+In-Reply-To: <184973@nixpkgs.nixlore.dev>
+References: <184973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184839#issuecomment-1239907456
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184973#issuecomment-1244722622
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `libsForQt5.breeze-icons` to `systemPackages` fixes this btw. But maybe the zrythm package should depend on `breeze-icons` directly to avoid this?
+module looks good. the gosum patch isn't referenced and doesn't seem necessary (removing it from the tree didn't break anything).
+
+really don't like the fact that the binary must be run from its store directory to find the templates, that's ... pretty strange? would be much happier if we patched the binary to look in the correct path instead, but if someone with go knowledge disagrees we'll happily drop that point.
