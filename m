@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: update misleading checkPhase
-Date: Sun, 11 Sep 2022 23:31:01 +0000
-Message-ID: <188522.c1243067410@nixpkgs.nixlore.dev>
-In-Reply-To: <188522@nixpkgs.nixlore.dev>
-References: <188522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.apache-airflow: bump to 2.3.4 and fix
+Date: Mon, 12 Sep 2022 08:11:45 +0000
+Message-ID: <188306.rc968108495@nixpkgs.nixlore.dev>
+In-Reply-To: <188306.rc967531288@nixpkgs.nixlore.dev>
+References: <188306@nixpkgs.nixlore.dev> <188306.rc967531288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188522#issuecomment-1243067410
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188306#discussion_r968108495
+X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for delay, been moving house. Looking at `R CMD check` most of what it does isn't important for us (i.e., checking CRAN styles), we just want to test package functionality. I think an explicit hook to deal with the `test/` directory will probably cover most things.
+> diff --git a/pkgs/development/python-modules/apache-airflow/update-providers.py b/pkgs/development/python-modules/apache-airflow/update-providers.py
+> @@ -0,0 +1,226 @@
+> [...]
+> +    if req in PKG_PREFERENCES:
+> +        return f"{PKG_SET}.{PKG_PREFERENCES[req]}"
+> +    attr_paths = []
+> +    names = [req]
+> +    # E.g. python-mpd2 is actually called python3.6-mpd2
+> +    # instead of python-3.6-python-mpd2 inside Nixpkgs
+> +    if req.startswith("python-") or req.startswith("python_"):
+> +        names.append(req[len("python-") :])
+
+Yep, I tried to base this as much as possible on the script @mweinelt refers to (https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/home-assistant/parse-requirements.py)
