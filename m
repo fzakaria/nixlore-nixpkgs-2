@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Mon, 12 Sep 2022 18:45:24 +0000
-Message-ID: <189977.c1244150374@nixpkgs.nixlore.dev>
-In-Reply-To: <189977@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/vaultwarden: misc fixes
+Date: Mon, 12 Sep 2022 18:49:26 +0000
+Message-ID: <189744.c1244154217@nixpkgs.nixlore.dev>
+In-Reply-To: <189744@nixpkgs.nixlore.dev>
+References: <189744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#issuecomment-1244150374
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189744#issuecomment-1244154217
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're not actually using the new swift UI in that case. You need to add `--vo=libmpv` and then it works beautifully.
-
-Building with `"--disable-macos-cocoa-cb"` makes it use libmpv by default but I'm not sure that's the best way of achieving that.
+@ofborg test vaulwarden
