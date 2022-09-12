@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.llvm_14: fix build
-Date: Mon, 12 Sep 2022 23:12:25 +0000
-Message-ID: <190936.c1244695096@nixpkgs.nixlore.dev>
-In-Reply-To: <190936@nixpkgs.nixlore.dev>
-References: <190936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.iproute2: fix build
+Date: Mon, 12 Sep 2022 23:15:20 +0000
+Message-ID: <190957.merged.1663024520@nixpkgs.nixlore.dev>
+In-Reply-To: <190957@nixpkgs.nixlore.dev>
+References: <190957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190936#issuecomment-1244695096
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190957
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me, nixos x86_64 (cherry-picked to master for testing)
+Merged into staging as 5f9e6b829c51bc09b4b3bbe44b9ffc4f2d1cb03b.
