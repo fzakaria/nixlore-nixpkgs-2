@@ -1,27 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eartag: init at 0.2.1
-Date: Mon, 12 Sep 2022 02:10:38 +0000
-Message-ID: <190693.rc967936430@nixpkgs.nixlore.dev>
-In-Reply-To: <190693.rc967739376@nixpkgs.nixlore.dev>
-References: <190693@nixpkgs.nixlore.dev> <190693.rc967739376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uniffi-bindgen: 0.19.3 -> 0.19.6
+Date: Mon, 12 Sep 2022 04:09:38 +0000
+Message-ID: <190648.closed.1662955778@nixpkgs.nixlore.dev>
+In-Reply-To: <190648@nixpkgs.nixlore.dev>
+References: <190648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190693#discussion_r967936430
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190648
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/eartag/default.nix b/pkgs/applications/audio/eartag/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    pygobject3
-> +    eyeD3
-> +    pillow
-> +    mutagen
-> +    pytaglib
-> +    python_magic
-
-Ah, got it.
+Closed without merging.
