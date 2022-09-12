@@ -1,39 +1,75 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/36] python3Packages.Mako: 1.2.0 -> 1.2.1
-Date: Mon, 12 Sep 2022 07:47:21 +0000
-Message-ID: <190891.patch.12b6f0d99c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/36] python310Packages.lingua: init at 4.15.0
+Date: Mon, 12 Sep 2022 07:47:22 +0000
+Message-ID: <190891.patch.2d726a29b47f@nixpkgs.nixlore.dev>
 In-Reply-To: <190891@nixpkgs.nixlore.dev>
 References: <190891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190891/commits/12b6f0d99c53ea8ffc7f95cc5895df11533b9a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190891/commits/2d726a29b47f917f3c8979fd60baa72d26d4dee7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54bac49f21ddd505be1a4c8f888d7774ab202040)
+(cherry picked from commit 7b7fe29819c714bb2209c971452506e78e1d1bbd)
 ---
- pkgs/development/python-modules/Mako/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/lingua/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lingua/default.nix
 
-diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
-index a74f9988ad7a..8aa3f687dded 100644
---- a/pkgs/development/python-modules/Mako/default.nix
-+++ b/pkgs/development/python-modules/Mako/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/lingua/default.nix b/pkgs/development/python-modules/lingua/default.nix
+new file mode 100644
+index 000000000000..f116df7e2fda
+--- /dev/null
++++ b/pkgs/development/python-modules/lingua/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, flit-core
++, polib
++, click }:
++
++buildPythonPackage rec {
++  pname = "lingua";
++  version = "4.15.0";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-DhqUZ0HbKIpANhrQT/OP4EvwgZg0uKu4TEtTX+2bpO8=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    click
++    polib
++  ];
++
++  pythonImportsCheck = [ "lingua" ];
++
++  meta = with lib; {
++    description = "Translation toolset";
++    homepage = "https://github.com/wichert/lingua";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ np ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index de0a92c240d4..a6401d46d40a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4941,6 +4941,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "Mako";
--  version = "1.2.0";
-+  version = "1.2.1";
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
  
-   disabled = pythonOlder "3.7";
++  lingua = callPackage ../development/python-modules/lingua { };
++
+   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-mnx+kiuH2zaGIQz0nV12cDOkHUAQsoTnR2gskr3dizk=";
-+    sha256 = "sha256-8FSl/0dDSS8aqezEcXLLM7QrnZk8/8wUbJ3hfnF7Awc=";
-   };
- 
-   propagatedBuildInputs = [
+   linode-api = callPackage ../development/python-modules/linode-api { };
