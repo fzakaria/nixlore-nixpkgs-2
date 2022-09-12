@@ -1,27 +1,29 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] konf: init at 0.2.0
-Date: Mon, 12 Sep 2022 08:36:23 +0000
-Message-ID: <190760.rc968136471@nixpkgs.nixlore.dev>
-In-Reply-To: <190760.rc967805468@nixpkgs.nixlore.dev>
-References: <190760@nixpkgs.nixlore.dev> <190760.rc967805468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.sqlite3: fix building for >= 1.5.0
+Date: Mon, 12 Sep 2022 08:41:31 +0000
+Message-ID: <190740.rc968141396@nixpkgs.nixlore.dev>
+In-Reply-To: <190740.rc967837662@nixpkgs.nixlore.dev>
+References: <190740@nixpkgs.nixlore.dev> <190740.rc967837662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190760#discussion_r968136471
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190740#discussion_r968141396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/konf/default.nix b/pkgs/development/tools/konf/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -639,7 +639,16 @@ in
 > [...]
-> +    rev    = "main";
-> +    owner  = "SimonTheLeg";
-> +    repo   = "konf-go";
-> +    sha256 = "sha256-UeuR7lsNG2Y0hdpQA5NXBUlSvYeixyKS73N95z5TZ7k=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-sB3j19HrTtaRqNcooqNy8vBvuzxxyGDa7MOtiGoVgN8=";
-> +
+> -  sqlite3 = attrs: {
+> +  sqlite3 = attrs: if lib.versionAtLeast attrs.version "1.5.0"
+> +  then {
+> +    nativeBuildInputs = [ pkg-config sqlite.dev ];
+> +    buildInputs = [ sqlite.out ];
+> +    buildFlags = [
+> +      "--enable-system-libraries"
+> +      "--with-pkg-config=${pkg-config}/bin/pkg-config"
 
-Good to know, thank you!
+> Could you explain what "is not cross fields." means here?
+
+*friendly
