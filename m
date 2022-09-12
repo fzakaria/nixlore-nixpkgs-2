@@ -1,43 +1,83 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "firefly-cpp" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tcxparser: init at 2.3.0
-Date: Mon, 12 Sep 2022 13:14:02 +0000
-Message-ID: <190931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tcxparser: init at 2.3.0
+Date: Mon, 12 Sep 2022 13:14:03 +0000
+Message-ID: <190931.patch.344d5219dd88@nixpkgs.nixlore.dev>
+In-Reply-To: <190931@nixpkgs.nixlore.dev>
+References: <190931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190931/commits/344d5219dd8898ba8f05c6bd9e4a374cb287de5f
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Simple parser for Garmin TCX files
-
-[LINK](https://github.com/vkurup/python-tcxparser)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/190931
-base-commit: bc7d278ac67666ce98c03152a87062b8f9e17f3c
+ .../python-modules/tcxparser/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tcxparser/default.nix
+
+diff --git a/pkgs/development/python-modules/tcxparser/default.nix b/pkgs/development/python-modules/tcxparser/default.nix
+new file mode 100644
+index 000000000000..2f8f4e6b1d21
+--- /dev/null
++++ b/pkgs/development/python-modules/tcxparser/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, lxml
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "tcxparser";
++  version = "2.3.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "vkurup";
++    repo = "python-tcxparser";
++    rev = version;
++    hash = "sha256-HOACQpPVg/UKopz3Jdsyg0CIBnXYuVyhWUVPA+OXI0k=";
++  };
++
++  propagatedBuildInputs = [
++    lxml
++    python-dateutil
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "tcxparser"
++  ];
++
++  meta = with lib; {
++    description = "Simple parser for Garmin TCX files";
++    homepage = "https://github.com/vkurup/python-tcxparser";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ firefly-cpp ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a1e446976971..2a926cd8a932 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10708,6 +10708,8 @@ in {
+ 
+   tbm-utils = callPackage ../development/python-modules/tbm-utils { };
+ 
++  tcxparser = callPackage ../development/python-modules/tcxparser { };
++
+   tcxreader = callPackage ../development/python-modules/tcxreader { };
+ 
+   teamcity-messages = callPackage ../development/python-modules/teamcity-messages { };
