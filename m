@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlab 3.2.0 build failed
-Date: Thu, 11 Aug 2022 01:14:29 +0000
-Message-ID: <140369.closed.1660180469@nixpkgs.nixlore.dev>
-In-Reply-To: <140369@nixpkgs.nixlore.dev>
-References: <140369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] temurin-bin: init, semeru-bin: init, adoptopenjdk-bin: remove 13, 14, 17
+Date: Mon, 12 Sep 2022 07:30:08 +0000
+Message-ID: <140364.c1243328192@nixpkgs.nixlore.dev>
+In-Reply-To: <140364@nixpkgs.nixlore.dev>
+References: <140364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140369
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140364#issuecomment-1243328192
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Updated to the latest version.
