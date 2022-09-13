@@ -1,41 +1,72 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-sdk-crypto-nodejs: init at 0.1.0-beta.2
-Date: Tue, 13 Sep 2022 23:04:04 +0000
-Message-ID: <191129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] napi-rs-cli: init at 2.12.0
+Date: Tue, 13 Sep 2022 23:04:05 +0000
+Message-ID: <191129.patch.fd3364708931@nixpkgs.nixlore.dev>
+In-Reply-To: <191129@nixpkgs.nixlore.dev>
+References: <191129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129/commits/fd3364708931e0711764e3232f76a48b976b4a2d
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This packages the [Node.js bindings](https://github.com/matrix-org/matrix-rust-sdk/tree/main/bindings/matrix-sdk-crypto-nodejs) for [matrix-sdk-crypto](https://github.com/matrix-org/matrix-rust-sdk/tree/main/crates/matrix-sdk-crypto), a no-network-IO implementation of a state machine that handles E2EE for Matrix clients.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191129
-base-commit: 10c7f50248c588d51edb97b4fde99684d2916db3
+ .../development/tools/napi-rs-cli/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/napi-rs-cli/default.nix
+
+diff --git a/pkgs/development/tools/napi-rs-cli/default.nix b/pkgs/development/tools/napi-rs-cli/default.nix
+new file mode 100644
+index 000000000000..e32658713866
+--- /dev/null
++++ b/pkgs/development/tools/napi-rs-cli/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchurl, makeWrapper, nodejs }:
++
++stdenv.mkDerivation rec {
++  pname = "napi-rs-cli";
++  version = "2.12.0";
++
++  src = fetchurl {
++    url = "https://registry.npmjs.org/@napi-rs/cli/-/cli-${version}.tgz";
++    hash = "sha256-TGhPPv73tb3tr1cY9mUuN4FaVql5tGh436uJeTkbnJs=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin" "$out/lib/napi-rs-cli"
++
++    cp scripts/index.js "$out/lib/napi-rs-cli"
++
++    makeWrapper ${nodejs}/bin/node "$out/bin/napi" --add-flags "$out/lib/napi-rs-cli/index.js"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "CLI tools for napi-rs";
++    homepage = "https://napi.rs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ winter ];
++    inherit (nodejs.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cfdc1f70e02..69b73a4169a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9477,6 +9477,8 @@ with pkgs;
+ 
+   pwsafe = callPackage ../applications/misc/pwsafe { };
+ 
++  napi-rs-cli = callPackage ../development/tools/napi-rs-cli { };
++
+   neil = callPackage ../development/tools/neil { };
+ 
+   niff = callPackage ../tools/package-management/niff { };
