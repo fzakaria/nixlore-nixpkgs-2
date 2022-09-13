@@ -1,18 +1,19 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GnuPG regression with YubiKey
-Date: Tue, 13 Sep 2022 07:34:03 +0000
-Message-ID: <188228.c1245015956@nixpkgs.nixlore.dev>
+Date: Tue, 13 Sep 2022 08:34:31 +0000
+Message-ID: <188228.c1245080002@nixpkgs.nixlore.dev>
 In-Reply-To: <188228@nixpkgs.nixlore.dev>
 References: <188228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188228#issuecomment-1245015956
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188228#issuecomment-1245080002
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, unfortunately there has been no new release since the fix:
-![Screenshot from 2022-09-13 09-30-28](https://user-images.githubusercontent.com/280235/189838682-641d3e34-ea8a-4996-956e-e3c1c2747173.png)
+> Or is it already fixed upstream and the package just needs to be updated?
 
-So in the meantime I guess the best fix would be to add the patch to the nixpkgs gnupg package. Anyone could create a PR adding the patch to nixpkgs, I think that would be a justified patch to include. I haven't personally gotten around to it yet.
+It's actually already patched in NixOS. https://github.com/NixOS/nixpkgs/pull/187562
+
+But it's still at `staging` now, and will take a while to reach `master` and then `nixos-unstable`.
