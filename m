@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rpcsvc-proto:_pull_patch_to_follow_RPCGEN=5FCPP?= =?utf-8?q?_env_var_and_replace_fal=E2=80=A6?=
-Date: Tue, 13 Sep 2022 16:38:43 +0000
-Message-ID: <190949.merged.1663087123@nixpkgs.nixlore.dev>
-In-Reply-To: <190949@nixpkgs.nixlore.dev>
-References: <190949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 1.10.0 -> 1.12.1
+Date: Tue, 13 Sep 2022 17:05:04 +0000
+Message-ID: <190913.rc969881627@nixpkgs.nixlore.dev>
+In-Reply-To: <190913.rc969141815@nixpkgs.nixlore.dev>
+References: <190913@nixpkgs.nixlore.dev> <190913.rc969141815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190949
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190913#discussion_r969881627
+X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9608ace7009ce5bc3aeb940095e01553e635cbc7.
+> diff --git a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
+> @@ -16,4 +16,21 @@ version : builtins.getAttr version {
+> [...]
+> +    x86_64-linux-cpu = {
+> +      name = "libtorch-cxx11-abi-shared-with-deps-1.12.1-cpu.zip";
+> +      url = "https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-1.12.1%2Bcpu.zip";
+> +      hash = "sha256-bHhC0WTli9vDJv56TaT6iA/d8im9zRkK1TlBuqkh4Wg=";
+> +    };
+> +    x86_64-linux-cuda = {
+> +      name = "libtorch-cxx11-abi-shared-with-deps-1.12.1-cu113.zip";
+> +      url = "https://download.pytorch.org/libtorch/cu113/libtorch-cxx11-abi-shared-with-deps-1.12.1%2Bcu113.zip";
+
+Yes, you're right. I fixed this and hashes. Can i ask for review?
