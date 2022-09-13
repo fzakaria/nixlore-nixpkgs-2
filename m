@@ -1,240 +1,218 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] {temurin,adoptopenjdk}-bin: regenerate sources.json
-Date: Tue, 13 Sep 2022 11:23:18 +0000
-Message-ID: <191062.patch.8b0b83e35402@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] {temurin,adoptopenjdk}-bin: use alpine_linux os for musl libc
+Date: Tue, 13 Sep 2022 11:23:19 +0000
+Message-ID: <191062.patch.e257344d3767@nixpkgs.nixlore.dev>
 In-Reply-To: <191062@nixpkgs.nixlore.dev>
 References: <191062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191062/commits/8b0b83e354020ad43efec8b7019f1b1c0a440737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191062/commits/e257344d376736993acdb98e3448121252b86b99
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/adoptopenjdk-bin/sources.json   | 104 ++++++++++++++++++
- .../compilers/temurin-bin/sources.json        |  76 +++++++++++++
- 2 files changed, 180 insertions(+)
+ .../compilers/adoptopenjdk-bin/jdk11-linux.nix        | 11 ++++++-----
+ .../compilers/adoptopenjdk-bin/jdk13-linux.nix        | 11 ++++++-----
+ .../compilers/adoptopenjdk-bin/jdk14-linux.nix        | 11 ++++++-----
+ .../compilers/adoptopenjdk-bin/jdk15-linux.nix        | 11 ++++++-----
+ .../compilers/adoptopenjdk-bin/jdk16-linux.nix        | 11 ++++++-----
+ .../compilers/adoptopenjdk-bin/jdk17-linux.nix        |  7 ++++---
+ .../compilers/adoptopenjdk-bin/jdk8-linux.nix         | 11 ++++++-----
+ pkgs/development/compilers/temurin-bin/jdk-linux.nix  |  5 +++--
+ pkgs/top-level/all-packages.nix                       |  2 +-
+ pkgs/top-level/java-packages.nix                      |  2 +-
+ 10 files changed, 45 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/sources.json b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
-index 7738e4101628..54b75e8e73c7 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/sources.json
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/sources.json
-@@ -1,5 +1,31 @@
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
+index da5e9c49d236..fcad50017dba 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk11-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
  {
-   "openjdk11": {
-+    "alpine_linux": {
-+      "jdk": {
-+        "hotspot": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "101",
-+            "sha256": "327b3bfd1c14e15bf6c7fb4d0c6c3f9406c1282a16e24b1424215d764f687cb6",
-+            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16.1%2B1/OpenJDK11U-jdk_x64_alpine-linux_hotspot_11.0.16.1_1.tar.gz",
-+            "version": "11.0.16"
-+          }
-+        }
-+      },
-+      "jre": {
-+        "hotspot": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "101",
-+            "sha256": "4cdebb54ead80e6dff562ad51db850244b1b419ba72062782156df59854a6b22",
-+            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16.1%2B1/OpenJDK11U-jre_x64_alpine-linux_hotspot_11.0.16.1_1.tar.gz",
-+            "version": "11.0.16"
-+          }
-+        }
-+      }
-+    },
-     "linux": {
-       "jdk": {
-         "hotspot": {
-@@ -628,6 +654,32 @@
-     }
-   },
-   "openjdk16": {
-+    "alpine_linux": {
-+      "jdk": {
-+        "hotspot": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "7",
-+            "sha256": "85788b1a1f470ca7ddc576028f29abbc3bc3b08f82dd811a3e24371689d7dc0f",
-+            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_alpine-linux_hotspot_16.0.2_7.tar.gz",
-+            "version": "16.0.2"
-+          }
-+        }
-+      },
-+      "jre": {
-+        "hotspot": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "9",
-+            "sha256": "5f10ffc12056b735f5fe505ec6c481fff94de27e80c1d77ea9f9e2830669cc1d",
-+            "url": "https://github.com/AdoptOpenJDK/openjdk16-binaries/releases/download/jdk-16.0.1%2B9/OpenJDK16U-jre_x64_alpine-linux_hotspot_16.0.1_9.tar.gz",
-+            "version": "16.0.1"
-+          }
-+        }
-+      }
-+    },
-     "linux": {
-       "jdk": {
-         "hotspot": {
-@@ -794,6 +846,32 @@
-     }
-   },
-   "openjdk17": {
-+    "alpine_linux": {
-+      "jdk": {
-+        "hotspot": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "101",
-+            "sha256": "1a1706304c26da0d8d2e05127c5aa7dba00e5401b2c0228c8ae894d2812beee0",
-+            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jdk_x64_alpine-linux_hotspot_17.0.4.1_1.tar.gz",
-+            "version": "17.0.4"
-+          }
-+        }
-+      },
-+      "jre": {
-+        "hotspot": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "101",
-+            "sha256": "cd0300449a26b3141e313f6ab55b20edfa4b289dc44a7a3989fa2c29152bf7fb",
-+            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jre_x64_alpine-linux_hotspot_17.0.4.1_1.tar.gz",
-+            "version": "17.0.4"
-+          }
-+        }
-+      }
-+    },
-     "linux": {
-       "jdk": {
-         "hotspot": {
-@@ -896,6 +974,32 @@
-     }
-   },
-   "openjdk8": {
-+    "alpine_linux": {
-+      "jdk": {
-+        "hotspot": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "e5dcb8f947b687597f92fa80c008a2a17ce86f739dd6dce7ca741921621acb21",
-+            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u345-b01/OpenJDK8U-jdk_x64_alpine-linux_hotspot_8u345b01.tar.gz",
-+            "version": "8.0.345"
-+          }
-+        }
-+      },
-+      "jre": {
-+        "hotspot": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "6352a4d55373266af90b2f2ec13f4397ada58f5cdc57944ea046c9c538341fd3",
-+            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u345-b01/OpenJDK8U-jre_x64_alpine-linux_hotspot_8u345b01.tar.gz",
-+            "version": "8.0.345"
-+          }
-+        }
-+      }
-+    },
-     "linux": {
-       "jdk": {
-         "hotspot": {
-diff --git a/pkgs/development/compilers/temurin-bin/sources.json b/pkgs/development/compilers/temurin-bin/sources.json
-index ee8231738212..ec696e1ac202 100644
---- a/pkgs/development/compilers/temurin-bin/sources.json
-+++ b/pkgs/development/compilers/temurin-bin/sources.json
-@@ -1,5 +1,81 @@
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.linux.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.linux.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.linux.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.linux.jre.openj9; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jdk.hotspot; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jre.hotspot; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jdk.openj9; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk11.${variant}.jre.openj9; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+index f503b03a833c..6c57b542e65b 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
  {
-   "hotspot": {
-+    "alpine-linux": {
-+      "jdk": {
-+        "openjdk11": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "327b3bfd1c14e15bf6c7fb4d0c6c3f9406c1282a16e24b1424215d764f687cb6",
-+            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16.1%2B1/OpenJDK11U-jdk_x64_alpine-linux_hotspot_11.0.16.1_1.tar.gz",
-+            "version": "11.0.16"
-+          }
-+        },
-+        "openjdk16": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "7",
-+            "sha256": "85788b1a1f470ca7ddc576028f29abbc3bc3b08f82dd811a3e24371689d7dc0f",
-+            "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_alpine-linux_hotspot_16.0.2_7.tar.gz",
-+            "version": "16.0.2"
-+          }
-+        },
-+        "openjdk17": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "1a1706304c26da0d8d2e05127c5aa7dba00e5401b2c0228c8ae894d2812beee0",
-+            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jdk_x64_alpine-linux_hotspot_17.0.4.1_1.tar.gz",
-+            "version": "17.0.4"
-+          }
-+        },
-+        "openjdk8": {
-+          "packageType": "jdk",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "e5dcb8f947b687597f92fa80c008a2a17ce86f739dd6dce7ca741921621acb21",
-+            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u345-b01/OpenJDK8U-jdk_x64_alpine-linux_hotspot_8u345b01.tar.gz",
-+            "version": "8.0.345"
-+          }
-+        }
-+      },
-+      "jre": {
-+        "openjdk11": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "4cdebb54ead80e6dff562ad51db850244b1b419ba72062782156df59854a6b22",
-+            "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.16.1%2B1/OpenJDK11U-jre_x64_alpine-linux_hotspot_11.0.16.1_1.tar.gz",
-+            "version": "11.0.16"
-+          }
-+        },
-+        "openjdk17": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "cd0300449a26b3141e313f6ab55b20edfa4b289dc44a7a3989fa2c29152bf7fb",
-+            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.4.1%2B1/OpenJDK17U-jre_x64_alpine-linux_hotspot_17.0.4.1_1.tar.gz",
-+            "version": "17.0.4"
-+          }
-+        },
-+        "openjdk8": {
-+          "packageType": "jre",
-+          "vmType": "hotspot",
-+          "x86_64": {
-+            "build": "1",
-+            "sha256": "6352a4d55373266af90b2f2ec13f4397ada58f5cdc57944ea046c9c538341fd3",
-+            "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u345-b01/OpenJDK8U-jre_x64_alpine-linux_hotspot_8u345b01.tar.gz",
-+            "version": "8.0.345"
-+          }
-+        }
-+      }
-+    },
-     "linux": {
-       "jdk": {
-         "openjdk11": {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.linux.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.linux.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.linux.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.linux.jre.openj9; knownVulnerabilities = ["Support ended"]; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk13.${variant}.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+index a55a708b3726..573fc17b51be 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
+ {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.linux.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.linux.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.linux.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.linux.jre.openj9; knownVulnerabilities = ["Support ended"]; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jdk.hotspot; knownVulnerabilities = ["Support ended"]; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jre.hotspot; knownVulnerabilities = ["Support ended"]; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jdk.openj9; knownVulnerabilities = ["Support ended"]; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk14.${variant}.jre.openj9; knownVulnerabilities = ["Support ended"]; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
+index e248555a6d02..7c6d1d36021e 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk15-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
+ {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.linux.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.linux.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.linux.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.linux.jre.openj9; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jdk.hotspot; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jre.hotspot; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jdk.openj9; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk15.${variant}.jre.openj9; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
+index 794545ea80a0..3d803901d341 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk16-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
+ {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.linux.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.linux.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.linux.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.linux.jre.openj9; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jdk.hotspot; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jre.hotspot; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jdk.openj9; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk16.${variant}.jre.openj9; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+index f162d8d29687..e069a8521d72 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk17-linux.nix
+@@ -1,9 +1,10 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
+ {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.linux.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.linux.jre.hotspot; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jdk.hotspot; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk17.${variant}.jre.hotspot; };
+ }
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
+index 67b50220ba2d..2b0cac664983 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk8-linux.nix
+@@ -1,11 +1,12 @@
+-{ lib }:
++{ stdenv, lib }:
+ 
+ let
++  variant = if stdenv.hostPlatform.isMusl then "alpine_linux" else "linux";
+   sources = lib.importJSON ./sources.json;
+ in
+ {
+-  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.linux.jdk.hotspot; };
+-  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.linux.jre.hotspot; };
+-  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.linux.jdk.openj9; };
+-  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.linux.jre.openj9; };
++  jdk-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jdk.hotspot; };
++  jre-hotspot = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jre.hotspot; };
++  jdk-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jdk.openj9; };
++  jre-openj9 = import ./jdk-linux-base.nix { sourcePerArch = sources.openjdk8.${variant}.jre.openj9; };
+ }
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux.nix b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
+index 4c0306d5aba4..df136f8d0c16 100644
+--- a/pkgs/development/compilers/temurin-bin/jdk-linux.nix
++++ b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
+@@ -1,7 +1,8 @@
+-{ lib, callPackage }:
++{ stdenv, lib, callPackage }:
+ 
+ let
+-  sources = (lib.importJSON ./sources.json).hotspot.linux;
++  variant = if stdenv.hostPlatform.isMusl then "alpine-linux" else "linux";
++  sources = (lib.importJSON ./sources.json).hotspot.${variant};
+   common = opts: callPackage (import ./jdk-linux-base.nix opts) {};
+ in
+ {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3cdbf696c65..94a85821415d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13173,7 +13173,7 @@ with pkgs;
+   semeru-bin = semeru-bin-17;
+   semeru-jre-bin = semeru-jre-bin-17;
+ 
+-  adoptopenjdk-bin-17-packages-linux = import ../development/compilers/adoptopenjdk-bin/jdk17-linux.nix { inherit lib; };
++  adoptopenjdk-bin-17-packages-linux = import ../development/compilers/adoptopenjdk-bin/jdk17-linux.nix { inherit stdenv lib; };
+   adoptopenjdk-bin-17-packages-darwin = import ../development/compilers/adoptopenjdk-bin/jdk17-darwin.nix { inherit lib; };
+ 
+   adoptopenjdk-hotspot-bin-17 = if stdenv.isLinux
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index 302b301b115e..12f564adb0a5 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -28,7 +28,7 @@ in {
+     };
+ 
+     mkAdoptopenjdk = path-linux: path-darwin: let
+-      package-linux  = import path-linux { inherit lib; };
++      package-linux  = import path-linux { inherit stdenv lib; };
+       package-darwin = import path-darwin { inherit lib; };
+       package = if stdenv.isLinux
+         then package-linux
