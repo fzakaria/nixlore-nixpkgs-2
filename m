@@ -1,67 +1,66 @@
 From: "pcasaretto" <pcasaretto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] add a first draft for numary/ledger package
-Date: Tue, 13 Sep 2022 19:31:05 +0000
-Message-ID: <191106.patch.d8e69d941216@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] get ldflags right
+Date: Tue, 13 Sep 2022 19:31:06 +0000
+Message-ID: <191106.patch.a2182fc7a93e@nixpkgs.nixlore.dev>
 In-Reply-To: <191106@nixpkgs.nixlore.dev>
 References: <191106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191106/commits/d8e69d9412164531d29e7b13d21fe6fa9923e544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191106/commits/a2182fc7a93e1bfabbbece5ea319ca2b561a6d65
 X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/numary/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/numary/default.nix
+ pkgs/tools/misc/numary/default.nix | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/misc/numary/default.nix b/pkgs/tools/misc/numary/default.nix
-new file mode 100644
-index 000000000000..789f96edacfe
---- /dev/null
+index 789f96edacfe..90cb461d0e69 100644
+--- a/pkgs/tools/misc/numary/default.nix
 +++ b/pkgs/tools/misc/numary/default.nix
-@@ -0,0 +1,28 @@
-+{ buildGoModule, fetchFromGitHub, lib, numary, testers }:
-+
-+buildGoModule rec {
-+  pname = "numary";
-+  version = "1.7.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "numary";
-+    repo = "ledger";
-+    rev = "v${version}";
-+    hash = "sha256-fNV5a70Kno+6TozjcGRygxdJmrFepe+s8wIbbzO5q4k=";
-+  };
-+
-+  vendorSha256 = "sha256-P4/wq2Sn6xEcIzYUFf6Vus1wrBBGKumTYFRoCEfkvrQ=";
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = numary;
-+    command = "numary version";
-+  };
-+
-+  checkPhase = "";
-+
-+  meta = with lib; {
-+    description = "A programmable financial ledger to build money-moving apps";
-+    homepage = "https://www.formance.com/";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57899333238b..b64754f404cb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -394,6 +394,8 @@ with pkgs;
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, lib, numary, testers }:
++{ buildGoModule, fetchFromGitHub, lib }:
  
-   colorz = callPackage ../tools/misc/colorz { };
+ buildGoModule rec {
+   pname = "numary";
+@@ -8,17 +8,31 @@ buildGoModule rec {
+     owner = "numary";
+     repo = "ledger";
+     rev = "v${version}";
+-    hash = "sha256-fNV5a70Kno+6TozjcGRygxdJmrFepe+s8wIbbzO5q4k=";
++    hash = "sha256-wMfdCCycVXv6Lg1OVzyNXCDk39OdD9mZvbirPtRQols=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      date -u -d "@$(git -C $out log -1 --pretty=%ct)" "+%Y-%m-%d %H:%M UTC" > $out/DATE
++      git -C $out rev-parse HEAD > $out/COMMIT
++      rm -rf $out/.git
++    '';
+   };
  
-+  numary = callPackage ../tools/misc/numary { };
+   vendorSha256 = "sha256-P4/wq2Sn6xEcIzYUFf6Vus1wrBBGKumTYFRoCEfkvrQ=";
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = numary;
+-    command = "numary version";
+-  };
++  ldflags = ["-X github.com/numary/ledger/cmd.Version=${version}"];
 +
-   colorpanes = callPackage ../tools/misc/colorpanes { };
++  # ldflags based on metadata from git and source
++  preBuild = ''
++    ldflags+=" -X github.com/numary/ledger/cmd.Commit=$(cat COMMIT)"
++    ldflags+=" -X 'github.com/numary/ledger/cmd.BuildDate=$(cat DATE)'"
++  '';
++
++  tags = ["json1" "netgo"];
  
-   colorpicker = callPackage ../tools/misc/colorpicker { };
+-  checkPhase = "";
++  # tests depend on docker runtime
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "A programmable financial ledger to build money-moving apps";
