@@ -1,19 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: fix build error on staging-next
-Date: Tue, 13 Sep 2022 07:59:56 +0000
-Message-ID: <190940.c1245042033@nixpkgs.nixlore.dev>
-In-Reply-To: <190940@nixpkgs.nixlore.dev>
-References: <190940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
+Date: Tue, 13 Sep 2022 08:00:43 +0000
+Message-ID: <190935.c1245042986@nixpkgs.nixlore.dev>
+In-Reply-To: <190935@nixpkgs.nixlore.dev>
+References: <190935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190940#issuecomment-1245042033
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935#issuecomment-1245042986
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Thank you for this fix! Could you change meta = { to meta = with lib; { and remove the lib-prefixes below? Otherwise looks good to me.
 
-  1 package built:
-
-- octoprint
+Is it looking good now?
