@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mypy: 0.961 -> 0.971; python3Packages.mypy_extensions: skip failing test on python311
-Date: Tue, 13 Sep 2022 23:16:20 +0000
-Message-ID: <191084.c1246043759@nixpkgs.nixlore.dev>
-In-Reply-To: <191084@nixpkgs.nixlore.dev>
-References: <191084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: enable strictDeps
+Date: Tue, 13 Sep 2022 23:18:34 +0000
+Message-ID: <191086.rc970159245@nixpkgs.nixlore.dev>
+In-Reply-To: <191086.patch.ff10b20c5dd0@nixpkgs.nixlore.dev>
+References: <191086@nixpkgs.nixlore.dev> <191086.patch.ff10b20c5dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191084#issuecomment-1246043759
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191086#discussion_r970159245
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No obvious regressions from this change, all packages I tested are broken on master.
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -150,35 +156,32 @@ stdenv.mkDerivation rec {
+>    strictDeps = true;
+>  
+>    nativeBuildInputs = [
+> -    meson # needs to be first
 
-Fixes `python311.tests` :tada:
+Should we keep this comment?
