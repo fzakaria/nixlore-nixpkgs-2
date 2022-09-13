@@ -1,32 +1,31 @@
 From: "Giulio De Pasquale" <github@depasquale.giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] libvorbis: Revert formatting. Revert to HTTPS
-Date: Tue, 13 Sep 2022 11:15:15 +0000
-Message-ID: <191060.patch.2e3eff3ed06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libvorbis: Add comment on -mno-ieee-fp flag strip
+Date: Tue, 13 Sep 2022 11:15:16 +0000
+Message-ID: <191060.patch.3d61633563fa@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/2e3eff3ed06c3e6596361a2c8067edb11103563e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/3d61633563fae7141b4a020fb1c4eae860711a5f
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvorbis/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/libvorbis/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
-index be9414c1bffb..aa8763d6d67b 100644
+index aa8763d6d67b..42e7328a8ec1 100644
 --- a/pkgs/development/libraries/libvorbis/default.nix
 +++ b/pkgs/development/libraries/libvorbis/default.nix
-@@ -5,8 +5,7 @@ stdenv.mkDerivation rec {
-   version = "1.3.7";
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url =
--      "http://downloads.xiph.org/releases/vorbis/${pname}-${version}.tar.xz";
-+    url = "https://downloads.xiph.org/releases/vorbis/${pname}-${version}.tar.xz";
-     sha256 = "0jwmf87x5sdis64rbv0l87mdpah1rbilkkxszipbzg128f9w8g5k";
-   };
+   doCheck = true;
  
++  # strip -mno-ieee-fp flag from configure and configure.ac when using
++  # clang as the flag is not recognized by the compiler
+   preConfigure = lib.optionalString (stdenv.cc.isClang or false) ''
+     sed s/\-mno\-ieee\-fp// -i {configure,configure.ac}
+   '';
