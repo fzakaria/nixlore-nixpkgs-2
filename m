@@ -1,38 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] enchant: 2.3.2 -> 2.3.3
-Date: Tue, 13 Sep 2022 11:14:33 +0000
-Message-ID: <191060.patch.a5361b31a1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] libaio: 0.3.112 -> 0.3.113
+Date: Tue, 13 Sep 2022 11:14:34 +0000
+Message-ID: <191060.patch.f2fffabd6b64@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/a5361b31a1b2092a84b5c2610104d18286759e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/f2fffabd6b64e8c42781d5b730c56b0c75d3a48a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
+ pkgs/os-specific/linux/libaio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index e70a8210df87..eaa80586f475 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/os-specific/linux/libaio/default.nix b/pkgs/os-specific/linux/libaio/default.nix
+index 046bba5dda0f..fe2e69e06fd7 100644
+--- a/pkgs/os-specific/linux/libaio/default.nix
++++ b/pkgs/os-specific/linux/libaio/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, fetchpatch }:
  
  stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   outputs = [ "out" "dev" ];
+-  version = "0.3.112";
++  version = "0.3.113";
+   pname = "libaio";
  
    src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-zpukf9TTQDG9aURVmKaYpmEWArKw6R1wXpGm9QmerW4=";
-+    sha256 = "sha256-PaEhA/Ec9Jw88v0s4wF1dcUyGkieW5v6gd2R7EE/OJE=";
+     url = "https://pagure.io/libaio/archive/${pname}-${version}/${pname}-${pname}-${version}.tar.gz";
+-    sha256 = "0wi2myh191sja13qj3claxhpfkngvy10x30f78hm9cxzkfr97kxp";
++    sha256 = "sha256-cWxwWXAyRzROsGa1TsvDyiE08BAzBxkubCt9q1+VKKs=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
