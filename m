@@ -1,15 +1,16 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.protonvpn-nm-lib: 3.11.0 -> 3.12.0
-Date: Tue, 13 Sep 2022 06:21:56 +0000
-Message-ID: <190497.merged.1663050116@nixpkgs.nixlore.dev>
-In-Reply-To: <190497@nixpkgs.nixlore.dev>
-References: <190497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.oci: 2.78.0 -> 2.82.0
+Date: Tue, 13 Sep 2022 06:23:21 +0000
+Message-ID: <190476.c1244954092@nixpkgs.nixlore.dev>
+In-Reply-To: <190476@nixpkgs.nixlore.dev>
+References: <190476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190476#issuecomment-1244954092
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7beb1ffc37d1713f29098f215cbc2afbf7222ed.
+@GrahamcOfBorg eval
+@GrahamcOfBorg build oci-cli
