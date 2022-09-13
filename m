@@ -1,40 +1,17 @@
-From: "bezmuth" <benkel97@protonmail.com>
+From: "gdw2" <gdw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/pixelfed: remove local ssl cert definitions Leftovers from testing, apologies!
-Date: Tue, 13 Sep 2022 17:03:38 +0000
-Message-ID: <191092.patch.19dc1f3f99ff@nixpkgs.nixlore.dev>
-In-Reply-To: <191092@nixpkgs.nixlore.dev>
-References: <191092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: add darwin platform
+Date: Tue, 13 Sep 2022 17:05:03 +0000
+Message-ID: <191091.c1245697177@nixpkgs.nixlore.dev>
+In-Reply-To: <191091@nixpkgs.nixlore.dev>
+References: <191091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191092/commits/19dc1f3f99fffe180b28c98d8f2c92b2f117c787
-X-GitHub-Login: bezmuth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191091#issuecomment-1245697177
+X-GitHub-Login: gdw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/pixelfed.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+This is my first ever nix pkg contribution.  I added darwin by looking at what was done [here](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/applications/networking/instant-messengers/slack/default.nix#L81) and am very open to feedback.  
 
-diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
-index e45d8ee880a1..97a9cc8d41d9 100644
---- a/nixos/modules/services/web-apps/pixelfed.nix
-+++ b/nixos/modules/services/web-apps/pixelfed.nix
-@@ -67,7 +67,7 @@ in {
-         MAX_ALBUM_LENGTH=4
- 
-         # Instance URL Configuration
--        APP_URL=https://127.0.0.1:8081
-+        APP_URL=https://127.0.0.1
-         APP_DOMAIN=127.0.0.1
-         ADMIN_DOMAIN=127.0.0.1
-         SESSION_DOMAIN=127.0.0.1
-@@ -356,8 +356,6 @@ in {
-               error_page 404 /index.php;
-           '';
-           forceSSL = true; # pixelfed requires ssl
--          sslCertificate = "/etc/nc-selfsigned.crt";
--	        sslCertificateKey = "/etc/nc-selfsigned.key";
-         }
-         (mkIf cfg.nginx.enableACME {
-           enableACME = true;
+I'd like to update the pkg version to 0.8.6, but am not sure how to generate the sha for linux.  The only technique that worked for me for getting the `dmg` shaw was to try to build the derivation and then apply the feedback about the sha in the error message.  Because I don't have a linux machine to build on, I couldn't easily apply the same technique for the linux sha.
