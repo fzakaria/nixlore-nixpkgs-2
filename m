@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.4.28 -> 1.7.0
-Date: Tue, 13 Sep 2022 05:45:24 +0000
-Message-ID: <190245.merged.1663047924@nixpkgs.nixlore.dev>
-In-Reply-To: <190245@nixpkgs.nixlore.dev>
-References: <190245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.7.4 -> 0.7.8
+Date: Tue, 13 Sep 2022 07:29:16 +0000
+Message-ID: <190322.c1245011157@nixpkgs.nixlore.dev>
+In-Reply-To: <190322@nixpkgs.nixlore.dev>
+References: <190322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190245
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190322#issuecomment-1245011157
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a69a0ae4cf6f3155d062f95874013d2e3b8b33a.
+Result of `nixpkgs-review pr 190322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nwg-panel
