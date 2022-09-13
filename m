@@ -1,39 +1,78 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilemaker: fix build
-Date: Tue, 13 Sep 2022 19:18:42 +0000
-Message-ID: <191104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilemaker: fix build
+Date: Tue, 13 Sep 2022 19:18:43 +0000
+Message-ID: <191104.patch.53b7d55bcd60@nixpkgs.nixlore.dev>
+In-Reply-To: <191104@nixpkgs.nixlore.dev>
+References: <191104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191104/commits/53b7d55bcd60e256e926ebe935a95886493be5e5
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build: https://hydra.nixos.org/build/190417934
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191104
-base-commit: 848939f1100b660fda2afd3a7dc4345686e19001
+ pkgs/applications/misc/tilemaker/default.nix | 27 +++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/tilemaker/default.nix b/pkgs/applications/misc/tilemaker/default.nix
+index cc87c529e34d..dd05604501e9 100644
+--- a/pkgs/applications/misc/tilemaker/default.nix
++++ b/pkgs/applications/misc/tilemaker/default.nix
+@@ -1,17 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, buildPackages, cmake, installShellFiles
+-, boost, lua, protobuf, rapidjson, shapelib, sqlite, zlib }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, buildPackages, cmake, installShellFiles
++, boost, lua, protobuf, rapidjson, shapelib, sqlite, zlib, testers }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tilemaker";
+   version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "systemed";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "tilemaker";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-st6WDCk1RZ2lbfrudtcD+zenntyTMRHrIXw3nX5FHOU=";
+   };
+ 
++  patches = [
++    # Fix build with Boost >= 1.79, remove on next upstream release
++    (fetchpatch {
++      url = "https://github.com/systemed/tilemaker/commit/252e7f2ad8938e38d51783d1596307dcd27ed269.patch";
++      hash = "sha256-YSkhmpzEYk/mxVPSDYdwZclooB3zKRjDPzqamv6Nvyc=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace src/tilemaker.cpp \
+       --replace "config.json" "$out/share/tilemaker/config-openmaptiles.json" \
+@@ -25,11 +33,18 @@ stdenv.mkDerivation rec {
+   cmakeFlags = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+     "-DPROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc";
+ 
++  NIX_CFLAGS_COMPILE = [ "-DTM_VERSION=${finalAttrs.version}" ];
++
+   postInstall = ''
+     installManPage ../docs/man/tilemaker.1
+     install -Dm644 ../resources/* -t $out/share/tilemaker
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    command = "tilemaker --help";
++  };
++
+   meta = with lib; {
+     description = "Make OpenStreetMap vector tiles without the stack";
+     homepage = "https://tilemaker.org/";
+@@ -37,4 +52,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
+   };
+-}
++})
