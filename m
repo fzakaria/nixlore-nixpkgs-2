@@ -1,21 +1,32 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dirsearch: init at 0.4.3
-Date: Tue, 13 Sep 2022 18:03:00 +0000
-Message-ID: <191097.c1245771376@nixpkgs.nixlore.dev>
-In-Reply-To: <191097@nixpkgs.nixlore.dev>
-References: <191097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] restish: init at 0.14.0
+Date: Tue, 13 Sep 2022 18:09:15 +0000
+Message-ID: <191094.rc969944660@nixpkgs.nixlore.dev>
+In-Reply-To: <191094.rc969922146@nixpkgs.nixlore.dev>
+References: <191094@nixpkgs.nixlore.dev> <191094.rc969922146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191097#issuecomment-1245771376
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191094#discussion_r969944660
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've managed to build and run it, but there are certain issues:
+> diff --git a/pkgs/applications/misc/restish/default.nix b/pkgs/applications/misc/restish/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rev = "v${version}";
+> +    owner = "danielgtaylor";
+> +    repo = pname;
+> +    hash = "sha256-AzZwu9NjRRxBu4RCa8Pzi4yg6g1SIiE8V1VC2SqLiKk=";
+> +  };
+> +
+> +  vendorHash = "sha256-NT928HSXWbxeyT4uunKKTjIsIAGTQtZUFh26WA/wH8Q=";
+> +
 
-1. When the program is running, it outputs a warning:
-`RequestsDependencyWarning: urllib3 (1.26.11) or chardet (5.0.0) doesn't match a supported version!`
-2. Tests are disabled because they throw an error:
-`TypeError: DynamicContentParser.__init__() missing 4 required positional arguments: 'requester', 'path', 'firstPage', and 'secondPage'`
-3. Install phase was overridden because of `"[....]/nix-support/setup-hook: line 13: pushd: dist: No such file or directory"` error.
+```suggestion
+
+  passthru.tests.version = testers.testVersion {
+    package = restish;
+  };
+```
