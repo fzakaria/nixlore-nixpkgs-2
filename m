@@ -1,43 +1,36 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: set withTpm2Tss and withUserDb to true on musl
-Date: Tue, 13 Sep 2022 08:30:57 +0000
-Message-ID: <191030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: set withTpm2Tss and withUserDb to true on musl
+Date: Tue, 13 Sep 2022 08:30:58 +0000
+Message-ID: <191030.patch.55121fc7537e@nixpkgs.nixlore.dev>
+In-Reply-To: <191030@nixpkgs.nixlore.dev>
+References: <191030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191030/commits/55121fc7537ea7c3300a2d176ca8302f1fe94edf
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we initially applied the openembedded patchset to make systemd build with musl, these options had to be disabled for it to work. Now they seem to work fine, so re-enabling.
-
-Sending to staging because iproute2 is a dependency of tpm2tss and this is only fixed in staging by #190957
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When we initially applied the openembedded patchset to make systemd
+build with musl, these options had to be disabled for it to work.
+Now they seem to work fine, so re-enabling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191030
-base-commit: 0b07cb1528ab1c42820b11d6b21f463f61857588
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a14883ff5f2b..2b80dead199d 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -98,8 +98,8 @@
+ , withShellCompletions ? true
+ , withTimedated ? true
+ , withTimesyncd ? true
+-, withTpm2Tss ? !stdenv.hostPlatform.isMusl
+-, withUserDb ? !stdenv.hostPlatform.isMusl
++, withTpm2Tss ? true
++, withUserDb ? true
+ , withUtmp ? !stdenv.hostPlatform.isMusl
+   # tests assume too much system access for them to be feasible for us right now
+ , withTests ? false
