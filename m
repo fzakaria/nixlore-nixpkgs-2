@@ -1,27 +1,23 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.1.6 -> 0.1.11
-Date: Tue, 13 Sep 2022 10:31:17 +0000
-Message-ID: <190479.rc969448137@nixpkgs.nixlore.dev>
-In-Reply-To: <190479.rc967690172@nixpkgs.nixlore.dev>
-References: <190479@nixpkgs.nixlore.dev> <190479.rc967690172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix: inline forAllSystems
+Date: Tue, 13 Sep 2022 12:38:17 +0000
+Message-ID: <190527.rc969570502@nixpkgs.nixlore.dev>
+In-Reply-To: <190527.rc967292102@nixpkgs.nixlore.dev>
+References: <190527@nixpkgs.nixlore.dev> <190527.rc967292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190479#discussion_r969448137
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527#discussion_r969570502
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -4,31 +4,31 @@ let
-> [...]
-> +      sha256 = "1pi9k5bipcgay8r2vppxclb5hiy7cf0fiwsn5xgjqgdsh1mwcpj7";
->      };
+> diff --git a/flake.nix b/flake.nix
+> @@ -10,9 +10,6 @@
+>        };
 >  
->      aarch64-linux = {
->        arch = "aarch64";
->        shortName = "linux";
-> -      sha256 = "3430f3ff456ee86ddb607a46ee937c9c1a02b8e4d2546de52b4493878f66afb8";
-> +      sha256 = "14x31bbnm2yra0fxyy4c4r7y0q605m3q3c2dfkpd8w2jyqz8anh9";
+>        lib = import ./lib;
+> -
+> -      forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f system);
 
-Thanks, that worked once configured! Sadly there is no darwin qemu emulation yet, so have to stick with the `nix store` one for those sources.
+The point is that `forAllSystems` will get re-used on other attributes by users that copy this repo.
