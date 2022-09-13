@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renderdoc: 1.18 -> 1.19 +
-Date: Tue, 06 Sep 2022 17:55:09 +0000
-Message-ID: <166727.c1238478157@nixpkgs.nixlore.dev>
-In-Reply-To: <166727@nixpkgs.nixlore.dev>
-References: <166727@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages_{15,16,17}.lldb: broken, "ModuleNotFoundError: No module named 'lldb'"
+Date: Tue, 13 Sep 2022 23:24:24 +0000
+Message-ID: <166604.c1246048861@nixpkgs.nixlore.dev>
+In-Reply-To: <166604@nixpkgs.nixlore.dev>
+References: <166604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166727#issuecomment-1238478157
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1246048861
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, should this be reopened (and rebased) to get that in?
+@dtzWill Any chance you could PR your WIP fix? Even if it's not perfect, it's better than the current state of LLDB 14 in nixpkgs.
