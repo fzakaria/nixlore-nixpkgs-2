@@ -1,105 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Albornoz?= <jojo@eljojo.net>
+From: "pleshevskiy" <pleshevskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aacgain: 1.9.0 -> 2.0.0 | dgilman fork
-Date: Tue, 13 Sep 2022 21:09:03 +0000
-Message-ID: <191114.patch.af60d50ecff1@nixpkgs.nixlore.dev>
-In-Reply-To: <191114@nixpkgs.nixlore.dev>
-References: <191114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exa: add gitSupport input parameter
+Date: Tue, 13 Sep 2022 21:11:03 +0000
+Message-ID: <191115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191114/commits/af60d50ecff146e38d3937dd6a26664a9ce6b0bd
-X-GitHub-Login: eljojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191115
+X-GitHub-Login: pleshevskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored with @klautcomputing
----
- pkgs/applications/audio/aacgain/default.nix | 53 ++++++---------------
- 1 file changed, 15 insertions(+), 38 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-index 517a53a5fecc..0ac7f407f48e 100644
---- a/pkgs/applications/audio/aacgain/default.nix
-+++ b/pkgs/applications/audio/aacgain/default.nix
-@@ -1,56 +1,33 @@
--{ lib, stdenv, fetchFromGitLab, fetchpatch }:
-+{ lib, pkgs, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "aacgain";
--  version = "1.9.0";
-+  version = "2.0.0";
- 
--  src = fetchFromGitLab {
--    owner = "mulx";
-+  src = fetchFromGitHub {
-+    owner = "dgilman";
-     repo = "aacgain";
--    rev = "7c29dccd878ade1301710959aeebe87a8f0828f5";
--    sha256 = "07hl432vsscqg01b6wr99qmsj4gbx0i02x4k565432y6zpfmaxm0";
-+    rev = "9f9ae95a20197d1072994dbd89672bba2904bdb5";
-+    sha256 = "sha256-WqL9rKY4lQD7wQSZizoM3sHNzLIG0E9xZtjw8y7fgmE=";
-+    fetchSubmodules = true;
-   };
- 
--  hardeningDisable = [ "format" ];
--
--  # -Wnarrowing is enabled by default in recent GCC versions,
--  # causing compilation to fail.
--  NIX_CFLAGS_COMPILE = "-Wno-narrowing";
--
--  postPatch = ''
--    (
--      cd mp4v2
--      patch -p0 < ${fetchpatch {
--        name = "fix_missing_ptr_deref.patch";
--        url = "https://aur.archlinux.org/cgit/aur.git/plain/fix_missing_ptr_deref.patch?h=aacgain-cvs&id=e1a19c920f57063e64bab75cb0d8624731f6e3d7";
--        sha256 = "1cq7r005nvmwdjb25z80grcam7jv6k57jnl2bh349mg3ajmslbq9";
--      }}
--    )
--  '';
-+  buildInputs = [
-+    pkgs.cmake pkgs.autoconf pkgs.automake pkgs.libtool
-+  ];
- 
-   configurePhase = ''
-     runHook preConfigure
--    cd mp4v2
--    ./configure
- 
--    cd ../faad2
--    ./configure
-+    mkdir build
-+    cmake -H. -Bbuild
- 
--    cd ..
--    ./configure
-     runHook postConfigure
-   '';
- 
-   buildPhase = ''
-     runHook preBuild
--    cd mp4v2
--    make libmp4v2.la
--
--    cd ../faad2
--    make LDFLAGS=-static
--
--    cd ..
--    make
-+    cd build; make
-     runHook postBuild
-   '';
- 
-@@ -60,9 +37,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "ReplayGain for AAC files";
--    homepage = "https://aacgain.altosdesign.com";
-+    homepage = "https://github.com/dgilman/aacgain";
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = [ maintainers.robbinch ];
-   };
- }
+add gitSupport input parameter for a more convenient way to configure the package.
+```nix
+final: prev: {
+  exa-minimal = prev.exa.override { gitSupport = false; };
+}
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191115
+base-commit: 3a2ee46ee0a3511ab81657f4f3b6b169cabced1d
