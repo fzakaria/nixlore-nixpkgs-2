@@ -1,16 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mongodb: fixes build and sanitize package
-Date: Mon, 12 Sep 2022 11:21:18 +0000
-Message-ID: <172009.c1243594244@nixpkgs.nixlore.dev>
-In-Reply-To: <172009@nixpkgs.nixlore.dev>
-References: <172009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Disable beam VM distributed features
+Date: Tue, 13 Sep 2022 15:56:02 +0000
+Message-ID: <171853.closed.1663084562@nixpkgs.nixlore.dev>
+In-Reply-To: <171853@nixpkgs.nixlore.dev>
+References: <171853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172009#issuecomment-1243594244
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171853
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > This PR is also a little bit old and big, if needed we can split it in multiples, each one addressing some of the above points.
-@SuperSandro2000 What would you suggest?
+Closed without merging.
