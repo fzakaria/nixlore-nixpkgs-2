@@ -1,49 +1,43 @@
-From: "barryfm" <barryfm@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gawk-with-extensions fails on unstable due to haru plugin
-Date: Tue, 13 Sep 2022 14:14:48 +0000
-Message-ID: <191072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonDocs: 3.7 -> 3.10
+Date: Tue, 13 Sep 2022 14:40:54 +0000
+Message-ID: <191073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191072
-X-GitHub-Login: barryfm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191073
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-build  '<nixpkgs>' -A gawk-with-extensions
+Also include texinfo docs for Python 3 (they aren't generated for Python 2)
 
-### Build log
-[gist of log](https://gist.github.com/barryfm/bb5b66b266d3f550de29c34a9d7bf362)
+A few minor fixes had to be made to generate.sh as well.
 
-### Additional context
-Still fails when I used `libharu-2.4.2`
+###### Description of changes
 
-My current workaround is removing haru from gawkextlib with:
-```
-packageOverrides = pkgs: {
-      gawk-with-extensions = pkgs.gawk-with-extensions.override {
-        extensions = with pkgs.gawkextlib;
-          lib.subtractLists [ haru ] full;
-      };
-};
-```
-### Notify maintainers
+###### Things done
 
-@tomberek
-
-### Metadata
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 5.15.64, NixOS, 22.11 (Raccoon), 22.11pre407906.c97e777ff06`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - channels(barry): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191072
+GitHub: https://github.com/NixOS/nixpkgs/pull/191073
+base-commit: b70a718f7f04358f6ca5454d75f3e9d5153ae6f3
