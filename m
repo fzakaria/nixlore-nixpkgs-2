@@ -1,26 +1,25 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: wrangler2
-Date: Tue, 13 Sep 2022 13:01:46 +0000
-Message-ID: <176233.c1245381738@nixpkgs.nixlore.dev>
-In-Reply-To: <176233@nixpkgs.nixlore.dev>
-References: <176233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tym: init at 3.3.0
+Date: Tue, 13 Sep 2022 14:15:27 +0000
+Message-ID: <176276.rc969687917@nixpkgs.nixlore.dev>
+In-Reply-To: <176276.rc962372810@nixpkgs.nixlore.dev>
+References: <176276@nixpkgs.nixlore.dev> <176276.rc962372810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176233#issuecomment-1245381738
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276#discussion_r969687917
+X-GitHub-Login: wesleyjrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, got a working workaround w/ the help of @lilyinstarlight by adding an override:
+> diff --git a/pkgs/applications/terminal-emulators/tym/default.nix b/pkgs/applications/terminal-emulators/tym/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchurl, pkg-config, gtk3, vte, lua5_3, pcre2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "tym";
+> +  version = "3.3.0";
+> +
+> +  src = fetchurl {
 
-```nix
-  wrangler = prev.wrangler.override {
-    dontNpmInstall = true;
-    nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
-    postInstall = ''
-      makeWrapper "$out/lib/node_modules/wrangler/bin/wrangler.js" "$out/bin/wrangler" \
-        --inherit-argv0
-    '';
-  };
-```
+Well, I think they don't have the makefiles in the repository, just in the releases, I don't know how to generate the necessary files yet, could you help me?
