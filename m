@@ -1,41 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpsl: disable valgrind tests on musl
-Date: Tue, 13 Sep 2022 08:21:53 +0000
-Message-ID: <191028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpsl: disable valgrind tests on musl
+Date: Tue, 13 Sep 2022 08:21:54 +0000
+Message-ID: <191028.patch.cacb16ae2877@nixpkgs.nixlore.dev>
+In-Reply-To: <191028@nixpkgs.nixlore.dev>
+References: <191028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191028/commits/cacb16ae287772eff66184ebe60433f6264f622c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Valgrind on musl does not hook malloc calls properly, resulting in errors `Invalid free() / delete / delete[] / realloc()` https://bugs.kde.org/show_bug.cgi?id=435441
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Valgrind on musl does not hook malloc calls properly, resulting in errors `Invalid free() / delete / delete[] / realloc()`
+https://bugs.kde.org/show_bug.cgi?id=435441
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191028
-base-commit: 71b3cef6dbe535f5ac25650c5c976bd6d8c25ea9
+ pkgs/development/libraries/libpsl/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
+index fc85f5375918..3dddc02aeabd 100644
+--- a/pkgs/development/libraries/libpsl/default.nix
++++ b/pkgs/development/libraries/libpsl/default.nix
+@@ -18,7 +18,11 @@ let
+   enableValgrindTests = !stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind
+     # Apparently valgrind doesn't support some new ARM features on (some) Hydra machines:
+     #  VEX: Mismatch detected between RDMA and atomics features.
+-    && !stdenv.isAarch64;
++    && !stdenv.isAarch64
++    # Valgrind on musl does not hook malloc calls properly, resulting in errors `Invalid free() / delete / delete[] / realloc()`
++    # https://bugs.kde.org/show_bug.cgi?id=435441
++    && !stdenv.hostPlatform.isMusl
++  ;
+ in stdenv.mkDerivation rec {
+   pname = "libpsl";
+   version = "0.21.1";
