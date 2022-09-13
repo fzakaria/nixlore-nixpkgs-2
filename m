@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakatime: 1.54.0 -> 1.55.1
-Date: Tue, 13 Sep 2022 06:20:38 +0000
-Message-ID: <190699.merged.1663050038@nixpkgs.nixlore.dev>
-In-Reply-To: <190699@nixpkgs.nixlore.dev>
-References: <190699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] thunderbird*: 102.2.1 -> 102.2.2
+Date: Tue, 13 Sep 2022 07:34:40 +0000
+Message-ID: <190698.merged.1663054480@nixpkgs.nixlore.dev>
+In-Reply-To: <190698@nixpkgs.nixlore.dev>
+References: <190698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190699
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190698
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bde86440b8812229d58fb18a4662ffd87d809dd9.
+Merged into release-22.05 as 09d8647fa938612feb7b719088b40c6029e199dc.
