@@ -1,40 +1,19 @@
-From: "ebauger" <ebauger@users.noreply.github.com>
+From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uwimap packages for darwin
-Date: Tue, 13 Sep 2022 18:23:30 +0000
-Message-ID: <191099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.diagrams: 0.21.1 -> 0.22.0
+Date: Tue, 13 Sep 2022 18:41:52 +0000
+Message-ID: <191070.r1106291645@nixpkgs.nixlore.dev>
+In-Reply-To: <191070@nixpkgs.nixlore.dev>
+References: <191070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191099
-X-GitHub-Login: ebauger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191070#pullrequestreview-1106291645
+X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Build of [uwimap](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/networking/uwimap/default.nix) for
+Approved.
 
-- x86_64-darwin
+Tested. Works
 
-- aarch64-darwin
-
-**Why** 
-
-Can have impact about PHP80Extensions.imap or others languages dependancies.
-
-**Notify maintainers**
-
-@globin 
-@dezgeg 
-@lovek323 
-@Phreedom 
-@OmnipotentEntity 
-@mmahut 
-@alyssais 
-@lheckemann 
-@Synthetica9 
-@Fuuzetsu 
-@fpletz 
-@edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/191099
+Reviewed-by: addict3d <addict3d@users.noreply.github.com>
