@@ -1,39 +1,55 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd: conditionally include systemd-update-utmp upstream unit
-Date: Tue, 13 Sep 2022 08:34:56 +0000
-Message-ID: <191032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: add withUtmp flag and inherit in passthru
+Date: Tue, 13 Sep 2022 08:34:57 +0000
+Message-ID: <191032.patch.48178658878a@nixpkgs.nixlore.dev>
+In-Reply-To: <191032@nixpkgs.nixlore.dev>
+References: <191032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191032/commits/48178658878ab2de38d7f92172a6b8047b2bd112
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The NixOS systemd module has to include some upstream unit files
+depending on if the systemd package was built with utmp support.
+This makes it possible for the NixOS systemd module to detect if the
+systemd package was built with utmp support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191032
-base-commit: 723a5645b5b958d7dc9ec515b567d467ea6536b1
+ pkgs/os-specific/linux/systemd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e158cba54e6f..a14883ff5f2b 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -100,6 +100,7 @@
+ , withTimesyncd ? true
+ , withTpm2Tss ? !stdenv.hostPlatform.isMusl
+ , withUserDb ? !stdenv.hostPlatform.isMusl
++, withUtmp ? !stdenv.hostPlatform.isMusl
+   # tests assume too much system access for them to be feasible for us right now
+ , withTests ? false
+ 
+@@ -502,9 +503,10 @@ stdenv.mkDerivation {
+     "-Dbpf-framework=true"
+   ] ++ lib.optionals withTpm2Tss [
+     "-Dtpm2=true"
++  ] ++ lib.optionals (!withUtmp) [
++    "-Dutmp=false"
+   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+     "-Dgshadow=false"
+-    "-Dutmp=false"
+     "-Didn=false"
+   ];
+   preConfigure =
+@@ -683,7 +685,7 @@ stdenv.mkDerivation {
+     # runtime; otherwise we can't and we need to reboot.
+     interfaceVersion = 2;
+ 
+-    inherit withCryptsetup withHostnamed withImportd withLocaled withMachined withTimedated util-linux kmod kbd;
++    inherit withCryptsetup withHostnamed withImportd withLocaled withMachined withTimedated withUtmp util-linux kmod kbd;
+ 
+     tests = {
+       inherit (nixosTests) switchTest;
