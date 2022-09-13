@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aitrack: init at 0.6.5
-Date: Mon, 12 Sep 2022 19:01:48 +0000
-Message-ID: <187286.merged.1663009308@nixpkgs.nixlore.dev>
-In-Reply-To: <187286@nixpkgs.nixlore.dev>
-References: <187286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastapi: 0.79.0 -> 0.79.1
+Date: Tue, 13 Sep 2022 05:43:50 +0000
+Message-ID: <187524.merged.1663047830@nixpkgs.nixlore.dev>
+In-Reply-To: <187524@nixpkgs.nixlore.dev>
+References: <187524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187286
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187524
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaa9a41171d84d0e824a6b81a3a2aa4cacb8ac7e.
+Merged into master as 5c9b95f53266f67d7d666c80db650f284e48e84b.
