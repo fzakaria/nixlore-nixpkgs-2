@@ -1,46 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.grpcio-status: 1.48.1 -> 1.49.1
-Date: Tue, 13 Sep 2022 11:14:40 +0000
-Message-ID: <191060.patch.c008b89bcce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python310Packages.frozenlist: 1.3.0 -> 1.3.1
+Date: Tue, 13 Sep 2022 11:14:41 +0000
+Message-ID: <191060.patch.df9aed9107ac@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/c008b89bcce09f399354e688b9358249f7d1f96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/df9aed9107acf1c1ca76712b629af5830af02267
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/grpcio-status/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/frozenlist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
-index 77ac855e1f6f..db2ece3e21c3 100644
---- a/pkgs/development/python-modules/grpcio-status/default.nix
-+++ b/pkgs/development/python-modules/grpcio-status/default.nix
-@@ -9,16 +9,21 @@
+diff --git a/pkgs/development/python-modules/frozenlist/default.nix b/pkgs/development/python-modules/frozenlist/default.nix
+index 1bc295fbe332..73a5bfdb73fc 100644
+--- a/pkgs/development/python-modules/frozenlist/default.nix
++++ b/pkgs/development/python-modules/frozenlist/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "grpcio-status";
--  version = "1.48.1";
-+  version = "1.49.1";
+   pname = "frozenlist";
+-  version = "1.3.0";
++  version = "1.3.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "655af4d0d6e67586cb2ca24c3db5fe08e4e2972d17f295f6b546fa7bd7eef1f6";
-+    sha256 = "sha256-ZY9I3BRu4Me27r0wLXTg1FwAcnwgA1/1HWh1DbrM9dk=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-cHKqkvsBUN7If+8swbd6aafFrSgnop3YlweBLPOHzyU=";
++    hash = "sha256-nOzS004uduS5C8y4ig0IaYyfk+h94uTiN048X66HO+Q=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+    --replace 'protobuf>=4.21.3' 'protobuf'
-+  '';
-+
-   propagatedBuildInputs = [
-     googleapis-common-protos
-     grpcio
+   nativeBuildInputs = [
