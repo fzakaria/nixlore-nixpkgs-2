@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] thunderbird*: 102.2.1 -> 102.2.2
-Date: Tue, 13 Sep 2022 07:34:40 +0000
-Message-ID: <190698.merged.1663054480@nixpkgs.nixlore.dev>
-In-Reply-To: <190698@nixpkgs.nixlore.dev>
-References: <190698@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Tauri
+Date: Tue, 13 Sep 2022 13:34:33 +0000
+Message-ID: <190685.c1245422906@nixpkgs.nixlore.dev>
+In-Reply-To: <190685@nixpkgs.nixlore.dev>
+References: <190685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190698
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190685#issuecomment-1245422906
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 09d8647fa938612feb7b719088b40c6029e199dc.
+cargo-tauri already exists in nixpkgs. Can you please clarify what exactly are you requesting for?
