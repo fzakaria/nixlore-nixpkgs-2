@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: store dist (wheel/sdist) in dist output
-Date: Mon, 12 Sep 2022 21:15:57 +0000
-Message-ID: <190487.c1244488360@nixpkgs.nixlore.dev>
-In-Reply-To: <190487@nixpkgs.nixlore.dev>
-References: <190487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocs-material: 8.3.9 -> 8.4.3
+Date: Tue, 13 Sep 2022 05:44:31 +0000
+Message-ID: <190458.merged.1663047871@nixpkgs.nixlore.dev>
+In-Reply-To: <190458@nixpkgs.nixlore.dev>
+References: <190458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190487#issuecomment-1244488360
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190458
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm late, but I think this is a good first step in getting a `source -> dist -> package` workflow going.
+Merged into master as fe5302fd1b2c0fd9b2ae9486a20a68c7d3d748ef.
