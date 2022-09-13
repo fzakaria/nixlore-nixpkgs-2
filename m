@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf-vault: 0.0.11 -> 0.0.13
-Date: Tue, 13 Sep 2022 10:57:48 +0000
-Message-ID: <190916.merged.1663066668@nixpkgs.nixlore.dev>
-In-Reply-To: <190916@nixpkgs.nixlore.dev>
-References: <190916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] elan: 1.4.1 -> 1.4.2
+Date: Tue, 13 Sep 2022 11:08:11 +0000
+Message-ID: <191039.merged.1663067291@nixpkgs.nixlore.dev>
+In-Reply-To: <191039@nixpkgs.nixlore.dev>
+References: <191039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190916
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191039
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa7e5a6d560b9e87b96a6924a4ce5541265abe4.
+Merged into release-22.05 as d86a4619b7e80bddb6c01bc01a954f368c56d1df.
