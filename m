@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angband: add kenran to maintainers
-Date: Tue, 13 Sep 2022 07:21:52 +0000
-Message-ID: <191017.merged.1663053712@nixpkgs.nixlore.dev>
-In-Reply-To: <191017@nixpkgs.nixlore.dev>
-References: <191017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.18 -> 0.9.19
+Date: Tue, 13 Sep 2022 07:25:19 +0000
+Message-ID: <190937.c1245007280@nixpkgs.nixlore.dev>
+In-Reply-To: <190937@nixpkgs.nixlore.dev>
+References: <190937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191017
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190937#issuecomment-1245007280
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3fe3bbd687052ee1c505af1003f127325569ed9.
+Result of `nixpkgs-review pr 190937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fheroes2
