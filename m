@@ -1,29 +1,33 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "wesnel" <wesnel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldmud: init at 3.6.6
-Date: Tue, 13 Sep 2022 00:34:48 +0000
-Message-ID: <190682.rc969038513@nixpkgs.nixlore.dev>
-In-Reply-To: <190682.rc967748794@nixpkgs.nixlore.dev>
-References: <190682@nixpkgs.nixlore.dev> <190682.rc967748794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-redis: 2.17.0 -> 2.18.1
+Date: Tue, 13 Sep 2022 02:23:10 +0000
+Message-ID: <190635.r1105029721@nixpkgs.nixlore.dev>
+In-Reply-To: <190635@nixpkgs.nixlore.dev>
+References: <190635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#discussion_r969038513
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190635#pullrequestreview-1105029721
+X-GitHub-Login: wesnel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ldmud/default.nix b/pkgs/games/ldmud/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      and out-of-the-box support for the major mudlibs, of which the commented
-> +      source body has been pretty much completed. During the course of work
-> +      a lot of bug fixes and improvements found their way into the driver - much
-> +      more than originally expected, and definitely enough to make LDMud
-> +      a driver in its own right.
-> +    '';
-> +    # See https://github.com/ldmud/ldmud/blob/master/COPYRIGHT
-> +    license = licenses.free;
+Approved.
 
-Using `unfreeRedistributable` seems reasonable to me as well. :+1: 
+looks good, although i was confused about one thing related to the bot that made this pull request.
 
-I've switched to that license in 65f142b. Separately I also made sure the COPYRIGHT file makes it into the output in 4aad58f.
+when i run the following command for testing,
+```
+nix-build -A riot-redis https://github.com/r-ryantm/nixpkgs/archive/58ff3e03e2e45fe462f911a7db5ec6ceec5c0c8b.tar.gz
+```
+i see that `riot-redis` ends up with the following nix store path:
+```
+/nix/store/aza9s5lyghrqlyzyl5hj8sx7ia2xpj48-riot-redis-2.18.1
+```
+however, in this pull request's description, i see a different nix store path mentioned:
+```
+/nix/store/apiq1avk9j7kmw2kix3m7ymmrx7x71g0-riot-redis-2.18.1
+```
+is this a bug with the bot?
+
+Reviewed-by: wesnel <wesnel@users.noreply.github.com>
