@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanovna-saver: 0.5.1 -> 0.5.2
-Date: Tue, 13 Sep 2022 05:36:24 +0000
-Message-ID: <190965.merged.1663047384@nixpkgs.nixlore.dev>
-In-Reply-To: <190965@nixpkgs.nixlore.dev>
-References: <190965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.sqlite3: simplify build flags
+Date: Tue, 13 Sep 2022 05:36:37 +0000
+Message-ID: <190859.merged.1663047397@nixpkgs.nixlore.dev>
+In-Reply-To: <190859@nixpkgs.nixlore.dev>
+References: <190859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190965
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190859
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 891a1fc9bd25f134450a75b20b10e3b215965366.
+Merged into master as 7cd86e7b9a5ee32f80711b7f70645e2dfd0f15f4.
