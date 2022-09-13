@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: fix mangled pname/meta integrations
-Date: Tue, 13 Sep 2022 14:30:23 +0000
-Message-ID: <191003.c1245500248@nixpkgs.nixlore.dev>
-In-Reply-To: <191003@nixpkgs.nixlore.dev>
-References: <191003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] semgrep: 0.108.0 -> 0.112.1
+Date: Tue, 13 Sep 2022 14:43:04 +0000
+Message-ID: <190999.rc969722059@nixpkgs.nixlore.dev>
+In-Reply-To: <190999.rc969285114@nixpkgs.nixlore.dev>
+References: <190999@nixpkgs.nixlore.dev> <190999.rc969285114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191003#issuecomment-1245500248
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190999#discussion_r969722059
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bats sx shunit2 mons
+> diff --git a/pkgs/tools/security/semgrep/default.nix b/pkgs/tools/security/semgrep/default.nix
+> @@ -21,9 +21,10 @@ buildPythonApplication rec {
+> [...]
+>    postPatch = ''
+>      substituteInPlace setup.py \
+> -      --replace "typing-extensions~=4.2" "typing-extensions" \
+> +      --replace "attrs~=21.3" "attrs" \
+> +      --replace "boltons~=21.0" "boltons" \
+>        --replace "jsonschema~=3.2" "jsonschema" \
+> -      --replace "boltons~=21.0" "boltons"
+> +      --replace "typing-extensions~=4.2" "typing-extensions" \
+
+sure I'll take a look at how to do that
