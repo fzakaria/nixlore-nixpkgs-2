@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libaio: 0.3.112 -> 0.3.113
-Date: Tue, 13 Sep 2022 11:14:34 +0000
-Message-ID: <191060.patch.f2fffabd6b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] cc-wrapper: remove duplicate C{C,XX}${role_post}
+Date: Tue, 13 Sep 2022 11:14:35 +0000
+Message-ID: <191060.patch.d937f6fc2fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/f2fffabd6b64e8c42781d5b730c56b0c75d3a48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/d937f6fc2fa35c40b846ad7cae2c41250cc9dc0c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This might be typo but I don't know which other variable was intended to be named. This can also come from a merge conflict.
 ---
- pkgs/os-specific/linux/libaio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libaio/default.nix b/pkgs/os-specific/linux/libaio/default.nix
-index 046bba5dda0f..fe2e69e06fd7 100644
---- a/pkgs/os-specific/linux/libaio/default.nix
-+++ b/pkgs/os-specific/linux/libaio/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, fetchpatch }:
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index 6a913cc4eac7..be01c51a71ff 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -107,8 +107,6 @@ fi
  
- stdenv.mkDerivation rec {
--  version = "0.3.112";
-+  version = "0.3.113";
-   pname = "libaio";
+ export NIX_CC${role_post}=@out@
  
-   src = fetchurl {
-     url = "https://pagure.io/libaio/archive/${pname}-${version}/${pname}-${pname}-${version}.tar.gz";
--    sha256 = "0wi2myh191sja13qj3claxhpfkngvy10x30f78hm9cxzkfr97kxp";
-+    sha256 = "sha256-cWxwWXAyRzROsGa1TsvDyiE08BAzBxkubCt9q1+VKKs=";
-   };
+-export CC${role_post}=@named_cc@
+-export CXX${role_post}=@named_cxx@
+ export CC${role_post}=@named_cc@
+ export CXX${role_post}=@named_cxx@
  
-   postPatch = ''
