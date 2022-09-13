@@ -1,19 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] semgrep: 0.108.0 -> 0.112.1
-Date: Tue, 13 Sep 2022 01:33:58 +0000
-Message-ID: <190999.c1244790177@nixpkgs.nixlore.dev>
-In-Reply-To: <190999@nixpkgs.nixlore.dev>
-References: <190999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineasio: init at 1.1.0
+Date: Tue, 13 Sep 2022 01:46:25 +0000
+Message-ID: <190961.merged.1663033585@nixpkgs.nixlore.dev>
+In-Reply-To: <190961@nixpkgs.nixlore.dev>
+References: <190961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190999#issuecomment-1244790177
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190961
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @06kellyjac @ambroisie as maintainers for review.
-
---- edit ---
-
-Oh I see that ofborg did that already.
+Merged into master as 8083ecaf9b175c56c2c30e173829d0ae032f914c.
