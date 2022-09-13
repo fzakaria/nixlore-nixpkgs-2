@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: add darwin support
-Date: Tue, 13 Sep 2022 09:11:23 +0000
-Message-ID: <189206.rc969358989@nixpkgs.nixlore.dev>
-In-Reply-To: <189206.patch.34456529c9dc@nixpkgs.nixlore.dev>
-References: <189206@nixpkgs.nixlore.dev> <189206.patch.34456529c9dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gnome shell extension pano
+Date: Tue, 13 Sep 2022 13:46:34 +0000
+Message-ID: <189091.rc969651664@nixpkgs.nixlore.dev>
+In-Reply-To: <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
+References: <189091@nixpkgs.nixlore.dev> <189091.patch.80c746afb203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189206#discussion_r969358989
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r969651664
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/scilab-bin/default.nix b/pkgs/applications/science/math/scilab-bin/default.nix
-> @@ -1,100 +1,119 @@
+> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
+> @@ -0,0 +1,117 @@
 > [...]
-> +        mkdir -p $dir
-> +        mv $path $newpath
-> +      done
+> +  '';
 > +
-> +      # Removing emptied folders
-> +      rm -rf $out/opt/scilab-${version}/share/{applications,icons}
+> +  buildPhase = ''
+> +    runHook preBuild
 > +
-> +      # Moving other share/ folders
+> +    ln -sv "${nodeModules}/node_modules" node_modules
+> +    yarn --offline build
+> +    patch -d dist -p1 < ${girpathsPatch}
 
-```suggestion
-```
+Why not patch this in `patches`?
