@@ -1,41 +1,46 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.libtasn1: fix build
-Date: Tue, 13 Sep 2022 09:34:31 +0000
-Message-ID: <191043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.libtasn1: fix build
+Date: Tue, 13 Sep 2022 09:34:32 +0000
+Message-ID: <191043.patch.5409f3e79464@nixpkgs.nixlore.dev>
+In-Reply-To: <191043@nixpkgs.nixlore.dev>
+References: <191043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191043/commits/5409f3e7946429f40188a97226c7fbeaa314359a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch borrowed from alpine to work around a specific test failure with musl libc Upstream is patching this test in their own CI because that CI is using alpine and thus musl https://github.com/gnutls/libtasn1/commit/06e7433c4e587e2ba6df521264138585a63d07c7#diff-037ea159eb0a7cb0ac23b851e66bee30fb838ee8d0d99fa331a1ba65283d37f7R293
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Patch borrowed from alpine to work around a specific test failure with musl libc
+Upstream is patching this test in their own CI because that CI is using alpine and thus musl
+https://github.com/gnutls/libtasn1/commit/06e7433c4e587e2ba6df521264138585a63d07c7#diff-037ea159eb0a7cb0ac23b851e66bee30fb838ee8d0d99fa331a1ba65283d37f7R293
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191043
-base-commit: a81b6401f6b5503d26918f062d010619f4059032
+ pkgs/development/libraries/libtasn1/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
+index 2f0b1cdaad4a..2c66c2b56ed1 100644
+--- a/pkgs/development/libraries/libtasn1/default.nix
++++ b/pkgs/development/libraries/libtasn1/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, perl, texinfo }:
++{ lib, stdenv, fetchurl, fetchpatch, perl, texinfo }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtasn1";
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FhPwrBz0hNbsDOO4wG1WJjzHJC8cI7MNgtI940WmP3o=";
+   };
+ 
++  # Patch borrowed from alpine to work around a specific test failure with musl libc
++  # Upstream is patching this test in their own CI because that CI is using alpine and thus musl
++  # https://github.com/gnutls/libtasn1/commit/06e7433c4e587e2ba6df521264138585a63d07c7#diff-037ea159eb0a7cb0ac23b851e66bee30fb838ee8d0d99fa331a1ba65283d37f7R293
++  patches = lib.optional stdenv.hostPlatform.isMusl (fetchpatch {
++    url = "https://git.alpinelinux.org/aports/plain/main/libtasn1/failed-test.patch?id=aaed9995acc1511d54d5d93e1ea3776caf4aa488";
++    sha256 = "sha256-GTfwqEelEsGtLEcBwGRfBZZz1vKXRfWXtMx/409YqX8=";
++  });
++
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
