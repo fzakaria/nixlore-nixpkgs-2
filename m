@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/listmonk: init module
-Date: Tue, 13 Sep 2022 14:36:46 +0000
-Message-ID: <188949.rc969714458@nixpkgs.nixlore.dev>
-In-Reply-To: <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
-References: <188949@nixpkgs.nixlore.dev> <188949.patch.6b891f4788a3@nixpkgs.nixlore.dev>
+Date: Tue, 13 Sep 2022 14:37:54 +0000
+Message-ID: <188949.rc969715799@nixpkgs.nixlore.dev>
+In-Reply-To: <188949.rc969714458@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev> <188949.rc969714458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r969714458
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r969715799
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # Therefore, we have to create it ourselves.
 > +          "${pkgs.coreutils}/bin/mkdir -p $STATE_DIRECTORY/listmonk/uploads"
 
-this still fails in the test :(
+I am pretty convinced that I ran the test myself, but hm, let me check
