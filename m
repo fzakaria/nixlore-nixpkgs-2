@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resholve: fix mangled pname/meta integrations
-Date: Tue, 13 Sep 2022 13:20:09 +0000
-Message-ID: <191003.rc969618903@nixpkgs.nixlore.dev>
+Date: Tue, 13 Sep 2022 13:42:30 +0000
+Message-ID: <191003.rc969646601@nixpkgs.nixlore.dev>
 In-Reply-To: <191003.rc969395881@nixpkgs.nixlore.dev>
 References: <191003@nixpkgs.nixlore.dev> <191003.rc969395881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191003#discussion_r969618903
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191003#discussion_r969646601
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -      pname = "resholved-${unresholved.pname}";
 > +      name = "resholved-${unresholved.name}";
 
-I could flip the distinction over to prefixing the "unresholved" name. I think it's less helpful there, but it meets my meta goal of making the dependency graph easier to read.
+This looks good, since it follows the same logic as `unwrapped` derivations.
+
+Just it needs to be a suffix instead of prefix.
