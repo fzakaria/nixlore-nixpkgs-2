@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.sqlite3: simplify build flags
-Date: Tue, 13 Sep 2022 05:36:37 +0000
-Message-ID: <190859.merged.1663047397@nixpkgs.nixlore.dev>
-In-Reply-To: <190859@nixpkgs.nixlore.dev>
-References: <190859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] signal-desktop: 5.57.0 -> 5.58.0
+Date: Tue, 13 Sep 2022 05:37:46 +0000
+Message-ID: <191013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190859
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191013
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cd86e7b9a5ee32f80711b7f70645e2dfd0f15f4.
+Bot-based backport to `release-22.05`, triggered by a label in #190282.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191013
+base-commit: ccafeb2aff99ec505d35fcfafd212c424c5359fd
