@@ -1,43 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] c-ares.cmake-config: no longer require -lnsl
-Date: Tue, 13 Sep 2022 22:16:20 +0000
-Message-ID: <191123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c-ares.cmake-config: no longer require -lnsl
+Date: Tue, 13 Sep 2022 22:16:21 +0000
+Message-ID: <191123.patch.375496a844e5@nixpkgs.nixlore.dev>
+In-Reply-To: <191123@nixpkgs.nixlore.dev>
+References: <191123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191123/commits/375496a844e56d21e017d18408e0780f8c453275
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Glibc no longer provides a `libsnl`, so it doesn't make sense to force link against this library anymore without declaring it as a dependency explicitly on `c-ares` or the related config.
-
-related: #191120
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Glibc no longer provides a `libsnl`, so it doesn't make sense to force
+link against this library anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191123
-base-commit: 74f38e6684c68bd6143231cdb420bfcaa8850ef5
+ pkgs/development/libraries/c-ares/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+index a5a41813bc3e..09b708be3d3a 100644
+--- a/pkgs/development/libraries/c-ares/default.nix
++++ b/pkgs/development/libraries/c-ares/default.nix
+@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
+ 
+       set_target_properties(c-ares::cares PROPERTIES
+         INTERFACE_INCLUDE_DIRECTORIES "${self}/include"
+-        ${lib.optionalString stdenv.isLinux ''INTERFACE_LINK_LIBRARIES "nsl;rt"''}
+       )
+       set_property(TARGET c-ares::cares APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+       set_target_properties(c-ares::cares PROPERTIES
