@@ -1,31 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] restish: init at 0.14.0
-Date: Tue, 13 Sep 2022 17:45:49 +0000
-Message-ID: <191094.rc969922146@nixpkgs.nixlore.dev>
-In-Reply-To: <191094.patch.1b2afed62245@nixpkgs.nixlore.dev>
-References: <191094@nixpkgs.nixlore.dev> <191094.patch.1b2afed62245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writePSQLFile: init
+Date: Tue, 13 Sep 2022 17:48:12 +0000
+Message-ID: <191090.c1245749842@nixpkgs.nixlore.dev>
+In-Reply-To: <191090@nixpkgs.nixlore.dev>
+References: <191090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191094#discussion_r969922146
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191090#issuecomment-1245749842
+X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/restish/default.nix b/pkgs/applications/misc/restish/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "v${version}";
-> +    owner = "danielgtaylor";
-> +    repo = pname;
-> +    hash = "sha256-AzZwu9NjRRxBu4RCa8Pzi4yg6g1SIiE8V1VC2SqLiKk=";
-> +  };
-> +
-> +  vendorHash = "sha256-NT928HSXWbxeyT4uunKKTjIsIAGTQtZUFh26WA/wH8Q=";
-> +
+This seems like an elegant refinement.notich is needed in the way of testing, but if i understand right, ot could break a lot of legacy sqp (this is a meta situation).
 
-```suggestion
+Could someone at the nix.camp fire up tree and sbuild a pile of (if not all amd any which contain sql , either in the derivation or in the installer (tribler used to do this)) derivations with this check added
 
-  ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
-  
-```
+@zimbatm this seems like up your alley, could we trouble you for a thumbs up or amy other feedback? I cam give you a lush ride to/from the camp for your helpful critixism)
