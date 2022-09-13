@@ -1,15 +1,15 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Merge staging-next into staging
-Date: Tue, 13 Sep 2022 11:16:09 +0000
-Message-ID: <191060.patch.3111485ba5b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #196435 from raboof/texlive
+Date: Tue, 13 Sep 2022 11:16:10 +0000
+Message-ID: <191060.patch.508429aaac11@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/3111485ba5b7055f838a515b2bdad25634e97ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/508429aaac11a2b5bb77a9c8e7f59f2f1c2bb5fc
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3111485ba5b7055f838a515b2bdad25634e97ea7 is a merge and has no patch of its own.]
+[nixlore: commit 508429aaac11a2b5bb77a9c8e7f59f2f1c2bb5fc is a merge and has no patch of its own.]
