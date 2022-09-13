@@ -1,32 +1,40 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ebauger" <ebauger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] restish: init at 0.14.0
-Date: Tue, 13 Sep 2022 18:09:15 +0000
-Message-ID: <191094.rc969944660@nixpkgs.nixlore.dev>
-In-Reply-To: <191094.rc969922146@nixpkgs.nixlore.dev>
-References: <191094@nixpkgs.nixlore.dev> <191094.rc969922146@nixpkgs.nixlore.dev>
+Subject: uwimap packages for darwin
+Date: Tue, 13 Sep 2022 18:23:30 +0000
+Message-ID: <191099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191094#discussion_r969944660
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191099
+X-GitHub-Login: ebauger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/restish/default.nix b/pkgs/applications/misc/restish/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "v${version}";
-> +    owner = "danielgtaylor";
-> +    repo = pname;
-> +    hash = "sha256-AzZwu9NjRRxBu4RCa8Pzi4yg6g1SIiE8V1VC2SqLiKk=";
-> +  };
-> +
-> +  vendorHash = "sha256-NT928HSXWbxeyT4uunKKTjIsIAGTQtZUFh26WA/wH8Q=";
-> +
+**Project description**
+Build of [uwimap](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/tools/networking/uwimap/default.nix) for
 
-```suggestion
+- x86_64-darwin
 
-  passthru.tests.version = testers.testVersion {
-    package = restish;
-  };
-```
+- aarch64-darwin
+
+**Why** 
+
+Can have impact about PHP80Extensions.imap or others languages dependancies.
+
+**Notify maintainers**
+
+@globin 
+@dezgeg 
+@lovek323 
+@Phreedom 
+@OmnipotentEntity 
+@mmahut 
+@alyssais 
+@lheckemann 
+@Synthetica9 
+@Fuuzetsu 
+@fpletz 
+@edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191099
