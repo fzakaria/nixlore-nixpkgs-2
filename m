@@ -1,15 +1,24 @@
-From: "aveltras" <aveltras@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: add darwin support
-Date: Tue, 13 Sep 2022 07:19:56 +0000
-Message-ID: <190876.r1105251999@nixpkgs.nixlore.dev>
-In-Reply-To: <190876@nixpkgs.nixlore.dev>
-References: <190876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
+Date: Tue, 13 Sep 2022 07:20:12 +0000
+Message-ID: <190935.c1245002334@nixpkgs.nixlore.dev>
+In-Reply-To: <190935@nixpkgs.nixlore.dev>
+References: <190935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190876#pullrequestreview-1105251999
-X-GitHub-Login: aveltras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935#issuecomment-1245002334
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank you for this fix! Could you change `meta = {` to `meta = with lib; {` and remove the `lib`-prefixes below? Otherwise looks good to me.
+Not sure about 
+```
+   export VERSION=${version}
+    node_modules/.bin/webpack --progress --mode production
+    yarn build:res --offline
+    yarn build:module_system --offline
+    yarn build:bundle --offline
+```
+But I guess that's okay :)
