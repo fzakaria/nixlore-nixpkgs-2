@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafterm: init at 0.2.0
-Date: Tue, 13 Sep 2022 18:14:26 +0000
-Message-ID: <191049.merged.1663092866@nixpkgs.nixlore.dev>
-In-Reply-To: <191049@nixpkgs.nixlore.dev>
-References: <191049@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: promql-cli
+Date: Tue, 13 Sep 2022 18:30:32 +0000
+Message-ID: <191040.c1245803440@nixpkgs.nixlore.dev>
+In-Reply-To: <191040@nixpkgs.nixlore.dev>
+References: <191040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191049
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191040#issuecomment-1245803440
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 848939f1100b660fda2afd3a7dc4345686e19001.
+The pull request https://github.com/NixOS/nixpkgs/pull/191041 has been merged and [promql-cli](https://github.com/nalbury/promql-cli) should be packaged initially.
