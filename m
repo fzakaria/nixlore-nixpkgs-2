@@ -1,31 +1,48 @@
-From: "Artur Cygan" <arczicygan@gmail.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hevm: add maintainer
-Date: Tue, 13 Sep 2022 09:48:48 +0000
-Message-ID: <191046.patch.ae879b62058c@nixpkgs.nixlore.dev>
-In-Reply-To: <191046@nixpkgs.nixlore.dev>
-References: <191046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2022.Q3.3 -> 2022.Q3.4
+Date: Tue, 13 Sep 2022 09:52:33 +0000
+Message-ID: <191047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191046/commits/ae879b62058c9d5eece8e9330bfddf5bea5043b8
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191047
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
+2022.Q3.4 got release: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2022.Q3.4
+It’s the first version that supports raytracing.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 13aa8810324c..d828b93d0a4a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -161,6 +161,8 @@ package-maintainers:
-     - hnix
-     - hnix-store-core
-     - hnix-store-remote
-+  arturcygan:
-+    - hevm
-   berberman:
-     - nvfetcher
-     - arch-web
+I tested vkcube, vulkaninfo and [RaytracingInVulkan](https://github.com/GPSnoopy/RayTracingInVulkan).
+
+Builds are on the flakebi cachix, so you can use
+```
+cachix use flakebi
+nix-build -A amdvlk
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191047
+base-commit: a81b6401f6b5503d26918f062d010619f4059032
