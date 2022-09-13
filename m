@@ -1,15 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-ares: install cmake config at expected config path
-Date: Tue, 13 Sep 2022 22:17:00 +0000
-Message-ID: <191120.c1246005030@nixpkgs.nixlore.dev>
-In-Reply-To: <191120@nixpkgs.nixlore.dev>
-References: <191120@nixpkgs.nixlore.dev>
+Subject: CheckMeta does not work
+Date: Tue, 13 Sep 2022 22:18:08 +0000
+Message-ID: <191124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191120#issuecomment-1246005030
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191124
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+I just noticed that meta attributes are actually never checked locally. I noticed that there is an undocumented attribute `config.checkMeta` which defaults to `false`, but even when setting it to true and adding obvious errors to a derivation I cannot get it to fail. Ideally, such an option should be enabled by default IMO.
+
+Arbitrarily pinging @ckiee @Artturin @ncfavier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191124
