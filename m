@@ -1,25 +1,28 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: remove nss from LD_LIBRARY_PATH
-Date: Mon, 12 Sep 2022 13:05:58 +0000
-Message-ID: <186603.c1243712822@nixpkgs.nixlore.dev>
-In-Reply-To: <186603@nixpkgs.nixlore.dev>
-References: <186603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zim: 0.74.2 -> 0.74.3
+Date: Tue, 13 Sep 2022 20:42:57 +0000
+Message-ID: <186657.c1245935017@nixpkgs.nixlore.dev>
+In-Reply-To: <186657@nixpkgs.nixlore.dev>
+References: <186657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186603#issuecomment-1243712822
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186657#issuecomment-1245935017
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think the issue here is that the child process, firefox, ends up inheriting `LD_LIBRARY_PATH` (and with that `nss` now) from the parent, discord, right?
-> 
-> Yes.
-> 
-> > I would say a good workaround for now would be just `patchelf`ing in the `nss` dependency only, as far as I know we haven't had any problems with the other dependencies recently so we might as well leave them be for now. If it isnt broken, dont fix it :)
-> 
-> `nss` is already in `DT_NEEDED` so there's no need to add it. What you suggest is what this PR currently implements.
-> 
-> 
+This seems to fail for me with an
 
-Apologies, I missed that 😅
+```
+Traceback (most recent call last):
+  [...]
+    assert Gtk
+AssertionError
+```
+
+Gtk is not found.
+
+Fixed by disabling dontWrapGApps. Might submit a PR at some point.
+
+It seems that `makeWrapperArgs+=("''${gappsWrapperArgs[@]}")` is not completely equivalent to wrapGAppsHook effect.
