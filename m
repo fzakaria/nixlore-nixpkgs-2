@@ -1,56 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-colorizer-lua: switch to maintained fork
-Date: Tue, 13 Sep 2022 15:22:35 +0000
-Message-ID: <191080.patch.8c7f0dd0abce@nixpkgs.nixlore.dev>
-In-Reply-To: <191080@nixpkgs.nixlore.dev>
-References: <191080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] routinator: 0.11.2 -> 0.11.3
+Date: Tue, 13 Sep 2022 15:25:24 +0000
+Message-ID: <191081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191080/commits/8c7f0dd0abcedffa172f7d5de7c999e00edb8d22
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191081
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
- pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 9ed7903e2826..5b473ef8c49c 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5255,14 +5255,14 @@ final: prev:
- 
-   nvim-colorizer-lua = buildVimPluginFrom2Nix {
-     pname = "nvim-colorizer.lua";
--    version = "2020-06-11";
-+    version = "2022-09-10";
-     src = fetchFromGitHub {
--      owner = "norcalli";
-+      owner = "nvchad";
-       repo = "nvim-colorizer.lua";
--      rev = "36c610a9717cc9ec426a07c8e6bf3b3abcb139d6";
--      sha256 = "0gvqdfkqf6k9q46r0vcc3nqa6w45gsvp8j4kya1bvi24vhifg2p9";
-+      rev = "2664070cd04f2b9f803a10dd328a562be8ab15ca";
-+      sha256 = "16myjv2hrqr2kk14mqidyrhdnz1i3p00yf0w97f4kxrdd158p1nz";
-     };
--    meta.homepage = "https://github.com/norcalli/nvim-colorizer.lua/";
-+    meta.homepage = "https://github.com/nvchad/nvim-colorizer.lua/";
-   };
- 
-   nvim-comment = buildVimPluginFrom2Nix {
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 4708e3c2c9bd..92910fdff010 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -442,7 +442,7 @@ https://github.com/ojroques/nvim-bufdel/,,
- https://github.com/roxma/nvim-cm-racer/,,
- https://github.com/hrsh7th/nvim-cmp/,,
- https://github.com/weilbith/nvim-code-action-menu/,,
--https://github.com/norcalli/nvim-colorizer.lua/,,
-+https://github.com/nvchad/nvim-colorizer.lua/,,
- https://github.com/terrortylor/nvim-comment/,,
- https://github.com/hrsh7th/nvim-compe/,,
- https://github.com/roxma/nvim-completion-manager/,,
+Upgrade to [0.11.3](https://github.com/NLnetLabs/routinator/releases/tag/v0.11.3) including these [changes](https://github.com/NLnetLabs/routinator/compare/v0.11.2...v0.11.3).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191081
+base-commit: 5533fe640deb1ba4d6d2ae4c09eacd7b91415e44
