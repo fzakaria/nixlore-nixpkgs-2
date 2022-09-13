@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: enable strictDeps
-Date: Tue, 13 Sep 2022 16:41:07 +0000
-Message-ID: <191086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: enable strictDeps
+Date: Tue, 13 Sep 2022 16:41:08 +0000
+Message-ID: <191086.patch.ff10b20c5dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <191086@nixpkgs.nixlore.dev>
+References: <191086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191086/commits/ff10b20c5dd0b16a9cfe2a22ec61b4ece3833b22
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,85 @@ remove unneeded deps and args
 
 remove closure dependencies on buildtime tools
 confirmed with `nix path-info -rsSh ./result`
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191086
-base-commit: a30eeb16a07262f57fc51aa64f1012d7f6aa6db0
+ .../development/libraries/libvirt/default.nix | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index e1ae4527715e..d043b40c8e1e 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -1,8 +1,7 @@
+ { lib
+-, autoreconfHook
++, bash
+ , bash-completion
+ , bridge-utils
+-, cmake
+ , coreutils
+ , curl
+ , darwin
+@@ -10,7 +9,6 @@
+ , dnsmasq
+ , docutils
+ , fetchFromGitLab
+-, fetchurl
+ , gettext
+ , glib
+ , gnutls
+@@ -134,6 +132,14 @@ stdenv.mkDerivation rec {
+     sed -i '/virnetsockettest/d' tests/meson.build
+     # delete only the first occurrence of this
+     sed -i '0,/qemuxml2argvtest/{/qemuxml2argvtest/d;}' tests/meson.build
++
++    for binary in mount umount mkfs; do
++      substituteInPlace meson.build \
++        --replace "find_program('$binary'" "find_program('${lib.getBin util-linux}/bin/$binary'"
++    done
++
++    substituteInPlace meson.build \
++      --replace "'dbus-daemon'," "'${lib.getBin dbus}/bin/dbus-daemon',"
+   '' + optionalString isLinux ''
+     sed -i 's,define PARTED "parted",define PARTED "${parted}/bin/parted",' \
+       src/storage/storage_backend_disk.c \
+@@ -150,35 +156,32 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+-    meson # needs to be first
+-
+-    cmake
++    meson
+     docutils
+     libxml2 # for xmllint
+     libxslt # for xsltproc
++    gettext
+     makeWrapper
+     ninja
+-    perl
+     pkg-config
+-    util-linux # for mount
++    perl
++    perlPackages.XMLXPath
+   ]
+   ++ optional (!isDarwin) rpcsvc-proto
+   # NOTE: needed for rpcgen
+   ++ optional isDarwin darwin.developer_cmds;
+ 
+   buildInputs = [
++    bash
+     bash-completion
+     curl
+     dbus
+-    gettext
+     glib
+     gnutls
+     libgcrypt
+     libpcap
+     libtasn1
+     libxml2
+-    perlPackages.XMLXPath
+-    pkg-config
+     python3
+     readline
+     xhtml1
