@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.openwrt-luci-rpc: 1.1.11 -> 1.1.12
-Date: Tue, 13 Sep 2022 01:58:53 +0000
-Message-ID: <191001.patch.813eb2b22302@nixpkgs.nixlore.dev>
-In-Reply-To: <191001@nixpkgs.nixlore.dev>
-References: <191001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 2.0.2->2.0.3
+Date: Tue, 13 Sep 2022 02:01:40 +0000
+Message-ID: <190875.rc969071308@nixpkgs.nixlore.dev>
+In-Reply-To: <190875.rc968885753@nixpkgs.nixlore.dev>
+References: <190875@nixpkgs.nixlore.dev> <190875.rc968885753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191001/commits/813eb2b223028fabe04fdc7a6450598d23cd1d19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190875#discussion_r969071308
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openwrt-luci-rpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+> @@ -24,13 +24,13 @@ let
+> [...]
+> +  version = "2.0.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Syllo";
+>      repo = "nvtop";
+> -    rev = version;
+> -    sha256 = "sha256-TlhCU7PydzHG/YMlk922mxEJ3CZw40784U0w1YawI3I=";
+> +    rev = "59975536974039fab398d0811d168758f523286a";
 
-diff --git a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-index 7b806ecebe23..37f389e76fc5 100644
---- a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-+++ b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "openwrt-luci-rpc";
--  version = "1.1.11";
-+  version = "1.1.12";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-DkitN+mwCZ14QEn2fTOqUrQTtoncR1ifP3WDSQ6qkkk=";
-+    sha256 = "sha256-vLRmv8xxbjBp6TDFExfprqw3JGi8qCVZ5bV7AgVZnuA=";
-   };
- 
-   propagatedBuildInputs = [
+:ok_hand:
