@@ -1,15 +1,60 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_071/100]_Merge_pull_request_#194734_from_SuperSandro2000?= =?utf-8?q?/python310Packages.pro=E2=80=A6?=
-Date: Tue, 13 Sep 2022 11:15:41 +0000
-Message-ID: <191060.patch.fd3f8a2f1337@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] libavif: add libyuv as dependencies
+Date: Tue, 13 Sep 2022 11:15:42 +0000
+Message-ID: <191060.patch.04fa38e3ff16@nixpkgs.nixlore.dev>
 In-Reply-To: <191060@nixpkgs.nixlore.dev>
 References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/fd3f8a2f13378a5a83f5394eaf223b497d32b13e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060/commits/04fa38e3ff16fbd59b63ffe8073921a195ed28b2
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fd3f8a2f13378a5a83f5394eaf223b497d32b13e is a merge and has no patch of its own.]
+libyuv could be used to optimize some operations,
+applications use libavif may slightly benefit from that.
+
+A trivial benchmark:
+
+(Sample picture is converted with `avifenc pic.png pic.avif`)
+
+- without libyuv
+```
+$ hyperfine --warmup 4 'avifdec pic.avif /tmp/pic.png'
+Benchmark 1: avifdec pic.avif /tmp/pic.png
+  Time (mean ± σ):     641.4 ms ±   2.5 ms    [User: 631.9 ms, System: 9.1 ms]
+  Range (min … max):   637.7 ms … 645.3 ms    10 runs
+```
+
+- with libyuv
+```
+$ hyperfine --warmup 4 './result/bin/avifdec pic.avif /tmp/pic.png'
+Benchmark 1: ./result/bin/avifdec pic.avif /tmp/pic.png
+  Time (mean ± σ):     627.5 ms ±   4.6 ms    [User: 618.0 ms, System: 9.0 ms]
+  Range (min … max):   622.4 ms … 635.9 ms    10 runs
+```
+---
+ pkgs/development/libraries/libavif/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+index d5a2a686b893..64e1657bcba4 100644
+--- a/pkgs/development/libraries/libavif/default.nix
++++ b/pkgs/development/libraries/libavif/default.nix
+@@ -7,6 +7,7 @@
+ , libpng
+ , libjpeg
+ , dav1d
++, libyuv
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
+     libpng
+     libjpeg
+     dav1d
++    libyuv
+   ];
+ 
+   meta = with lib; {
