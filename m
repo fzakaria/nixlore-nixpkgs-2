@@ -1,25 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: fix mangled pname/meta integrations
-Date: Tue, 13 Sep 2022 13:42:30 +0000
-Message-ID: <191003.rc969646601@nixpkgs.nixlore.dev>
-In-Reply-To: <191003.rc969395881@nixpkgs.nixlore.dev>
-References: <191003@nixpkgs.nixlore.dev> <191003.rc969395881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.age: 1.0.0-rc1 -> 1.1.0-rc0
+Date: Tue, 13 Sep 2022 13:46:22 +0000
+Message-ID: <191016.merged.1663076782@nixpkgs.nixlore.dev>
+In-Reply-To: <191016@nixpkgs.nixlore.dev>
+References: <191016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191003#discussion_r969646601
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191016
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/resholve-utils.nix b/pkgs/development/misc/resholve/resholve-utils.nix
-> @@ -179,7 +179,7 @@ rec {
->      lib.extendDerivation true passthru (stdenv.mkDerivation {
->        src = unresholved;
->        version = unresholved.version;
-> -      pname = "resholved-${unresholved.pname}";
-> +      name = "resholved-${unresholved.name}";
-
-This looks good, since it follows the same logic as `unwrapped` derivations.
-
-Just it needs to be a suffix instead of prefix.
+Merged into master as e86fa2f90dc81b7c9f1170fc51bb751dbcab01bf.
