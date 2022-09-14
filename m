@@ -1,51 +1,40 @@
-From: "MadMcCrow" <MadMcCrow@users.noreply.github.com>
+From: "bezmuth" <bezmuth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lapce fails to start on Wayland and complains about openGL
-Date: Wed, 14 Sep 2022 21:16:20 +0000
-Message-ID: <191232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mynewt-newtmgr: init at 1.10.0
+Date: Wed, 14 Sep 2022 21:20:29 +0000
+Message-ID: <191233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191232
-X-GitHub-Login: MadMcCrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233
+X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Lapce fails to launch complaining about libGL or libEGL. used under gnome wayland.
+###### Description of changes
+Add the mynewt-newtmgr package. [mynewt-newt ](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/package-management/mynewt-newt/default.nix#) was already packaged, however it looks like this is a separate package for communication with devices running the Mynewt os
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use Gnome with wayland in your nix configuration
-2. Launch Lapce, either with command line or directly with the gnome launcher
-3. notice it fails to start.
+###### Things done
 
-### Expected behavior
-Adding the lapce package should also include all dependancy to run on any Nix desktop.
-
-### Screenshots
-Output of command line when lauching lapce from gnoe-terminal
-```console
-[perard@NixAF:~]$ lapce
-thread 'main' panicked at 'launch failed: Other(window build error: Received multiple errors. Errors: `[NotSupported("lacking either libGL or libEGL so could not fallback to other"), NotSupported("both libGL and libEGL are not present")]` srgb false)', lapce-ui/src/app.rs:54:27
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-### Additional context
-[here](https://github.com/MadMcCrow/nixos-configuration) is my full configuration for context.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[perard@NixAF:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.14-zen1, NixOS, 22.05 (Quokka), 22.05.3050.d86a4619b7e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191232
+GitHub: https://github.com/NixOS/nixpkgs/pull/191233
+base-commit: cbc388fe463d7e26062ecde4464ef85860026572
