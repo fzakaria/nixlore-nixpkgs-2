@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shapeshifter-dispatcher: init at 3.0.1
-Date: Wed, 14 Sep 2022 06:13:07 +0000
-Message-ID: <190981.rc970354646@nixpkgs.nixlore.dev>
-In-Reply-To: <190981.patch.24ffbcb3f6ed@nixpkgs.nixlore.dev>
-References: <190981@nixpkgs.nixlore.dev> <190981.patch.24ffbcb3f6ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mix2nix: 0.1.4 -> 0.1.5
+Date: Wed, 14 Sep 2022 06:13:19 +0000
+Message-ID: <191004.merged.1663135999@nixpkgs.nixlore.dev>
+In-Reply-To: <191004@nixpkgs.nixlore.dev>
+References: <191004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190981#discussion_r970354646
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191004
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/shapeshifter-dispatcher/default.nix b/pkgs/tools/networking/shapeshifter-dispatcher/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "The Shapeshifter project provides network protocol shapeshifting technology (also sometimes referred to as obfuscation).";
-> +    homepage = "https://github.com/OperatorFoundation/shapeshifter-dispatcher";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ kurnevsky ];
-> +    platforms = platforms.all;
-
-```suggestion
-```
-`buildGoModule` sets default `meta.platforms`.
+Merged into master as dbf3b7e72bc507d1b2fd2f31ce1a5138a5fd6a44.
