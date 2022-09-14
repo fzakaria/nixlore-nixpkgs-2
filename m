@@ -1,27 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/language-frameworks/coq: add explanation of how to override packages
-Date: Wed, 14 Sep 2022 16:37:08 +0000
-Message-ID: <190795.rc971056671@nixpkgs.nixlore.dev>
-In-Reply-To: <190795.rc967849646@nixpkgs.nixlore.dev>
-References: <190795@nixpkgs.nixlore.dev> <190795.rc967849646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] semgrep: 0.108.0 -> 0.112.1
+Date: Wed, 14 Sep 2022 17:08:22 +0000
+Message-ID: <190999.c1247063999@nixpkgs.nixlore.dev>
+In-Reply-To: <190999@nixpkgs.nixlore.dev>
+References: <190999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190795#discussion_r971056671
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190999#issuecomment-1247063999
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-> @@ -88,3 +88,58 @@ with lib; mkCoqDerivation {
-> [...]
-> +
-> +```nix
-> +coqPackages.multinomials.override {
-> +  version = "1.5.1";
-> +}
-> +```
-> +
-> +Note that the derivation has to already know about the version you're trying to pass in.  For instance, the `multinomials` derivation above knows about the versions `1.5.2`, `1.5.1`, `1.5.0`, `1.5.0`, `1.4`, `1.3`, `1.2`, `1.1`, and `1.0`.  But if you tried to pass in version `2.0`, you would get a failure when you tried to build.  See the next section for how to add new versions.
-
-I'd suggest squashing before merging or squash-merging.
+@ambroisie can we get this merged w/o waiting on aarch64-darwin? afaik its not even supported on it.
