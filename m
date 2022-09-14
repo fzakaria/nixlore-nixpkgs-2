@@ -1,47 +1,26 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flac: 1.3.4 -> 1.4.0
-Date: Wed, 14 Sep 2022 16:26:23 +0000
-Message-ID: <191208.patch.c04154643327@nixpkgs.nixlore.dev>
-In-Reply-To: <191208@nixpkgs.nixlore.dev>
-References: <191208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
+Date: Wed, 14 Sep 2022 16:28:59 +0000
+Message-ID: <191207.rc971048632@nixpkgs.nixlore.dev>
+In-Reply-To: <191207.patch.3efc2548381f@nixpkgs.nixlore.dev>
+References: <191207@nixpkgs.nixlore.dev> <191207.patch.3efc2548381f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191208/commits/c041546433272f87e0bb6c19aa4f684b58cf6786
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207#discussion_r971048632
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adopt the package as a maintainer. I am subscribed to the flac-dev
-mailing list and I maintain an alternative flac decoder so I keep an eye
-out on developments upstream.
----
- pkgs/applications/audio/flac/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21191,7 +21191,10 @@ with pkgs;
+>  
+>    protobuf = protobuf3_19;
+>  
+> -  protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
+> +  # Versioning for protobuf changed scheme during 3.21.x releases
+> +  # See: https://developers.google.com/protocol-buffers/docs/news/2022-05-06
+> +  protobuf_21 = callPackage ../development/libraries/protobuf/21.nix { };
+> +  protobuf3_21 = protobuf_21;
 
-diff --git a/pkgs/applications/audio/flac/default.nix b/pkgs/applications/audio/flac/default.nix
-index 621804840bf0..0715e42b1f16 100644
---- a/pkgs/applications/audio/flac/default.nix
-+++ b/pkgs/applications/audio/flac/default.nix
-@@ -2,11 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flac";
--  version = "1.3.4";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url = "http://downloads.xiph.org/releases/flac/${pname}-${version}.tar.xz";
--    sha256 = "0dz7am8kbc97a6afml1h4yp085274prg8j7csryds8m3fmz61w4g";
-+    # Official checksum is published at https://github.com/xiph/flac/releases/tag/1.4.0.
-+    sha256 = "af41c0733c93c237c3e52f64dd87e3b0d9af38259f1c7d11e8cbf583c48c2506";
-   };
- 
-   buildInputs = [ libogg ];
-@@ -20,5 +21,6 @@ stdenv.mkDerivation rec {
-     description = "Library and tools for encoding and decoding the FLAC lossless audio file format";
-     platforms = platforms.all;
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ruuda ];
-   };
- }
+This is a tricky one.  I think maybe we don't need this alias?  But I don't feel strongly.
