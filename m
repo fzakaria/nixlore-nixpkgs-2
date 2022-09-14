@@ -1,43 +1,76 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
-Date: Wed, 14 Sep 2022 16:21:03 +0000
-Message-ID: <191207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf3_21: 3.21.12 -> 21.12, update versioning scheme
+Date: Wed, 14 Sep 2022 16:21:04 +0000
+Message-ID: <191207.patch.3efc2548381f@nixpkgs.nixlore.dev>
+In-Reply-To: <191207@nixpkgs.nixlore.dev>
+References: <191207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207/commits/3efc2548381f1704d2fcb5c4a9784ff47e46feba
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream dropped the previous "3" major version, to better help with handling changes to underlying ecosystems. https://developers.google.com/protocol-buffers/docs/news/2022-05-06
-
-cc @infinisil if this is the correct way to do this version transition
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191207
-base-commit: 772b9d08f92336fbb13f6e50bec1d08d352750df
+ pkgs/development/libraries/protobuf/21.nix               | 6 ++++++
+ pkgs/development/libraries/protobuf/3.21.nix             | 6 ------
+ pkgs/development/libraries/protobuf/generic-v3-cmake.nix | 2 +-
+ pkgs/top-level/all-packages.nix                          | 5 ++++-
+ 4 files changed, 11 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/protobuf/21.nix
+ delete mode 100644 pkgs/development/libraries/protobuf/3.21.nix
+
+diff --git a/pkgs/development/libraries/protobuf/21.nix b/pkgs/development/libraries/protobuf/21.nix
+new file mode 100644
+index 000000000000..8256bdb9859c
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/21.nix
+@@ -0,0 +1,6 @@
++{ callPackage, abseil-cpp, ... }:
++
++callPackage ./generic-v3-cmake.nix {
++  version = "21.12";
++  sha256 = "sha256-VZQEFHq17UsTH5CZZOcJBKiScGV2xPJ/e6gkkVliRCU=";
++}
+diff --git a/pkgs/development/libraries/protobuf/3.21.nix b/pkgs/development/libraries/protobuf/3.21.nix
+deleted file mode 100644
+index fe85be8cf022..000000000000
+--- a/pkgs/development/libraries/protobuf/3.21.nix
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{ callPackage, ... } @ args:
+-
+-callPackage ./generic-v3-cmake.nix ({
+-  version = "3.21.12";
+-  sha256 = "sha256-VZQEFHq17UsTH5CZZOcJBKiScGV2xPJ/e6gkkVliRCU=";
+-} // args)
+diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+index dfe2a6d7a965..a01fec5d3a0a 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+@@ -46,7 +46,7 @@ let
+         --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
+     '';
+ 
+-    patches = lib.optionals (lib.versionOlder version "3.22") [
++    patches = lib.optionals (lib.versionOlder version "22") [
+       # fix protobuf-targets.cmake installation paths, and allow for CMAKE_INSTALL_LIBDIR to be absolute
+       # https://github.com/protocolbuffers/protobuf/pull/10090
+       (fetchpatch {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d8f4683c16e0..666726fb8b37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23080,7 +23080,10 @@ with pkgs;
+ 
+   protobuf = protobuf3_21;
+ 
+-  protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
++  # Versioning for protobuf changed scheme during 3.21.x releases
++  # See: https://developers.google.com/protocol-buffers/docs/news/2022-05-06
++  protobuf_21 = callPackage ../development/libraries/protobuf/21.nix { };
++  protobuf3_21 = protobuf_21;
+   protobuf3_20 = callPackage ../development/libraries/protobuf/3.20.nix { };
+   protobuf3_19 = callPackage ../development/libraries/protobuf/3.19.nix { };
+   protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
