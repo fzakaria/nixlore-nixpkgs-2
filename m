@@ -1,15 +1,27 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ropgadget: 7.0 -> 7.1
-Date: Wed, 14 Sep 2022 07:40:06 +0000
-Message-ID: <191029.merged.1663141206@nixpkgs.nixlore.dev>
-In-Reply-To: <191029@nixpkgs.nixlore.dev>
-References: <191029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shapeshifter-dispatcher: init at 3.0.1
+Date: Wed, 14 Sep 2022 07:48:02 +0000
+Message-ID: <190981.rc970448525@nixpkgs.nixlore.dev>
+In-Reply-To: <190981.rc970354646@nixpkgs.nixlore.dev>
+References: <190981@nixpkgs.nixlore.dev> <190981.rc970354646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191029
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190981#discussion_r970448525
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57ff57107036272f1cc9c3198937f9fb005d9063.
+> diff --git a/pkgs/tools/networking/shapeshifter-dispatcher/default.nix b/pkgs/tools/networking/shapeshifter-dispatcher/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "The Shapeshifter project provides network protocol shapeshifting technology (also sometimes referred to as obfuscation).";
+> +    homepage = "https://github.com/OperatorFoundation/shapeshifter-dispatcher";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ kurnevsky ];
+> +    platforms = platforms.all;
+
+Thanks, fixed.
