@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tncattach: init at 0.1.9
-Date: Wed, 14 Sep 2022 04:12:31 +0000
-Message-ID: <191103.rc970288674@nixpkgs.nixlore.dev>
-In-Reply-To: <191103.patch.7333590cb818@nixpkgs.nixlore.dev>
-References: <191103@nixpkgs.nixlore.dev> <191103.patch.7333590cb818@nixpkgs.nixlore.dev>
+Subject: Re: request: add llvmPackages_15
+Date: Wed, 14 Sep 2022 04:31:52 +0000
+Message-ID: <191132.c1246219175@nixpkgs.nixlore.dev>
+In-Reply-To: <191132@nixpkgs.nixlore.dev>
+References: <191132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191103#discussion_r970288674
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191132#issuecomment-1246219175
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/tncattach/default.nix b/pkgs/applications/radio/tncattach/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/markqvist/tncattach";
-> +    rev = "bb9ff10158c04a37cb3221152885a083e3059909";
-> +    sha256 = "0n7ad4gqvpgabw2i67s51lfz386wmv0cvnhxq9ygxpsqmx9aynxk";
-> +  };
-> +
-> +  nativeBuildInputs = [  ];
-
-```suggestion
-  nativeBuildInputs = [ installShellFiles ];
-```
+cc maintainers @lovek323 @7c6f434c @dtzWill @primeos
