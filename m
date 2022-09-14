@@ -1,46 +1,64 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitlab-runner has a single HOME for concurrent jobs
-Date: Wed, 14 Sep 2022 01:38:10 +0000
-Message-ID: <191136@nixpkgs.nixlore.dev>
+Subject: stdenv unpacker unable to unpack some in-the-wild tarballs
+Date: Wed, 14 Sep 2022 01:54:02 +0000
+Message-ID: <191137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191136
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191137
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Every gitlab-runner job uses /var/lib/gitlab-runner as its HOME. This is not desirable since a job modifying HOME will not be reproducible.
 
-For example, I wanted to be able to use `builtins.fetchgit` to clone another repository on my Gitlab instance, and was following this [Stack Overflow post](https://stackoverflow.com/questions/53391229/clone-another-gitlab-repository-in-gitlab-ci-script) by adding
-```
-git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@your-gitlab.com/".insteadOf "ssh://git@your-gitlab.com/"
-```
-to my job, but that causes these git configurations to build up and overlap each other in `/var/lib/gitlab-runner/.gitconfig`.
+There are in-the-wild tarballs, especially in NPM registry, whose directory entries has `0766` permissions instead of `0755`.
+GNU Tar is unable to unpack them, while some other unpackers  (WinZip, 7-Zip, ...) are
+
+We may need to patch `gnutar` or have a fall back unpacker to handle gnutar failures.
 
 ### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run two jobs that `echo $HOME`
-
+```
+nix-build -E 'with import <nixpkgs> {}; fetchzip { url = "https://registry.npmjs.org/vue-grid-layout/-/vue-grid-layout-3.0.0-beta1.tgz"; }'
+```
 ### Expected behavior
-HOME is set to some temporary directory.
+Error about sha256, but it fails earlier on unpack phase.
 
-### Notify maintainers
-@bachp @zimbatm @globin @yayayayaka
+### Screenshots
+```
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+this derivation will be built:
+  /nix/store/1dh3wd59fbdvz6h0847f5gvmqvagb2p6-source.drv
+building '/nix/store/1dh3wd59fbdvz6h0847f5gvmqvagb2p6-source.drv'...
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.18.0, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/run/current-system/nixpkgs`
+trying https://registry.npmjs.org/vue-grid-layout/-/vue-grid-layout-3.0.0-beta1.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  986k  100  986k    0     0  19.2M      0 --:--:-- --:--:-- --:--:-- 18.8M
+unpacking source archive /build/vue-grid-layout-3.0.0-beta1.tgz
+tar: package/.github/ISSUE_TEMPLATE: Cannot mkdir: Permission denied
+tar: package/.github/workflows: Cannot mkdir: Permission denied
+tar: package/dist/vue-grid-layout.common.js: Cannot open: Permission denied
+tar: package/dist/vue-grid-layout.common.js.map: Cannot open: Permission denied
+....
+tar: package/website/docs/.vuepress/public/assets/img/logo-jbay.png: Cannot open: Permission denied
+tar: package/website/docs/.vuepress/public/assets/img/logo.png: Cannot open: Permission denied
+tar: Exiting with failure status due to previous errors
+do not know how to unpack source archive /build/vue-grid-layout-3.0.0-beta1.tgz
+error: builder for '/nix/store/1dh3wd59fbdvz6h0847f5gvmqvagb2p6-source.drv' failed with exit code 1;
+       last 10 log lines:
+       > tar: package/website/docs/.vuepress/public/examples/vue.js: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/public/examples/vue.min.js: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/theme/components/CarbonAds.vue: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/theme/components/Home.vue: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/theme/layouts/Layout.vue: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/public/assets/favicon/apple-touch-icon.png: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/public/assets/img/logo-jbay.png: Cannot open: Permission denied
+       > tar: package/website/docs/.vuepress/public/assets/img/logo.png: Cannot open: Permission denied
+       > tar: Exiting with failure status due to previous errors
+       > do not know how to unpack source archive /build/vue-grid-layout-3.0.0-beta1.tgz
+       For full logs, run 'nix log /nix/store/1dh3wd59fbdvz6h0847f5gvmqvagb2p6-source.drv'.
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191136
+GitHub: https://github.com/NixOS/nixpkgs/issues/191137
