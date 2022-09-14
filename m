@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ldmud: init at 3.6.6
-Date: Wed, 14 Sep 2022 14:24:02 +0000
-Message-ID: <190682.rc970881894@nixpkgs.nixlore.dev>
-In-Reply-To: <190682.patch.0650000314d6@nixpkgs.nixlore.dev>
-References: <190682@nixpkgs.nixlore.dev> <190682.patch.0650000314d6@nixpkgs.nixlore.dev>
+Date: Wed, 14 Sep 2022 14:41:25 +0000
+Message-ID: <190682.rc970906959@nixpkgs.nixlore.dev>
+In-Reply-To: <190682.rc970881894@nixpkgs.nixlore.dev>
+References: <190682@nixpkgs.nixlore.dev> <190682.rc970881894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#discussion_r970881894
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#discussion_r970906959
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  sourceRoot = "source/src";
 
-```suggestion
-  sourceRoot = "${src.name}/src";
-```
+Implemented in [30182ef](https://github.com/NixOS/nixpkgs/pull/190682/commits/30182ef93e7bdc7be7625b9a0e0988b469569675).
