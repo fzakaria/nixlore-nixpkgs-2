@@ -1,17 +1,51 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Wed, 14 Sep 2022 17:44:59 +0000
-Message-ID: <189977.c1247103781@nixpkgs.nixlore.dev>
-In-Reply-To: <189977@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcmi: init at 1.0.0
+Date: Wed, 14 Sep 2022 21:12:59 +0000
+Message-ID: <189729.rc971301226@nixpkgs.nixlore.dev>
+In-Reply-To: <189729.patch.02646c661e46@nixpkgs.nixlore.dev>
+References: <189729@nixpkgs.nixlore.dev> <189729.patch.02646c661e46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#issuecomment-1247103781
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189729#discussion_r971301226
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind if I extracted [this commit](https://github.com/NixOS/nixpkgs/pull/189977/commits/762b2647f4092ae3e42ba2c59527cf58fa90425f) and [this commit](https://github.com/NixOS/nixpkgs/pull/189977/commits/a62cba241876ab2fd30d1bd9a536c5e65b21c812) into a separate PR to merge before this is ready? On my aarch64-darwin machine, they resolve building [cargo-watch](https://github.com/NixOS/nixpkgs/issues/146349) and [xcbuild](https://github.com/NixOS/nixpkgs/pull/161561#issuecomment-1056063573).
+> diff --git a/pkgs/games/vcmi/default.nix b/pkgs/games/vcmi/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    qtbase
+> +    tbb
+> +    zlib
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace Version.cpp.in \
+> +      --subst-var-by GIT_SHA1 "${src.rev}";
 
-Please do! I had no idea this was broader than Swift. 🙂
+When I get past main menu and run actual scenario the program fails to load it's libraries:
+
+```
+Cannot open dynamic library (/nix/store/gnjm0qjp69bndm9dpilmc0zk8kgkcrmg-vcmi-unstable-2022-09-11//nix/store/gnjm0qjp69bndm9dpilmc0zk8kgkcrmg-vcmi-unstable-2022-09-11/lib/vcmi/AI/libVCAI.so). Throwing...
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Cannot open dynamic library
+```
+
+Locally I have been working it around with
+
+```
+  cmakeFlags = [
+    # Make libvcmi.so discoverable in non-standard location.
+    # Default rpath does not contain it at all.
+    "-DCMAKE_INSTALL_RPATH=${placeholder "out"}/lib/vcmi"
+
+    "-DENABLE_PCH=OFF"
+
+    # Upstream assumes relative value whilc nixpkgs passes absolute.
+    # Both should be allowed:
+    #  https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
+    # Meawhile work it around by passing relative value.
+    "-DCMAKE_INSTALL_LIBDIR=lib"
+  ];
+```
