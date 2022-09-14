@@ -1,49 +1,30 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/types.nix: Document that it should not be used
-Date: Wed, 14 Sep 2022 10:23:51 +0000
-Message-ID: <191171.patch.0ada9fff8a86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] CODEOWNERS: add piegames to check-meta.nix
+Date: Wed, 14 Sep 2022 10:23:52 +0000
+Message-ID: <191171.patch.254a6aada9af@nixpkgs.nixlore.dev>
 In-Reply-To: <191171@nixpkgs.nixlore.dev>
 References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171/commits/0ada9fff8a86dc582ebee158107d4f942e865ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171/commits/254a6aada9af000d6d34789564c6ee2c4df3a25b
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
-Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
 ---
- lib/types.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 3750ba965558..ed1d5f44064f 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -119,8 +119,22 @@ rec {
-       #  - "composite": a phrase with an "of" connective
-       # See the `optionDescriptionPhrase` function.
-     , descriptionClass ? null
--    , # Function applied to each definition that should return true if
--      # its type-correct, false otherwise.
-+    , # DO NOT USE WITHOUT KNOWING WHAT YOU ARE DOING!
-+      # Function applied to each definition that must return false when a definition
-+      # does not match the type. It should not check more than the root of the value,
-+      # because checking nested values reduces laziness, leading to unnecessary
-+      # infinite recursions in the module system.
-+      # Further checks of nested values should be performed by throwing in
-+      # the merge function.
-+      # Strict and deep type checking can be performed by calling lib.deepSeq on
-+      # the merged value.
-+      #
-+      # See https://github.com/NixOS/nixpkgs/pull/6794 that introduced this change,
-+      # https://github.com/NixOS/nixpkgs/pull/173568 and
-+      # https://github.com/NixOS/nixpkgs/pull/168295 that attempted to revert this,
-+      # https://github.com/NixOS/nixpkgs/issues/191124 and
-+      # https://github.com/NixOS/nixos-search/issues/391 for what happens if you ignore
-+      # this disclaimer.
-       check ? (x: true)
-     , # Merge a list of definitions together into a single value.
-       # This function is called with two arguments: the location of
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 264305299f1b..b687c1572d67 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -37,6 +37,7 @@
+ /pkgs/top-level/splice.nix                       @Ericson2314 @matthewbauer
+ /pkgs/top-level/release-cross.nix                @Ericson2314 @matthewbauer
+ /pkgs/stdenv/generic                             @Ericson2314 @matthewbauer
++/pkgs/stdenv/generic/check-meta.nix              @Ericson2314 @matthewbauer @piegamesde
+ /pkgs/stdenv/cross                               @Ericson2314 @matthewbauer
+ /pkgs/build-support/cc-wrapper                   @Ericson2314
+ /pkgs/build-support/bintools-wrapper             @Ericson2314
