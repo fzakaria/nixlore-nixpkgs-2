@@ -1,36 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.mirage-crypto:_0.10.6_=E2=86=92_0.10.?= =?utf-8?q?7?=
-Date: Wed, 14 Sep 2022 07:32:13 +0000
-Message-ID: <191157.patch.384f3c53a83a@nixpkgs.nixlore.dev>
-In-Reply-To: <191157@nixpkgs.nixlore.dev>
-References: <191157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
+Date: Wed, 14 Sep 2022 07:56:25 +0000
+Message-ID: <191158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191157/commits/384f3c53a83af3179f48511bed20fb7ba661f983
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191158
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #190935.
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-index 5679b77b3277..5b67c9ac4340 100644
---- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-@@ -7,11 +7,11 @@ buildDunePackage rec {
-   minimalOCamlVersion = "4.08";
- 
-   pname = "mirage-crypto";
--  version = "0.10.6";
-+  version = "0.10.7";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-${version}.tbz";
--    sha256 = "sha256-AdZHek7crQB7Vpg5VdMn8OYcPzZJSCLzdVAX0m6PlBA=";
-+    sha256 = "sha256-PoGKdgwjXFtoTHtrQ7HN0qfdBOAQW2gNUk+DbrmIppw=";
-   };
- 
-   doCheck = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191158
+base-commit: 19bb831cc27d7bfac268de9986964ff8f6d7f0e7
