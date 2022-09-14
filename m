@@ -1,17 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-modules/pyahocorasick: allow support for byte strings
-Date: Wed, 14 Sep 2022 14:17:53 +0000
-Message-ID: <191154.r1107582723@nixpkgs.nixlore.dev>
-In-Reply-To: <191154@nixpkgs.nixlore.dev>
-References: <191154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-lldb: 1.6.10 -> 1.7.4
+Date: Wed, 14 Sep 2022 14:18:31 +0000
+Message-ID: <191133.c1246835616@nixpkgs.nixlore.dev>
+In-Reply-To: <191133@nixpkgs.nixlore.dev>
+References: <191133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191154#pullrequestreview-1107582723
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191133#issuecomment-1246835616
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: armijnhemel <armijnhemel@users.noreply.github.com>
+Yes, it's intended. vadimcn's custom LLDB also requires a custom LLVM.
