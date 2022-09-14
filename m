@@ -1,19 +1,32 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: Add themes from source package to store
-Date: Wed, 14 Sep 2022 12:04:38 +0000
-Message-ID: <191179.r1107349247@nixpkgs.nixlore.dev>
-In-Reply-To: <191179@nixpkgs.nixlore.dev>
-References: <191179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.consul2: init at 0.1.5
+Date: Wed, 14 Sep 2022 12:06:29 +0000
+Message-ID: <191068.rc970719420@nixpkgs.nixlore.dev>
+In-Reply-To: <191068.rc970132298@nixpkgs.nixlore.dev>
+References: <191068@nixpkgs.nixlore.dev> <191068.rc970132298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191179#pullrequestreview-1107349247
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191068#discussion_r970719420
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/consul2/default.nix b/pkgs/development/python-modules/consul2/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-KchZ3nPhfzarmb6DH9wdkk8W6HciMyd6KO+St7mZlc0=";
+> +  };
+> +
+> +  buildInputs = [ requests six pytest ];
+> +
+> +  # No tests distributed. https://github.com/cablehead/python-consul/issues/133
 
-I also saw that there were some other suggested changes in the PR (apologies for the unfortunate timing on that!), such as tags for the Go build. Feel free to add those to this PR as well if you wish. Otherwise LGTM.
-
-Reviewed-by: lucperkins <lucperkins@users.noreply.github.com>
+Looks like some tests actually require Consul binaries to be included:
+```
+>     raise child_exception_type(errno_num, err_msg, err_filename)
+E     FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tests/consul.linux64'
+```
+I think I'll just disable them.
