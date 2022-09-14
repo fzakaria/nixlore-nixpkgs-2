@@ -1,15 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS user passwords lost when rebooting
-Date: Wed, 14 Sep 2022 14:46:48 +0000
-Message-ID: <191190.closed.1663166808@nixpkgs.nixlore.dev>
-In-Reply-To: <191190@nixpkgs.nixlore.dev>
-References: <191190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 0.1.12 -> 0.1.14
+Date: Wed, 14 Sep 2022 14:51:17 +0000
+Message-ID: <191166.c1246887380@nixpkgs.nixlore.dev>
+In-Reply-To: <191166@nixpkgs.nixlore.dev>
+References: <191166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191190
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191166#issuecomment-1246887380
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@grahamc can you (or someone else you may know) help, please?
