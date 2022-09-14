@@ -1,46 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 105.0.5195.102 -> 105.0.5195.127
-Date: Wed, 14 Sep 2022 08:22:06 +0000
-Message-ID: <191162.patch.782b9c8adf87@nixpkgs.nixlore.dev>
-In-Reply-To: <191162@nixpkgs.nixlore.dev>
-References: <191162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beautysh: init at 6.2.1
+Date: Wed, 14 Sep 2022 08:39:55 +0000
+Message-ID: <191160.c1246435121@nixpkgs.nixlore.dev>
+In-Reply-To: <191160@nixpkgs.nixlore.dev>
+References: <191160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191162/commits/782b9c8adf877b9ab82163353d912f4a477486be
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191160#issuecomment-1246435121
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 191160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 359b0a026c98..74e2798c89e4 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "105.0.5195.102",
--    "sha256": "0qlj6s182d4nv0g76r0pcr1rvvh74pngcv79ml3cbqsir4khbfhw",
--    "sha256bin64": "0n6rghaszyd9s6l702wypm8k13770kl6njnc2pwzahbxq5v921wa",
-+    "version": "105.0.5195.127",
-+    "sha256": "1q15i5vcb7q20awib7csh2v7mzjnppb4pqgqzgqiixs9wj710j3m",
-+    "sha256bin64": null,
-     "deps": {
-       "gn": {
-         "version": "2022-07-11",
-@@ -56,8 +56,8 @@
-         "sha256": "0j85kgf8c1psys6kfsq5mph8n80hcbzhr7d2blqiiysmjj0wc6ng"
-       },
-       "ungoogled-patches": {
--        "rev": "105.0.5195.102-1",
--        "sha256": "17n06lqzbz19a3fdqbv5wj7s6v3rc0bfshdz8syw0k2gkw3x6ivc"
-+        "rev": "105.0.5195.127-1",
-+        "sha256": "0iinags8lvfiw0l55fc3ldq92qw6p01a62zs8q2av0srzpx0xd0b"
-       }
-     }
-   }
+  3 packages built:
+
+- beautysh
+- python310Packages.types-colorama
+- python39Packages.types-colorama
