@@ -1,58 +1,43 @@
 From: "EvanPiro" <dev.evanpiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] make postgrest pkg configurable
-Date: Wed, 14 Sep 2022 15:10:11 +0000
-Message-ID: <191201.patch.926fbd7db7be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] refactor cred logic
+Date: Wed, 14 Sep 2022 15:10:12 +0000
+Message-ID: <191201.patch.d5bcbfe7149d@nixpkgs.nixlore.dev>
 In-Reply-To: <191201@nixpkgs.nixlore.dev>
 References: <191201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191201/commits/926fbd7db7be4e280b8b91f4cb5ef41f1a9925d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191201/commits/d5bcbfe7149daaaeb39f4e0baab0b4b9777cdd32
 X-GitHub-Login: EvanPiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/postgrest.nix | 9 ++++++++-
- nixos/tests/postgrest.nix                       | 1 +
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/postgrest.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/networking/postgrest.nix b/nixos/modules/services/networking/postgrest.nix
-index 1c00c3bf0b99..0d8ee6fa839e 100644
+index 0d8ee6fa839e..f412dcbe374c 100644
 --- a/nixos/modules/services/networking/postgrest.nix
 +++ b/nixos/modules/services/networking/postgrest.nix
-@@ -71,6 +71,13 @@ in {
-         Port for the database.
-       '';
-     };
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.haskellPackages.postgrest;
-+      description = mdDoc ''
-+        postgrest package override.
-+      '';
-+    };
-     anonRole = mkOption {
-       type = types.str;
-       example = "anon";
-@@ -108,7 +115,7 @@ in {
-           db-schema = "${cfg.postgresSchema}"
-           ${cfg.extraConf}
-         '';
--      in "${pkgs.haskellPackages.postgrest}/bin/postgrest ${postgrestConfig}";
-+      in "${cfg.package}/bin/postgrest ${postgrestConfig}";
-     };
-   };
- }
-diff --git a/nixos/tests/postgrest.nix b/nixos/tests/postgrest.nix
-index 99cedf9fd11d..126a78ec22b1 100644
---- a/nixos/tests/postgrest.nix
-+++ b/nixos/tests/postgrest.nix
-@@ -47,6 +47,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
-         anonRole = "anon";
-         postgresDatabase = "postgres";
-         enable = true;
-+        package = pkgs.haskellPackages.postgrest;
-       };
-     };
-   };
+@@ -99,15 +99,14 @@ in {
+       wantedBy = ["multi-user.target"];
+       after = ["postgresql.service"];
+       script = let
++        credentials =
++          if cfg.postgresPassword == null
++          then cfg.postgresUser
++          else "${cfg.postgresUser}:${cfg.postgresPassword}";
+         dbURI =
+           if cfg.dbURI != null
+           then cfg.dbURI
+-          else
+-            let credentials =
+-              if cfg.postgresPassword == null
+-              then cfg.postgresUser
+-              else "${cfg.postgresUser}:${cfg.postgresPassword}";
+-            in "postgres://${credentials}@${cfg.postgresHost}:${toString cfg.postgresPort}/${cfg.postgresDatabase}";
++          else "postgres://${credentials}@${cfg.postgresHost}:${toString cfg.postgresPort}/${cfg.postgresDatabase}";
+         postgrestConfig = pkgs.writeText "postgrest.conf" ''
+           db-uri = "${dbURI}"
+           server-port = ${toString cfg.port}
