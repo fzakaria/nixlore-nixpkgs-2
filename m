@@ -1,15 +1,15 @@
-From: "duairc" <duairc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/networkd: Set Gateway= in [Network] section instead of [Route]
-Date: Fri, 05 Aug 2022 20:42:50 +0000
-Message-ID: <93589.closed.1659732170@nixpkgs.nixlore.dev>
-In-Reply-To: <93589@nixpkgs.nixlore.dev>
-References: <93589@nixpkgs.nixlore.dev>
+Subject: Re: Vietnamese input method ibus-bamboo
+Date: Wed, 14 Sep 2022 11:22:29 +0000
+Message-ID: <93828.c1246621905@nixpkgs.nixlore.dev>
+In-Reply-To: <93828@nixpkgs.nixlore.dev>
+References: <93828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93589
-X-GitHub-Login: duairc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93828#issuecomment-1246621905
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should we close this thread?
