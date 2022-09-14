@@ -1,50 +1,51 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "MadMcCrow" <MadMcCrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rl-2305: Mention BirdsiteLIVE addition
-Date: Wed, 14 Sep 2022 21:14:54 +0000
-Message-ID: <191231.patch.298d65bc7527@nixpkgs.nixlore.dev>
-In-Reply-To: <191231@nixpkgs.nixlore.dev>
-References: <191231@nixpkgs.nixlore.dev>
+Subject: Lapce fails to start on Wayland and complains about openGL
+Date: Wed, 14 Sep 2022 21:16:20 +0000
+Message-ID: <191232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231/commits/298d65bc752735170ca0b76bca0aa5087c107672
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191232
+X-GitHub-Login: MadMcCrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2305.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2305.section.md          | 2 ++
- 2 files changed, 9 insertions(+)
+### Describe the bug
+Lapce fails to launch complaining about libGL or libEGL. used under gnome wayland.
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index 2d68e7f5426f..8de905650c8f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -84,6 +84,13 @@
-           <link xlink:href="options.html#opt-services.ulogd.enable">services.ulogd</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://github.com/NicolasConstant/BirdsiteLive">BirdsiteLIVE</link>,
-+          a Twitter to ActivityPub bridge. Available as
-+          <link linkend="opt-services.birdsitelive.enable">services.birdsitelive</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-23.05-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index d960ab03faae..a90abdfa5f3c 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -30,6 +30,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [ulogd](https://www.netfilter.org/projects/ulogd/index.html), a userspace logging daemon for netfilter/iptables related logging. Available as [services.ulogd](options.html#opt-services.ulogd.enable).
- 
-+- [BirdsiteLIVE](https://github.com/NicolasConstant/BirdsiteLive), a Twitter to ActivityPub bridge. Available as [services.birdsitelive](#opt-services.birdsitelive.enable).
-+
- ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use Gnome with wayland in your nix configuration
+2. Launch Lapce, either with command line or directly with the gnome launcher
+3. notice it fails to start.
+
+### Expected behavior
+Adding the lapce package should also include all dependancy to run on any Nix desktop.
+
+### Screenshots
+Output of command line when lauching lapce from gnoe-terminal
+```console
+[perard@NixAF:~]$ lapce
+thread 'main' panicked at 'launch failed: Other(window build error: Received multiple errors. Errors: `[NotSupported("lacking either libGL or libEGL so could not fallback to other"), NotSupported("both libGL and libEGL are not present")]` srgb false)', lapce-ui/src/app.rs:54:27
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+### Additional context
+[here](https://github.com/MadMcCrow/nixos-configuration) is my full configuration for context.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[perard@NixAF:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.14-zen1, NixOS, 22.05 (Quokka), 22.05.3050.d86a4619b7e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191232
