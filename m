@@ -1,159 +1,50 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/birdsitelive: init
-Date: Wed, 14 Sep 2022 21:14:53 +0000
-Message-ID: <191231.patch.f2196307d635@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rl-2305: Mention BirdsiteLIVE addition
+Date: Wed, 14 Sep 2022 21:14:54 +0000
+Message-ID: <191231.patch.298d65bc7527@nixpkgs.nixlore.dev>
 In-Reply-To: <191231@nixpkgs.nixlore.dev>
 References: <191231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231/commits/f2196307d635aaa598e2762f796f0f18082d4f82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231/commits/298d65bc752735170ca0b76bca0aa5087c107672
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix             |  2 +
- nixos/tests/birdsitelive.nix          | 95 +++++++++++++++++++++++++++
- pkgs/servers/birdsitelive/default.nix |  6 ++
- 3 files changed, 103 insertions(+)
- create mode 100644 nixos/tests/birdsitelive.nix
+ nixos/doc/manual/from_md/release-notes/rl-2305.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2305.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9fe1bd9e38f5..f633be09ed79 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -93,6 +93,8 @@ in {
-   bees = handleTest ./bees.nix {};
-   bind = handleTest ./bind.nix {};
-   bird = handleTest ./bird.nix {};
-+  birdsitelive = handleTest ./birdsitelive.nix {};
-+  birdsitelive-confined = handleTest ./birdsitelive.nix { confined = true; };
-   bitcoind = handleTest ./bitcoind.nix {};
-   bittorrent = handleTest ./bittorrent.nix {};
-   blockbook-frontend = handleTest ./blockbook-frontend.nix {};
-diff --git a/nixos/tests/birdsitelive.nix b/nixos/tests/birdsitelive.nix
-new file mode 100644
-index 000000000000..ec19c6e8372b
---- /dev/null
-+++ b/nixos/tests/birdsitelive.nix
-@@ -0,0 +1,95 @@
-+/*
-+  This test verifies that BirdsiteLIVE starts up correctly and replies to HTTP
-+  requests. The Twitter API keys used in this tests have been obscured by
-+  character substitution to prevent trivial automated recognition.
-+*/
-+import ./make-test-python.nix ({ lib, pkgs, confined ? false, ... }:
-+let
-+  descramble = with lib; builtins.replaceStrings
-+    (stringToCharacters "QTpVmZ1zLgrjiDa6OtIeGEK4hkdn5BoPYysCb8Rq0XSWJxMNclwfAHFU923vu7")
-+    (stringToCharacters "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
-+
-+  tlsCert = pkgs.runCommand "selfSignedCerts" {
-+    nativeBuildInputs = with pkgs; [ openssl ];
-+  } ''
-+    mkdir -p $out
-+    openssl req -x509 \
-+      -subj '/CN=birdsitelive.nixos.test/' -days 49710 \
-+      -addext 'subjectAltName = DNS:birdsitelive.nixos.test' \
-+      -keyout "$out/key.pem" -newkey ed25519 \
-+      -out "$out/cert.pem" -noenc
-+  '';
-+
-+  check = pkgs.writers.writeBashBin "check" ''
-+    set -e -u -o errtrace -o pipefail
-+
-+    paths=( / /About{,/{Blacklisting,Whitelisting}} )
-+
-+    for path in "''${paths[@]}"; do
-+      ${pkgs.curl}/bin/curl -f -S -s -o /dev/null -w '%{response_code}' \
-+        "https://birdsitelive.nixos.test$path" \
-+        | grep -F -q 200
-+    done
-+  '';
-+
-+  hosts = nodes: ''
-+    ${nodes.birdsitelive.networking.primaryIPAddress} birdsitelive.nixos.test
-+    ${nodes.client.networking.primaryIPAddress} client.nixos.test
-+  '';
-+in
-+{
-+  name = "birdsitelive";
-+  nodes = {
-+    client = { nodes, pkgs, config, ... }: {
-+      security.pki.certificateFiles = [ "${tlsCert}/cert.pem" ];
-+      networking.extraHosts = hosts nodes;
-+      environment.systemPackages = with pkgs; [ check ];
-+    };
-+
-+    birdsitelive = { nodes, pkgs, config, ... }: {
-+      networking.extraHosts = hosts nodes;
-+      networking.firewall.allowedTCPPorts = [ 443 ];
-+      systemd.services.birdsitelive.confinement.enable = confined;
-+
-+      services.birdsitelive = {
-+        enable = true;
-+        settings = {
-+          Instance = {
-+            Domain = "birdsitelive.nixos.test";
-+            AdminEmail = "birdsitelive@nixos.test";
-+          };
-+          Twitter = {
-+            ConsumerKey = descramble "r35h4FJ1JlexgjNNtv3IONgfu";
-+            ConsumerSecret = {
-+              _secret = "/run/keys/twitter-api-key";
-+            };
-+          };
-+        };
-+        nginx = {
-+          addSSL = true;
-+          sslCertificate = "${tlsCert}/cert.pem";
-+          sslCertificateKey = "${tlsCert}/key.pem";
-+        };
-+      };
-+
-+      services.nginx.enable = true;
-+      services.postgresql.enable = true;
-+    };
-+  };
-+
-+  testScript = { nodes, ... }: ''
-+    start_all()
-+    birdsitelive.succeed(('echo F2SkZ6NNhuNjgbRVPHbYsOsJXpxKlCJxzS5xhkkw9RXuKq4hLL'
-+      ' | tr g5cd3Y1GroT9k42iPnK6sqHBfwSjuIVv0XAxtFNCQDUpLWzElORyZMaehJ8mb7'
-+      ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-+      ' >/run/keys/twitter-api-key'))
-+    birdsitelive.systemctl('start birdsitelive.service')
-+    birdsitelive.wait_for_unit('birdsitelive.service')
-+    birdsitelive.wait_for_open_port(5000)
-+    birdsitelive.systemctl('restart birdsitelive-initdb.service')  # test repeated initialisation
-+    birdsitelive.wait_for_unit('birdsitelive.service')
-+    birdsitelive.wait_for_open_port(5000)
-+    birdsitelive.wait_for_unit('nginx.service')
-+    client.succeed('check')
-+  '';
-+})
-diff --git a/pkgs/servers/birdsitelive/default.nix b/pkgs/servers/birdsitelive/default.nix
-index cfbd3cf1dd7a..ca13c8ed4109 100644
---- a/pkgs/servers/birdsitelive/default.nix
-+++ b/pkgs/servers/birdsitelive/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , dotnetCorePackages
- , ncurses
-+, nixosTests
- }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index 2d68e7f5426f..8de905650c8f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -84,6 +84,13 @@
+           <link xlink:href="options.html#opt-services.ulogd.enable">services.ulogd</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/NicolasConstant/BirdsiteLive">BirdsiteLIVE</link>,
++          a Twitter to ActivityPub bridge. Available as
++          <link linkend="opt-services.birdsitelive.enable">services.birdsitelive</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-23.05-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index d960ab03faae..a90abdfa5f3c 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -30,6 +30,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- buildDotnetModule rec {
-@@ -31,6 +32,11 @@ buildDotnetModule rec {
+ - [ulogd](https://www.netfilter.org/projects/ulogd/index.html), a userspace logging daemon for netfilter/iptables related logging. Available as [services.ulogd](options.html#opt-services.ulogd.enable).
  
-   doCheck = true;
- 
-+  passthru = {
-+    tests = with nixosTests; { inherit birdsitelive birdsitelive-confined; };
-+    inherit buildDotnetModule;
-+  };
++- [BirdsiteLIVE](https://github.com/NicolasConstant/BirdsiteLive), a Twitter to ActivityPub bridge. Available as [services.birdsitelive](#opt-services.birdsitelive.enable).
 +
-   meta = with lib; {
-     homepage = "https://github.com/NicolasConstant/BirdsiteLive";
-     description = "Twitter to ActivityPub bridge";
+ ## Backward Incompatibilities {#sec-release-23.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
