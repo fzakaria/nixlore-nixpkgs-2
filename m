@@ -1,40 +1,72 @@
-From: "bezmuth" <bezmuth@users.noreply.github.com>
+From: "bezmuth" <benkel97@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mynewt-newtmgr: init at 1.10.0
-Date: Wed, 14 Sep 2022 21:20:29 +0000
-Message-ID: <191233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mynewt-newtmgr: init at 1.10.0
+Date: Wed, 14 Sep 2022 21:20:30 +0000
+Message-ID: <191233.patch.48947dded0ed@nixpkgs.nixlore.dev>
+In-Reply-To: <191233@nixpkgs.nixlore.dev>
+References: <191233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233/commits/48947dded0eddf52f4cc1dbf687ad4c2c689b30c
 X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add the mynewt-newtmgr package. [mynewt-newt ](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/package-management/mynewt-newt/default.nix#) was already packaged, however it looks like this is a separate package for communication with devices running the Mynewt os
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191233
-base-commit: cbc388fe463d7e26062ecde4464ef85860026572
+ pkgs/tools/misc/mynewt-newtmgr/default.nix | 33 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/mynewt-newtmgr/default.nix
+
+diff --git a/pkgs/tools/misc/mynewt-newtmgr/default.nix b/pkgs/tools/misc/mynewt-newtmgr/default.nix
+new file mode 100644
+index 000000000000..cc660094e8da
+--- /dev/null
++++ b/pkgs/tools/misc/mynewt-newtmgr/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, stdenv
++}:
++
++buildGoModule rec {
++  pname = "mynewt-newtmgr";
++  version = "1.10.0";
++
++  src = fetchFromGitHub {
++    owner = "apache";
++    repo = "mynewt-newtmgr";
++    rev = "mynewt_${builtins.replaceStrings ["."] ["_"] version}_tag";
++    sha256 = "sha256-fobaMkYLLK5qclogtClGdOjgTbmuse/72T3APNssYa4=";
++  };
++
++  vendorSha256 = "sha256-+vOZoueoMqlGnopLKc6pCgTmcgI34pxaMNbr6Y+JCfQ=";
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://mynewt.apache.org/";
++    description = "Tool to communicate with devices running Mynewt OS";
++    longDescription = ''
++    Newt Manager (newtmgr) is the application tool that enables a user to
++    communicate with and manage remote devices running the Mynewt OS
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bezmuth ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c094df38748b..b377c2e2952e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35837,6 +35837,8 @@ with pkgs;
+ 
+   mynewt-newt = callPackage ../tools/package-management/mynewt-newt { };
+ 
++  mynewt-newtmgr = callPackage ../tools/misc/mynewt-newtmgr { };
++
+   mysides = callPackage ../os-specific/darwin/mysides { };
+ 
+   nar-serve = callPackage ../tools/nix/nar-serve { };
