@@ -1,46 +1,47 @@
 From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] datadog-integrations-core: 7.30.1 -> 7.38.0
-Date: Wed, 14 Sep 2022 12:08:10 +0000
-Message-ID: <191181.patch.ee3ff7232fc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] datadog-agent: 7.36.0 -> 7.38.1
+Date: Wed, 14 Sep 2022 12:08:11 +0000
+Message-ID: <191181.patch.a0bb296cf79f@nixpkgs.nixlore.dev>
 In-Reply-To: <191181@nixpkgs.nixlore.dev>
 References: <191181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191181/commits/ee3ff7232fc6871aba7767184c066924a3788c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191181/commits/a0bb296cf79f5025b8b116a2f1bf56fe33cb462b
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39165f2938fc0379600d76e9afe7a121dd111e45)
+(cherry picked from commit fab8a905ab871c3c054e2ff9951de7a96160f0d0)
 ---
- pkgs/tools/networking/dd-agent/integrations-core.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
-index fe1138dfb83b..ca1ffa3f2559 100644
---- a/pkgs/tools/networking/dd-agent/integrations-core.nix
-+++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
-@@ -42,20 +42,15 @@ let
-     owner = "DataDog";
-     repo = "integrations-core";
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index 943d56e6eae6..4aa7d70b1abc 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -19,12 +19,12 @@ let
+   owner   = "DataDog";
+   repo    = "datadog-agent";
+   goPackagePath = "github.com/${owner}/${repo}";
+-  version = "7.36.0";
++  version = "7.38.1";
+ 
+   src = fetchFromGitHub {
+     inherit owner repo;
      rev = version;
--    sha256 = "0424zsnf747s10kfzv5y0m0ac9sgczip78yvghhrc2i089i5z2h4";
-+    sha256 = "sha256-CIzuJ97KwsG1k65Y+8IUSka/3JX1pmQKN3hPHzZnGhQ=";
+-    sha256 = "sha256-TvkPw67HBeRkKbbA3O/JVBkEUds36eW4UwKnRvPwAXc=";
++    sha256 = "sha256-bG8wsSQvZcG4/Th6mWVdVX9vpeYBZx8FxwdYXpIdXnU=";
    };
--  version = "7.30.1";
-+  version = "7.38.0";
+   rtloader = stdenv.mkDerivation {
+     pname = "datadog-agent-rtloader";
+@@ -41,7 +41,7 @@ in buildGoModule rec {
  
-   # Build helper to build a single datadog integration package.
-   buildIntegration = { pname, ... }@args: python.pkgs.buildPythonPackage (args // {
-     inherit src version;
-     name = "datadog-integration-${pname}-${version}";
+   doCheck = false;
  
--    postPatch = ''
--      # jailbreak install_requires
--      sed -i 's/==.*//' requirements.in
--      cp requirements.in requirements.txt
--    '';
-     sourceRoot = "source/${args.sourceRoot or pname}";
-     doCheck = false;
-   });
+-  vendorSha256 = "sha256-RmHxjJAMS+2MVoBJMD6FTQLhxDgzH3jtp87474i9ho8=";
++  vendorSha256 = "sha256-bGDf48wFa32hURZfGN5pCMmslC3PeLNayKcl5cfjq9M=";
+ 
+   subPackages = [
+     "cmd/agent"
