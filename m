@@ -1,88 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beautysh: init at 6.2.1
-Date: Wed, 14 Sep 2022 08:08:45 +0000
-Message-ID: <191160.patch.e9223f4a21c9@nixpkgs.nixlore.dev>
-In-Reply-To: <191160@nixpkgs.nixlore.dev>
-References: <191160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 105.0.5195.102 -> 105.0.5195.125
+Date: Wed, 14 Sep 2022 08:21:42 +0000
+Message-ID: <191161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191160/commits/e9223f4a21c95b7d6719ef1b30b70fe0f7f90dc5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191161
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/beautysh/default.nix | 49 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/beautysh/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/beautysh/default.nix b/pkgs/development/tools/beautysh/default.nix
-new file mode 100644
-index 000000000000..f01857fc6086
---- /dev/null
-+++ b/pkgs/development/tools/beautysh/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "beautysh";
-+  version = "6.2.1";
-+  format = "pyproject";
-+
-+
-+  src = fetchFromGitHub {
-+    owner = "lovesegfault";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-rPeGRcyNK45Y7OvtzaIH93IIzexBf/jM1SzYP0phQ1o=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    colorama
-+    setuptools
-+    types-colorama
-+    types-setuptools
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'types-setuptools = "^57.4.0"' 'types-setuptools = "*"'
-+  '';
-+
-+  pythonImportsCheck = [
-+    "beautysh"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool for beautifying Bash scripts";
-+    homepage = "https://github.com/lovesegfault/beautysh";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57899333238b..31a67d0348fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2953,6 +2953,8 @@ with pkgs;
-     inherit (plasma5Packages) breeze-icons;
-   };
- 
-+  beautysh = callPackage ../development/tools/beautysh { };
-+
-   bc = callPackage ../tools/misc/bc { };
- 
-   bdf2psf = callPackage ../tools/misc/bdf2psf { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191161
+base-commit: da6a05816e7fa5226c3f61e285ef8d9dfc868f3c
