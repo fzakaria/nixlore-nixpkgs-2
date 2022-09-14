@@ -1,27 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Wed, 14 Sep 2022 18:56:02 +0000
-Message-ID: <189539.rc971187495@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc970247448@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc970247448@nixpkgs.nixlore.dev>
+Date: Wed, 14 Sep 2022 22:22:19 +0000
+Message-ID: <189539.rc971346147@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.patch.c95adb6a5b38@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.patch.c95adb6a5b38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r971187495
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r971346147
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+> @@ -0,0 +1,26 @@
+> +# shellcheck shell=bash
 > +
-> +  nativeBuildInputs = nativeBuildInputs ++ [ nodejs npmConfigHook npmBuildHook npmInstallHook ];
-> +  buildInputs = buildInputs ++ [ nodejs ];
+> +npmBuildHook() {
+> +    echo "Executing npmBuildHook"
 > +
-> +  strictDeps = true;
-> +
-> +  nodeVersion = nodejs.version;
-> +  nodeVersionMajor = lib.versions.major nodejs.version;
+> +    if [ -z "${npmBuildScript-}" ]; then
 
-After sitting on this for a bit, my current thoughts on this are that these are implementation details of the hook that we don't want to be configurable, so they should be substitutions.
+We should probably run `preBuild` before checking this, so that it can potentially set `npmBuildScript`.
