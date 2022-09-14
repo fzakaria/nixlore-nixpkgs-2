@@ -1,24 +1,24 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
-Date: Wed, 14 Sep 2022 16:41:01 +0000
-Message-ID: <190496.c1247033370@nixpkgs.nixlore.dev>
-In-Reply-To: <190496@nixpkgs.nixlore.dev>
-References: <190496@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/desktops/gnome/extensions/update-extensions.py is broken
+Date: Wed, 14 Sep 2022 22:08:38 +0000
+Message-ID: <190483.c1247350053@nixpkgs.nixlore.dev>
+In-Reply-To: <190483@nixpkgs.nixlore.dev>
+References: <190483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1247033370
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190483#issuecomment-1247350053
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 190496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That's a weird one. I can confirm that the scrape results in duplicate entries. I tried exporting the raw data with
 
-  2 packages blacklisted:
+```python
+    with open(updater_dir_path / "extensions-debug.json", "w") as out:
+        json.dump(extensions, out, ensure_ascii=False, indent=2)
+```
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+and then analyzing it with [`jq`](https://jqplay.org/). To see the duplicates, see `[.[] | "\(.uuid), \(.pk)"] | sort`, leave out the sort at the end and you'll notice that the duplicates are not necessarily adjacent (which was my first assumption). I then inspected one of the duplicated extensions with `[.[] | select(.uuid == "empathy-gwibber-in-usermenu-3.6")]` and convinced myself that the duplicates are indeed identical.
 
-  1 package built:
-
-- kthxbye
+However, I did not manage to find any cases where the `pk` is used by different extension UUIDs.
