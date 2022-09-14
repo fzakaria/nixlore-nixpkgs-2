@@ -1,43 +1,51 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdrm: 2.4.112 -> 2.4.113
-Date: Wed, 14 Sep 2022 23:31:43 +0000
-Message-ID: <191247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdrm: 2.4.112 -> 2.4.113
+Date: Wed, 14 Sep 2022 23:31:44 +0000
+Message-ID: <191247.patch.7948566b4044@nixpkgs.nixlore.dev>
+In-Reply-To: <191247@nixpkgs.nixlore.dev>
+References: <191247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191247/commits/7948566b404436f4a7adb96c95a9eee22977173c
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump `libdrm` to latest, react to some meson flag changes.
-
-Note: I've disabled the cairo-tests that presumably weren't running before. If preferred, I can instead add cairo to the derivation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191247
-base-commit: 1355d007c42f866460490daf3b16594423077f7b
+ pkgs/development/libraries/libdrm/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index e49a903730b9..72ecdc51ab13 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdrm";
+-  version = "2.4.112";
++  version = "2.4.113";
+ 
+   src = fetchurl {
+     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1zr0hi7k5s7my4q9hyj6ryzg89zyjx24zbqfv3c5rcq9pl87gc00";
++    sha256 = "sha256-f9frKWf2O+tGBvItUOJ32ZNIDQXvdd2Iqb2OZ3Mj5eE=";
+   };
+ 
+   outputs = [ "out" "dev" "bin" ];
+@@ -20,10 +20,11 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dinstall-test-programs=true"
+-    "-Domap=true"
++    "-Domap=enabled"
++    "-Dcairo-tests=disabled"
+   ] ++ lib.optionals stdenv.hostPlatform.isAarch [
+-    "-Dtegra=true"
+-    "-Detnaviv=true"
++    "-Dtegra=enabled"
++    "-Detnaviv=enabled"
+   ];
+ 
+   meta = with lib; {
