@@ -1,35 +1,29 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux-zen: 5.19.7 -> 5.19.8
-Date: Wed, 14 Sep 2022 12:36:28 +0000
-Message-ID: <191186.patch.936dc7a83e53@nixpkgs.nixlore.dev>
-In-Reply-To: <191186@nixpkgs.nixlore.dev>
-References: <191186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: init at 0.1.0-beta.2
+Date: Wed, 14 Sep 2022 12:42:26 +0000
+Message-ID: <191129.rc970757150@nixpkgs.nixlore.dev>
+In-Reply-To: <191129.rc970164176@nixpkgs.nixlore.dev>
+References: <191129@nixpkgs.nixlore.dev> <191129.rc970164176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191186/commits/936dc7a83e53d448ef3795ca8d97270f963fc270
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129#discussion_r970757150
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/napi-rs-cli/default.nix b/pkgs/development/tools/napi-rs-cli/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/bin"
+> +
+> +    cp scripts/index.js "$out"
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6d814b205d30..5dae4eee3832 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "5.19.7"; #zen
--    suffix = "zen2"; #zen
--    sha256 = "19hvjbw845g8jhfy6mhjizlkcq26si4mm9nchd3jl5mmbps4k2sp"; #zen
-+    version = "5.19.8"; #zen
-+    suffix = "zen1"; #zen
-+    sha256 = "1jqzny85gl2wc029wp96v5x48wpn6nyx6zx9xrxqw0bhrlczzgq7"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
+Yarn2nix seems to put those files under `$out/libexec/$pkgname`, but either
+seems fine especially since it's all internal to the package since this CLI
+tool isn't a library meant to be imported.
