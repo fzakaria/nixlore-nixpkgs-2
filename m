@@ -1,41 +1,70 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adguardhome: 0.107.12 -> 0.107.13
-Date: Wed, 14 Sep 2022 17:32:19 +0000
-Message-ID: <191214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adguardhome: 0.107.12 -> 0.107.13
+Date: Wed, 14 Sep 2022 17:32:20 +0000
+Message-ID: <191214.patch.07f9cc8c5bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <191214@nixpkgs.nixlore.dev>
+References: <191214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191214/commits/07f9cc8c5bf87a85fc8fc43c8d82ad2f722bc339
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-I've also added myself as a maintainer since I usually do the updates.
-
-Please also take a look at #156547.
-
-- [ ] Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191214
-base-commit: ee55809e3162f9157a7579b59d4b9caf6e931686
+ pkgs/servers/adguardhome/bins.nix    | 20 ++++++++++----------
+ pkgs/servers/adguardhome/default.nix |  2 +-
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/adguardhome/bins.nix b/pkgs/servers/adguardhome/bins.nix
+index 3a415f9ecf84..6197c9a7ac5a 100644
+--- a/pkgs/servers/adguardhome/bins.nix
++++ b/pkgs/servers/adguardhome/bins.nix
+@@ -1,23 +1,23 @@
+ { fetchurl, fetchzip }:
+ {
+ x86_64-darwin = fetchzip {
+-  sha256 = "sha256-2QGXyXHU2p7DFKDWyau2+SCzaQnM+o0EbYqHFnErXX4=";
+-  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.12/AdGuardHome_darwin_amd64.zip";
++  sha256 = "sha256-uJQPC1YNvkd9SD6OQCANbWXlA/ebfG1PjYnLdVCyjlo=";
++  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.13/AdGuardHome_darwin_amd64.zip";
+ };
+ aarch64-darwin = fetchzip {
+-  sha256 = "sha256-16XJUh78B45d1uuLi1xcFeti6CvGUkXYUVe4pS/hhXs=";
+-  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.12/AdGuardHome_darwin_arm64.zip";
++  sha256 = "sha256-oExdBohVLTw7w1nQbZZAHm10lpjBTOYJaLBsocWAhYI=";
++  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.13/AdGuardHome_darwin_arm64.zip";
+ };
+ i686-linux = fetchurl {
+-  sha256 = "sha256-ML9WSJwQTC8F07MOTQBpZXH/tHSlbQEzAofGpjHZrLU=";
+-  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.12/AdGuardHome_linux_386.tar.gz";
++  sha256 = "sha256-mjaz08pn/+LfSQQD53QdqudIceXiGv+gZsJFy4lphF8=";
++  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.13/AdGuardHome_linux_386.tar.gz";
+ };
+ x86_64-linux = fetchurl {
+-  sha256 = "sha256-fGSBfQzlYQbsZExOqsxa2Zdb/gvo0c9O313ziSkvOjY=";
+-  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.12/AdGuardHome_linux_amd64.tar.gz";
++  sha256 = "sha256-gAH5wE0rTaEhWxHdL41e2juNDaVJycREXNgc0VdjBlg=";
++  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.13/AdGuardHome_linux_amd64.tar.gz";
+ };
+ aarch64-linux = fetchurl {
+-  sha256 = "sha256-WR8omfW5udMmXNKuUIfqdXvggumG4Pb1gESJV9YZ9rc=";
+-  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.12/AdGuardHome_linux_arm64.tar.gz";
++  sha256 = "sha256-YHpvg8WkF9vlDtJUW6OfRzGJjamV0rzNJC4ALP7h+xQ=";
++  url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.13/AdGuardHome_linux_arm64.tar.gz";
+ };
+ }
+diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
+index fee86027c50e..6de0fa6a60f8 100644
+--- a/pkgs/servers/adguardhome/default.nix
++++ b/pkgs/servers/adguardhome/default.nix
+@@ -7,7 +7,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "adguardhome";
+-  version = "0.107.12";
++  version = "0.107.13";
+   src = sources.${system} or (throw "Source for ${pname} is not available for ${system}");
+ 
+   installPhase = ''
