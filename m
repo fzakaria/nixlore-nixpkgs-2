@@ -1,67 +1,47 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] imagemagick: 7.1.0-47 -> 7.1.0-48
-Date: Wed, 14 Sep 2022 14:13:21 +0000
-Message-ID: <191064.c1246828251@nixpkgs.nixlore.dev>
-In-Reply-To: <191064@nixpkgs.nixlore.dev>
-References: <191064@nixpkgs.nixlore.dev>
+Subject: Ibus + KDE: change input layout when I plug a new keyboard
+Date: Wed, 14 Sep 2022 14:13:31 +0000
+Message-ID: <191195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191064#issuecomment-1246828251
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191195
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke tests in `img2pdf`: https://paste.rs/1sr
+### Describe the bug
 
+I have ibus installed and configured to provide multiples input layouts (azerty, bépo and a LaTeX table mode to convert automatically `\delta` into δ)… I can nicely switch between the layouts using `Win-space` and I have a nice KDE Plasma applet that tells me in which mode I am… so far the integration was quite nice. However when I plug a new keyboard, the layout is reset (I guess not by ibus, as ibus still thinks that I'm using bépo while I am in azerty… meaning that I need to first change to azerty and then change again to bépo for the change to apply).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install KDE plasma and ibus:
 ```
-(...)
-python3.9-img2pdf> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-python3.9-img2pdf> src/img2pdf_test.py:372: in compare_ghostscript
-python3.9-img2pdf>     compare(str(img), str(tmpdir / "gs-1.") + ext, exact, icc, False)
-python3.9-img2pdf> _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-python3.9-img2pdf> im1 = '/build/pytest-of-nixbld/pytest-0/tiff_cmyk80/in.tiff'
-python3.9-img2pdf> im2 = '/build/pytest-of-nixbld/pytest-0/tiff_cmyk82/gs-1.tiff', exact = False
-python3.9-img2pdf> icc = False, cmyk = False
-python3.9-img2pdf>     def compare(im1, im2, exact, icc, cmyk):
-python3.9-img2pdf>         if exact:
-python3.9-img2pdf>             if cmyk:
-python3.9-img2pdf>                 raise Exception("cmyk cannot be exact")
-python3.9-img2pdf>             elif icc:
-python3.9-img2pdf>                 raise Exception("icc cannot be exact")
-python3.9-img2pdf>             else:
-python3.9-img2pdf>                 subprocess.check_call(
-python3.9-img2pdf>                     COMPARE
-python3.9-img2pdf>                     + [
-python3.9-img2pdf>                         "-metric",
-python3.9-img2pdf>                         "AE",
-python3.9-img2pdf>                         im1,
-python3.9-img2pdf>                         im2,
-python3.9-img2pdf>                         "null:",
-python3.9-img2pdf>                     ]
-python3.9-img2pdf>                 )
-python3.9-img2pdf>         else:
-python3.9-img2pdf>             iccargs = []
-python3.9-img2pdf>             if icc:
-python3.9-img2pdf>                 if ICC_PROFILE is None:
-python3.9-img2pdf>                     pytest.skip("Could not locate an ICC profile")
-python3.9-img2pdf>                 iccargs = ["-profile", ICC_PROFILE]
-python3.9-img2pdf>             psnr = subprocess.run(
-python3.9-img2pdf>                 COMPARE
-python3.9-img2pdf>                 + iccargs
-python3.9-img2pdf>                 + [
-python3.9-img2pdf>                     "-metric",
-python3.9-img2pdf>                     "PSNR",
-python3.9-img2pdf>                     im1,
-python3.9-img2pdf>                     im2,
-python3.9-img2pdf>                     "null:",
-python3.9-img2pdf>                 ],
-python3.9-img2pdf>                 check=False,
-python3.9-img2pdf>                 stderr=subprocess.PIPE,
-python3.9-img2pdf>             ).stderr
-python3.9-img2pdf>             assert psnr != b"0"
-python3.9-img2pdf> >           psnr = float(psnr.strip(b"0"))
-python3.9-img2pdf> E           ValueError: could not convert string to float: b' (0)'
-python3.9-img2pdf> src/img2pdf_test.py:348: ValueError
-(...)
+  services.xserver.displayManager.sddm.enable = true;
+  services.xserver.desktopManager.plasma5.enable = true;
+  i18n.inputMethod = {
+    enabled = "ibus";
+    ibus.engines = with pkgs.ibus-engines; [ table table-others ];
+  };
 ```
+2. Logout/Login
+3. Open the "Preference ibus" program and add new input methods. I personally added `fr > azerty`, `fr > bépo` and `Other > LaTeX`. Then, you should see in the plasma systray an applet with the current layout. To change the layout, either use the applet or the default Win+Space shortcut.
+4. Plug a new usb keyboard (you can also use a graphical tablet, it surely have a keyboard configured)
+5. See that your old configuration is gone
+
+I also reported a bug in ibus https://github.com/ibus/ibus/issues/2446 and here https://bugs.kde.org/show_bug.cgi?id=459105
+### Expected behavior
+
+I expect my global configuration to stay constant even if I change my keyboard.
+
+
+### Notify maintainers
+@NixOS/qt-kde @ttuegel @yana @gebner
+
+### Metadata
+
+I'm runing NixOs unstable from 1ffba9f2f68
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191195
