@@ -1,12 +1,12 @@
 From: "aveltras" <aveltras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinny-desktop: add darwin support
-Date: Wed, 14 Sep 2022 07:19:37 +0000
-Message-ID: <190876.rc970420525@nixpkgs.nixlore.dev>
+Date: Wed, 14 Sep 2022 07:24:10 +0000
+Message-ID: <190876.rc970424672@nixpkgs.nixlore.dev>
 In-Reply-To: <190876.rc969240123@nixpkgs.nixlore.dev>
 References: <190876@nixpkgs.nixlore.dev> <190876.rc969240123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190876#discussion_r970420525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190876#discussion_r970424672
 X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Environment variable fixes a blank window on nvidia:
 
-The discussion was held here https://github.com/NixOS/nixpkgs/pull/185427#discussion_r939552672
+Do you have anything specific in mind regarding detecting that a user is using nvidia proprietary drivers during the build ? (as we might not be using NixOS), seems a bit against nix way of doing things.
