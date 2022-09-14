@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.libtasn1: fix build
-Date: Wed, 14 Sep 2022 07:50:50 +0000
-Message-ID: <191043.merged.1663141850@nixpkgs.nixlore.dev>
-In-Reply-To: <191043@nixpkgs.nixlore.dev>
-References: <191043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
+Date: Wed, 14 Sep 2022 07:56:29 +0000
+Message-ID: <190935.c1246386412@nixpkgs.nixlore.dev>
+In-Reply-To: <190935@nixpkgs.nixlore.dev>
+References: <190935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191043
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935#issuecomment-1246386412
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8614d1dd20e05abbc7fc7284bb7431c9e5ff2f37.
+Successfully created backport PR #191158 for `release-22.05`.
