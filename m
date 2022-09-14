@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dd-agent: remove
-Date: Wed, 14 Sep 2022 12:25:50 +0000
-Message-ID: <187857.merged.1663158350@nixpkgs.nixlore.dev>
-In-Reply-To: <187857@nixpkgs.nixlore.dev>
-References: <187857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cargo-hf2: init at 0.3.3
+Date: Wed, 14 Sep 2022 22:31:23 +0000
+Message-ID: <188005.r1108286338@nixpkgs.nixlore.dev>
+In-Reply-To: <188005@nixpkgs.nixlore.dev>
+References: <188005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187857
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188005#pullrequestreview-1108286338
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efdea4930cc0ba2cf778f5c74b9632c04151f27f.
+Approved.
+
+Looks good to me (x86_64-linux)
+
+Reviewed-by: Minion3665 <Minion3665@users.noreply.github.com>
