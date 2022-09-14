@@ -1,19 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cypress: 10.3.1 -> 10.8.0
-Date: Wed, 14 Sep 2022 19:11:47 +0000
-Message-ID: <191199.c1247193421@nixpkgs.nixlore.dev>
-In-Reply-To: <191199@nixpkgs.nixlore.dev>
-References: <191199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: remove "stray" reference from its BEAM artifacts
+Date: Wed, 14 Sep 2022 19:24:49 +0000
+Message-ID: <191200.c1247206429@nixpkgs.nixlore.dev>
+In-Reply-To: <191200@nixpkgs.nixlore.dev>
+References: <191200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191199#issuecomment-1247193421
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191200#issuecomment-1247206429
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are plenty of examples of packages (such as `neovim`) which do not have symlinks in their output for that package name
+I was able to issue a very brief check via SSH, after stripping the file the reference is gone.
 
-Is Vim application named as `Vim` in **uppercase**? I guess no.
+Therefore I think the proper solution is to actually change `mixRelease` to conditionally strip debug symbols.
 
-Suggested symlink is to make application available in lowercase. Avoiding the need of `mainProgram`.
+This seems to reduce closure size even more :D The file in question shrunk from 252kiB to 144kiB.
+
+I will close this PR and continue to work on the stripping in `mixRelease` later.
