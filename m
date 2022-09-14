@@ -1,43 +1,71 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <me@ankhers.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql.pkgs.citus: init at 11.0.6
-Date: Wed, 14 Sep 2022 15:47:58 +0000
-Message-ID: <191204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql.pkgs.citus: init at 11.0.6
+Date: Wed, 14 Sep 2022 15:47:59 +0000
+Message-ID: <191204.patch.f704784d84f4@nixpkgs.nixlore.dev>
+In-Reply-To: <191204@nixpkgs.nixlore.dev>
+References: <191204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191204/commits/f704784d84f44b4bc0e5a4291edc712e7d5e09e8
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-From the home page, citusdata.com
-
-> Citus gives you all the greatness of Postgres, plus the superpower of distributed tables. 100% open source. And with Citus 11, you can now query from any node.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191204
-base-commit: f350950b08f16a6a5eba86419269e02fb708c6f9
+ pkgs/servers/sql/postgresql/ext/citus.nix | 32 +++++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix  |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/citus.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
+new file mode 100644
+index 000000000000..9b3f2b4451e0
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/citus.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, postgresql, curl, lz4 }:
++
++stdenv.mkDerivation rec {
++  name = "citus-${version}";
++  version = "11.0.6";
++
++  src = fetchFromGitHub {
++    owner  = "citusdata";
++    repo   = "citus";
++    rev    = "refs/tags/v${version}";
++    sha256 = "zBygZLaFUnAkDEgrdeGwnWl1y+gIK4JWmB7gW482xx8=";
++  };
++
++  buildInputs = [ postgresql curl lz4 ];
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  installPhase = ''
++    mkdir -p $out
++  '';
++
++  passthru = {
++    versionCheck = postgresql.compareVersion "11" >= 0 && postgresql.compareVersion "14" < 0;
++  };
++
++  meta = with lib; {
++    description = "Transparent, distributed sharding and replication for PostgreSQL";
++    homepage    = https://www.citusdata.com/;
++    maintainers = with maintainers; [ ];
++    platforms   = platforms.linux;
++    license     = licenses.agpl3;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 59a06ac11d48..8f7bd053b7a4 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -2,6 +2,8 @@ self: super: {
+ 
+     age = super.callPackage ./ext/age.nix { };
+ 
++    citus = super.callPackage ./ext/citus.nix { };
++
+     jsonb_deep_sum = super.callPackage ./ext/jsonb_deep_sum.nix { };
+ 
+     periods = super.callPackage ./ext/periods.nix { };
