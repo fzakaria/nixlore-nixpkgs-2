@@ -1,10 +1,12 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.requests: build offline documentation
-Date: Wed, 14 Sep 2022 01:58:54 +0000
-Message-ID: <191138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.requests: build offline documentation
+Date: Wed, 14 Sep 2022 01:58:55 +0000
+Message-ID: <191138.patch.34270afec9cc@nixpkgs.nixlore.dev>
+In-Reply-To: <191138@nixpkgs.nixlore.dev>
+References: <191138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191138/commits/34270afec9ccd9d7e0ad7d99213cf641ce364f94
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,29 +21,183 @@ name and attached to "requests" derivation. For most purposes it works like
 normal multi-output derivation, except making "sphinx" input of another
 derivation does not automatically make documentation available. Luckily, this
 is rarely (if ever) needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191138
-base-commit: 32441af6f74a45b2bc9e52e88675a8f2dfb0c54d
+ .../python-modules/requests/default.nix       | 143 ++++++++++--------
+ 1 file changed, 80 insertions(+), 63 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 5eab25fa3e15..361795af498f 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -5,7 +5,7 @@
+ , certifi
+ , chardet
+ , charset-normalizer
+-, fetchPypi
++, fetchFromGitHub
+ , idna
+ , pysocks
+ , pytest-mock
+@@ -13,83 +13,100 @@
+ , pytestCheckHook
+ , pythonOlder
+ , urllib3
++, sphinxHook
+ }:
+ 
+-buildPythonPackage rec {
++let
+   pname = "requests";
+   version = "2.28.1";
+-  disabled = pythonOlder "3.7";
+ 
+-  __darwinAllowLocalNetworking = true;
++  src = fetchFromGitHub {
++    owner = "psf";
++    repo = "requests";
++    rev = "v${version}";
++    sha256 = "sha256-tHr0IJo6Ry3/6hptlDMqg+ScH3fHDyHOSxJKwFiT+/0=";
++  };
++
++  doc = stdenv.mkDerivation {
++    inherit src;
++    name = "${pname}-${version}-doc";
++
++    nativeBuildInputs = [ sphinxHook ];
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-fFWZsQL+3apmHIJsVqtP7ii/0X9avKHrvj5/GdfJeYM=";
++    dontBuild = true;
++    dontInstall = true;
+   };
+ 
+-  patches = [
+-    # Use the default NixOS CA bundle from the certifi package
+-    ./0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
+-  ];
++  requests = buildPythonPackage rec {
++    inherit pname version src;
++    disabled = pythonOlder "3.7";
+ 
+-  propagatedBuildInputs = [
+-    brotlicffi
+-    certifi
+-    charset-normalizer
+-    idna
+-    urllib3
+-  ];
++    __darwinAllowLocalNetworking = true;
+ 
+-  passthru.optional-dependencies = {
+-    security = [];
+-    socks = [
+-      pysocks
++    patches = [
++      # Use the default NixOS CA bundle from the certifi package
++      ./0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
+     ];
+-    use_chardet_on_py3 = [
+-      chardet
++
++    propagatedBuildInputs = [
++      brotlicffi
++      certifi
++      charset-normalizer
++      idna
++      urllib3
+     ];
+-  };
+ 
+-  checkInputs = [
+-    pytest-mock
+-    pytest-xdist
+-    pytestCheckHook
+-  ]
+-  ++ passthru.optional-dependencies.socks;
++    passthru.optional-dependencies = {
++      security = [];
++      socks = [
++        pysocks
++      ];
++      use_chardet_on_py3 = [
++        chardet
++      ];
++    };
+ 
+-  disabledTests = [
+-    # Disable tests that require network access and use httpbin
+-    "requests.api.request"
+-    "requests.models.PreparedRequest"
+-    "requests.sessions.Session"
+-    "requests"
+-    "test_redirecting_to_bad_url"
+-    "test_requests_are_updated_each_time"
+-    "test_should_bypass_proxies_pass_only_hostname"
+-    "test_urllib3_pool_connection_closed"
+-    "test_urllib3_retries"
+-    "test_use_proxy_from_environment"
+-    "TestRequests"
+-    "TestTimeout"
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+-    # Fatal Python error: Aborted
+-    "test_basic_response"
+-    "test_text_response"
+-  ];
++    checkInputs = [
++      pytest-mock
++      pytest-xdist
++      pytestCheckHook
++    ]
++    ++ passthru.optional-dependencies.socks;
+ 
+-  disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+-    # Fatal Python error: Aborted
+-    "tests/test_lowlevel.py"
+-  ];
++    disabledTests = [
++      # Disable tests that require network access and use httpbin
++      "requests.api.request"
++      "requests.models.PreparedRequest"
++      "requests.sessions.Session"
++      "requests"
++      "test_redirecting_to_bad_url"
++      "test_requests_are_updated_each_time"
++      "test_should_bypass_proxies_pass_only_hostname"
++      "test_urllib3_pool_connection_closed"
++      "test_urllib3_retries"
++      "test_use_proxy_from_environment"
++      "TestRequests"
++      "TestTimeout"
++    ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++      # Fatal Python error: Aborted
++      "test_basic_response"
++      "test_text_response"
++    ];
++
++    disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++      # Fatal Python error: Aborted
++      "tests/test_lowlevel.py"
++    ];
+ 
+-  pythonImportsCheck = [
+-    "requests"
+-  ];
++    pythonImportsCheck = [
++      "requests"
++    ];
+ 
+-  meta = with lib; {
+-    description = "HTTP library for Python";
+-    homepage = "http://docs.python-requests.org/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    meta = with lib; {
++      description = "HTTP library for Python";
++      homepage = "http://docs.python-requests.org/";
++      license = licenses.asl20;
++      maintainers = with maintainers; [ fab ];
++    };
+   };
+-}
++in requests // { inherit doc; }
