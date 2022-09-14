@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.resampy: 0.4.1 -> 0.4.2
-Date: Wed, 14 Sep 2022 09:16:18 +0000
-Message-ID: <191167.patch.332506870fae@nixpkgs.nixlore.dev>
-In-Reply-To: <191167@nixpkgs.nixlore.dev>
-References: <191167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qolibri: 2019-07-22 -> 2.1.4
+Date: Wed, 14 Sep 2022 09:52:20 +0000
+Message-ID: <191139.rc970582124@nixpkgs.nixlore.dev>
+In-Reply-To: <191139.patch.9aee5a87d047@nixpkgs.nixlore.dev>
+References: <191139@nixpkgs.nixlore.dev> <191139.patch.9aee5a87d047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191167/commits/332506870fae1099649dbda7e9638fd82aeaec2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191139#discussion_r970582124
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/resampy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/qolibri/default.nix b/pkgs/applications/misc/qolibri/default.nix
+> @@ -3,20 +3,24 @@
+> [...]
+> +  version = "2.1.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ludios";
+>      repo = "qolibri";
+> -    rev = "b58f9838d39300cba444eba725a369181c5d746b";
+> -    sha256 = "0kcc6dvbcmq9y7hk8mp23pydiaqz6f0clg64d1f2y04ppphmah42";
+> +    rev = "c7f2a648d761b8367a00cae11977df2154fa630e";
 
-diff --git a/pkgs/development/python-modules/resampy/default.nix b/pkgs/development/python-modules/resampy/default.nix
-index f5d59d0fecf2..190463f8f25e 100644
---- a/pkgs/development/python-modules/resampy/default.nix
-+++ b/pkgs/development/python-modules/resampy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "resampy";
--  version = "0.4.1";
-+  version = "0.4.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "bmcfee";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-8qhYhkTtq7DwEvw+B4Ul4SMAPxweTgDIOtebmElkcsg=";
-+    hash = "sha256-t5I7NJmIeV0uucPyvR+UJ24NK7fIzYlNJ8bECkbvdjI=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    rev = version;
+```
