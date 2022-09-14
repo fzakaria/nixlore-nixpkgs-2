@@ -1,17 +1,17 @@
-From: "NanezX" <NanezX@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update echidna from 1.7.3 to 2.0.2
-Date: Tue, 13 Sep 2022 17:00:37 +0000
-Message-ID: <182500.c1245691989@nixpkgs.nixlore.dev>
-In-Reply-To: <182500@nixpkgs.nixlore.dev>
-References: <182500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safeeyes: fix double wrap
+Date: Wed, 14 Sep 2022 09:04:34 +0000
+Message-ID: <182329.c1246463371@nixpkgs.nixlore.dev>
+In-Reply-To: <182329@nixpkgs.nixlore.dev>
+References: <182329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182500#issuecomment-1245691989
-X-GitHub-Login: NanezX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182329#issuecomment-1246463371
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NanezX I fixed echidna.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Lovely. Thanks you so much for you effort.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/605
