@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-ares: install cmake config at expected config path
-Date: Wed, 14 Sep 2022 00:35:12 +0000
-Message-ID: <191120.c1246089021@nixpkgs.nixlore.dev>
-In-Reply-To: <191120@nixpkgs.nixlore.dev>
-References: <191120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-lldb: 1.6.10 -> 1.7.4
+Date: Wed, 14 Sep 2022 00:36:41 +0000
+Message-ID: <191133.c1246089876@nixpkgs.nixlore.dev>
+In-Reply-To: <191133@nixpkgs.nixlore.dev>
+References: <191133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191120#issuecomment-1246089021
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191133#issuecomment-1246089876
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, going to go with a `c-aresMinimal` vs `c-ares` divide
+Merging this might fix #160874
