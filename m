@@ -1,53 +1,17 @@
-From: "Arik Grahl" <mail@arik-grahl.de>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] css-checker: init at 0.4.1
-Date: Wed, 14 Sep 2022 13:33:36 +0000
-Message-ID: <191191.patch.46451b661472@nixpkgs.nixlore.dev>
-In-Reply-To: <191191@nixpkgs.nixlore.dev>
-References: <191191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Wed, 14 Sep 2022 13:39:32 +0000
+Message-ID: <191171.c1246781126@nixpkgs.nixlore.dev>
+In-Reply-To: <191171@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191191/commits/46451b661472b69c5ad7544dbeba657e8f42381c
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1246781126
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/css-checker/package.nix | 28 +++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/cs/css-checker/package.nix
+I pushed a type system experiment, please take a look. I think it is a step in the right direction and also the error messages are better. The only missing parts are a way to force the evaluation of all fields (currently hacked with `builtins.trace builtins.toJSON`) and a way to inject the package name into the error message.
 
-diff --git a/pkgs/by-name/cs/css-checker/package.nix b/pkgs/by-name/cs/css-checker/package.nix
-new file mode 100644
-index 000000000000..43e2fb536706
---- /dev/null
-+++ b/pkgs/by-name/cs/css-checker/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "css-checker";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ruilisi";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-lD2uF8zhJG8pVepqxyKKj4GZNB883uDV/9dCMFYJbRs=";
-+  };
-+
-+  vendorHash = "sha256-4ZCma8Q7FXAWdA1m2M1ltm360Fu65JhELyfIbJBP14M=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    description = "Command-line tool for identifying similar or duplicated CSS code";
-+    homepage = "https://github.com/ruilisi/css-checker";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ arikgrahl ];
-+    mainProgram = "css-checker";
-+  };
-+}
+CC @sternenseemann
