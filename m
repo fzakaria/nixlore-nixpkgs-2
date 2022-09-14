@@ -1,15 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.66.0 -> 1.67.0
-Date: Wed, 14 Sep 2022 15:00:42 +0000
-Message-ID: <191150.c1246901059@nixpkgs.nixlore.dev>
-In-Reply-To: <191150@nixpkgs.nixlore.dev>
-References: <191150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heketi: init at 10.4.1
+Date: Wed, 14 Sep 2022 15:01:12 +0000
+Message-ID: <191188.c1246901692@nixpkgs.nixlore.dev>
+In-Reply-To: <191188@nixpkgs.nixlore.dev>
+References: <191188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191150#issuecomment-1246901059
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191188#issuecomment-1246901692
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running Synapse 1.67 on my server and it's working fine. Not sure why the tests are failing though.
+From the linked project readme:
+
+> It has been well over a year since we first entered maintenance mode. To anyone looking at creating a new install using Heketi: we highly encourage you to look at other appraoches to dynamic storage provisioning, especially if you're not already very familiar with Heketi/Gluster.
+
+Why should this be included in `nixpkgs` *now*?
