@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.regenmaschine: 2022.09.0 -> 2022.09.1
-Date: Wed, 14 Sep 2022 13:46:59 +0000
-Message-ID: <191165.merged.1663163219@nixpkgs.nixlore.dev>
-In-Reply-To: <191165@nixpkgs.nixlore.dev>
-References: <191165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: init at 0.1.0-beta.2
+Date: Wed, 14 Sep 2022 13:54:47 +0000
+Message-ID: <191129.rc970841950@nixpkgs.nixlore.dev>
+In-Reply-To: <191129.rc970646848@nixpkgs.nixlore.dev>
+References: <191129@nixpkgs.nixlore.dev> <191129.rc970646848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191165
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129#discussion_r970841950
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2d430a85d4b12eb89304abbfd5b3bbc9d13b0e.
+> diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/lib"
+> +    cp matrix-sdk-crypto.*.node "$out/lib"
+
+I can certainly bundle the generated JavaScript file(s) too, for the package to be complete, though we'd have to merge the files manually.
