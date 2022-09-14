@@ -1,41 +1,140 @@
-From: "kilianar" <mail@kilianar.de>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gucharmap: 14.0.3 -> 15.0.0
-Date: Wed, 14 Sep 2022 23:26:17 +0000
-Message-ID: <191246.patch.d2e0e5368eb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] update several packages to unicode 15.0.0
+Date: Wed, 14 Sep 2022 23:30:58 +0000
+Message-ID: <191246.c1247401275@nixpkgs.nixlore.dev>
 In-Reply-To: <191246@nixpkgs.nixlore.dev>
 References: <191246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191246/commits/d2e0e5368eb7ce8c5302c3c7ed281b15752cec60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191246#issuecomment-1247401275
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gucharmap/-/tags/15.0.0
----
- pkgs/desktops/gnome/core/gucharmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 191246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
-index dbea63db4a35..df546c6590de 100644
---- a/pkgs/desktops/gnome/core/gucharmap/default.nix
-+++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
-@@ -45,7 +45,7 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "gucharmap";
--  version = "14.0.3";
-+  version = "15.0.0";
- 
-   outputs = [ "out" "lib" "dev" "devdoc" ];
- 
-@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-xO34CR+SWxtHuP6G8m0jla0rivVp3ddrsODNo50MhHw=";
-+    sha256 = "sha256-ymEtiOKdmQ1XWrGk40csX5O5BiwxH3aCPboVekcUukQ=";
-   };
- 
-   nativeBuildInputs = [
+  6 packages marked as broken and skipped:
+
+- kdeplasma-addons
+- libsForQt512.kdeplasma-addons
+- libsForQt512.plasma-desktop
+- libsForQt514.kdeplasma-addons
+- libsForQt514.plasma-desktop
+- plasma-desktop
+
+  113 packages built:
+
+- acgtk
+- adapta-gtk-theme
+- beluga
+- bluefish
+- chrome-gnome-shell
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- enlightenment.econnman
+- enlightenment.ecrire
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- flow
+- fstar
+- gnome.gnome-applets
+- gnome.gnome-control-center
+- gnome.gnome-flashback
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gucharmap
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- grub2 (grub2_light)
+- grub2_efi
+- grub2_pvgrub_image
+- grub2_xen
+- haxe
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- haxePackages.hxcpp
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- ibus
+- ibus-engines.anthy
+- ibus-engines.hangul
+- ibus-engines.kkc
+- ibus-engines.libpinyin
+- ibus-engines.libthai
+- ibus-engines.m17n
+- ibus-engines.mozc
+- ibus-engines.rime
+- ibus-engines.table
+- ibus-engines.table-chinese
+- ibus-engines.table-others
+- ibus-engines.typing-booster
+- ibus-engines.typing-booster-unwrapped
+- ibus-engines.uniemoji
+- ibus-qt
+- ibus-with-plugins
+- libbap
+- libsForQt5.kdeplasma-addons
+- libsForQt5.plasma-desktop
+- libsForQt5_openssl_1_1.kdeplasma-addons
+- libsForQt5_openssl_1_1.plasma-desktop
+- liquidsoap
+- mate.mate-applets
+- mate.mate-tweak
+- mlterm
+- mojave-gtk-theme
+- ocamlPackages.bap
+- ocamlPackages.bonsai
+- ocamlPackages.higlo
+- ocamlPackages.iri
+- ocamlPackages.lambdapi
+- ocamlPackages.piqi
+- ocamlPackages.piqi-ocaml
+- ocamlPackages.ppx_css
+- ocamlPackages.sedlex
+- ocamlPackages.xtmpl
+- ocamlPackages.xtmpl_ppx
+- openbangla-keyboard
+- os-prober
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-with-indicators
+- phosh
+- polychromatic
+- python310Packages.bap
+- python310Packages.pythonefl
+- python39Packages.bap
+- python39Packages.pythonefl
+- snippetpixie
+- stog
+- timeshift
+- unicode-character-database
+- unicode-emoji
+- unicode-paracode
+- unifont
+- unifont_upper
+- unihan-database
+- vimix-gtk-themes
+- whitesur-gtk-theme
+- woeusb
+- woeusb-ng
