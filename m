@@ -1,45 +1,56 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
-Date: Wed, 14 Sep 2022 21:36:05 +0000
-Message-ID: <191235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] darwin.apple_sdk_11_0: use stdenv objc4
+Date: Wed, 14 Sep 2022 21:36:06 +0000
+Message-ID: <191235.patch.ce857cfef51d@nixpkgs.nixlore.dev>
+In-Reply-To: <191235@nixpkgs.nixlore.dev>
+References: <191235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235/commits/ce857cfef51de132dc92c6cf8f03753c8b9cc04e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Stdenv on aarch64-darwin pulls in (bootstrap-stage4) objc4, unlike
+x86_64. However derivations that otherwise depend on objc4 would use a
+a different objc4 derivation on top of the final stdenv.
 
-Resolve compilation failures related to redefining symbols on aarch64-darwin that have broken builds of `cargo-watch`, `starship`, and others.
-
-This includes a revised version of https://github.com/NixOS/nixpkgs/pull/161561 which no longer breaks `xcbuild` and will resolve #163052.
-
-As a whole, these two commits are extracted from a part of the excellent work done in #189977 and resolves #189687 (at least, the errors that result from it) and #146349.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Because this library defines an LLVM module, having multiple instances
+of it in the import path will interfere with builds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191235
-base-commit: 9dbb17cde3a3b05bd8d91d619e6617788480a82c
+ pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 4 +++-
+ pkgs/stdenv/darwin/default.nix                     | 5 +++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+index b29a36177a82..4565f698d26c 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+@@ -50,7 +50,9 @@ let
+     libcharset = callPackage ./libcharset.nix {};
+     libunwind = callPackage ./libunwind.nix {};
+     libnetwork = callPackage ./libnetwork.nix {};
+-    objc4 = callPackage ./libobjc.nix {};
++    # Avoid introducing a new objc4 if stdenv already has one, to prevent
++    # conflicting LLVM modules.
++    objc4 = if stdenv ? objc4 then stdenv.objc4 else callPackage ./libobjc.nix {};
+ 
+     # questionable aliases
+     configd = pkgs.darwin.apple_sdk.frameworks.SystemConfiguration;
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index ff56f1de0226..9a7cd9aa9dee 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -698,6 +698,11 @@ rec {
+         libc = pkgs.darwin.Libsystem;
+         shellPackage = pkgs.bash;
+         inherit bootstrapTools;
++      } // lib.optionalAttrs useAppleSDKLibs {
++        # This objc4 will be propagated to all builds using the final stdenv,
++        # and we shouldn't mix different builds, because they would be
++        # conflicting LLVM modules. Export it here so we can grab it later.
++        inherit (pkgs.darwin) objc4;
+       };
+ 
+       allowedRequisites = (with pkgs; [
