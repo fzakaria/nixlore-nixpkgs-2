@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cloudflare: 2.9.12 -> 2.10.1
-Date: Wed, 14 Sep 2022 15:32:21 +0000
-Message-ID: <190414.merged.1663169541@nixpkgs.nixlore.dev>
-In-Reply-To: <190414@nixpkgs.nixlore.dev>
-References: <190414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
+Date: Wed, 14 Sep 2022 16:41:01 +0000
+Message-ID: <190496.c1247033370@nixpkgs.nixlore.dev>
+In-Reply-To: <190496@nixpkgs.nixlore.dev>
+References: <190496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1247033370
+X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 339e9b0490b2b52976efbd2220c642b40838e5c8.
+Result of `nixpkgs-review pr 190496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- kthxbye
