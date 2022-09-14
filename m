@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.solax: 0.2.10 -> 0.3.0
-Date: Wed, 14 Sep 2022 12:24:17 +0000
-Message-ID: <191182.patch.51bb5b82e58d@nixpkgs.nixlore.dev>
-In-Reply-To: <191182@nixpkgs.nixlore.dev>
-References: <191182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Wed, 14 Sep 2022 12:25:32 +0000
+Message-ID: <191171.c1246687404@nixpkgs.nixlore.dev>
+In-Reply-To: <191171@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191182/commits/51bb5b82e58d36172396db19b3a662d4aaeedb74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1246687404
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/solax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Second point LGTM.
 
-diff --git a/pkgs/development/python-modules/solax/default.nix b/pkgs/development/python-modules/solax/default.nix
-index 6a8c483ada84..3e9f2d4659bc 100644
---- a/pkgs/development/python-modules/solax/default.nix
-+++ b/pkgs/development/python-modules/solax/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "solax";
--  version = "0.2.10";
-+  version = "0.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-DUXaz9BF1NOG+RSeks9CxLGDz/wWwpZBxwWh4MQapio=";
-+    sha256 = "sha256-lqzFY2Rfmc/9KUuFfq07DZkIIS2cJ1JqZ/8gP3+pu5U=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+I think the first point deserves its own PR as it's a potentially breaking change with a big performance impact (I haven't read the linked issue in its entirety, but the fact that there was this much discussion tells me that it's not a trivial change to make, even 5 years later, and probably needs more discussion).
+
+For the third and fourth points, see my suggestion at https://github.com/NixOS/nixpkgs/pull/6794#discussion_r970730794.
