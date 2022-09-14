@@ -1,140 +1,43 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] update several packages to unicode 15.0.0
-Date: Wed, 14 Sep 2022 23:30:58 +0000
-Message-ID: <191246.c1247401275@nixpkgs.nixlore.dev>
-In-Reply-To: <191246@nixpkgs.nixlore.dev>
-References: <191246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: 2.4.112 -> 2.4.113
+Date: Wed, 14 Sep 2022 23:31:43 +0000
+Message-ID: <191247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191246#issuecomment-1247401275
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191247
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  6 packages marked as broken and skipped:
+Bump `libdrm` to latest, react to some meson flag changes.
 
-- kdeplasma-addons
-- libsForQt512.kdeplasma-addons
-- libsForQt512.plasma-desktop
-- libsForQt514.kdeplasma-addons
-- libsForQt514.plasma-desktop
-- plasma-desktop
+Note: I've disabled the cairo-tests that presumably weren't running before. If preferred, I can instead add cairo to the derivation.
 
-  113 packages built:
+###### Things done
 
-- acgtk
-- adapta-gtk-theme
-- beluga
-- bluefish
-- chrome-gnome-shell
-- emacsPackages.ac-mozc
-- emacsPackages.mozc
-- emacsPackages.mozc-cand-posframe
-- emacsPackages.mozc-im
-- emacsPackages.mozc-popup
-- emacsPackages.mozc-temp
-- enlightenment.econnman
-- enlightenment.ecrire
-- enlightenment.efl
-- enlightenment.enlightenment
-- enlightenment.ephoto
-- enlightenment.evisum
-- enlightenment.rage
-- enlightenment.terminology
-- flow
-- fstar
-- gnome.gnome-applets
-- gnome.gnome-control-center
-- gnome.gnome-flashback
-- gnome.gnome-session
-- gnome.gnome-shell
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gucharmap
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.system-monitor
-- grub2 (grub2_light)
-- grub2_efi
-- grub2_pvgrub_image
-- grub2_xen
-- haxe
-- haxePackages.format
-- haxePackages.heaps
-- haxePackages.hlopenal
-- haxePackages.hlsdl
-- haxePackages.hxcpp
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- haxe_4_0
-- haxe_4_1
-- ibus
-- ibus-engines.anthy
-- ibus-engines.hangul
-- ibus-engines.kkc
-- ibus-engines.libpinyin
-- ibus-engines.libthai
-- ibus-engines.m17n
-- ibus-engines.mozc
-- ibus-engines.rime
-- ibus-engines.table
-- ibus-engines.table-chinese
-- ibus-engines.table-others
-- ibus-engines.typing-booster
-- ibus-engines.typing-booster-unwrapped
-- ibus-engines.uniemoji
-- ibus-qt
-- ibus-with-plugins
-- libbap
-- libsForQt5.kdeplasma-addons
-- libsForQt5.plasma-desktop
-- libsForQt5_openssl_1_1.kdeplasma-addons
-- libsForQt5_openssl_1_1.plasma-desktop
-- liquidsoap
-- mate.mate-applets
-- mate.mate-tweak
-- mlterm
-- mojave-gtk-theme
-- ocamlPackages.bap
-- ocamlPackages.bonsai
-- ocamlPackages.higlo
-- ocamlPackages.iri
-- ocamlPackages.lambdapi
-- ocamlPackages.piqi
-- ocamlPackages.piqi-ocaml
-- ocamlPackages.ppx_css
-- ocamlPackages.sedlex
-- ocamlPackages.xtmpl
-- ocamlPackages.xtmpl_ppx
-- openbangla-keyboard
-- os-prober
-- pantheon.elementary-greeter
-- pantheon.elementary-session-settings
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-with-indicators
-- phosh
-- polychromatic
-- python310Packages.bap
-- python310Packages.pythonefl
-- python39Packages.bap
-- python39Packages.pythonefl
-- snippetpixie
-- stog
-- timeshift
-- unicode-character-database
-- unicode-emoji
-- unicode-paracode
-- unifont
-- unifont_upper
-- unihan-database
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- woeusb
-- woeusb-ng
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191247
+base-commit: 1355d007c42f866460490daf3b16594423077f7b
