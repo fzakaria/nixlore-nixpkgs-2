@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oh-my-posh is missing the theme files
-Date: Wed, 14 Sep 2022 12:02:36 +0000
-Message-ID: <190711.c1246662272@nixpkgs.nixlore.dev>
-In-Reply-To: <190711@nixpkgs.nixlore.dev>
-References: <190711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: use python from pkg for gunicorn
+Date: Wed, 14 Sep 2022 13:23:13 +0000
+Message-ID: <190888.c1246759987@nixpkgs.nixlore.dev>
+In-Reply-To: <190888@nixpkgs.nixlore.dev>
+References: <190888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190711#issuecomment-1246662272
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190888#issuecomment-1246759987
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucperkins I took the liberty to create a PR for this. Could you please review?
+Thanks, that fixed it :)
