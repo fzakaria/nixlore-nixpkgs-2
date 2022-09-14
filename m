@@ -1,39 +1,153 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] 22.05 datadog agent fixes
-Date: Wed, 14 Sep 2022 12:08:08 +0000
-Message-ID: <191181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] datadog: fix python integration
+Date: Wed, 14 Sep 2022 12:08:09 +0000
+Message-ID: <191181.patch.daff3c709100@nixpkgs.nixlore.dev>
+In-Reply-To: <191181@nixpkgs.nixlore.dev>
+References: <191181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191181/commits/daff3c7091003e97e4062e8fb5d68a8600fcd758
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 6f0654817a2e9c2a113aeb0fdb8865c0dc590b9d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191181
-base-commit: 19bb831cc27d7bfac268de9986964ff8f6d7f0e7
+ .../networking/dd-agent/datadog-agent.nix     | 65 ++++++++++++++-----
+ .../networking/dd-agent/integrations-core.nix | 20 +++++-
+ 2 files changed, 66 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index ac35da0bbd3b..943d56e6eae6 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -1,4 +1,16 @@
+-{ lib, buildGoModule, makeWrapper, fetchFromGitHub, pythonPackages, pkg-config, systemd, hostname, extraTags ? [] }:
++{ lib
++, stdenv
++, cmake
++, buildGoModule
++, makeWrapper
++, fetchFromGitHub
++, pythonPackages
++, pkg-config
++, systemd
++, hostname
++, withSystemd ? stdenv.isLinux
++, extraTags ? [ ]
++}:
+ 
+ let
+   # keep this in sync with github.com/DataDog/agent-payload dependency
+@@ -7,16 +19,27 @@ let
+   owner   = "DataDog";
+   repo    = "datadog-agent";
+   goPackagePath = "github.com/${owner}/${repo}";
+-
+-in buildGoModule rec {
+-  pname = "datadog-agent";
+-  version = "7.35.1";
++  version = "7.36.0";
+ 
+   src = fetchFromGitHub {
+     inherit owner repo;
+     rev = version;
+     sha256 = "sha256-TvkPw67HBeRkKbbA3O/JVBkEUds36eW4UwKnRvPwAXc=";
+   };
++  rtloader = stdenv.mkDerivation {
++    pname = "datadog-agent-rtloader";
++    src = "${src}/rtloader";
++    inherit version;
++    nativeBuildInputs = [ cmake ];
++    buildInputs = [ python ];
++    cmakeFlags = ["-DBUILD_DEMO=OFF" "-DDISABLE_PYTHON2=ON"];
++  };
++
++in buildGoModule rec {
++  pname = "datadog-agent";
++  inherit src version;
++
++  doCheck = false;
+ 
+   vendorSha256 = "sha256-RmHxjJAMS+2MVoBJMD6FTQLhxDgzH3jtp87474i9ho8=";
+ 
+@@ -30,19 +53,29 @@ in buildGoModule rec {
+ 
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+-  buildInputs = [ systemd ];
++  buildInputs = [rtloader] ++ lib.optionals withSystemd [ systemd ];
+   PKG_CONFIG_PATH = "${python}/lib/pkgconfig";
+ 
+-  preBuild = let
+-    ldFlags = lib.concatStringsSep " " [
+-      "-X ${goPackagePath}/pkg/version.Commit=${src.rev}"
+-      "-X ${goPackagePath}/pkg/version.AgentVersion=${version}"
+-      "-X ${goPackagePath}/pkg/serializer.AgentPayloadVersion=${payloadVersion}"
+-      "-X ${goPackagePath}/pkg/collector/py.pythonHome=${python}"
+-      "-r ${python}/lib"
+-    ];
+-  in ''
+-    buildFlagsArray=( "-tags" "ec2 systemd cpython process log secrets ${lib.concatStringsSep " " extraTags}" "-ldflags" "${ldFlags}")
++  tags = [
++    "ec2"
++    "python"
++    "process"
++    "log"
++    "secrets"
++  ]
++  ++ lib.optionals withSystemd [ "systemd" ]
++  ++ extraTags;
++
++  ldflags = [
++    "-X ${goPackagePath}/pkg/version.Commit=${src.rev}"
++    "-X ${goPackagePath}/pkg/version.AgentVersion=${version}"
++    "-X ${goPackagePath}/pkg/serializer.AgentPayloadVersion=${payloadVersion}"
++    "-X ${goPackagePath}/pkg/collector/python.pythonHome3=${python}"
++    "-X ${goPackagePath}/pkg/config.DefaultPython=3"
++    "-r ${python}/lib"
++  ];
++
++  preBuild = ''
+     # Keep directories to generate in sync with tasks/go.py
+     go generate ./pkg/status ./cmd/agent/gui
+   '';
+diff --git a/pkgs/tools/networking/dd-agent/integrations-core.nix b/pkgs/tools/networking/dd-agent/integrations-core.nix
+index d7dbb65b4f58..fe1138dfb83b 100644
+--- a/pkgs/tools/networking/dd-agent/integrations-core.nix
++++ b/pkgs/tools/networking/dd-agent/integrations-core.nix
+@@ -65,7 +65,21 @@ let
+     pname = "checks-base";
+     sourceRoot = "datadog_checks_base";
+     propagatedBuildInputs = with python.pkgs; [
+-      requests protobuf prometheus-client simplejson uptime
++      cachetools
++      cryptography
++      immutables
++      jellyfish
++      prometheus-client
++      protobuf
++      pydantic
++      python-dateutil
++      pyyaml
++      requests
++      requests-toolbelt
++      requests-unixsocket
++      simplejson
++      uptime
++      wrapt
+     ];
+   };
+ 
+@@ -75,8 +89,8 @@ let
+     mongo    = (ps: [ ps.pymongo ]);
+     network  = (ps: [ ps.psutil ]);
+     nginx    = (ps: []);
+-    postgres = (ps: with ps; [ pg8000 psycopg2 ]);
+-    process  = (ps: []);
++    postgres = (ps: with ps; [ pg8000 psycopg2 semver ]);
++    process  = (ps: [ ps.psutil]);
+   };
+ 
+   # All integrations (default + extra):
