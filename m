@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: allow not passing a FOD hash
-Date: Wed, 14 Sep 2022 23:52:58 +0000
-Message-ID: <190925.c1247412151@nixpkgs.nixlore.dev>
-In-Reply-To: <190925@nixpkgs.nixlore.dev>
-References: <190925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: add darwin support
+Date: Wed, 14 Sep 2022 23:54:33 +0000
+Message-ID: <190876.rc971394684@nixpkgs.nixlore.dev>
+In-Reply-To: <190876.rc970826717@nixpkgs.nixlore.dev>
+References: <190876@nixpkgs.nixlore.dev> <190876.rc970826717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#issuecomment-1247412151
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190876#discussion_r971394684
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to split this PR the two hash commits should be fine for master but the NIX_BUILD_TOP commit needs to go to staging.
+> diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/darwin.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/darwin.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  inherit pname version src meta;
+> +
+> +  nativeBuildInputs = [
+> +    undmg
+> +  ];
+> +
+> +  unpackPhase = "undmg $src";
+
+Done 👍
