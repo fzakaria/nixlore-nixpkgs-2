@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pivy: 0.6.7 -> 0.6.8
-Date: Wed, 14 Sep 2022 15:16:10 +0000
-Message-ID: <190484.merged.1663168570@nixpkgs.nixlore.dev>
-In-Reply-To: <190484@nixpkgs.nixlore.dev>
-References: <190484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.24.0 -> 0.25.2
+Date: Wed, 14 Sep 2022 15:16:31 +0000
+Message-ID: <190552.merged.1663168591@nixpkgs.nixlore.dev>
+In-Reply-To: <190552@nixpkgs.nixlore.dev>
+References: <190552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190552
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dbec2f5c995d8d2416374a1a580a681bc3a1a45.
+Merged into master as b2aa4b3000ba482f38e02efe831c3e80b59e4464.
