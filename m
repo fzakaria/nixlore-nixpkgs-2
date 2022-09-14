@@ -1,30 +1,24 @@
-From: "Hoverbear" <Hoverbear@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cypress: 10.3.1 -> 10.8.0
-Date: Wed, 14 Sep 2022 18:38:22 +0000
-Message-ID: <191199.c1247160001@nixpkgs.nixlore.dev>
-In-Reply-To: <191199@nixpkgs.nixlore.dev>
-References: <191199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Wed, 14 Sep 2022 18:43:34 +0000
+Message-ID: <191171.rc971176970@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.rc970843153@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.rc970843153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191199#issuecomment-1247160001
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r971176970
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj I added the `meta.mainProgram` change. 
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -15,7 +15,8 @@ let
+>  
+>    # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
+>    # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
+> -  shouldCheckMeta = config.checkMeta or false;
+> +  # That comment is 5 years old, I think it's time to default to true. See also #191124 ~piegames
+> +  shouldCheckMeta = config.checkMeta or true;
 
-I did not add a link since the existing version in nixpkgs does not have a `cypress` link. Since this is a version upgrade PR, I do not believe it should introduce such a change. I suggest if you would like a lower cased link then you could make such a change in a future PR.
-
-```bash
-❯ nix build nixpkgs#cypress
-
-❯ ls result/bin/
-Cypress  resources
-
-❯ nix build .#cypress
-warning: Git tree '/home/ana/git/nixos/nixpkgs' is dirty
-
-❯ ls result/bin
-Cypress  resources
-```
+Correct, I'll add one before merging.
