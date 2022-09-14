@@ -1,15 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "sepiabrown" <sepiabrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zim: 0.74.2 -> 0.74.3
-Date: Tue, 13 Sep 2022 20:47:25 +0000
-Message-ID: <186657.c1245938574@nixpkgs.nixlore.dev>
-In-Reply-To: <186657@nixpkgs.nixlore.dev>
-References: <186657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
+Date: Wed, 14 Sep 2022 08:51:53 +0000
+Message-ID: <186697.rc970515600@nixpkgs.nixlore.dev>
+In-Reply-To: <186697.rc967966285@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev> <186697.rc967966285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186657#issuecomment-1245938574
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r970515600
+X-GitHub-Login: sepiabrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I do not get is what changed in the meantime. Because the version that this PR pushed works too. So some dependency must have changed somewhere. Sorry for the fuss here. This deserves a new issue.
+> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "quarto";
+> +  version = "1.0.38";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz";
+> +    sha256 = "sha256-bqEGRX6ihyrgmIxqkV9jr/2QfWM5LWnsjoGpTqK9qOc=";
+> +  };
+
+oops
