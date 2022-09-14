@@ -1,42 +1,36 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.mirage-unix:_5.0.0_=E2=86=92_5.0.1?=
-Date: Wed, 14 Sep 2022 07:32:12 +0000
-Message-ID: <191157.patch.63cf02676298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.mirage-crypto:_0.10.6_=E2=86=92_0.10.?= =?utf-8?q?7?=
+Date: Wed, 14 Sep 2022 07:32:13 +0000
+Message-ID: <191157.patch.384f3c53a83a@nixpkgs.nixlore.dev>
 In-Reply-To: <191157@nixpkgs.nixlore.dev>
 References: <191157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191157/commits/63cf026762989b0f485caa30d1aa93a717a4b5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191157/commits/384f3c53a83af3179f48511bed20fb7ba661f983
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-unix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-unix/default.nix b/pkgs/development/ocaml-modules/mirage-unix/default.nix
-index 0c7fe10246b8..3663e4b9cb71 100644
---- a/pkgs/development/ocaml-modules/mirage-unix/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-unix/default.nix
-@@ -1,15 +1,15 @@
--{ lib, buildDunePackage, fetchurl, lwt, duration, mirage-runtime, io-page }:
-+{ lib, buildDunePackage, fetchurl, lwt, duration, mirage-runtime }:
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+index 5679b77b3277..5b67c9ac4340 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+@@ -7,11 +7,11 @@ buildDunePackage rec {
+   minimalOCamlVersion = "4.08";
  
- buildDunePackage rec {
-   pname = "mirage-unix";
--  version = "5.0.0";
-+  version = "5.0.1";
+   pname = "mirage-crypto";
+-  version = "0.10.6";
++  version = "0.10.7";
  
    src = fetchurl {
-     url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "sha256-gQ16af73ebsg131d+DqUy7iKzdlWrxp2aczQJ4T8Hps=";
-+    sha256 = "sha256-U1oLznUDBcJLcVygfSiyl5qRLDM27cm/WrjT0vSGhPg=";
+     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-${version}.tbz";
+-    sha256 = "sha256-AdZHek7crQB7Vpg5VdMn8OYcPzZJSCLzdVAX0m6PlBA=";
++    sha256 = "sha256-PoGKdgwjXFtoTHtrQ7HN0qfdBOAQW2gNUk+DbrmIppw=";
    };
  
--  propagatedBuildInputs = [ lwt duration mirage-runtime io-page ];
-+  propagatedBuildInputs = [ lwt duration mirage-runtime ];
    doCheck = true;
- 
-   meta = with lib; {
