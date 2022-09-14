@@ -1,48 +1,23 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] got: Add afh as co-maintainer
-Date: Wed, 14 Sep 2022 16:35:45 +0000
-Message-ID: <191209.patch.8ea5e14abf99@nixpkgs.nixlore.dev>
-In-Reply-To: <191209@nixpkgs.nixlore.dev>
-References: <191209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
+Date: Wed, 14 Sep 2022 16:40:25 +0000
+Message-ID: <191207.rc971061420@nixpkgs.nixlore.dev>
+In-Reply-To: <191207.patch.3efc2548381f@nixpkgs.nixlore.dev>
+References: <191207@nixpkgs.nixlore.dev> <191207.patch.3efc2548381f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191209/commits/8ea5e14abf998a11a6dc58da6ea999960a4e7731
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207#discussion_r971061420
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                      | 6 ++++++
- pkgs/applications/version-management/got/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+> @@ -46,7 +46,7 @@ let
+>          --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
+>      '';
+>  
+> -    patches = lib.optionals (lib.versionOlder version "3.22") [
+> +    patches = lib.optionals (lib.versionOlder version "22") [
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 80b7e04371bc..30233bfc38f0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -373,6 +373,12 @@
-     githubId = 10677343;
-     name = "Eugene";
-   };
-+  afh = {
-+    email = "surryhill+nix@gmail.com";
-+    github = "afh";
-+    githubId = 16507;
-+    name = "Alexis Hildebrandt";
-+  };
-   aflatter = {
-     email = "flatter@fastmail.fm";
-     github = "aflatter";
-diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
-index 5d95e5d55923..a74fe8b098c3 100644
---- a/pkgs/applications/version-management/got/default.nix
-+++ b/pkgs/applications/version-management/got/default.nix
-@@ -45,6 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gameoftrees.org";
-     license = licenses.isc;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ abbe ];
-+    maintainers = with maintainers; [ abbe afh ];
-   };
- }
+Does this still work like this?
