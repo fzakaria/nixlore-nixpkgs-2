@@ -1,17 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Wed, 14 Sep 2022 14:02:02 +0000
-Message-ID: <191171.r1107537023@nixpkgs.nixlore.dev>
-In-Reply-To: <191171@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] buildRubyGem: fix bundix cross
+Date: Wed, 14 Sep 2022 14:07:31 +0000
+Message-ID: <191193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#pullrequestreview-1107537023
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191193
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `staging-22.05`, triggered by a label in #175871.
 
-Overall, I don't like the module system type checking approach, I'd much rather just add new, stricter type variants to `lib.types` (e.g. `lib.types.strictListOf` or some better name) checks deeply and has a documented caveat about its performance.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191193
+base-commit: 2ea3dcc261139fc35c28e3b844923f89a25e57f3
