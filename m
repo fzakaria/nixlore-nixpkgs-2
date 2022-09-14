@@ -1,33 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: init at 0.1.0-beta.2
-Date: Wed, 14 Sep 2022 12:44:35 +0000
-Message-ID: <191129.rc970759361@nixpkgs.nixlore.dev>
-In-Reply-To: <191129.rc970646848@nixpkgs.nixlore.dev>
-References: <191129@nixpkgs.nixlore.dev> <191129.rc970646848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Wed, 14 Sep 2022 12:48:30 +0000
+Message-ID: <191171.c1246716563@nixpkgs.nixlore.dev>
+In-Reply-To: <191171@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129#discussion_r970759361
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1246716563
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/lib"
-> +    cp matrix-sdk-crypto.*.node "$out/lib"
-
-I think it would be better to produce and put the whole library under a
-directory that the node environment can recorgine.
-
-However, I'm not sure of how easy it is to override a dependency in an npm or
-yarn package in nix to substitute it with this package (to avoid needing to
-merge files manually). Maybe the complication isn't worth it. I'll be fine with
-the current way.
+As far as I can tell both the first and the third point are kind of breaking changes. As far as I can tell the default was left off in fear of breaking evaluation, but at some time we need to get on and break some eggs. It didn't automatically get better over five years, so we shouldn't expect it to happen in the future.
