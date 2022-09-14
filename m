@@ -1,27 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shapeshifter-dispatcher: init at 3.0.1
-Date: Wed, 14 Sep 2022 07:48:02 +0000
-Message-ID: <190981.rc970448525@nixpkgs.nixlore.dev>
-In-Reply-To: <190981.rc970354646@nixpkgs.nixlore.dev>
-References: <190981@nixpkgs.nixlore.dev> <190981.rc970354646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.4-sc.1
+Date: Wed, 14 Sep 2022 07:49:41 +0000
+Message-ID: <190935.merged.1663141781@nixpkgs.nixlore.dev>
+In-Reply-To: <190935@nixpkgs.nixlore.dev>
+References: <190935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190981#discussion_r970448525
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190935
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/shapeshifter-dispatcher/default.nix b/pkgs/tools/networking/shapeshifter-dispatcher/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "The Shapeshifter project provides network protocol shapeshifting technology (also sometimes referred to as obfuscation).";
-> +    homepage = "https://github.com/OperatorFoundation/shapeshifter-dispatcher";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ kurnevsky ];
-> +    platforms = platforms.all;
-
-Thanks, fixed.
+Merged into master as a556a2d9b253f13da65d952de695342e9ef8662f.
