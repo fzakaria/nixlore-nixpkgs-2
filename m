@@ -1,15 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: wrangler2
-Date: Wed, 14 Sep 2022 10:04:15 +0000
-Message-ID: <176233.closed.1663149855@nixpkgs.nixlore.dev>
-In-Reply-To: <176233@nixpkgs.nixlore.dev>
-References: <176233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tym: init at 3.3.0
+Date: Wed, 14 Sep 2022 13:50:39 +0000
+Message-ID: <176276.rc970836689@nixpkgs.nixlore.dev>
+In-Reply-To: <176276.rc962372810@nixpkgs.nixlore.dev>
+References: <176276@nixpkgs.nixlore.dev> <176276.rc962372810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176233
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276#discussion_r970836689
+X-GitHub-Login: wesleyjrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/terminal-emulators/tym/default.nix b/pkgs/applications/terminal-emulators/tym/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchurl, pkg-config, gtk3, vte, lua5_3, pcre2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "tym";
+> +  version = "3.3.0";
+> +
+> +  src = fetchurl {
+
+Done, thank you @applePrincess and @onny
