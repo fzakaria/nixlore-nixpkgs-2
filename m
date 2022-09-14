@@ -1,27 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Wed, 14 Sep 2022 22:28:50 +0000
-Message-ID: <189539.rc971349611@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.patch.c95adb6a5b38@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.patch.c95adb6a5b38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wireguard: add option to set firewall mark and mtu
+Date: Wed, 14 Sep 2022 23:55:25 +0000
+Message-ID: <189176.rc971395021@nixpkgs.nixlore.dev>
+In-Reply-To: <189176.rc968953489@nixpkgs.nixlore.dev>
+References: <189176@nixpkgs.nixlore.dev> <189176.rc968953489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r971349611
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176#discussion_r971395021
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-> @@ -0,0 +1,138 @@
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -118,23 +118,52 @@ let
 > [...]
-> +        if hash != "" then {
-> +          outputHash = hash;
-> +        } else {
-> +          outputHash = "";
-> +          outputHashAlgo = "sha256";
-> +        };
-> +    in
-> +    stdenv.mkDerivation ({
+> +          differently.
+> +        '';
+> +      };
+> +
+> +      mtu = mkOption {
+> +        default = null;
+> +        type = with types; nullOr int;
+> +        example = "1280";
 
-Could switch to `stdenvNoCC` to avoid pulling in the C compiler
+the formatting commit changes documentation of already existing options. if it does not belong here, I can just drop it.
