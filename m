@@ -1,17 +1,29 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Wed, 14 Sep 2022 18:58:25 +0000
-Message-ID: <191171.c1247180419@nixpkgs.nixlore.dev>
-In-Reply-To: <191171@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cypress: 10.3.1 -> 10.8.0
+Date: Wed, 14 Sep 2022 18:59:26 +0000
+Message-ID: <191199.c1247181472@nixpkgs.nixlore.dev>
+In-Reply-To: <191199@nixpkgs.nixlore.dev>
+References: <191199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1247180419
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191199#issuecomment-1247181472
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the modules system is the least bad option I found: it takes care of default values, it can handle deep nesting, it gives us pretty decent error messages, it allows us to add example values and descriptions to meta attributes and I admit that I genuinely have no idea what half of the current values do.
+> @superherointj I added the `meta.mainProgram` change.
 
-I'm open to ideas on how to build type checks, but whatever we do they should work with composite types and I don't think this is currently possible without the module system or a lot of custom code. (The status quo simply iterates over all attributes, which totally ignores nested values)
+`mainProgram` is unnecessary if `cypress` exist in lowercase (as symlink).
+
+> I did not add a link since the existing version in nixpkgs does not have a `cypress` link.
+
+Exactly because it doesn't exist that a symlink should be added.
+
+> Since this is a version upgrade PR, I do not believe it should introduce such a change. 
+
+It is fine to make changes in upgrades.
+
+> I suggest if you would like a lower cased link then you could make such a change in a future PR.
+
+-.-
