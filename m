@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers: add passthru.updateScript
-Date: Wed, 14 Sep 2022 20:00:34 +0000
-Message-ID: <190929.merged.1663185634@nixpkgs.nixlore.dev>
-In-Reply-To: <190929@nixpkgs.nixlore.dev>
-References: <190929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsMusl.cargo: fix build
+Date: Wed, 14 Sep 2022 20:35:36 +0000
+Message-ID: <190796.rc971270933@nixpkgs.nixlore.dev>
+In-Reply-To: <190796.rc968152695@nixpkgs.nixlore.dev>
+References: <190796@nixpkgs.nixlore.dev> <190796.rc968152695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190929
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190796#discussion_r971270933
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e63fa279f035df1d3650aa392f3a55a374e4cb4.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -136,6 +136,9 @@ in stdenv.mkDerivation rec {
+>  
+>      # Useful debugging parameter
+>      # export VERBOSE=1
+> +
+> +    substituteInPlace compiler/rustc_target/src/spec/linux_musl_base.rs \
+
+I think it's a good idea not to change the upstream behaviour where a user hasn't explicitly requested it, so I'm going to make this change.  But I think it should be `stdenv.targetPlatform` so it's correct when building a musl cross compiler.
