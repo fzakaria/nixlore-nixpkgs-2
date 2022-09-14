@@ -1,17 +1,27 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: remove "stray" reference from its BEAM artifacts
-Date: Wed, 14 Sep 2022 18:44:36 +0000
-Message-ID: <191200.c1247166614@nixpkgs.nixlore.dev>
-In-Reply-To: <191200@nixpkgs.nixlore.dev>
-References: <191200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Wed, 14 Sep 2022 18:45:31 +0000
+Message-ID: <191171.rc971178473@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.rc970846512@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.rc970846512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191200#issuecomment-1247166614
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r971178473
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand debug is stripped by default.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -250,58 +251,191 @@ let
+> [...]
+> +      default = false;
+> +    };
+> +    unfree = lib.mkOption {
+> +      type = bool;
+> +      default = false;
+> +    };
+> +
+> +    issues = lib.mkOption {
 
-That's why I'm pulling out the fat guns.
+Yes, this is from #177272, but I copied it over in order to test some more complex type checks. I'll remove it before merging.
