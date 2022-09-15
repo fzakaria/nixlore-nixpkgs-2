@@ -1,19 +1,24 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shapely: 1.8.2 -> 1.8.4
-Date: Thu, 15 Sep 2022 17:48:13 +0000
-Message-ID: <190157.r1109618939@nixpkgs.nixlore.dev>
-In-Reply-To: <190157@nixpkgs.nixlore.dev>
-References: <190157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zbctl: init at 8.0.6
+Date: Thu, 15 Sep 2022 18:08:50 +0000
+Message-ID: <190114.rc972290395@nixpkgs.nixlore.dev>
+In-Reply-To: <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
+References: <190114@nixpkgs.nixlore.dev> <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190157#pullrequestreview-1109618939
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190114#discussion_r972290395
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/zbctl/default.nix b/pkgs/tools/admin/zbctl/default.nix
+> @@ -0,0 +1,50 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchurl
+> +, coreutils
 
-Some suggestions, but LGTM otherwise.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Still unused
+```suggestion
+```
