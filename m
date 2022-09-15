@@ -1,61 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.dateparser: fix regex compatibility
-Date: Thu, 15 Sep 2022 14:30:07 +0000
-Message-ID: <191339.patch.fc7fafcbf0ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.radicale_infcloud: 2017-07-27 -> unstable-2022-04-18
+Date: Thu, 15 Sep 2022 14:30:08 +0000
+Message-ID: <191339.patch.fe1ecd204f70@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/fc7fafcbf0ace64b3016ea65241a6855532bbf2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/fe1ecd204f70632ca1aaaeb11b4cf73219098b7a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch by thmo (THomas Moschny) taken from
-https://github.com/scrapinghub/dateparser/issues/1045#issuecomment-1129846022.
-
-Also relaxes the regex version constraint.
 ---
- .../development/python-modules/dateparser/default.nix |  8 ++++++++
- .../python-modules/dateparser/regex-compat.patch      | 11 +++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/python-modules/dateparser/regex-compat.patch
+ .../radicale_infcloud/default.nix              | 18 +++++++++++-------
+ pkgs/top-level/python-packages.nix             |  4 +++-
+ 2 files changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index 6d113b178c5a..5c151d518bb9 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -29,7 +29,15 @@ buildPythonPackage rec {
-     sha256 = "sha256-bDup3q93Zq+pvwsy/lQy2byOMjG6C/+7813hWQMbZRU=";
+diff --git a/pkgs/development/python-modules/radicale_infcloud/default.nix b/pkgs/development/python-modules/radicale_infcloud/default.nix
+index 5d3540e01956..580ab59e630b 100644
+--- a/pkgs/development/python-modules/radicale_infcloud/default.nix
++++ b/pkgs/development/python-modules/radicale_infcloud/default.nix
+@@ -1,23 +1,27 @@
+-{ lib, fetchFromGitHub, buildPythonPackage }:
++{ lib, fetchFromGitHub, buildPythonPackage, radicale }:
+ 
+ buildPythonPackage {
+   pname = "radicale_infcloud";
+-  version = "2017-07-27";
++  version = "unstable-2022-04-18";
+ 
+   src = fetchFromGitHub {
+     owner = "Unrud";
+     repo = "RadicaleInfCloud";
+-    rev = "972757bf4c6be8b966ee063e3741ced29ba8169f";
+-    sha256 = "1c9ql9nv8kwi791akwzd19dcqzd916i7yxzbnrismzw4f5bhgzsk";
++    rev = "53d3a95af5b58cfa3242cef645f8d40c731a7d95";
++    sha256 = "sha256-xzBWIx2OOkCtBjlff1Z0VqgMhxWtgiOKutXUadT3tIo=";
    };
  
-+  patches = [
-+    ./regex-compat.patch
-+  ];
+-  doCheck = false; # Tries to import radicale, circular dependency
++  propagatedBuildInputs = [ radicale ];
 +
-   postPatch = ''
-+    substituteInPlace setup.py --replace \
-+      'regex !=2019.02.19,!=2021.8.27,<2022.3.15' \
-+      'regex'
++  # has no tests
++  doCheck = false;
 +
-     # https://github.com/scrapinghub/dateparser/issues/1053
-     substituteInPlace tests/test_search.py --replace \
-       "('June 2020', datetime.datetime(2020, 6, datetime.datetime.utcnow().day, 0, 0))," \
-diff --git a/pkgs/development/python-modules/dateparser/regex-compat.patch b/pkgs/development/python-modules/dateparser/regex-compat.patch
-new file mode 100644
-index 000000000000..4c69d14f1023
---- /dev/null
-+++ b/pkgs/development/python-modules/dateparser/regex-compat.patch
-@@ -0,0 +1,11 @@
-+--- a/dateparser/languages/locale.py
-++++ b/dateparser/languages/locale.py
-+@@ -169,7 +169,7 @@ class Locale:
-+             if normalize:
-+                 value = list(map(normalize_unicode, value))
-+             pattern = '|'.join(sorted(value, key=len, reverse=True))
-+-            pattern = DIGIT_GROUP_PATTERN.sub(r'?P<n>\d+', pattern)
-++            pattern = pattern.replace(r'\d+', r'?P<n>\d+')
-+             pattern = re.compile(r'^(?:{})$'.format(pattern), re.UNICODE | re.IGNORECASE)
-+             relative_dictionary[pattern] = key
-+         return relative_dictionary
++  pythonImportsCheck = [ "radicale" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Unrud/RadicaleInfCloud/";
+     description = "Integrate InfCloud into Radicale's web interface";
+     license = with licenses; [ agpl3 gpl3 ];
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ aneeshusa ];
++    maintainers = with maintainers; [ aneeshusa erictapen ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 69122a2b0f77..a61cc235d967 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9414,7 +9414,9 @@ in {
+ 
+   rachiopy = callPackage ../development/python-modules/rachiopy { };
+ 
+-  radicale_infcloud = callPackage ../development/python-modules/radicale_infcloud { };
++  radicale_infcloud = callPackage ../development/python-modules/radicale_infcloud {
++    radicale = pkgs.radicale.override { python3 = python; };
++  };
+ 
+   radio_beam = callPackage ../development/python-modules/radio_beam { };
+ 
