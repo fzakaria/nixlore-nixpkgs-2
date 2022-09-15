@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/types: Bracket the nested type descriptions for easier reading
-Date: Thu, 15 Sep 2022 12:09:04 +0000
-Message-ID: <180007.rc971903809@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 16:33:24 +0000
+Message-ID: <180007.rc972207721@nixpkgs.nixlore.dev>
 In-Reply-To: <180007.rc912526701@nixpkgs.nixlore.dev>
 References: <180007@nixpkgs.nixlore.dev> <180007.rc912526701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180007#discussion_r971903809
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180007#discussion_r972207721
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -      description = "list of ${elemType.description}";
 > +      description = "list of (${elemType.description})";
 
-One could do `"(list of ${elemType.description})"` and similarly for all container types. This would easily give use the correct behavior on primitive types, at the cost of having unnecessary parentheses at the top level (which could probably be stripped).
+Here's a way to do it https://github.com/NixOS/nixpkgs/pull/191353
+The tests show a few examples.
