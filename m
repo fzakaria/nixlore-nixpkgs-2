@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.169.2_=E2=86=92_1.170.5,_fix_build?=
-Date: Thu, 15 Sep 2022 10:52:38 +0000
-Message-ID: <189229.c1247932743@nixpkgs.nixlore.dev>
-In-Reply-To: <189229@nixpkgs.nixlore.dev>
-References: <189229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Flutter: 3.0.4 -> 3.3.3, flutter.dart: 2.17.5 -> 2.18.2, add a flutter2 package for "legacy" dependents
+Date: Thu, 15 Sep 2022 12:15:57 +0000
+Message-ID: <189338.c1248022053@nixpkgs.nixlore.dev>
+In-Reply-To: <189338@nixpkgs.nixlore.dev>
+References: <189338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229#issuecomment-1247932743
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338#issuecomment-1248022053
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Should those packages use their own flutter versions to build and should a flutter_2 package be added?
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/19
+IMO, yes
