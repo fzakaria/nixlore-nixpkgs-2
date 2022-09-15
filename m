@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.rlax: 0.1.2 -> 0.1.4
-Date: Thu, 15 Sep 2022 13:45:54 +0000
-Message-ID: <191333.patch.61db326624dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.rsa: 4.8 -> 4.9
+Date: Thu, 15 Sep 2022 13:45:55 +0000
+Message-ID: <191333.patch.d59ac78dbd03@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/61db326624ddbc8c369deb3bd004f42d2fef1d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/d59ac78dbd039c754182d105c80e979e71cd3911
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rlax/default.nix | 4 ++--
+ pkgs/development/python-modules/rsa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index adff2f0ac5d3..c23f7d9cce3a 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+index ccfd237862d7..0a70f8d8b088 100644
+--- a/pkgs/development/python-modules/rsa/default.nix
++++ b/pkgs/development/python-modules/rsa/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "rlax";
--  version = "0.1.2";
-+  version = "0.1.4";
+   pname = "rsa";
+-  version = "4.8";
++  version = "4.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-hAG0idz5VkGVvxaJWoxlVZ8myeHF6ndDxB0SyJm7qV8=";
-+    sha256 = "sha256-a4qyJ5W9fs4TSTQQZS/NptlcSr2Nhw0pvnk+sGEsbyY=";
+-    sha256 = "5c6bd9dc7a543b7fe4304a631f8a8a3b674e2bbfc49c2ae96200cdbe55df6b17";
++    sha256 = "sha256-44RkpJxshdfxNRsBJmYUh6fgoUpQ8WdexQ6zTU8g7yE=";
    };
  
-   buildInputs = [
+   checkInputs = [ unittest2 mock ];
