@@ -1,19 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add a suggestion to use networkd options
-Date: Thu, 15 Sep 2022 17:08:31 +0000
-Message-ID: <191352.r1109571812@nixpkgs.nixlore.dev>
-In-Reply-To: <191352@nixpkgs.nixlore.dev>
-References: <191352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: use originalSrc for nixpkgs-update bot
+Date: Thu, 15 Sep 2022 17:11:46 +0000
+Message-ID: <191354.rc972243588@nixpkgs.nixlore.dev>
+In-Reply-To: <191354.rc972230657@nixpkgs.nixlore.dev>
+References: <191354@nixpkgs.nixlore.dev> <191354.rc972230657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191352#pullrequestreview-1109571812
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191354#discussion_r972243588
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/misc/resholve/resholve-utils.nix b/pkgs/development/misc/resholve/resholve-utils.nix
+> @@ -185,6 +185,15 @@ rec {
+> [...]
+> +        update bot wants to find outputHash of the src but
+> +        we use inner derivation as the src. (update bot is
+> +        looking at outer.src.outputHash and the value is at
+> +        outer.src.src.outputHash). Abusing passthru to tell
+> +        a white lie about our src (claiming our src is
+> +        inner.src).
+> +        */
+> +        src = unresholved.src;
 
-LGTM
+This is not what I meant (kinda expect that they don't overwrite the `src).
 
-Reviewed-by: K900 <K900@users.noreply.github.com>
+What I meant is: they still get automatic updates, right? If yes, we should copy whatever they're doing.
