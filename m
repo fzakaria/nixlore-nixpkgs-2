@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.pytest-check: 1.0.5 -> 1.0.9
-Date: Thu, 15 Sep 2022 13:45:39 +0000
-Message-ID: <191333.patch.091852837e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pytest-localserver: 0.6.0 -> 0.7.0
+Date: Thu, 15 Sep 2022 13:45:40 +0000
+Message-ID: <191333.patch.c5b06fd1f46d@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/091852837e8c100e1c97e7eeba4a816e1d6176c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/c5b06fd1f46d1ce663b25c3c0b297ce705704bad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-check/default.nix      | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../development/python-modules/pytest-localserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-index c690e01778b6..a9973da9c142 100644
---- a/pkgs/development/python-modules/pytest-check/default.nix
-+++ b/pkgs/development/python-modules/pytest-check/default.nix
-@@ -7,17 +7,21 @@
+diff --git a/pkgs/development/python-modules/pytest-localserver/default.nix b/pkgs/development/python-modules/pytest-localserver/default.nix
+index b64f3365dd6f..cde2bf81a6e3 100644
+--- a/pkgs/development/python-modules/pytest-localserver/default.nix
++++ b/pkgs/development/python-modules/pytest-localserver/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "pytest-check";
--  version = "1.0.5";
-+  version = "1.0.9";
-   format = "flit";
+   pname = "pytest-localserver";
+-  version = "0.6.0";
++  version = "0.7.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
--    pname = "pytest_check";
--    inherit version;
--    sha256 = "sha256-ucjbax3uPB5mFivQebgcCDKWy3Ex6YQVGcKKQIGKSHU=";
-+    inherit pname version;
-+    hash = "sha256-zVMQTzpPw2RPcCi1XiOHZvbWWhKiB9MbzUyLoA2yP9k=";
+     inherit pname version;
+-    sha256 = "sha256-3cR5q6lqfaDnocx9OjA+UFgtbVBYA+j2e4JyGPn+D2U=";
++    sha256 = "sha256-8ZtJDHyh7QW/5LxrSQgRgFph5ycfBCTTwPpNQ4k6Xc0=";
    };
  
--  buildInputs = [ pytest ];
--  checkInputs = [ pytestCheckHook ];
-+  buildInputs = [
-+    pytest
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "pytest plugin allowing multiple failures per test";
+   propagatedBuildInputs = [
