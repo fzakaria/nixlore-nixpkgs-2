@@ -1,31 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.hass-nabucasa: relax cryptography constraint further
-Date: Thu, 15 Sep 2022 14:29:54 +0000
-Message-ID: <191339.patch.e26a2367f67b@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] home-assistant: relax yarl constraint
+Date: Thu, 15 Sep 2022 14:29:55 +0000
+Message-ID: <191339.patch.e345248f8cde@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/e26a2367f67b524079085ff40e0597cda91eb75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/e345248f8cde5156c6b0f9ff74c6e1e9642d8b33
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index ce2f12804bd8..e23aa5b9fa7c 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "acme==" "acme>=" \
--      --replace "cryptography>=2.8,<37.0" "cryptography" \
-+      --replace "cryptography>=2.8,<38.0" "cryptography" \
-       --replace "pycognito==" "pycognito>=" \
-       --replace "snitun==" "snitun>=" \
-   '';
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 599211c398d5..0cd59c21ad18 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -363,6 +363,7 @@ in python.pkgs.buildPythonApplication rec {
+       "orjson"
+       "PyJWT"
+       "requests"
++      "yarl"
+     ];
+   in ''
+     sed -r -i \
