@@ -1,57 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.clize: add setuptools to nativeBuildInputs
-Date: Thu, 15 Sep 2022 14:30:40 +0000
-Message-ID: <191339.patch.14fbd3df87c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.cx_Freeze: relax setuptools constraint
+Date: Thu, 15 Sep 2022 14:30:41 +0000
+Message-ID: <191339.patch.1d0965044eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/14fbd3df87c31f0f1a261a57e6a7f45195427e08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/1d0965044eb635b41f6b2523c3c1c43a18af28d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relax attrs constraints and use pyproject format.
 ---
- pkgs/development/python-modules/clize/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/cx_freeze/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clize/default.nix b/pkgs/development/python-modules/clize/default.nix
-index 1b0caeaaf266..f1e5b16320b6 100644
---- a/pkgs/development/python-modules/clize/default.nix
-+++ b/pkgs/development/python-modules/clize/default.nix
-@@ -2,6 +2,9 @@
- , buildPythonPackage
- , fetchPypi
+diff --git a/pkgs/development/python-modules/cx_freeze/default.nix b/pkgs/development/python-modules/cx_freeze/default.nix
+index 454e2e8f2ccf..cb4f7e074ffa 100644
+--- a/pkgs/development/python-modules/cx_freeze/default.nix
++++ b/pkgs/development/python-modules/cx_freeze/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, lib, buildPythonPackage, pythonOlder, fetchPypi, ncurses, importlib-metadata }:
  
-+# build
-+, setuptools
-+
- # propagtes
- , sigtools
- , six
-@@ -21,6 +24,7 @@
  buildPythonPackage rec {
-   pname = "clize";
-   version = "4.2.1";
-+  format = "pyproject";
+-  pname = "cx_Freeze";
++  pname = "cx-freeze";
+   version = "6.11.1";
  
    src = fetchPypi {
-     inherit pname version;
-@@ -29,9 +33,14 @@ buildPythonPackage rec {
+-    inherit pname version;
++    pname = "cx_Freeze";
++    inherit version;
+     sha256 = "sha256-jzowyeM5TykGVeNG07RgkQZWswrGNHqHSZu1rTZcbnw=";
+   };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "docutils ~= 0.17.0" "docutils"
-+      --replace "docutils ~= 0.17.0" "docutils" \
-+      --replace "attrs>=19.1.0,<22" "attrs>=19.1.0"
+@@ -17,8 +18,11 @@ buildPythonPackage rec {
+   ];
+ 
+   # timestamp need to come after 1980 for zipfiles and nix store is set to epoch
+-  prePatch = ''
++  postPatch = ''
+     substituteInPlace cx_Freeze/freezer.py --replace "os.stat(module.file).st_mtime" "time.time()"
++
++    substituteInPlace setup.cfg \
++      --replace "setuptools>=59.0.1,<=60.10.0" "setuptools>=59.0.1"
    '';
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     attrs
-     docutils
+   # fails to find Console even though it exists on python 3.x
