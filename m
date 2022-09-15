@@ -1,54 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.seaborn: 0.11.2 -> 0.12.0
-Date: Thu, 15 Sep 2022 13:46:03 +0000
-Message-ID: <191333.patch.ff383555f59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.secretstorage: 3.3.2 -> 3.3.3
+Date: Thu, 15 Sep 2022 13:46:04 +0000
+Message-ID: <191333.patch.246c1e8473e7@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/ff383555f59c07c3d0962a28524aa447c77b6745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/246c1e8473e70e384c65836ba74500f87b98ad5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/seaborn/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/secretstorage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 8d94264721b7..2fc7a6a7a87f 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, flit-core
- , matplotlib
- , pytestCheckHook
- , numpy
-@@ -12,16 +13,20 @@
+diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+index a9f336d18df9..59584ee9170f 100644
+--- a/pkgs/development/python-modules/secretstorage/default.nix
++++ b/pkgs/development/python-modules/secretstorage/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "seaborn";
--  version = "0.11.2";
--  format = "setuptools";
-+  version = "0.12.0";
-+  format = "pyproject";
+   pname = "secretstorage";
+-  version = "3.3.2";
++  version = "3.3.3";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
+   disabled = pythonOlder "3.7";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "cf45e9286d40826864be0e3c066f98536982baf701a7caa386511792d61ff4f6";
-+    sha256 = "sha256-iT8XKS2LrKYWwVeN21jrJcctYi9U/F7jKcggfcm1eyM=";
+     pname = "SecretStorage";
+     inherit version;
+-    hash = "sha256-Co65ZFsyCIHCIugnwm9M/PVTY+izdKAhmB74hmV6kS8=";
++    hash = "sha256-JANTPvNp7KbSuoFxhXbF4PVk1cyhtY9zqLI+fU7uvXc=";
    };
  
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
    propagatedBuildInputs = [
-     matplotlib
-     numpy
