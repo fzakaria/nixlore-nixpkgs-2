@@ -1,25 +1,17 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuget-to-nix: add support for powershellgallery.com OData API (#190202)
-Date: Thu, 15 Sep 2022 21:57:38 +0000
-Message-ID: <190219.c1248675180@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 22:15:20 +0000
+Message-ID: <190219.c1248690214@nixpkgs.nixlore.dev>
 In-Reply-To: <190219@nixpkgs.nixlore.dev>
 References: <190219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190219#issuecomment-1248675180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190219#issuecomment-1248690214
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! This is looking really nice. I do wonder, is there any reason it's marked as a draft right now? I understand it was marked as such previously because of potential darwin regressions, but that should not be an issue anymore now I believe.
+I also disagree with disabling `set -e`/`set -u`. I get that the issues those report are inconsistent, but having any error checking as opposed to none is a huge postitive in my opinion. The problems that occur because of these flags are both minimal and easily circumvented, and the added benefits are a big positive.
 
-One point of improvement I see is potentially switching to `xq` for the xml parsing. That has the same syntax as `jq`, which is nice because we depend on that for parsing networking requests already. I believe that would make understanding this script more accesible, as the amount of program-specific syntax is reduced.
-
-> It'd be better if the changes related to the powershell gallery support and the cleanup were separate PRs
-
-Agreed. We should make improvements more incrementally to avoid regressions, which makes bisecting simpler if they do occur.
-
-> I find this code difficult to work with without the cleanup, so they'd be layered PRs if so -- one dependent on the other, and that would potentially add a great deal of latency to the merge process.
-
-In my opinion your best move is just branching off of this PR for the powershell API commit. I'd say that would decrease the time needed to get this merged, it's one less target to test/review. As the powershell commit is fairly simple at that point it should be a quick merge anyways.
+The article linked for `set -u` especially does not make much sense to me. `$i` -> `${i-}` is something that can break compatibility with scripts that do not abide by it, but with a small and controlled scope such as `nuget-to-nix` this really is not something that influences us. While I do agree that it would be a lot nicer if all errors were catched at once, that does not invalidate the usefulness of catching them one-by-one.
