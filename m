@@ -1,35 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ytcast: init at version 1.3.0
-Date: Thu, 15 Sep 2022 04:14:13 +0000
-Message-ID: <191220.rc971506278@nixpkgs.nixlore.dev>
-In-Reply-To: <191220.patch.8efcba2e383c@nixpkgs.nixlore.dev>
-References: <191220@nixpkgs.nixlore.dev> <191220.patch.8efcba2e383c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.img2pdf: apply patch to fix tests
+Date: Thu, 15 Sep 2022 04:19:00 +0000
+Message-ID: <191269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191220#discussion_r971506278
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ytcast/default.nix b/pkgs/tools/misc/ytcast/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    owner = "MarcoLucidi01";
-> +    repo = "ytcast";
-> +    rev = "v${version}";
-> +    sha256 = "0f45ai1s4njhcvbv088yn10i3vdvlm6wlfi0ijq5gak1dg02klma";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
+Bot-based backport to `release-22.05`, triggered by a label in #191265.
 
-```suggestion
-  ldflags = [ "-X main.progVersion=${version}" ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```
-Otherwise:
-```
-$ results/ytcast/bin/ytcast -v
-ytcast vX.Y.Z-dev
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191269
+base-commit: 01ec6cc8e9064f51f538428fdb7311bcc44927ea
