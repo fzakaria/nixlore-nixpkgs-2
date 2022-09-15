@@ -1,37 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.pymongo: 4.1.1 -> 4.2.0
-Date: Thu, 15 Sep 2022 13:45:29 +0000
-Message-ID: <191333.patch.eeba93090ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pynisher: 0.6.4 -> 1.0.0
+Date: Thu, 15 Sep 2022 13:45:30 +0000
+Message-ID: <191333.patch.9edf5e8b4e88@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/eeba93090ada85c9942923a60d507187cbcec145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/9edf5e8b4e883667fdc9f7fb0a8eb07510e2f6f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pynisher/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 9ebe37f4b8da..285a729eb894 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/pynisher/default.nix b/pkgs/development/python-modules/pynisher/default.nix
+index 942192c57dc5..8dc5d1eaa9f6 100644
+--- a/pkgs/development/python-modules/pynisher/default.nix
++++ b/pkgs/development/python-modules/pynisher/default.nix
+@@ -1,26 +1,26 @@
+ { lib
+ , buildPythonPackage
+-, docutils
+ , fetchPypi
+ , psutil
+ , pythonOlder
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "4.1.1";
-+  version = "4.2.0";
-   disabled = pythonOlder "3.6";
+   pname = "pynisher";
+-  version = "0.6.4";
++  version = "1.0.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-17jyXJsAQ8uvd7i4lYFOM+ejyAeglzd8B+G9SZRgMNU=";
-+    sha256 = "sha256-cvM49qq9N9NDvZ0f3T3pIRBNOVdmvMXNxAOeTC3Zd2Y=";
+-    hash = "sha256-ER2RqtRxN1wFCakSQV/5AFPvkJEA+s9BJRE4OvEHwSQ=";
++    hash = "sha256-5FJQCN+yO1gh7HK47MRR/SAr8Qzix3bfrjyzsakBQXA=";
    };
  
-   # Tests call a running mongodb instance
+   propagatedBuildInputs = [
+     psutil
+-    docutils
++    typing-extensions
+   ];
+ 
+   # No tests in the Pypi archive
