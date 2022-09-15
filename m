@@ -1,39 +1,106 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] varnish72: init at 7.2.0
-Date: Thu, 15 Sep 2022 13:34:19 +0000
-Message-ID: <191331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] varnish72: init at 7.2.0
+Date: Thu, 15 Sep 2022 13:34:20 +0000
+Message-ID: <191331.patch.04d71bccc1e9@nixpkgs.nixlore.dev>
+In-Reply-To: <191331@nixpkgs.nixlore.dev>
+References: <191331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331/commits/04d71bccc1e9c98abde3b9496f7c6ac8edff856a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 see https://varnish-cache.org/releases/rel7.2.0.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191331
-base-commit: b397eb126995b28cf2db7f16949586a2622da1ca
+ pkgs/servers/varnish/default.nix  | 7 +++++++
+ pkgs/servers/varnish/modules.nix  | 6 +++---
+ pkgs/servers/varnish/packages.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix   | 4 ++--
+ 4 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 6f34c2ebab83..3a3f0d95a512 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -48,12 +48,19 @@ let
+     };
+ in
+ {
++  # EOL TBA
+   varnish60 = common {
+     version = "6.0.10";
+     hash = "sha256-a4W/dI7jeaoI43UE+G6tS6fgzEDqsXI8CUv+Wh4HJus=";
+   };
++  # EOL 2023-03-15. TODO: remove ahead of 22.11 release? if not, remove for 23.05
+   varnish71 = common {
+     version = "7.1.1";
+     hash = "sha256-LK++JZDn1Yp7rIrZm+kuRA/k04raaBbdiDbyL6UToZA=";
+   };
++  # EOL 2023-09-15
++  varnish72 = common {
++    version = "7.2.0";
++    hash = "sha256-HaipftX3t9TV4E/FyW/JqFyzog0HbrorGJUfSzBsloY=";
++  };
+ }
+diff --git a/pkgs/servers/varnish/modules.nix b/pkgs/servers/varnish/modules.nix
+index 4922907f920f..018127c96913 100644
+--- a/pkgs/servers/varnish/modules.nix
++++ b/pkgs/servers/varnish/modules.nix
+@@ -41,8 +41,8 @@ in
+     version = "0.15.1";
+     sha256 = "1lwgjhgr5yw0d17kbqwlaj5pkn70wvaqqjpa1i0n459nx5cf5pqj";
+   };
+-  modules19 = common {
+-    version = "0.19.0";
+-    sha256 = "0qq5g6bbd1a1ml1wk8jj9z39a899jzqbf7aizr3pvyz0f4kz8mis";
++  modules20 = common {
++    version = "0.20.0";
++    sha256 = "sha256-3eH3qCa24rWqYXsTTDmm/9LjBMxcxUuozuRzZ3e8cUo=";
+   };
+ }
+diff --git a/pkgs/servers/varnish/packages.nix b/pkgs/servers/varnish/packages.nix
+index 60141b138296..fa5ec507d406 100644
+--- a/pkgs/servers/varnish/packages.nix
++++ b/pkgs/servers/varnish/packages.nix
+@@ -1,4 +1,4 @@
+-{ callPackages, callPackage, varnish60, varnish71, fetchFromGitHub }: {
++{ callPackages, callPackage, varnish60, varnish71, varnish72, fetchFromGitHub }: {
+   varnish60Packages = rec {
+     varnish = varnish60;
+     modules = (callPackages ./modules.nix { inherit varnish; }).modules15;
+@@ -15,7 +15,7 @@
+   };
+   varnish71Packages = rec {
+     varnish = varnish71;
+-    modules = (callPackages ./modules.nix { inherit varnish; }).modules19;
++    modules = (callPackages ./modules.nix { inherit varnish; }).modules20;
+     digest  = callPackage ./digest.nix {
+       inherit varnish;
+       version = "6.6";
+@@ -27,4 +27,8 @@
+       sha256 = "1g53zblyxi1jivwppmpdqhi5xnzapsfib453sxyqbc5dfs7fijxr";
+     };
+   };
++  varnish72Packages = rec {
++    varnish = varnish72;
++    modules = (callPackages ./modules.nix { inherit varnish; }).modules20;
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 119702effa3d..74ac19a2f4f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12492,9 +12492,9 @@ with pkgs;
+   valum = callPackage ../development/web/valum { };
+ 
+   inherit (callPackages ../servers/varnish { })
+-    varnish60 varnish71;
++    varnish60 varnish71 varnish72;
+   inherit (callPackages ../servers/varnish/packages.nix { })
+-    varnish60Packages varnish71Packages;
++    varnish60Packages varnish71Packages varnish72Packages;
+ 
+   varnishPackages = varnish71Packages;
+   varnish = varnishPackages.varnish;
