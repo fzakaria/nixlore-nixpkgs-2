@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.5.4 -> 3.6.0 (#190155)
-Date: Thu, 15 Sep 2022 12:25:35 +0000
-Message-ID: <191324.merged.1663244735@nixpkgs.nixlore.dev>
-In-Reply-To: <191324@nixpkgs.nixlore.dev>
-References: <191324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.5 -> 0.8.7
+Date: Thu, 15 Sep 2022 12:42:39 +0000
+Message-ID: <191102.merged.1663245759@nixpkgs.nixlore.dev>
+In-Reply-To: <191102@nixpkgs.nixlore.dev>
+References: <191102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191102
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 178fea1414ae708a5704490f4c49ec3320be9815.
+Merged into master as 15b7e76236c05555658ff9d2a9cc561579d5e2f2.
