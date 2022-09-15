@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.reproject: 0.8 -> 0.9
-Date: Thu, 15 Sep 2022 13:45:52 +0000
-Message-ID: <191333.patch.d45461d56c63@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.requests-mock: 1.9.3 -> 1.10.0
+Date: Thu, 15 Sep 2022 13:45:53 +0000
+Message-ID: <191333.patch.2ce96f4e54ec@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/d45461d56c634dd88e3f90995bebf4a4affee788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/2ce96f4e54ec017305a80b14456e00a1594cca71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reproject/default.nix | 4 ++--
+ pkgs/development/python-modules/requests-mock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
-index 02a6b149eb0b..1f75683a5b1d 100644
---- a/pkgs/development/python-modules/reproject/default.nix
-+++ b/pkgs/development/python-modules/reproject/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
+index 85d7c47baae3..85b9d9fe35fb 100644
+--- a/pkgs/development/python-modules/requests-mock/default.nix
++++ b/pkgs/development/python-modules/requests-mock/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "reproject";
--  version = "0.8";
-+  version = "0.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "requests-mock";
+-  version = "1.9.3";
++  version = "1.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Z54sY3R6GViTvMLHrJclrAZ1dH4/9bzIrgqDd9nFbJY=";
-+    hash = "sha256-zhjI4MjlCV9zR0nNcss+C36CZXY/imGsalfKMGacfi0=";
+-    sha256 = "8d72abe54546c1fc9696fa1516672f1031d72a55a1d66c85184f972a24ba0eba";
++    sha256 = "sha256-WcnDJBmp+xroPsJC2Y6InEW9fXpl1IN1zCQ+wIRBZYs=";
    };
  
-   nativeBuildInputs = [
+   patchPhase = ''
