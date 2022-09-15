@@ -1,32 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] protobuf: update to 3.21.x
-Date: Thu, 15 Sep 2022 14:30:23 +0000
-Message-ID: <191339.patch.6aa094d7535c@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.archinfo: 9.2.15 -> 9.2.18
+Date: Thu, 15 Sep 2022 14:30:24 +0000
+Message-ID: <191339.patch.b0312b879412@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/6aa094d7535caee5d6726b3da29799d307e40604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/b0312b879412c581372b704ddc76f9a0e4744f9c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for the latest python google-api-core version.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c418b06b7e1e..78c8b3cb65d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21155,7 +21155,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 263b99997149..fa91ebe356fa 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -8,7 +8,7 @@
  
-   prospector = callPackage ../development/tools/prospector { };
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.2.15";
++  version = "9.2.18";
+   format = "pyproject";
  
--  protobuf = protobuf3_19;
-+  protobuf = protobuf3_21;
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-K9EAyCvwgWhiZ+rkPKPGBr3lWYIIRCf0FAzPjIjrcU8=";
++    hash = "sha256-atLc02FoW2cmlvA/jzRsOeXEY9cyrSeLSl3+pO5nNKA=";
+   };
  
-   protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
-   protobuf3_20 = callPackage ../development/libraries/protobuf/3.20.nix { };
+   nativeBuildInputs = [
