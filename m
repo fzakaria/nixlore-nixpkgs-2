@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.168 -> 1.2.173
-Date: Thu, 15 Sep 2022 19:13:47 +0000
-Message-ID: <189893.c1248508347@nixpkgs.nixlore.dev>
-In-Reply-To: <189893@nixpkgs.nixlore.dev>
-References: <189893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx_cast_bridge: 0.2.0 -> 0.3.1
+Date: Thu, 15 Sep 2022 20:46:39 +0000
+Message-ID: <190011.r1109815670@nixpkgs.nixlore.dev>
+In-Reply-To: <190011@nixpkgs.nixlore.dev>
+References: <190011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189893#issuecomment-1248508347
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190011#pullrequestreview-1109815670
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/20
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
