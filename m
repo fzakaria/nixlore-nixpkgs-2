@@ -1,33 +1,22 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zbctl: init at 8.0.6
-Date: Thu, 15 Sep 2022 18:11:14 +0000
-Message-ID: <190114.rc972292286@nixpkgs.nixlore.dev>
-In-Reply-To: <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
-References: <190114@nixpkgs.nixlore.dev> <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
+Date: Thu, 15 Sep 2022 18:12:38 +0000
+Message-ID: <190172.rc972293454@nixpkgs.nixlore.dev>
+In-Reply-To: <190172.rc971539765@nixpkgs.nixlore.dev>
+References: <190172@nixpkgs.nixlore.dev> <190172.rc971539765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190114#discussion_r972292286
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#discussion_r972293454
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/zbctl/default.nix b/pkgs/tools/admin/zbctl/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    downloadPage = "https://github.com/camunda/zeebe/releases";
-> +    changelog = "https://github.com/camunda/zeebe/releases/tag/${version}";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    license = licenses.asl20;
-> +    platforms = [ "x86_64-darwin" "x86_64-linux" ];
-> +    maintainers = with maintainers; [ thetallestjj ];
-> +    longDescription = ''
-> +          A command line interface for Camunda Platform 8 designed to create and read resources inside a Zeebe broker.
+> diff --git a/nixos/tests/freshrss.nix b/nixos/tests/freshrss.nix
+> @@ -0,0 +1,18 @@
+> +import ./make-test-python.nix ({ lib, pkgs, ... }: {
+> +  name = "freshrss";
+> +  meta.maintainers = with lib.maintainers; [ etu ];
 
-Should indent this a bit less, so it looks something like this:
-
-```nix
-longDescription = ''
-  A command line interface...
-'';
-```
+Sure :laughing: I added myself.
+Migrating would be rather simple. simply move the `data`-folder to the parent (but remove everything first).
