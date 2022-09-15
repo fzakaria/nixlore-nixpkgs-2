@@ -1,29 +1,19 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mynewt-newtmgr: init at 1.10.0
-Date: Thu, 15 Sep 2022 03:56:43 +0000
-Message-ID: <191233.rc971498972@nixpkgs.nixlore.dev>
-In-Reply-To: <191233.patch.4b3f728f6d6c@nixpkgs.nixlore.dev>
-References: <191233@nixpkgs.nixlore.dev> <191233.patch.4b3f728f6d6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swapspace: init at 1.17
+Date: Thu, 15 Sep 2022 03:59:34 +0000
+Message-ID: <191225.c1247551611@nixpkgs.nixlore.dev>
+In-Reply-To: <191225@nixpkgs.nixlore.dev>
+References: <191225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233#discussion_r971498972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191225#issuecomment-1247551611
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mynewt-newtmgr/default.nix b/pkgs/tools/misc/mynewt-newtmgr/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    description = "Tool to communicate with devices running Mynewt OS";
-> +    longDescription = ''
-> +    Newt Manager (newtmgr) is the application tool that enables a user to
-> +    communicate with and manage remote devices running the Mynewt OS
-> +    '';
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ bezmuth ];
-> +    platforms = platforms.unix;
+Result of `nixpkgs-review pr 191225` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-`buildGoModule` sets `platforms` by default.
+  1 package built:
+
+- swapspace
