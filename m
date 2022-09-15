@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.wasabi: 0.9.1 -> 0.10.1
-Date: Thu, 15 Sep 2022 13:46:41 +0000
-Message-ID: <191333.patch.eeab55c2af14@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.websocket-client: 1.3.3 -> 1.4.1
+Date: Thu, 15 Sep 2022 13:46:42 +0000
+Message-ID: <191333.patch.2108742af389@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/eeab55c2af145b6c72065bc140f8f18059b28f80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/2108742af389b5c1cdcf29fc0e5d7ba76205994b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wasabi/default.nix | 4 ++--
+ pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wasabi/default.nix b/pkgs/development/python-modules/wasabi/default.nix
-index 16c89ae63a0d..2f751e8105e4 100644
---- a/pkgs/development/python-modules/wasabi/default.nix
-+++ b/pkgs/development/python-modules/wasabi/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+index a73703f12a11..1e1823095b0b 100644
+--- a/pkgs/development/python-modules/websocket-client/default.nix
++++ b/pkgs/development/python-modules/websocket-client/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "wasabi";
--  version = "0.9.1";
-+  version = "0.10.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "websocket-client";
+-  version = "1.3.3";
++  version = "1.4.1";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-rabxPptw7ya/lfrQ/r396+IAXimgitWPS7rjg6lymM8=";
-+    sha256 = "sha256-yONyeBvhknKUI4KxTZkxTRdVGNeCIFfLepcBDEJZ0kk=";
+-    sha256 = "sha256-1YxfKE1qm/g3natCMln+j4W3DV+l0pFtV5GoRZSxIrE=";
++    sha256 = "sha256-+WEetlyCQaZ/s3O+8ECzz4rTd6n2VGoStiC2UR6Oqe8=";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = [
