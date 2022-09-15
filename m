@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.12.1 -> 0.13.0
-Date: Thu, 15 Sep 2022 00:12:07 +0000
-Message-ID: <191155.merged.1663200727@nixpkgs.nixlore.dev>
-In-Reply-To: <191155@nixpkgs.nixlore.dev>
-References: <191155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] matrix-synapse: 1.66.0 -> 1.67.0
+Date: Thu, 15 Sep 2022 00:15:29 +0000
+Message-ID: <191250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191155
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191250
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca9a32177c0f817ff2812af20a0509f0dd0e3a67.
+Bot-based backport to `release-22.05`, triggered by a label in #191150.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191250
+base-commit: a083302d81557103200fd6f15ae4aba2ea0bafaa
