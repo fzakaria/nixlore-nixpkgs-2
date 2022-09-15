@@ -1,30 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] headphones: use other format
-Date: Thu, 15 Sep 2022 14:30:38 +0000
-Message-ID: <191339.patch.99e2cf4e9486@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.atenpdu: propagate async-timeout
+Date: Thu, 15 Sep 2022 14:30:39 +0000
+Message-ID: <191339.patch.557e932a6408@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/99e2cf4e9486607c9f392c0fd9b3e9110cf713dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/557e932a6408f5dfcaf803cc498237cbead9aae1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/headphones/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/atenpdu/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/headphones/default.nix b/pkgs/servers/headphones/default.nix
-index f39390f5ea92..9ebf04b80bdd 100644
---- a/pkgs/servers/headphones/default.nix
-+++ b/pkgs/servers/headphones/default.nix
-@@ -3,6 +3,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "headphones";
-   version = "0.6.0-beta.5";
-+  format = "other";
+diff --git a/pkgs/development/python-modules/atenpdu/default.nix b/pkgs/development/python-modules/atenpdu/default.nix
+index d2f4cc0af8ce..e14b68c35507 100644
+--- a/pkgs/development/python-modules/atenpdu/default.nix
++++ b/pkgs/development/python-modules/atenpdu/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, async-timeout
+ , pysnmp
+ }:
  
-   src = fetchFromGitHub {
-     owner = "rembo10";
+@@ -13,7 +14,10 @@ buildPythonPackage rec {
+     sha256 = "sha256-vvq8InmJUgvm/PpvZutpsBR3Fj1gR+xrkgfEGlw04Ek=";
+   };
+ 
+-  propagatedBuildInputs = [ pysnmp ];
++  propagatedBuildInputs = [
++    async-timeout
++    pysnmp
++  ];
+ 
+   # Project has no test
+   doCheck = false;
