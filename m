@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boulder: 2022-09-06 -> 2022-09-14
-Date: Wed, 14 Sep 2022 23:54:38 +0000
-Message-ID: <191248.patch.30e4ff085774@nixpkgs.nixlore.dev>
-In-Reply-To: <191248@nixpkgs.nixlore.dev>
-References: <191248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: revert to 7.1.0-47, add img2pdf to passthru.tests
+Date: Thu, 15 Sep 2022 00:04:41 +0000
+Message-ID: <191215.c1247417949@nixpkgs.nixlore.dev>
+In-Reply-To: <191215@nixpkgs.nixlore.dev>
+References: <191215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191248/commits/30e4ff0857749967e1acd50c75b9020517635669
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191215#issuecomment-1247417949
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/boulder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Did someone report the issue to the img2pdf upstream at https://gitlab.mister-muffin.de/josch/img2pdf?
 
-diff --git a/pkgs/tools/admin/boulder/default.nix b/pkgs/tools/admin/boulder/default.nix
-index b39e565eadd8..057c2ecb9277 100644
---- a/pkgs/tools/admin/boulder/default.nix
-+++ b/pkgs/tools/admin/boulder/default.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule rec {
-   pname = "boulder";
--  version = "2022-09-06";
-+  version = "2022-09-14";
- 
-   src = fetchFromGitHub {
-     owner = "letsencrypt";
-@@ -19,7 +19,7 @@ buildGoModule rec {
-       git rev-parse --short=8 HEAD 2>/dev/null >$out/COMMIT
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
--    hash = "sha256-BteHJAjIMPckbNIxgZCSSZV2iUc/yKVd0Px+S9ZwwUI=";
-+    hash = "sha256-AviTVALFI1+0cFohLLdaKR1Lw3b9yURIIlrzweuiN7w=";
-   };
- 
-   vendorHash = null;
+https://gitlab.mister-muffin.de/josch/img2pdf/issues/148
