@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.4 -> 0.6.5
-Date: Wed, 14 Sep 2022 21:50:25 +0000
-Message-ID: <188234.merged.1663192225@nixpkgs.nixlore.dev>
-In-Reply-To: <188234@nixpkgs.nixlore.dev>
-References: <188234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] holochain-launcher: init at 0.6.0
+Date: Thu, 15 Sep 2022 07:47:29 +0000
+Message-ID: <188265.c1247712091@nixpkgs.nixlore.dev>
+In-Reply-To: <188265@nixpkgs.nixlore.dev>
+References: <188265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188234
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188265#issuecomment-1247712091
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 78ef156de5e89f6cb6026831cf50c6c122e13c67.
+@SuperSandro2000 PTAL
