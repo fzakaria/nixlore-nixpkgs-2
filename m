@@ -1,95 +1,50 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/varnish: init
-Date: Thu, 15 Sep 2022 13:34:21 +0000
-Message-ID: <191331.patch.85e999f9023e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] varnish: add passthru.tests
+Date: Thu, 15 Sep 2022 13:34:22 +0000
+Message-ID: <191331.patch.4f968607f929@nixpkgs.nixlore.dev>
 In-Reply-To: <191331@nixpkgs.nixlore.dev>
 References: <191331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331/commits/85e999f9023e76255cde8e4bde2ec8e45266d93d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331/commits/4f968607f929e7abd877f733fdd5eebdb2004976
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  3 +++
- nixos/tests/varnish.nix   | 55 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 58 insertions(+)
- create mode 100644 nixos/tests/varnish.nix
+ pkgs/servers/varnish/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5ea2c94ccb1c..688ebb373b0d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -610,6 +610,9 @@ in {
-   user-home-mode = handleTest ./user-home-mode.nix {};
-   uwsgi = handleTest ./uwsgi.nix {};
-   v2ray = handleTest ./v2ray.nix {};
-+  varnish60 = handleTest ./varnish.nix { package = pkgs.varnish60; };
-+  varnish71 = handleTest ./varnish.nix { package = pkgs.varnish71; };
-+  varnish72 = handleTest ./varnish.nix { package = pkgs.varnish72; };
-   vault = handleTest ./vault.nix {};
-   vault-dev = handleTest ./vault-dev.nix {};
-   vault-postgresql = handleTest ./vault-postgresql.nix {};
-diff --git a/nixos/tests/varnish.nix b/nixos/tests/varnish.nix
-new file mode 100644
-index 000000000000..9dcdeec9d8c8
---- /dev/null
-+++ b/nixos/tests/varnish.nix
-@@ -0,0 +1,55 @@
-+{
-+  system ? builtins.currentSystem
-+, pkgs ? import ../.. { inherit system; }
-+, package
-+}:
-+import ./make-test-python.nix ({ pkgs, ... }: let
-+  testPath = pkgs.hello;
-+in {
-+  name = "varnish";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ ajs124 ];
-+  };
-+
-+  nodes = {
-+    varnish = { config, pkgs, ... }: {
-+        services.nix-serve = {
-+          enable = true;
-+        };
-+
-+        services.varnish = {
-+          inherit package;
-+          enable = true;
-+          http_address = "0.0.0.0:80";
-+          config = ''
-+            vcl 4.0;
-+
-+            backend nix-serve {
-+              .host = "127.0.0.1";
-+              .port = "${toString config.services.nix-serve.port}";
-+            }
-+          '';
-+        };
-+
-+        networking.firewall.allowedTCPPorts = [ 80 ];
-+        system.extraDependencies = [ testPath ];
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 3a3f0d95a512..26ab8ac6d8d3 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, pcre, pcre2, jemalloc, libxslt, groff, ncurses, pkg-config, readline, libedit
+-, coreutils, python3, makeWrapper }:
++, coreutils, python3, makeWrapper, nixosTests }:
+ 
+ let
+   common = { version, hash, extraNativeBuildInputs ? [] }:
+@@ -12,8 +12,6 @@ let
+         inherit hash;
+       };
+ 
+-      passthru.python = python3;
+-
+       nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx makeWrapper];
+       buildInputs = [
+         libxslt groff ncurses readline libedit python3
+@@ -37,6 +35,11 @@ let
+ 
+       outputs = [ "out" "dev" "man" ];
+ 
++      passthru = {
++        python = python3;
++        tests = nixosTests."varnish${builtins.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor version)}";
 +      };
 +
-+    client = { lib, ... }: {
-+      nix.settings = {
-+        require-sigs = false;
-+        substituters = lib.mkForce [ "http://varnish" ];
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    varnish.wait_for_open_port(80)
-+
-+    client.wait_until_succeeds("curl -f http://varnish/nix-cache-info");
-+
-+    client.wait_until_succeeds("nix-store -r ${testPath}");
-+    client.succeed("${testPath}/bin/hello");
-+  '';
-+})
+       meta = with lib; {
+         broken = stdenv.isDarwin;
+         description = "Web application accelerator also known as a caching HTTP reverse proxy";
