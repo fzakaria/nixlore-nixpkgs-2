@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.requests-mock: 1.9.3 -> 1.10.0
-Date: Thu, 15 Sep 2022 13:45:53 +0000
-Message-ID: <191333.patch.2ce96f4e54ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.rlax: 0.1.2 -> 0.1.4
+Date: Thu, 15 Sep 2022 13:45:54 +0000
+Message-ID: <191333.patch.61db326624dd@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/2ce96f4e54ec017305a80b14456e00a1594cca71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/61db326624ddbc8c369deb3bd004f42d2fef1d9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests-mock/default.nix | 4 ++--
+ pkgs/development/python-modules/rlax/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
-index 85d7c47baae3..85b9d9fe35fb 100644
---- a/pkgs/development/python-modules/requests-mock/default.nix
-+++ b/pkgs/development/python-modules/requests-mock/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
+index adff2f0ac5d3..c23f7d9cce3a 100644
+--- a/pkgs/development/python-modules/rlax/default.nix
++++ b/pkgs/development/python-modules/rlax/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "requests-mock";
--  version = "1.9.3";
-+  version = "1.10.0";
+   pname = "rlax";
+-  version = "0.1.2";
++  version = "0.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8d72abe54546c1fc9696fa1516672f1031d72a55a1d66c85184f972a24ba0eba";
-+    sha256 = "sha256-WcnDJBmp+xroPsJC2Y6InEW9fXpl1IN1zCQ+wIRBZYs=";
+-    sha256 = "sha256-hAG0idz5VkGVvxaJWoxlVZ8myeHF6ndDxB0SyJm7qV8=";
++    sha256 = "sha256-a4qyJ5W9fs4TSTQQZS/NptlcSr2Nhw0pvnk+sGEsbyY=";
    };
  
-   patchPhase = ''
+   buildInputs = [
