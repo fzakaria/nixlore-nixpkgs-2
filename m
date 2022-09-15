@@ -1,44 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.nunavut: relax pydsdl constraint
-Date: Thu, 15 Sep 2022 14:30:43 +0000
-Message-ID: <191339.patch.221754c5ca1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.widgetsnbextension: add jupyter-packaging to nativeBuildInputs
+Date: Thu, 15 Sep 2022 14:30:44 +0000
+Message-ID: <191339.patch.6e51c3ee475a@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/221754c5ca1b4a6734d91a73da6f9b3ecc2364d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/6e51c3ee475a06106eddf5431b38b073c5080a54
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nunavut/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/widgetsnbextension/default.nix   | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-index 117d5cfdd14f..5b8fb246641a 100644
---- a/pkgs/development/python-modules/nunavut/default.nix
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -10,14 +10,20 @@
-  buildPythonPackage rec {
-   pname = "nunavut";
-   version = "1.8.3";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-JI+0IpQWikE6vXfpZHWsVjx3JPaVJ/f4oAjTSNs1Wuk=";
+diff --git a/pkgs/development/python-modules/widgetsnbextension/default.nix b/pkgs/development/python-modules/widgetsnbextension/default.nix
+index 800851a87a34..7b077d14c58e 100644
+--- a/pkgs/development/python-modules/widgetsnbextension/default.nix
++++ b/pkgs/development/python-modules/widgetsnbextension/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, jupyter-packaging
+ , notebook
+ , ipywidgets
+ }:
+@@ -15,20 +16,16 @@ buildPythonPackage rec {
+     hash = "sha256-NIJIZMBisLMDCteCENta5qOWDfth1bJ1YtZjF3TeAoY=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pydsdl ~= 1.16" "pydsdl"
-+  '';
-+
-   propagatedBuildInputs = [
-     importlib-resources
-     pydsdl
+-  # setup.py claims to require notebook, but the source doesn't have any imports
+-  # in it.
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "'notebook>=4.4.1'," ""
+-  '';
+-
+-  propagatedBuildInputs = [ ];
++  nativeBuildInputs = [
++    jupyter-packaging
++  ];
+ 
+   # No tests in archive
+   doCheck = false;
+ 
+   meta = {
+     description = "IPython HTML widgets for Jupyter";
+-    homepage = "http://ipython.org/";
++    homepage = "https://github.com/jupyter-widgets/ipywidgets/tree/master/python/widgetsnbextension";
+     license = ipywidgets.meta.license; # Build from same repo
+     maintainers = with lib.maintainers; [ fridh ];
+   };
