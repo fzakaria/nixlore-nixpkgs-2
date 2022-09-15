@@ -1,38 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.aioresponses: propagate setuptools
-Date: Thu, 15 Sep 2022 14:30:27 +0000
-Message-ID: <191339.patch.12589b39b7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.schema-salad: mark as broken
+Date: Thu, 15 Sep 2022 14:30:28 +0000
+Message-ID: <191339.patch.62bc7297006e@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/12589b39b7a1fcb2e20a74cd92b454bdaa2988e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/62bc7297006e980d0ed4d1d979064ec7cd6254bf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Depends on an outdated version of mistune (pins <0.9, current is 2.0.4).
 ---
- pkgs/development/python-modules/aioresponses/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/schema-salad/default.nix            | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
-index a23b1eca77ca..3c2a0e48d329 100644
---- a/pkgs/development/python-modules/aioresponses/default.nix
-+++ b/pkgs/development/python-modules/aioresponses/default.nix
-@@ -7,6 +7,7 @@
- , pbr
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index d986c4ed69b5..ae1627f888f3 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -2,6 +2,7 @@
+ , black
+ , buildPythonPackage
+ , fetchPypi
++, setuptools-scm
+ , cachecontrol
+ , lockfile
+ , mistune
+@@ -23,6 +24,10 @@ buildPythonPackage rec {
+     hash = "sha256-18/xLIq1+yM8iQBIeXvRIO4A5GqZS/3qOKXmi439+sQ=";
+   };
  
- buildPythonPackage rec {
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
- 
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
    propagatedBuildInputs = [
-     aiohttp
-+    setuptools
-   ];
+     cachecontrol
+     lockfile
+@@ -35,6 +40,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ passthru.optional-dependencies.pycodegen;
  
-   checkInputs = [
++  preCheck = ''
++    rm tox.ini
++  '';
++
+   disabledTests = [
+     # Setup for these tests requires network access
+     "test_secondaryFiles"
+@@ -52,6 +61,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
++    broken = true; # disables on outdated version of mistune
+     description = "Semantic Annotations for Linked Avro Data";
+     homepage = "https://github.com/common-workflow-language/schema_salad";
+     license = with licenses; [ asl20 ];
