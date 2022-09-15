@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Thu, 15 Sep 2022 14:31:35 +0000
-Message-ID: <191171.rc972064949@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 14:31:36 +0000
+Message-ID: <191171.rc972064961@nixpkgs.nixlore.dev>
 In-Reply-To: <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
 References: <191171@nixpkgs.nixlore.dev> <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r972064949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r972064961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,8 +17,7 @@ Content-Transfer-Encoding: 8bit
 >  
 >    # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
 >    # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
-> -  shouldCheckMeta = config.checkMeta or false;
-> +  # That comment is 5 years old, I think it's time to default to true. See also #191124 ~piegames
 
 ```suggestion
+  # for why this defaulted to false. See also https://github.com/NixOS/nixpkgs/issues/191124 ~piegames
 ```
