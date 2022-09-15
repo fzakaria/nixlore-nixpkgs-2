@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: add version test
-Date: Thu, 15 Sep 2022 07:16:55 +0000
-Message-ID: <190532.merged.1663226215@nixpkgs.nixlore.dev>
-In-Reply-To: <190532@nixpkgs.nixlore.dev>
-References: <190532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
+Date: Thu, 15 Sep 2022 07:42:46 +0000
+Message-ID: <190496.c1247706857@nixpkgs.nixlore.dev>
+In-Reply-To: <190496@nixpkgs.nixlore.dev>
+References: <190496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190532
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496#issuecomment-1247706857
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37334fe09d4d592f8e82f11934dc9db375290f4e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/607
