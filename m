@@ -1,54 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.pydispatcher: 2.0.5 -> 2.0.6
-Date: Thu, 15 Sep 2022 13:45:23 +0000
-Message-ID: <191333.patch.ab1c0dc6048f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.pyfakefs: 4.6.2 -> 4.6.3
+Date: Thu, 15 Sep 2022 13:45:24 +0000
+Message-ID: <191333.patch.b226724c8597@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/ab1c0dc6048f653f291a5a5cd3edd7d5a67ae7d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/b226724c859759656b0befb0990e84cc3bb8df1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydispatcher/default.nix     | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydispatcher/default.nix b/pkgs/development/python-modules/pydispatcher/default.nix
-index d949b16d1057..902f39e6b970 100644
---- a/pkgs/development/python-modules/pydispatcher/default.nix
-+++ b/pkgs/development/python-modules/pydispatcher/default.nix
-@@ -1,23 +1,22 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pytest
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
+index 9f9dbe7fd7bf..bac9202a2b22 100644
+--- a/pkgs/development/python-modules/pyfakefs/default.nix
++++ b/pkgs/development/python-modules/pyfakefs/default.nix
+@@ -7,13 +7,13 @@
  }:
  
  buildPythonPackage rec {
--  version = "2.0.5";
-+  version = "2.0.6";
-   pname = "pydispatcher";
+-  version = "4.6.2";
++  version = "4.6.3";
+   pname = "pyfakefs";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
--    inherit pname version;
--    sha256 = "1bswbmhlbqdxlgbxlb6xrlm4k253sg8nvpl1whgsys8p3fg0cw2m";
-+    pname = "PyDispatcher";
-+    inherit version;
-+    hash = "sha256-PX5PQ8cAAKHcox+SaU6Z0BAZNPpuq11UVadYhY2G35U=";
+     inherit pname version;
+-    sha256 = "sha256-jdnIAgvNCB8llleoadXq+cynuzZzx/A7+uiyi751mbY=";
++    sha256 = "sha256-bfEqfPZXY3obA2vCAFlyfGQvkpkOkP7i+wA9qjzabKE=";
    };
  
--  checkInputs = [ pytest ];
--
--  checkPhase = ''
--    py.test
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage = "http://pydispatcher.sourceforge.net/";
+   postPatch = ''
