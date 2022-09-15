@@ -1,41 +1,40 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: enable Vulkan on Darwin
-Date: Thu, 15 Sep 2022 01:13:55 +0000
-Message-ID: <191255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: enable Vulkan on Darwin
+Date: Thu, 15 Sep 2022 01:13:56 +0000
+Message-ID: <191255.patch.913c322cc9da@nixpkgs.nixlore.dev>
+In-Reply-To: <191255@nixpkgs.nixlore.dev>
+References: <191255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191255/commits/913c322cc9dae15e2b1ad902d25cbc4121b06501
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enable Vulkan on Darwin by default now that MoltenVK builds without requiring Xcode. This undoes the change #169782, though it leaves vkd3d disabled by default because it doesn’t really work with MoltenVK yet.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191255
-base-commit: e731e6638c7726241c352c74bc7f860872e4cbd2
+ pkgs/top-level/wine-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
+index d50b979fdcec..c133e1472ebc 100644
+--- a/pkgs/top-level/wine-packages.nix
++++ b/pkgs/top-level/wine-packages.nix
+@@ -12,8 +12,7 @@ rec {
+     fontconfigSupport = stdenv.isLinux;
+     alsaSupport = stdenv.isLinux;
+     openglSupport = true;
+-    # Works on Darwin but disabled by default to prevent Hydra build failures due to MoltenVK.
+-    vulkanSupport = stdenv.isLinux;
++    vulkanSupport = true;
+     tlsSupport = true;
+     cupsSupport = true;
+     dbusSupport = stdenv.isLinux;
+@@ -41,7 +40,6 @@ rec {
+     gphoto2Support = true;
+     krb5Support = true;
+     ldapSupport = true;
+-    # Works on Darwin but disabled by default to prevent Hydra build failures due to MoltenVK.
+     vkd3dSupport = stdenv.isLinux;
+     embedInstallers = true;
+   };
