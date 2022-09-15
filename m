@@ -1,34 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.amqtt: relax transitions constraint
-Date: Thu, 15 Sep 2022 14:30:21 +0000
-Message-ID: <191339.patch.39feebbf61cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pluggy: use pyproject format
+Date: Thu, 15 Sep 2022 14:30:22 +0000
+Message-ID: <191339.patch.e7cf8da2d06a@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/39feebbf61cb937eafa23cbb486acc0244cca416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/e7cf8da2d06a6e8f78e364d3eb42d02df578c13a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amqtt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/pluggy/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amqtt/default.nix b/pkgs/development/python-modules/amqtt/default.nix
-index 71c07c07cc9b..5e42a6ea1f5b 100644
---- a/pkgs/development/python-modules/amqtt/default.nix
-+++ b/pkgs/development/python-modules/amqtt/default.nix
-@@ -29,6 +29,11 @@ buildPythonPackage rec {
-     hash = "sha256-8T1XhBSOiArlUQbQ41LsUogDgOurLhf+M8mjIrrAC4s=";
+diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
+index 8d1fcbed3a7f..46aebb519500 100644
+--- a/pkgs/development/python-modules/pluggy/default.nix
++++ b/pkgs/development/python-modules/pluggy/default.nix
+@@ -9,25 +9,22 @@
+ buildPythonPackage rec {
+   pname = "pluggy";
+   version = "1.0.0";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "4224373bacce55f955a878bf9cfa763c1e360858e330072059e10bad68531159";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'transitions = "^0.8.0"' 'transitions = "*"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
+-  checkPhase = ''
+-    py.test
+-  '';
+-
+-  # To prevent infinite recursion with pytest
+-  doCheck = false;
+-
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
    ];
+ 
++  # To prevent infinite recursion with pytest
++  doCheck = false;
++
+   meta = {
+     description = "Plugin and hook calling mechanisms for Python";
+     homepage = "https://github.com/pytest-dev/pluggy";
