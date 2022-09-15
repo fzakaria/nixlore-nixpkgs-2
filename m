@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.85.0 -> 0.86.0
-Date: Thu, 15 Sep 2022 02:34:23 +0000
-Message-ID: <191262.patch.e5299b3ae1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <191262@nixpkgs.nixlore.dev>
-References: <191262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-sdk-crypto-nodejs: init at 0.1.0-beta.2
+Date: Thu, 15 Sep 2022 02:36:57 +0000
+Message-ID: <191129.c1247508145@nixpkgs.nixlore.dev>
+In-Reply-To: <191129@nixpkgs.nixlore.dev>
+References: <191129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191262/commits/e5299b3ae1fc97b5c6072f2affef8caf9712d030
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191129#issuecomment-1247508145
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/cirrus-cli/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@pacien I took care of the `matrix-sdk-crypto-nodejs` changes we discussed -- let me know what you think.
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index 4df160fff301..60bda337d03f 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.85.0";
-+  version = "0.86.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hFL7ImtaQrNeoxNLE/RL79SHRBHSit1dQ6Wn8gq8dns=";
-+    sha256 = "sha256-ilQNwxqi7PMj6zgJ7SbpKfHDiTEjfIey3jV/Owrbddc=";
-   };
- 
-   vendorSha256 = "sha256-GRCcKIUimPFdeAhnz6RC5arZ0E+z+SpaAC1uDaxpJkI=";
+Still not sure about `napi-rs-cli`, though...
