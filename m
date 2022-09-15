@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.mirage-unix:_4.0.1_=E2=86=92_5.0.?= =?utf-8?q?1;_mirage-crypto:_0.10.5_=E2=86=92_0.10.7?=
-Date: Thu, 15 Sep 2022 14:33:23 +0000
-Message-ID: <191157.rc972067178@nixpkgs.nixlore.dev>
-In-Reply-To: <191157.rc971983087@nixpkgs.nixlore.dev>
-References: <191157@nixpkgs.nixlore.dev> <191157.rc971983087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Thu, 15 Sep 2022 14:33:40 +0000
+Message-ID: <191171.c1248189993@nixpkgs.nixlore.dev>
+In-Reply-To: <191171@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191157#discussion_r972067178
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1248189993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-> @@ -1,23 +1,21 @@
-> [...]
->  
->  buildDunePackage rec {
-> -  minimumOCamlVersion = "4.08";
-> +  minimalOCamlVersion = "4.08";
->  
->    pname = "mirage-crypto";
-> -  version = "0.10.5";
-> +  version = "0.10.6";
-
-Added an update.
+@ofborg eval
