@@ -1,21 +1,15 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-sql-cli: init at 0.1.4
-Date: Thu, 15 Sep 2022 13:07:34 +0000
-Message-ID: <189855.c1248077988@nixpkgs.nixlore.dev>
-In-Reply-To: <189855@nixpkgs.nixlore.dev>
-References: <189855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: add serve.virtualRoot option
+Date: Thu, 15 Sep 2022 13:17:25 +0000
+Message-ID: <189756.c1248089422@nixpkgs.nixlore.dev>
+In-Reply-To: <189756@nixpkgs.nixlore.dev>
+References: <189756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189855#issuecomment-1248077988
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189756#issuecomment-1248089422
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 189855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- databricks-sql-cli
-- python310Packages.databricks-sql-connector
-- python39Packages.databricks-sql-connector
+Diff looks good to me. I'm not currently operating a mailman server I could test this on though.
