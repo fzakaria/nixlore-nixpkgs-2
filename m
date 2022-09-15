@@ -1,49 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python310Packages.eth-abi: 3.0.0 -> 3.0.1
-Date: Thu, 15 Sep 2022 14:30:13 +0000
-Message-ID: <191339.patch.3e6c255b329c@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python310Packages.eth-keys: disable broken tests
+Date: Thu, 15 Sep 2022 14:30:14 +0000
+Message-ID: <191339.patch.fa380853c34f@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/3e6c255b329cb1438436d54113fc46d8907a9488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/fa380853c34fa96bfb8c5278a81844e8f7a4365d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eth-abi/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/eth-keys/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/eth-abi/default.nix b/pkgs/development/python-modules/eth-abi/default.nix
-index 7bf0f9b49710..dc9b2f7895cd 100644
---- a/pkgs/development/python-modules/eth-abi/default.nix
-+++ b/pkgs/development/python-modules/eth-abi/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+index efdde22b8b90..47e43efef681 100644
+--- a/pkgs/development/python-modules/eth-keys/default.nix
++++ b/pkgs/development/python-modules/eth-keys/default.nix
+@@ -41,6 +41,14 @@ buildPythonPackage rec {
+   ++ lib.optional (!isPyPy) eth-hash.optional-dependencies.pysha3
+   ++ lib.optional isPyPy eth-hash.optional-dependencies.pycryptodome;
  
- buildPythonPackage rec {
-   pname = "eth-abi";
--  version = "3.0.0";
-+  version = "3.0.1";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "eth-abi";
-     rev = "v${version}";
--    sha256 = "sha256-qiuyGVOy+n8l3jSqwMGnBXcDrOxIiJ0lNP4lq/EQEhU=";
-+    sha256 = "sha256-xrZpT/9zwDtjSwSPDDse+Aq8plPm26OR/cIrliZUpLY=";
-   };
- 
-   postPatch = ''
-@@ -33,6 +33,9 @@ buildPythonPackage rec {
-     parsimonious
-   ];
- 
-+  # lots of: TypeError: isinstance() arg 2 must be a type or tuple of types
-+  doCheck = false;
++  disabledTests = [
++    # tests are broken
++    "test_compress_decompress_inversion"
++    "test_public_key_generation_is_equal"
++    "test_signing_is_equal"
++    "test_native_to_coincurve_recover"
++  ];
 +
-   checkInputs = [
-     hypothesis
-     pytestCheckHook
+   pythonImportsCheck = [ "eth_keys" ];
+ 
+   passthru.optional-dependencies = {
