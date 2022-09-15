@@ -1,15 +1,15 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6: darwin / macOS support
-Date: Thu, 15 Sep 2022 05:52:56 +0000
-Message-ID: <188938.c1247614407@nixpkgs.nixlore.dev>
-In-Reply-To: <188938@nixpkgs.nixlore.dev>
-References: <188938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klee: use the same LLVM version for clang
+Date: Thu, 15 Sep 2022 07:36:25 +0000
+Message-ID: <188924.merged.1663227385@nixpkgs.nixlore.dev>
+In-Reply-To: <188924@nixpkgs.nixlore.dev>
+References: <188924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188938#issuecomment-1247614407
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188924
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, interesting. Thanks @veprbl!
+Merged into master as 42dc5a726975e7d6d8c101082802bce687b83505.
