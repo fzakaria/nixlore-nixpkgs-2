@@ -1,23 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add a suggestion to use networkd options
-Date: Thu, 15 Sep 2022 16:35:03 +0000
-Message-ID: <191352.rc972209218@nixpkgs.nixlore.dev>
-In-Reply-To: <191352.rc972208471@nixpkgs.nixlore.dev>
-References: <191352@nixpkgs.nixlore.dev> <191352.rc972208471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] fetchzip: don't error out if the directory inside the archive starts with a .
+Date: Thu, 15 Sep 2022 16:41:21 +0000
+Message-ID: <191342.c1248351965@nixpkgs.nixlore.dev>
+In-Reply-To: <191342@nixpkgs.nixlore.dev>
+References: <191342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191352#discussion_r972209218
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191342#issuecomment-1248351965
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -436,7 +436,13 @@ in
->      networking.wireguard = {
->  
->        enable = mkOption {
-> -        description = lib.mdDoc "Whether to enable WireGuard.";
-> +        description = lib.mdDoc ''
-
-Also the inclusion of wireguard-tools in systemPackages (especially for key generation) could similarly make sense.
+sorry, i thought it would cause a mass rebuild because a lot of things use fetchzip, but remembered that fetchurl/zip calls are content addressed. Is there a way to unrequest review?
