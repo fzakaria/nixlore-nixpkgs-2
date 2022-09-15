@@ -1,80 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.openapi-spec-validator: 0.4.0 -> 0.5.1
-Date: Thu, 15 Sep 2022 14:30:06 +0000
-Message-ID: <191339.patch.504d0e24f323@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.dateparser: fix regex compatibility
+Date: Thu, 15 Sep 2022 14:30:07 +0000
+Message-ID: <191339.patch.fc7fafcbf0ac@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/504d0e24f32372533f858be7ac0145549de14f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/fc7fafcbf0ace64b3016ea65241a6855532bbf2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.5.1
-https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.5.0
----
- .../openapi-spec-validator/default.nix         | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Patch by thmo (THomas Moschny) taken from
+https://github.com/scrapinghub/dateparser/issues/1045#issuecomment-1129846022.
 
-diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-index 2edd46419654..6ee3de6cc37e 100644
---- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
-+++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-@@ -4,7 +4,10 @@
- , poetry-core
- 
- # propagates
-+, importlib-resources
- , jsonschema
-+, jsonschema-spec
-+, lazy-object-proxy
- , openapi-schema-validator
- , pyyaml
- 
-@@ -18,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "openapi-spec-validator";
--  version = "0.4.0";
-+  version = "0.5.1";
-   format = "pyproject";
- 
-   # no tests via pypi sdist
-@@ -26,20 +29,18 @@ buildPythonPackage rec {
-     owner = "p1c2u";
-     repo = pname;
-     rev = version;
--    hash = "sha256-mGgHlDZTUo72RNZ/448gkGdza4EntYU9YoBpSKDUCeA=";
-+    hash = "sha256-8VhD57dNG0XrPUdcq39GEfHUAgdDwJ8nv+Lp57OpTLg=";
+Also relaxes the regex version constraint.
+---
+ .../development/python-modules/dateparser/default.nix |  8 ++++++++
+ .../python-modules/dateparser/regex-compat.patch      | 11 +++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dateparser/regex-compat.patch
+
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index 6d113b178c5a..5c151d518bb9 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -29,7 +29,15 @@ buildPythonPackage rec {
+     sha256 = "sha256-bDup3q93Zq+pvwsy/lQy2byOMjG6C/+7813hWQMbZRU=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'openapi-schema-validator = "^0.2.0"' 'openapi-schema-validator = "*"'
--  '';
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
- 
-   propagatedBuildInputs = [
-+    importlib-resources
-     jsonschema
-+    jsonschema-spec
-+    lazy-object-proxy
-     openapi-schema-validator
-     pyyaml
-   ];
-@@ -69,8 +70,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/p1c2u/openapi-spec-validator";
-+    changelog = "https://github.com/p1c2u/openapi-spec-validator/releases/tag/${version}";
-     description = "Validates OpenAPI Specs against the OpenAPI 2.0 (aka Swagger) and OpenAPI 3.0.0 specification";
-+    homepage = "https://github.com/p1c2u/openapi-spec-validator";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ rvl ];
-   };
++  patches = [
++    ./regex-compat.patch
++  ];
++
+   postPatch = ''
++    substituteInPlace setup.py --replace \
++      'regex !=2019.02.19,!=2021.8.27,<2022.3.15' \
++      'regex'
++
+     # https://github.com/scrapinghub/dateparser/issues/1053
+     substituteInPlace tests/test_search.py --replace \
+       "('June 2020', datetime.datetime(2020, 6, datetime.datetime.utcnow().day, 0, 0))," \
+diff --git a/pkgs/development/python-modules/dateparser/regex-compat.patch b/pkgs/development/python-modules/dateparser/regex-compat.patch
+new file mode 100644
+index 000000000000..4c69d14f1023
+--- /dev/null
++++ b/pkgs/development/python-modules/dateparser/regex-compat.patch
+@@ -0,0 +1,11 @@
++--- a/dateparser/languages/locale.py
+++++ b/dateparser/languages/locale.py
++@@ -169,7 +169,7 @@ class Locale:
++             if normalize:
++                 value = list(map(normalize_unicode, value))
++             pattern = '|'.join(sorted(value, key=len, reverse=True))
++-            pattern = DIGIT_GROUP_PATTERN.sub(r'?P<n>\d+', pattern)
+++            pattern = pattern.replace(r'\d+', r'?P<n>\d+')
++             pattern = re.compile(r'^(?:{})$'.format(pattern), re.UNICODE | re.IGNORECASE)
++             relative_dictionary[pattern] = key
++         return relative_dictionary
