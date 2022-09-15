@@ -1,43 +1,37 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next-22.05] sage: override python limit on int<->str conversions
-Date: Thu, 15 Sep 2022 15:58:27 +0000
-Message-ID: <191348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: override python limit on int<->str conversions
+Date: Thu, 15 Sep 2022 15:58:28 +0000
+Message-ID: <191348.patch.551a4ab37c33@nixpkgs.nixlore.dev>
+In-Reply-To: <191348@nixpkgs.nixlore.dev>
+References: <191348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191348/commits/551a4ab37c33afe1106820607a5524f2c045c3b1
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Python uses a quadratic algorithm for converting strings to ints and vice-versa. Python 3.10.7 "fixes" that by throwing an exception if asked to convert numbers with more than 4300 digits, which is a disaster for anything Sage-related, but it also adds an escape hatch to override the 4300 limit. This imports an upstream Sage patch to set that limit to 0 (i.e., unlimited).
-
-The Python change was backported (to 3.9.14, 3.8.14 and 3.7.14), so we might need to backport the Sage patch to 22.05 in the future.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191348
-base-commit: d6a2830661fcf4b62896547bc6f718007702531c
+ pkgs/applications/science/math/sage/sage-src.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 95da9b26e54e..974d6c161b5f 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -117,6 +117,14 @@ stdenv.mkDerivation rec {
+     # 5.0 hits nixpkgs.
+     # https://github.com/sphinx-doc/sphinx/pull/10372
+     ./patches/docutils-0.18.1-deprecation.patch
++
++    # https://trac.sagemath.org/ticket/34506
++    (fetchSageDiff {
++      name = "python-unlimited-str-to-int-conversion.patch";
++      base = "9.7.rc1";
++      rev = "20f06e6eb4bdd093fe952911bb568f7ebf9141f1";
++      sha256 = "sha256-FiUJdE8FGBDBO27OFp1KY3ToRHOz4nDUjlDZ0bx9jyM=";
++    })
+   ];
+ 
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
