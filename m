@@ -1,38 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.requirements-parser: propagate setuptools
-Date: Thu, 15 Sep 2022 14:30:25 +0000
-Message-ID: <191339.patch.266ce4914f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.javaproperties: add setuptools to nativeBuildInputs
+Date: Thu, 15 Sep 2022 14:30:26 +0000
+Message-ID: <191339.patch.173569088a94@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/266ce4914f64ec96fce44a75c1a65ad419b329ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/173569088a94c7e7beb3f770aebfdfe3aec5519e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and migrate checkphase to the pytest hook.
 ---
- pkgs/development/python-modules/requirements-parser/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/javaproperties/default.nix | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requirements-parser/default.nix b/pkgs/development/python-modules/requirements-parser/default.nix
-index 3d51f4741af6..3e26c91014a4 100644
---- a/pkgs/development/python-modules/requirements-parser/default.nix
-+++ b/pkgs/development/python-modules/requirements-parser/default.nix
-@@ -4,6 +4,7 @@
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- , types-setuptools
+diff --git a/pkgs/development/python-modules/javaproperties/default.nix b/pkgs/development/python-modules/javaproperties/default.nix
+index 6b2bac8ad65f..3132c873246f 100644
+--- a/pkgs/development/python-modules/javaproperties/default.nix
++++ b/pkgs/development/python-modules/javaproperties/default.nix
+@@ -1,7 +1,9 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
+ , setuptools
+ , six
+-, pytest
++, pytestCheckHook
+ , python-dateutil
  }:
  
-@@ -26,6 +27,7 @@ buildPythonPackage rec {
-   ];
+@@ -17,14 +19,26 @@ buildPythonPackage rec {
+     sha256 = "16rcdw5gd4a21v2xb1j166lc9z2dqcv68gqvk5mvpnm0x6nwadgp";
+   };
  
-   propagatedBuildInputs = [
+-  nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ six ];
++  nativeBuildInputs = [
 +    setuptools
-     types-setuptools
-   ];
++  ];
  
+-  checkInputs = [ python-dateutil pytest ];
+-  checkPhase = ''
+-    rm tox.ini
+-    pytest -k 'not dumps and not time' --ignore=test/test_propclass.py
+-  '';
++  propagatedBuildInputs = [
++    six
++  ];
++
++  checkInputs = [
++    python-dateutil
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "time"
++  ];
++
++  disabledTestPaths = [
++    "test/test_propclass.py"
++  ];
+ 
+   meta = with lib; {
+     description = "Microsoft Azure API Management Client Library for Python";
