@@ -1,39 +1,73 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dufs: init at 0.30.0
-Date: Thu, 15 Sep 2022 15:50:32 +0000
-Message-ID: <191347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dufs: init at 0.30.0
+Date: Thu, 15 Sep 2022 15:50:33 +0000
+Message-ID: <191347.patch.664cfba168b9@nixpkgs.nixlore.dev>
+In-Reply-To: <191347@nixpkgs.nixlore.dev>
+References: <191347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191347/commits/664cfba168b9c0f4205f82dcf45ef0fd6f547f84
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191347
-base-commit: 467132e5ab10f122fbe313ebcc31eeaca65fae42
+ pkgs/servers/http/dufs/default.nix | 32 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 ++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/http/dufs/default.nix
+
+diff --git a/pkgs/servers/http/dufs/default.nix b/pkgs/servers/http/dufs/default.nix
+new file mode 100644
+index 000000000000..c89ccb8c7b13
+--- /dev/null
++++ b/pkgs/servers/http/dufs/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, fetchFromGitHub, rustPlatform, Security, openssl, pkg-config }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dufs";
++  version = "0.30.0";
++
++  src = fetchFromGitHub {
++    owner = "sigoden";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-UJ93yUJqxkP+PyUrhKkjV90vr55MemC1zRbzh/gFqPU=";
++  };
++
++  cargoSha256 = "sha256-dyn0wj11MC9NYwULsR6ytYUl+8wsRkVLBIwcgM5mMNQ=";
++
++  nativeBuildInputs = lib.optionals stdenv.isLinux [
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
++  ];
++
++  meta = with lib; {
++    description = "A file server that supports static serving, uploading, searching, accessing control, webdav";
++    homepage = "https://github.com/sigoden/dufs";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = [ maintainers.holymonson ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbcaac916526..f5a0f777f42a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -446,6 +446,10 @@ with pkgs;
+ 
+   dsq = callPackage ../tools/misc/dsq { };
+ 
++  dufs = callPackage ../servers/http/dufs {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   each = callPackage ../tools/text/each { };
+ 
+   eclipse-mat = callPackage ../development/tools/eclipse-mat { };
