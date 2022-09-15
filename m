@@ -1,38 +1,35 @@
-From: =?utf-8?b?S3Jpc3RvZmZlciBLLiBGw7hsbGVzZGFs?= <kristoffer.follesdal@eviny.no>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prometheus-flask-exporter: 0.18.1 -> 0.20.3
-Date: Thu, 15 Sep 2022 17:57:02 +0000
-Message-ID: <191363.patch.e201179a17ab@nixpkgs.nixlore.dev>
-In-Reply-To: <191363@nixpkgs.nixlore.dev>
-References: <191363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] linux: 5.19.8 -> 5.19.9
+Date: Thu, 15 Sep 2022 17:59:49 +0000
+Message-ID: <191364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191363/commits/e201179a17ab67bae9427506f4400eac883891a6
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191364
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/prometheus-flask-exporter/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+linux: 5.19.8 -> 5.19.9
 
-diff --git a/pkgs/development/python-modules/prometheus-flask-exporter/default.nix b/pkgs/development/python-modules/prometheus-flask-exporter/default.nix
-index 7abb9670ac8a..09891d0d4bbb 100644
---- a/pkgs/development/python-modules/prometheus-flask-exporter/default.nix
-+++ b/pkgs/development/python-modules/prometheus-flask-exporter/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "prometheus-flask-exporter";
--  version = "0.18.1";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "rycus86";
-     repo = "prometheus_flask_exporter";
-     rev = version;
--    sha256 = "1dwisp681w0f6zf0000rxd3ksdb48zb9mr38qfdqk2ir24y8w370";
-+    sha256 = "sha256-l9Iw9fvXQMXzq1y/4Dml8uLPJWyqX6SDIXptJVw3cVQ=";
-   };
- 
-   propagatedBuildInputs = [ flask prometheus-client ];
+(2022-09-15)
+
+Commits:
+* linux: 5.19.8 -> 5.19.9
+* linux: 5.4.212 -> 5.4.213
+* linux: 5.15.67 -> 5.15.68
+* linux: 5.10.142 -> 5.10.143
+* linux: 4.9.327 -> 4.9.328
+* linux: 4.19.257 -> 4.19.258
+* linux: 4.14.292 -> 4.14.293
+* linux_latest-libre: 18904 -> 18911
+
+Notice: I have used the update script at: `pkgs/os-specific/linux/kernel/update.sh`
+
+But failed for: `linux-5.19.8-hardened2`
+
+![image](https://user-images.githubusercontent.com/5861043/190476718-992be0b7-be28-4368-a5b7-97b795e630b4.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191364
+base-commit: 454887a35de6317a30be284e8adc2d2f6d8a07c4
