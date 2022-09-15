@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] varnish72: init at 7.2.0
-Date: Thu, 15 Sep 2022 23:05:07 +0000
-Message-ID: <191331.c1248732999@nixpkgs.nixlore.dev>
-In-Reply-To: <191331@nixpkgs.nixlore.dev>
-References: <191331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaynotificationcenter: 0.6.3 -> 0.7.1
+Date: Thu, 15 Sep 2022 23:07:16 +0000
+Message-ID: <191397.c1248734143@nixpkgs.nixlore.dev>
+In-Reply-To: <191397@nixpkgs.nixlore.dev>
+References: <191397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331#issuecomment-1248732999
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191397#issuecomment-1248734143
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that problem not solved by the `finalAttrs` feature? https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+Result of `nixpkgs-review pr 191397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- swaynotificationcenter
