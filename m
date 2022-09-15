@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] messer-slim: 4.0 -> 4.0.1
-Date: Thu, 15 Sep 2022 22:28:36 +0000
-Message-ID: <191403.patch.9da745bfaf36@nixpkgs.nixlore.dev>
-In-Reply-To: <191403@nixpkgs.nixlore.dev>
-References: <191403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.oauthlib: add some key reverse dependencies to `passthru.tests`
+Date: Thu, 15 Sep 2022 22:29:58 +0000
+Message-ID: <191404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191403/commits/9da745bfaf36534edeef890cbfeeca0b4584cde3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191404
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/messer-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/biology/messer-slim/default.nix b/pkgs/applications/science/biology/messer-slim/default.nix
-index 3b12e12a2258..456e8f42dbac 100644
---- a/pkgs/applications/science/biology/messer-slim/default.nix
-+++ b/pkgs/applications/science/biology/messer-slim/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, cmake, gcc, gcc-unwrapped }:
- 
- stdenv.mkDerivation rec {
--  version = "4.0";
-+  version = "4.0.1";
-   pname = "messer-slim";
- 
-   src = fetchFromGitHub {
-     owner = "MesserLab";
-     repo = "SLiM";
-     rev = "v${version}";
--    sha256 = "sha256-2iEflSDknlQtCLz2MvEZExOT+MQlEYOMY2JI0XE6mw0=";
-+    sha256 = "sha256-KC9MbIJi//ZYreoRS+DED8eQW7e4IPvGT+rLI+f7Zrk=";
-   };
- 
-   nativeBuildInputs = [ cmake gcc gcc-unwrapped ];
+Packages which have a large number of reverse dependencies are infeasible to do a full `nixpkgs-review` for, so it's useful to have some suggested testing targets for reviewers.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191404
+base-commit: 4c526726994203c7df93723237a31a4ef86903fd
