@@ -1,43 +1,38 @@
-From: "abehidek" <abehidek@users.noreply.github.com>
+From: "Abe Hidek" <hidek.abe@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocketbase: 0.6.0 -> 0.7.2
-Date: Thu, 15 Sep 2022 11:44:23 +0000
-Message-ID: <191322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocketbase: 0.6.0 -> 0.7.2
+Date: Thu, 15 Sep 2022 11:44:24 +0000
+Message-ID: <191322.patch.ec815f693699@nixpkgs.nixlore.dev>
+In-Reply-To: <191322@nixpkgs.nixlore.dev>
+References: <191322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191322/commits/ec815f69369975c6f39ef11f89ccc92db7bf434e
 X-GitHub-Login: abehidek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Change pocketbase version, 0.6.0 -> 0.7.2.
-
-[Changelog](https://github.com/pocketbase/pocketbase/releases/tag/v0.7.2)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191322
-base-commit: ba4fa1f28600caf0442adef05f872526311ff2b9
+ pkgs/servers/pocketbase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pocketbase/default.nix b/pkgs/servers/pocketbase/default.nix
+index 8b5d876dcadc..aaacf7ef6891 100644
+--- a/pkgs/servers/pocketbase/default.nix
++++ b/pkgs/servers/pocketbase/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "pocketbase";
+-  version = "0.6.0";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pocketbase";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-sDq8i79Ndwi5hLidukqnuuShCRCE7kxaiOQy29bJQCw=";
++    sha256 = "sha256-T7gK3UycEUVKKNklLzcH1ST0x4KzqOUGz8zJCimNcjY=";
+   };
+ 
+   vendorSha256 = "sha256-Ty06TegTT4BILgH0MpnxINxBQMW0zi0ItptHmDqKW1k=";
