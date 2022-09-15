@@ -1,32 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python310Packages.py-eth-sig-utils: disable tests
-Date: Thu, 15 Sep 2022 14:30:15 +0000
-Message-ID: <191339.patch.227920fe6b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pylama: propagate setuptools for pkg_resources import
+Date: Thu, 15 Sep 2022 14:30:16 +0000
+Message-ID: <191339.patch.72b054907488@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/227920fe6b77ff7e0c0032d075dbbacc6d8f32ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/72b05490748832db812be179cb0dc774fd23c0f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-eth-sig-utils/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/pylama/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/py-eth-sig-utils/default.nix b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-index 1dfc8904fe00..3ef63cd1926e 100644
---- a/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-+++ b/pkgs/development/python-modules/py-eth-sig-utils/default.nix
-@@ -26,6 +26,9 @@ buildPythonPackage rec {
-     rlp
+diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
+index 41e2b86202d7..5875112c99fd 100644
+--- a/pkgs/development/python-modules/pylama/default.nix
++++ b/pkgs/development/python-modules/pylama/default.nix
+@@ -10,6 +10,7 @@
+ , pydocstyle
+ , pyflakes
+ , vulture
++, setuptools
+ , isort
+ , pylint
+ , pytestCheckHook
+@@ -43,6 +44,7 @@ let pylama = buildPythonPackage rec {
+     pycodestyle
+     pydocstyle
+     pyflakes
++    setuptools
+     vulture
    ];
  
-+  # lots of: isinstance() arg 2 must be a type or tuple of types
-+  doCheck = false;
-+
-   checkPhase = ''
-     ${python.interpreter} -m unittest
-   '';
