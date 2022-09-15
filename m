@@ -1,59 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.termcolor: 1.1.0 -> 2.0.1
-Date: Thu, 15 Sep 2022 13:46:21 +0000
-Message-ID: <191333.patch.3bd6f99b3e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.thinc: 8.1.0 -> 8.1.1
+Date: Thu, 15 Sep 2022 13:46:22 +0000
+Message-ID: <191333.patch.db8a25345606@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/3bd6f99b3e2c83209a9492cfc7aacbd866cf3b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/db8a2534560618752d3cb2a8c90d7e9afc244c93
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/termcolor/default.nix      | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
-index e440dab114fa..b1cfc0dc0461 100644
---- a/pkgs/development/python-modules/termcolor/default.nix
-+++ b/pkgs/development/python-modules/termcolor/default.nix
-@@ -1,17 +1,34 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, hatch-vcs
-+, hatchling
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 79faa769ddf3..51ee2803f3cf 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -30,14 +30,14 @@
  
  buildPythonPackage rec {
-   pname = "termcolor";
--  version = "1.1.0";
-+  version = "2.0.1";
-+  format = "pyproject";
+   pname = "thinc";
+-  version = "8.1.0";
++  version = "8.1.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1d6d69ce66211143803fbc56652b41d73b4a400a2891d7bf7a1cdf4c02de613b";
-+    sha256 = "sha256-ayz3aekzZKJnbh3lanwM/yz1vQfzfpzICw3WMg6/44g=";
+-    sha256 = "sha256-6q6pHcVsBBUWqCnEYEI6iu9TVwAWEMjWOVvOldglSgs=";
++    sha256 = "sha256-m5AoKYTzy6rJjgNn3xsa+eSDYjG8Bj361yQqnQ3VK80=";
    };
  
-+  nativeBuildInputs = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  pythonImportsCheck = [
-+    "termcolor"
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-   meta = with lib; {
-     description = "Termcolor";
-     homepage = "https://pypi.python.org/pypi/termcolor";
+   postPatch = ''
