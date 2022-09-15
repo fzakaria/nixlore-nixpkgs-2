@@ -1,23 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "berryp" <berryp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
-Date: Thu, 15 Sep 2022 05:29:37 +0000
-Message-ID: <190172.rc971539765@nixpkgs.nixlore.dev>
-In-Reply-To: <190172.patch.0b204f0c2894@nixpkgs.nixlore.dev>
-References: <190172@nixpkgs.nixlore.dev> <190172.patch.0b204f0c2894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] civo: 1.0.32 -> 1.0.40
+Date: Thu, 15 Sep 2022 06:24:28 +0000
+Message-ID: <190120.c1247635677@nixpkgs.nixlore.dev>
+In-Reply-To: <190120@nixpkgs.nixlore.dev>
+References: <190120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#discussion_r971539765
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190120#issuecomment-1247635677
+X-GitHub-Login: berryp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/freshrss.nix b/nixos/tests/freshrss.nix
-> @@ -0,0 +1,18 @@
-> +import ./make-test-python.nix ({ lib, pkgs, ... }: {
-> +  name = "freshrss";
-> +  meta.maintainers = with lib.maintainers; [ etu ];
+> @berryp Does https://github.com/civo/cli/commit/94a0f292be7ae0875de4753b8debeca00f15207e requires an update to the `ldflags`?
 
-I'm very happy and honored to see this work going on. I'm looking forward to using the module from upstream and migrating my own usage to this!
-
-But I think you @Stunkymonkey should at least co-maintain the tests with me :wink:
+@bobby285271 you're right, it does. Not sure how to proceed with an auto-generated PR where changes are required, but I'll look into it.
