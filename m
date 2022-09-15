@@ -1,50 +1,23 @@
-From: "ajs124" <git@ajs124.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] varnish: add passthru.tests
-Date: Thu, 15 Sep 2022 13:34:22 +0000
-Message-ID: <191331.patch.4f968607f929@nixpkgs.nixlore.dev>
-In-Reply-To: <191331@nixpkgs.nixlore.dev>
-References: <191331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.mirage-unix:_4.0.1_=E2=86=92_5.0.?= =?utf-8?q?1;_mirage-crypto:_0.10.5_=E2=86=92_0.10.7?=
+Date: Thu, 15 Sep 2022 13:38:33 +0000
+Message-ID: <191157.rc971999687@nixpkgs.nixlore.dev>
+In-Reply-To: <191157.rc971981568@nixpkgs.nixlore.dev>
+References: <191157@nixpkgs.nixlore.dev> <191157.rc971981568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191331/commits/4f968607f929e7abd877f733fdd5eebdb2004976
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191157#discussion_r971999687
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/varnish/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/mirage-unix/default.nix b/pkgs/development/ocaml-modules/mirage-unix/default.nix
+> @@ -2,11 +2,11 @@
+>  
+>  buildDunePackage rec {
+>    pname = "mirage-unix";
+> -  version = "4.0.1";
+> +  version = "5.0.0";
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 3a3f0d95a512..26ab8ac6d8d3 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, fetchpatch, pcre, pcre2, jemalloc, libxslt, groff, ncurses, pkg-config, readline, libedit
--, coreutils, python3, makeWrapper }:
-+, coreutils, python3, makeWrapper, nixosTests }:
- 
- let
-   common = { version, hash, extraNativeBuildInputs ? [] }:
-@@ -12,8 +12,6 @@ let
-         inherit hash;
-       };
- 
--      passthru.python = python3;
--
-       nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx makeWrapper];
-       buildInputs = [
-         libxslt groff ncurses readline libedit python3
-@@ -37,6 +35,11 @@ let
- 
-       outputs = [ "out" "dev" "man" ];
- 
-+      passthru = {
-+        python = python3;
-+        tests = nixosTests."varnish${builtins.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor version)}";
-+      };
-+
-       meta = with lib; {
-         broken = stdenv.isDarwin;
-         description = "Web application accelerator also known as a caching HTTP reverse proxy";
+What do you mean?
