@@ -1,49 +1,80 @@
-From: "K900" <me@0upti.me>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/plasma-bigscreen: enable uinput correctly
-Date: Thu, 15 Sep 2022 17:05:18 +0000
-Message-ID: <191357.patch.37a64594bde3@nixpkgs.nixlore.dev>
-In-Reply-To: <191357@nixpkgs.nixlore.dev>
-References: <191357@nixpkgs.nixlore.dev>
+Subject: github-runner fails with "Could not find a part of the path '/proc/1/cgroup'"
+Date: Thu, 15 Sep 2022 17:05:38 +0000
+Message-ID: <191358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357/commits/37a64594bde38d4b3dda3298f826642b6131bfd9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191358
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for plasma-remotecontrollers to actually work.
-Make sure to also add your user to the `uinput` group.
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 4 +++-
- nixos/tests/plasma-bigscreen.nix                        | 2 ++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+### Describe the bug
+Github Action fails with:
+```
+Error: Could not find a part of the path '/proc/1/cgroup'.
+```
+Even though the path exists (and unified cgroups are enabled):
+```
+# ls -ald / /proc/ /proc/1/ /proc/1/cgroup
+drwxr-xr-x  18 root root 4096 Sep 15 16:19 /
+dr-xr-xr-x 215 root root    0 Sep 12 19:32 /proc/
+dr-xr-xr-x   9 root root    0 Sep 12 19:32 /proc/1/
+-r--r--r--   1 root root    0 Sep 15 16:47 /proc/1/cgroup
+```
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index aa1359bf3584..44faa19bc22a 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -623,7 +623,9 @@ in
-         ];
- 
-       services.xserver.displayManager.sessionPackages = [ pkgs.plasma5Packages.plasma-bigscreen ];
--      services.udev.packages = [ pkgs.plasma5Packages.plasma-remotecontrollers ];
-+
-+      # required for plasma-remotecontrollers to work correctly
-+      hardware.uinput.enable = true;
-     })
-   ];
- }
-diff --git a/nixos/tests/plasma-bigscreen.nix b/nixos/tests/plasma-bigscreen.nix
-index ab459b6bffbe..1c61cafcbff3 100644
---- a/nixos/tests/plasma-bigscreen.nix
-+++ b/nixos/tests/plasma-bigscreen.nix
-@@ -18,6 +18,8 @@ import ./make-test-python.nix ({ pkgs, ...} :
-       enable = true;
-       user = "alice";
-     };
-+
-+    users.users.alice.extraGroups = ["uinput"];
-   };
- 
-   testScript = { nodes, ... }: let
+### Steps To Reproduce
+The NixOS configuration parts:
+```nix
+{
+  services.github-runner = {
+      enable = true;
+      replace = true; 
+      name = "my-runner";
+      tokenFile = "/etc/nixos/github-runner/nixos.token";
+      url = "https://github.com/xxx/yyy"; # your repo
+      extraPackages = with pkgs; [ config.virtualisation.docker.package ];
+    };
+  };
+  systemd.services.github-runner.serviceConfig.SupplementaryGroups = [ "docker" ];
+}
+```
+
+And the Github Action workflow:
+```yml
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  test_arm64_runner:
+    runs-on: "ARM64"
+    container:
+      image: ubuntu:20.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+```
+
+### Expected behavior
+Start Docker container and run checkout
+
+### Notify maintainers
+@veehaitch @newAM @kfollesdal 
+
+### Context
+Probably relevant upstream code:
+https://github.com/actions/runner/blob/v2.296.2/src/Runner.Worker/ContainerOperationProvider.cs#L503
+
+### Metadata
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.64, NixOS, 22.05 (Quokka), 22.05.3010.dd1f4d98244`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191358
