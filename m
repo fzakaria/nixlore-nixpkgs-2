@@ -1,51 +1,72 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.poetry-core: add setuptools to checkInputs
-Date: Thu, 15 Sep 2022 14:29:58 +0000
-Message-ID: <191339.patch.40b6a2232f1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3.pkgs.scipy: switch to using meson
+Date: Thu, 15 Sep 2022 14:29:59 +0000
+Message-ID: <191339.patch.44ae9b6090fa@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/40b6a2232f1a1ef8c9ba53d938e928b9450aa8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/44ae9b6090fa093d169d96294498fb2558cf896f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was previously provided through buildPythonPackage, not anymore. Also
-remove the intreehooks builder, because poetry-core relies on
-backend-path to use itself to build itself.
 ---
- .../python-modules/poetry-core/default.nix           | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/development/python-modules/scipy/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-index 9c61c527c98a..737985ece249 100644
---- a/pkgs/development/python-modules/poetry-core/default.nix
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -5,7 +5,6 @@
- , build
- , git
- , importlib-metadata
--, intreehooks
- , pep517
- , pytest-mock
- , pytestCheckHook
-@@ -27,17 +26,6 @@ buildPythonPackage rec {
-     sha256 = "sha256-WUgBrO9h1E7N2SVFD47UPv39DMx1yQviV5tcNPmR+/g=";
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index c1d13ca73501..aa578d21d257 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -5,7 +5,10 @@
+ , buildPythonPackage
+ , cython
+ , gfortran
++, meson-python
++, pkg-config
+ , pythran
++, wheel
+ , nose
+ , pytest
+ , pytest-xdist
+@@ -16,13 +19,14 @@
+ buildPythonPackage rec {
+   pname = "scipy";
+   version = "1.9.1";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "sha256-JtKMRokA5tX9s30oEqtG2wzNIsY7qglQV4cfqjpJi8k=";
    };
  
--  postPatch = lib.optionalString (pythonOlder "3.8") ''
--    # remove >1.0.3
--    substituteInPlace pyproject.toml \
--      --replace 'importlib-metadata = {version = "^1.7.0", python = "~2.7 || >=3.5, <3.8"}' \
--        'importlib-metadata = {version = ">=1.7.0", python = "~2.7 || >=3.5, <3.8"}'
+-  nativeBuildInputs = [ cython gfortran pythran ];
++  nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
+ 
+   buildInputs = [ numpy.blas pybind11 ];
+ 
+@@ -30,11 +34,6 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ nose pytest pytest-xdist ];
+ 
+-  # Remove tests because of broken wrapper
+-  prePatch = ''
+-    rm scipy/linalg/tests/test_lapack.py
 -  '';
 -
--  nativeBuildInputs = [
--    intreehooks
--  ];
+   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
+ 
+   preConfigure = ''
+@@ -42,10 +41,6 @@ buildPythonPackage rec {
+     export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
+   '';
+ 
+-  preBuild = ''
+-    ln -s ${numpy.cfg} site.cfg
+-  '';
 -
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ];
+   # disable stackprotector on aarch64-darwin for now
+   #
+   # build error:
