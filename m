@@ -1,36 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.zstd: 1.5.2.5 -> 1.5.2.6
-Date: Thu, 15 Sep 2022 14:29:51 +0000
-Message-ID: <191339.patch.abcab7e08c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.distlib: 0.3.4 -> 0.3.6
+Date: Thu, 15 Sep 2022 14:29:52 +0000
+Message-ID: <191339.patch.c87bfc061e1f@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/abcab7e08c449d9493daf698047edef323faf603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/c87bfc061e1f8e471d3d4db3761d7d182fd38b8b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/distlib/default.nix        | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-index 8599c7495ad9..db33c7f36772 100644
---- a/pkgs/development/python-modules/zstd/default.nix
-+++ b/pkgs/development/python-modules/zstd/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
+index ec4e8ecdc6f5..ae14cc008c8d 100644
+--- a/pkgs/development/python-modules/distlib/default.nix
++++ b/pkgs/development/python-modules/distlib/default.nix
+@@ -1,15 +1,34 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++}:
  
  buildPythonPackage rec {
-   pname = "zstd";
--  version = "1.5.2.5";
-+  version = "1.5.2.6";
+   pname = "distlib";
+-  version = "0.3.4";
++  version = "0.3.6";
++  format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-PEKbFmo7MksJg7/1OuCSi5dkxpOgF/Yv+2sg5hNeM48=";
-+    sha256 = "sha256-9ECFjRmIkOX/UX3/MtFejDG7c1BqiW+br20BTv5i9/w=";
+-    sha256 = "e4b58818180336dc9c529bfb9a0b58728ffc09ad92027a3f30b7cd91e3458579";
+-    extension = "zip";
++    hash = "sha256-FLrS2bBNOjYSesl/MLEqGSaPIRBj2PjuT0cQiJbhG0Y=";
    };
  
-   postPatch = ''
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "distlib"
++    "distlib.database"
++    "distlib.locators"
++    "distlib.index"
++    "distlib.markers"
++    "distlib.metadata"
++    "distlib.util"
++    "distlib.resources"
++  ];
++
+   # Tests use pypi.org.
+   doCheck = false;
+ 
