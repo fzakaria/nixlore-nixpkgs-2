@@ -1,31 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python310Packages.pyspark: make postPatch generic
-Date: Thu, 15 Sep 2022 14:30:11 +0000
-Message-ID: <191339.patch.05cdb1e95e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.selenium: 4.3.0 -> 4.4.2
+Date: Thu, 15 Sep 2022 14:30:12 +0000
+Message-ID: <191339.patch.4a1bbf8de5d4@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/05cdb1e95e3105c867dacc7a1274f2a6eb92902a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/4a1bbf8de5d4dd14330875dedd6f0d313a82a717
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspark/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/selenium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-index dfce66ee52df..a596a2226c5e 100644
---- a/pkgs/development/python-modules/pyspark/default.nix
-+++ b/pkgs/development/python-modules/pyspark/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     sed -i "s/'pypandoc'//" setup.py
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index 101135794385..4c7eedf281d3 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
+@@ -12,14 +12,14 @@
  
-     substituteInPlace setup.py \
--      --replace py4j==0.10.9.3 'py4j>=0.10.9,<0.11'
-+      --replace py4j== 'py4j>='
-   '';
+ buildPythonPackage rec {
+   pname = "selenium";
+-  version = "4.3.0";
++  version = "4.4.2";
+   disabled = pythonOlder "3.7";
  
-   propagatedBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "SeleniumHQ";
+     repo = "selenium";
+-    rev = "refs/tags/selenium-${version}"; # check if there is a newer tag with -python suffix
+-    sha256 = "sha256-tD2sJGVBwqB0uOM3zwdNn71+ILYEHPAvWHvoJN24w6E=";
++    rev = "refs/tags/selenium-${version}-python"; # check if there is a newer tag with -python suffix
++    hash = "sha256-sJJ3i4mnGp5fDgo64p6B2vRCqp/Wm99VoyRLyy4nBH8=";
+   };
+ 
+   postPatch = ''
