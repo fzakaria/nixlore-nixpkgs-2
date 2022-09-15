@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.pathspec: 0.9.0 -> 0.10.1
-Date: Thu, 15 Sep 2022 13:45:09 +0000
-Message-ID: <191333.patch.dfdb6f4e7b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.pbr: 5.9.0 -> 5.10.0
+Date: Thu, 15 Sep 2022 13:45:10 +0000
+Message-ID: <191333.patch.15aaccd1b3c8@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/dfdb6f4e7b280bf2f9c8e9cf144ba142b75d9da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/15aaccd1b3c8ad5d6e073c3952f39893420969b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pathspec/default.nix | 4 ++--
+ pkgs/development/python-modules/pbr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pathspec/default.nix b/pkgs/development/python-modules/pathspec/default.nix
-index 6a0281b756ec..d3485003dc97 100644
---- a/pkgs/development/python-modules/pathspec/default.nix
-+++ b/pkgs/development/python-modules/pathspec/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 7fb0574f75a0..0fe9ac5a7367 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname   = "pathspec";
--  version = "0.9.0";
-+  version = "0.10.1";
+   pname = "pbr";
+-  version = "5.9.0";
++  version = "5.10.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e564499435a2673d586f6b2130bb5b95f04a3ba06f81b8f895b651a3c76aabb1";
-+    sha256 = "sha256-es5hYbYh0x55AutrWuFI0Sz9I/SiSbn/trn+4SCEMj0=";
+-    sha256 = "sha256-6Nyi9LQ1YO3vWIE5afUqVs7wIxRsu4kxYm24DmwcQwg=";
++    sha256 = "sha256-z8xP+OaYJW/BfqP/eWR4sFCFJYWqW6557NBbKrezm5o=";
    };
  
-   meta = {
+   # importlib-metadata could be added here if it wouldn't cause an infinite recursion
