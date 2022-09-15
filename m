@@ -1,48 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.sharkiq: 0.0.1 -> 1.0.2
-Date: Thu, 15 Sep 2022 13:46:06 +0000
-Message-ID: <191333.patch.e2a293d4740b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.sh: 1.14.2 -> 1.14.3
+Date: Thu, 15 Sep 2022 13:46:07 +0000
+Message-ID: <191333.patch.8e2993b0a4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/e2a293d4740b984406ae558a06a55e9690ab93b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/8e2993b0a4f530e04c5277713398fe6722ebfba3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sharkiq/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/sh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sharkiq/default.nix b/pkgs/development/python-modules/sharkiq/default.nix
-index e41205fba737..0b99c15564fd 100644
---- a/pkgs/development/python-modules/sharkiq/default.nix
-+++ b/pkgs/development/python-modules/sharkiq/default.nix
-@@ -1,17 +1,20 @@
- { lib
- , aiohttp
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , requests
- }:
+diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
+index a08920a39e2b..d6334251bff4 100644
+--- a/pkgs/development/python-modules/sh/default.nix
++++ b/pkgs/development/python-modules/sh/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "sharkiq";
--  version = "0.0.1";
-+  version = "1.0.2";
-+  format = "setuptools";
+   pname = "sh";
+-  version = "1.14.2";
++  version = "1.14.3";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e5efb0ad13a66cf6a097da5c128347ef7bd0b2abe53a8ca65cbc847ec1190c8b";
-+  src = fetchFromGitHub {
-+    owner = "JeffResc";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-UG460uEv1U/KTuVEcXMZlVbK/7REFpotkUk4U7z7KpA=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9d7bd0334d494b2a4609fe521b2107438cdb21c0e469ffeeb191489883d6fe0d";
++    sha256 = "sha256-5ARbbHMtnOddVxx59awiNO3Zrk9fqdWbCXBQgr3KGMc=";
    };
  
-   propagatedBuildInputs = [
+   patches = [
