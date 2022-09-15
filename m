@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ell: 0.52 -> 0.53
-Date: Thu, 15 Sep 2022 08:20:35 +0000
-Message-ID: <191290.patch.554996a3b5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] iwd: 1.29 -> 1.30
+Date: Thu, 15 Sep 2022 08:20:36 +0000
+Message-ID: <191290.patch.68bc381eb58a@nixpkgs.nixlore.dev>
 In-Reply-To: <191290@nixpkgs.nixlore.dev>
 References: <191290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191290/commits/554996a3b5ea528a91d8b7e097ac912a7c44fa06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191290/commits/68bc381eb58a643d2b4fd014b0ba882929743e82
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=1.30
 ---
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
+ pkgs/os-specific/linux/iwd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index 67d8f107ce38..2fce9d6f0d7b 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index dfd5f5724ef8..b62b6946e425 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -12,12 +12,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.52";
-+  version = "0.53";
- 
-   outputs = [ "out" "dev" ];
+   pname = "iwd";
+-  version = "1.29";
++  version = "1.30";
  
    src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
+     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
      rev = version;
--    sha256 = "sha256-JnkNWWdr0CSlwME619BBWkvelFZoZpzmAR53nm2bSqM=";
-+    sha256 = "sha256-txtXPWmLfZLBsK3s94W5LyA81mTHStpP3nkq6KW33Mk=";
+-    sha256 = "sha256-W2MOK6aIa1whkj13OeuibNjL/2LWt7TO8h4JeoUrZnQ=";
++    sha256 = "sha256-9uyYXxnxRqWvzrw3QXCOT/ZubQ8/nrB+b60jKn1hAJk=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "man" "doc" ]
