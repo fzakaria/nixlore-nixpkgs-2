@@ -1,43 +1,55 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renpy: 8.0.1 -> 8.0.3
-Date: Thu, 15 Sep 2022 02:13:37 +0000
-Message-ID: <191259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renpy: 8.0.1 -> 8.0.3
+Date: Thu, 15 Sep 2022 02:13:38 +0000
+Message-ID: <191259.patch.053910456138@nixpkgs.nixlore.dev>
+In-Reply-To: <191259@nixpkgs.nixlore.dev>
+References: <191259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191259/commits/053910456138b63ca58aff7765adfc8fc8186a6d
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.renpy.org/doc/html/changelog.html#renpy-8-0-3
-
-Along with https://www.renpy.org/doc/html/changelog.html#renpy-8-0-2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191259
-base-commit: c35a89ce3aeb0600751e7a470428d3e293134663
+ pkgs/development/interpreters/renpy/default.nix         | 6 +++---
+ pkgs/development/python-modules/pygame_sdl2/default.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
+index 21d1f8494649..07c917473cc4 100644
+--- a/pkgs/development/interpreters/renpy/default.nix
++++ b/pkgs/development/interpreters/renpy/default.nix
+@@ -10,15 +10,15 @@ stdenv.mkDerivation rec {
+   # base_version is of the form major.minor.patch
+   # vc_version is of the form YYMMDDCC
+   # version corresponds to the tag on GitHub
+-  base_version = "8.0.1";
+-  vc_version = "22070801";
++  base_version = "8.0.3";
++  vc_version = "22090809";
+   version = "${base_version}.${vc_version}";
+ 
+   src = fetchFromGitHub {
+     owner = "renpy";
+     repo = "renpy";
+     rev = version;
+-    sha256 = "sha256-rwRykovY8vv+boQiaSjCBoGxGpT1dF3qdEyxkykrKyk=";
++    sha256 = "sha256-0/wkUk7PMPbBSGzDuSd82yxRzvAYxkbEhM5LTVt4bMA=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
+index 1e30869402cc..1ef91e080fe1 100644
+--- a/pkgs/development/python-modules/pygame_sdl2/default.nix
++++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+ 
+   src = fetchurl {
+     url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
+-    sha256 = "sha256-/PCw2sF3CxiBXV7WZcTl6NAs+v++od4Fs6uYFUhJMH8=";
++    sha256 = "sha256-BpETor1dz8qdMM8iYijlthnsrPF0FS8b1FDvuXxFB9s=";
+   };
+ 
+   # force rebuild of headers needed for install
