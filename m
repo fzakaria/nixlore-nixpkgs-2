@@ -1,15 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: fix build on x86_64-darwin
-Date: Thu, 15 Sep 2022 22:54:59 +0000
-Message-ID: <191258.c1248721975@nixpkgs.nixlore.dev>
-In-Reply-To: <191258@nixpkgs.nixlore.dev>
-References: <191258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaynotificationcenter: 0.6.3 -> 0.7.1
+Date: Thu, 15 Sep 2022 23:01:02 +0000
+Message-ID: <191397.c1248730100@nixpkgs.nixlore.dev>
+In-Reply-To: <191397@nixpkgs.nixlore.dev>
+References: <191397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191258#issuecomment-1248721975
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191397#issuecomment-1248730100
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build slack
+Result of `nixpkgs-review pr 191397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- swaynotificationcenter
