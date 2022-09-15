@@ -1,34 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Tako Marks" <me@github.tako.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/kanidm: Update recover_account commandline
-Date: Thu, 15 Sep 2022 18:35:28 +0000
-Message-ID: <191368.patch.994cffd997f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/kanidm: Bind mount cacert path in unixd service
+Date: Thu, 15 Sep 2022 18:35:29 +0000
+Message-ID: <191368.patch.e34c4f85cb1e@nixpkgs.nixlore.dev>
 In-Reply-To: <191368@nixpkgs.nixlore.dev>
 References: <191368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191368/commits/994cffd997f7b3f2f5f4cc2f6804cb5291743613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191368/commits/e34c4f85cb1e901bebde4de1d42c7f98753040d4
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The username is now passed directly as an argument.
+In order to be able to use the unixd service with the `verify_ca` and
+`verify_hostnames` set to `true` it needs to be able to read the
+certificate store. This change bind mounts the cacert paths for the
+unixd service.
 
-(cherry picked from commit 9ac9449a0a50d8daf07b08f46a5b49bc28b045ca)
+(cherry picked from commit 3df41451e3f5179e1d02cf8366f1646ff3eb94ae)
 ---
- nixos/tests/kanidm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/security/kanidm.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
-index d34f680f5224..852dc53e75d3 100644
---- a/nixos/tests/kanidm.nix
-+++ b/nixos/tests/kanidm.nix
-@@ -69,7 +69,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
-         server.wait_until_succeeds("curl -sf https://${serverDomain} | grep Kanidm")
-         server.wait_until_succeeds("ldapsearch -H ldap://[::1]:636 -b '${ldapBaseDN}' -x '(name=test)'")
-         client.wait_until_succeeds("kanidm login -D anonymous && kanidm self whoami | grep anonymous@${serverDomain}")
--        (rv, result) = server.execute("kanidmd recover_account -d quiet -c ${serverConfigFile} -n admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
-+        rv, result = server.execute("kanidmd recover_account -c ${serverConfigFile} idm_admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
-         assert rv == 0
-       '';
-   })
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index a7c51b9a877f..6d3002166b37 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -248,6 +248,8 @@ in
+           "-/etc/localtime"
+           "-/etc/kanidm"
+           "-/etc/static/kanidm"
++          "-/etc/ssl"
++          "-/etc/static/ssl"
+         ];
+         BindPaths = [
+           # To create the socket
