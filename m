@@ -1,43 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.django_4: add setuptools to nativeBuildInputs
-Date: Thu, 15 Sep 2022 14:29:56 +0000
-Message-ID: <191339.patch.bfe66ab0da1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.build: migrate to setuptools build-system
+Date: Thu, 15 Sep 2022 14:29:57 +0000
+Message-ID: <191339.patch.f98d8fc61069@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/bfe66ab0da1e4e6632983af56adaa6dd3acb6361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/f98d8fc610696e10e8b19c1e579ce3b9a2ea1ce8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/4.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/build/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 4d4e9265defa..96ee036d1259 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -5,6 +5,9 @@
+diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
+index 59f0e9f245d2..1ef401b8c0a2 100644
+--- a/pkgs/development/python-modules/build/default.nix
++++ b/pkgs/development/python-modules/build/default.nix
+@@ -3,7 +3,6 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , filelock
+-, setuptools
+ , importlib-metadata
+ , packaging
+ , pep517
+@@ -12,6 +11,7 @@
+ , pytest-xdist
+ , pytestCheckHook
  , pythonOlder
- , substituteAll
- 
-+# build
 +, setuptools
-+
- # patched in
- , fetchpatch
- , geos
-@@ -64,6 +67,10 @@ buildPythonPackage rec {
-     })
-   ];
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     asgiref
-     sqlparse
+ , toml
+ , tomli
+ }:
