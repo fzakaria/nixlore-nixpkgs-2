@@ -1,43 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.img2pdf: apply patch to fix tests
-Date: Thu, 15 Sep 2022 02:59:34 +0000
-Message-ID: <191265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.img2pdf: apply patch to fix tests
+Date: Thu, 15 Sep 2022 02:59:35 +0000
+Message-ID: <191265.patch.5e05ec33520b@nixpkgs.nixlore.dev>
+In-Reply-To: <191265@nixpkgs.nixlore.dev>
+References: <191265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191265/commits/5e05ec33520b6531e32db1b1e007ed0ab6362d74
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes compatibility with the latest imagemagick version.
-
-Closes #191215
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191265
-base-commit: 288a708031cbe396847c89ee4213596242a12520
+ pkgs/development/python-modules/img2pdf/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index 791edcb2fb20..c749071bab9b 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , isPy27
+ , fetchPypi
++, fetchpatch
+ , pikepdf
+ , pillow
+ , stdenv
+@@ -26,6 +27,14 @@ buildPythonPackage rec {
+     sha256 = "8ec898a9646523fd3862b154f3f47cd52609c24cc3e2dc1fb5f0168f0cbe793c";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://gitlab.mister-muffin.de/josch/img2pdf/issues/148
++      url = "https://gitlab.mister-muffin.de/josch/img2pdf/commit/57d7e07e6badb252c12015388b58fcb5285d3158.patch";
++      hash = "sha256-H/g55spe/oVJRxO2Vh+F+ZgR6aLoRUrNeu5WnuU7k/k=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     pikepdf
+     pillow
