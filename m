@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-normalize: 1.25.1 -> 1.25.2
-Date: Thu, 15 Sep 2022 09:10:24 +0000
-Message-ID: <191300.patch.e22e7378f6b1@nixpkgs.nixlore.dev>
-In-Reply-To: <191300@nixpkgs.nixlore.dev>
-References: <191300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.8.9 -> 1.8.10
+Date: Thu, 15 Sep 2022 09:20:09 +0000
+Message-ID: <191289.c1247826767@nixpkgs.nixlore.dev>
+In-Reply-To: <191289@nixpkgs.nixlore.dev>
+References: <191289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191300/commits/e22e7378f6b19e1ba4a3eef45165663888ed657e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191289#issuecomment-1247826767
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/ffmpeg-normalize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/ffmpeg-normalize/default.nix b/pkgs/applications/video/ffmpeg-normalize/default.nix
-index 2b765a6b4c3a..61c1e025afe7 100644
---- a/pkgs/applications/video/ffmpeg-normalize/default.nix
-+++ b/pkgs/applications/video/ffmpeg-normalize/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonApplication rec {
-   pname = "ffmpeg-normalize";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-IIgFnDPgeQrsleIzzFr4Q0Kz8bCzs0gFluFw+9Dub7I=";
-+    sha256 = "sha256-a/p4lljxf+9vpd0LlBVXY4y4rfxH5vaoIj0EKaRa2zQ=";
-   };
- 
-   propagatedBuildInputs = [ ffmpeg ffmpeg-progress-yield ];
+Just in case, `enableParallelBuilding = true;` can be removed since it's default for meson build.
