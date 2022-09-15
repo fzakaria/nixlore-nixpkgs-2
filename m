@@ -1,25 +1,19 @@
-From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tym: init at 3.3.0
-Date: Wed, 14 Sep 2022 13:50:39 +0000
-Message-ID: <176276.rc970836689@nixpkgs.nixlore.dev>
-In-Reply-To: <176276.rc962372810@nixpkgs.nixlore.dev>
-References: <176276@nixpkgs.nixlore.dev> <176276.rc962372810@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 17:35:36 +0000
+Message-ID: <176276.c1248405647@nixpkgs.nixlore.dev>
+In-Reply-To: <176276@nixpkgs.nixlore.dev>
+References: <176276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276#discussion_r970836689
-X-GitHub-Login: wesleyjrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276#issuecomment-1248405647
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/tym/default.nix b/pkgs/applications/terminal-emulators/tym/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, stdenv, fetchurl, pkg-config, gtk3, vte, lua5_3, pcre2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "tym";
-> +  version = "3.3.0";
-> +
-> +  src = fetchurl {
+Result of `nixpkgs-review pr 176276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done, thank you @applePrincess and @onny
+  1 package built:
+
+- tym
