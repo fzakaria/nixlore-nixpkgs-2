@@ -1,15 +1,24 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: add tests
-Date: Thu, 15 Sep 2022 21:33:12 +0000
-Message-ID: <190930.merged.1663277592@nixpkgs.nixlore.dev>
-In-Reply-To: <190930@nixpkgs.nixlore.dev>
-References: <190930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dotnet-sdk: fix elf auto patching, add tests, misc cleanup
+Date: Thu, 15 Sep 2022 21:34:31 +0000
+Message-ID: <190803.rc972437938@nixpkgs.nixlore.dev>
+In-Reply-To: <190803.rc968033315@nixpkgs.nixlore.dev>
+References: <190803@nixpkgs.nixlore.dev> <190803.rc968033315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190803#discussion_r972437938
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc04b3a040565bc05ab02723e3a6def77885073.
+> diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+> @@ -30,7 +30,9 @@ while read pkg_spec; do
+>    pkg_sha256="$(nix-hash --type sha256 --flat --base32 "$(dirname "$pkg_spec")"/*.nupkg)"
+>  
+>    pkg_src="$(jq --raw-output '.source' "$(dirname "$pkg_spec")/.nupkg.metadata")"
+> -  if [[ $pkg_src != https://api.nuget.org/* ]] && [[ ! -d $pkg_src ]]; then
+> +  if [[ -d $pkg_src ]]; then
+> +      continue
+
+Yeah, that doesn't make much sense to me either. Thanks for the fix.
