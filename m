@@ -1,36 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.sh: 1.14.2 -> 1.14.3
-Date: Thu, 15 Sep 2022 13:46:07 +0000
-Message-ID: <191333.patch.8e2993b0a4f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.skein: 0.8.1 -> 0.8.2
+Date: Thu, 15 Sep 2022 13:46:08 +0000
+Message-ID: <191333.patch.2d0d88eb4140@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/8e2993b0a4f530e04c5277713398fe6722ebfba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/2d0d88eb4140da6351662530962e1ed87768bd01
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sh/default.nix | 4 ++--
+ pkgs/development/python-modules/skein/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
-index a08920a39e2b..d6334251bff4 100644
---- a/pkgs/development/python-modules/sh/default.nix
-+++ b/pkgs/development/python-modules/sh/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
+index 8dc3391e9e97..493528be4976 100644
+--- a/pkgs/development/python-modules/skein/default.nix
++++ b/pkgs/development/python-modules/skein/default.nix
+@@ -14,10 +14,10 @@
  
  buildPythonPackage rec {
-   pname = "sh";
--  version = "1.14.2";
-+  version = "1.14.3";
- 
+   pname = "skein";
+-  version = "0.8.1";
++  version = "0.8.2";
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9d7bd0334d494b2a4609fe521b2107438cdb21c0e469ffeeb191489883d6fe0d";
-+    sha256 = "sha256-5ARbbHMtnOddVxx59awiNO3Zrk9fqdWbCXBQgr3KGMc=";
+-    sha256 = "04208b4be9df2dc68ac5b3e3ae51fd9b589add95ea1b67222a8de754d17b1efa";
++    sha256 = "sha256-nXTqsJNX/LwAglPcPZkmdYPfF+vDLN+nNdZaDFTrHzE=";
    };
- 
-   patches = [
+   # Update this hash if bumping versions
+   jarHash = "sha256-UGiEoTZ17IhLG72FZ18Zb+Ej4T8z9rMIMDUxzSZGZyY=";
