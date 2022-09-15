@@ -1,43 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomplate: 3.11.2 -> 3.11.3
-Date: Thu, 15 Sep 2022 09:54:17 +0000
-Message-ID: <191308.patch.9a35a9c19220@nixpkgs.nixlore.dev>
-In-Reply-To: <191308@nixpkgs.nixlore.dev>
-References: <191308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
+Date: Thu, 15 Sep 2022 09:55:14 +0000
+Message-ID: <191207.c1247869055@nixpkgs.nixlore.dev>
+In-Reply-To: <191207@nixpkgs.nixlore.dev>
+References: <191207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191308/commits/9a35a9c19220229215912cf299c326893f025f5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207#issuecomment-1247869055
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gomplate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
-index 2df0e8ed9416..ada936ed540b 100644
---- a/pkgs/development/tools/gomplate/default.nix
-+++ b/pkgs/development/tools/gomplate/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gomplate";
--  version = "3.11.2";
-+  version = "3.11.3";
-   owner = "hairyhenderson";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit owner rev;
-     repo = pname;
--    sha256 = "sha256-NIepoz1JToaX2EJCL/kqkpBJigJVy2Tkz0jGn4ukfvI=";
-+    sha256 = "sha256-NvTwiGyBHhHiVHdWeXnJONNkHkrvsc1zmHPK8rSHaQw=";
-   };
- 
--  vendorSha256 = "sha256-fXbwNX+GoujciZVxxe7Tl21MxWhyAD4cW/p8PCAAElw=";
-+  vendorSha256 = "sha256-BIcOErtlcnE70Mo6fjmA/btvSpw95RaKLqNWsgyJgpc=";
- 
-   postPatch = ''
-     # some tests require network access
+New version, v21.6, is available:
+https://github.com/protocolbuffers/protobuf/releases/tag/v21.6
