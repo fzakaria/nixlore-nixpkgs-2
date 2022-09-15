@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.24.4+k3s1 -> 1.25.0+k3s1
-Date: Thu, 15 Sep 2022 14:04:52 +0000
-Message-ID: <191332.c1248149274@nixpkgs.nixlore.dev>
-In-Reply-To: <191332@nixpkgs.nixlore.dev>
-References: <191332@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin broken on nixos-unstable
+Date: Thu, 15 Sep 2022 14:05:38 +0000
+Message-ID: <191063.c1248150373@nixpkgs.nixlore.dev>
+In-Reply-To: <191063@nixpkgs.nixlore.dev>
+References: <191063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191332#issuecomment-1248149274
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191063#issuecomment-1248150373
+X-GitHub-Login: BattleCh1cken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- k3s
+Hmm, it works just fine when I add it to environment.systemPackages. Does nix-shell use a different version of nixpkgs? I'll mark the issue as closed.
