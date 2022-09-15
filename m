@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet-sdk: fix elf auto patching, add tests, misc cleanup
-Date: Thu, 15 Sep 2022 18:23:47 +0000
-Message-ID: <190803.rc972302192@nixpkgs.nixlore.dev>
-In-Reply-To: <190803.patch.f06519bd9700@nixpkgs.nixlore.dev>
-References: <190803@nixpkgs.nixlore.dev> <190803.patch.f06519bd9700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] haskellPackages: update stackage and hackage
+Date: Thu, 15 Sep 2022 18:33:42 +0000
+Message-ID: <190744.c1248458438@nixpkgs.nixlore.dev>
+In-Reply-To: <190744@nixpkgs.nixlore.dev>
+References: <190744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190803#discussion_r972302192
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190744#issuecomment-1248458438
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-> @@ -117,6 +122,24 @@ stdenv.mkDerivation rec {
-> [...]
->      # Convert a "stdenv.hostPlatform.system" to a dotnet RID
->      systemToDotnetRid = system: runtimeIdentifierMap.${system} or (throw "unsupported platform ${system}");
-> +
-> +    tests = {
-> +      version = testers.testVersion {
-> +        package = finalAttrs.finalPackage;
-> +      };
-> +      smoke-test = stdenv.mkDerivation {
-
-Please put a newline in between these.
+Fix for weeder and HLS seems to downgrade megaparsec for GHC < 9.0 as it seems to have introduced a `base >= 4.15` constraint.
