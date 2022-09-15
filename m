@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclint: 0.3.4 -> 0.3.6
-Date: Thu, 15 Sep 2022 10:16:23 +0000
-Message-ID: <189068.merged.1663236983@nixpkgs.nixlore.dev>
-In-Reply-To: <189068@nixpkgs.nixlore.dev>
-References: <189068@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.169.2_=E2=86=92_1.170.5,_fix_build?=
+Date: Thu, 15 Sep 2022 10:52:38 +0000
+Message-ID: <189229.c1247932743@nixpkgs.nixlore.dev>
+In-Reply-To: <189229@nixpkgs.nixlore.dev>
+References: <189229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189068
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229#issuecomment-1247932743
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf876f6d8c61285b2e96135d109bc7e0cd0cd8a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/19
