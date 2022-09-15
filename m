@@ -1,63 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.backoff: use pyproject format
-Date: Thu, 15 Sep 2022 14:30:36 +0000
-Message-ID: <191339.patch.73fed7827ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] easycrypt-runtest: use other format
+Date: Thu, 15 Sep 2022 14:30:37 +0000
+Message-ID: <191339.patch.c2f03aa6f157@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/73fed7827ceb2f652a3f592c4d537ba083f20518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/c2f03aa6f15746e69a7d884982224a8dee3a0388
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/backoff/default.nix        | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/applications/science/logic/easycrypt/runtest.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/backoff/default.nix b/pkgs/development/python-modules/backoff/default.nix
-index 9671b7b5a267..e62533f491cb 100644
---- a/pkgs/development/python-modules/backoff/default.nix
-+++ b/pkgs/development/python-modules/backoff/default.nix
-@@ -1,8 +1,16 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, poetry, pytest-asyncio, responses }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pytest-asyncio
-+, responses
-+}:
+diff --git a/pkgs/applications/science/logic/easycrypt/runtest.nix b/pkgs/applications/science/logic/easycrypt/runtest.nix
+index 79a034b93693..c0d72d96e1d1 100644
+--- a/pkgs/applications/science/logic/easycrypt/runtest.nix
++++ b/pkgs/applications/science/logic/easycrypt/runtest.nix
+@@ -2,6 +2,7 @@
  
- buildPythonPackage rec {
-   pname = "backoff";
-   version = "2.1.2";
-+  format = "pyproject";
+ python3Packages.buildPythonApplication rec {
+   inherit (easycrypt) src version;
++  format = "other";
  
-   src = fetchFromGitHub {
-     owner = "litl";
-@@ -11,11 +19,19 @@ buildPythonPackage rec {
-     sha256 = "sha256-eKd1g3UxXlpSlNlik80RKXRaw4mZyvAWl3i2GNuZ3hI=";
-   };
+   pname = "easycrypt-runtest";
  
--  format = "pyproject";
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
--  nativeBuildInputs = [ poetry ];
-+  checkInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+    responses
-+  ];
- 
--  checkInputs = [ pytestCheckHook pytest-asyncio responses ];
-+  pythonImportsCheck = [
-+    "backoff"
-+  ];
- 
-   meta = with lib; {
-     description = "Function decoration for backoff and retry";
