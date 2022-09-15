@@ -1,83 +1,57 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3.pkgs.pyproject-metadata: init at 0.5.0
-Date: Thu, 15 Sep 2022 14:30:01 +0000
-Message-ID: <191339.patch.941663db0bdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.meson-python: 0.6.0 -> 0.8.1
+Date: Thu, 15 Sep 2022 14:30:02 +0000
+Message-ID: <191339.patch.9b4a97f4f163@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/941663db0bdca4bae25817812150063af8de4ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/9b4a97f4f1636d6e447393ac2541cbb5d9f630d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyproject-metadata/default.nix            | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyproject-metadata/default.nix
+ pkgs/development/python-modules/meson-python/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-metadata/default.nix b/pkgs/development/python-modules/pyproject-metadata/default.nix
-new file mode 100644
-index 000000000000..5cd5b92073bc
---- /dev/null
-+++ b/pkgs/development/python-modules/pyproject-metadata/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, wheel
-+, packaging
-+, pytestCheckHook
-+, tomli
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyproject-metadata";
-+  version = "0.5.0";
-+  format = "pyproject";
-+
-+  src = fetchPypi rec {
-+    inherit pname version;
-+    hash = "sha256-6YN9I3V8XJ//+19/N8+be8LZc30OlZt/XV8YmVFulww=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    packaging
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    tomli
-+  ];
-+
-+  # Many broken tests, and missing test files
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "PEP 621 metadata parsing";
-+    homepage = "https://github.com/FFY00/python-pyproject-metadata";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fridh ];
-+  };
+diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
+index 46482c4d5a67..18c00a95e856 100644
+--- a/pkgs/development/python-modules/meson-python/default.nix
++++ b/pkgs/development/python-modules/meson-python/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "meson-python";
+-  version = "0.6.0";
++  version = "0.8.1";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "meson_python";
+-    hash = "sha256-/bX7s6ttdTav/+qPt9CYREb4t5vHCz+8mA5DvV81bfM=";
++    hash = "sha256-RC8fpM9dtQ7qYRcKYFnBD6/XCXf12980QcEGzSOwXkw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,7 +28,6 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    colorama
+     meson
+     ninja
+     pyproject-metadata
+@@ -44,7 +43,8 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Meson Python build backend (PEP 517)";
++    homepage = "https://github.com/FFY00/meson-python";
+     license = [ lib.licenses.mit ];
+     maintainers = [ lib.maintainers.fridh ];
+   };
+-}
+\ No newline at end of file
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21488b7edb11..30f0eb0d3796 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8250,6 +8250,8 @@ in {
- 
-   pyproj = callPackage ../development/python-modules/pyproj { };
- 
-+  pyproject-metadata = callPackage ../development/python-modules/pyproject-metadata { };
-+
-   pyprosegur = callPackage ../development/python-modules/pyprosegur { };
- 
-   pyptlib = callPackage ../development/python-modules/pyptlib { };
