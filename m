@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Use pkgsBuildHost.mypy
-Date: Wed, 14 Sep 2022 15:14:39 +0000
-Message-ID: <184547.closed.1663168479@nixpkgs.nixlore.dev>
-In-Reply-To: <184547@nixpkgs.nixlore.dev>
-References: <184547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: fix locale errors and update
+Date: Thu, 15 Sep 2022 12:45:46 +0000
+Message-ID: <184061.c1248053191@nixpkgs.nixlore.dev>
+In-Reply-To: <184061@nixpkgs.nixlore.dev>
+References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184547
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061#issuecomment-1248053191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+
+@ofborg eval
