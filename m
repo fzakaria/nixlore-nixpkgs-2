@@ -1,42 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] liquidctl: add setuptools to nativeBuildInputs
-Date: Thu, 15 Sep 2022 14:31:30 +0000
-Message-ID: <191339.patch.f5473de83273@nixpkgs.nixlore.dev>
-In-Reply-To: <191339@nixpkgs.nixlore.dev>
-References: <191339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Thu, 15 Sep 2022 14:31:35 +0000
+Message-ID: <191171.rc972064949@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/f5473de83273c1b50dba04caec4ac64c9a1279ee
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r972064949
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/liquidctl/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -15,7 +15,8 @@ let
+>  
+>    # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
+>    # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
+> -  shouldCheckMeta = config.checkMeta or false;
+> +  # That comment is 5 years old, I think it's time to default to true. See also #191124 ~piegames
 
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index 37347331b587..699d2b0e5b20 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pythonOlder
- , installShellFiles
-+, setuptools
- , docopt
- , hidapi
- , pyusb
-@@ -25,7 +26,10 @@ buildPythonPackage rec {
-     sha256 = "sha256-2mXWih3LchJ/YsjuwHwWse7SNJYx1vxtovl8vasKV4w=";
-   };
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    setuptools
-+  ];
- 
-   propagatedBuildInputs = [
-     docopt
+```suggestion
+```
