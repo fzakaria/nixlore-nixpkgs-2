@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.typing-inspect: 0.7.1 -> 0.8.0
-Date: Thu, 15 Sep 2022 13:46:34 +0000
-Message-ID: <191333.patch.28b57575555e@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.tzdata: 2022.1 -> 2022.2
+Date: Thu, 15 Sep 2022 13:46:35 +0000
+Message-ID: <191333.patch.5638e62876a3@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/28b57575555e8672555a191c7b2768256dfdffb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/5638e62876a385032796ea233e9c93563db08c52
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typing-inspect/default.nix | 4 ++--
+ pkgs/development/python-modules/tzdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typing-inspect/default.nix b/pkgs/development/python-modules/typing-inspect/default.nix
-index d54016049364..e79eb6823efa 100644
---- a/pkgs/development/python-modules/typing-inspect/default.nix
-+++ b/pkgs/development/python-modules/typing-inspect/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index 089446b8ffea..c701d3683cdb 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "typing-inspect";
--  version = "0.7.1";
-+  version = "0.8.0";
+   pname = "tzdata";
+-  version = "2022.1";
++  version = "2022.2";
+   format = "pyproject";
  
    src = fetchPypi {
-     inherit version;
-     pname = "typing_inspect";
--    sha256 = "1al2lyi3r189r5xgw90shbxvd88ic4si9w7n3d9lczxiv6bl0z84";
-+    sha256 = "sha256-ix/wxACUO2FF34EZxBwkTKggfx8QycBXru0VYOSAbj0=";
+     inherit pname version;
+-    hash = "sha256-i1NqjsY9wHUTQrOYQZOjEY+Pyir+JXUrubf//TmFUtM=";
++    hash = "sha256-IfTw1yQVcu+n96T9q7BS5htV3EgnTmhCaXzN9SU+VFE=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
