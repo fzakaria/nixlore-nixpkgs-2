@@ -1,32 +1,36 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: use originalSrc for nixpkgs-update bot
+Subject: [PATCH 6/8] all-packages: don't recurse into libsForQt5_openssl_1_1
 Date: Thu, 15 Sep 2022 17:05:16 +0000
-Message-ID: <191354.rc972236260@nixpkgs.nixlore.dev>
-In-Reply-To: <191354.rc972230657@nixpkgs.nixlore.dev>
-References: <191354@nixpkgs.nixlore.dev> <191354.rc972230657@nixpkgs.nixlore.dev>
+Message-ID: <191357.patch.961575f53cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <191357@nixpkgs.nixlore.dev>
+References: <191357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191354#discussion_r972236260
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357/commits/961575f53cd9b3d49afcaf5a8d74c7c17b7b5f5d
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/resholve-utils.nix b/pkgs/development/misc/resholve/resholve-utils.nix
-> @@ -185,6 +185,15 @@ rec {
-> [...]
-> +        update bot wants to find outputHash of the src but
-> +        we use inner derivation as the src. (update bot is
-> +        looking at outer.src.outputHash and the value is at
-> +        outer.src.src.outputHash). Abusing passthru to tell
-> +        a white lie about our src (claiming our src is
-> +        inner.src).
-> +        */
-> +        src = unresholved.src;
+The two things that care about it are exposed as top level attributes anyway.
+---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I haven't done a broad census, but mpv doesn't, AFAICT:
-
-```console
-$ nix eval -f . --raw pkgs.mpv.src.drvAttrs.outputHash
-error: attribute 'src' in selection path 'pkgs.mpv.src.drvAttrs.outputHash' not found
-```
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc178cfc73e7..186c66857ea1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21611,10 +21611,10 @@ with pkgs;
+       };
+     };
+   });
+-  libsForQt5_openssl_1_1 = recurseIntoAttrs (import ./qt5-packages.nix {
++  libsForQt5_openssl_1_1 = import ./qt5-packages.nix {
+     inherit lib pkgs;
+     qt5 = qt5_openssl_1_1;
+-  });
++  };
+ 
+   # plasma5Packages maps to the Qt5 packages set that is used to build the plasma5 desktop
+   plasma5Packages = libsForQt515;
