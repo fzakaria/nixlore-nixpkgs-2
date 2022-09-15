@@ -1,91 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.jsonschema-spec: init at 0.1.2
-Date: Thu, 15 Sep 2022 14:30:05 +0000
-Message-ID: <191339.patch.cf758ae35572@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.openapi-spec-validator: 0.4.0 -> 0.5.1
+Date: Thu, 15 Sep 2022 14:30:06 +0000
+Message-ID: <191339.patch.504d0e24f323@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/cf758ae35572d27f3431a5e836855d4c90f97c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/504d0e24f32372533f858be7ac0145549de14f85
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.5.1
+https://github.com/p1c2u/openapi-spec-validator/releases/tag/0.5.0
 ---
- .../jsonschema-spec/default.nix               | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonschema-spec/default.nix
+ .../openapi-spec-validator/default.nix         | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema-spec/default.nix b/pkgs/development/python-modules/jsonschema-spec/default.nix
-new file mode 100644
-index 000000000000..4e11bd4a27e2
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonschema-spec/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, poetry-core
-+, jsonschema
-+, pathable
-+, pyyaml
-+, typing-extensions
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jsonschema-spec";
-+  version = "0.1.2";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "p1c2u";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-RfkD2fVH9OUTe0XNpHO6brQ4+8zbMpae6AgdeFpYXa8=";
-+  };
-+
-+  postPatch = ''
-+    sed -i "/--cov/d" pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    jsonschema
-+    pathable
-+    pyyaml
-+    typing-extensions
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/p1c2u/jsonschema-spec/releases/tag/${version}";
-+    description = "JSONSchema Spec with object-oriented paths";
-+    homepage = "https://github.com/p1c2u/jsonschema-spec";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 30f0eb0d3796..69122a2b0f77 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4832,6 +4832,8 @@ in {
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 2edd46419654..6ee3de6cc37e 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -4,7 +4,10 @@
+ , poetry-core
  
-   jsonschema = callPackage ../development/python-modules/jsonschema { };
+ # propagates
++, importlib-resources
+ , jsonschema
++, jsonschema-spec
++, lazy-object-proxy
+ , openapi-schema-validator
+ , pyyaml
  
-+  jsonschema-spec = callPackage ../development/python-modules/jsonschema-spec { };
-+
-   jsonstreams = callPackage ../development/python-modules/jsonstreams { };
+@@ -18,7 +21,7 @@
  
-   json-tricks = callPackage ../development/python-modules/json-tricks { };
+ buildPythonPackage rec {
+   pname = "openapi-spec-validator";
+-  version = "0.4.0";
++  version = "0.5.1";
+   format = "pyproject";
+ 
+   # no tests via pypi sdist
+@@ -26,20 +29,18 @@ buildPythonPackage rec {
+     owner = "p1c2u";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-mGgHlDZTUo72RNZ/448gkGdza4EntYU9YoBpSKDUCeA=";
++    hash = "sha256-8VhD57dNG0XrPUdcq39GEfHUAgdDwJ8nv+Lp57OpTLg=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'openapi-schema-validator = "^0.2.0"' 'openapi-schema-validator = "*"'
+-  '';
+-
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
++    importlib-resources
+     jsonschema
++    jsonschema-spec
++    lazy-object-proxy
+     openapi-schema-validator
+     pyyaml
+   ];
+@@ -69,8 +70,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/p1c2u/openapi-spec-validator";
++    changelog = "https://github.com/p1c2u/openapi-spec-validator/releases/tag/${version}";
+     description = "Validates OpenAPI Specs against the OpenAPI 2.0 (aka Swagger) and OpenAPI 3.0.0 specification";
++    homepage = "https://github.com/p1c2u/openapi-spec-validator";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ rvl ];
+   };
