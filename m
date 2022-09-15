@@ -1,24 +1,31 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: allow not passing a FOD hash
-Date: Thu, 15 Sep 2022 20:40:28 +0000
-Message-ID: <190925.rc972401906@nixpkgs.nixlore.dev>
-In-Reply-To: <190925.rc972336679@nixpkgs.nixlore.dev>
-References: <190925@nixpkgs.nixlore.dev> <190925.rc972336679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/testers: testVersion -> testers.testVersion, add example
+Date: Thu, 15 Sep 2022 20:47:00 +0000
+Message-ID: <190818.rc972406704@nixpkgs.nixlore.dev>
+In-Reply-To: <190818.rc968245612@nixpkgs.nixlore.dev>
+References: <190818@nixpkgs.nixlore.dev> <190818.rc968245612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#discussion_r972401906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190818#discussion_r972406704
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-> @@ -30,7 +30,9 @@ in
->  let hash_ =
->    if args ? hash then { outputHashAlgo = null; outputHash = args.hash; }
->    else if args ? sha256 then { outputHashAlgo = "sha256"; outputHash = args.sha256; }
-> -  else throw "fetchCargoTarball requires a hash for ${name}";
-> +  # Prints 'warning: empty hash found, assuming <lib.fakeHash>', generates the FOD hash, and exits afterwards.
-> +  # This is useful because it allows you to generate the output hash without any boilerplate.
+> diff --git a/doc/builders/testers.chapter.md b/doc/builders/testers.chapter.md
+> @@ -14,19 +14,25 @@ for example when using an 'old' hash in a fixed-output derivation.
+> [...]
+>    command = "KeY --help";
+>    # Wrong '2.5' version in the code. Drop on next version.
+>    version = "2.5";
+>  };
+> +
+> +passthru.tests.version = testers.testVersion {
+> +  package = ghr;
+> +  # The output needs to match 'version' exactly.
 
-I've updated the manual, let me know what you think.
+> The grep -Fw means, it searches for a word, with whitespace in front and end. It fails when it has "v1.0", so we have to add the "v" here. The whole output line does not have to match.
+
+Ah, I wasn't aware of that. Thanks for letting me know :+1: 
+
+I've added your comment with some slight alterations.
