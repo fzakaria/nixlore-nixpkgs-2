@@ -1,83 +1,42 @@
-From: "oluceps" <i@oluceps.uk>
+From: "DaKingof" <DaKingof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-meta: init at 1.14.2
-Date: Thu, 15 Sep 2022 18:00:49 +0000
-Message-ID: <191365.patch.a43dc01871b7@nixpkgs.nixlore.dev>
-In-Reply-To: <191365@nixpkgs.nixlore.dev>
-References: <191365@nixpkgs.nixlore.dev>
+Subject: Bitwig missing libpipewire-0.3.so.0
+Date: Thu, 15 Sep 2022 18:02:07 +0000
+Message-ID: <191366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191365/commits/a43dc01871b7e90d12113ec79a7b55d9f3b259ce
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191366
+X-GitHub-Login: DaKingof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/clash-meta/default.nix | 44 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/tools/networking/clash-meta/default.nix
+Unstable Bitwig doesn't know where libpipewire-0.3.so.0 is when attempting to load the Pipewire audio device.
 
-diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
-new file mode 100644
-index 000000000000..e4f2e8399ff5
---- /dev/null
-+++ b/pkgs/tools/networking/clash-meta/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+}:
-+buildGoModule rec {
-+  pname = "clash-meta";
-+  version = "1.14.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "MetaCubeX";
-+    repo = "Clash.Meta";
-+    rev = "v${version}";
-+    sha256 = "sha256-sn+0TNXCK4af4zfkf09hLsFkuvkcyjhwh35kKo993FQ=";
-+  };
-+
-+  vendorHash = "sha256-3j+5fF57eu7JJd3rnrWYwuWDivycUkUTTzptYaK3G/Q=";
-+
-+  # Do not build testing suit
-+  excludedPackages = [ "./test" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/Dreamacro/clash/constant.Version=${version}"
-+  ];
-+
-+  tags = [
-+    "with_gvisor"
-+  ];
-+
-+  # network required
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mv $out/bin/clash $out/bin/clash-meta
-+  '';
-+
-+  meta = with lib; {
-+    description = "Another Clash Kernel";
-+    homepage = "https://github.com/MetaCubeX/Clash.Meta";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ oluceps ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa05105d53c4..3841b97abc46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4016,6 +4016,8 @@ with pkgs;
- 
-   clash-geoip = callPackage ../data/misc/clash-geoip { };
- 
-+  clash-meta = callPackage ../tools/networking/clash-meta { };
-+
-   clevercsv = with python3Packages; toPythonApplication clevercsv;
- 
-   clevis = callPackage ../tools/security/clevis {
+Console error
+```
+[2022-09-15 05:12:33.011 float-document-master info] Starting engine for New 1
+[2022-09-15 05:12:33.013 float-gui-widgets info] Connecting audio engine to project New 1
+[2022-09-15 05:12:33.203 float-gui-widgets error] Engine failed to open audio device: Could not open audio host API plug-in PipeWire: libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
+[2022-09-15 05:12:33.203 float-document-master error] Error launching or running engine for project New 1: Error openning audio device: Could not open audio host API plug-in PipeWire: libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
+[2022-09-15 05:12:33.204 float-gui-widgets info] Closing audio IO device ...
+[2022-09-15 05:12:33.205 notifications error] Could not open audio device: Could not open audio host API plug-in PipeWire: libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
+[2022-09-15 05:12:37.805 float-main-app info] All controllers successfully stopped before application quits
+[2022-09-15 05:12:38.107 ramona-server error] Connection broken with client:
+        java.net.SocketException: Socket closed
+```
+![image](https://user-images.githubusercontent.com/31186364/190475087-e3122bee-2323-421d-b2a8-be006ac01501.png)
+
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.7-zen2, NixOS, 22.11 (Raccoon), 22.11pre408824.ee55809e316`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - channels(mend): `"nixpkgs, unstable"`
+ - nixpkgs: `/home/mend/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191366
