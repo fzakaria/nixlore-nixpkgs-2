@@ -1,15 +1,16 @@
-From: "SrTobi" <SrTobi@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Flutter: 3.0.4 -> 3.3.3, flutter.dart: 2.17.5 -> 2.18.2, add a flutter2 package for "legacy" dependents
-Date: Thu, 15 Sep 2022 17:57:05 +0000
-Message-ID: <189338.c1248424975@nixpkgs.nixlore.dev>
-In-Reply-To: <189338@nixpkgs.nixlore.dev>
-References: <189338@nixpkgs.nixlore.dev>
+Subject: Re: Easyeffects crashes when Echo Canceller is used
+Date: Thu, 15 Sep 2022 18:03:20 +0000
+Message-ID: <189481.c1248430523@nixpkgs.nixlore.dev>
+In-Reply-To: <189481@nixpkgs.nixlore.dev>
+References: <189481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338#issuecomment-1248424975
-X-GitHub-Login: SrTobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189481#issuecomment-1248430523
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use the changes here in my config and it's working great so far.
+hmm, it seems to be something wrong with speex when configured to use the fftw library... not sure what, but this doesn't crash:
+`easyeffects.override { speexdsp = speexdsp.overrideAttrs (old: { configureFlags = []; }); }`
