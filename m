@@ -1,38 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.build: migrate to setuptools build-system
-Date: Thu, 15 Sep 2022 14:29:57 +0000
-Message-ID: <191339.patch.f98d8fc61069@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.poetry-core: add setuptools to checkInputs
+Date: Thu, 15 Sep 2022 14:29:58 +0000
+Message-ID: <191339.patch.40b6a2232f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/f98d8fc610696e10e8b19c1e579ce3b9a2ea1ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/40b6a2232f1a1ef8c9ba53d938e928b9450aa8cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Was previously provided through buildPythonPackage, not anymore. Also
+remove the intreehooks builder, because poetry-core relies on
+backend-path to use itself to build itself.
 ---
- pkgs/development/python-modules/build/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/poetry-core/default.nix           | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
-index 59f0e9f245d2..1ef401b8c0a2 100644
---- a/pkgs/development/python-modules/build/default.nix
-+++ b/pkgs/development/python-modules/build/default.nix
-@@ -3,7 +3,6 @@
- , buildPythonPackage
- , fetchFromGitHub
- , filelock
--, setuptools
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index 9c61c527c98a..737985ece249 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -5,7 +5,6 @@
+ , build
+ , git
  , importlib-metadata
- , packaging
+-, intreehooks
  , pep517
-@@ -12,6 +11,7 @@
- , pytest-xdist
+ , pytest-mock
  , pytestCheckHook
- , pythonOlder
-+, setuptools
- , toml
- , tomli
- }:
+@@ -27,17 +26,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-WUgBrO9h1E7N2SVFD47UPv39DMx1yQviV5tcNPmR+/g=";
+   };
+ 
+-  postPatch = lib.optionalString (pythonOlder "3.8") ''
+-    # remove >1.0.3
+-    substituteInPlace pyproject.toml \
+-      --replace 'importlib-metadata = {version = "^1.7.0", python = "~2.7 || >=3.5, <3.8"}' \
+-        'importlib-metadata = {version = ">=1.7.0", python = "~2.7 || >=3.5, <3.8"}'
+-  '';
+-
+-  nativeBuildInputs = [
+-    intreehooks
+-  ];
+-
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
+   ];
