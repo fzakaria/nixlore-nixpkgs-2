@@ -1,55 +1,39 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.numpy: revert to setuptools
-Date: Thu, 15 Sep 2022 14:30:03 +0000
-Message-ID: <191339.patch.b462aefc7f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.openapi-schema-validator: 0.3.0 -> 0.3.4
+Date: Thu, 15 Sep 2022 14:30:04 +0000
+Message-ID: <191339.patch.d4d5601d998f@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/b462aefc7f608e2ee040d351462ae7c442cf3b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/d4d5601d998ffc5cc26396aaacd84b83cf6e05be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow the pyproject configuration fails.
 ---
- pkgs/development/python-modules/numpy/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/openapi-schema-validator/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 7b4c5178d66b..6f13a90e2ec3 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -11,7 +11,6 @@
- , lapack
- , writeTextFile
- , cython
--, setuptoolsBuildHook
- , pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
+index 2471df794fc0..2060b2cf4787 100644
+--- a/pkgs/development/python-modules/openapi-schema-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
+@@ -13,14 +13,14 @@
  
-@@ -41,13 +40,8 @@ let
+ buildPythonPackage rec {
+   pname = "openapi-schema-validator";
+-  version = "0.3.0";
++  version = "0.3.4";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "p1c2u";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-Ms00nR3dpJ0hGtHvVa5B29dasYtBP8igxrgMm0NiArc=";
++    sha256 = "sha256-0nKAeqZCfzYFsV18BDsSws/54FmRoy7lQSHguI6m3Sc=";
    };
- in buildPythonPackage rec {
-   pname = "numpy";
--
--  # Attention! v1.22.0 breaks scipy and by extension scikit-learn, so
--  # build both to verify they don't break.
--  # https://github.com/scipy/scipy/issues/15414
-   version = "1.23.3";
--
--  format = "pyproject";
-+  format = "setuptools";
-   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-@@ -63,7 +57,7 @@ in buildPythonPackage rec {
-     ./numpy-distutils-C++.patch
-   ];
- 
--  nativeBuildInputs = [ gfortran cython setuptoolsBuildHook ];
-+  nativeBuildInputs = [ gfortran cython ];
-   buildInputs = [ blas lapack ];
- 
-   # we default openblas to build with 64 threads
+   nativeBuildInputs = [
