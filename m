@@ -1,90 +1,83 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3.pkgs.meson-python: init at 0.6.0
-Date: Thu, 15 Sep 2022 14:30:00 +0000
-Message-ID: <191339.patch.c2e54388d5be@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3.pkgs.pyproject-metadata: init at 0.5.0
+Date: Thu, 15 Sep 2022 14:30:01 +0000
+Message-ID: <191339.patch.941663db0bdc@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/c2e54388d5be215169de0761fee7337aa96c15db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/941663db0bdca4bae25817812150063af8de4ee9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/meson-python/default.nix   | 50 +++++++++++++++++++
+ .../pyproject-metadata/default.nix            | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/meson-python/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyproject-metadata/default.nix
 
-diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
+diff --git a/pkgs/development/python-modules/pyproject-metadata/default.nix b/pkgs/development/python-modules/pyproject-metadata/default.nix
 new file mode 100644
-index 000000000000..46482c4d5a67
+index 000000000000..5cd5b92073bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/meson-python/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pyproject-metadata/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, colorama
-+, meson
-+, ninja
-+, pyproject-metadata
++, setuptools
++, wheel
++, packaging
++, pytestCheckHook
 +, tomli
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "meson-python";
-+  version = "0.6.0";
++  pname = "pyproject-metadata";
++  version = "0.5.0";
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "meson_python";
-+    hash = "sha256-/bX7s6ttdTav/+qPt9CYREb4t5vHCz+8mA5DvV81bfM=";
++  src = fetchPypi rec {
++    inherit pname version;
++    hash = "sha256-6YN9I3V8XJ//+19/N8+be8LZc30OlZt/XV8YmVFulww=";
 +  };
 +
 +  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pyproject-metadata
-+    tomli
++    setuptools
++    wheel
 +  ];
 +
 +  propagatedBuildInputs = [
-+    colorama
-+    meson
-+    ninja
-+    pyproject-metadata
++    packaging
++  ];
++
++  checkInputs = [
++    pytestCheckHook
 +    tomli
 +  ];
 +
-+  # Ugly work-around. Drop ninja dependency.
-+  # We already have ninja, but it comes without METADATA.
-+  # Building ninja-python-distributions is the way to go.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace "'ninja'," ""
-+  '';
++  # Many broken tests, and missing test files
++  doCheck = false;
 +
-+  meta = {
-+    description = "Meson Python build backend (PEP 517)";
-+    license = [ lib.licenses.mit ];
-+    maintainers = [ lib.maintainers.fridh ];
++  meta = with lib; {
++    description = "PEP 621 metadata parsing";
++    homepage = "https://github.com/FFY00/python-pyproject-metadata";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fridh ];
 +  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47d42b98953a..21488b7edb11 100644
+index 21488b7edb11..30f0eb0d3796 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5658,6 +5658,8 @@ in {
+@@ -8250,6 +8250,8 @@ in {
  
-   mesonpep517 = callPackage ../development/python-modules/mesonpep517 { };
+   pyproj = callPackage ../development/python-modules/pyproj { };
  
-+  meson-python = callPackage ../development/python-modules/meson-python { };
++  pyproject-metadata = callPackage ../development/python-modules/pyproject-metadata { };
 +
-   messagebird = callPackage ../development/python-modules/messagebird { };
+   pyprosegur = callPackage ../development/python-modules/pyprosegur { };
  
-   metakernel = callPackage ../development/python-modules/metakernel { };
+   pyptlib = callPackage ../development/python-modules/pyptlib { };
