@@ -1,38 +1,99 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.pylama: propagate setuptools for pkg_resources import
-Date: Thu, 15 Sep 2022 14:30:16 +0000
-Message-ID: <191339.patch.72b054907488@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.clikit: relax crashtest constraint, enable tests
+Date: Thu, 15 Sep 2022 14:30:17 +0000
+Message-ID: <191339.patch.e118a8d81f72@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/72b05490748832db812be179cb0dc774fd23c0f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/e118a8d81f72dc6712640a127b530ac053a01b26
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylama/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/clikit/default.nix         | 63 +++++++++++++++----
+ 1 file changed, 50 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-index 41e2b86202d7..5875112c99fd 100644
---- a/pkgs/development/python-modules/pylama/default.nix
-+++ b/pkgs/development/python-modules/pylama/default.nix
-@@ -10,6 +10,7 @@
- , pydocstyle
- , pyflakes
- , vulture
-+, setuptools
- , isort
- , pylint
- , pytestCheckHook
-@@ -43,6 +44,7 @@ let pylama = buildPythonPackage rec {
-     pycodestyle
-     pydocstyle
-     pyflakes
-+    setuptools
-     vulture
-   ];
+diff --git a/pkgs/development/python-modules/clikit/default.nix b/pkgs/development/python-modules/clikit/default.nix
+index 1f6be754be19..af366cdbec06 100644
+--- a/pkgs/development/python-modules/clikit/default.nix
++++ b/pkgs/development/python-modules/clikit/default.nix
+@@ -1,26 +1,63 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, isPy27, pythonAtLeast
+-, pylev, pastel, typing ? null, enum34 ? null, crashtest }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, isPy27
++, pythonAtLeast
++, poetry-core
++
++# propagates
++, pylev
++, pastel
++
++# python36+
++, crashtest
++
++# python2
++, typing
++, enum34
++
++# tests
++, pytest-mock
++, pytestCheckHook
++}:
  
+ buildPythonPackage rec {
+   pname = "clikit";
+   version = "0.6.2";
++  format = "pyproject";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0ngdkmb73gkp5y00q7r9k1cdlfn0wyzws2wrqlshc4hlkbdyabj4";
++  src = fetchFromGitHub {
++    owner = "sdispater";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-xAsUNhVQBjtSFHyjjnicAKRC3+Tdn3AdGDUYhmOOIdA=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace \
++      'crashtest = { version = "^0.3.0", python = "^3.6" }' \
++      'crashtest = { version = "*", python = "^3.6" }'
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+-    pylev pastel
++    pylev
++    pastel
+   ]
+-    ++ lib.optionals (pythonAtLeast "3.6") [ crashtest ]
+-    ++ lib.optionals isPy27 [ typing enum34 ];
++  ++ lib.optionals (pythonAtLeast "3.6") [ crashtest ]
++  ++ lib.optionals isPy27 [ typing enum34 ];
++
++  checkInputs = [
++    pytest-mock
++    pytestCheckHook
++  ];
+ 
+-  # The Pypi tarball doesn't include tests, and the GitHub source isn't
+-  # buildable until we bootstrap poetry, see
+-  # https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245855665
+-  doCheck = false;
++  pythonImportsCheck = [
++    "clikit"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/sdispater/clikit";
