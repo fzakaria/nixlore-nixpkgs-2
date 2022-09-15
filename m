@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.spacy-transformers: 1.1.7 -> 1.1.8
-Date: Thu, 15 Sep 2022 13:46:12 +0000
-Message-ID: <191333.patch.327ce1654131@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.spglib: 1.16.5 -> 2.0.1
+Date: Thu, 15 Sep 2022 13:46:13 +0000
+Message-ID: <191333.patch.e43c1c885691@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/327ce1654131d7f5187d310efd3bbbdfdb5b8cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/e43c1c8856911c0948b7896970ea28d865219278
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/spacy-transformers/default.nix | 4 ++--
+ pkgs/development/python-modules/spglib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
-index d21f5d17cd27..f6985a613380 100644
---- a/pkgs/development/python-modules/spacy-transformers/default.nix
-+++ b/pkgs/development/python-modules/spacy-transformers/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/spglib/default.nix b/pkgs/development/python-modules/spglib/default.nix
+index d317f11dea42..c9023285568b 100644
+--- a/pkgs/development/python-modules/spglib/default.nix
++++ b/pkgs/development/python-modules/spglib/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "spacy-transformers";
--  version = "1.1.7";
-+  version = "1.1.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
+   pname = "spglib";
+-  version = "1.16.5";
++  version = "2.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-lrC1JEQu3/YX4o5azs4UDTsrtfim3IJyD6plCbx5G3E=";
-+    hash = "sha256-e7YuBEq2yggW5G2pJ0Rjw9z3c1jqgRKCifYSfnzblVs=";
+-    sha256 = "sha256-Lqzv1TzGRLqakMRoH9bJNLa92BjBE9fzGZBOB41dq5M=";
++    sha256 = "sha256-9fHKuDWuwbjXjL9CmJxUWWoomkqDP93J8MX1XKwbwsE=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ numpy ];
