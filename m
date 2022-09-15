@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDotnetModule: several usability improvements
-Date: Thu, 15 Sep 2022 19:30:08 +0000
-Message-ID: <190403.c1248523299@nixpkgs.nixlore.dev>
-In-Reply-To: <190403@nixpkgs.nixlore.dev>
-References: <190403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: fix correctly setting --dbtype flag
+Date: Thu, 15 Sep 2022 19:30:27 +0000
+Message-ID: <190060.merged.1663270227@nixpkgs.nixlore.dev>
+In-Reply-To: <190060@nixpkgs.nixlore.dev>
+References: <190060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190403#issuecomment-1248523299
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the `--keep-sources` flag and trapped `INT` + `TERM` as well as `EXIT`, as suggested by Sandro and Marek.
+Merged into master as c2e7745b08a303b468fcaced4bf0774900aba9bc.
