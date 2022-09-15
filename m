@@ -1,36 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.sniffio: 1.2.0 -> 1.3.0
-Date: Thu, 15 Sep 2022 13:46:09 +0000
-Message-ID: <191333.patch.6ca607f2ac18@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.snowflake-connector-python: 2.7.9 -> 2.7.12
+Date: Thu, 15 Sep 2022 13:46:10 +0000
+Message-ID: <191333.patch.b863e9018992@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/6ca607f2ac1875e9aae5dba96f2d92df3371d256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/b863e9018992b3c1a0097013d87d9f7aa9cc0e88
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sniffio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/snowflake-connector-python/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
-index 5b91bade0098..86e37168c899 100644
---- a/pkgs/development/python-modules/sniffio/default.nix
-+++ b/pkgs/development/python-modules/sniffio/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index 500a392b1162..8e957b0ee373 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -5,6 +5,7 @@
+ , cffi
+ , charset-normalizer
+ , fetchPypi
++, filelock
+ , idna
+ , oscrypto
+ , pycryptodomex
+@@ -14,18 +15,19 @@
+ , pytz
+ , requests
+ , setuptools
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "sniffio";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "snowflake-connector-python";
+-  version = "2.7.9";
++  version = "2.7.12";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c4666eecec1d3f50960c6bdf61ab7bc350648da6c126e3cf6898d8cd4ddcd3de";
-+    sha256 = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
+-    hash = "sha256-HQ/d7luqdG1BriuP8QXzZk5JZwwLJH1JQIN3BtEDpM4=";
++    hash = "sha256-M50YI6aB7fSVRLeAqxLKtsxJIC1oWLcb9Mvah9/C/zU=";
    };
  
-   disabled = !isPy3k;
+   propagatedBuildInputs = [
+@@ -33,6 +35,7 @@ buildPythonPackage rec {
+     certifi
+     cffi
+     charset-normalizer
++    filelock
+     idna
+     oscrypto
+     pycryptodomex
+@@ -41,6 +44,7 @@ buildPythonPackage rec {
+     pytz
+     requests
+     setuptools
++    typing-extensions
+   ];
+ 
+   postPatch = ''
