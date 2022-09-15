@@ -1,37 +1,52 @@
 From: "Tako Marks" <me@github.tako.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/kanidm: Bind mount cacert path in unixd service
-Date: Thu, 15 Sep 2022 18:35:29 +0000
-Message-ID: <191368.patch.e34c4f85cb1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/kanidm: Add unixd test
+Date: Thu, 15 Sep 2022 18:35:30 +0000
+Message-ID: <191368.patch.3a26ffa3085a@nixpkgs.nixlore.dev>
 In-Reply-To: <191368@nixpkgs.nixlore.dev>
 References: <191368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191368/commits/e34c4f85cb1e901bebde4de1d42c7f98753040d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191368/commits/3a26ffa3085a9a05ba7495f6ae8a92a79a53efd5
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to be able to use the unixd service with the `verify_ca` and
-`verify_hostnames` set to `true` it needs to be able to read the
-certificate store. This change bind mounts the cacert paths for the
-unixd service.
+Test makes sure unixd is able to run and is able to query the server.
 
-(cherry picked from commit 3df41451e3f5179e1d02cf8366f1646ff3eb94ae)
+(cherry picked from commit fb3f7d70b438a729f4f10d2e31f546d24bfeb6b2)
 ---
- nixos/modules/services/security/kanidm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/kanidm.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index a7c51b9a877f..6d3002166b37 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -248,6 +248,8 @@ in
-           "-/etc/localtime"
-           "-/etc/kanidm"
-           "-/etc/static/kanidm"
-+          "-/etc/ssl"
-+          "-/etc/static/ssl"
-         ];
-         BindPaths = [
-           # To create the socket
+diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
+index 852dc53e75d3..7f8a4e501777 100644
+--- a/nixos/tests/kanidm.nix
++++ b/nixos/tests/kanidm.nix
+@@ -44,6 +44,12 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         enableClient = true;
+         clientSettings = {
+           uri = "https://${serverDomain}";
++          verify_ca = true;
++          verify_hostnames = true;
++        };
++        enablePam = true;
++        unixSettings = {
++          pam_allowed_login_groups = [ "shell" ];
+         };
+       };
+ 
+@@ -67,9 +73,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         start_all()
+         server.wait_for_unit("kanidm.service")
+         server.wait_until_succeeds("curl -sf https://${serverDomain} | grep Kanidm")
+-        server.wait_until_succeeds("ldapsearch -H ldap://[::1]:636 -b '${ldapBaseDN}' -x '(name=test)'")
+-        client.wait_until_succeeds("kanidm login -D anonymous && kanidm self whoami | grep anonymous@${serverDomain}")
++        server.succeed("ldapsearch -H ldap://[::1]:636 -b '${ldapBaseDN}' -x '(name=test)'")
++        client.succeed("kanidm login -D anonymous && kanidm self whoami | grep anonymous@${serverDomain}")
+         rv, result = server.execute("kanidmd recover_account -c ${serverConfigFile} idm_admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
+         assert rv == 0
++        client.wait_for_unit("kanidm-unixd.service")
++        client.succeed("kanidm_unixd_status | grep working!")
+       '';
+   })
