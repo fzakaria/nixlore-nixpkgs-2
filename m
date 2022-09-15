@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adw-gtk3: init at 3.7
-Date: Thu, 15 Sep 2022 01:53:21 +0000
-Message-ID: <191117.merged.1663206801@nixpkgs.nixlore.dev>
-In-Reply-To: <191117@nixpkgs.nixlore.dev>
-References: <191117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.bqn-mode: 2022-01-07 -> 2022-09-14
+Date: Thu, 15 Sep 2022 02:13:17 +0000
+Message-ID: <191196.merged.1663207997@nixpkgs.nixlore.dev>
+In-Reply-To: <191196@nixpkgs.nixlore.dev>
+References: <191196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191117
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191196
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80e73b0b44d82107f0804a6f49b793709b64d4e2.
+Merged into master as c35a89ce3aeb0600751e7a470428d3e293134663.
