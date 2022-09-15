@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Thu, 15 Sep 2022 14:31:36 +0000
-Message-ID: <191171.rc972064961@nixpkgs.nixlore.dev>
-In-Reply-To: <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev> <191171.patch.6762de9a28e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python Updates 2022-09-15
+Date: Thu, 15 Sep 2022 14:32:48 +0000
+Message-ID: <191333.c1248188808@nixpkgs.nixlore.dev>
+In-Reply-To: <191333@nixpkgs.nixlore.dev>
+References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r972064961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333#issuecomment-1248188808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -15,7 +15,8 @@ let
->  
->    # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
->    # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
-
-```suggestion
-  # for why this defaulted to false. See also https://github.com/NixOS/nixpkgs/issues/191124 ~piegames
-```
+Ah cool, you migrated the build to meson. :+1:
