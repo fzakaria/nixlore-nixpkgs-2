@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klee: use the same LLVM version for clang
-Date: Thu, 15 Sep 2022 07:36:25 +0000
-Message-ID: <188924.merged.1663227385@nixpkgs.nixlore.dev>
-In-Reply-To: <188924@nixpkgs.nixlore.dev>
-References: <188924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell: 1.7.0 -> 1.7.1
+Date: Thu, 15 Sep 2022 11:04:06 +0000
+Message-ID: <188972.merged.1663239846@nixpkgs.nixlore.dev>
+In-Reply-To: <188972@nixpkgs.nixlore.dev>
+References: <188972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188924
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188972
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42dc5a726975e7d6d8c101082802bce687b83505.
+Merged into staging as d10907040819f89624101590fd6c1f5af5a9f982.
