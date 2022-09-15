@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] civo: 1.0.32 -> 1.0.40
-Date: Thu, 15 Sep 2022 08:03:05 +0000
-Message-ID: <190120.c1247730428@nixpkgs.nixlore.dev>
-In-Reply-To: <190120@nixpkgs.nixlore.dev>
-References: <190120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-espflash: init at 1.6.0
+Date: Thu, 15 Sep 2022 10:42:27 +0000
+Message-ID: <190265.c1247922228@nixpkgs.nixlore.dev>
+In-Reply-To: <190265@nixpkgs.nixlore.dev>
+References: <190265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190120#issuecomment-1247730428
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190265#issuecomment-1247922228
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please feel free to open a new PR for the changes
+What's up with the aarch64-darwin build, it is stuck for over 7 days.
