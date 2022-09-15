@@ -1,31 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.hangups: relax protobuf constraint
-Date: Thu, 15 Sep 2022 14:30:48 +0000
-Message-ID: <191339.patch.1b1125a703aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] home-assistant: drop pydantic override
+Date: Thu, 15 Sep 2022 14:30:49 +0000
+Message-ID: <191339.patch.bea969ab4069@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/1b1125a703aab37ee89a8df803f767232347391f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/bea969ab40690ee997638f432a76208402ade228
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hangups/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hangups/default.nix b/pkgs/development/python-modules/hangups/default.nix
-index 18dd31f8af56..9782a89114a9 100644
---- a/pkgs/development/python-modules/hangups/default.nix
-+++ b/pkgs/development/python-modules/hangups/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 0cd59c21ad18..01dc882c156a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -177,19 +177,6 @@ let
+       });
+     })
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "protobuf>=3.1.0,<3.20" "protobuf" \
-+      --replace "protobuf>=3.1.0,<4" "protobuf" \
-       --replace "MechanicalSoup>=0.6.0,<0.13" "MechanicalSoup"
-   '';
- 
+-    # pyunifiprotect excludes pydantic==1.9.1
+-    (self: super: {
+-      pydantic = super.pydantic.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.9.0";
+-        src = fetchFromGitHub {
+-          owner = "samuelcolvin";
+-          repo = "pydantic";
+-          rev = "refs/tags/v${version}";
+-          hash = "sha256-C4WP8tiMRFmkDkQRrvP3yOSM2zN8pHJmX9cdANIckpM=";
+-        };
+-      });
+-    })
+-
+     (self: super: {
+       pydeconz = super.pydeconz.overridePythonAttrs (oldAttrs: rec {
+         doCheck = false; # requires pytest-aiohttp>=1.0.0
