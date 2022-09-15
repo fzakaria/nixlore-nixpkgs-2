@@ -1,30 +1,15 @@
-From: "Artur Cygan" <arczicygan@gmail.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.miso: unbreak
-Date: Thu, 15 Sep 2022 14:57:34 +0000
-Message-ID: <191343.patch.e68db864346d@nixpkgs.nixlore.dev>
-In-Reply-To: <191343@nixpkgs.nixlore.dev>
-References: <191343@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] Merge #189754: gcc12: switch to Homebrew patch on aarch64-darwin
+Date: Thu, 15 Sep 2022 14:57:35 +0000
+Message-ID: <191342.patch.930318389d18@nixpkgs.nixlore.dev>
+In-Reply-To: <191342@nixpkgs.nixlore.dev>
+References: <191342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191343/commits/e68db864346d9673f081ebe7b5968ef20bb7cbfa
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191342/commits/930318389d185d148983e82289ecb83e7065d29d
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b2a861d53cea..7473fd261bff 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3244,7 +3244,6 @@ broken-packages:
-   - mios
-   - MIP
-   - mismi-s3-core
--  - miso
-   - miso-examples
-   - mit-3qvpPyAi6mH
-   - mix-arrows
+[nixlore: commit 930318389d185d148983e82289ecb83e7065d29d is a merge and has no patch of its own.]
