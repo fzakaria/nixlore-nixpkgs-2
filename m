@@ -1,17 +1,30 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Flutter: 3.0.4 -> 3.3.3, flutter.dart: 2.17.5 -> 2.18.2, add a flutter2 package for "legacy" dependents
-Date: Thu, 15 Sep 2022 12:15:57 +0000
-Message-ID: <189338.c1248022053@nixpkgs.nixlore.dev>
-In-Reply-To: <189338@nixpkgs.nixlore.dev>
-References: <189338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: add darwin support
+Date: Thu, 15 Sep 2022 12:29:22 +0000
+Message-ID: <189206.rc971924294@nixpkgs.nixlore.dev>
+In-Reply-To: <189206.patch.34456529c9dc@nixpkgs.nixlore.dev>
+References: <189206@nixpkgs.nixlore.dev> <189206.patch.34456529c9dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338#issuecomment-1248022053
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189206#discussion_r971924294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should those packages use their own flutter versions to build and should a flutter_2 package be added?
+> diff --git a/pkgs/applications/science/math/scilab-bin/default.nix b/pkgs/applications/science/math/scilab-bin/default.nix
+> @@ -1,31 +1,50 @@
+> [...]
+> +      sha256 = "sha256-tBeqzllMuogrGcJxGqEl2DdNXaiwok3yhzWSdlWY5Fc=";
+> +    };
+> +    x86_64-linux = fetchurl {
+> +      url = "https://www.scilab.org/download/${version}/scilab-${version}.bin.linux-x86_64.tar.gz";
+> +      sha256 = "sha256-PuGnz2YdAhriavwnuf5Qyy0cnCeRHlWC6dQzfr7bLHk=";
+> +    };
+> +  };
+> +  src = srcs.${stdenv.hostPlatform.system};
 
-IMO, yes
+```suggestion
+  src = srcs.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+```
+otherwise this will generate syntax errors if evaluated on other platforms.
