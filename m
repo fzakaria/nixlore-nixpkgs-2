@@ -1,2887 +1,1030 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pkgs/desktops/plasma-5: nixpkgs-fmt the whole thing
-Date: Thu, 15 Sep 2022 17:05:13 +0000
-Message-ID: <191357.patch.13961bf28e4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] kde/frameworks: 5.98 -> 5.99
+Date: Thu, 15 Sep 2022 17:05:14 +0000
+Message-ID: <191357.patch.1a805a718df2@nixpkgs.nixlore.dev>
 In-Reply-To: <191357@nixpkgs.nixlore.dev>
 References: <191357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357/commits/13961bf28e4e33bde5c7a365ec62bc5f182e9bf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357/commits/1a805a718df2360663c686de12a8727de57a90bf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../3rdparty/addons/caffeine-plus.nix         |  12 +-
- .../3rdparty/addons/krunner-symbols.nix       |  13 +-
- .../3rdparty/addons/virtual-desktop-bar.nix   |   4 +-
- .../kwin/scripts/dynamic-workspaces.nix       |  15 +-
- .../3rdparty/kwin/scripts/krohnkite.nix       |  15 +-
- .../plasma-5/3rdparty/kwin/scripts/kzones.nix |  15 +-
- .../3rdparty/kwin/scripts/parachute.nix       |  15 +-
- .../plasma-5/3rdparty/kwin/scripts/tiling.nix |  15 +-
- .../plasma-5/3rdparty/lightly/default.nix     |   2 +-
- pkgs/desktops/plasma-5/aura-browser.nix       |  13 +-
- pkgs/desktops/plasma-5/bluedevil.nix          |  40 +++-
- pkgs/desktops/plasma-5/breeze-grub.nix        |   3 +-
- .../plasma-5/breeze-plymouth/default.nix      |  55 +++--
- pkgs/desktops/plasma-5/breeze-qt5.nix         |  37 +++-
- pkgs/desktops/plasma-5/default.nix            | 197 ++++++++++--------
- pkgs/desktops/plasma-5/kactivitymanagerd.nix  |  31 ++-
- pkgs/desktops/plasma-5/kde-cli-tools.nix      |  34 ++-
- .../plasma-5/kde-gtk-config/default.nix       |  40 +++-
- pkgs/desktops/plasma-5/kdeplasma-addons.nix   |  49 ++++-
- pkgs/desktops/plasma-5/kgamma5.nix            |  14 +-
- pkgs/desktops/plasma-5/khotkeys.nix           |  33 ++-
- pkgs/desktops/plasma-5/kinfocenter.nix        |  59 ++++--
- pkgs/desktops/plasma-5/kmenuedit.nix          |  23 +-
- pkgs/desktops/plasma-5/kpipewire.nix          |  27 ++-
- pkgs/desktops/plasma-5/kscreen.nix            |  45 +++-
- pkgs/desktops/plasma-5/kscreenlocker.nix      |  38 +++-
- pkgs/desktops/plasma-5/ksshaskpass.nix        |  13 +-
- pkgs/desktops/plasma-5/ksystemstats.nix       |   8 +-
- .../plasma-5/kwayland-integration.nix         |  16 +-
- pkgs/desktops/plasma-5/kwin/default.nix       | 137 +++++++++---
- pkgs/desktops/plasma-5/kwrited.nix            |  13 +-
- pkgs/desktops/plasma-5/layer-shell-qt.nix     |  12 +-
- pkgs/desktops/plasma-5/libkscreen/default.nix |  19 +-
- .../plasma-5/libksysguard/default.nix         |  51 ++++-
- pkgs/desktops/plasma-5/milou.nix              |  29 ++-
- pkgs/desktops/plasma-5/oxygen-sounds.nix      |   5 +-
- pkgs/desktops/plasma-5/oxygen.nix             |  39 +++-
- pkgs/desktops/plasma-5/plank-player.nix       |  13 +-
- pkgs/desktops/plasma-5/plasma-bigscreen.nix   |  31 ++-
- .../plasma-5/plasma-browser-integration.nix   |  34 ++-
- .../plasma-5/plasma-desktop/default.nix       | 129 +++++++++---
- pkgs/desktops/plasma-5/plasma-disks.nix       |  49 ++++-
- .../plasma-5/plasma-integration/default.nix   |  33 ++-
- .../plasma-5/plasma-mobile/default.nix        |  73 +++++--
- .../desktops/plasma-5/plasma-nano/default.nix |   7 +-
- pkgs/desktops/plasma-5/plasma-nm/default.nix  |  75 +++++--
- pkgs/desktops/plasma-5/plasma-pa.nix          |  42 +++-
- .../plasma-5/plasma-remotecontrollers.nix     |  37 ++--
- .../plasma-5/plasma-vault/default.nix         |  29 +--
- .../plasma-5/plasma-workspace-wallpapers.nix  |   2 +-
- .../plasma-5/plasma-workspace/default.nix     | 159 +++++++++++---
- pkgs/desktops/plasma-5/polkit-kde-agent.nix   |  30 ++-
- pkgs/desktops/plasma-5/powerdevil.nix         |  46 +++-
- pkgs/desktops/plasma-5/systemsettings.nix     |  47 ++++-
- .../plasma-5/xdg-desktop-portal-kde.nix       |  50 ++++-
- 55 files changed, 1521 insertions(+), 551 deletions(-)
+ .../libraries/kde-frameworks/fetch.sh         |   2 +-
+ .../libraries/kde-frameworks/srcs.nix         | 664 +++++++++---------
+ 2 files changed, 333 insertions(+), 333 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix b/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
-index 66e1255f223a..1a18e1a89de1 100644
---- a/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
-@@ -1,5 +1,10 @@
--{ lib, mkDerivation, fetchFromGitHub, extra-cmake-modules
--, kwindowsystem, plasma-framework }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, extra-cmake-modules
-+, kwindowsystem
-+, plasma-framework
-+}:
+diff --git a/pkgs/development/libraries/kde-frameworks/fetch.sh b/pkgs/development/libraries/kde-frameworks/fetch.sh
+index e7704c32122b..168ab3bdf63e 100644
+--- a/pkgs/development/libraries/kde-frameworks/fetch.sh
++++ b/pkgs/development/libraries/kde-frameworks/fetch.sh
+@@ -1 +1 @@
+-WGET_ARGS=( https://download.kde.org/stable/frameworks/5.98/ -A '*.tar.xz' )
++WGET_ARGS=( https://download.kde.org/stable/frameworks/5.99/ -A '*.tar.xz' )
+diff --git a/pkgs/development/libraries/kde-frameworks/srcs.nix b/pkgs/development/libraries/kde-frameworks/srcs.nix
+index 6b03f50687a2..2c7ae1f8a4b2 100644
+--- a/pkgs/development/libraries/kde-frameworks/srcs.nix
++++ b/pkgs/development/libraries/kde-frameworks/srcs.nix
+@@ -4,667 +4,667 @@
  
- mkDerivation rec {
-   pname = "plasma-applet-caffeine-plus";
-@@ -13,7 +18,8 @@ mkDerivation rec {
+ {
+   attica = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/attica-5.98.0.tar.xz";
+-      sha256 = "0w1w6w2jia1q32jnn2dhyxmkq64ha1dcbsqj233v4f224rp3aknp";
+-      name = "attica-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/attica-5.99.0.tar.xz";
++      sha256 = "1cb3cdn8v68d14l7gax4zdjk0vgqwj6gxmdnzhf9qfvik6rd6nhp";
++      name = "attica-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kwindowsystem plasma-framework
-+    kwindowsystem
-+    plasma-framework
-   ];
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
-diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix b/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix
-index 5255bb4b0501..3ac49717390e 100644
---- a/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix
-@@ -1,6 +1,13 @@
--{ lib, stdenv
--, cmake, fetchFromGitHub, extra-cmake-modules
--, qtbase, wrapQtAppsHook, ki18n, kdelibs4support, krunner
-+{ lib
-+, stdenv
-+, cmake
-+, fetchFromGitHub
-+, extra-cmake-modules
-+, qtbase
-+, wrapQtAppsHook
-+, ki18n
-+, kdelibs4support
-+, krunner
- }:
- 
- stdenv.mkDerivation rec {
-diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix b/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix
-index e71a0bd0230c..5e4ac584047c 100644
---- a/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix
-@@ -19,7 +19,9 @@ mkDerivation rec {
+   baloo = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/baloo-5.98.0.tar.xz";
+-      sha256 = "0x515lnvrzlnsv5i924q17mzi88k00krj90myad17s0g7p5pi1rw";
+-      name = "baloo-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/baloo-5.99.0.tar.xz";
++      sha256 = "0spz0sa2lbdbm12d10bswcyawayxpykk3v8yicv5khgf6adpdyq0";
++      name = "baloo-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kwindowsystem plasma-framework qtx11extras
-+    kwindowsystem
-+    plasma-framework
-+    qtx11extras
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix
-index 043f52c37efc..2e9864cb1da3 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix
-@@ -1,5 +1,11 @@
--{ lib, mkDerivation, fetchFromGitHub
--, kcoreaddons, kwindowsystem, plasma-framework, systemsettings }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, kcoreaddons
-+, kwindowsystem
-+, plasma-framework
-+, systemsettings
-+}:
- 
- mkDerivation rec {
-   pname = "dynamic_workspaces";
-@@ -13,7 +19,10 @@ mkDerivation rec {
+   bluez-qt = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/bluez-qt-5.98.0.tar.xz";
+-      sha256 = "0h2k2qiskn921cpni5rs7x5ahric6dlllwsrk77akpi4xcsrip2g";
+-      name = "bluez-qt-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/bluez-qt-5.99.0.tar.xz";
++      sha256 = "11fg7lk1yxj5dfq7s8z17n9prvnqfvk1hsgyd1ygi1x1d2qipjg7";
++      name = "bluez-qt-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kcoreaddons kwindowsystem plasma-framework systemsettings
-+    kcoreaddons
-+    kwindowsystem
-+    plasma-framework
-+    systemsettings
-   ];
- 
-   dontBuild = true;
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix
-index 23802bef97bd..b6025c5bdf10 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix
-@@ -1,5 +1,11 @@
--{ lib, mkDerivation, fetchFromGitHub
--, kcoreaddons, kwindowsystem, plasma-framework, systemsettings }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, kcoreaddons
-+, kwindowsystem
-+, plasma-framework
-+, systemsettings
-+}:
- 
- mkDerivation rec {
-   pname = "krohnkite";
-@@ -13,7 +19,10 @@ mkDerivation rec {
+   breeze-icons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/breeze-icons-5.98.0.tar.xz";
+-      sha256 = "0a3zvmhcfsnxv0jpyjny3sl769p99psadl1872v0qlkax47pvsjp";
+-      name = "breeze-icons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/breeze-icons-5.99.0.tar.xz";
++      sha256 = "1z9wrmb4jj7sfnb7kqmx2ww53vily52ycm7rgycr2b1q0jf6j3s8";
++      name = "breeze-icons-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kcoreaddons kwindowsystem plasma-framework systemsettings
-+    kcoreaddons
-+    kwindowsystem
-+    plasma-framework
-+    systemsettings
-   ];
- 
-   dontBuild = true;
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix
-index a56ebf1579b1..ce0556ee1a77 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix
-@@ -1,5 +1,11 @@
--{ lib, mkDerivation, fetchFromGitHub
--, kcoreaddons, kwindowsystem, plasma-framework, systemsettings }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, kcoreaddons
-+, kwindowsystem
-+, plasma-framework
-+, systemsettings
-+}:
- 
- mkDerivation rec {
-   pname = "kzones";
-@@ -13,7 +19,10 @@ mkDerivation rec {
+   extra-cmake-modules = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/extra-cmake-modules-5.98.0.tar.xz";
+-      sha256 = "0669m98vqy4hpacfjs7xpgjj1bns24kjybrjipxzp82092g8y69w";
+-      name = "extra-cmake-modules-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/extra-cmake-modules-5.99.0.tar.xz";
++      sha256 = "0zl0hwp077b8w338bl0210i6892kwfx2vqpn55qvb3b20sk8m081";
++      name = "extra-cmake-modules-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kcoreaddons kwindowsystem plasma-framework systemsettings
-+    kcoreaddons
-+    kwindowsystem
-+    plasma-framework
-+    systemsettings
-   ];
- 
-   dontBuild = true;
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-index 5de935b9ec23..8d38583e1d51 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-@@ -1,5 +1,11 @@
--{ lib, mkDerivation, fetchFromGitHub
--, kcoreaddons, kwindowsystem, plasma-framework, systemsettings }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, kcoreaddons
-+, kwindowsystem
-+, plasma-framework
-+, systemsettings
-+}:
- 
- mkDerivation rec {
-   pname = "parachute";
-@@ -13,7 +19,10 @@ mkDerivation rec {
+   frameworkintegration = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/frameworkintegration-5.98.0.tar.xz";
+-      sha256 = "1mrangjj8lhm4njpkhqna2zwnidkd9crs23gj6kdlwzmiknypi6q";
+-      name = "frameworkintegration-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/frameworkintegration-5.99.0.tar.xz";
++      sha256 = "14dx60xvgcb6nf5d83cgm7y6wc8d7ngxg6aaka6k8996qfkczz9k";
++      name = "frameworkintegration-5.99.0.tar.xz";
+     };
    };
- 
-   buildInputs = [
--    kcoreaddons kwindowsystem plasma-framework systemsettings
-+    kcoreaddons
-+    kwindowsystem
-+    plasma-framework
-+    systemsettings
-   ];
- 
-   dontBuild = true;
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix
-index 8a455cb88826..5f13a95ce081 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix
-@@ -1,5 +1,11 @@
--{ lib, mkDerivation, fetchFromGitHub
--, kcoreaddons, kwindowsystem, plasma-framework, systemsettings }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, kcoreaddons
-+, kwindowsystem
-+, plasma-framework
-+, systemsettings
-+}:
- 
- mkDerivation rec {
-   pname = "kwin-tiling";
-@@ -18,7 +24,10 @@ mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    kcoreaddons kwindowsystem plasma-framework systemsettings
-+    kcoreaddons
-+    kwindowsystem
-+    plasma-framework
-+    systemsettings
-   ];
- 
-   dontBuild = true;
-diff --git a/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix b/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
-index 39be6c63f1e3..c4ae4d75d201 100644
---- a/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
-@@ -22,7 +22,7 @@ mkDerivation rec{
-     sha256 = "k1fEZbhzluNlAmj5s/O9X20aCVQxlWQm/Iw/euX7cmI=";
+   kactivities = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kactivities-5.98.0.tar.xz";
+-      sha256 = "0n7r88y1b8mph5al2xh8fbw5ckdzdmdzjipf205y20ib35bskd9i";
+-      name = "kactivities-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kactivities-5.99.0.tar.xz";
++      sha256 = "1l7jzj3nscfmbiq105v9gkz4sd0c92vydmhw4j9mjjjn16aqbs39";
++      name = "kactivities-5.99.0.tar.xz";
+     };
    };
- 
--  extraCmakeFlags=["-DBUILD_TESTING=OFF"];
-+  extraCmakeFlags = [ "-DBUILD_TESTING=OFF" ];
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
- 
-diff --git a/pkgs/desktops/plasma-5/aura-browser.nix b/pkgs/desktops/plasma-5/aura-browser.nix
-index b012417a6bc7..67af48b2bcb9 100644
---- a/pkgs/desktops/plasma-5/aura-browser.nix
-+++ b/pkgs/desktops/plasma-5/aura-browser.nix
-@@ -1,10 +1,9 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  qtwebengine,
--  qtquickcontrols2,
--  kirigami2,
--  ki18n,
-+{ mkDerivation
-+, extra-cmake-modules
-+, qtwebengine
-+, qtquickcontrols2
-+, kirigami2
-+, ki18n
- }:
- mkDerivation {
-   pname = "aura-browser";
-diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
-index 389746f17af9..ab7ceea4b117 100644
---- a/pkgs/desktops/plasma-5/bluedevil.nix
-+++ b/pkgs/desktops/plasma-5/bluedevil.nix
-@@ -1,16 +1,40 @@
--{
--  mkDerivation, lib, extra-cmake-modules, shared-mime-info,
--  qtbase, qtdeclarative, bluez-qt,
--  kcoreaddons, kcmutils, kdbusaddons, kded, ki18n, kiconthemes, kio,
--  knotifications, kwidgetsaddons, kwindowsystem, plasma-framework
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, shared-mime-info
-+, qtbase
-+, qtdeclarative
-+, bluez-qt
-+, kcoreaddons
-+, kcmutils
-+, kdbusaddons
-+, kded
-+, ki18n
-+, kiconthemes
-+, kio
-+, knotifications
-+, kwidgetsaddons
-+, kwindowsystem
-+, plasma-framework
- }:
- 
- mkDerivation {
-   pname = "bluedevil";
-   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
-   buildInputs = [
--    qtbase qtdeclarative bluez-qt
--    ki18n kio kwindowsystem plasma-framework kcoreaddons kdbusaddons kded
--    kiconthemes knotifications kwidgetsaddons kcmutils
-+    qtbase
-+    qtdeclarative
-+    bluez-qt
-+    ki18n
-+    kio
-+    kwindowsystem
-+    plasma-framework
-+    kcoreaddons
-+    kdbusaddons
-+    kded
-+    kiconthemes
-+    knotifications
-+    kwidgetsaddons
-+    kcmutils
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/breeze-grub.nix b/pkgs/desktops/plasma-5/breeze-grub.nix
-index 24d0c96cad97..86ce3dc112d0 100644
---- a/pkgs/desktops/plasma-5/breeze-grub.nix
-+++ b/pkgs/desktops/plasma-5/breeze-grub.nix
-@@ -1,5 +1,4 @@
--{
--  mkDerivation
-+{ mkDerivation
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-index bc60662b434a..b8188fece80b 100644
---- a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-+++ b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-@@ -1,26 +1,25 @@
--{
--  mkDerivation,
--  lib,
--  extra-cmake-modules,
--  plymouth,
--  nixos-icons,
--  imagemagick,
--  netpbm,
--  perl,
--  logoName ? null,
--  logoFile ? null,
--  osName ? null,
--  osVersion ? null,
--  topColor ? "black",
--  bottomColor ? "black"
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, plymouth
-+, nixos-icons
-+, imagemagick
-+, netpbm
-+, perl
-+, logoName ? null
-+, logoFile ? null
-+, osName ? null
-+, osVersion ? null
-+, topColor ? "black"
-+, bottomColor ? "black"
- }:
- 
- let
-   validColors = [ "black" "cardboard_grey" "charcoal_grey" "icon_blue" "paper_white" "plasma_blue" "neon_blue" "neon_green" ];
--  resolvedLogoName = if (logoFile != null && logoName == null) then lib.strings.removeSuffix ".png" (baseNameOf(toString logoFile)) else logoName;
-+  resolvedLogoName = if (logoFile != null && logoName == null) then lib.strings.removeSuffix ".png" (baseNameOf (toString logoFile)) else logoName;
- in
--  assert lib.asserts.assertOneOf "topColor" topColor validColors;
--  assert lib.asserts.assertOneOf "bottomColor" bottomColor validColors;
-+assert lib.asserts.assertOneOf "topColor" topColor validColors;
-+assert lib.asserts.assertOneOf "bottomColor" bottomColor validColors;
- 
- 
- mkDerivation {
-@@ -30,21 +29,21 @@ mkDerivation {
-   patches = [
-     ./install-paths.patch
-   ];
--  cmakeFlags = []
--    ++ lib.optional (osName      != null) "-DDISTRO_NAME=${osName}"
--    ++ lib.optional (osVersion   != null) "-DDISTRO_VERSION=${osVersion}"
--    ++ lib.optional (logoName    != null) "-DDISTRO_LOGO=${logoName}"
--    ++ lib.optional (topColor    != null) "-DBACKGROUND_TOP_COLOR=${topColor}"
-+  cmakeFlags = [ ]
-+    ++ lib.optional (osName != null) "-DDISTRO_NAME=${osName}"
-+    ++ lib.optional (osVersion != null) "-DDISTRO_VERSION=${osVersion}"
-+    ++ lib.optional (logoName != null) "-DDISTRO_LOGO=${logoName}"
-+    ++ lib.optional (topColor != null) "-DBACKGROUND_TOP_COLOR=${topColor}"
-     ++ lib.optional (bottomColor != null) "-DBACKGROUND_BOTTOM_COLOR=${bottomColor}"
-   ;
- 
-   postPatch = ''
--      substituteInPlace cmake/FindPlymouth.cmake --subst-var out
-+    substituteInPlace cmake/FindPlymouth.cmake --subst-var out
-   '' + lib.optionalString (logoFile != null) ''
--      cp ${logoFile} breeze/images/${resolvedLogoName}.logo.png
-+    cp ${logoFile} breeze/images/${resolvedLogoName}.logo.png
- 
--      # conversion for 16bit taken from the breeze-plymouth readme
--      convert ${logoFile} -alpha Background -background "#000000" -fill "#000000" -flatten tmp.png
--      pngtopnm tmp.png | pnmquant 16 | pnmtopng > breeze/images/16bit/${resolvedLogoName}.logo.png
-+    # conversion for 16bit taken from the breeze-plymouth readme
-+    convert ${logoFile} -alpha Background -background "#000000" -fill "#000000" -flatten tmp.png
-+    pngtopnm tmp.png | pnmquant 16 | pnmtopng > breeze/images/16bit/${resolvedLogoName}.logo.png
-   '';
- }
-diff --git a/pkgs/desktops/plasma-5/breeze-qt5.nix b/pkgs/desktops/plasma-5/breeze-qt5.nix
-index 13a426bb2587..bcabd31eea64 100644
---- a/pkgs/desktops/plasma-5/breeze-qt5.nix
-+++ b/pkgs/desktops/plasma-5/breeze-qt5.nix
-@@ -1,9 +1,18 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  frameworkintegration, kcmutils, kconfigwidgets, kcoreaddons, kdecoration,
--  kguiaddons, ki18n, kwayland, kwindowsystem, plasma-framework, qtdeclarative,
--  qtx11extras, fftw
-+{ mkDerivation
-+, extra-cmake-modules
-+, frameworkintegration
-+, kcmutils
-+, kconfigwidgets
-+, kcoreaddons
-+, kdecoration
-+, kguiaddons
-+, ki18n
-+, kwayland
-+, kwindowsystem
-+, plasma-framework
-+, qtdeclarative
-+, qtx11extras
-+, fftw
- }:
- 
- mkDerivation {
-@@ -11,9 +20,19 @@ mkDerivation {
-   sname = "breeze";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
--    frameworkintegration kcmutils kconfigwidgets kcoreaddons kdecoration
--    kguiaddons ki18n kwayland kwindowsystem plasma-framework qtdeclarative
--    qtx11extras fftw
-+    frameworkintegration
-+    kcmutils
-+    kconfigwidgets
-+    kcoreaddons
-+    kdecoration
-+    kguiaddons
-+    ki18n
-+    kwayland
-+    kwindowsystem
-+    plasma-framework
-+    qtdeclarative
-+    qtx11extras
-+    fftw
-   ];
-   outputs = [ "bin" "dev" "out" ];
-   cmakeFlags = [ "-DUSE_Qt4=OFF" ];
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 581bd25027fd..bb3119ed6d45 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -1,31 +1,35 @@
- /*
- 
--# New packages
-+  # New packages
- 
--READ THIS FIRST
-+  READ THIS FIRST
- 
--This module is for official packages in KDE Plasma 5. All available packages are
--listed in `./srcs.nix`, although a few are not yet packaged in Nixpkgs (see
--below).
-+  This module is for official packages in KDE Plasma 5. All available packages are
-+  listed in `./srcs.nix`, although a few are not yet packaged in Nixpkgs (see
-+  below).
- 
--IF YOUR PACKAGE IS NOT LISTED IN `./srcs.nix`, IT DOES NOT GO HERE.
-+  IF YOUR PACKAGE IS NOT LISTED IN `./srcs.nix`, IT DOES NOT GO HERE.
- 
--Many of the packages released upstream are not yet built in Nixpkgs due to lack
--of demand. To add a Nixpkgs build for an upstream package, copy one of the
--existing packages here and modify it as necessary.
-+  Many of the packages released upstream are not yet built in Nixpkgs due to lack
-+  of demand. To add a Nixpkgs build for an upstream package, copy one of the
-+  existing packages here and modify it as necessary.
- 
--# Updates
-+  # Updates
- 
--1. Update the URL in `./fetch.sh`.
--2. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/desktops/plasma-5`
-+  1. Update the URL in `./fetch.sh`.
-+  2. Run `./maintainers/scripts/fetch-kde-qt.sh pkgs/desktops/plasma-5`
-    from the top of the Nixpkgs tree.
--3. Use `nox-review wip` to check that everything builds.
--4. Commit the changes and open a pull request.
-+  3. Use `nox-review wip` to check that everything builds.
-+  4. Commit the changes and open a pull request.
- 
- */
- 
--{ libsForQt5, lib, config, fetchurl
--, gconf, gsettings-desktop-schemas
-+{ libsForQt5
-+, lib
-+, config
-+, fetchurl
-+, gconf
-+, gsettings-desktop-schemas
- }:
- 
- let
-@@ -33,7 +37,13 @@ let
-   broken = lib.versionOlder libsForQt5.qtbase.version minQtVersion;
-   maintainers = with lib.maintainers; [ ttuegel nyanloutre ];
-   license = with lib.licenses; [
--    lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-+    lgpl21Plus
-+    lgpl3Plus
-+    bsd2
-+    mit
-+    gpl2Plus
-+    gpl3Plus
-+    fdl12
-   ];
- 
-   srcs = import ./srcs.nix {
-@@ -41,33 +51,35 @@ let
-     mirror = "mirror://kde";
+   kactivities-stats = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kactivities-stats-5.98.0.tar.xz";
+-      sha256 = "0zvw3km1wf91wl9xbjvawjia0847kbs3js4nbf3d0z87l5h6rbx8";
+-      name = "kactivities-stats-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kactivities-stats-5.99.0.tar.xz";
++      sha256 = "0cr0sjk1rwv3zjvmhs2xc7wfs33r9x6padybc7v2aq751gz5cc4k";
++      name = "kactivities-stats-5.99.0.tar.xz";
+     };
    };
- 
--  mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
-+  mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) { };
- 
-   packages = self: with self;
-     let
- 
-       propagate = out:
--        let setupHook = { writeScript }:
--              writeScript "setup-hook" ''
--                if [[ "''${hookName-}" != postHook ]]; then
--                    postHooks+=("source @dev@/nix-support/setup-hook")
--                else
--                    # Propagate $${out} output
--                    propagatedUserEnvPkgs+=" @${out}@"
--
--                    if [ -z "$outputDev" ]; then
--                        echo "error: \$outputDev is unset!" >&2
--                        exit 1
--                    fi
--
--                    # Propagate $dev so that this setup hook is propagated
--                    # But only if there is a separate $dev output
--                    if [ "$outputDev" != out ]; then
--                        propagatedBuildInputs+=" @dev@"
--                    fi
--                fi
--              '';
--        in callPackage setupHook {};
-+        let
-+          setupHook = { writeScript }:
-+            writeScript "setup-hook" ''
-+              if [[ "''${hookName-}" != postHook ]]; then
-+                  postHooks+=("source @dev@/nix-support/setup-hook")
-+              else
-+                  # Propagate $${out} output
-+                  propagatedUserEnvPkgs+=" @${out}@"
-+
-+                  if [ -z "$outputDev" ]; then
-+                      echo "error: \$outputDev is unset!" >&2
-+                      exit 1
-+                  fi
-+
-+                  # Propagate $dev so that this setup hook is propagated
-+                  # But only if there is a separate $dev output
-+                  if [ "$outputDev" != out ]; then
-+                      propagatedBuildInputs+=" @dev@"
-+                  fi
-+              fi
-+            '';
-+        in
-+        callPackage setupHook { };
- 
-       propagateBin = propagate "bin";
- 
-@@ -88,11 +100,11 @@ let
-             setupHook = args.setupHook or defaultSetupHook;
- 
-             meta =
--              let meta = args.meta or {}; in
-+              let meta = args.meta or { }; in
-               meta // {
-                 homepage = meta.homepage or "http://www.kde.org";
-                 license = meta.license or license;
--                maintainers = (meta.maintainers or []) ++ maintainers;
-+                maintainers = (meta.maintainers or [ ]) ++ maintainers;
-                 platforms = meta.platforms or lib.platforms.linux;
-                 broken = meta.broken or broken;
-               };
-@@ -102,61 +114,62 @@ let
-           });
-       };
- 
--    in {
--      aura-browser = callPackage ./aura-browser.nix {};
--      bluedevil = callPackage ./bluedevil.nix {};
--      breeze-gtk = callPackage ./breeze-gtk.nix {};
--      breeze-qt5 = callPackage ./breeze-qt5.nix {};
--      breeze-grub = callPackage ./breeze-grub.nix {};
--      breeze-plymouth = callPackage ./breeze-plymouth {};
--      discover = callPackage ./discover.nix {};
--      kactivitymanagerd = callPackage ./kactivitymanagerd.nix {};
--      kde-cli-tools = callPackage ./kde-cli-tools.nix {};
-+    in
-+    {
-+      aura-browser = callPackage ./aura-browser.nix { };
-+      bluedevil = callPackage ./bluedevil.nix { };
-+      breeze-gtk = callPackage ./breeze-gtk.nix { };
-+      breeze-qt5 = callPackage ./breeze-qt5.nix { };
-+      breeze-grub = callPackage ./breeze-grub.nix { };
-+      breeze-plymouth = callPackage ./breeze-plymouth { };
-+      discover = callPackage ./discover.nix { };
-+      kactivitymanagerd = callPackage ./kactivitymanagerd.nix { };
-+      kde-cli-tools = callPackage ./kde-cli-tools.nix { };
-       kde-gtk-config = callPackage ./kde-gtk-config { inherit gsettings-desktop-schemas; };
--      kdecoration = callPackage ./kdecoration.nix {};
--      kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
--      kgamma5 = callPackage ./kgamma5.nix {};
--      khotkeys = callPackage ./khotkeys.nix {};
--      kinfocenter = callPackage ./kinfocenter.nix {};
--      kmenuedit = callPackage ./kmenuedit.nix {};
--      kpipewire = callPackage ./kpipewire.nix {};
--      kscreen = callPackage ./kscreen.nix {};
--      kscreenlocker = callPackage ./kscreenlocker.nix {};
--      ksshaskpass = callPackage ./ksshaskpass.nix {};
--      ksystemstats = callPackage ./ksystemstats.nix {};
--      kwallet-pam = callPackage ./kwallet-pam.nix {};
--      kwayland-integration = callPackage ./kwayland-integration.nix {};
--      kwin = callPackage ./kwin {};
--      kwrited = callPackage ./kwrited.nix {};
--      layer-shell-qt = callPackage ./layer-shell-qt.nix {};
--      libkscreen = callPackage ./libkscreen {};
--      libksysguard = callPackage ./libksysguard {};
--      milou = callPackage ./milou.nix {};
--      oxygen = callPackage ./oxygen.nix {};
--      oxygen-sounds = callPackage ./oxygen-sounds.nix {};
--      plank-player = callPackage ./plank-player.nix {};
--      plasma-bigscreen = callPackage ./plasma-bigscreen.nix {};
--      plasma-browser-integration = callPackage ./plasma-browser-integration.nix {};
--      plasma-desktop = callPackage ./plasma-desktop {};
--      plasma-disks = callPackage ./plasma-disks.nix {};
--      plasma-integration = callPackage ./plasma-integration {};
--      plasma-mobile = callPackage ./plasma-mobile {};
--      plasma-nano = callPackage ./plasma-nano {};
--      plasma-nm = callPackage ./plasma-nm {};
-+      kdecoration = callPackage ./kdecoration.nix { };
-+      kdeplasma-addons = callPackage ./kdeplasma-addons.nix { };
-+      kgamma5 = callPackage ./kgamma5.nix { };
-+      khotkeys = callPackage ./khotkeys.nix { };
-+      kinfocenter = callPackage ./kinfocenter.nix { };
-+      kmenuedit = callPackage ./kmenuedit.nix { };
-+      kpipewire = callPackage ./kpipewire.nix { };
-+      kscreen = callPackage ./kscreen.nix { };
-+      kscreenlocker = callPackage ./kscreenlocker.nix { };
-+      ksshaskpass = callPackage ./ksshaskpass.nix { };
-+      ksystemstats = callPackage ./ksystemstats.nix { };
-+      kwallet-pam = callPackage ./kwallet-pam.nix { };
-+      kwayland-integration = callPackage ./kwayland-integration.nix { };
-+      kwin = callPackage ./kwin { };
-+      kwrited = callPackage ./kwrited.nix { };
-+      layer-shell-qt = callPackage ./layer-shell-qt.nix { };
-+      libkscreen = callPackage ./libkscreen { };
-+      libksysguard = callPackage ./libksysguard { };
-+      milou = callPackage ./milou.nix { };
-+      oxygen = callPackage ./oxygen.nix { };
-+      oxygen-sounds = callPackage ./oxygen-sounds.nix { };
-+      plank-player = callPackage ./plank-player.nix { };
-+      plasma-bigscreen = callPackage ./plasma-bigscreen.nix { };
-+      plasma-browser-integration = callPackage ./plasma-browser-integration.nix { };
-+      plasma-desktop = callPackage ./plasma-desktop { };
-+      plasma-disks = callPackage ./plasma-disks.nix { };
-+      plasma-integration = callPackage ./plasma-integration { };
-+      plasma-mobile = callPackage ./plasma-mobile { };
-+      plasma-nano = callPackage ./plasma-nano { };
-+      plasma-nm = callPackage ./plasma-nm { };
-       plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
--      plasma-remotecontrollers = callPackage ./plasma-remotecontrollers.nix {};
--      plasma-sdk = callPackage ./plasma-sdk.nix {};
-+      plasma-remotecontrollers = callPackage ./plasma-remotecontrollers.nix { };
-+      plasma-sdk = callPackage ./plasma-sdk.nix { };
-       plasma-systemmonitor = callPackage ./plasma-systemmonitor.nix { };
-       plasma-thunderbolt = callPackage ./plasma-thunderbolt.nix { };
--      plasma-vault = callPackage ./plasma-vault {};
--      plasma-workspace = callPackage ./plasma-workspace {};
--      plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
--      polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
--      powerdevil = callPackage ./powerdevil.nix {};
--      qqc2-breeze-style = callPackage ./qqc2-breeze-style.nix {};
--      sddm-kcm = callPackage ./sddm-kcm.nix {};
--      systemsettings = callPackage ./systemsettings.nix {};
--      xdg-desktop-portal-kde = callPackage ./xdg-desktop-portal-kde.nix {};
-+      plasma-vault = callPackage ./plasma-vault { };
-+      plasma-workspace = callPackage ./plasma-workspace { };
-+      plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix { };
-+      polkit-kde-agent = callPackage ./polkit-kde-agent.nix { };
-+      powerdevil = callPackage ./powerdevil.nix { };
-+      qqc2-breeze-style = callPackage ./qqc2-breeze-style.nix { };
-+      sddm-kcm = callPackage ./sddm-kcm.nix { };
-+      systemsettings = callPackage ./systemsettings.nix { };
-+      xdg-desktop-portal-kde = callPackage ./xdg-desktop-portal-kde.nix { };
- 
-       thirdParty = let inherit (libsForQt5) callPackage; in {
-         plasma-applet-caffeine-plus = callPackage ./3rdparty/addons/caffeine-plus.nix { };
-diff --git a/pkgs/desktops/plasma-5/kactivitymanagerd.nix b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-index 57800c316aa7..eb094c687105 100644
---- a/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-+++ b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-@@ -1,15 +1,32 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--  boost, kconfig, kcoreaddons, kdbusaddons, ki18n, kio, kglobalaccel,
--  kwindowsystem, kxmlgui, kcrash, qtbase
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, boost
-+, kconfig
-+, kcoreaddons
-+, kdbusaddons
-+, ki18n
-+, kio
-+, kglobalaccel
-+, kwindowsystem
-+, kxmlgui
-+, kcrash
-+, qtbase
- }:
- 
- mkDerivation {
-   pname = "kactivitymanagerd";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    boost kconfig kcoreaddons kdbusaddons kglobalaccel ki18n kio kwindowsystem
--    kxmlgui kcrash
-+    boost
-+    kconfig
-+    kcoreaddons
-+    kdbusaddons
-+    kglobalaccel
-+    ki18n
-+    kio
-+    kwindowsystem
-+    kxmlgui
-+    kcrash
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/kde-cli-tools.nix b/pkgs/desktops/plasma-5/kde-cli-tools.nix
-index 02694b085f89..e02f1297c012 100644
---- a/pkgs/desktops/plasma-5/kde-cli-tools.nix
-+++ b/pkgs/desktops/plasma-5/kde-cli-tools.nix
-@@ -1,15 +1,37 @@
--{
--  lib, mkDerivation, extra-cmake-modules, kdoctools,
--  kcmutils, kconfig, kdesu, ki18n, kiconthemes, kinit, kio, kwindowsystem,
--  qtsvg, qtx11extras, kactivities, plasma-workspace
-+{ lib
-+, mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kconfig
-+, kdesu
-+, ki18n
-+, kiconthemes
-+, kinit
-+, kio
-+, kwindowsystem
-+, qtsvg
-+, qtx11extras
-+, kactivities
-+, plasma-workspace
- }:
- 
- mkDerivation {
-   pname = "kde-cli-tools";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kconfig kdesu ki18n kiconthemes kinit kio kwindowsystem qtsvg
--    qtx11extras kactivities plasma-workspace
-+    kcmutils
-+    kconfig
-+    kdesu
-+    ki18n
-+    kiconthemes
-+    kinit
-+    kio
-+    kwindowsystem
-+    qtsvg
-+    qtx11extras
-+    kactivities
-+    plasma-workspace
-   ];
-   postInstall = ''
-     # install a symlink in bin so that kdesu can eventually be found in PATH
-diff --git a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-index 6949f73a9ce7..a61fc328236d 100644
---- a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-+++ b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-@@ -1,17 +1,41 @@
--{
--  mkDerivation,
--  extra-cmake-modules, wrapGAppsHook,
--  glib, gtk2, gtk3, karchive, kcmutils, kconfigwidgets, ki18n, kiconthemes, kio,
--  knewstuff, gsettings-desktop-schemas, xsettingsd, kdecoration, sass
-+{ mkDerivation
-+, extra-cmake-modules
-+, wrapGAppsHook
-+, glib
-+, gtk2
-+, gtk3
-+, karchive
-+, kcmutils
-+, kconfigwidgets
-+, ki18n
-+, kiconthemes
-+, kio
-+, knewstuff
-+, gsettings-desktop-schemas
-+, xsettingsd
-+, kdecoration
-+, sass
- }:
- 
- mkDerivation {
-   pname = "kde-gtk-config";
-   nativeBuildInputs = [ extra-cmake-modules wrapGAppsHook ];
--  dontWrapGApps = true;  # There is nothing to wrap
-+  dontWrapGApps = true; # There is nothing to wrap
-   buildInputs = [
--    ki18n kio glib gtk2 gtk3 karchive kcmutils kconfigwidgets kiconthemes
--    knewstuff gsettings-desktop-schemas xsettingsd kdecoration sass
-+    ki18n
-+    kio
-+    glib
-+    gtk2
-+    gtk3
-+    karchive
-+    kcmutils
-+    kconfigwidgets
-+    kiconthemes
-+    knewstuff
-+    gsettings-desktop-schemas
-+    xsettingsd
-+    kdecoration
-+    sass
-   ];
-   cmakeFlags = [
-     "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-diff --git a/pkgs/desktops/plasma-5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-index 5be47327d723..b8461fbd108d 100644
---- a/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-+++ b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-@@ -1,18 +1,47 @@
--{
--  mkDerivation,
--  extra-cmake-modules, kdoctools,
--  kconfig, kconfigwidgets, kcoreaddons, kcmutils, kholidays,
--  kio, knewstuff, kpurpose, kross, krunner, kservice,
--  kunitconversion, ibus, plasma-framework, plasma-workspace, qtdeclarative,
--  qtwebengine, qtx11extras
-+{ mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kcmutils
-+, kholidays
-+, kio
-+, knewstuff
-+, kpurpose
-+, kross
-+, krunner
-+, kservice
-+, kunitconversion
-+, ibus
-+, plasma-framework
-+, plasma-workspace
-+, qtdeclarative
-+, qtwebengine
-+, qtx11extras
- }:
- 
- mkDerivation {
-   pname = "kdeplasma-addons";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kconfig kconfigwidgets kcoreaddons kcmutils kholidays kio
--    knewstuff kpurpose kross krunner kservice kunitconversion ibus
--    plasma-framework plasma-workspace qtdeclarative qtwebengine qtx11extras
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kcmutils
-+    kholidays
-+    kio
-+    knewstuff
-+    kpurpose
-+    kross
-+    krunner
-+    kservice
-+    kunitconversion
-+    ibus
-+    plasma-framework
-+    plasma-workspace
-+    qtdeclarative
-+    qtwebengine
-+    qtx11extras
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/kgamma5.nix b/pkgs/desktops/plasma-5/kgamma5.nix
-index be5b191c3de7..5c05eca47979 100644
---- a/pkgs/desktops/plasma-5/kgamma5.nix
-+++ b/pkgs/desktops/plasma-5/kgamma5.nix
-@@ -1,7 +1,13 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kconfig, kconfigwidgets, ki18n, qtbase, qtx11extras, libXxf86vm
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kconfig
-+, kconfigwidgets
-+, ki18n
-+, qtbase
-+, qtx11extras
-+, libXxf86vm
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/khotkeys.nix b/pkgs/desktops/plasma-5/khotkeys.nix
-index dfd5d4668a22..c30e1c447582 100644
---- a/pkgs/desktops/plasma-5/khotkeys.nix
-+++ b/pkgs/desktops/plasma-5/khotkeys.nix
-@@ -1,17 +1,34 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  qtbase,
--  kcmutils, kdbusaddons, kdelibs4support, kglobalaccel, ki18n, kio, kxmlgui,
--  plasma-framework, plasma-workspace, qtx11extras
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, qtbase
-+, kcmutils
-+, kdbusaddons
-+, kdelibs4support
-+, kglobalaccel
-+, ki18n
-+, kio
-+, kxmlgui
-+, plasma-framework
-+, plasma-workspace
-+, qtx11extras
- }:
- 
- mkDerivation {
-   pname = "khotkeys";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kdbusaddons kdelibs4support kglobalaccel ki18n kio kxmlgui
--    plasma-framework plasma-workspace qtx11extras
-+    kcmutils
-+    kdbusaddons
-+    kdelibs4support
-+    kglobalaccel
-+    ki18n
-+    kio
-+    kxmlgui
-+    plasma-framework
-+    plasma-workspace
-+    qtx11extras
-   ];
-   outputs = [ "bin" "dev" "out" ];
- }
-diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
-index 662662cdb2fd..c63d22858a55 100644
---- a/pkgs/desktops/plasma-5/kinfocenter.nix
-+++ b/pkgs/desktops/plasma-5/kinfocenter.nix
-@@ -1,22 +1,57 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  qtbase,
--  kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
--  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage, kservice,
--  kwayland, kwidgetsaddons, kxmlgui, solid, systemsettings,
--  libraw1394, libGLU, pciutils,
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, qtbase
-+, kcmutils
-+, kcompletion
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kdbusaddons
-+, kdeclarative
-+, ki18n
-+, kiconthemes
-+, kio
-+, kirigami2
-+, kpackage
-+, kservice
-+, kwayland
-+, kwidgetsaddons
-+, kxmlgui
-+, solid
-+, systemsettings
-+, libraw1394
-+, libGLU
-+, pciutils
- }:
- 
- mkDerivation {
-   pname = "kinfocenter";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
--    kdeclarative ki18n kiconthemes kio kirigami2 kpackage kservice kwayland
--    kwidgetsaddons kxmlgui solid systemsettings
-+    kcmutils
-+    kcompletion
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kdbusaddons
-+    kdeclarative
-+    ki18n
-+    kiconthemes
-+    kio
-+    kirigami2
-+    kpackage
-+    kservice
-+    kwayland
-+    kwidgetsaddons
-+    kxmlgui
-+    solid
-+    systemsettings
- 
--    libraw1394 libGLU pciutils
-+    libraw1394
-+    libGLU
-+    pciutils
-   ];
-   preFixup = ''
-     # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in
-diff --git a/pkgs/desktops/plasma-5/kmenuedit.nix b/pkgs/desktops/plasma-5/kmenuedit.nix
-index 6a9d055abe43..57b327a7cdc4 100644
---- a/pkgs/desktops/plasma-5/kmenuedit.nix
-+++ b/pkgs/desktops/plasma-5/kmenuedit.nix
-@@ -1,14 +1,25 @@
--{
--  mkDerivation,
--  extra-cmake-modules, kdoctools,
--  kdbusaddons, khotkeys, ki18n, kiconthemes, kio, kxmlgui,
--  sonnet
-+{ mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, kdbusaddons
-+, khotkeys
-+, ki18n
-+, kiconthemes
-+, kio
-+, kxmlgui
-+, sonnet
- }:
- 
- mkDerivation {
-   pname = "kmenuedit";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kdbusaddons khotkeys ki18n kiconthemes kio kxmlgui sonnet
-+    kdbusaddons
-+    khotkeys
-+    ki18n
-+    kiconthemes
-+    kio
-+    kxmlgui
-+    sonnet
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/kpipewire.nix b/pkgs/desktops/plasma-5/kpipewire.nix
-index 41191e6f4c6a..fd412711e4a2 100644
---- a/pkgs/desktops/plasma-5/kpipewire.nix
-+++ b/pkgs/desktops/plasma-5/kpipewire.nix
-@@ -1,15 +1,28 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  kwayland, ki18n, kcoreaddons, plasma-wayland-protocols,
--  libepoxy, ffmpeg, mesa, pipewire, wayland
-+{ mkDerivation
-+, extra-cmake-modules
-+, kwayland
-+, ki18n
-+, kcoreaddons
-+, plasma-wayland-protocols
-+, libepoxy
-+, ffmpeg
-+, mesa
-+, pipewire
-+, wayland
- }:
- 
- mkDerivation {
-   pname = "kpipewire";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    kwayland ki18n kcoreaddons plasma-wayland-protocols
--    libepoxy ffmpeg mesa pipewire wayland
-+    kwayland
-+    ki18n
-+    kcoreaddons
-+    plasma-wayland-protocols
-+    libepoxy
-+    ffmpeg
-+    mesa
-+    pipewire
-+    wayland
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/kscreen.nix b/pkgs/desktops/plasma-5/kscreen.nix
-index 0d67c702dd5c..ca5ad59072f0 100644
---- a/pkgs/desktops/plasma-5/kscreen.nix
-+++ b/pkgs/desktops/plasma-5/kscreen.nix
-@@ -1,17 +1,44 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  kconfig, kcmutils, kconfigwidgets, kdbusaddons, kglobalaccel, ki18n,
--  kwidgetsaddons, kxmlgui, libkscreen, qtdeclarative, qtgraphicaleffects, qtsensors,
--  kwindowsystem, kdeclarative, plasma-framework, qtx11extras, layer-shell-qt
-+{ mkDerivation
-+, extra-cmake-modules
-+, kconfig
-+, kcmutils
-+, kconfigwidgets
-+, kdbusaddons
-+, kglobalaccel
-+, ki18n
-+, kwidgetsaddons
-+, kxmlgui
-+, libkscreen
-+, qtdeclarative
-+, qtgraphicaleffects
-+, qtsensors
-+, kwindowsystem
-+, kdeclarative
-+, plasma-framework
-+, qtx11extras
-+, layer-shell-qt
- }:
- 
- mkDerivation {
-   pname = "kscreen";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    kconfig kcmutils kconfigwidgets kdbusaddons kglobalaccel ki18n
--    kwidgetsaddons kxmlgui libkscreen qtdeclarative qtgraphicaleffects qtsensors
--    kwindowsystem kdeclarative plasma-framework qtx11extras layer-shell-qt
-+    kconfig
-+    kcmutils
-+    kconfigwidgets
-+    kdbusaddons
-+    kglobalaccel
-+    ki18n
-+    kwidgetsaddons
-+    kxmlgui
-+    libkscreen
-+    qtdeclarative
-+    qtgraphicaleffects
-+    qtsensors
-+    kwindowsystem
-+    kdeclarative
-+    plasma-framework
-+    qtx11extras
-+    layer-shell-qt
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
-index b37bbc6c8456..d53d808e1084 100644
---- a/pkgs/desktops/plasma-5/kscreenlocker.nix
-+++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
-@@ -1,17 +1,39 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kcmutils, kcrash, kdeclarative, kglobalaccel, kidletime,
--  kwayland, libXcursor, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras,
--  wayland, layer-shell-qt,
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kcrash
-+, kdeclarative
-+, kglobalaccel
-+, kidletime
-+, kwayland
-+, libXcursor
-+, pam
-+, plasma-framework
-+, qtbase
-+, qtdeclarative
-+, qtx11extras
-+, wayland
-+, layer-shell-qt
- }:
- 
- mkDerivation {
-   pname = "kscreenlocker";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kcrash kdeclarative kglobalaccel kidletime kwayland
--    libXcursor pam plasma-framework qtdeclarative qtx11extras wayland
-+    kcmutils
-+    kcrash
-+    kdeclarative
-+    kglobalaccel
-+    kidletime
-+    kwayland
-+    libXcursor
-+    pam
-+    plasma-framework
-+    qtdeclarative
-+    qtx11extras
-+    wayland
-     layer-shell-qt
-   ];
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/desktops/plasma-5/ksshaskpass.nix b/pkgs/desktops/plasma-5/ksshaskpass.nix
-index 4cbf08044934..9a5ee90cd362 100644
---- a/pkgs/desktops/plasma-5/ksshaskpass.nix
-+++ b/pkgs/desktops/plasma-5/ksshaskpass.nix
-@@ -1,7 +1,12 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kcoreaddons, ki18n, kwallet, kwidgetsaddons, qtbase,
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kcoreaddons
-+, ki18n
-+, kwallet
-+, kwidgetsaddons
-+, qtbase
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
-index d5f96e42981b..6b04d055eac7 100644
---- a/pkgs/desktops/plasma-5/ksystemstats.nix
-+++ b/pkgs/desktops/plasma-5/ksystemstats.nix
-@@ -1,6 +1,10 @@
--{ mkDerivation, lib
-+{ mkDerivation
-+, lib
- , extra-cmake-modules
--, libksysguard, libnl, lm_sensors, networkmanager-qt
-+, libksysguard
-+, libnl
-+, lm_sensors
-+, networkmanager-qt
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/kwayland-integration.nix b/pkgs/desktops/plasma-5/kwayland-integration.nix
-index 5462814e8de2..eab364d90d00 100644
---- a/pkgs/desktops/plasma-5/kwayland-integration.nix
-+++ b/pkgs/desktops/plasma-5/kwayland-integration.nix
-@@ -1,8 +1,14 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--  kguiaddons, kidletime, kwayland, kwindowsystem, qtbase,
--  wayland-protocols, wayland-scanner, wayland
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kguiaddons
-+, kidletime
-+, kwayland
-+, kwindowsystem
-+, qtbase
-+, wayland-protocols
-+, wayland-scanner
-+, wayland
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-index 46283eae26f4..f8177c929097 100644
---- a/pkgs/desktops/plasma-5/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5/kwin/default.nix
-@@ -1,20 +1,61 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools, fetchpatch,
--
--  libepoxy, lcms2, libICE, libSM, libcap, libdrm, libinput, libxkbcommon, mesa,
--  pipewire, udev, wayland, xcb-util-cursor, xwayland,
--  plasma-wayland-protocols, wayland-protocols, libxcvt,
--
--  qtdeclarative, qtmultimedia, qtquickcontrols2, qtscript, qtsensors,
--  qtvirtualkeyboard, qtx11extras,
--
--  breeze-qt5, kactivities, kcompletion, kcmutils, kconfig, kconfigwidgets,
--  kcoreaddons, kcrash, kdeclarative, kdecoration, kglobalaccel, ki18n,
--  kiconthemes, kidletime, kinit, kio, knewstuff, knotifications, kpackage,
--  krunner, kscreenlocker, kservice, kwayland, kwidgetsaddons,
--  kwindowsystem, kxmlgui, plasma-framework, libqaccessibilityclient,
--  python3
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, fetchpatch
-+, libepoxy
-+, lcms2
-+, libICE
-+, libSM
-+, libcap
-+, libdrm
-+, libinput
-+, libxkbcommon
-+, mesa
-+, pipewire
-+, udev
-+, wayland
-+, xcb-util-cursor
-+, xwayland
-+, plasma-wayland-protocols
-+, wayland-protocols
-+, libxcvt
-+, qtdeclarative
-+, qtmultimedia
-+, qtquickcontrols2
-+, qtscript
-+, qtsensors
-+, qtvirtualkeyboard
-+, qtx11extras
-+, breeze-qt5
-+, kactivities
-+, kcompletion
-+, kcmutils
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kcrash
-+, kdeclarative
-+, kdecoration
-+, kglobalaccel
-+, ki18n
-+, kiconthemes
-+, kidletime
-+, kinit
-+, kio
-+, knewstuff
-+, knotifications
-+, kpackage
-+, krunner
-+, kscreenlocker
-+, kservice
-+, kwayland
-+, kwidgetsaddons
-+, kwindowsystem
-+, kxmlgui
-+, plasma-framework
-+, libqaccessibilityclient
-+, python3
- }:
- 
- # TODO (ttuegel): investigate qmlplugindump failure
-@@ -23,18 +64,60 @@ mkDerivation {
-   pname = "kwin";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    libepoxy lcms2 libICE libSM libcap libdrm libinput libxkbcommon mesa pipewire
--    udev wayland xcb-util-cursor xwayland
--    libxcvt plasma-wayland-protocols wayland-protocols
-+    libepoxy
-+    lcms2
-+    libICE
-+    libSM
-+    libcap
-+    libdrm
-+    libinput
-+    libxkbcommon
-+    mesa
-+    pipewire
-+    udev
-+    wayland
-+    xcb-util-cursor
-+    xwayland
-+    libxcvt
-+    plasma-wayland-protocols
-+    wayland-protocols
- 
--    qtdeclarative qtmultimedia qtquickcontrols2 qtscript qtsensors
--    qtvirtualkeyboard qtx11extras
-+    qtdeclarative
-+    qtmultimedia
-+    qtquickcontrols2
-+    qtscript
-+    qtsensors
-+    qtvirtualkeyboard
-+    qtx11extras
- 
--    breeze-qt5 kactivities kcmutils kcompletion kconfig kconfigwidgets
--    kcoreaddons kcrash kdeclarative kdecoration kglobalaccel ki18n kiconthemes
--    kidletime kinit kio knewstuff knotifications kpackage krunner kscreenlocker
--    kservice kwayland kwidgetsaddons kwindowsystem kxmlgui
--    plasma-framework libqaccessibilityclient
-+    breeze-qt5
-+    kactivities
-+    kcmutils
-+    kcompletion
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kcrash
-+    kdeclarative
-+    kdecoration
-+    kglobalaccel
-+    ki18n
-+    kiconthemes
-+    kidletime
-+    kinit
-+    kio
-+    knewstuff
-+    knotifications
-+    kpackage
-+    krunner
-+    kscreenlocker
-+    kservice
-+    kwayland
-+    kwidgetsaddons
-+    kwindowsystem
-+    kxmlgui
-+    plasma-framework
-+    libqaccessibilityclient
- 
-   ];
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/desktops/plasma-5/kwrited.nix b/pkgs/desktops/plasma-5/kwrited.nix
-index 9ba1afaf9f83..3f19acea6bdc 100644
---- a/pkgs/desktops/plasma-5/kwrited.nix
-+++ b/pkgs/desktops/plasma-5/kwrited.nix
-@@ -1,7 +1,12 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--  kcoreaddons, kdbusaddons, ki18n, knotifications, kpty, qtbase,
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, kdbusaddons
-+, ki18n
-+, knotifications
-+, kpty
-+, qtbase
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/layer-shell-qt.nix b/pkgs/desktops/plasma-5/layer-shell-qt.nix
-index 812637795531..721eee493730 100644
---- a/pkgs/desktops/plasma-5/layer-shell-qt.nix
-+++ b/pkgs/desktops/plasma-5/layer-shell-qt.nix
-@@ -1,6 +1,14 @@
--{ mkDerivation, lib
-+{ mkDerivation
-+, lib
- , extra-cmake-modules
--, kguiaddons, kidletime, kwayland, kwindowsystem, qtbase, wayland-scanner, wayland, wayland-protocols
-+, kguiaddons
-+, kidletime
-+, kwayland
-+, kwindowsystem
-+, qtbase
-+, wayland-scanner
-+, wayland
-+, wayland-protocols
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
-index cebe1ad4451e..ad9ddc95c045 100644
---- a/pkgs/desktops/plasma-5/libkscreen/default.nix
-+++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
-@@ -1,10 +1,15 @@
--{
--  mkDerivation, lib, propagate,
--  extra-cmake-modules,
--  qtbase,
--  wayland-scanner, kconfig, kwayland,
--  plasma-wayland-protocols, wayland,
--  libXrandr, qtx11extras
-+{ mkDerivation
-+, lib
-+, propagate
-+, extra-cmake-modules
-+, qtbase
-+, wayland-scanner
-+, kconfig
-+, kwayland
-+, plasma-wayland-protocols
-+, wayland
-+, libXrandr
-+, qtx11extras
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
-index ef4e44384448..8e9be6f743cf 100644
---- a/pkgs/desktops/plasma-5/libksysguard/default.nix
-+++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
-@@ -1,9 +1,26 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--  kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
--  knewstuff, kservice, kwidgetsaddons, kwindowsystem, plasma-framework,
--  qtbase, qtscript, qtwebengine, qtx11extras, libnl, libpcap, qtsensors, lm_sensors,
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kauth
-+, kcompletion
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, ki18n
-+, kiconthemes
-+, knewstuff
-+, kservice
-+, kwidgetsaddons
-+, kwindowsystem
-+, plasma-framework
-+, qtbase
-+, qtscript
-+, qtwebengine
-+, qtx11extras
-+, libnl
-+, libpcap
-+, qtsensors
-+, lm_sensors
- }:
- 
- mkDerivation {
-@@ -13,9 +30,25 @@ mkDerivation {
-   ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    kauth kconfig ki18n kiconthemes kwindowsystem kcompletion kconfigwidgets
--    kcoreaddons kservice kwidgetsaddons plasma-framework qtscript qtx11extras
--    qtwebengine knewstuff libnl libpcap qtsensors lm_sensors
-+    kauth
-+    kconfig
-+    ki18n
-+    kiconthemes
-+    kwindowsystem
-+    kcompletion
-+    kconfigwidgets
-+    kcoreaddons
-+    kservice
-+    kwidgetsaddons
-+    plasma-framework
-+    qtscript
-+    qtx11extras
-+    qtwebengine
-+    knewstuff
-+    libnl
-+    libpcap
-+    qtsensors
-+    lm_sensors
-   ];
-   outputs = [ "bin" "dev" "out" ];
- }
-diff --git a/pkgs/desktops/plasma-5/milou.nix b/pkgs/desktops/plasma-5/milou.nix
-index 8ae5061436d1..87f5f3b170f2 100644
---- a/pkgs/desktops/plasma-5/milou.nix
-+++ b/pkgs/desktops/plasma-5/milou.nix
-@@ -1,15 +1,30 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--  kcoreaddons, kdeclarative, ki18n, kitemmodels, krunner, kservice,
--  plasma-framework, qtbase, qtscript, qtdeclarative
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, kdeclarative
-+, ki18n
-+, kitemmodels
-+, krunner
-+, kservice
-+, plasma-framework
-+, qtbase
-+, qtscript
-+, qtdeclarative
- }:
- 
- mkDerivation {
-   pname = "milou";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    kcoreaddons kdeclarative ki18n kitemmodels krunner kservice plasma-framework
--    qtdeclarative qtscript
-+    kcoreaddons
-+    kdeclarative
-+    ki18n
-+    kitemmodels
-+    krunner
-+    kservice
-+    plasma-framework
-+    qtdeclarative
-+    qtscript
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/oxygen-sounds.nix b/pkgs/desktops/plasma-5/oxygen-sounds.nix
-index ddb5be869bea..78fdebc416c8 100644
---- a/pkgs/desktops/plasma-5/oxygen-sounds.nix
-+++ b/pkgs/desktops/plasma-5/oxygen-sounds.nix
-@@ -1,6 +1,5 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
-+{ mkDerivation
-+, extra-cmake-modules
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/oxygen.nix b/pkgs/desktops/plasma-5/oxygen.nix
-index 78603c3c306a..a9e4eb18820b 100644
---- a/pkgs/desktops/plasma-5/oxygen.nix
-+++ b/pkgs/desktops/plasma-5/oxygen.nix
-@@ -1,18 +1,39 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  frameworkintegration, kcmutils, kcompletion, kconfig, kdecoration, kguiaddons,
--  ki18n, kwidgetsaddons, kservice, kwayland, kwindowsystem, qtdeclarative,
--  qtx11extras, libXdmcp
-+{ mkDerivation
-+, extra-cmake-modules
-+, frameworkintegration
-+, kcmutils
-+, kcompletion
-+, kconfig
-+, kdecoration
-+, kguiaddons
-+, ki18n
-+, kwidgetsaddons
-+, kservice
-+, kwayland
-+, kwindowsystem
-+, qtdeclarative
-+, qtx11extras
-+, libXdmcp
- }:
- 
- mkDerivation {
-   pname = "oxygen";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
--    frameworkintegration kcmutils kcompletion kconfig kdecoration kguiaddons
--    ki18n kservice kwayland kwidgetsaddons kwindowsystem qtdeclarative
--    qtx11extras libXdmcp
-+    frameworkintegration
-+    kcmutils
-+    kcompletion
-+    kconfig
-+    kdecoration
-+    kguiaddons
-+    ki18n
-+    kservice
-+    kwayland
-+    kwidgetsaddons
-+    kwindowsystem
-+    qtdeclarative
-+    qtx11extras
-+    libXdmcp
-   ];
-   outputs = [ "bin" "dev" "out" ];
- }
-diff --git a/pkgs/desktops/plasma-5/plank-player.nix b/pkgs/desktops/plasma-5/plank-player.nix
-index 536db96ef3c3..f67cd8728ee7 100644
---- a/pkgs/desktops/plasma-5/plank-player.nix
-+++ b/pkgs/desktops/plasma-5/plank-player.nix
-@@ -1,10 +1,9 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  qtquickcontrols2,
--  qtmultimedia,
--  kirigami2,
--  ki18n,
-+{ mkDerivation
-+, extra-cmake-modules
-+, qtquickcontrols2
-+, qtmultimedia
-+, kirigami2
-+, ki18n
- }:
- mkDerivation {
-   pname = "plank-player";
-diff --git a/pkgs/desktops/plasma-5/plasma-bigscreen.nix b/pkgs/desktops/plasma-5/plasma-bigscreen.nix
-index 96b7b148fa08..f94b49efabc7 100644
---- a/pkgs/desktops/plasma-5/plasma-bigscreen.nix
-+++ b/pkgs/desktops/plasma-5/plasma-bigscreen.nix
-@@ -1,19 +1,18 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  kactivities,
--  kactivities-stats,
--  plasma-framework,
--  ki18n,
--  kirigami2,
--  kdeclarative,
--  kcmutils,
--  knotifications,
--  kio,
--  kwayland,
--  kwindowsystem,
--  plasma-workspace,
--  qtmultimedia,
-+{ mkDerivation
-+, extra-cmake-modules
-+, kactivities
-+, kactivities-stats
-+, plasma-framework
-+, ki18n
-+, kirigami2
-+, kdeclarative
-+, kcmutils
-+, knotifications
-+, kio
-+, kwayland
-+, kwindowsystem
-+, plasma-workspace
-+, qtmultimedia
- }:
- mkDerivation {
-   pname = "plasma-bigscreen";
-diff --git a/pkgs/desktops/plasma-5/plasma-browser-integration.nix b/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-index 1ddd844444d8..dcd895efbbc7 100644
---- a/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-+++ b/pkgs/desktops/plasma-5/plasma-browser-integration.nix
-@@ -1,9 +1,17 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  qtbase,
--  kfilemetadata, kio, ki18n, kconfig , kdbusaddons, knotifications, kpurpose,
--  krunner, kwindowsystem, kactivities, plasma-workspace
-+{ mkDerivation
-+, extra-cmake-modules
-+, qtbase
-+, kfilemetadata
-+, kio
-+, ki18n
-+, kconfig
-+, kdbusaddons
-+, knotifications
-+, kpurpose
-+, krunner
-+, kwindowsystem
-+, kactivities
-+, plasma-workspace
- }:
- 
- mkDerivation {
-@@ -12,7 +20,17 @@ mkDerivation {
-     extra-cmake-modules
-   ];
-   buildInputs = [
--    qtbase kfilemetadata kio ki18n kconfig kdbusaddons knotifications kpurpose
--    krunner kwindowsystem kactivities plasma-workspace
-+    qtbase
-+    kfilemetadata
-+    kio
-+    ki18n
-+    kconfig
-+    kdbusaddons
-+    knotifications
-+    kpurpose
-+    krunner
-+    kwindowsystem
-+    kactivities
-+    plasma-workspace
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-index 6ab13f0c7261..5c71b38eaaf1 100644
---- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-@@ -1,36 +1,115 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools, wayland-scanner,
--
--  boost, fontconfig, ibus, libXcursor, libXft, libcanberra_kde, libpulseaudio,
--  libxkbfile, xf86inputevdev, xf86inputsynaptics, xinput, xkeyboard_config,
--  xorgserver, util-linux, wayland, wayland-protocols,
--
--  accounts-qt, qtdeclarative, qtquickcontrols, qtquickcontrols2, qtsvg,
--  qtx11extras,
--
--  attica, baloo, kaccounts-integration, kactivities, kactivities-stats, kauth,
--  kcmutils, kdbusaddons, kdeclarative, kded, kdelibs4support, kemoticons,
--  kglobalaccel, ki18n, kitemmodels, knewstuff, knotifications, knotifyconfig,
--  kpeople, krunner, kscreenlocker, kwallet, kwin, phonon,
--  plasma-framework, plasma-workspace, qqc2-desktop-style, xf86inputlibinput
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, wayland-scanner
-+, boost
-+, fontconfig
-+, ibus
-+, libXcursor
-+, libXft
-+, libcanberra_kde
-+, libpulseaudio
-+, libxkbfile
-+, xf86inputevdev
-+, xf86inputsynaptics
-+, xinput
-+, xkeyboard_config
-+, xorgserver
-+, util-linux
-+, wayland
-+, wayland-protocols
-+, accounts-qt
-+, qtdeclarative
-+, qtquickcontrols
-+, qtquickcontrols2
-+, qtsvg
-+, qtx11extras
-+, attica
-+, baloo
-+, kaccounts-integration
-+, kactivities
-+, kactivities-stats
-+, kauth
-+, kcmutils
-+, kdbusaddons
-+, kdeclarative
-+, kded
-+, kdelibs4support
-+, kemoticons
-+, kglobalaccel
-+, ki18n
-+, kitemmodels
-+, knewstuff
-+, knotifications
-+, knotifyconfig
-+, kpeople
-+, krunner
-+, kscreenlocker
-+, kwallet
-+, kwin
-+, phonon
-+, plasma-framework
-+, plasma-workspace
-+, qqc2-desktop-style
-+, xf86inputlibinput
- }:
- 
- mkDerivation {
-   pname = "plasma-desktop";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools wayland-scanner ];
-   buildInputs = [
--    boost fontconfig ibus libcanberra_kde libpulseaudio libXcursor libXft xorgserver
--    libxkbfile phonon xf86inputlibinput xf86inputevdev xf86inputsynaptics xinput
--    xkeyboard_config wayland wayland-protocols
-+    boost
-+    fontconfig
-+    ibus
-+    libcanberra_kde
-+    libpulseaudio
-+    libXcursor
-+    libXft
-+    xorgserver
-+    libxkbfile
-+    phonon
-+    xf86inputlibinput
-+    xf86inputevdev
-+    xf86inputsynaptics
-+    xinput
-+    xkeyboard_config
-+    wayland
-+    wayland-protocols
- 
--    accounts-qt qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
-+    accounts-qt
-+    qtdeclarative
-+    qtquickcontrols
-+    qtquickcontrols2
-+    qtsvg
-+    qtx11extras
- 
--    attica baloo kaccounts-integration kactivities kactivities-stats kauth
--    kcmutils kdbusaddons kdeclarative kded kdelibs4support kemoticons
--    kglobalaccel ki18n kitemmodels knewstuff knotifications knotifyconfig
--    kpeople krunner kscreenlocker kwallet kwin plasma-framework
--    plasma-workspace qqc2-desktop-style
-+    attica
-+    baloo
-+    kaccounts-integration
-+    kactivities
-+    kactivities-stats
-+    kauth
-+    kcmutils
-+    kdbusaddons
-+    kdeclarative
-+    kded
-+    kdelibs4support
-+    kemoticons
-+    kglobalaccel
-+    ki18n
-+    kitemmodels
-+    knewstuff
-+    knotifications
-+    knotifyconfig
-+    kpeople
-+    krunner
-+    kscreenlocker
-+    kwallet
-+    kwin
-+    plasma-framework
-+    plasma-workspace
-+    qqc2-desktop-style
-   ];
- 
-   patches = [
-diff --git a/pkgs/desktops/plasma-5/plasma-disks.nix b/pkgs/desktops/plasma-5/plasma-disks.nix
-index 8ddd53548e75..801bf4d978b3 100644
---- a/pkgs/desktops/plasma-5/plasma-disks.nix
-+++ b/pkgs/desktops/plasma-5/plasma-disks.nix
-@@ -1,18 +1,49 @@
--{
--  mkDerivation, extra-cmake-modules, kdoctools,
--  kcmutils, kconfig, kdbusaddons, khtml, ki18n, kiconthemes, kio, kitemviews,
--  kservice, kwindowsystem, kxmlgui, qtquickcontrols, qtquickcontrols2,
--  kactivities, kactivities-stats, kirigami2, kcrash, plasma-workspace,
--  systemsettings
-+{ mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kconfig
-+, kdbusaddons
-+, khtml
-+, ki18n
-+, kiconthemes
-+, kio
-+, kitemviews
-+, kservice
-+, kwindowsystem
-+, kxmlgui
-+, qtquickcontrols
-+, qtquickcontrols2
-+, kactivities
-+, kactivities-stats
-+, kirigami2
-+, kcrash
-+, plasma-workspace
-+, systemsettings
- }:
- 
- mkDerivation {
-   pname = "plasma-disks";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kconfig kdbusaddons khtml ki18n kiconthemes kio kitemviews kservice
--    kwindowsystem kxmlgui qtquickcontrols qtquickcontrols2
--    kactivities kactivities-stats kirigami2 kcrash plasma-workspace
-+    kcmutils
-+    kconfig
-+    kdbusaddons
-+    khtml
-+    ki18n
-+    kiconthemes
-+    kio
-+    kitemviews
-+    kservice
-+    kwindowsystem
-+    kxmlgui
-+    qtquickcontrols
-+    qtquickcontrols2
-+    kactivities
-+    kactivities-stats
-+    kirigami2
-+    kcrash
-+    plasma-workspace
-     systemsettings
-   ];
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/desktops/plasma-5/plasma-integration/default.nix b/pkgs/desktops/plasma-5/plasma-integration/default.nix
-index 2c6bd8337ff1..f88b737e0ec7 100644
---- a/pkgs/desktops/plasma-5/plasma-integration/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-integration/default.nix
-@@ -1,9 +1,17 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  breeze-qt5, kconfig, kconfigwidgets, kiconthemes, kio, knotifications,
--  kwayland, libXcursor, qtquickcontrols2, wayland, wayland-protocols,
--  plasma-wayland-protocols
-+{ mkDerivation
-+, extra-cmake-modules
-+, breeze-qt5
-+, kconfig
-+, kconfigwidgets
-+, kiconthemes
-+, kio
-+, knotifications
-+, kwayland
-+, libXcursor
-+, qtquickcontrols2
-+, wayland
-+, wayland-protocols
-+, plasma-wayland-protocols
- }:
- 
- # TODO: install Noto Sans and Oxygen Mono fonts with plasma-integration
-@@ -12,8 +20,17 @@ mkDerivation {
-   pname = "plasma-integration";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
--    breeze-qt5 kconfig kconfigwidgets kiconthemes kio knotifications kwayland
--    libXcursor qtquickcontrols2 wayland wayland-protocols
-+    breeze-qt5
-+    kconfig
-+    kconfigwidgets
-+    kiconthemes
-+    kio
-+    knotifications
-+    kwayland
-+    libXcursor
-+    qtquickcontrols2
-+    wayland
-+    wayland-protocols
-     plasma-wayland-protocols
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/plasma-mobile/default.nix b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-index 41324d53b6a7..ce0da404bb59 100644
---- a/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-@@ -1,16 +1,36 @@
--{
--  mkDerivation, lib,
--
--  extra-cmake-modules, kdoctools,
--
--  coreutils, dbus, gnugrep, gnused, libdbusmenu, pam, wayland, appstream,
--
--  kdeclarative, kdelibs4support, kpeople, kconfig, krunner, kinit, kwayland, kwin,
--  plasma-framework, telepathy, libphonenumber, protobuf, libqofono, modemmanager-qt,
--  networkmanager-qt, plasma-workspace,
--  maliit-framework, maliit-keyboard, qtfeedback,
--
--  qtwayland, qttools
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, coreutils
-+, dbus
-+, gnugrep
-+, gnused
-+, libdbusmenu
-+, pam
-+, wayland
-+, appstream
-+, kdeclarative
-+, kdelibs4support
-+, kpeople
-+, kconfig
-+, krunner
-+, kinit
-+, kwayland
-+, kwin
-+, plasma-framework
-+, telepathy
-+, libphonenumber
-+, protobuf
-+, libqofono
-+, modemmanager-qt
-+, networkmanager-qt
-+, plasma-workspace
-+, maliit-framework
-+, maliit-keyboard
-+, qtfeedback
-+, qtwayland
-+, qttools
- }:
- 
- let inherit (lib) getBin getLib; in
-@@ -20,10 +40,29 @@ mkDerivation {
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    appstream libdbusmenu pam wayland
--    kdeclarative kdelibs4support kpeople kconfig krunner kinit kwayland kwin
--    plasma-framework telepathy libphonenumber protobuf libqofono modemmanager-qt
--    networkmanager-qt maliit-framework maliit-keyboard plasma-workspace qtfeedback
-+    appstream
-+    libdbusmenu
-+    pam
-+    wayland
-+    kdeclarative
-+    kdelibs4support
-+    kpeople
-+    kconfig
-+    krunner
-+    kinit
-+    kwayland
-+    kwin
-+    plasma-framework
-+    telepathy
-+    libphonenumber
-+    protobuf
-+    libqofono
-+    modemmanager-qt
-+    networkmanager-qt
-+    maliit-framework
-+    maliit-keyboard
-+    plasma-workspace
-+    qtfeedback
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/desktops/plasma-5/plasma-nano/default.nix b/pkgs/desktops/plasma-5/plasma-nano/default.nix
-index 6e2608c7f97b..50f0d321b394 100644
---- a/pkgs/desktops/plasma-5/plasma-nano/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-nano/default.nix
-@@ -1,7 +1,6 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  plasma-framework
-+{ mkDerivation
-+, extra-cmake-modules
-+, plasma-framework
- }:
- 
- mkDerivation {
-diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-index 28331fc70738..99f4033303f9 100644
---- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-@@ -1,27 +1,70 @@
--{
--  mkDerivation, lib, substituteAll,
--  extra-cmake-modules, kdoctools,
--  kcmutils, kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative,
--  ki18n, kiconthemes, kinit, kio, kitemviews, knotifications, kservice, kwallet,
--  kwidgetsaddons, kwindowsystem, kxmlgui, plasma-framework, prison, solid,
--
--  mobile-broadband-provider-info, openconnect, openvpn,
--  modemmanager-qt, networkmanager-qt, qca-qt5,
--  qtbase, qtdeclarative, qttools,
-+{ mkDerivation
-+, lib
-+, substituteAll
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kcompletion
-+, kconfigwidgets
-+, kcoreaddons
-+, kdbusaddons
-+, kdeclarative
-+, ki18n
-+, kiconthemes
-+, kinit
-+, kio
-+, kitemviews
-+, knotifications
-+, kservice
-+, kwallet
-+, kwidgetsaddons
-+, kwindowsystem
-+, kxmlgui
-+, plasma-framework
-+, prison
-+, solid
-+, mobile-broadband-provider-info
-+, openconnect
-+, openvpn
-+, modemmanager-qt
-+, networkmanager-qt
-+, qca-qt5
-+, qtbase
-+, qtdeclarative
-+, qttools
- }:
- 
- mkDerivation {
-   pname = "plasma-nm";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools qttools ];
-   buildInputs = [
--    kdeclarative ki18n kio kwindowsystem plasma-framework kcompletion
--    kcmutils kconfigwidgets kcoreaddons kdbusaddons kiconthemes
--    kinit kitemviews knotifications kservice kwallet kwidgetsaddons kxmlgui
--    prison solid
-+    kdeclarative
-+    ki18n
-+    kio
-+    kwindowsystem
-+    plasma-framework
-+    kcompletion
-+    kcmutils
-+    kconfigwidgets
-+    kcoreaddons
-+    kdbusaddons
-+    kiconthemes
-+    kinit
-+    kitemviews
-+    knotifications
-+    kservice
-+    kwallet
-+    kwidgetsaddons
-+    kxmlgui
-+    prison
-+    solid
- 
-     qtdeclarative
--    modemmanager-qt networkmanager-qt qca-qt5
--    mobile-broadband-provider-info openconnect
-+    modemmanager-qt
-+    networkmanager-qt
-+    qca-qt5
-+    mobile-broadband-provider-info
-+    openconnect
-   ];
-   patches = [
-     (substituteAll {
-diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
-index b0a4e614bf32..07170892f279 100644
---- a/pkgs/desktops/plasma-5/plasma-pa.nix
-+++ b/pkgs/desktops/plasma-5/plasma-pa.nix
-@@ -1,20 +1,44 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kcmutils, kconfigwidgets, kcoreaddons, kdeclarative, kglobalaccel, ki18n, kwindowsystem, plasma-framework,
--  qtbase, qtdeclarative,
--  gconf, glib, libcanberra-gtk3, libpulseaudio, sound-theme-freedesktop
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kconfigwidgets
-+, kcoreaddons
-+, kdeclarative
-+, kglobalaccel
-+, ki18n
-+, kwindowsystem
-+, plasma-framework
-+, qtbase
-+, qtdeclarative
-+, gconf
-+, glib
-+, libcanberra-gtk3
-+, libpulseaudio
-+, sound-theme-freedesktop
- }:
- 
- mkDerivation {
-   pname = "plasma-pa";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    gconf glib libcanberra-gtk3 libpulseaudio sound-theme-freedesktop
-+    gconf
-+    glib
-+    libcanberra-gtk3
-+    libpulseaudio
-+    sound-theme-freedesktop
- 
--    kcmutils kconfigwidgets kcoreaddons kdeclarative kglobalaccel ki18n plasma-framework
-+    kcmutils
-+    kconfigwidgets
-+    kcoreaddons
-+    kdeclarative
-+    kglobalaccel
-+    ki18n
-+    plasma-framework
-     kwindowsystem
- 
--    qtbase qtdeclarative
-+    qtbase
-+    qtdeclarative
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix b/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix
-index a1688e939c7b..3f169244fdaf 100644
---- a/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix
-+++ b/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix
-@@ -1,22 +1,21 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  kconfig,
--  knotifications,
--  ki18n,
--  solid,
--  kcoreaddons,
--  kdeclarative,
--  kcmutils,
--  kpackage,
--  kwindowsystem,
--  wayland,
--  pkg-config,
--  libcec,
--  libcec_platform,
--  libevdev,
--  plasma-workspace,
--  plasma-wayland-protocols,
-+{ mkDerivation
-+, extra-cmake-modules
-+, kconfig
-+, knotifications
-+, ki18n
-+, solid
-+, kcoreaddons
-+, kdeclarative
-+, kcmutils
-+, kpackage
-+, kwindowsystem
-+, wayland
-+, pkg-config
-+, libcec
-+, libcec_platform
-+, libevdev
-+, plasma-workspace
-+, plasma-wayland-protocols
- }:
- mkDerivation {
-   pname = "plasma-remotecontrollers";
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/default.nix b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-index b6ceb37a71ff..ba1def530476 100644
---- a/pkgs/desktops/plasma-5/plasma-vault/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-@@ -1,16 +1,14 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules,
--
--  kactivities,
--  plasma-framework,
--  kwindowsystem,
--  networkmanager-qt,
--  libksysguard,
--
--  encfs,
--  cryfs,
--  fuse
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kactivities
-+, plasma-framework
-+, kwindowsystem
-+, networkmanager-qt
-+, libksysguard
-+, encfs
-+, cryfs
-+, fuse
- }:
- 
- mkDerivation {
-@@ -24,7 +22,10 @@ mkDerivation {
-   ];
- 
-   buildInputs = [
--    kactivities plasma-framework kwindowsystem libksysguard
-+    kactivities
-+    plasma-framework
-+    kwindowsystem
-+    libksysguard
-     networkmanager-qt
-   ];
- 
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix b/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-index 8ae136ac78ba..799973c21538 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation , extra-cmake-modules }:
-+{ mkDerivation, extra-cmake-modules }:
- 
- mkDerivation {
-   pname = "plasma-workspace-wallpapers";
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index 27fb2b0c594e..252b6a9fac55 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -1,23 +1,72 @@
--{
--  mkDerivation, lib,
--
--  extra-cmake-modules, kdoctools,
--
--  coreutils, gnugrep, gnused, isocodes, libdbusmenu, libSM, libXcursor,
--  libXtst, libXft, pam, wayland, xmessage, xsetroot,
--
--  baloo, breeze-qt5, kactivities, kactivities-stats, kcmutils, kconfig, kcrash,
--  kdbusaddons, kdeclarative, kdelibs4support, kdesu, kglobalaccel, kidletime,
--  kinit, kjsembed, knewstuff, knotifyconfig, kpackage, kpeople, krunner,
--  kscreenlocker, ktexteditor, ktextwidgets, kwallet, kwayland, kwin,
--  kxmlrpcclient, libkscreen, libksysguard, libqalculate, networkmanager-qt,
--  phonon, plasma-framework, prison, solid, kholidays, kquickcharts,
--  appstream-qt, plasma-wayland-protocols, kpipewire, libkexiv2,
--
--  qtgraphicaleffects, qtquickcontrols, qtquickcontrols2, qtscript, qttools,
--  qtwayland, qtx11extras, qqc2-desktop-style, polkit-qt,
--
--  pipewire, libdrm
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, coreutils
-+, gnugrep
-+, gnused
-+, isocodes
-+, libdbusmenu
-+, libSM
-+, libXcursor
-+, libXtst
-+, libXft
-+, pam
-+, wayland
-+, xmessage
-+, xsetroot
-+, baloo
-+, breeze-qt5
-+, kactivities
-+, kactivities-stats
-+, kcmutils
-+, kconfig
-+, kcrash
-+, kdbusaddons
-+, kdeclarative
-+, kdelibs4support
-+, kdesu
-+, kglobalaccel
-+, kidletime
-+, kinit
-+, kjsembed
-+, knewstuff
-+, knotifyconfig
-+, kpackage
-+, kpeople
-+, krunner
-+, kscreenlocker
-+, ktexteditor
-+, ktextwidgets
-+, kwallet
-+, kwayland
-+, kwin
-+, kxmlrpcclient
-+, libkscreen
-+, libksysguard
-+, libqalculate
-+, networkmanager-qt
-+, phonon
-+, plasma-framework
-+, prison
-+, solid
-+, kholidays
-+, kquickcharts
-+, appstream-qt
-+, plasma-wayland-protocols
-+, kpipewire
-+, libkexiv2
-+, qtgraphicaleffects
-+, qtquickcontrols
-+, qtquickcontrols2
-+, qtscript
-+, qttools
-+, qtwayland
-+, qtx11extras
-+, qqc2-desktop-style
-+, polkit-qt
-+, pipewire
-+, libdrm
- }:
- 
- let inherit (lib) getBin getLib; in
-@@ -28,20 +77,66 @@ mkDerivation {
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    isocodes libdbusmenu libSM libXcursor libXtst libXft pam wayland
--
--    baloo kactivities kactivities-stats kcmutils kconfig kcrash kdbusaddons
--    kdeclarative kdelibs4support kdesu kglobalaccel kidletime kjsembed knewstuff
--    knotifyconfig kpackage kpeople krunner kscreenlocker ktexteditor
--    ktextwidgets kwallet kwayland kwin kxmlrpcclient libkscreen libksysguard
--    libqalculate networkmanager-qt phonon plasma-framework prison solid
--    kholidays kquickcharts appstream-qt plasma-wayland-protocols kpipewire
-+    isocodes
-+    libdbusmenu
-+    libSM
-+    libXcursor
-+    libXtst
-+    libXft
-+    pam
-+    wayland
-+
-+    baloo
-+    kactivities
-+    kactivities-stats
-+    kcmutils
-+    kconfig
-+    kcrash
-+    kdbusaddons
-+    kdeclarative
-+    kdelibs4support
-+    kdesu
-+    kglobalaccel
-+    kidletime
-+    kjsembed
-+    knewstuff
-+    knotifyconfig
-+    kpackage
-+    kpeople
-+    krunner
-+    kscreenlocker
-+    ktexteditor
-+    ktextwidgets
-+    kwallet
-+    kwayland
-+    kwin
-+    kxmlrpcclient
-+    libkscreen
-+    libksysguard
-+    libqalculate
-+    networkmanager-qt
-+    phonon
-+    plasma-framework
-+    prison
-+    solid
-+    kholidays
-+    kquickcharts
-+    appstream-qt
-+    plasma-wayland-protocols
-+    kpipewire
-     libkexiv2
- 
--    qtgraphicaleffects qtquickcontrols qtquickcontrols2 qtscript qtwayland
--    qtx11extras qqc2-desktop-style polkit-qt
--
--    pipewire libdrm
-+    qtgraphicaleffects
-+    qtquickcontrols
-+    qtquickcontrols2
-+    qtscript
-+    qtwayland
-+    qtx11extras
-+    qqc2-desktop-style
-+    polkit-qt
-+
-+    pipewire
-+    libdrm
-   ];
-   propagatedUserEnvPkgs = [ qtgraphicaleffects ];
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/desktops/plasma-5/polkit-kde-agent.nix b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-index 82ebf3e31365..3f4387ed5f34 100644
---- a/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-+++ b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-@@ -1,15 +1,33 @@
--{
--  mkDerivation, lib, extra-cmake-modules,
--  kcoreaddons, kconfig, kcrash, kdbusaddons, ki18n, kiconthemes, knotifications,
--  kwidgetsaddons, kwindowsystem, polkit-qt, qtbase
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kcoreaddons
-+, kconfig
-+, kcrash
-+, kdbusaddons
-+, ki18n
-+, kiconthemes
-+, knotifications
-+, kwidgetsaddons
-+, kwindowsystem
-+, polkit-qt
-+, qtbase
- }:
- 
- mkDerivation {
-   pname = "polkit-kde-agent";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
--    kdbusaddons kwidgetsaddons kcoreaddons kcrash kconfig ki18n kiconthemes
--    knotifications kwindowsystem polkit-qt
-+    kdbusaddons
-+    kwidgetsaddons
-+    kcoreaddons
-+    kcrash
-+    kconfig
-+    ki18n
-+    kiconthemes
-+    knotifications
-+    kwindowsystem
-+    polkit-qt
-   ];
-   outputs = [ "out" "dev" ];
- }
-diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
-index bb511c21ba67..d60f9701dee6 100644
---- a/pkgs/desktops/plasma-5/powerdevil.nix
-+++ b/pkgs/desktops/plasma-5/powerdevil.nix
-@@ -1,17 +1,45 @@
--{
--  mkDerivation,
--  extra-cmake-modules, kdoctools,
--  bluez-qt, kactivities, kauth, kconfig, kdbusaddons,
--  kglobalaccel, ki18n, kidletime, kio, knotifyconfig, kwayland, libkscreen,
--  networkmanager-qt, plasma-workspace, qtx11extras, solid, udev
-+{ mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, bluez-qt
-+, kactivities
-+, kauth
-+, kconfig
-+, kdbusaddons
-+, kglobalaccel
-+, ki18n
-+, kidletime
-+, kio
-+, knotifyconfig
-+, kwayland
-+, libkscreen
-+, networkmanager-qt
-+, plasma-workspace
-+, qtx11extras
-+, solid
-+, udev
- }:
- 
- mkDerivation {
-   pname = "powerdevil";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kconfig kdbusaddons knotifyconfig solid udev bluez-qt kactivities kauth
--    kglobalaccel ki18n kio kidletime kwayland libkscreen
--    networkmanager-qt plasma-workspace qtx11extras
-+    kconfig
-+    kdbusaddons
-+    knotifyconfig
-+    solid
-+    udev
-+    bluez-qt
-+    kactivities
-+    kauth
-+    kglobalaccel
-+    ki18n
-+    kio
-+    kidletime
-+    kwayland
-+    libkscreen
-+    networkmanager-qt
-+    plasma-workspace
-+    qtx11extras
-   ];
- }
-diff --git a/pkgs/desktops/plasma-5/systemsettings.nix b/pkgs/desktops/plasma-5/systemsettings.nix
-index c83bbcecf567..94d8f92ac4f9 100644
---- a/pkgs/desktops/plasma-5/systemsettings.nix
-+++ b/pkgs/desktops/plasma-5/systemsettings.nix
-@@ -1,17 +1,48 @@
--{
--  mkDerivation, extra-cmake-modules, kdoctools,
--  kcmutils, kconfig, kdbusaddons, khtml, ki18n, kiconthemes, kio, kitemviews,
--  kservice, kwindowsystem, kxmlgui, qtquickcontrols, qtquickcontrols2,
--  kactivities, kactivities-stats, kirigami2, kcrash, plasma-workspace
-+{ mkDerivation
-+, extra-cmake-modules
-+, kdoctools
-+, kcmutils
-+, kconfig
-+, kdbusaddons
-+, khtml
-+, ki18n
-+, kiconthemes
-+, kio
-+, kitemviews
-+, kservice
-+, kwindowsystem
-+, kxmlgui
-+, qtquickcontrols
-+, qtquickcontrols2
-+, kactivities
-+, kactivities-stats
-+, kirigami2
-+, kcrash
-+, plasma-workspace
- }:
- 
- mkDerivation {
-   pname = "systemsettings";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kcmutils kconfig kdbusaddons khtml ki18n kiconthemes kio kitemviews kservice
--    kwindowsystem kxmlgui qtquickcontrols qtquickcontrols2
--    kactivities kactivities-stats kirigami2 kcrash plasma-workspace
-+    kcmutils
-+    kconfig
-+    kdbusaddons
-+    khtml
-+    ki18n
-+    kiconthemes
-+    kio
-+    kitemviews
-+    kservice
-+    kwindowsystem
-+    kxmlgui
-+    qtquickcontrols
-+    qtquickcontrols2
-+    kactivities
-+    kactivities-stats
-+    kirigami2
-+    kcrash
-+    plasma-workspace
-   ];
-   outputs = [ "bin" "dev" "out" ];
- }
-diff --git a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-index 00533367d4ce..dc5728791b60 100644
---- a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-+++ b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-@@ -1,19 +1,49 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, gettext, kdoctools,
--  cups, libepoxy, mesa, pcre, pipewire, wayland, wayland-protocols,
--  kcoreaddons, knotifications, kwayland, kwidgetsaddons, kwindowsystem,
--  kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio,
--  qtbase
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, gettext
-+, kdoctools
-+, cups
-+, libepoxy
-+, mesa
-+, pcre
-+, pipewire
-+, wayland
-+, wayland-protocols
-+, kcoreaddons
-+, knotifications
-+, kwayland
-+, kwidgetsaddons
-+, kwindowsystem
-+, kirigami2
-+, kdeclarative
-+, plasma-framework
-+, plasma-wayland-protocols
-+, kio
-+, qtbase
- }:
- 
- mkDerivation {
-   pname = "xdg-desktop-portal-kde";
-   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools ];
-   buildInputs = [
--    cups libepoxy mesa pcre pipewire wayland wayland-protocols
-+    cups
-+    libepoxy
-+    mesa
-+    pcre
-+    pipewire
-+    wayland
-+    wayland-protocols
- 
--    kio kcoreaddons knotifications kwayland kwidgetsaddons kwindowsystem
--    kirigami2 kdeclarative plasma-framework plasma-wayland-protocols
-+    kio
-+    kcoreaddons
-+    knotifications
-+    kwayland
-+    kwidgetsaddons
-+    kwindowsystem
-+    kirigami2
-+    kdeclarative
-+    plasma-framework
-+    plasma-wayland-protocols
-   ];
+   kapidox = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kapidox-5.98.0.tar.xz";
+-      sha256 = "1k2qk8ibv5dqdhkn2992n8rlmslpmngz83hxb7zrh3pkphdg8v2n";
+-      name = "kapidox-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kapidox-5.99.0.tar.xz";
++      sha256 = "15r8x5z50xwfmh507kf3hsr8yqlfank224hfhcrpyl1vi256jb8c";
++      name = "kapidox-5.99.0.tar.xz";
+     };
+   };
+   karchive = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/karchive-5.98.0.tar.xz";
+-      sha256 = "1ipj7j1iw6g56z0qppji38h6qwbs05piiqqbsw8hdbf96l6cdiq2";
+-      name = "karchive-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/karchive-5.99.0.tar.xz";
++      sha256 = "1z4msj6w7g2fy2mp07aadm9f2qv5x4mhjisv7ppl8hrhz355f6ap";
++      name = "karchive-5.99.0.tar.xz";
+     };
+   };
+   kauth = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kauth-5.98.0.tar.xz";
+-      sha256 = "0nzdvx2mibpq1cgzpll9ffjr46vch1qvriaywyqih0iybx6mx5z6";
+-      name = "kauth-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kauth-5.99.0.tar.xz";
++      sha256 = "14xz3gh4p7dn0wacjyqwm5x82kiwik3nswx7icmhnq686cvp7fin";
++      name = "kauth-5.99.0.tar.xz";
+     };
+   };
+   kbookmarks = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kbookmarks-5.98.0.tar.xz";
+-      sha256 = "1rpjqz2xnpb2wp2k3pjdclbkb0p96y48x6h8l056nr93alxyrqvi";
+-      name = "kbookmarks-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kbookmarks-5.99.0.tar.xz";
++      sha256 = "0vb8q69ki6aqmq8hacqq886dl7kwf9zyw015vb52nsinv8zjvf5m";
++      name = "kbookmarks-5.99.0.tar.xz";
+     };
+   };
+   kcalendarcore = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcalendarcore-5.98.0.tar.xz";
+-      sha256 = "16kclspsjzld9n07z1i8li2pc91ihpqhbk46a4s92nsihs2dkayk";
+-      name = "kcalendarcore-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcalendarcore-5.99.0.tar.xz";
++      sha256 = "11zcgjkz0q4da3vxis7b4lg07sfvk01z0dgx1ccpa15ardmc8l8r";
++      name = "kcalendarcore-5.99.0.tar.xz";
+     };
+   };
+   kcmutils = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcmutils-5.98.0.tar.xz";
+-      sha256 = "0jqkg4i16jnxricrhi1cbvv7gjjj7ry3z36mzh11h48ml7rl05qx";
+-      name = "kcmutils-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcmutils-5.99.0.tar.xz";
++      sha256 = "1ljaz8xja2z720cr6n8g2lizsb4kw4vlakfv5xhq466am27csyvm";
++      name = "kcmutils-5.99.0.tar.xz";
+     };
+   };
+   kcodecs = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcodecs-5.98.0.tar.xz";
+-      sha256 = "0n10r7s9r25xp7vlym41qi421kld00niig73yark7yghj0r41jcz";
+-      name = "kcodecs-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcodecs-5.99.0.tar.xz";
++      sha256 = "0xi0hscwf4kv5cp7hxwialy2wqr6ijdh0syh9p43icwx6c8q1kb2";
++      name = "kcodecs-5.99.0.tar.xz";
+     };
+   };
+   kcompletion = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcompletion-5.98.0.tar.xz";
+-      sha256 = "191vid00zskvhl6dgj6yz9iyvwdcmg35l5gq68ggjr17cj59acsf";
+-      name = "kcompletion-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcompletion-5.99.0.tar.xz";
++      sha256 = "14s7nmslli2vaiwg993rg0wvfqlnfcvxadapl41s92iisf6b4m2b";
++      name = "kcompletion-5.99.0.tar.xz";
+     };
+   };
+   kconfig = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kconfig-5.98.0.tar.xz";
+-      sha256 = "15m2bggfr682q68dym7nzmvz7q7pwarzijad1wj0r5cs62l3bkjy";
+-      name = "kconfig-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kconfig-5.99.0.tar.xz";
++      sha256 = "19jqsah1x1086sqnv5f4bicmi4c5y8idxrx96ji7jign5z9c7isx";
++      name = "kconfig-5.99.0.tar.xz";
+     };
+   };
+   kconfigwidgets = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kconfigwidgets-5.98.0.tar.xz";
+-      sha256 = "05bwldqc5k6dlzsxjby5565sch6i0mh7jg5cbyjz24xb1fpj0d7b";
+-      name = "kconfigwidgets-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kconfigwidgets-5.99.0.tar.xz";
++      sha256 = "07xzgmx3fvrynzhnnxrdr4536n1v10rwgk2z92q1y1q18cmbwyc5";
++      name = "kconfigwidgets-5.99.0.tar.xz";
+     };
+   };
+   kcontacts = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcontacts-5.98.0.tar.xz";
+-      sha256 = "0g3lg1i9rg7hjw7xjx9228sy54dy35lgwghcjds5cawszl5yi106";
+-      name = "kcontacts-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcontacts-5.99.0.tar.xz";
++      sha256 = "1f3288xll0kd0dyq7namfykq8f9zkg5lm27lk2vfvba4v28hdax5";
++      name = "kcontacts-5.99.0.tar.xz";
+     };
+   };
+   kcoreaddons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcoreaddons-5.98.0.tar.xz";
+-      sha256 = "0lqmyxqsw7w1qgdgmax63v64cy7dwk7n4zi8k53xmrqjmd9jir52";
+-      name = "kcoreaddons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcoreaddons-5.99.0.tar.xz";
++      sha256 = "06qkyk3zjkpjd7zynx5krh6k2qx8nxmggyhkvd4dgcbi74ys6xjs";
++      name = "kcoreaddons-5.99.0.tar.xz";
+     };
+   };
+   kcrash = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kcrash-5.98.0.tar.xz";
+-      sha256 = "03ba3x9jgp15dxgwbjnv5s98f5di2z4ncp4hiv1qkyiibqqfx6kf";
+-      name = "kcrash-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kcrash-5.99.0.tar.xz";
++      sha256 = "1wn3cwdhipw2ry1qf58cf24vq23jg8rnki33vc6mwbi54qkc95p8";
++      name = "kcrash-5.99.0.tar.xz";
+     };
+   };
+   kdav = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdav-5.98.0.tar.xz";
+-      sha256 = "02474a3k7yqgnb1sbxbnm6l4cahn88y2631jvkq9xlmcx7xs2dzi";
+-      name = "kdav-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdav-5.99.0.tar.xz";
++      sha256 = "1r36nlybwwn5pk6q9hl4zkyhp3vyrqdp75g4fd4jj1a2y88yiwzd";
++      name = "kdav-5.99.0.tar.xz";
+     };
+   };
+   kdbusaddons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdbusaddons-5.98.0.tar.xz";
+-      sha256 = "0fwdmlnci2xn5pi1ywgia3xka3zsh6gl6xpx1gvql7lczk1y490a";
+-      name = "kdbusaddons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdbusaddons-5.99.0.tar.xz";
++      sha256 = "1n9j9gf4br0vykbwf1n0zcvwfz727d71ny92ka0g97bid7nwrix0";
++      name = "kdbusaddons-5.99.0.tar.xz";
+     };
+   };
+   kdeclarative = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdeclarative-5.98.0.tar.xz";
+-      sha256 = "0y5scmcnzhwvyb7x6fdb59xgdhghw8v9i3r05gx1x7g1gfsw0wh6";
+-      name = "kdeclarative-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdeclarative-5.99.0.tar.xz";
++      sha256 = "191s25l07z0blqcap23l6gbzvxa6pcqhsfaqfkf4f3vap48wr2hn";
++      name = "kdeclarative-5.99.0.tar.xz";
+     };
+   };
+   kded = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kded-5.98.0.tar.xz";
+-      sha256 = "1k8yxdnihfvvdjmw7lmd62vi5k1hpvjdcwd7njqxz6178iq7dd75";
+-      name = "kded-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kded-5.99.0.tar.xz";
++      sha256 = "1kbh921p3n9zszbvsrnrmi32v567s7dqp7dfm13kykmz9lsxih82";
++      name = "kded-5.99.0.tar.xz";
+     };
+   };
+   kdelibs4support = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kdelibs4support-5.98.0.tar.xz";
+-      sha256 = "0hyyrxic1rkw2jrr92rnmbk6bqkfrcnpc917vs7xyansk9799b8f";
+-      name = "kdelibs4support-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kdelibs4support-5.99.0.tar.xz";
++      sha256 = "074d7qaai4xj2w1534862a13flqfchdr2c6651gdgrw4275cfd85";
++      name = "kdelibs4support-5.99.0.tar.xz";
+     };
+   };
+   kdesignerplugin = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kdesignerplugin-5.98.0.tar.xz";
+-      sha256 = "17b0javl6k5zcmx04aqzmh3qdgwvzhf62x603m4pg6xbl3zns67g";
+-      name = "kdesignerplugin-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kdesignerplugin-5.99.0.tar.xz";
++      sha256 = "0wvx95nx11b25ib1yqmagvzp2ky7yqdrwaxm03cvhb0y92ymmrmf";
++      name = "kdesignerplugin-5.99.0.tar.xz";
+     };
+   };
+   kdesu = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdesu-5.98.0.tar.xz";
+-      sha256 = "15fbb7zifk4lhnlwvqhs9svzb80qwms03zbrjfnsc1n1wyyfk7v2";
+-      name = "kdesu-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdesu-5.99.0.tar.xz";
++      sha256 = "0chwfman5ka1fgbv5ckr21z93xmbhccv527y43mqa9rwa3gdk4xk";
++      name = "kdesu-5.99.0.tar.xz";
+     };
+   };
+   kdewebkit = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kdewebkit-5.98.0.tar.xz";
+-      sha256 = "03bwwgzh1xfj4w7q2cvr7712yrjgf9qhqkqgzypcdb49gpvaq164";
+-      name = "kdewebkit-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kdewebkit-5.99.0.tar.xz";
++      sha256 = "1m1x63w6qb4dbr5p9vzg0v5hc0bxk86h2qswm52nx8wagapi1qhp";
++      name = "kdewebkit-5.99.0.tar.xz";
+     };
+   };
+   kdnssd = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdnssd-5.98.0.tar.xz";
+-      sha256 = "0wcjq0g1cdjz9npy31i4rqbx85a95f15w71aamhm8x82l8nysv4g";
+-      name = "kdnssd-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdnssd-5.99.0.tar.xz";
++      sha256 = "071ab2gx19vrl5jcm14w4y0rk431wmmmkzcs8mkcr8rwpdclyca7";
++      name = "kdnssd-5.99.0.tar.xz";
+     };
+   };
+   kdoctools = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kdoctools-5.98.0.tar.xz";
+-      sha256 = "0ygpjasdynsmb3c8rdwnc5jminl5f34cmqnihsig831xsq8z6chs";
+-      name = "kdoctools-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kdoctools-5.99.0.tar.xz";
++      sha256 = "19p3lkis641cdbbfpld122n242l3980j5x38mwd6slpl2alyz5f6";
++      name = "kdoctools-5.99.0.tar.xz";
+     };
+   };
+   kemoticons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kemoticons-5.98.0.tar.xz";
+-      sha256 = "0f3d0jmpnqkrjn95sbvjzda923rfdgrlxd4k58pmzd0bblxkcxh2";
+-      name = "kemoticons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kemoticons-5.99.0.tar.xz";
++      sha256 = "1fihsp4w9icc47fswnikmdpdwrznrv2zdddc59akd5n308224sys";
++      name = "kemoticons-5.99.0.tar.xz";
+     };
+   };
+   kfilemetadata = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kfilemetadata-5.98.0.tar.xz";
+-      sha256 = "1nsvslhs2kiff3r5ji8z931lh6srvjzzvwnv9cs0j74sr46c6rkn";
+-      name = "kfilemetadata-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kfilemetadata-5.99.0.tar.xz";
++      sha256 = "15ni3ns6c85a7121nph9c48f9ddna5bfj1134wrn76jwa2scs7vs";
++      name = "kfilemetadata-5.99.0.tar.xz";
+     };
+   };
+   kglobalaccel = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kglobalaccel-5.98.0.tar.xz";
+-      sha256 = "1vr6k7lpxsxa6in60ld2wcdqfpaan5xgbmwm3xyr584x6pv737cl";
+-      name = "kglobalaccel-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kglobalaccel-5.99.0.tar.xz";
++      sha256 = "0c4wi6kpra34wwvsj12f1bis8jkv4c57jgp9b5k72h04hpnps7a7";
++      name = "kglobalaccel-5.99.0.tar.xz";
+     };
+   };
+   kguiaddons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kguiaddons-5.98.0.tar.xz";
+-      sha256 = "022qf858khdqklq117i223ihpw8mvdcbcfn8cwqmn2cv9qnfxnqj";
+-      name = "kguiaddons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kguiaddons-5.99.0.tar.xz";
++      sha256 = "0kqvf7h98d0bsgqmcfwasi7ik3025g0bi3brx47wrkd3nxjym1zf";
++      name = "kguiaddons-5.99.0.tar.xz";
+     };
+   };
+   kholidays = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kholidays-5.98.0.tar.xz";
+-      sha256 = "0ysw52wiyxrkprn0gis85nphpfl1wdb4439i66dfmg7s9nyqpzp0";
+-      name = "kholidays-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kholidays-5.99.0.tar.xz";
++      sha256 = "1k165ksmznhx2d5ycmw1lwly7qkmj50113w1qrfqvg16jl6il4zq";
++      name = "kholidays-5.99.0.tar.xz";
+     };
+   };
+   khtml = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/khtml-5.98.0.tar.xz";
+-      sha256 = "0bflwrp6i2w6a3fq2m2df655495rpnsmqcm7w1f1dzfndc6yd9i5";
+-      name = "khtml-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/khtml-5.99.0.tar.xz";
++      sha256 = "0vwkii8x6l3sw0nkxvv960frz9qgjxpkxg6cabxvp3v5gcb3fbzr";
++      name = "khtml-5.99.0.tar.xz";
+     };
+   };
+   ki18n = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/ki18n-5.98.0.tar.xz";
+-      sha256 = "0b3r53v2ybhlyqpkjv98dv2w9q49yqqxk9qzbyc4mm7ypq4hvl47";
+-      name = "ki18n-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/ki18n-5.99.0.tar.xz";
++      sha256 = "1bgq7saadrh9vvx15hyf03cir1nywad63vlg07qpc8ra01ddsi0m";
++      name = "ki18n-5.99.0.tar.xz";
+     };
+   };
+   kiconthemes = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kiconthemes-5.98.0.tar.xz";
+-      sha256 = "1qmld8xgabmwx2dh5395pll0a0jgirxhlbqv6aph76jg4lvynkqx";
+-      name = "kiconthemes-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kiconthemes-5.99.0.tar.xz";
++      sha256 = "019s0wr00s6c8p70jzi3vr2m5wkc3rsnlc44ldn16z4r4x9wl9m4";
++      name = "kiconthemes-5.99.0.tar.xz";
+     };
+   };
+   kidletime = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kidletime-5.98.0.tar.xz";
+-      sha256 = "1jdbjkishqnlzz1qrzyg92xnlsl7w89dmrh0zhzaj9bnr5a3icck";
+-      name = "kidletime-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kidletime-5.99.0.tar.xz";
++      sha256 = "1wfwhfzhpsy1m5zm2m99dsg0g9hjns33m4v4714sfpyngzqwlggg";
++      name = "kidletime-5.99.0.tar.xz";
+     };
+   };
+   kimageformats = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kimageformats-5.98.0.tar.xz";
+-      sha256 = "0v4jr1lh2qjk453q8mpz94cd98k4kmjrykn8kxrd7zvrkaa4snfy";
+-      name = "kimageformats-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kimageformats-5.99.0.tar.xz";
++      sha256 = "1vmi3mi7gg81f556dm8gk7i3k9izr008swpdpyqd3n03zva3drh6";
++      name = "kimageformats-5.99.0.tar.xz";
+     };
+   };
+   kinit = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kinit-5.98.0.tar.xz";
+-      sha256 = "04654hz3yipnlhy5gz3bkh988fcfl1lv7608k4xa5qnbsxaqh141";
+-      name = "kinit-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kinit-5.99.0.tar.xz";
++      sha256 = "0xq1sqyni7xzcnjiaszaxwhv7q2p4zjp6nixkam356iswkbss0i3";
++      name = "kinit-5.99.0.tar.xz";
+     };
+   };
+   kio = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kio-5.98.0.tar.xz";
+-      sha256 = "0z1ikpa3an3qmd26h2v48kxxw1jph21i12x4nawvc4x1dp4vkm1d";
+-      name = "kio-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kio-5.99.0.tar.xz";
++      sha256 = "0z587zrmdxg2dld6x6qzkpnqbcar7swz76ihhclwhcsjp94vzlpg";
++      name = "kio-5.99.0.tar.xz";
+     };
+   };
+   kirigami2 = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kirigami2-5.98.0.tar.xz";
+-      sha256 = "1l0ggwrprmg5n5y3gxv7h4593fg87d7naxkf30603kkavq0hgks6";
+-      name = "kirigami2-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kirigami2-5.99.0.tar.xz";
++      sha256 = "1qh3vpac07582d944zgh3sxsb5i4kn2csa5dj6m52697jfpyp25r";
++      name = "kirigami2-5.99.0.tar.xz";
+     };
+   };
+   kitemmodels = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kitemmodels-5.98.0.tar.xz";
+-      sha256 = "1z9swjmll833jxy2ym63zzgi9vl8ld79mgypndqszsrd4mfsbs16";
+-      name = "kitemmodels-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kitemmodels-5.99.0.tar.xz";
++      sha256 = "1z52dkrj5pg0c3avm8jph54j4vjfswsnkcmbdnbg6337qs6rvkip";
++      name = "kitemmodels-5.99.0.tar.xz";
+     };
+   };
+   kitemviews = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kitemviews-5.98.0.tar.xz";
+-      sha256 = "176gqlinsvdgkbg7kr4qd97mnvcnbymrkcs9kg6hm75qzxcaj8dj";
+-      name = "kitemviews-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kitemviews-5.99.0.tar.xz";
++      sha256 = "13gr90sjbpqkzg370d82ji03wn9d3zcnvlhmpkvclbql6knx0q8i";
++      name = "kitemviews-5.99.0.tar.xz";
+     };
+   };
+   kjobwidgets = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kjobwidgets-5.98.0.tar.xz";
+-      sha256 = "0f87n5d3h2f9y1z2imfd0jj9108wbcxg7dg4k1c53zar2lrfx4wc";
+-      name = "kjobwidgets-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kjobwidgets-5.99.0.tar.xz";
++      sha256 = "1ywqpcw925wl1lcrqpkvdhwj5s4m3n02mghx8pir7w42n36ykxq6";
++      name = "kjobwidgets-5.99.0.tar.xz";
+     };
+   };
+   kjs = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kjs-5.98.0.tar.xz";
+-      sha256 = "03is1a5b1sfh1nd011lchgir9nrywvax06ilg9y7z0vsn0ick7ik";
+-      name = "kjs-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kjs-5.99.0.tar.xz";
++      sha256 = "0jsy13gjhyl0yhdx7dxxapaqigr9a06bz555pngnfzf6lia15wa0";
++      name = "kjs-5.99.0.tar.xz";
+     };
+   };
+   kjsembed = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kjsembed-5.98.0.tar.xz";
+-      sha256 = "0zb4vr0hp73lzc1gfnpq1grwmlpdvnp8awf3ydx4vqjh9n6jbaf2";
+-      name = "kjsembed-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kjsembed-5.99.0.tar.xz";
++      sha256 = "0w104v96416bcf18aimxqykmi7d40l2x53g8d91zjclpylxx12gw";
++      name = "kjsembed-5.99.0.tar.xz";
+     };
+   };
+   kmediaplayer = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kmediaplayer-5.98.0.tar.xz";
+-      sha256 = "0wcv99xgg9pxijbjl4cmsgmpwb893ira6wd3ys5ihk2nakbvd09x";
+-      name = "kmediaplayer-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kmediaplayer-5.99.0.tar.xz";
++      sha256 = "1f2cn1gakjh7m52gsm4294ccn35iwwa35diyd6r8k6fvyf0bn3ny";
++      name = "kmediaplayer-5.99.0.tar.xz";
+     };
+   };
+   knewstuff = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/knewstuff-5.98.0.tar.xz";
+-      sha256 = "09mxzpv0l1i5ml963gdnji8rskmi8b2f0hp4rn6ibkcj00z48fgy";
+-      name = "knewstuff-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/knewstuff-5.99.0.tar.xz";
++      sha256 = "0bd7shvl6m4gry8cql2p64iba8iim12rsj5shaqp31n512mbc928";
++      name = "knewstuff-5.99.0.tar.xz";
+     };
+   };
+   knotifications = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/knotifications-5.98.0.tar.xz";
+-      sha256 = "10whr3wjldaxdvbj6i250rqgsy2m1n606ja1yka571f1fz7laqcd";
+-      name = "knotifications-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/knotifications-5.99.0.tar.xz";
++      sha256 = "0arhbhf5hrg943zmr9gs6dq3z7jifica72bqnxpv4jgn05l15c9n";
++      name = "knotifications-5.99.0.tar.xz";
+     };
+   };
+   knotifyconfig = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/knotifyconfig-5.98.0.tar.xz";
+-      sha256 = "1qlmgr5rifygp8zk8qfjwm6k72kfyj8x6hvqwy2a59lfi3wgbm07";
+-      name = "knotifyconfig-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/knotifyconfig-5.99.0.tar.xz";
++      sha256 = "1k0ryay0vdd0slzcdjlvp3kry7q9v3drx06jl1qwamfjs4ak65xp";
++      name = "knotifyconfig-5.99.0.tar.xz";
+     };
+   };
+   kpackage = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kpackage-5.98.0.tar.xz";
+-      sha256 = "1234jq9qqhq2z5afkkniz6w5s1ab9r4x9wamq3c9y08nzjq634py";
+-      name = "kpackage-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kpackage-5.99.0.tar.xz";
++      sha256 = "05z459mg0l0gv8749sdsgj9xfhwqgsv2cxwfjsqv06nymgq71jyq";
++      name = "kpackage-5.99.0.tar.xz";
+     };
+   };
+   kparts = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kparts-5.98.0.tar.xz";
+-      sha256 = "01gcnywbzrgwlk4cws2rr139r95r201yfal1af3jkd7g2x499vgr";
+-      name = "kparts-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kparts-5.99.0.tar.xz";
++      sha256 = "0pkw1r1hr34ppl72blcmsdgp9a37dav7l83nc3dfcfvkhzzj0ch0";
++      name = "kparts-5.99.0.tar.xz";
+     };
+   };
+   kpeople = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kpeople-5.98.0.tar.xz";
+-      sha256 = "0wxy8pxkbfqbb4i9v3q912shzck56bk6xra3blhwva82qm9rps0f";
+-      name = "kpeople-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kpeople-5.99.0.tar.xz";
++      sha256 = "0gb63gvi61gncmd79i1zdjcgidlmb4xh5ldvp6piydw5kl2z81bz";
++      name = "kpeople-5.99.0.tar.xz";
+     };
+   };
+   kplotting = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kplotting-5.98.0.tar.xz";
+-      sha256 = "0hnzyl1x6acv1psdgsa9prpvnm12j71x6w6wbs1b0fl9bv5zw222";
+-      name = "kplotting-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kplotting-5.99.0.tar.xz";
++      sha256 = "0yxlzh1ffjs4b3fw7yxkvsxiabm1jw8zgkzzgqvmsjs41h1g8nyq";
++      name = "kplotting-5.99.0.tar.xz";
+     };
+   };
+   kpty = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kpty-5.98.0.tar.xz";
+-      sha256 = "0arxbdxldwnrcg5x1vpvkwdd4hayrpqvn08jz6r7zb4s9h1582ww";
+-      name = "kpty-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kpty-5.99.0.tar.xz";
++      sha256 = "0vg8s3minm1p2qmhp7i7d0yxvbkzpxibvb76w9kag1ds3lq8k150";
++      name = "kpty-5.99.0.tar.xz";
+     };
+   };
+   kquickcharts = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kquickcharts-5.98.0.tar.xz";
+-      sha256 = "1xll5yf8cjziraxgybmhclnsg1i5lgmvh5bqqnwnzncg8anzijhk";
+-      name = "kquickcharts-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kquickcharts-5.99.0.tar.xz";
++      sha256 = "0b60jj9w491amciq3cragsyjfzamzakajhvzfb76xpjw2wvjaqb9";
++      name = "kquickcharts-5.99.0.tar.xz";
+     };
+   };
+   kross = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kross-5.98.0.tar.xz";
+-      sha256 = "0yjn66r44jxlrm4vz1nf8s64kcw7lmarjpqz1mcgb1n4jc28hs60";
+-      name = "kross-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kross-5.99.0.tar.xz";
++      sha256 = "1ml8fylm66dksnx5d3n2p0mndxwspqb25ak3inlf8m2my6asixvv";
++      name = "kross-5.99.0.tar.xz";
+     };
+   };
+   krunner = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/krunner-5.98.0.tar.xz";
+-      sha256 = "0kch839xw09h1lddqgdcfwniq6rza5wdyyzcx99hcasn7l60nhsj";
+-      name = "krunner-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/krunner-5.99.0.tar.xz";
++      sha256 = "1nf8cvzvbgaynimgf5i3lc632w71zzypbdg8a25lyvvc2n5qf895";
++      name = "krunner-5.99.0.tar.xz";
+     };
+   };
+   kservice = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kservice-5.98.0.tar.xz";
+-      sha256 = "0lgwpcdkkbxwq84zp5aymrdwy0iacqxz5ckc89pymcm0bacyhl31";
+-      name = "kservice-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kservice-5.99.0.tar.xz";
++      sha256 = "0ra6znqja27g3r4b856h26nchn8h5lzxahazsyx5ndrkx1ranl0s";
++      name = "kservice-5.99.0.tar.xz";
+     };
+   };
+   ktexteditor = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/ktexteditor-5.98.0.tar.xz";
+-      sha256 = "1pazi9rz4v95g31s7d26yla8rcb0cgd08mlmdcasywsaxc8nn7vw";
+-      name = "ktexteditor-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/ktexteditor-5.99.0.tar.xz";
++      sha256 = "13462wsc5nd71w6hyn010zgmw83ml02kpximazk0pjf6akamqg8j";
++      name = "ktexteditor-5.99.0.tar.xz";
+     };
+   };
+   ktextwidgets = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/ktextwidgets-5.98.0.tar.xz";
+-      sha256 = "14ivmpng7x9rsk3x6kyd86jabzqxgjcdrma1im44wacnvisi4llk";
+-      name = "ktextwidgets-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/ktextwidgets-5.99.0.tar.xz";
++      sha256 = "1a39nj96hi6wvzig9khp1rfh32hfd25zgmzb5ybz0rpqagqdzs1i";
++      name = "ktextwidgets-5.99.0.tar.xz";
+     };
+   };
+   kunitconversion = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kunitconversion-5.98.0.tar.xz";
+-      sha256 = "0lhyg1d1k25kqk94lzy8mb06p4c17limmcrzirnsnxjvhjrc6r05";
+-      name = "kunitconversion-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kunitconversion-5.99.0.tar.xz";
++      sha256 = "0bx44j94j2zp68n32zkml101j49pi1zq829aqsl8zxdzyj4qm8ny";
++      name = "kunitconversion-5.99.0.tar.xz";
+     };
+   };
+   kwallet = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kwallet-5.98.0.tar.xz";
+-      sha256 = "0kwxkxlk0xlxkjgpjpb40xfl2l9hnhpymb4lxw4zwlxjn81r6sab";
+-      name = "kwallet-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kwallet-5.99.0.tar.xz";
++      sha256 = "01raw36fzk3bjih72vi9ixyc0pngbqr6amyvwiy3lmkjd1rnpinj";
++      name = "kwallet-5.99.0.tar.xz";
+     };
+   };
+   kwayland = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kwayland-5.98.0.tar.xz";
+-      sha256 = "0c0953gm63xhrqb7aspvf28wi7x31mrgaid23dw5gqphkbgis5qw";
+-      name = "kwayland-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kwayland-5.99.0.tar.xz";
++      sha256 = "18k5vmlg1ahxv83892937k4d9h5yz7a06nj0v6dfjcx8wcjj3gm7";
++      name = "kwayland-5.99.0.tar.xz";
+     };
+   };
+   kwidgetsaddons = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kwidgetsaddons-5.98.0.tar.xz";
+-      sha256 = "117wki4w2bs1d2pjhi5qpb2b3qhhva6fq9gikba5fb6980kmdayr";
+-      name = "kwidgetsaddons-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kwidgetsaddons-5.99.0.tar.xz";
++      sha256 = "0scjrpwbp4p8hkxbvsaamd0y7fx5drq7nl6icfsm5v2v5rpa5kas";
++      name = "kwidgetsaddons-5.99.0.tar.xz";
+     };
+   };
+   kwindowsystem = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kwindowsystem-5.98.0.tar.xz";
+-      sha256 = "02l7xmxcilmrxpkkid4m9srl0d8ymqgwpw5j80w3g57p0rahwjl1";
+-      name = "kwindowsystem-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kwindowsystem-5.99.0.tar.xz";
++      sha256 = "0xzqlw0nr8icdmwpr6rpi806ryb7wl6pm6cznmdhf19caszkzlgl";
++      name = "kwindowsystem-5.99.0.tar.xz";
+     };
+   };
+   kxmlgui = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/kxmlgui-5.98.0.tar.xz";
+-      sha256 = "08n5l3zgkh0fxaqwrfx5mk4j5wq9ylkpxd37751qcivpag7l0x45";
+-      name = "kxmlgui-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/kxmlgui-5.99.0.tar.xz";
++      sha256 = "1p2ay1hfkhm3cfzyb7b31y5i7scq0z3cypysryfcnz75zz7wd4ic";
++      name = "kxmlgui-5.99.0.tar.xz";
+     };
+   };
+   kxmlrpcclient = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/portingAids/kxmlrpcclient-5.98.0.tar.xz";
+-      sha256 = "09apfrkgvvzv8zwxyjbi5qb145a9awirk02nx474bshgypfqslpb";
+-      name = "kxmlrpcclient-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/portingAids/kxmlrpcclient-5.99.0.tar.xz";
++      sha256 = "0rma78pj0h3ss28ncz7km0cd5l1rwwf5vraf0h96apb0vh2y115x";
++      name = "kxmlrpcclient-5.99.0.tar.xz";
+     };
+   };
+   modemmanager-qt = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/modemmanager-qt-5.98.0.tar.xz";
+-      sha256 = "0gk4jy3r1451a2dajhnz6lin4lfawc4qdlxp7n7m43ca4d89h13k";
+-      name = "modemmanager-qt-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/modemmanager-qt-5.99.0.tar.xz";
++      sha256 = "0wjcrnkgaxq5kqck6fl2328k220byhmc66ss63x7rmz7y3jir17g";
++      name = "modemmanager-qt-5.99.0.tar.xz";
+     };
+   };
+   networkmanager-qt = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/networkmanager-qt-5.98.0.tar.xz";
+-      sha256 = "0s1h02v9k8nyl30mw7gayzvpb8bnzzp9crcfqpry7rf02rxv9idw";
+-      name = "networkmanager-qt-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/networkmanager-qt-5.99.0.tar.xz";
++      sha256 = "0643dx3jcjrabrhds2d3lh5h9c7dc6q26gg4vb5vrhgwsybqzna9";
++      name = "networkmanager-qt-5.99.0.tar.xz";
+     };
+   };
+   oxygen-icons5 = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/oxygen-icons5-5.98.0.tar.xz";
+-      sha256 = "03wk52hqrgj0r73nb4yiq7rnmdn4rrqzrj3cdzbg3flkw5r7wbbq";
+-      name = "oxygen-icons5-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/oxygen-icons5-5.99.0.tar.xz";
++      sha256 = "1pak09dps9fwcs6rcbvjdxvivw8ahcvnmzk175ky7xjq065aprlc";
++      name = "oxygen-icons5-5.99.0.tar.xz";
+     };
+   };
+   plasma-framework = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/plasma-framework-5.98.0.tar.xz";
+-      sha256 = "1bmwvk0pj0bnb8qhcl0bz82r63nls6h7lzzmkfkdwcwmjifmiqg4";
+-      name = "plasma-framework-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/plasma-framework-5.99.0.tar.xz";
++      sha256 = "1ax029s0nmcv4cg6pqgv66hgyj5b4djdvvnmpmzb1003l22aivck";
++      name = "plasma-framework-5.99.0.tar.xz";
+     };
+   };
+   prison = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/prison-5.98.0.tar.xz";
+-      sha256 = "1ppqm1f06q8fc1ncvzn9a133npmvlh1qxgvvbpwn6m0a8cr7ac6w";
+-      name = "prison-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/prison-5.99.0.tar.xz";
++      sha256 = "1wf1fkqgnyrbd8i2mhkb6baynkkg010f2lbiwbz77jkrkv0vkpl4";
++      name = "prison-5.99.0.tar.xz";
+     };
+   };
+   purpose = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/purpose-5.98.0.tar.xz";
+-      sha256 = "0g9ykhsn9dl3y3qp4wm3r7bkdhpl9mcbg671wa26qx3ba8a2jynr";
+-      name = "purpose-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/purpose-5.99.0.tar.xz";
++      sha256 = "1bh2rrc3h9r95qv5kn45nhx10vgcfv6y7qfl7r152mrsvas317qy";
++      name = "purpose-5.99.0.tar.xz";
+     };
+   };
+   qqc2-desktop-style = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/qqc2-desktop-style-5.98.0.tar.xz";
+-      sha256 = "1af7izd4k220dzngf1nwgcw0bi7vl772lpjrqd9fp9rijh74dx7d";
+-      name = "qqc2-desktop-style-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/qqc2-desktop-style-5.99.0.tar.xz";
++      sha256 = "19pykvy9ifnfnhh7587dbb68jnk1bfjyipw3f1gshqr9b9vgjfdx";
++      name = "qqc2-desktop-style-5.99.0.tar.xz";
+     };
+   };
+   solid = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/solid-5.98.0.tar.xz";
+-      sha256 = "14bf2k40skhyhrmgyyscg7psm1a8klf4z696pimlwjjhnawjfr06";
+-      name = "solid-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/solid-5.99.0.tar.xz";
++      sha256 = "0yyhyqhvb2r374idn70rr74vyjvrgsv604issvx8d8dmvwyldrcb";
++      name = "solid-5.99.0.tar.xz";
+     };
+   };
+   sonnet = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/sonnet-5.98.0.tar.xz";
+-      sha256 = "0j4p91xx1scg3jmvq6km7bwfjz5ihafk76yf1byb6aqyw50h3bm3";
+-      name = "sonnet-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/sonnet-5.99.0.tar.xz";
++      sha256 = "1r57zhxfcgkp2bh3yqirdyl1s040qjzcsg4jsvvzqp10z408xwgk";
++      name = "sonnet-5.99.0.tar.xz";
+     };
+   };
+   syndication = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/syndication-5.98.0.tar.xz";
+-      sha256 = "04py880hxkvidydsqcyjbkq0wv9cp42d7svkdgf74fmzfyfrmrax";
+-      name = "syndication-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/syndication-5.99.0.tar.xz";
++      sha256 = "1lfgm0a2wmsssr4vlw5h4gjvci6g11n78y609mzk5hw51989i672";
++      name = "syndication-5.99.0.tar.xz";
+     };
+   };
+   syntax-highlighting = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/syntax-highlighting-5.98.0.tar.xz";
+-      sha256 = "092ilbhhs8xaqblc9w1xksapdzvqyazz8lj011wz4762p1nagiq2";
+-      name = "syntax-highlighting-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/syntax-highlighting-5.99.0.tar.xz";
++      sha256 = "0yh92dmf6kfannbx1iv90k7g931vlqw82qfvhbk7m8kvggdvy2xy";
++      name = "syntax-highlighting-5.99.0.tar.xz";
+     };
+   };
+   threadweaver = {
+-    version = "5.98.0";
++    version = "5.99.0";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.98/threadweaver-5.98.0.tar.xz";
+-      sha256 = "1pwinpz5kscx64kc7dn4qf76m64kxzp92zjk8j2a2s1mx0s0vk2s";
+-      name = "threadweaver-5.98.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.99/threadweaver-5.99.0.tar.xz";
++      sha256 = "1j3vcr2kcmd01byklnly239xb07vs9d74vnd7y37zjbg3yx14ina";
++      name = "threadweaver-5.99.0.tar.xz";
+     };
+   };
  }
