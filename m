@@ -1,39 +1,39 @@
-From: "grindhold" <grindhold@users.noreply.github.com>
+From: "grindhold" <grindhold@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libgtkflow:_0.8.0_=E2=86=92_0.10.0?=
-Date: Thu, 15 Sep 2022 08:34:29 +0000
-Message-ID: <191293@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_libgtkflow:_0.8.0_=E2=86=92_0.10.0?=
+Date: Thu, 15 Sep 2022 08:34:30 +0000
+Message-ID: <191293.patch.b378e2e6c0ae@nixpkgs.nixlore.dev>
+In-Reply-To: <191293@nixpkgs.nixlore.dev>
+References: <191293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191293/commits/b378e2e6c0ae06cf170520175edcbe29471bf916
 X-GitHub-Login: grindhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191293
-base-commit: 5fbb40cfa8e00311bb68896055d3ea8fc3b3a1bb
+ pkgs/development/libraries/libgtkflow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgtkflow/default.nix b/pkgs/development/libraries/libgtkflow/default.nix
+index 3e08f0dee772..78e43d56b9a4 100644
+--- a/pkgs/development/libraries/libgtkflow/default.nix
++++ b/pkgs/development/libraries/libgtkflow/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgtkflow";
+-  version = "0.8.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitea {
+     domain = "notabug.org";
+     owner = "grindhold";
+     repo = pname;
+     rev = version;
+-    hash = "sha256:1m30rvj5hx3b4cj8lbzrxv4j8lp3hx4jlb8vpf4rh46vc1rdkxpz";
++    hash = "sha256-iTOoga94yjGTowQOM/EvHEDOO9Z3UutPGRgEoI1UWkI=";
+   };
+ 
+   nativeBuildInputs = [
