@@ -1,70 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.screeninfo: 0.8 -> 0.8.1
-Date: Thu, 15 Sep 2022 13:46:02 +0000
-Message-ID: <191333.patch.358a6ead53e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.seaborn: 0.11.2 -> 0.12.0
+Date: Thu, 15 Sep 2022 13:46:03 +0000
+Message-ID: <191333.patch.ff383555f59c@nixpkgs.nixlore.dev>
 In-Reply-To: <191333@nixpkgs.nixlore.dev>
 References: <191333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/358a6ead53e0581c7b4fe4c9e8daddcae6be0d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333/commits/ff383555f59c07c3d0962a28524aa447c77b6745
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/screeninfo/default.nix     | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/seaborn/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
-index dc794513fc4c..f67d68b0dddd 100644
---- a/pkgs/development/python-modules/screeninfo/default.nix
-+++ b/pkgs/development/python-modules/screeninfo/default.nix
-@@ -2,25 +2,33 @@
- , lib
- , buildPythonApplication
- , dataclasses
--, fetchPypi
-+, fetchFromGitHub
- , libX11
- , libXinerama
- , libXrandr
-+, poetry-core
+diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+index 8d94264721b7..2fc7a6a7a87f 100644
+--- a/pkgs/development/python-modules/seaborn/default.nix
++++ b/pkgs/development/python-modules/seaborn/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, flit-core
+ , matplotlib
  , pytestCheckHook
- , pythonOlder
- }:
+ , numpy
+@@ -12,16 +13,20 @@
  
- buildPythonApplication rec {
-   pname = "screeninfo";
--  version = "0.8";
-+  version = "0.8.1";
+ buildPythonPackage rec {
+   pname = "seaborn";
+-  version = "0.11.2";
+-  format = "setuptools";
++  version = "0.12.0";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.6";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "9501bf8b8458c7d1be4cb0ac9abddddfa80b932fb3f65bfcb54f5586434b1dc5";
-+  src = fetchFromGitHub {
-+    owner = "rr-";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-TEy4wff0eRRkX98yK9054d33Tm6G6qWrd9Iv+ITcFmA=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "cf45e9286d40826864be0e3c066f98536982baf701a7caa386511792d61ff4f6";
++    sha256 = "sha256-iT8XKS2LrKYWwVeN21jrJcctYi9U/F7jKcggfcm1eyM=";
    };
  
 +  nativeBuildInputs = [
-+    poetry-core
++    flit-core
 +  ];
 +
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.7") [
-     dataclasses
-   ];
-@@ -40,7 +48,7 @@ buildPythonApplication rec {
- 
-   disabledTestPaths = [
-     # We don't have a screen
--    "screeninfo/test_screeninfo.py"
-+    "tests/test_screeninfo.py"
-   ];
- 
-   pythonImportsCheck = [ "screeninfo" ];
+   propagatedBuildInputs = [
+     matplotlib
+     numpy
