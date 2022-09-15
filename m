@@ -1,53 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.aiogithubapi: relax backoff constraint, use legacy asyncio-mode for tests
-Date: Thu, 15 Sep 2022 14:31:05 +0000
-Message-ID: <191339.patch.b79055e58275@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.timetagger: propagate bcrypt
+Date: Thu, 15 Sep 2022 14:31:06 +0000
+Message-ID: <191339.patch.558bf96f8bad@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/b79055e58275902dc5319fce007700dacbc2d463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/558bf96f8bad658591558e2f918422d2d8cb5ab1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiogithubapi/default.nix     | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/timetagger/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
-index 38bd95989f6a..f4b8c306c1ab 100644
---- a/pkgs/development/python-modules/aiogithubapi/default.nix
-+++ b/pkgs/development/python-modules/aiogithubapi/default.nix
-@@ -25,6 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-5gKANZtDhIoyfyLdS15JDWTxHBFkaHDUlbVVhRs7MSE=";
-   };
+diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
+index 6ecacbca809d..b9454f9ad097 100644
+--- a/pkgs/development/python-modules/timetagger/default.nix
++++ b/pkgs/development/python-modules/timetagger/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , asgineer
++, bcrypt
+ , itemdb
+ , jinja2
+ , markdown
+@@ -26,6 +27,7 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    # Upstream is releasing with the help of a CI to PyPI, GitHub releases
-+    # are not in their focus
-+    substituteInPlace pyproject.toml \
-+      --replace 'version = "0"' 'version = "${version}"' \
-+      --replace 'backoff = "^1.10.0"' 'backoff = "*"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -41,12 +49,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    # Upstream is releasing with the help of a CI to PyPI, GitHub releases
--    # are not in their focus
--    substituteInPlace pyproject.toml \
--      --replace 'version = "0"' 'version = "${version}"'
--  '';
-+  pytestFlagsArray = [
-+    "--asyncio-mode=legacy"
-+  ];
- 
-   pythonImportsCheck = [
-     "aiogithubapi"
+   propagatedBuildInputs = [
+     asgineer
++    bcrypt
+     itemdb
+     jinja2
+     markdown
