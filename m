@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 0.157.1 -> 0.157.2
-Date: Thu, 15 Sep 2022 21:03:56 +0000
-Message-ID: <191392.patch.9bf4f7dacfb8@nixpkgs.nixlore.dev>
-In-Reply-To: <191392@nixpkgs.nixlore.dev>
-References: <191392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Thu, 15 Sep 2022 21:05:23 +0000
+Message-ID: <191171.rc972419393@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.rc970848227@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.rc970848227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191392/commits/9bf4f7dacfb89064938e5786c1c3098b031d6fab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r972419393
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/komga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -299,7 +300,7 @@ let
+>  
+>    checkMetaAttr = k: v:
+>      if metaTypes?${k} then
+> -      if metaTypes.${k}.check v then null else "key '${k}' has a value ${toString v} of an invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
+> +      if metaTypes.${k}.check v then null else "key '${k}' has a value of invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
 
-diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
-index 560c47ee4965..d9195bb75dc8 100644
---- a/pkgs/servers/komga/default.nix
-+++ b/pkgs/servers/komga/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "0.157.1";
-+  version = "0.157.2";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
--    sha256 = "sha256-EXwMvUVNi2FuN+/6HI+HOxBpbwELhTSyvRtyGNgzSAQ=";
-+    sha256 = "sha256-RN8EoCy/adcb9gwtjSIbQEi27OZJw4KlNAu76kGJrM8=";
-   };
- 
-   nativeBuildInputs = [
+Another reason against printing the value: It may blow up in the users face if they are accidentally putting some garbage in here, obscuring the actual error message.
+https://github.com/NixOS/nixpkgs/pull/168295#issuecomment-1095518417
+
+------
+
+I like #180007, but it won't help against our usage of `${builtins.typeOf v}`
