@@ -1,15 +1,17 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 build of NixOS appears to be broken (boots to console and then black screen; green LED flashes twice intermittently)
-Date: Thu, 15 Sep 2022 18:45:49 +0000
-Message-ID: <191095.c1248472591@nixpkgs.nixlore.dev>
-In-Reply-To: <191095@nixpkgs.nixlore.dev>
-References: <191095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: 0.11.2 -> 0.12.1
+Date: Thu, 15 Sep 2022 18:50:20 +0000
+Message-ID: <191344.r1109693279@nixpkgs.nixlore.dev>
+In-Reply-To: <191344@nixpkgs.nixlore.dev>
+References: <191344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191095#issuecomment-1248472591
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191344#pullrequestreview-1109693279
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So basically, anything CLI-only that uses the (is it the vendor kernel, or the linux one?) is broken on RPi, at least at these resolutions (2560x1440 or 3440x1440)?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
