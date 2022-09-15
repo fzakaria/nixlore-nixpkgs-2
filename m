@@ -1,12 +1,12 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zbctl: init at 8.0.6
-Date: Thu, 15 Sep 2022 00:47:22 +0000
-Message-ID: <190114.rc971415741@nixpkgs.nixlore.dev>
+Date: Thu, 15 Sep 2022 00:48:09 +0000
+Message-ID: <190114.rc971416014@nixpkgs.nixlore.dev>
 In-Reply-To: <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
 References: <190114@nixpkgs.nixlore.dev> <190114.patch.de5fe798a8c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190114#discussion_r971415741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190114#discussion_r971416014
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/admin/zbctl/default.nix b/pkgs/tools/admin/zbctl/default.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp $src $out/bin/zbctl
-> +    chmod +x $out/bin/zbctl
-> +    runHook postInstall
-> +  '';
 > +
 > +  src = if stdenvNoCC.hostPlatform.system == "x86_64-darwin" then fetchurl {
+> +    url = "https://github.com/camunda/zeebe/releases/download/${version}/zbctl.darwin";
+> +    sha256 = "17hfjrcr6lmw91jq24nbw5yz61x6larmx39lyfj6pwlz0710y13p";
+> +  } else if stdenvNoCC.hostPlatform.system == "x86_64-linux" then fetchurl {
+> +    url = "https://github.com/camunda/zeebe/releases/download/${version}/zbctl";
+> +    sha256 = "1xng11x7wcjvc0vipdrqyn97aa4jlgcp7g9aw4d36fw0xp9p47kp";
+> +  } else throw "Unsupported platform";
 
-The standard order of the attributes is something like this:
+Looks like I missed this before 😅 
 
+```suggestion
+  } else throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";
 ```
-stdenvNoCC.mkDerivation rec {
-  pname
-  version
-
-  src
-
-  (variables influencing the build such as dontUnpack)
-
-  (phases such as installPhase)
-
-  meta
-}
-```
-You should use that here as well for consistency.
