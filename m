@@ -1,70 +1,80 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python310Packages.autocommand: init at 2.2.1
-Date: Thu, 15 Sep 2022 14:30:09 +0000
-Message-ID: <191339.patch.d79ea2dde35c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.numba: relax setuptools constraint
+Date: Thu, 15 Sep 2022 14:30:10 +0000
+Message-ID: <191339.patch.ac4af6c1f88b@nixpkgs.nixlore.dev>
 In-Reply-To: <191339@nixpkgs.nixlore.dev>
 References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/d79ea2dde35c671d5b93443569efe15fb7fb067e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339/commits/ac4af6c1f88b0ac41c080b8034f724dac93d5490
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autocommand/default.nix    | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/autocommand/default.nix
+ .../python-modules/numba/default.nix          | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autocommand/default.nix b/pkgs/development/python-modules/autocommand/default.nix
-new file mode 100644
-index 000000000000..0c8dfc54036c
---- /dev/null
-+++ b/pkgs/development/python-modules/autocommand/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "autocommand";
-+  version = "2.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Lucretiel";
-+    repo = "autocommand";
-+    rev = version;
-+    sha256 = "sha256-bjoVGfP57qhvPuHHcMP8JQddAaW4/fEyatElk1UEPZo=";
-+  };
-+
-+  # fails with: SyntaxError: invalid syntax
-+  doCheck = false;
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "autocommand" ];
-+
-+  meta = with lib; {
-+    description = " Autocommand turns a python function into a CLI program ";
-+    homepage = "https://github.com/Lucretiel/autocommand";
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a61cc235d967..93037a89b537 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -885,6 +885,8 @@ in {
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index d5404954683a..2ca0e08ba5b1 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -5,10 +5,11 @@
+ , fetchPypi
+ , python
+ , buildPythonPackage
++, setuptools
+ , numpy
+ , llvmlite
+-, setuptools
+ , libcxx
++, importlib-metadata
+ , substituteAll
  
-   autobahn = callPackage ../development/python-modules/autobahn { };
+ # CUDA-only dependencies:
+@@ -24,6 +25,7 @@ let
+ in buildPythonPackage rec {
+   version = "0.56.2";
+   pname = "numba";
++  format = "setuptools";
+   disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
  
-+  autocommand = callPackage ../development/python-modules/autocommand { };
+   src = fetchPypi {
+@@ -32,29 +34,27 @@ in buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    # numpy
+     substituteInPlace setup.py \
+-      --replace "1.23" "2"
+-
+-    substituteInPlace numba/__init__.py \
+-      --replace "(1, 22)" "(2, 0)"
++      --replace "setuptools<60" "setuptools"
+   '';
+ 
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
+ 
++  nativeBuildInputs = lib.optional cudaSupport [
++    addOpenGLRunpath
++  ];
 +
-   autograd = callPackage ../development/python-modules/autograd { };
+   propagatedBuildInputs = [
+     numpy
+     llvmlite
+     setuptools
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-metadata
+   ] ++ lib.optionals cudaSupport [
+     cudatoolkit
+     cudatoolkit.lib
+   ];
  
-   autoit-ripper = callPackage ../development/python-modules/autoit-ripper { };
+-  nativeBuildInputs = lib.optional cudaSupport [
+-    addOpenGLRunpath
+-  ];
+-
+   patches = lib.optionals cudaSupport [
+     (substituteAll {
+       src = ./cuda_path.patch;
