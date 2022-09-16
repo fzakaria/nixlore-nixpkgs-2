@@ -1,23 +1,15 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdepim-runtime: use XOAUTH2 SASL plugin from libkgapi
-Date: Fri, 09 Sep 2022 13:56:31 +0000
-Message-ID: <177410.rc967101743@nixpkgs.nixlore.dev>
-In-Reply-To: <177410.rc962205634@nixpkgs.nixlore.dev>
-References: <177410@nixpkgs.nixlore.dev> <177410.rc962205634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vet: init at 0.1.0
+Date: Fri, 16 Sep 2022 07:45:13 +0000
+Message-ID: <177516.c1249032248@nixpkgs.nixlore.dev>
+In-Reply-To: <177516@nixpkgs.nixlore.dev>
+References: <177516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177410#discussion_r967101743
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177516#issuecomment-1249032248
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kdepim-runtime/default.nix b/pkgs/applications/kde/kdepim-runtime/default.nix
-> @@ -23,4 +23,7 @@ mkDerivation {
->      pimcommon libkgapi libsecret
->      qca-qt5 qtkeychain qtnetworkauth qtspeech qtxmlpatterns
->    ];
-> +  qtWrapperArgs = [
-> +    "--prefix SASL_PATH : ${lib.makeSearchPath "lib/sasl2" [ cyrus_sasl libkgapi ]}"
-
-#190502
+0.3 was tagged a fwe weeks ago: https://github.com/mozilla/cargo-vet/releases/tag/0.3
