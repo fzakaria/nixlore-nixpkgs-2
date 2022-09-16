@@ -1,15 +1,23 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: fix with openssl 3
-Date: Fri, 16 Sep 2022 14:01:57 +0000
-Message-ID: <191494.c1249403558@nixpkgs.nixlore.dev>
-In-Reply-To: <191494@nixpkgs.nixlore.dev>
-References: <191494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
+Date: Fri, 16 Sep 2022 14:02:35 +0000
+Message-ID: <191235.rc973060398@nixpkgs.nixlore.dev>
+In-Reply-To: <191235.rc972943718@nixpkgs.nixlore.dev>
+References: <191235@nixpkgs.nixlore.dev> <191235.rc972943718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191494#issuecomment-1249403558
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235#discussion_r973060398
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, we should avoid adding large files where it is possible. Do you have any idea what other solution could be used? One approach could be to patch the source and copy only the lockfile to $out in a `runCommand` derivation, though I don’t know if that is preferred. Also, quite a number of other packages seem to include a yarn lock file and this one will be removed with the next version upgrade anyway, so it might not be that problematic.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -1,4 +1,4 @@
+> -{ frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
+
+Ok, same question to @tjni then : )
+
+Should we not be explicit in our Libsystem dependencies? I know stdenv brings it along implicitly but if being explicit doesn't hurt it makes things a lot easier to understand.
+
+(Also, if you changed the commits, you as author seems appropriate, maybe add `Co-authored-by:` if they're still based on stephank's work though.)
