@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reportlab: drop tests on aarch64-darwin
-Date: Fri, 16 Sep 2022 09:13:34 +0000
-Message-ID: <191460.c1249122686@nixpkgs.nixlore.dev>
-In-Reply-To: <191460@nixpkgs.nixlore.dev>
-References: <191460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: Add language support
+Date: Fri, 16 Sep 2022 09:13:37 +0000
+Message-ID: <191079.rc972817180@nixpkgs.nixlore.dev>
+In-Reply-To: <191079.patch.4ac641abc5aa@nixpkgs.nixlore.dev>
+References: <191079@nixpkgs.nixlore.dev> <191079.patch.4ac641abc5aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191460#issuecomment-1249122686
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r972817180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Hydra it failed just on aarch64-darwin.  I had checked specifically, as it seemed weird.  Theoretically it might be something around changes on our builders in there.
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -154,6 +158,40 @@ let
+> [...]
+> +              # codes.
+> +              language-de = pkgs.stdenv.mkDerivation {
+> +                name = "language-de";
+> +                # Download the language from the Wordpress site. Note the
+> +                # specific version string which should correspond to the
+> +                # Wordpress package version you're going to use
+> +                src = pkgs.fetchurl {
+> +                  url = "https://de.wordpress.org/wordpress-6.0.1-de_DE.tar.gz";
+
+```suggestion
+                  url = "https://de.wordpress.org/wordpress-${pkgs.wordpress.version}-de_DE.tar.gz";
+                  name = "wordpress-${pkgs.wordpress.version}-language-de"
+```
+name is required to invalidate the hash when wordpress is updated.
