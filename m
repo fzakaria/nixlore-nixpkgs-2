@@ -1,43 +1,51 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/38] nixos/testing/network.nix: Fix specialisations onlyShorthand
-Date: Fri, 16 Sep 2022 18:44:56 +0000
-Message-ID: <191540.patch.f01fec409944@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/38] nixos/testing/meta.nix: Add options, some optional
+Date: Fri, 16 Sep 2022 18:44:57 +0000
+Message-ID: <191540.patch.0af6e6b0e5c3@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/f01fec40994463da0157e8833969c37e4c03ba25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/0af6e6b0e5c3919190c0eca0b42dc10cab82458f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/testing/network.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ nixos/lib/testing/meta.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index c87abee30c93..4c00a0ba45d3 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -93,11 +93,15 @@ let
-       specialisation = mkOption {
-         type = types.attrsOf (types.submodule {
-           options.configuration = mkOption {
--            type = types.submodule ({
--              config.virtualisation.test.nodeName =
--                # assert regular.config.virtualisation.test.nodeName != "configuration";
--                regular.config.virtualisation.test.nodeName;
--            });
-+            type = types.submoduleWith {
-+              modules = [
-+                {
-+                  config.virtualisation.test.nodeName =
-+                    # assert regular.config.virtualisation.test.nodeName != "configuration";
-+                    regular.config.virtualisation.test.nodeName;
-+                }
-+              ];
-+            };
-           };
-         });
-       };
+diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
+index 1312d6a986ec..07ab27b11f8f 100644
+--- a/nixos/lib/testing/meta.nix
++++ b/nixos/lib/testing/meta.nix
+@@ -4,9 +4,25 @@ let
+ in
+ {
+   options = {
+-    meta.maintainers = lib.mkOption {
+-      type = types.listOf types.raw;
+-      default = [];
++    meta = lib.mkOption {
++      apply = lib.filterAttrs (k: v: v != null);
++      type = types.submodule {
++        options = {
++          maintainers = lib.mkOption {
++            type = types.listOf types.raw;
++            default = [];
++          };
++          timeout = lib.mkOption {
++            type = types.nullOr types.int;
++            default = null;
++          };
++          broken = lib.mkOption {
++            type = types.bool;
++            default = false;
++          };
++        };
++      };
++      default = {};
+     };
+   };
+ }
