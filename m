@@ -1,46 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/38] nixos/all-tests.nix: Improve runTest for release.nix
-Date: Fri, 16 Sep 2022 18:44:38 +0000
-Message-ID: <191540.patch.3c09cb23639c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/38] nixos/testing/network.nix: Avoid deprecated .config
+Date: Fri, 16 Sep 2022 18:44:39 +0000
+Message-ID: <191540.patch.124b0c4abcd4@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/3c09cb23639c185f3b168b56bfc83ab3768dd1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/124b0c4abcd4ee093c7cee95f36f576bc6abffa5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and add runTestOn.
 ---
- nixos/tests/all-tests.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ nixos/lib/testing/network.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e0121fe6b6b8..eb13e33bd9aa 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -27,6 +27,22 @@ let
-   };
-   evalMinimalConfig = module: nixosLib.evalModules { modules = [ module ]; };
- 
-+  inherit
-+    (rec {
-+      doRunTest = (import ../lib/testing-python.nix { inherit system pkgs; }).runTest;
-+      findTests = tree:
-+        if tree?recurseForDerivations && tree.recurseForDerivations
-+        then mapAttrs (k: findTests) (builtins.removeAttrs tree ["recurseForDerivations"])
-+        else callTest ({ test = tree; });
-+      runTest = arg: let r = doRunTest arg; in findTests r;
-+      runTestOn = systems: arg:
-+        if elem system systems then runTest arg
-+        else {};
-+    })
-+    runTest
-+    runTestOn
-+    ;
-+
- in {
-   _3proxy = handleTest ./3proxy.nix {};
-   acme = handleTest ./acme.nix {};
+diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+index e0446846fb09..dfdd9b8314a2 100644
+--- a/nixos/lib/testing/network.nix
++++ b/nixos/lib/testing/network.nix
+@@ -38,7 +38,7 @@ let
+               # virtualisation.vlans option).
+               networking.extraHosts = flip concatMapStrings machines
+                 (m':
+-                  let config = (getAttr m' nodes).config; in
++                  let config = getAttr m' nodes; in
+                   optionalString (config.networking.primaryIPAddress != "")
+                     ("${config.networking.primaryIPAddress} " +
+                       optionalString (config.networking.domain != null)
