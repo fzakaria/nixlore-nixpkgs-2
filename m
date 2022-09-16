@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datalad: unbreak
-Date: Fri, 16 Sep 2022 13:00:44 +0000
-Message-ID: <190146.merged.1663333244@nixpkgs.nixlore.dev>
-In-Reply-To: <190146@nixpkgs.nixlore.dev>
-References: <190146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-espflash: init at 1.6.0
+Date: Fri, 16 Sep 2022 13:25:12 +0000
+Message-ID: <190265.rc973022105@nixpkgs.nixlore.dev>
+In-Reply-To: <190265.patch.00639907537d@nixpkgs.nixlore.dev>
+References: <190265@nixpkgs.nixlore.dev> <190265.patch.00639907537d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190265#discussion_r973022105
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a00d1399a34ffd41dc8f09d6e5eea3fe2b38a28.
+> diff --git a/pkgs/development/tools/rust/cargo-espflash/default.nix b/pkgs/development/tools/rust/cargo-espflash/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, rustPlatform, fetchFromGitHub, pkg-config, udev, stdenv }:
+
+```suggestion
+{ lib, rustPlatform, fetchFromGitHub, pkg-config, udev }:
+```
