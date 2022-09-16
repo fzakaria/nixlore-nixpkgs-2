@@ -1,15 +1,15 @@
 From: "eyadsibai" <eyadsibai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_017/100]_Merge_pull_request_#191210_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
-Date: Fri, 16 Sep 2022 23:13:40 +0000
-Message-ID: <191576.patch.5aa7a2967ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] Merge pull request #191253 from qowoz/kubernetes
+Date: Fri, 16 Sep 2022 23:13:41 +0000
+Message-ID: <191576.patch.87ad0f33cfc1@nixpkgs.nixlore.dev>
 In-Reply-To: <191576@nixpkgs.nixlore.dev>
 References: <191576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/5aa7a2967ecbd8335ec81b53c931f8d2ffcdf43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/87ad0f33cfc164fd55322f9b87e1432b9c2db980
 X-GitHub-Login: eyadsibai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5aa7a2967ecbd8335ec81b53c931f8d2ffcdf43d is a merge and has no patch of its own.]
+[nixlore: commit 87ad0f33cfc164fd55322f9b87e1432b9c2db980 is a merge and has no patch of its own.]
