@@ -1,30 +1,15 @@
-From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gildas: mark as broken on aarch64-darwin
-Date: Fri, 16 Sep 2022 14:00:45 +0000
-Message-ID: <191498.patch.a332c25bb366@nixpkgs.nixlore.dev>
-In-Reply-To: <191498@nixpkgs.nixlore.dev>
-References: <191498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: fix with openssl 3
+Date: Fri, 16 Sep 2022 14:01:57 +0000
+Message-ID: <191494.c1249403558@nixpkgs.nixlore.dev>
+In-Reply-To: <191494@nixpkgs.nixlore.dev>
+References: <191494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191498/commits/a332c25bb366021d0db9c047497e3fbb79231158
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191494#issuecomment-1249403558
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/gildas/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index 82efb5086446..0a98c1b7a03b 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.free;
-     maintainers = [ lib.maintainers.bzizou lib.maintainers.smaret ];
-     platforms = lib.platforms.all;
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- 
- }
+Right, we should avoid adding large files where it is possible. Do you have any idea what other solution could be used? One approach could be to patch the source and copy only the lockfile to $out in a `runCommand` derivation, though I don’t know if that is preferred. Also, quite a number of other packages seem to include a yarn lock file and this one will be removed with the next version upgrade anyway, so it might not be that problematic.
