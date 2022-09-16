@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] variety: add app indicator support
-Date: Fri, 16 Sep 2022 05:23:45 +0000
-Message-ID: <190884.c1248931326@nixpkgs.nixlore.dev>
-In-Reply-To: <190884@nixpkgs.nixlore.dev>
-References: <190884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 2.10.2400 -> 2.11.2000
+Date: Fri, 16 Sep 2022 05:30:02 +0000
+Message-ID: <191006.r1110110040@nixpkgs.nixlore.dev>
+In-Reply-To: <191006@nixpkgs.nixlore.dev>
+References: <191006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190884#issuecomment-1248931326
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191006#pullrequestreview-1110110040
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/22
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
