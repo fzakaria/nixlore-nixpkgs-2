@@ -1,39 +1,50 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: mention perl 5.36 and verify_SSL patch
-Date: Fri, 16 Sep 2022 16:22:05 +0000
-Message-ID: <191519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: mention perl 5.36 and verify_SSL patch
+Date: Fri, 16 Sep 2022 16:22:06 +0000
+Message-ID: <191519.patch.c24975c50a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <191519@nixpkgs.nixlore.dev>
+References: <191519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191519/commits/c24975c50a3bf07b52f5b260a911d2543f03d3eb
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mention perl 5.36, and 5b709277f48df630c8fa7aab0cf6157f71a5b45c that enables certificate verification by default in `HTTP::Tiny`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191519
-base-commit: b515e72bd7e9613021d62f7604c43e3d9efaf051
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 931361984139..a0705f8a3c98 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -123,6 +123,13 @@
+           PHP now defaults to PHP 8.1, updated from 8.0.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          Perl has been updated to 5.36, and its core module
++          <literal>HTTP::Tiny</literal> was patched to verify SSL/TLS
++          certificates by default.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           Cinnamon has been updated to 5.4. While at it, the cinnamon
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index ecebaae0d258..ce8da6c58b8f 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -50,6 +50,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - PHP now defaults to PHP 8.1, updated from 8.0.
+ 
++- Perl has been updated to 5.36, and its core module `HTTP::Tiny` was patched to verify SSL/TLS certificates by default.
++
+ - Cinnamon has been updated to 5.4. While at it, the cinnamon module now defaults to
+   blueman as bluetooth manager and slick-greeter as lightdm greeter to match upstream.
+ 
