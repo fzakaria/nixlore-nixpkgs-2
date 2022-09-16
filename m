@@ -1,15 +1,15 @@
-From: "npatsakula" <npatsakula@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 1.10.0 -> 1.12.1
-Date: Fri, 16 Sep 2022 10:12:33 +0000
-Message-ID: <190913.c1249184954@nixpkgs.nixlore.dev>
-In-Reply-To: <190913@nixpkgs.nixlore.dev>
-References: <190913@nixpkgs.nixlore.dev>
+Subject: Re: runInLinuxVM documentation
+Date: Fri, 16 Sep 2022 10:57:52 +0000
+Message-ID: <190809.c1249224694@nixpkgs.nixlore.dev>
+In-Reply-To: <190809@nixpkgs.nixlore.dev>
+References: <190809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190913#issuecomment-1249184954
-X-GitHub-Login: npatsakula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190809#issuecomment-1249224694
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@junjihashimoto @bobby285271, can we merge it or should I do something else?
+A usage example can be found here https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/build-support/singularity-tools/default.nix#L50#L109
