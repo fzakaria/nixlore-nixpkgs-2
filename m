@@ -1,65 +1,41 @@
-From: =?utf-8?q?Jakub_Oko=C5=84ski?= <jakub@okonski.org>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana: add deleteDatasources
-Date: Fri, 16 Sep 2022 09:50:11 +0000
-Message-ID: <191473.patch.d658babe8fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <191473@nixpkgs.nixlore.dev>
-References: <191473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bitcoinlib: fix segfault during tests
+Date: Fri, 16 Sep 2022 09:50:22 +0000
+Message-ID: <191474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191473/commits/d658babe8fa8570e1a22dde51ad1373fa272b049
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191474
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index fd3418b8f6bd..a4fa41b08fe9 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -74,6 +74,7 @@ let
- 
-   datasourceConfiguration = {
-     apiVersion = 1;
-+    deleteDatasources = cfg.provision.deleteDatasources;
-     datasources = cfg.provision.datasources;
-   };
- 
-@@ -196,6 +197,21 @@ let
-     };
-   };
- 
-+  # https://grafana.com/docs/grafana/latest/administration/provisioning/#data-sources
-+  grafanaTypes.deleteDatasourceConfig = types.submodule {
-+    options = {
-+      name = mkOption {
-+        type = types.str;
-+        description = lib.mdDoc "Name of the datasource. Required.";
-+      };
-+      orgId = mkOption {
-+        type = types.int;
-+        default = 1;
-+        description = lib.mdDoc "Org id. will default to orgId 1 if not specified.";
-+      };
-+    };
-+  };
-+
-   # http://docs.grafana.org/administration/provisioning/#dashboards
-   grafanaTypes.dashboardConfig = types.submodule {
-     options = {
-@@ -452,6 +468,12 @@ in {
-         type = types.listOf grafanaTypes.datasourceConfig;
-         apply = x: map _filter x;
-       };
-+      deleteDatasources = mkOption {
-+        description = lib.mdDoc "Grafana deleteDatasources configuration.";
-+        default = [];
-+        type = types.listOf grafanaTypes.deleteDatasourceConfig;
-+        apply = x: map _filter x;
-+      };
-       dashboards = mkOption {
-         description = lib.mdDoc "Grafana dashboard configuration.";
-         default = [];
+Tests were segfaulting as it seems this library is incompatible with openssl 3.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191474
+base-commit: 8fbe66e83c14440a03cd272b8854dc67a8c8103c
