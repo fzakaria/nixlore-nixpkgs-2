@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cirrus-cli: 0.85.0 -> 0.86.0
-Date: Fri, 16 Sep 2022 23:13:25 +0000
-Message-ID: <191576.patch.e5299b3ae1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] cloudfoundry-cli: 8.4.0 -> 8.5.0
+Date: Fri, 16 Sep 2022 23:13:26 +0000
+Message-ID: <191576.patch.96c7dae2d5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <191576@nixpkgs.nixlore.dev>
 References: <191576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/e5299b3ae1fc97b5c6072f2affef8caf9712d030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/96c7dae2d5f6ec45fd97ade55e5710a34d39dab6
 X-GitHub-Login: eyadsibai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/cirrus-cli/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/cloudfoundry-cli/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index 4df160fff301..60bda337d03f 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
+index b7992e2c723d..b4c2d6c304e4 100644
+--- a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
++++ b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
+@@ -2,15 +2,15 @@
  
  buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.85.0";
-+  version = "0.86.0";
+   pname = "cloudfoundry-cli";
+-  version = "8.4.0";
++  version = "8.5.0";
  
    src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
+     owner = "cloudfoundry";
+     repo = "cli";
      rev = "v${version}";
--    sha256 = "sha256-hFL7ImtaQrNeoxNLE/RL79SHRBHSit1dQ6Wn8gq8dns=";
-+    sha256 = "sha256-ilQNwxqi7PMj6zgJ7SbpKfHDiTEjfIey3jV/Owrbddc=";
+-    sha256 = "sha256-+UP1abTDYLn+lhMvo9G57X0nlColai7isNswog+3Y40=";
++    sha256 = "sha256-+fQnit2J3WQpir4HldkWKCex6byfp2IqEWCi4oJ5HgU=";
    };
+-  vendorSha256 = "sha256-opVnj6dTtHrPYM1v+EFw39XDMF/fampAn7n+JvlBcJk=";
++  vendorSha256 = "sha256-Wz5OoCrIY/xEXk+eqXtqtgVGD8oGUPmhzT5mOcZRD8w=";
  
-   vendorSha256 = "sha256-GRCcKIUimPFdeAhnz6RC5arZ0E+z+SpaAC1uDaxpJkI=";
+   subPackages = [ "." ];
+ 
