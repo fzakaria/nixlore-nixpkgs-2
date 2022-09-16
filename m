@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: v8 fails to build on darwin
-Date: Sun, 11 Sep 2022 01:14:30 +0000
-Message-ID: <158076.closed.1662858870@nixpkgs.nixlore.dev>
-In-Reply-To: <158076@nixpkgs.nixlore.dev>
-References: <158076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: fixup airplay support in snapserver
+Date: Fri, 16 Sep 2022 00:30:44 +0000
+Message-ID: <158198.c1248785183@nixpkgs.nixlore.dev>
+In-Reply-To: <158198@nixpkgs.nixlore.dev>
+References: <158198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158198#issuecomment-1248785183
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I believe this PR was superseded by https://github.com/NixOS/nixpkgs/pull/175860
