@@ -1,27 +1,19 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Wed, 14 Sep 2022 13:44:09 +0000
-Message-ID: <186316.rc970827807@nixpkgs.nixlore.dev>
-In-Reply-To: <186316.rc970080894@nixpkgs.nixlore.dev>
-References: <186316@nixpkgs.nixlore.dev> <186316.rc970080894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharedown: 4.0.2 -> 5.0.2
+Date: Fri, 16 Sep 2022 10:57:23 +0000
+Message-ID: <186520.c1249224304@nixpkgs.nixlore.dev>
+In-Reply-To: <186520@nixpkgs.nixlore.dev>
+References: <186520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#discussion_r970827807
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186520#issuecomment-1249224304
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
-> @@ -11,20 +19,33 @@ let
-> [...]
-> +      # `napi-rs`, which isn't available in nixpkgs at the time of writing.
-> +      # Because appservice-discord does not really make use of this library
-> +      # anyway, we can snip it off to neutralise loading errors.
-> +      postInstall = ''
-> +        truncate -s0 index.js
-> +      '';
-> +    };
-> +
+Result of `nixpkgs-review pr 186520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Works fine on my deployment.
+  1 package built:
+
+- sharedown
