@@ -1,17 +1,17 @@
-From: "ken-matsui" <ken-matsui@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpm: 0.35.5 -> 0.35.6
-Date: Fri, 16 Sep 2022 05:40:32 +0000
-Message-ID: <191270.r1110116401@nixpkgs.nixlore.dev>
-In-Reply-To: <191270@nixpkgs.nixlore.dev>
-References: <191270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaynotificationcenter: 0.6.3 -> 0.7.1
+Date: Fri, 16 Sep 2022 05:45:25 +0000
+Message-ID: <191397.r1110119629@nixpkgs.nixlore.dev>
+In-Reply-To: <191397@nixpkgs.nixlore.dev>
+References: <191397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191270#pullrequestreview-1110116401
-X-GitHub-Login: ken-matsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191397#pullrequestreview-1110119629
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ken-matsui <ken-matsui@users.noreply.github.com>
+Reviewed-by: berbiche <berbiche@users.noreply.github.com>
