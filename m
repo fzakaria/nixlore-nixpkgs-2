@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: wrap TOOL and ${targetPrefix}-TOOL if both exist
-Date: Thu, 15 Sep 2022 21:57:01 +0000
-Message-ID: <181724.closed.1663279021@nixpkgs.nixlore.dev>
-In-Reply-To: <181724@nixpkgs.nixlore.dev>
-References: <181724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarmac: init at 0.7.0
+Date: Fri, 16 Sep 2022 02:14:04 +0000
+Message-ID: <181760.c1248834009@nixpkgs.nixlore.dev>
+In-Reply-To: <181760@nixpkgs.nixlore.dev>
+References: <181760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181724
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181760#issuecomment-1248834009
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebasing and pinning to `openssl_1_1` to fix the build. Should be ready to merge now?
