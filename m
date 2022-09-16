@@ -1,15 +1,26 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsprune: 22 -> 22.1
-Date: Fri, 16 Sep 2022 17:49:50 +0000
-Message-ID: <191310.merged.1663350590@nixpkgs.nixlore.dev>
-In-Reply-To: <191310@nixpkgs.nixlore.dev>
-References: <191310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simg2img: Add support for darwin platforms
+Date: Fri, 16 Sep 2022 17:50:11 +0000
+Message-ID: <191518.rc973264361@nixpkgs.nixlore.dev>
+In-Reply-To: <191518.rc973217662@nixpkgs.nixlore.dev>
+References: <191518@nixpkgs.nixlore.dev> <191518.rc973217662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191310
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191518#discussion_r973264361
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b207142dcc285f985ae6419df914262debeef12a.
+> diff --git a/pkgs/tools/filesystems/simg2img/default.nix b/pkgs/tools/filesystems/simg2img/default.nix
+> @@ -13,13 +13,17 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ zlib ];
+>  
+> +  preConfigure = lib.optionals stdenv.isDarwin ''
+> +    substituteInPlace Makefile --replace "g++" "/usr/bin/g++"
+> +  '';
+> +
+>    makeFlags = [ "PREFIX=$(out)" ];
+
+Updating just the non-standard `DEP_CXX` works on both darwin and `clangStdenv` on linux.
