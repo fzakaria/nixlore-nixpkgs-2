@@ -1,45 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.img2pdf: apply patch to fix tests
-Date: Fri, 16 Sep 2022 23:13:27 +0000
-Message-ID: <191576.patch.5e05ec33520b@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] ghr: simplify test
+Date: Fri, 16 Sep 2022 23:13:28 +0000
+Message-ID: <191576.patch.bd85869a133b@nixpkgs.nixlore.dev>
 In-Reply-To: <191576@nixpkgs.nixlore.dev>
 References: <191576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/5e05ec33520b6531e32db1b1e007ed0ab6362d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/bd85869a133bf79333b3f86495dfcccae4e3b305
 X-GitHub-Login: eyadsibai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+also rename to common name
 ---
- pkgs/development/python-modules/img2pdf/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../version-management/git-and-tools/ghr/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 791edcb2fb20..c749071bab9b 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , isPy27
- , fetchPypi
-+, fetchpatch
- , pikepdf
- , pillow
- , stdenv
-@@ -26,6 +27,14 @@ buildPythonPackage rec {
-     sha256 = "8ec898a9646523fd3862b154f3f47cd52609c24cc3e2dc1fb5f0168f0cbe793c";
+diff --git a/pkgs/applications/version-management/git-and-tools/ghr/default.nix b/pkgs/applications/version-management/git-and-tools/ghr/default.nix
+index b5188c97f07c..8993498609fd 100644
+--- a/pkgs/applications/version-management/git-and-tools/ghr/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/ghr/default.nix
+@@ -22,9 +22,9 @@ buildGoModule rec {
+   doCheck = false;
+   doInstallCheck = true;
+ 
+-  passthru.tests.testVersion = testers.testVersion {
++  passthru.tests.version = testers.testVersion {
+     package = ghr;
+-    version = "ghr version v${version}";
++    version = "v${version}";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # https://gitlab.mister-muffin.de/josch/img2pdf/issues/148
-+      url = "https://gitlab.mister-muffin.de/josch/img2pdf/commit/57d7e07e6badb252c12015388b58fcb5285d3158.patch";
-+      hash = "sha256-H/g55spe/oVJRxO2Vh+F+ZgR6aLoRUrNeu5WnuU7k/k=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     pikepdf
-     pillow
+   meta = with lib; {
