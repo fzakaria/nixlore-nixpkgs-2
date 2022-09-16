@@ -1,43 +1,31 @@
-From: "EvanPiro" <EvanPiro@users.noreply.github.com>
+From: "EvanPiro" <dev.evanpiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .gitignore: add result ignore, accept python module
-Date: Fri, 16 Sep 2022 08:38:38 +0000
-Message-ID: <191462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .gitignore: add result ignore, accept python module
+Date: Fri, 16 Sep 2022 08:38:39 +0000
+Message-ID: <191462.patch.006ed159b5cf@nixpkgs.nixlore.dev>
+In-Reply-To: <191462@nixpkgs.nixlore.dev>
+References: <191462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191462/commits/006ed159b5cf64309e2b37c1dd6bfd4b46fce0f8
 X-GitHub-Login: EvanPiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-After running tests, the results directory that gets generated ends up as a new file to git. This branch adds the results directory to the .gitignore to prevent this.
-
-To see this issue, run `nix build .#nixosTests.login -L` and notice the `result` directory when running `git status`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191462
-base-commit: b207142dcc285f985ae6419df914262debeef12a
+ .gitignore | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index 3bd5fe66df49..e2df971a5289 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -6,6 +6,8 @@
+ .vscode/
+ outputs/
+ result-*
++result
++!pkgs/development/python-modules/result
+ /doc/NEWS.html
+ /doc/NEWS.txt
+ /doc/manual.html
