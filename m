@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
-Date: Fri, 16 Sep 2022 08:10:27 +0000
-Message-ID: <191357.c1249055692@nixpkgs.nixlore.dev>
-In-Reply-To: <191357@nixpkgs.nixlore.dev>
-References: <191357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tncattach: init at 0.1.9
+Date: Fri, 16 Sep 2022 08:11:21 +0000
+Message-ID: <191103.rc972736618@nixpkgs.nixlore.dev>
+In-Reply-To: <191103.rc970665923@nixpkgs.nixlore.dev>
+References: <191103@nixpkgs.nixlore.dev> <191103.rc970665923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1249055692
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191103#discussion_r972736618
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it doesn't build with 5.97 at all. Seems to be running fine so far.
+> diff --git a/pkgs/applications/radio/tncattach/default.nix b/pkgs/applications/radio/tncattach/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Attach KISS TNC devices as network interfaces";
+> +    homepage = "https://github.com/markqvist/tncattach";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ sarcasticadmin ];
+> +    platforms = platforms.unix;
+
+Im unsure, but I dont have anything at the moment to validate that it works outside of linux. Will change this to `linux` for now
