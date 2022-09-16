@@ -1,15 +1,21 @@
-From: "psanford" <psanford@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnupg 2.3.x update broke smartcard (Yubikey) support on Darwin
-Date: Tue, 30 Aug 2022 14:13:11 +0000
-Message-ID: <155629.c1231727532@nixpkgs.nixlore.dev>
-In-Reply-To: <155629@nixpkgs.nixlore.dev>
-References: <155629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
+Date: Fri, 16 Sep 2022 13:23:55 +0000
+Message-ID: <155655.c1249361492@nixpkgs.nixlore.dev>
+In-Reply-To: <155655@nixpkgs.nixlore.dev>
+References: <155655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155629#issuecomment-1231727532
-X-GitHub-Login: psanford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655#issuecomment-1249361492
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the upstream bug in GPG: https://dev.gnupg.org/T6070.
+I also think that this idea seems most practical. Also, there is a bit of urgency on this topic in general. The latent caching bugs (like faulty cached NXDOMAIN for lookups that _once_ lost a UDP packet) keep creeping up every now and then and there's little we can do (except restart nscd if it happens and disable nscd if the affected node doesn't use any of the modules).
+
+However, I wish @edolstra's statement about the caching was true. We do set it to 0 but there are significant caching bugs in nscd that _still_ trigger even when turned off ... 😢 
+
+> > What if we kept nscd, but removed all the caches
+> 
+> I think we're already using `nscd` in that way, since all the TTLs in `/etc/nscd.conf` are set to 0.
