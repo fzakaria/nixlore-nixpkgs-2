@@ -1,50 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.furo: update disabled
-Date: Fri, 16 Sep 2022 04:13:20 +0000
-Message-ID: <191444.patch.5af43b5f78e2@nixpkgs.nixlore.dev>
-In-Reply-To: <191444@nixpkgs.nixlore.dev>
-References: <191444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: 7.2.0 -> 7.3.0
+Date: Fri, 16 Sep 2022 04:42:57 +0000
+Message-ID: <191445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191444/commits/5af43b5f78e20ebd5d6da5d315eed2620007966d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191445
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/furo/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
-index 5378a1e9739b..e8797e8ab4db 100644
---- a/pkgs/development/python-modules/furo/default.nix
-+++ b/pkgs/development/python-modules/furo/default.nix
-@@ -11,13 +11,14 @@ buildPythonPackage rec {
-   pname = "furo";
-   version = "2022.9.15";
-   format = "wheel";
--  disable = pythonOlder "3.6";
-+
-+  disable = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    sha256 = "sha256-kSnerR916ftPpAdhLx1aDQMgdn5hVsklqv4282L5sRo=";
-+    hash = "sha256-kSnerR916ftPpAdhLx1aDQMgdn5hVsklqv4282L5sRo=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -37,7 +38,9 @@ buildPythonPackage rec {
-     cd -
-   '';
- 
--  pythonImportsCheck = [ "furo" ];
-+  pythonImportsCheck = [
-+    "furo"
-+  ];
- 
-   meta = with lib; {
-     description = "A clean customizable documentation theme for Sphinx";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191445
+base-commit: 00d83471803a8a308a52fc4b09b6ec41dfb36453
