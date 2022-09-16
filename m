@@ -1,35 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 106.0.5249.30 -> 106.0.5249.40
-Date: Fri, 16 Sep 2022 20:48:58 +0000
-Message-ID: <191555.patch.bf2d2a7fbb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <191555@nixpkgs.nixlore.dev>
-References: <191555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: 0.5.5 -> 0.6
+Date: Fri, 16 Sep 2022 21:00:52 +0000
+Message-ID: <191305.c1249813137@nixpkgs.nixlore.dev>
+In-Reply-To: <191305@nixpkgs.nixlore.dev>
+References: <191305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191555/commits/bf2d2a7fbb5c8fd2f963d8da177e57cb34cc2f29
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191305#issuecomment-1249813137
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 359b0a026c98..ae7b8b26f2c9 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "106.0.5249.30",
--    "sha256": "11sn0syhxzjz4lcw09aifcnrj2nf72siqh8v60zx6cpqj8jpgk48",
--    "sha256bin64": "13yg8kb1k3n2vgh5l71vjyx6jf5zsibn41wvqnk0qds0kq6vnxxm",
-+    "version": "106.0.5249.40",
-+    "sha256": "14nidf49nqpirsd0qpq91pvsyhc7ngkhcyq3n3yl37mswvaalnm1",
-+    "sha256bin64": "17x0mx4kzrrl2calibi9cjsq80kn30c396pv20qf5n6850dc0rx2",
-     "deps": {
-       "gn": {
-         "version": "2022-08-11",
+Time-related tests fail for me, but it's possible they're just flaky as many time-related tests are.
