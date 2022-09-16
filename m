@@ -1,15 +1,15 @@
-From: "9glenda" <9glenda@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: runInLinuxVM documentation
-Date: Fri, 16 Sep 2022 10:57:52 +0000
-Message-ID: <190809.c1249224694@nixpkgs.nixlore.dev>
-In-Reply-To: <190809@nixpkgs.nixlore.dev>
-References: <190809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] icinga2: 2.13.3 -> 2.13.5
+Date: Fri, 16 Sep 2022 12:24:37 +0000
+Message-ID: <190840.merged.1663331077@nixpkgs.nixlore.dev>
+In-Reply-To: <190840@nixpkgs.nixlore.dev>
+References: <190840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190809#issuecomment-1249224694
-X-GitHub-Login: 9glenda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190840
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A usage example can be found here https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/build-support/singularity-tools/default.nix#L50#L109
+Merged into release-22.05 as 312c0f7f37dec15792d6f20f89f811537326dfea.
