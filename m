@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotter: 0.12.13 -> 0.12.14
+Subject: Re: [PATCH 0/1] amberol: add updateScript
 Date: Fri, 16 Sep 2022 05:23:44 +0000
-Message-ID: <191034.c1248931319@nixpkgs.nixlore.dev>
-In-Reply-To: <191034@nixpkgs.nixlore.dev>
-References: <191034@nixpkgs.nixlore.dev>
+Message-ID: <191055.c1248931310@nixpkgs.nixlore.dev>
+In-Reply-To: <191055@nixpkgs.nixlore.dev>
+References: <191055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191034#issuecomment-1248931319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191055#issuecomment-1248931310
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
