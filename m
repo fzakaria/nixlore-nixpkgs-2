@@ -1,120 +1,111 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/38] nixos/doc/writing-nixos-tests: Various improvements
-Date: Fri, 16 Sep 2022 18:45:08 +0000
-Message-ID: <191540.patch.6a78b414768d@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/38] nixos/testing: Improve interactive docs
+Date: Fri, 16 Sep 2022 18:45:09 +0000
+Message-ID: <191540.patch.7cdc9bc34012@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/6a78b414768de3f8107e1eecdf79121f3ee0c8a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/7cdc9bc34012e367522b6ac7ed98631fa95c5deb
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to fricklerhandwerk for the many suggestions, most of which
-I have fixupped into preceding commits.
 ---
- .../writing-nixos-tests.section.md            | 15 +++++++------
- .../writing-nixos-tests.section.xml           | 22 +++++++++----------
- 2 files changed, 19 insertions(+), 18 deletions(-)
+ ...nning-nixos-tests-interactively.section.md | 12 +++++++---
+ ...ning-nixos-tests-interactively.section.xml | 23 ++++++++++++++-----
+ nixos/lib/testing/interactive.nix             | 22 +++++++++++++++++-
+ 3 files changed, 47 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index f6f6c960b071..62da4f33d818 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -39,12 +39,10 @@ It uses two client nodes to test correct locking across server crashes.
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index 6170057442df..d9c316f4b139 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -38,6 +38,12 @@ directory.
  
- ## Calling a test {#sec-calling-nixos-tests}
+ ## Interactive-only test configuration {#sec-nixos-test-interactive-configuration}
  
--Tests are invoked a bit differently depending on whether the test lives in NixOS or in another project.
-+Tests are invoked differently depending on whether the test is part of NixOS or lives in a different project.
- 
- ### Testing within NixOS {#sec-call-nixos-test-in-nixos}
- 
--Test modules can be instantiated into derivations in multiple ways.
--
- Tests that are part of NixOS are added to [`nixos/tests/all-tests.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/all-tests.nix).
- 
- ```nix
-@@ -54,19 +52,22 @@ Tests that are part of NixOS are added to [`nixos/tests/all-tests.nix`](https://
- Overrides can be added by defining an anonymous module in `all-tests.nix`.
- 
- ```nix
--  hostname = runTest { imports = [ ./hostname.nix ]; defaults.networking.firewall.enable = false; };
-+  hostname = runTest {
-+    imports = [ ./hostname.nix ];
-+    defaults.networking.firewall.enable = false;
-+  };
- ```
- 
--You can run a test with attribute name `mytest` in `nixos/tests/all-tests.nix` by invoking:
-+You can run a test with attribute name `hostname` in `nixos/tests/all-tests.nix` by invoking:
- 
- ```shell
- cd /my/git/clone/of/nixpkgs
--nix-build -A nixosTests.mytest
-+nix-build -A nixosTests.hostname
- ```
- 
- ### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
- 
--Outside the `nixpkgs` repository, you can instantiate the test by first acquiring the NixOS library,
-+Outside the `nixpkgs` repository, you can instantiate the test by first importing the NixOS library,
- 
- ```nix
- # regular nix
-diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-index c5343f0a711f..6e27845b598d 100644
---- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-@@ -49,15 +49,11 @@
-   <section xml:id="sec-calling-nixos-tests">
-     <title>Calling a test</title>
+-You can add configuration that is specific to the interactive test driver, by adding to the `interactive` option.
+-`interactive` is a copy of the regular test options namespace, and is used by the interactive test driver.
+-It can be helpful for troubleshooting changes that you don't want to apply to regular test runs.
++The `.driverInteractive` attribute combines the regular test configuration with
++definitions from the [`interactive` submodule](#opt-interactive). This gives you
++a more usable, graphical, but slightly different configuration.
++
++You can add your own interactive-only test configuration by adding extra
++configuration to the [`interactive` submodule](#opt-interactive).
++
++To interactively run only the regular configuration, build the `<test>.driver` attribute
++instead, and call it with the flag `result/bin/nixos-test-driver --interactive`.
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+index edd3c33ff401..35d9bbd1c1fe 100644
+--- a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
++++ b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+@@ -42,12 +42,23 @@ $ ./result/bin/nixos-test-driver --keep-vm-state
+   <section xml:id="sec-nixos-test-interactive-configuration">
+     <title>Interactive-only test configuration</title>
      <para>
--      Tests are invoked a bit differently depending on whether the test
--      lives in NixOS or in another project.
-+      Tests are invoked differently depending on whether the test is
-+      part of NixOS or lives in a different project.
+-      You can add configuration that is specific to the interactive test
+-      driver, by adding to the <literal>interactive</literal> option.
+-      <literal>interactive</literal> is a copy of the regular test
+-      options namespace, and is used by the interactive test driver. It
+-      can be helpful for troubleshooting changes that you don’t want to
+-      apply to regular test runs.
++      The <literal>.driverInteractive</literal> attribute combines the
++      regular test configuration with definitions from the
++      <link linkend="opt-interactive"><literal>interactive</literal>
++      submodule</link>. This gives you a more usable, graphical, but
++      slightly different configuration.
++    </para>
++    <para>
++      You can add your own interactive-only test configuration by adding
++      extra configuration to the
++      <link linkend="opt-interactive"><literal>interactive</literal>
++      submodule</link>.
++    </para>
++    <para>
++      To interactively run only the regular configuration, build the
++      <literal>&lt;test&gt;.driver</literal> attribute instead, and call
++      it with the flag
++      <literal>result/bin/nixos-test-driver --interactive</literal>.
      </para>
-     <section xml:id="sec-call-nixos-test-in-nixos">
-       <title>Testing within NixOS</title>
--      <para>
--        Test modules can be instantiated into derivations in multiple
--        ways.
--      </para>
-       <para>
-         Tests that are part of NixOS are added to
-         <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/all-tests.nix"><literal>nixos/tests/all-tests.nix</literal></link>.
-@@ -70,22 +66,26 @@
-         <literal>all-tests.nix</literal>.
-       </para>
-       <programlisting language="bash">
--  hostname = runTest { imports = [ ./hostname.nix ]; defaults.networking.firewall.enable = false; };
-+  hostname = runTest {
-+    imports = [ ./hostname.nix ];
-+    defaults.networking.firewall.enable = false;
-+  };
- </programlisting>
-       <para>
--        You can run a test with attribute name <literal>mytest</literal>
--        in <literal>nixos/tests/all-tests.nix</literal> by invoking:
-+        You can run a test with attribute name
-+        <literal>hostname</literal> in
-+        <literal>nixos/tests/all-tests.nix</literal> by invoking:
-       </para>
-       <programlisting>
- cd /my/git/clone/of/nixpkgs
--nix-build -A nixosTests.mytest
-+nix-build -A nixosTests.hostname
- </programlisting>
-     </section>
-     <section xml:id="sec-call-nixos-test-outside-nixos">
-       <title>Testing outside the NixOS project</title>
-       <para>
-         Outside the <literal>nixpkgs</literal> repository, you can
--        instantiate the test by first acquiring the NixOS library,
-+        instantiate the test by first importing the NixOS library,
-       </para>
-       <programlisting language="bash">
- # regular nix
+   </section>
+ </section>
+diff --git a/nixos/lib/testing/interactive.nix b/nixos/lib/testing/interactive.nix
+index 43886fa72678..317ed4241882 100644
+--- a/nixos/lib/testing/interactive.nix
++++ b/nixos/lib/testing/interactive.nix
+@@ -6,11 +6,31 @@ in
+   options = {
+     interactive = mkOption {
+       description = mdDoc ''
+-        Tests [can be run interactively](#sec-running-nixos-tests-interactively).
++        Tests [can be run interactively](#sec-running-nixos-tests-interactively)
++        using the program in the test derivation's `.driverInteractive` attribute.
+ 
+         When they are, the configuration will include anything set in this submodule.
+ 
+         You can set any top-level test option here.
++
++        Example test module:
++
++        ```nix
++        { config, lib, ... }: {
++
++          nodes.rabbitmq = {
++            services.rabbitmq.enable = true;
++          };
++
++          # When running interactively ...
++          interactive.nodes.rabbitmq = {
++            # ... enable the web ui.
++            services.rabbitmq.managementPlugin.enable = true;
++          };
++        }
++        ```
++
++        For details, see the section about [running tests interactively](#sec-running-nixos-tests-interactively).
+       '';
+       type = moduleType;
+       visible = "shallow";
