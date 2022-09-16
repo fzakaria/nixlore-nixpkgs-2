@@ -1,13 +1,13 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflare-warp: init
-Date: Fri, 16 Sep 2022 13:22:42 +0000
-Message-ID: <168092.rc973019678@nixpkgs.nixlore.dev>
-In-Reply-To: <168092@nixpkgs.nixlore.dev>
-References: <168092@nixpkgs.nixlore.dev>
+Date: Fri, 16 Sep 2022 16:34:20 +0000
+Message-ID: <168092.rc973202551@nixpkgs.nixlore.dev>
+In-Reply-To: <168092.rc973019678@nixpkgs.nixlore.dev>
+References: <168092@nixpkgs.nixlore.dev> <168092.rc973019678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#discussion_r973019678
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168092#discussion_r973202551
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    buildInputs = [ dbus ];
 
-Maybe add a desktop file too, since a scheme handler is what it seems to use for team enrollment:
-
-```suggestion
-  desktopItems = [
-    (makeDesktopItem {
-      name = "warp-cli";
-      desktopName = "Cloudflare Zero Trust CLI";
-      categories = [ "Utility" "Security" "ConsoleOnly" ];
-      noDisplay = true;
-      mimeTypes = [ "x-scheme-handler/com.cloudflare.warp" ];
-      exec = "${pname} teams-enroll-token %u";
-      startupNotify = false;
-      terminal = true;
-    })
-  ];
-```
-
-Also add `copyDesktopItems` to `nativeBuildInputs`.
+Why `${pname}`? Wouldn't this call `cloudflare-warp` instead of `warp-cli`?. To be honest, I haven't used the teams enrollment feature as shown on the exec.
