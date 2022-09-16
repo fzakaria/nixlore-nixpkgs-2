@@ -1,39 +1,80 @@
-From: "Tasqa" <Tasqa@users.noreply.github.com>
+From: "Tako Marks" <me@github.tako.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Libvirtd zfs storage
-Date: Fri, 16 Sep 2022 20:02:16 +0000
-Message-ID: <191552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvirtd: use nix paths for zfs userspace tools
+Date: Fri, 16 Sep 2022 20:02:17 +0000
+Message-ID: <191552.patch.f00d5620804f@nixpkgs.nixlore.dev>
+In-Reply-To: <191552@nixpkgs.nixlore.dev>
+References: <191552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191552/commits/f00d5620804f700b05b8cb913ac10ef3ddcaa068
 X-GitHub-Login: Tasqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Patches `libvirtd` ZFS storage driver to use nix-store paths for `zfs` userspace tools that are necessary for operating the storage driver.
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Libvirt zfs storage driver makes use of zfs userspace tools to get the
+neccesary information. This patch sets correct nix store paths for these
+tools.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191552
-base-commit: da6a05816e7fa5226c3f61e285ef8d9dfc868f3c
+ ...02-substitute-zfs-and-zpool-commands.patch | 27 +++++++++++++++++++
+ .../development/libraries/libvirt/default.nix |  6 +++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libvirt/0002-substitute-zfs-and-zpool-commands.patch
+
+diff --git a/pkgs/development/libraries/libvirt/0002-substitute-zfs-and-zpool-commands.patch b/pkgs/development/libraries/libvirt/0002-substitute-zfs-and-zpool-commands.patch
+new file mode 100644
+index 000000000000..9f380533ee45
+--- /dev/null
++++ b/pkgs/development/libraries/libvirt/0002-substitute-zfs-and-zpool-commands.patch
+@@ -0,0 +1,27 @@
++From dc5e3df2fd29a547ef0f9545e190a0ce3a73c95c Mon Sep 17 00:00:00 2001
++From: Tako Marks <me@github.tako.mx>
++Date: Tue, 6 Sep 2022 20:19:26 +0200
++Subject: [PATCH] substitute zfs and zpool commands
++
++---
++ src/storage/storage_backend_zfs.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/storage/storage_backend_zfs.c b/src/storage/storage_backend_zfs.c
++index 2a5d74357d..460b3025c4 100644
++--- a/src/storage/storage_backend_zfs.c
+++++ b/src/storage/storage_backend_zfs.c
++@@ -33,8 +33,8 @@
++ 
++ VIR_LOG_INIT("storage.storage_backend_zfs");
++ 
++-#define ZFS "zfs"
++-#define ZPOOL "zpool"
+++#define ZFS "@zfs@"
+++#define ZPOOL "@zpool@"
++ 
++ /*
++  * Some common flags of zfs and zpool commands we use:
++-- 
++2.36.2
++
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index e1ae4527715e..548671c852ce 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -33,6 +33,7 @@
+ , readline
+ , rpcsvc-proto
+ , stdenv
++, substituteAll
+ , xhtml1
+ , yajl
+ , writeScript
+@@ -126,6 +127,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./0001-meson-patch-in-an-install-prefix-for-building-on-nix.patch
++    (substituteAll {
++      src = ./0002-substitute-zfs-and-zpool-commands.patch;
++      zfs = "${zfs}/bin/zfs";
++      zpool = "${zfs}/bin/zpool";
++    })
+   ];
+ 
+   # remove some broken tests
