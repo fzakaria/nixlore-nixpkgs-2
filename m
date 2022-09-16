@@ -1,15 +1,24 @@
-From: "MetalArend" <MetalArend@users.noreply.github.com>
+From: "lapp0" <lapp0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SmartGit is not starting, crashes with error "Could not create transient scope for PID"
-Date: Thu, 15 Sep 2022 23:12:25 +0000
-Message-ID: <185830.c1248736716@nixpkgs.nixlore.dev>
-In-Reply-To: <185830@nixpkgs.nixlore.dev>
-References: <185830@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation Fault in webkitgtk-2.36.5 build for 22.05
+Date: Fri, 16 Sep 2022 21:29:33 +0000
+Message-ID: <185695.c1249833913@nixpkgs.nixlore.dev>
+In-Reply-To: <185695@nixpkgs.nixlore.dev>
+References: <185695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185830#issuecomment-1248736716
-X-GitHub-Login: MetalArend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185695#issuecomment-1249833913
+X-GitHub-Login: lapp0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've given up on NixOS, it's way too much trouble if you're using tools like this. But I'll keep this issue open, in the hopes others that want to use SmartGit might one day be able to do so.
+I am on https://github.com/NixOS/nixpkgs/commit/5fb3a179605141bfa4c9c423f9b1c33658b059c8 because I have not been able to build any commits after that, however I'm trying to build the latest commit.
+
+`NIX_PATH=/home/andrew/.nix-defexpr/channels:/etc/nixos:nixos-config=/etc/nixos/configuration.nix:nixpkgs=/etc/nixos/nixpkgs`
+
+```
+/etc/nixos/nixpkgs $ git log --branches -1 --pretty=format:"%H" | cat
+178fea1414ae708a5704490f4c49ec3320be9815%
+```
+
+I am trying to build https://github.com/NixOS/nixpkgs/commit/178fea1414ae708a5704490f4c49ec3320be9815
