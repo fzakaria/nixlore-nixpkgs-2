@@ -1,17 +1,19 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 0.157.1 -> 0.157.2
-Date: Fri, 16 Sep 2022 06:08:34 +0000
-Message-ID: <191392.r1110135560@nixpkgs.nixlore.dev>
-In-Reply-To: <191392@nixpkgs.nixlore.dev>
-References: <191392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: init at 1.0.0-beta.7
+Date: Fri, 16 Sep 2022 06:20:14 +0000
+Message-ID: <191443.c1248962907@nixpkgs.nixlore.dev>
+In-Reply-To: <191443@nixpkgs.nixlore.dev>
+References: <191443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191392#pullrequestreview-1110135560
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191443#issuecomment-1248962907
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 191443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+  1 package built:
+
+- surrealdb
