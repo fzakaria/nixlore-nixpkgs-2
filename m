@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] find-tarballs.nix: Include patches
-Date: Thu, 15 Sep 2022 19:27:33 +0000
-Message-ID: <188626.c1248521065@nixpkgs.nixlore.dev>
-In-Reply-To: <188626@nixpkgs.nixlore.dev>
-References: <188626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] allow fetchpatch everywhere, without restrictions
+Date: Fri, 16 Sep 2022 06:41:48 +0000
+Message-ID: <188587.reopened.1663310508@nixpkgs.nixlore.dev>
+In-Reply-To: <188587@nixpkgs.nixlore.dev>
+References: <188587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188626#issuecomment-1248521065
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/21
+Reopened.
