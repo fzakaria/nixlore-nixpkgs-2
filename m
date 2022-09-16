@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-posh: 9.3.0 -> 9.3.1
-Date: Fri, 16 Sep 2022 19:13:15 +0000
-Message-ID: <191543.patch.fe394252c96c@nixpkgs.nixlore.dev>
-In-Reply-To: <191543@nixpkgs.nixlore.dev>
-References: <191543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] discourse.plugins.discourse-bbcode-color: init
+Date: Fri, 16 Sep 2022 19:34:38 +0000
+Message-ID: <191544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191543/commits/fe394252c96c45f4c9849fbd0ba4dc89a01382ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191544
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/oh-my-posh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #186331.
 
-diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
-index e65566a66538..d7730945c0e6 100644
---- a/pkgs/development/tools/oh-my-posh/default.nix
-+++ b/pkgs/development/tools/oh-my-posh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "oh-my-posh";
--  version = "9.3.0";
-+  version = "9.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5VI7L6aGJcaqcNK0bNGv5Hb0YQxTfLFDcMmiWKTyzWA=";
-+    sha256 = "sha256-dVHf6nm7IRMpZ8Tx4VxRfBb8HOEfWc/5LgWZQ5LDbuk=";
-   };
- 
-   vendorSha256 = "sha256-A4+sshIzPla7udHfnMmbFqn+fW3SOCrI6g7tArzmh1E=";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191544
+base-commit: 312c0f7f37dec15792d6f20f89f811537326dfea
