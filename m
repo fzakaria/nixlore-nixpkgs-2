@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comma: 1.2.3 -> 1.3.0
-Date: Fri, 16 Sep 2022 10:56:33 +0000
-Message-ID: <191480.patch.ce181f4c83b2@nixpkgs.nixlore.dev>
-In-Reply-To: <191480@nixpkgs.nixlore.dev>
-References: <191480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 3.2.0-dev-20220831 -> 3.0.1, switch to stable release
+Date: Fri, 16 Sep 2022 10:58:22 +0000
+Message-ID: <191395.rc972904435@nixpkgs.nixlore.dev>
+In-Reply-To: <191395.patch.49d300292445@nixpkgs.nixlore.dev>
+References: <191395@nixpkgs.nixlore.dev> <191395.patch.49d300292445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191480/commits/ce181f4c83b2fd24a9e8f3bc10e75388bd661513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191395#discussion_r972904435
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/comma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/graphics/agi/default.nix b/pkgs/tools/graphics/agi/default.nix
+> @@ -9,63 +9,69 @@
+> [...]
+> -      --add-flags "--vm ${jre}/bin/java" \
+> -      --add-flags "--jar $out/lib/gapic.jar" \
+> -      --add-flags "--adb ${androidenv.androidPkgs_9_0.platform-tools}/bin/adb"
+> +    cp -r lib $out
+> +
+>      for i in 16 32 48 64 96 128 256 512 1024; do
+> -      install -D ${src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
+> +      install -D ${src}/icon.png $out/share/icons/hicolor/$ix$i/apps/agi.png
 
-diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
-index 74e59c2c6aca..35fd4ff2b989 100644
---- a/pkgs/tools/package-management/comma/default.nix
-+++ b/pkgs/tools/package-management/comma/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comma";
--  version = "1.2.3";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "comma";
-     rev = "v${version}";
--    sha256 = "sha256-emhvBaicLAnu/Kn4oxHngGa5BSxOEwbkhTLO5XvauMw=";
-+    sha256 = "sha256-rXAX14yB8v9BOG4ZsdGEedpZAnNqhQ4DtjQwzFX/TLY=";
-   };
- 
--  cargoSha256 = "sha256-mQxNo4VjW2Q0MYfU+RCb4Ayl9ClpxrSV8X4EKZ7PewA=";
-+  cargoSha256 = "sha256-9PVbiWmaTDx4iob5g9tXC+FV5Jmy6Id9tQxm05fJLkM=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Is this intentional? Icons are likely now installed in e.g. `$out/share/icons/hicolor/16/apps` instead of `$out/share/icons/hicolor/16x16/apps`
