@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "posch" <posch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkenfox-userjs: init at 105.0
-Date: Fri, 16 Sep 2022 05:23:46 +0000
-Message-ID: <190127.c1248931329@nixpkgs.nixlore.dev>
-In-Reply-To: <190127@nixpkgs.nixlore.dev>
-References: <190127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] debian-hostname: init at 3.23
+Date: Fri, 16 Sep 2022 06:09:47 +0000
+Message-ID: <190312.c1248956089@nixpkgs.nixlore.dev>
+In-Reply-To: <190312@nixpkgs.nixlore.dev>
+References: <190312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190127#issuecomment-1248931329
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190312#issuecomment-1248956089
+X-GitHub-Login: posch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/22
+@SuperSandro2000 Is there anything I missed? What keeps your from merging?
