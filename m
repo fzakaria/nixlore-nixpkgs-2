@@ -1,19 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.astropy-healpix: 0.6 -> 0.7
-Date: Fri, 16 Sep 2022 11:21:30 +0000
-Message-ID: <191367.r1110530897@nixpkgs.nixlore.dev>
-In-Reply-To: <191367@nixpkgs.nixlore.dev>
-References: <191367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 0.157.1 -> 0.157.2
+Date: Fri, 16 Sep 2022 11:27:14 +0000
+Message-ID: <191392.merged.1663327634@nixpkgs.nixlore.dev>
+In-Reply-To: <191392@nixpkgs.nixlore.dev>
+References: <191392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191367#pullrequestreview-1110530897
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191392
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+Merged into master as f12400216d18032868cabd7bd05e9cd1e2e82ce4.
