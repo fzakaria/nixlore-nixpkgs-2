@@ -1,39 +1,194 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/38] nixosTests._3proxy: Use module system based runner
-Date: Fri, 16 Sep 2022 18:44:41 +0000
-Message-ID: <191540.patch.0691b450b1d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/38] nixos/testing/network.nix: Fix for specialisations and specialArgs.name
+Date: Fri, 16 Sep 2022 18:44:42 +0000
+Message-ID: <191540.patch.9e4277b970d9@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/0691b450b1d1c5e2846e23fd145e7c08d242c0e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/9e4277b970d96ddc1c2bbe4686757ae761baa18a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Before this, it relied on being able to `imports` from the `name`
+module argument, which wasn't really necessary and required a
+potentially quite breaking change. We can revert that now.
 ---
- nixos/tests/3proxy.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/testing/network.nix | 149 +++++++++++++++++++++-------------
+ 1 file changed, 93 insertions(+), 56 deletions(-)
 
-diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
-index d367295e538b..647d9d57c7ff 100644
---- a/nixos/tests/3proxy.nix
-+++ b/nixos/tests/3proxy.nix
-@@ -1,6 +1,6 @@
- { lib, pkgs, ... }: {
-   name = "3proxy";
--  meta = with pkgs.lib.maintainers; {
-+  meta = with lib.maintainers; {
-     maintainers = [ misuzu ];
+diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+index dfdd9b8314a2..c87abee30c93 100644
+--- a/nixos/lib/testing/network.nix
++++ b/nixos/lib/testing/network.nix
+@@ -1,75 +1,112 @@
+ { lib, nodes, ... }:
+ 
+-with lib;
++let
++  inherit (lib)
++    attrNames concatMap concatMapStrings flip forEach head
++    listToAttrs mkDefault mkOption nameValuePair optionalString
++    range types zipListsWith zipLists
++    ;
+ 
++  nodeNumbers =
++    listToAttrs
++      (zipListsWith
++        nameValuePair
++        (attrNames nodes)
++        (range 1 254)
++      );
+ 
+-let
+-  machines = attrNames nodes;
++  networkModule = { config, nodes, pkgs, ... }:
++    let
++      interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
++      interfaces = forEach interfacesNumbered ({ fst, snd }:
++        nameValuePair "eth${toString snd}" {
++          ipv4.addresses =
++            [{
++              address = "192.168.${toString fst}.${toString config.virtualisation.test.nodeNumber}";
++              prefixLength = 24;
++            }];
++        });
+ 
+-  machinesNumbered = zipLists machines (range 1 254);
++      networkConfig =
++        {
++          networking.hostName = mkDefault config.virtualisation.test.nodeName;
+ 
+-  nodes_ = forEach machinesNumbered (m: nameValuePair m.fst
+-    [
+-      ({ config, nodes, pkgs, ... }:
+-        let
+-          interfacesNumbered = zipLists config.virtualisation.vlans (range 1 255);
+-          interfaces = forEach interfacesNumbered ({ fst, snd }:
+-            nameValuePair "eth${toString snd}" {
+-              ipv4.addresses =
+-                [{
+-                  address = "192.168.${toString fst}.${toString m.snd}";
+-                  prefixLength = 24;
+-                }];
+-            });
++          networking.interfaces = listToAttrs interfaces;
+ 
+-          networkConfig =
+-            {
+-              networking.hostName = mkDefault m.fst;
++          networking.primaryIPAddress =
++            optionalString (interfaces != [ ]) (head (head interfaces).value.ipv4.addresses).address;
+ 
+-              networking.interfaces = listToAttrs interfaces;
++          # Put the IP addresses of all VMs in this machine's
++          # /etc/hosts file.  If a machine has multiple
++          # interfaces, use the IP address corresponding to
++          # the first interface (i.e. the first network in its
++          # virtualisation.vlans option).
++          networking.extraHosts = flip concatMapStrings (attrNames nodes)
++            (m':
++              let config = nodes.${m'}; in
++              optionalString (config.networking.primaryIPAddress != "")
++                ("${config.networking.primaryIPAddress} " +
++                  optionalString (config.networking.domain != null)
++                    "${config.networking.hostName}.${config.networking.domain} " +
++                  "${config.networking.hostName}\n"));
+ 
+-              networking.primaryIPAddress =
+-                optionalString (interfaces != [ ]) (head (head interfaces).value.ipv4.addresses).address;
++          virtualisation.qemu.options =
++            let qemu-common = import ../qemu-common.nix { inherit lib pkgs; };
++            in
++            flip concatMap interfacesNumbered
++              ({ fst, snd }: qemu-common.qemuNICFlags snd fst config.virtualisation.test.nodeNumber);
++        };
+ 
+-              # Put the IP addresses of all VMs in this machine's
+-              # /etc/hosts file.  If a machine has multiple
+-              # interfaces, use the IP address corresponding to
+-              # the first interface (i.e. the first network in its
+-              # virtualisation.vlans option).
+-              networking.extraHosts = flip concatMapStrings machines
+-                (m':
+-                  let config = getAttr m' nodes; in
+-                  optionalString (config.networking.primaryIPAddress != "")
+-                    ("${config.networking.primaryIPAddress} " +
+-                      optionalString (config.networking.domain != null)
+-                        "${config.networking.hostName}.${config.networking.domain} " +
+-                      "${config.networking.hostName}\n"));
++    in
++    {
++      key = "ip-address";
++      config = networkConfig // {
++        # Expose the networkConfig items for tests like nixops
++        # that need to recreate the network config.
++        system.build.networkConfig = networkConfig;
++      };
++    };
+ 
+-              virtualisation.qemu.options =
+-                let qemu-common = import ../qemu-common.nix { inherit lib pkgs; };
+-                in
+-                flip concatMap interfacesNumbered
+-                  ({ fst, snd }: qemu-common.qemuNICFlags snd fst m.snd);
+-            };
++  nodeNumberModule = (regular@{ config, name, ... }: {
++    options = {
++      virtualisation.test.nodeName = mkOption {
++        internal = true;
++        default = name;
++        # We need to force this in specilisations, otherwise it'd be
++        # readOnly = true;
++        description = ''
++          The `name` in `nodes.<name>`; stable across `specialisations`.
++        '';
++      };
++      virtualisation.test.nodeNumber = mkOption {
++        internal = true;
++        type = types.int;
++        readOnly = true;
++        default = nodeNumbers.${config.virtualisation.test.nodeName};
++        description = ''
++          A unique number assigned for each node in `nodes`.
++        '';
++      };
+ 
+-        in
+-        {
+-          key = "ip-address";
+-          config = networkConfig // {
+-            # Expose the networkConfig items for tests like nixops
+-            # that need to recreate the network config.
+-            system.build.networkConfig = networkConfig;
++      # specialisations override the `name` module argument,
++      # so we push the real `virtualisation.test.nodeName`.
++      specialisation = mkOption {
++        type = types.attrsOf (types.submodule {
++          options.configuration = mkOption {
++            type = types.submodule ({
++              config.virtualisation.test.nodeName =
++                # assert regular.config.virtualisation.test.nodeName != "configuration";
++                regular.config.virtualisation.test.nodeName;
++            });
+           };
+-        }
+-      )
+-    ]);
++        });
++      };
++    };
++  });
+ 
+-  extraNodeConfigs = lib.listToAttrs nodes_;
+ in
+ {
+   config = {
+-    defaults = { config, name, ... }: {
+-      imports = extraNodeConfigs.${name};
+-    };
++    defaults = { imports = [ networkModule nodeNumberModule ]; };
    };
- 
-@@ -92,7 +92,7 @@
-       networking.firewall.allowedTCPPorts = [ 3128 9999 ];
-     };
- 
--    peer3 = { lib, ... }: {
-+    peer3 = { lib, pkgs, ... }: {
-       networking.useDHCP = false;
-       networking.interfaces.eth1 = {
-         ipv4.addresses = [
+ }
