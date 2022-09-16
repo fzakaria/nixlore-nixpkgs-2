@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] ffmpeg-normalize: 1.25.1 -> 1.25.2
-Date: Fri, 16 Sep 2022 23:13:54 +0000
-Message-ID: <191576.patch.e22e7378f6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] talosctl: 1.2.1 -> 1.2.2
+Date: Fri, 16 Sep 2022 23:13:55 +0000
+Message-ID: <191576.patch.5fbb40cfa8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <191576@nixpkgs.nixlore.dev>
 References: <191576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/e22e7378f6b19e1ba4a3eef45165663888ed657e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191576/commits/5fbb40cfa8e00311bb68896055d3ea8fc3b3a1bb
 X-GitHub-Login: eyadsibai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/siderolabs/talos/releases/tag/v1.2.2
 ---
- pkgs/applications/video/ffmpeg-normalize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/ffmpeg-normalize/default.nix b/pkgs/applications/video/ffmpeg-normalize/default.nix
-index 2b765a6b4c3a..61c1e025afe7 100644
---- a/pkgs/applications/video/ffmpeg-normalize/default.nix
-+++ b/pkgs/applications/video/ffmpeg-normalize/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
+index 8ba5fa6b700b..17d6aeb8d866 100644
+--- a/pkgs/applications/networking/cluster/talosctl/default.nix
++++ b/pkgs/applications/networking/cluster/talosctl/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonApplication rec {
-   pname = "ffmpeg-normalize";
--  version = "1.25.1";
-+  version = "1.25.2";
+ buildGoModule rec {
+   pname = "talosctl";
+-  version = "1.2.1";
++  version = "1.2.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-IIgFnDPgeQrsleIzzFr4Q0Kz8bCzs0gFluFw+9Dub7I=";
-+    sha256 = "sha256-a/p4lljxf+9vpd0LlBVXY4y4rfxH5vaoIj0EKaRa2zQ=";
+   src = fetchFromGitHub {
+     owner = "siderolabs";
+     repo = "talos";
+     rev = "v${version}";
+-    sha256 = "sha256-MdKeczst9t7VOxTx4/cAfbEUFOCIS3jQRYJcCJ8AH0Q=";
++    sha256 = "sha256-XWqyeUBrM/ks6Y7tfVXcynuZp9Ied0B7AdtC/qGCBQA=";
    };
  
-   propagatedBuildInputs = [ ffmpeg ffmpeg-progress-yield ];
+-  vendorSha256 = "sha256-rYPkY6dH4DJ6uwckTbohlutXNnlQBMODPKntu5EVVTY=";
++  vendorSha256 = "sha256-BEKo67EgbCnX5B12Dkio0vkawAdCn+fA8eXn90EPm00=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
