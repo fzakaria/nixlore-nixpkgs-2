@@ -1,19 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
-Date: Fri, 16 Sep 2022 11:53:25 +0000
-Message-ID: <191235.rc972943718@nixpkgs.nixlore.dev>
-In-Reply-To: <191235.patch.a275cfe1db65@nixpkgs.nixlore.dev>
-References: <191235@nixpkgs.nixlore.dev> <191235.patch.a275cfe1db65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.57 -> 0.3.58
+Date: Fri, 16 Sep 2022 11:53:47 +0000
+Message-ID: <191329.c1249272036@nixpkgs.nixlore.dev>
+In-Reply-To: <191329@nixpkgs.nixlore.dev>
+References: <191329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235#discussion_r972943718
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191329#issuecomment-1249272036
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-> @@ -1,4 +1,4 @@
-> -{ frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
+Whatever happened to the LC3 support you mentioned in the previous PR?
 
-@stephank, what exactly do we achieve by dropping `Libsystem` here? I.e., why can't we pass it explicitly to `IOSurface`?
+EDIT: ah, looking at the upstream commit log that seems to have narrowly missed the release.
