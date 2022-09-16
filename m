@@ -1,27 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 3.2.0-dev-20220831 -> 3.0.1, switch to stable release
-Date: Fri, 16 Sep 2022 12:54:10 +0000
-Message-ID: <191395.rc972993288@nixpkgs.nixlore.dev>
-In-Reply-To: <191395.rc972904435@nixpkgs.nixlore.dev>
-References: <191395@nixpkgs.nixlore.dev> <191395.rc972904435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-espmonitor: init at 0.10.0
+Date: Fri, 16 Sep 2022 12:54:11 +0000
+Message-ID: <191487.c1249329461@nixpkgs.nixlore.dev>
+In-Reply-To: <191487@nixpkgs.nixlore.dev>
+References: <191487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191395#discussion_r972993288
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191487#issuecomment-1249329461
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/agi/default.nix b/pkgs/tools/graphics/agi/default.nix
-> @@ -9,63 +9,69 @@
-> [...]
-> -      --add-flags "--vm ${jre}/bin/java" \
-> -      --add-flags "--jar $out/lib/gapic.jar" \
-> -      --add-flags "--adb ${androidenv.androidPkgs_9_0.platform-tools}/bin/adb"
-> +    cp -r lib $out
-> +
->      for i in 16 32 48 64 96 128 256 512 1024; do
-> -      install -D ${src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
-> +      install -D ${src}/icon.png $out/share/icons/hicolor/$ix$i/apps/agi.png
+Result of `nixpkgs-review pr 191487` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Opened a PR which fixes it: https://github.com/NixOS/nixpkgs/pull/191488
+  1 package built:
+
+- cargo-espmonitor
