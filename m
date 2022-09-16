@@ -1,41 +1,51 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gildas: 20211101_a -> 20221001_b
-Date: Fri, 16 Sep 2022 14:00:42 +0000
-Message-ID: <191498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gildas: 20211101_a -> 20220601_a
+Date: Fri, 16 Sep 2022 14:00:43 +0000
+Message-ID: <191498.patch.8ca353fbacfb@nixpkgs.nixlore.dev>
+In-Reply-To: <191498@nixpkgs.nixlore.dev>
+References: <191498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191498/commits/8ca353fbacfb006c3bb51bcb920d7c0cdcd25ebf
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update gildas to the latest upstream. This update fixes the build on x86_64-darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This update fixes the build on darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191498
-base-commit: f8cc46e4930efdad1e06e251330fbd7064b52ab5
+ pkgs/applications/science/astronomy/gildas/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index 1c0b1eeefe69..683601ccabcd 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -7,8 +7,8 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  srcVersion = "nov21a";
+-  version = "20211101_a";
++  srcVersion = "jun22a";
++  version = "20220601_a";
+   pname = "gildas";
+ 
+   src = fetchurl {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     # source code of the previous release to a different directory
+     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
+       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
+-    sha256 = "0fb6iqwh4hm7v7sib7sx98vxdavn3d6q2gq6y6vxg2z29g31f8g2";
++    sha256 = "sha256-RsU8vGBLbCLfQ0c2hMKpa3n05TYuR8HvHT0GaJBmiBQ=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config groff perl getopt gfortran which ];
+@@ -50,7 +50,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    broken = stdenv.isDarwin;
+     description = "Radioastronomy data analysis software";
+     longDescription = ''
+       GILDAS is a collection of state-of-the-art software
