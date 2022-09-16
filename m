@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] allow fetchpatch everywhere, without restrictions
-Date: Fri, 16 Sep 2022 09:12:08 +0000
-Message-ID: <188587.r1110378692@nixpkgs.nixlore.dev>
-In-Reply-To: <188587@nixpkgs.nixlore.dev>
-References: <188587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmcbeans: init at 1.4.0
+Date: Fri, 16 Sep 2022 09:20:22 +0000
+Message-ID: <188890.rc972824228@nixpkgs.nixlore.dev>
+In-Reply-To: <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
+References: <188890@nixpkgs.nixlore.dev> <188890.patch.3196a6d37e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587#pullrequestreview-1110378692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188890#discussion_r972824228
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we must drop https://github.com/NixOS/nixpkgs/pull/188587/commits/30a099f3628b711b734ef9f18cab264061530b74 until the minimal nix version contains that fix :/
+> diff --git a/pkgs/applications/editors/tmcbeans/default.nix b/pkgs/applications/editors/tmcbeans/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    find -name \*.exe -exec rm -f {} \;
+> +
+> +    # Copy to installation directory
+> +    mkdir -pv $out/tmcbeans
+> +    cp -a . $out/tmcbeans
 
-In addition to that can you do a treewide change to remove the warnings that fetchpatch cannot be used?
+We should move this into some subdirectory
