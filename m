@@ -1,62 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] m17n-lib: pull fix pending upstream inclusion for parallel builds
-Date: Fri, 16 Sep 2022 21:38:44 +0000
-Message-ID: <191562.patch.b9c3107cbfe9@nixpkgs.nixlore.dev>
-In-Reply-To: <191562@nixpkgs.nixlore.dev>
-References: <191562@nixpkgs.nixlore.dev>
+Subject: lapce segfaults when opening a file or folder
+Date: Fri, 16 Sep 2022 21:46:22 +0000
+Message-ID: <191563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191562/commits/b9c3107cbfe94380f5cca1725d2bb64341dd153f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change parallel build sometimes fails as:
+### Describe the bug
+Lapce launches *fine* on NixOS after `nix shell nixpkgs#lapce`. But if I attempt to use the "Open file" or "Open folder" commands in any way, it errors then segfaults with
+```
+(lapce:464846): GLib-GIO-ERROR **: 00:31:47.576: No GSettings schemas are installed on the system
+zsh: trace trap (core dumped)  lapce
+```
 
-    make[2]: *** No rule to make target '../src/libm17n-core.la', needed by 'libm17n.la'.  Stop.
-    make[2]: *** Waiting for unfinished jobs....
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#lapce`
+2. `lapce`
+3. click anywhere on any "Open folder" or "Open file" command.
+
+### Expected behavior
+It would've probably opened a file picker for me to choose a folder or file from.
+
+### Notify maintainers
+@Eliot00 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[mon@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.63, NixOS, 22.11 (Raccoon), 22.11.20220901.2da64a8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - channels(mon): `""`
+ - nixpkgs: `/etc/nix/flake-channels/nixpkgs`
+
+```
+
 ---
- pkgs/tools/inputmethods/m17n-lib/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
-index cc290ab0eca9..ff3b0afad25d 100644
---- a/pkgs/tools/inputmethods/m17n-lib/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, m17n_db, autoreconfHook, pkg-config }:
-+{ lib, stdenv, fetchurl, fetchpatch, m17n_db, autoreconfHook, pkg-config }:
- stdenv.mkDerivation rec {
-   pname = "m17n-lib";
-   version = "1.8.0";
-@@ -8,6 +8,17 @@ stdenv.mkDerivation rec {
-     sha256 = "0jp61y09xqj10mclpip48qlfhniw8gwy8b28cbzxy8hq8pkwmfkq";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Patch pending upstream inclusion:
-+      #   https://savannah.nongnu.org/bugs/index.php?61377
-+      name = "parallel-build.patch";
-+      url = "https://savannah.nongnu.org/bugs/download.php?file_id=53704";
-+      hash = "sha256-1smKSIFVRJZSwCv0NiUsnndxKcPnJ/wqzH8+ka6nfNM=";
-+      excludes = [ "src/ChangeLog" ];
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   # reconf needed to sucesfully cross-compile
-@@ -17,10 +28,7 @@ stdenv.mkDerivation rec {
-     m17n_db
-   ];
- 
--  # Fails parallel build due to missing intra-package depends:
--  #   https://savannah.nongnu.org/bugs/index.php?61377
--  #     make[2]: *** No rule to make target '../src/libm17n-core.la', needed by 'libm17n.la'.  Stop.
--  enableParallelBuilding = false;
-+  enableParallelBuilding = true;
- 
-   meta = {
-     homepage = "https://www.nongnu.org/m17n/";
+GitHub: https://github.com/NixOS/nixpkgs/issues/191563
