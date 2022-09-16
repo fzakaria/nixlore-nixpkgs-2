@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytestCheckHook: disable resource and deprecation warnings by default
-Date: Fri, 16 Sep 2022 22:25:47 +0000
-Message-ID: <191534.merged.1663367147@nixpkgs.nixlore.dev>
-In-Reply-To: <191534@nixpkgs.nixlore.dev>
-References: <191534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searx: 1.0.0 -> 1.1.0
+Date: Fri, 16 Sep 2022 22:41:33 +0000
+Message-ID: <191550.c1249916898@nixpkgs.nixlore.dev>
+In-Reply-To: <191550@nixpkgs.nixlore.dev>
+References: <191550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191534
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191550#issuecomment-1249916898
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 3d028acfb0156f096584cb988e8679f725d497ac.
+@ofborg test searx
+
+Fails for me:
+
+```
+uwsgi[825]: --- no python application found, check your startup logs for errors ---
+```
