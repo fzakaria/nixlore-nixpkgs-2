@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pqrs: 0.2.1 -> 0.2.2
-Date: Fri, 16 Sep 2022 21:54:39 +0000
-Message-ID: <191553.r1111287681@nixpkgs.nixlore.dev>
-In-Reply-To: <191553@nixpkgs.nixlore.dev>
-References: <191553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytestCheckHook: disable resource and deprecation warnings by default
+Date: Fri, 16 Sep 2022 22:25:36 +0000
+Message-ID: <191534.c1249910543@nixpkgs.nixlore.dev>
+In-Reply-To: <191534@nixpkgs.nixlore.dev>
+References: <191534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191553#pullrequestreview-1111287681
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191534#issuecomment-1249910543
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, binary runs, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Did the treewide thing for all consumers.
