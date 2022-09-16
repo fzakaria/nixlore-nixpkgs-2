@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xca: fix openssl3 build failure
-Date: Fri, 16 Sep 2022 09:24:21 +0000
-Message-ID: <191038.c1249137996@nixpkgs.nixlore.dev>
-In-Reply-To: <191038@nixpkgs.nixlore.dev>
-References: <191038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 1.10.0 -> 1.12.1
+Date: Fri, 16 Sep 2022 10:12:33 +0000
+Message-ID: <190913.c1249184954@nixpkgs.nixlore.dev>
+In-Reply-To: <190913@nixpkgs.nixlore.dev>
+References: <190913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191038#issuecomment-1249137996
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190913#issuecomment-1249184954
+X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1186
+@junjihashimoto @bobby285271, can we merge it or should I do something else?
