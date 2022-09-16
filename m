@@ -1,32 +1,25 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mynewt-newtmgr: init at 1.10.0
-Date: Fri, 16 Sep 2022 19:03:34 +0000
-Message-ID: <191233.rc973312684@nixpkgs.nixlore.dev>
-In-Reply-To: <191233.patch.4b3f728f6d6c@nixpkgs.nixlore.dev>
-References: <191233@nixpkgs.nixlore.dev> <191233.patch.4b3f728f6d6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heketi: init at 10.4.1
+Date: Fri, 16 Sep 2022 19:04:54 +0000
+Message-ID: <191188.c1249709426@nixpkgs.nixlore.dev>
+In-Reply-To: <191188@nixpkgs.nixlore.dev>
+References: <191188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233#discussion_r973312684
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191188#issuecomment-1249709426
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mynewt-newtmgr/default.nix b/pkgs/tools/misc/mynewt-newtmgr/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://mynewt.apache.org/";
-> +    description = "Tool to communicate with devices running Mynewt OS";
-> +    longDescription = ''
-> +    Newt Manager (newtmgr) is the application tool that enables a user to
-> +    communicate with and manage remote devices running the Mynewt OS
-> +    '';
+Thanks for explaining your motivation.
 
-```suggestion
-    longDescription = ''
-      Newt Manager (newtmgr) is the application tool that enables a user to
-      communicate with and manage remote devices running the Mynewt OS
-    '';
-```
+> So although the project may get "archived soon", it is neither deprecated nor obsolete
+
+According to one of the maintainers it is: https://github.com/heketi/heketi/pull/1904#issuecomment-1197100513
+
+I understand that end-of-maintenance doesn't mean the software stops working, but it does mean there won't be any support in case it starts to fail. My main concern is for what should be done when the project gets archived?
+
+I can't judge whether the remaining user base is large enough to justify the cost of adding it to the tree, but maybe adding it to the [NUR](https://nur.nix-community.org/) would be a safe and hopefully acceptable compromise?
+
+Don't get me wrong, I do appreciate your intent. But as reviewer time is a rare good in nixpkgs, we should try to balance user and contributor interests.
