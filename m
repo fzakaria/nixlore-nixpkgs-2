@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "firestack" <firestack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.169.2_=E2=86=92_1.170.5,_fix_build?=
-Date: Fri, 16 Sep 2022 09:22:49 +0000
-Message-ID: <189229.c1249136436@nixpkgs.nixlore.dev>
-In-Reply-To: <189229@nixpkgs.nixlore.dev>
-References: <189229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: support adding additional compatibility packages
+Date: Fri, 16 Sep 2022 15:00:30 +0000
+Message-ID: <189398.r1110832035@nixpkgs.nixlore.dev>
+In-Reply-To: <189398@nixpkgs.nixlore.dev>
+References: <189398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189229#issuecomment-1249136436
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#pullrequestreview-1110832035
+X-GitHub-Login: firestack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+LGTM
+
+Reviewed-by: firestack <firestack@users.noreply.github.com>
