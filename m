@@ -1,17 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet-sdk: fix elf auto patching, add tests, misc cleanup
-Date: Fri, 16 Sep 2022 05:11:57 +0000
-Message-ID: <190803.r1110099637@nixpkgs.nixlore.dev>
-In-Reply-To: <190803@nixpkgs.nixlore.dev>
-References: <190803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotter: 0.12.13 -> 0.12.14
+Date: Fri, 16 Sep 2022 05:23:44 +0000
+Message-ID: <191034.c1248931319@nixpkgs.nixlore.dev>
+In-Reply-To: <191034@nixpkgs.nixlore.dev>
+References: <191034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190803#pullrequestreview-1110099637
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191034#issuecomment-1248931319
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/1016/22
