@@ -1,29 +1,15 @@
-From: "cameron-martin" <cameron-martin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv's linuxHeaders (or allowedRequisites) incorrect in the presence of overlays overriding glibc
-Date: Mon, 12 Sep 2022 11:24:15 +0000
-Message-ID: <174236.c1243597686@nixpkgs.nixlore.dev>
-In-Reply-To: <174236@nixpkgs.nixlore.dev>
-References: <174236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwidth: 1.11.2 -> 1.11.2b
+Date: Fri, 16 Sep 2022 11:42:18 +0000
+Message-ID: <174375.c1249261836@nixpkgs.nixlore.dev>
+In-Reply-To: <174375@nixpkgs.nixlore.dev>
+References: <174375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174236#issuecomment-1243597686
-X-GitHub-Login: cameron-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174375#issuecomment-1249261836
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use `linuxHeaders = glibc.linuxHeaders;` instead of `linuxHeaders = builtins.head glibc.buildInputs;`. However, when I try this I get the following error:
-
-```
-error: assertion '(libc_bin == (bintools).libc_bin)' failed
-
-       at /nix/store/wdf2jhfwsn294yk4n91fhz660bi9l0np-source/pkgs/build-support/cc-wrapper/default.nix:119:1:
-
-          118| # Ensure bintools matches
-          119| assert libc_bin == bintools.libc_bin;
-             | ^
-          120| assert libc_dev == bintools.libc_dev;
-(use '--show-trace' to show detailed location information)
-```
-
-Do you know how to make these versions match?
+Darwin build seems to fail, maybe we should set it to platform linux only?
