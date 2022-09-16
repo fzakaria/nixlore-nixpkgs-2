@@ -1,15 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Aehmlo" <Aehmlo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Fri, 16 Sep 2022 15:36:57 +0000
-Message-ID: <191171.c1249513605@nixpkgs.nixlore.dev>
-In-Reply-To: <191171@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev>
+Subject: pysam supported platforms excludes macOS
+Date: Fri, 16 Sep 2022 15:37:18 +0000
+Message-ID: <191512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1249513605
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191512
+X-GitHub-Login: Aehmlo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it’s worth, I think that everything in here is an improvement over the status quo, except for the switch to check on every evaluation.
+(Apologies if this is the wrong place/format for this issue; I'm a Nix newcomer.)
+
+I'm trying to use the Python package [`pysam`](https://pysam.readthedocs.io/) on macOS. The package itself lists macOS as a supported platform, and the package seems to work just fine for me on macOS (using `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix-shell --impure -p python39Packages.pysam`), but the `pkgs.python39Packages.pysam` derivation [lists only Linux](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/development/python-modules/pysam/default.nix#L112) as supported. I'd be happy to contribute a patch to change this if someone could help me figure out what needs to happen.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191512
