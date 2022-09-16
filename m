@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writePSQLFile: init
-Date: Fri, 16 Sep 2022 08:22:15 +0000
-Message-ID: <191090.c1249069644@nixpkgs.nixlore.dev>
-In-Reply-To: <191090@nixpkgs.nixlore.dev>
-References: <191090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 19.0.1 -> 19.0.2
+Date: Fri, 16 Sep 2022 08:25:07 +0000
+Message-ID: <191391.merged.1663316707@nixpkgs.nixlore.dev>
+In-Reply-To: <191391@nixpkgs.nixlore.dev>
+References: <191391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191090#issuecomment-1249069644
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191391
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I was making a NixOS VM Test with https://github.com/NixOS/nixpkgs/pull/191201 and it would have been nice to use writePSQL to write the sql files for the initialScript in that test, for example.
+Merged into master as 3b26973de61a4730ac1cfc2d524d331416f4f05f.
