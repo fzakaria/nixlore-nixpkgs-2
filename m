@@ -1,79 +1,294 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] nixos/doc/running-nixos-tests: Simplify running instructions with nixosTests
-Date: Fri, 16 Sep 2022 18:44:49 +0000
-Message-ID: <191540.patch.537f45637367@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] testing-python.nix: Replace makeTest implementation
+Date: Fri, 16 Sep 2022 18:44:50 +0000
+Message-ID: <191540.patch.38fb09e4278c@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/537f45637367352b33d2979095765a0bdd2b0d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/38fb09e4278ca3e836da2c175dbff815c06b0632
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/running-nixos-tests.section.md  | 17 +++--------------
- .../development/running-nixos-tests.section.xml | 17 +++--------------
- 2 files changed, 6 insertions(+), 28 deletions(-)
+ nixos/lib/testing-python.nix                  | 242 +-----------------
+ .../tools/nixos-build-vms/build-vms.nix       |   2 +-
+ 2 files changed, 11 insertions(+), 233 deletions(-)
 
-diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
-index 1bec023b613a..33076f5dc2a7 100644
---- a/nixos/doc/manual/development/running-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/running-nixos-tests.section.md
-@@ -2,22 +2,11 @@
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index e72e5d476bfa..cdaed5fa514c 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -20,156 +20,6 @@ rec {
  
- You can run tests using `nix-build`. For example, to run the test
- [`login.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix),
--you just do:
-+you do:
+   inherit pkgs;
  
- ```ShellSession
--$ nix-build '<nixpkgs/nixos/tests/login.nix>'
--```
+-  # Run an automated test suite in the given virtual network.
+-  runTests = { driver, driverInteractive, pos }:
+-    stdenv.mkDerivation {
+-      name = "vm-test-run-${driver.testName}";
 -
--or, if you don't want to rely on `NIX_PATH`:
+-      requiredSystemFeatures = [ "kvm" "nixos-test" ];
 -
--```ShellSession
--$ cd /my/nixpkgs/nixos/tests
--$ nix-build login.nix
--…
--running the VM test script
--machine: QEMU running (pid 8841)
--…
--6 out of 6 tests succeeded
-+$ cd /my/git/clone/of/nixpkgs
-+$ nix-build -A nixosTests.login
- ```
+-      buildCommand =
+-        ''
+-          mkdir -p $out
+-
+-          # effectively mute the XMLLogger
+-          export LOGFILE=/dev/null
+-
+-          ${driver}/bin/nixos-test-driver -o $out
+-        '';
+-
+-      passthru = driver.passthru // {
+-        inherit driver driverInteractive;
+-      };
+-
+-      inherit pos; # for better debugging
+-    };
+-
+-  # Generate convenience wrappers for running the test driver
+-  # has vlans, vms and test script defaulted through env variables
+-  # also instantiates test script with nodes, if it's a function (contract)
+-  setupDriverForTest = {
+-      testScript
+-    , testName
+-    , nodes
+-    , qemu_pkg ? pkgs.qemu_test
+-    , enableOCR ? false
+-    , skipLint ? false
+-    , skipTypeCheck ? false
+-    , passthru ? {}
+-    , interactive ? false
+-    , extraPythonPackages ? (_ :[])
+-  }:
+-    let
+-      # Reifies and correctly wraps the python test driver for
+-      # the respective qemu version and with or without ocr support
+-      testDriver = pkgs.callPackage ./test-driver {
+-        inherit enableOCR extraPythonPackages;
+-        qemu_pkg = qemu_test;
+-        imagemagick_light = imagemagick_light.override { inherit libtiff; };
+-        tesseract4 = tesseract4.override { enableLanguages = [ "eng" ]; };
+-      };
+-
+-
+-      testDriverName =
+-        let
+-          # A standard store path to the vm monitor is built like this:
+-          #   /tmp/nix-build-vm-test-run-$name.drv-0/vm-state-machine/monitor
+-          # The max filename length of a unix domain socket is 108 bytes.
+-          # This means $name can at most be 50 bytes long.
+-          maxTestNameLen = 50;
+-          testNameLen = builtins.stringLength testName;
+-        in with builtins;
+-          if testNameLen > maxTestNameLen then
+-            abort
+-              ("The name of the test '${testName}' must not be longer than ${toString maxTestNameLen} " +
+-                "it's currently ${toString testNameLen} characters long.")
+-          else
+-            "nixos-test-driver-${testName}";
+-
+-      vlans = map (m: m.config.virtualisation.vlans) (lib.attrValues nodes);
+-      vms = map (m: m.config.system.build.vm) (lib.attrValues nodes);
+-
+-      nodeHostNames = let
+-        nodesList = map (c: c.config.system.name) (lib.attrValues nodes);
+-      in nodesList ++ lib.optional (lib.length nodesList == 1 && !lib.elem "machine" nodesList) "machine";
+-
+-      # TODO: This is an implementation error and needs fixing
+-      # the testing famework cannot legitimately restrict hostnames further
+-      # beyond RFC1035
+-      invalidNodeNames = lib.filter
+-        (node: builtins.match "^[A-z_]([A-z0-9_]+)?$" node == null)
+-        nodeHostNames;
+-
+-      testScript' =
+-        # Call the test script with the computed nodes.
+-        if lib.isFunction testScript
+-        then testScript { inherit nodes; }
+-        else testScript;
+-
+-      uniqueVlans = lib.unique (builtins.concatLists vlans);
+-      vlanNames = map (i: "vlan${toString i}: VLan;") uniqueVlans;
+-      machineNames = map (name: "${name}: Machine;") nodeHostNames;
+-    in
+-    if lib.length invalidNodeNames > 0 then
+-      throw ''
+-        Cannot create machines out of (${lib.concatStringsSep ", " invalidNodeNames})!
+-        All machines are referenced as python variables in the testing framework which will break the
+-        script when special characters are used.
+-
+-        This is an IMPLEMENTATION ERROR and needs to be fixed. Meanwhile,
+-        please stick to alphanumeric chars and underscores as separation.
+-      ''
+-    else lib.warnIf skipLint "Linting is disabled" (runCommand testDriverName
+-      {
+-        inherit testName;
+-        nativeBuildInputs = [ makeWrapper mypy ];
+-        buildInputs = [ testDriver ];
+-        testScript = testScript';
+-        preferLocalBuild = true;
+-        passthru = passthru // {
+-          inherit nodes;
+-        };
+-        meta.mainProgram = "nixos-test-driver";
+-      }
+-      ''
+-        mkdir -p $out/bin
+-
+-        vmStartScripts=($(for i in ${toString vms}; do echo $i/bin/run-*-vm; done))
+-
+-        ${lib.optionalString (!skipTypeCheck) ''
+-          # prepend type hints so the test script can be type checked with mypy
+-          cat "${./test-script-prepend.py}" >> testScriptWithTypes
+-          echo "${builtins.toString machineNames}" >> testScriptWithTypes
+-          echo "${builtins.toString vlanNames}" >> testScriptWithTypes
+-          echo -n "$testScript" >> testScriptWithTypes
+-
+-          mypy  --no-implicit-optional \
+-                --pretty \
+-                --no-color-output \
+-                testScriptWithTypes
+-        ''}
+-
+-        echo -n "$testScript" >> $out/test-script
+-
+-        ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-test-driver
+-
+-        ${testDriver}/bin/generate-driver-symbols
+-        ${lib.optionalString (!skipLint) ''
+-          PYFLAKES_BUILTINS="$(
+-            echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeHostNames)},
+-            < ${lib.escapeShellArg "driver-symbols"}
+-          )" ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
+-        ''}
+-
+-        # set defaults through environment
+-        # see: ./test-driver/test-driver.py argparse implementation
+-        wrapProgram $out/bin/nixos-test-driver \
+-          --set startScripts "''${vmStartScripts[*]}" \
+-          --set testScript "$out/test-script" \
+-          --set vlans '${toString vlans}' \
+-          ${lib.optionalString (interactive) "--add-flags --interactive"}
+-      '');
+-
+   evalTest = module: nixos-lib.evalTest { imports = [ extraTestModule module ]; };
+   runTest = module: nixos-lib.runTest { imports = [ extraTestModule module ]; };
  
- After building/downloading all required dependencies, this will perform
-diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-index da2e5076c956..23abb546899f 100644
---- a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
-@@ -4,22 +4,11 @@
-     You can run tests using <literal>nix-build</literal>. For example,
-     to run the test
-     <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix"><literal>login.nix</literal></link>,
--    you just do:
-+    you do:
-   </para>
-   <programlisting>
--$ nix-build '&lt;nixpkgs/nixos/tests/login.nix&gt;'
--</programlisting>
--  <para>
--    or, if you don’t want to rely on <literal>NIX_PATH</literal>:
--  </para>
--  <programlisting>
--$ cd /my/nixpkgs/nixos/tests
--$ nix-build login.nix
--…
--running the VM test script
--machine: QEMU running (pid 8841)
--…
--6 out of 6 tests succeeded
-+$ cd /my/git/clone/of/nixpkgs
-+$ nix-build -A nixosTests.login
- </programlisting>
-   <para>
-     After building/downloading all required dependencies, this will
+@@ -199,90 +49,18 @@ rec {
+           else builtins.unsafeGetAttrPos "testScript" t)
+     , extraPythonPackages ? (_ : [])
+     } @ t:
+-    let
+-      mkNodes = qemu_pkg:
+-        let
+-          testScript' =
+-            # Call the test script with the computed nodes.
+-            if lib.isFunction testScript
+-            then testScript { nodes = mkNodes qemu_pkg; }
+-            else testScript;
+-
+-          build-vms = import ./build-vms.nix {
+-            inherit system lib pkgs minimal specialArgs;
+-            extraConfigurations = extraConfigurations ++ [(
+-              { config, ... }:
+-              {
+-                virtualisation.qemu.package = qemu_pkg;
+-
+-                # Make sure all derivations referenced by the test
+-                # script are available on the nodes. When the store is
+-                # accessed through 9p, this isn't important, since
+-                # everything in the store is available to the guest,
+-                # but when building a root image it is, as all paths
+-                # that should be available to the guest has to be
+-                # copied to the image.
+-                virtualisation.additionalPaths =
+-                  lib.optional
+-                    # A testScript may evaluate nodes, which has caused
+-                    # infinite recursions. The demand cycle involves:
+-                    #   testScript -->
+-                    #   nodes -->
+-                    #   toplevel -->
+-                    #   additionalPaths -->
+-                    #   hasContext testScript' -->
+-                    #   testScript (ad infinitum)
+-                    # If we don't need to build an image, we can break this
+-                    # cycle by short-circuiting when useNixStoreImage is false.
+-                    (config.virtualisation.useNixStoreImage && builtins.hasContext testScript')
+-                    (pkgs.writeStringReferencesToFile testScript');
+-
+-                # Ensure we do not use aliases. Ideally this is only set
+-                # when the test framework is used by Nixpkgs NixOS tests.
+-                nixpkgs.config.allowAliases = false;
+-              }
+-            )];
+-          };
+-        in
+-          lib.warnIf (t?machine) "In test `${name}': The `machine' attribute in NixOS tests (pkgs.nixosTest / make-test-python.nix / testing-python.nix / makeTest) is deprecated. Please use the equivalent `nodes.machine'."
+-          build-vms.buildVirtualNetwork (
+-              nodes // lib.optionalAttrs (machine != null) { inherit machine; }
+-          );
+-
+-      driver = setupDriverForTest {
+-        inherit testScript enableOCR skipTypeCheck skipLint passthru extraPythonPackages;
+-        testName = name;
+-        qemu_pkg = pkgs.qemu_test;
+-        nodes = mkNodes pkgs.qemu_test;
+-      };
+-      driverInteractive = setupDriverForTest {
+-        inherit testScript enableOCR skipTypeCheck skipLint passthru extraPythonPackages;
+-        testName = name;
+-        qemu_pkg = pkgs.qemu;
+-        nodes = mkNodes pkgs.qemu;
+-        interactive = true;
+-      };
+-
+-      test = lib.addMetaAttrs meta (runTests { inherit driver pos driverInteractive; });
+-
+-    in
+-      test // {
+-        inherit test driver driverInteractive;
+-        inherit (driver) nodes;
++      runTest {
++        imports = [
++          { _file = "makeTest parameters"; config = t; }
++          {
++            defaults = {
++              _file = "makeTest: extraConfigurations";
++              imports = extraConfigurations;
++            };
++          }
++        ];
+       };
+ 
+-  abortForFunction = functionName: abort ''The ${functionName} function was
+-    removed because it is not an essential part of the NixOS testing
+-    infrastructure. It had no usage in NixOS or Nixpkgs and it had no designated
+-    maintainer. You are free to reintroduce it by documenting it in the manual
+-    and adding yourself as maintainer. It was removed in
+-    https://github.com/NixOS/nixpkgs/pull/137013
+-  '';
+-
+-  runInMachine = abortForFunction "runInMachine";
+-
+-  runInMachineWithX = abortForFunction "runInMachineWithX";
+-
+   simpleTest = as: (makeTest as).test;
+ 
+ }
+diff --git a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+index b4a94f62ad93..ced344bce234 100644
+--- a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
++++ b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+@@ -15,7 +15,7 @@ let
+     inherit system pkgs;
+   };
+ 
+-  interactiveDriver = (testing.makeTest { inherit nodes; testScript = "start_all(); join_all();"; }).driverInteractive;
++  interactiveDriver = (testing.makeTest { inherit nodes; name = "network"; testScript = "start_all(); join_all();"; }).driverInteractive;
+ in
+ 
+ 
