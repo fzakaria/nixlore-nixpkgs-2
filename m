@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: Add language support
-Date: Fri, 16 Sep 2022 09:16:14 +0000
-Message-ID: <191079.rc972820370@nixpkgs.nixlore.dev>
-In-Reply-To: <191079.patch.4ac641abc5aa@nixpkgs.nixlore.dev>
-References: <191079@nixpkgs.nixlore.dev> <191079.patch.4ac641abc5aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reportlab: drop tests on aarch64-darwin
+Date: Fri, 16 Sep 2022 09:16:34 +0000
+Message-ID: <191460.c1249127685@nixpkgs.nixlore.dev>
+In-Reply-To: <191460@nixpkgs.nixlore.dev>
+References: <191460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r972820370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191460#issuecomment-1249127685
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-> @@ -154,6 +158,40 @@ let
-> [...]
-> +            List of path(s) to respective language(s) which are copied from the 'languages' directory.
-> +
-> +            ::: {.note}
-> +            These languags need to be packaged before use, see example.
-> +            :::
-> +          '';
-> +          example = literalExpression ''
-> +            let
+https://hydra.nixos.org/eval/1780812?filter=reportlab
 
-```suggestion
-            [(
-```
+Oh wait, one of the two succeeded on retrying, so it's not even deterministic.  On master it regressed about the same time: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/python310Packages.reportlab.aarch64-darwin
