@@ -1,89 +1,76 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python310Packages.recipe-scrapers: init at 14.14.0
-Date: Fri, 16 Sep 2022 17:59:29 +0000
-Message-ID: <191532.patch.c9185dbf9189@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python310Packages.drf-writable-nested: init at 0.6.4
+Date: Fri, 16 Sep 2022 17:59:30 +0000
+Message-ID: <191532.patch.81ab6b593ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <191532@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/c9185dbf9189452c543d93e3888b2cc4445dbc69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/81ab6b593ba7e9df0be3378587a425b0576b6a2e
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../recipe-scrapers/default.nix               | 50 +++++++++++++++++++
+ .../drf-writable-nested/default.nix           | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/recipe-scrapers/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drf-writable-nested/default.nix
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
+diff --git a/pkgs/development/python-modules/drf-writable-nested/default.nix b/pkgs/development/python-modules/drf-writable-nested/default.nix
 new file mode 100644
-index 000000000000..897a8239f0fa
+index 000000000000..77ce7d37ff8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/drf-writable-nested/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, beautifulsoup4
-+, extruct
-+, language-tags
-+, regex
-+, requests
++, django
++, djangorestframework
 +, pytestCheckHook
-+, responses
++, pytest-django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "recipe-scrapers";
-+  version = "14.14.0";
++  pname = "drf-writable-nested";
++  version = "0.6.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "hhursev";
-+    repo = "recipe-scrapers";
-+    rev = version;
-+    sha256 = "sha256-3qrjNd1jX4JP3qG9YX8MQqwPh8cvfkZa1tEk0uCwego=";
++    owner = "beda-software";
++    repo = "drf-writable-nested";
++    rev = "v${version}";
++    sha256 = "sha256-RybtXZ5HipQHaA2RV6TOKIpl6aI9V49mqXDhCH6lg58=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    beautifulsoup4
-+    extruct
-+    language-tags
-+    regex
-+    requests
++    django
++    djangorestframework
 +  ];
 +
 +  checkInputs = [
++    pytest-django
 +    pytestCheckHook
-+    responses
 +  ];
-+
-+  disabledTestPaths = [
-+    # This is not actual code, just some pre-written boiler-plate template
-+    "templates/test_scraper.py"
-+  ];
-+
-+  pythonImportsCheck = [ "recipe_scrapers" ];
 +
 +  meta = with lib; {
-+    description = "Python package for scraping recipes data ";
-+    homepage = "https://github.com/hhursev/recipe-scrapers";
-+    license = licenses.mit;
++    description = "Writable nested model serializer for Django REST Framework";
++    homepage = "https://github.com/beda-software/drf-writable-nested";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ ambroisie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b55acb84ff49..b3e26f4b8e11 100644
+index b3e26f4b8e11..de5e9c571afd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9553,6 +9553,8 @@ in {
+@@ -2808,6 +2808,8 @@ in {
  
-   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
+   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };
  
-+  recipe-scrapers = callPackage ../development/python-modules/recipe-scrapers { };
++  drf-writable-nested = callPackage ../development/python-modules/drf-writable-nested { };
 +
-   recoll = toPythonModule (pkgs.recoll.override {
-     python3Packages = self;
-   });
+   drf-yasg = callPackage ../development/python-modules/drf-yasg { };
+ 
+   drivelib = callPackage ../development/python-modules/drivelib { };
