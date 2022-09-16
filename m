@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galene: 0.5.5 -> 0.6
-Date: Fri, 16 Sep 2022 21:00:52 +0000
-Message-ID: <191305.c1249813137@nixpkgs.nixlore.dev>
-In-Reply-To: <191305@nixpkgs.nixlore.dev>
-References: <191305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.reportlab: Ignore special casing for m1 macs
+Date: Fri, 16 Sep 2022 21:01:35 +0000
+Message-ID: <191493.c1249814323@nixpkgs.nixlore.dev>
+In-Reply-To: <191493@nixpkgs.nixlore.dev>
+References: <191493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191305#issuecomment-1249813137
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191493#issuecomment-1249814323
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Time-related tests fail for me, but it's possible they're just flaky as many time-related tests are.
+Indeed, weird. Rebased.
