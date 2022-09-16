@@ -1,19 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writePSQLFile: init
-Date: Fri, 16 Sep 2022 08:54:50 +0000
-Message-ID: <191090.c1249103921@nixpkgs.nixlore.dev>
-In-Reply-To: <191090@nixpkgs.nixlore.dev>
-References: <191090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.59.1 -> 1.59.2
+Date: Fri, 16 Sep 2022 08:59:39 +0000
+Message-ID: <191430.merged.1663318779@nixpkgs.nixlore.dev>
+In-Reply-To: <191430@nixpkgs.nixlore.dev>
+References: <191430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191090#issuecomment-1249103921
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any other use cases you can think of?
-
-I'm the grumpy old that doesn't want children to have fun :)
-
-Usually, the best is to start with the use cases, and then extract the common functions. That way, we don't end up with a super large API surface that is unmaintained. For example you could add is as a local function in the other PR.
+Merged into master as 9012f3405c9cd24bae2bca0778c5a5dcfde04190.
