@@ -1,15 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/frameworks: 5.97 -> 5.98
-Date: Fri, 16 Sep 2022 08:53:28 +0000
-Message-ID: <191187.merged.1663318408@nixpkgs.nixlore.dev>
-In-Reply-To: <191187@nixpkgs.nixlore.dev>
-References: <191187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writePSQLFile: init
+Date: Fri, 16 Sep 2022 08:54:50 +0000
+Message-ID: <191090.c1249103921@nixpkgs.nixlore.dev>
+In-Reply-To: <191090@nixpkgs.nixlore.dev>
+References: <191090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191187
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191090#issuecomment-1249103921
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55f4a5304a36447c8f803780559bf20343d68c43.
+Are there any other use cases you can think of?
+
+I'm the grumpy old that doesn't want children to have fun :)
+
+Usually, the best is to start with the use cases, and then extract the common functions. That way, we don't end up with a super large API surface that is unmaintained. For example you could add is as a local function in the other PR.
