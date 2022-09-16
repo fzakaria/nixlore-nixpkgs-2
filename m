@@ -1,39 +1,52 @@
-From: "vberezhnev" <vberezhnev@users.noreply.github.com>
+From: "Berezhnev Vladimir" <55622895+Tell396@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Discord version (0.0.19 -> 0.0.20) and SHA256 were updated.
-Date: Fri, 16 Sep 2022 09:39:21 +0000
-Message-ID: <191468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Version and SHA256 were updated.
+Date: Fri, 16 Sep 2022 09:39:22 +0000
+Message-ID: <191468.patch.91d8a8addf23@nixpkgs.nixlore.dev>
+In-Reply-To: <191468@nixpkgs.nixlore.dev>
+References: <191468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191468/commits/91d8a8addf236b726e0c0357c9fc789d4f7dd09a
 X-GitHub-Login: vberezhnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191468
-base-commit: cdd98ddbefd531a7bb42082a61bd2ca5c08e12e5
+ .../networking/instant-messengers/discord/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 95173621b20d..cdba725e80e8 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,7 +2,7 @@
+ let
+   inherit (pkgs) callPackage fetchurl;
+   versions = if stdenv.isLinux then {
+-    stable = "0.0.19";
++    stable = "0.0.20";
+     ptb = "0.0.29";
+     canary = "0.0.135";
+   } else {
+@@ -21,17 +21,17 @@ let
+       stable = fetchurl {
+         url =
+           "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        sha256 = "GfSyddbGF8WA6JmHo4tUM27cyHV5kRAyrEiZe1jbA5A=";
++        sha256 = "ddfef2bb18a0105ddef2a8427ad087281b55e17507b31fe26226820978eca58c";
+       };
+       ptb = fetchurl {
+         url =
+           "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        sha256 = "d78NnQZ3MkLje8mHrI6noH2iD2oEvSJ3cDnsmzQsUYc=";
++        sha256 = "5dff4f8bb39b52a82706a4733ccc1397ce103073c78742684fc5120576c3c272";
+       };
+       canary = fetchurl {
+         url =
+           "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        sha256 = "sha256-dmG+3BWS1BMHHQAv4fsXuObVeAJBeD+TqnyQz69AMac=";
++        sha256 = "1ad4cf58374aa3a5fb70f58a445835285175f7104b65d4ace422e324f8d3eccd";
+       };
+     };
+     x86_64-darwin = {
