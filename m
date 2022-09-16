@@ -1,32 +1,30 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-dock: remove benley from maintainers
-Date: Fri, 16 Sep 2022 16:44:37 +0000
-Message-ID: <191524.patch.965bbfa5f271@nixpkgs.nixlore.dev>
-In-Reply-To: <191524@nixpkgs.nixlore.dev>
-References: <191524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simg2img: Add support for darwin platforms
+Date: Fri, 16 Sep 2022 16:55:04 +0000
+Message-ID: <191518.rc973217662@nixpkgs.nixlore.dev>
+In-Reply-To: <191518.patch.71abff51b167@nixpkgs.nixlore.dev>
+References: <191518@nixpkgs.nixlore.dev> <191518.patch.71abff51b167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191524/commits/965bbfa5f2717391c88f513f18186cf60b366dd8
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191518#discussion_r973217662
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't used latte-dock for several years.
----
- pkgs/applications/misc/latte-dock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/simg2img/default.nix b/pkgs/tools/filesystems/simg2img/default.nix
+> @@ -13,13 +13,17 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ zlib ];
+>  
+> +  preConfigure = lib.optionals stdenv.isDarwin ''
+> +    substituteInPlace Makefile --replace "g++" "/usr/bin/g++"
+> +  '';
+> +
+>    makeFlags = [ "PREFIX=$(out)" ];
 
-diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
-index 6451a3efb70a..695fe938a9e3 100644
---- a/pkgs/applications/misc/latte-dock/default.nix
-+++ b/pkgs/applications/misc/latte-dock/default.nix
-@@ -29,7 +29,7 @@ mkDerivation rec {
-     homepage = "https://github.com/psifidotos/Latte-Dock";
-     license = licenses.gpl2;
-     platforms = platforms.unix;
--    maintainers = [ maintainers.benley maintainers.ysndr ];
-+    maintainers = [ maintainers.ysndr ];
-   };
- 
- 
+Let's use the compiler from the `stdenv` by updating `makeFlags`:
+
+```
+makeFlags = [ "PREFIX=$(out)" "CXX:=$(CXX)" "DEP_CXX:=$(CXX)" ];
+```
