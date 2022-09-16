@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins.visualization-waveform: init at 19.0.2
+Subject: Re: [PATCH 0/1] xca: fix openssl3 build failure
 Date: Fri, 16 Sep 2022 09:24:21 +0000
-Message-ID: <190987.c1249138012@nixpkgs.nixlore.dev>
-In-Reply-To: <190987@nixpkgs.nixlore.dev>
-References: <190987@nixpkgs.nixlore.dev>
+Message-ID: <191038.c1249137996@nixpkgs.nixlore.dev>
+In-Reply-To: <191038@nixpkgs.nixlore.dev>
+References: <191038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190987#issuecomment-1249138012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191038#issuecomment-1249137996
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
