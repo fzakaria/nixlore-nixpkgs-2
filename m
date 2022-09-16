@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] m17n-lib: pull fix pending upstream inclusion for parallel builds
-Date: Fri, 16 Sep 2022 21:38:43 +0000
-Message-ID: <191562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] m17n-lib: pull fix pending upstream inclusion for parallel builds
+Date: Fri, 16 Sep 2022 21:38:44 +0000
+Message-ID: <191562.patch.b9c3107cbfe9@nixpkgs.nixlore.dev>
+In-Reply-To: <191562@nixpkgs.nixlore.dev>
+References: <191562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191562/commits/b9c3107cbfe94380f5cca1725d2bb64341dd153f
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,47 @@ Without the change parallel build sometimes fails as:
 
     make[2]: *** No rule to make target '../src/libm17n-core.la', needed by 'libm17n.la'.  Stop.
     make[2]: *** Waiting for unfinished jobs....
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191562
-base-commit: cdd38f16f1fedfc3f2262738a6dd5015c7ce4ea6
+ pkgs/tools/inputmethods/m17n-lib/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
+index cc290ab0eca9..ff3b0afad25d 100644
+--- a/pkgs/tools/inputmethods/m17n-lib/default.nix
++++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, m17n_db, autoreconfHook, pkg-config }:
++{ lib, stdenv, fetchurl, fetchpatch, m17n_db, autoreconfHook, pkg-config }:
+ stdenv.mkDerivation rec {
+   pname = "m17n-lib";
+   version = "1.8.0";
+@@ -8,6 +8,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0jp61y09xqj10mclpip48qlfhniw8gwy8b28cbzxy8hq8pkwmfkq";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Patch pending upstream inclusion:
++      #   https://savannah.nongnu.org/bugs/index.php?61377
++      name = "parallel-build.patch";
++      url = "https://savannah.nongnu.org/bugs/download.php?file_id=53704";
++      hash = "sha256-1smKSIFVRJZSwCv0NiUsnndxKcPnJ/wqzH8+ka6nfNM=";
++      excludes = [ "src/ChangeLog" ];
++    })
++  ];
++
+   strictDeps = true;
+ 
+   # reconf needed to sucesfully cross-compile
+@@ -17,10 +28,7 @@ stdenv.mkDerivation rec {
+     m17n_db
+   ];
+ 
+-  # Fails parallel build due to missing intra-package depends:
+-  #   https://savannah.nongnu.org/bugs/index.php?61377
+-  #     make[2]: *** No rule to make target '../src/libm17n-core.la', needed by 'libm17n.la'.  Stop.
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
+ 
+   meta = {
+     homepage = "https://www.nongnu.org/m17n/";
