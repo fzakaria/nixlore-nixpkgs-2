@@ -1,15 +1,19 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ronn:_0.7.3_=E2=86=92_0.9.1?=
-Date: Thu, 08 Sep 2022 00:46:28 +0000
-Message-ID: <169617.c1240066011@nixpkgs.nixlore.dev>
-In-Reply-To: <169617@nixpkgs.nixlore.dev>
-References: <169617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eltclsh: init at 1.18
+Date: Fri, 16 Sep 2022 10:13:40 +0000
+Message-ID: <169941.c1249185898@nixpkgs.nixlore.dev>
+In-Reply-To: <169941@nixpkgs.nixlore.dev>
+References: <169941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169617#issuecomment-1240066011
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169941#issuecomment-1249185898
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing this change did was silently break the man pages of bupstash in nixpkgs, trying to work out the best way to resolve it.
+Result of `nixpkgs-review pr 169941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- eltclsh
