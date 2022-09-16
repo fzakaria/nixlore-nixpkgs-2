@@ -1,19 +1,19 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "aou" <aou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
-Date: Thu, 15 Sep 2022 22:55:44 +0000
-Message-ID: <165188.c1248722311@nixpkgs.nixlore.dev>
+Date: Fri, 16 Sep 2022 16:47:37 +0000
+Message-ID: <165188.c1249577078@nixpkgs.nixlore.dev>
 In-Reply-To: <165188@nixpkgs.nixlore.dev>
 References: <165188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#issuecomment-1248722311
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#issuecomment-1249577078
+X-GitHub-Login: aou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aou Does using `hardware.nvidia.prime.sync.enable = true;` work? I just want to be sure that it's specifically reverse prime that isn't. I suspect you're using a setup that doesn't run `services.xserver.displayManager.setupCommands` since you needing to those commands yourself.
+@GoogleBot42 Yup, sync mode works -- however, on my laptop at least (Thinkpad X1), the laptop display is not detected / usable at all in this case -- I'm guessing because the iGPU is ignored entirely? I was hoping that reverse_prime would be able to do a dual monitor setup with the external monitor as primary, something that I can do in reverse (i.e., dual monitors with laptop as primary) with offload.
 
-Also, you might not want reverse prime sync.  Sounds like you want the functionality that already is there with `hardware.nvidia.prime.sync.enable`.  Reverse prime sync is best seen as a (potentially) power saving feature or if you want to primarily render primarily using the iGPU.  Otherwise, if you don't need to use one nvidia GPU's outputs, you really should just use `hardware.nvidia.prime.offload.enable` instead.
+Is reverse_sync supposed to be able to do source->sink from nvidia->intel? Offloading seems to be able to the reverse.
 
-I saw you set `allowExternalGpu = true;` Is this an eGPU?  Be careful because I would expect crashes if you unplug an eGPU.
+Thanks!
