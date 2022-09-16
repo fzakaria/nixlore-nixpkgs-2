@@ -1,520 +1,85 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/38] nixos/testing: Move entrypoint to nixos/lib + doc
-Date: Fri, 16 Sep 2022 18:44:47 +0000
-Message-ID: <191540.patch.b0c781cc4136@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/38] nixos/doc/running-nixos-tests-interactively: Describe interactive option
+Date: Fri, 16 Sep 2022 18:44:48 +0000
+Message-ID: <191540.patch.6e2f7539893e@nixpkgs.nixlore.dev>
 In-Reply-To: <191540@nixpkgs.nixlore.dev>
 References: <191540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/b0c781cc4136e4678db1864875750c916b78ad33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191540/commits/6e2f7539893ebabc92ccb1421a84fccf09b2052b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../writing-nixos-tests.section.md            |  73 +++++-
- .../writing-nixos-tests.section.xml           | 217 ++++++++++++------
- nixos/lib/default.nix                         |   8 +
- nixos/lib/testing-python.nix                  |  33 ++-
- nixos/lib/testing/default.nix                 |  24 ++
- 5 files changed, 257 insertions(+), 98 deletions(-)
- create mode 100644 nixos/lib/testing/default.nix
+ ...nning-nixos-tests-interactively.section.md |  8 +++++
+ ...ning-nixos-tests-interactively.section.xml | 32 +++++++++++++------
+ 2 files changed, 31 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 6934bb0face7..8dd3e6fb7597 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -1,9 +1,9 @@
- # Writing Tests {#sec-writing-nixos-tests}
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index a1431859ff59..6170057442df 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -24,6 +24,8 @@ back into the test driver command line upon its completion. This allows
+ you to inspect the state of the VMs after the test (e.g. to debug the
+ test script).
  
--A NixOS test is a Nix expression that has the following structure:
-+A NixOS test is a module that has the following structure:
++## Reuse VM state {#sec-nixos-test-reuse-vm-state}
++
+ You can re-use the VM states coming from a previous run by setting the
+ `--keep-vm-state` flag.
  
- ```nix
--import ./make-test-python.nix {
-+{
+@@ -33,3 +35,9 @@ $ ./result/bin/nixos-test-driver --keep-vm-state
  
-   # One or more machines:
-   nodes =
-@@ -21,7 +21,10 @@ import ./make-test-python.nix {
- }
- ```
- 
--The attribute `testScript` is a bit of Python code that executes the
-+We refer to the whole test above as a test module, whereas the values
-+in `nodes.<name>` are NixOS modules. (A NixOS configuration is a module.)
+ The machine state is stored in the `$TMPDIR/vm-state-machinename`
+ directory.
 +
-+The option `testScript` is a bit of Python code that executes the
- test (described below). During the test, it will start one or more
- virtual machines, the configuration of which is described by
- the attribute `nodes`.
-@@ -34,7 +37,64 @@ when switching between consoles, and so on. An interesting multi-node test is
- [`nfs/simple.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs/simple.nix).
- It uses two client nodes to test correct locking across server crashes.
- 
--There are a few special NixOS configuration options for test VMs:
-+## Calling a test {#sec-calling-nixos-tests}
++## Interactive-only test configuration {#sec-nixos-test-interactive-configuration}
 +
-+Tests are invoked a bit differently depending on whether the test lives in NixOS or in another project.
-+
-+### Testing within NixOS {#sec-call-nixos-test-in-nixos}
-+
-+Test modules can be instantiated into derivations in multiple ways.
-+
-+Tests that are part of NixOS are added to [`nixos/tests/all-tests.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/all-tests.nix).
-+
-+```nix
-+  hostname = runTest ./hostname.nix;
-+```
-+
-+Overrides can be added by defining an anonymous module in `all-tests.nix`.
-+For the purpose of constructing a test matrix, use the `matrix` options instead.
-+
-+```nix
-+  hostname = runTest { imports = [ ./hostname.nix ]; defaults.networking.firewall.enable = false; };
-+```
-+
-+You can run a test with attribute name `mytest` in `all-tests.nix` by invoking:
-+
-+```shell
-+nix-build -A nixosTests.mytest
-+```
-+
-+### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
-+
-+Outside the `nixpkgs` repository, you can instantiate the test by first acquiring the NixOS library,
-+
-+```nix
-+# regular nix
-+let nixos-lib = import (nixpkgs + "/nixos/lib") { };
-+in
-+```
-+
-+```nix
-+# flake
-+let nixos-lib = nixpkgs.lib.nixos;
-+in
-+```
-+
-+... and then invoking `runTest`, for example:
-+
-+```nix
-+nixos-lib.runTest {
-+  imports = [ ./test.nix ];
-+  hostPkgs = pkgs;  # the Nixpkgs package set used outside the VMs
-+  defaults.services.foo.package = mypkg;
-+}
-+```
-+
-+`runTest` returns a derivation that runs the test.
-+
-+## Configuring the nodes {#sec-nixos-test-nodes}
-+
-+There are a few special NixOS options for test VMs:
- 
- `virtualisation.memorySize`
- 
-@@ -304,7 +364,7 @@ For faster dev cycles it\'s also possible to disable the code-linters
- (this shouldn\'t be commited though):
- 
- ```nix
--import ./make-test-python.nix {
-+{
-   skipLint = true;
-   nodes.machine =
-     { config, pkgs, ... }:
-@@ -336,7 +396,7 @@ Similarly, the type checking of test scripts can be disabled in the following
- way:
- 
- ```nix
--import ./make-test-python.nix {
-+{
-   skipTypeCheck = true;
-   nodes.machine =
-     { config, pkgs, ... }:
-@@ -400,7 +460,6 @@ added using the parameter `extraPythonPackages`. For example, you could add
- `numpy` like this:
- 
- ```nix
--import ./make-test-python.nix
- {
-   extraPythonPackages = p: [ p.numpy ];
- 
-diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-index d6f4f61c0645..6d0465e4230b 100644
---- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-@@ -1,10 +1,10 @@
- <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-writing-nixos-tests">
-   <title>Writing Tests</title>
-   <para>
--    A NixOS test is a Nix expression that has the following structure:
-+    A NixOS test is a module that has the following structure:
-   </para>
-   <programlisting language="bash">
--import ./make-test-python.nix {
-+{
- 
-   # One or more machines:
-   nodes =
-@@ -22,7 +22,12 @@ import ./make-test-python.nix {
- }
- </programlisting>
-   <para>
--    The attribute <literal>testScript</literal> is a bit of Python code
-+    We refer to the whole test above as a test module, whereas the
-+    values in <literal>nodes.&lt;name&gt;</literal> are NixOS modules.
-+    (A NixOS configuration is a module.)
-+  </para>
-+  <para>
-+    The option <literal>testScript</literal> is a bit of Python code
-     that executes the test (described below). During the test, it will
-     start one or more virtual machines, the configuration of which is
-     described by the attribute <literal>nodes</literal>.
-@@ -38,78 +43,149 @@ import ./make-test-python.nix {
-     It uses two client nodes to test correct locking across server
-     crashes.
++You can add configuration that is specific to the interactive test driver, by adding to the `interactive` option.
++`interactive` is a copy of the regular test options namespace, and is used by the interactive test driver.
++It can be helpful for troubleshooting changes that you don't want to apply to regular test runs.
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+index 0e47350a0d24..edd3c33ff401 100644
+--- a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
++++ b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+@@ -25,15 +25,29 @@ $ ./result/bin/nixos-test-driver
+     completion. This allows you to inspect the state of the VMs after
+     the test (e.g. to debug the test script).
    </para>
 -  <para>
--    There are a few special NixOS configuration options for test VMs:
+-    You can re-use the VM states coming from a previous run by setting
+-    the <literal>--keep-vm-state</literal> flag.
 -  </para>
--  <variablelist>
--    <varlistentry>
--      <term>
--        <literal>virtualisation.memorySize</literal>
--      </term>
--      <listitem>
--        <para>
--          The memory of the VM in megabytes.
--        </para>
--      </listitem>
--    </varlistentry>
--    <varlistentry>
--      <term>
--        <literal>virtualisation.vlans</literal>
--      </term>
--      <listitem>
--        <para>
--          The virtual networks to which the VM is connected. See
--          <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nat.nix"><literal>nat.nix</literal></link>
--          for an example.
--        </para>
--      </listitem>
--    </varlistentry>
--    <varlistentry>
--      <term>
--        <literal>virtualisation.writableStore</literal>
--      </term>
--      <listitem>
--        <para>
--          By default, the Nix store in the VM is not writable. If you
--          enable this option, a writable union file system is mounted on
--          top of the Nix store to make it appear writable. This is
--          necessary for tests that run Nix operations that modify the
--          store.
--        </para>
--      </listitem>
--    </varlistentry>
--  </variablelist>
--  <para>
--    For more options, see the module
--    <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/qemu-vm.nix"><literal>qemu-vm.nix</literal></link>.
--  </para>
--  <para>
--    The test script is a sequence of Python statements that perform
--    various actions, such as starting VMs, executing commands in the
--    VMs, and so on. Each virtual machine is represented as an object
--    stored in the variable <literal>name</literal> if this is also the
--    identifier of the machine in the declarative config. If you
--    specified a node <literal>nodes.machine</literal>, the following
--    example starts the machine, waits until it has finished booting,
--    then executes a command and checks that the output is more-or-less
--    correct:
--  </para>
--  <programlisting language="python">
-+  <section xml:id="sec-calling-nixos-tests">
-+    <title>Calling a test</title>
+-  <programlisting>
++  <section xml:id="sec-nixos-test-reuse-vm-state">
++    <title>Reuse VM state</title>
 +    <para>
-+      Tests are invoked a bit differently depending on whether the test
-+      lives in NixOS or in another project.
++      You can re-use the VM states coming from a previous run by setting
++      the <literal>--keep-vm-state</literal> flag.
 +    </para>
-+    <section xml:id="sec-call-nixos-test-in-nixos">
-+      <title>Testing within NixOS</title>
-+      <para>
-+        Test modules can be instantiated into derivations in multiple
-+        ways.
-+      </para>
-+      <para>
-+        Tests that are part of NixOS are added to
-+        <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/all-tests.nix"><literal>nixos/tests/all-tests.nix</literal></link>.
-+      </para>
-+      <programlisting language="bash">
-+  hostname = runTest ./hostname.nix;
-+</programlisting>
-+      <para>
-+        Overrides can be added by defining an anonymous module in
-+        <literal>all-tests.nix</literal>. For the purpose of
-+        constructing a test matrix, use the <literal>matrix</literal>
-+        options instead.
-+      </para>
-+      <programlisting language="bash">
-+  hostname = runTest { imports = [ ./hostname.nix ]; defaults.networking.firewall.enable = false; };
-+</programlisting>
-+      <para>
-+        You can run a test with attribute name <literal>mytest</literal>
-+        in <literal>all-tests.nix</literal> by invoking:
-+      </para>
-+      <programlisting>
-+nix-build -A nixosTests.mytest
-+</programlisting>
-+    </section>
-+    <section xml:id="sec-call-nixos-test-outside-nixos">
-+      <title>Testing outside the NixOS project</title>
-+      <para>
-+        Outside the <literal>nixpkgs</literal> repository, you can
-+        instantiate the test by first acquiring the NixOS library,
-+      </para>
-+      <programlisting language="bash">
-+# regular nix
-+let nixos-lib = import (nixpkgs + &quot;/nixos/lib&quot;) { };
-+in
-+</programlisting>
-+      <programlisting language="bash">
-+# flake
-+let nixos-lib = nixpkgs.lib.nixos;
-+in
-+</programlisting>
-+      <para>
-+        … and then invoking <literal>runTest</literal>, for example:
-+      </para>
-+      <programlisting language="bash">
-+nixos-lib.runTest {
-+  imports = [ ./test.nix ];
-+  hostPkgs = pkgs;  # the Nixpkgs package set used outside the VMs
-+  defaults.services.foo.package = mypkg;
-+}
-+</programlisting>
-+      <para>
-+        <literal>runTest</literal> returns a derivation that runs the
-+        test.
-+      </para>
-+    </section>
-+  </section>
-+  <section xml:id="sec-nixos-test-nodes">
-+    <title>Configuring the nodes</title>
-+    <para>
-+      There are a few special NixOS options for test VMs:
-+    </para>
-+    <variablelist>
-+      <varlistentry>
-+        <term>
-+          <literal>virtualisation.memorySize</literal>
-+        </term>
-+        <listitem>
-+          <para>
-+            The memory of the VM in megabytes.
-+          </para>
-+        </listitem>
-+      </varlistentry>
-+      <varlistentry>
-+        <term>
-+          <literal>virtualisation.vlans</literal>
-+        </term>
-+        <listitem>
-+          <para>
-+            The virtual networks to which the VM is connected. See
-+            <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nat.nix"><literal>nat.nix</literal></link>
-+            for an example.
-+          </para>
-+        </listitem>
-+      </varlistentry>
-+      <varlistentry>
-+        <term>
-+          <literal>virtualisation.writableStore</literal>
-+        </term>
-+        <listitem>
-+          <para>
-+            By default, the Nix store in the VM is not writable. If you
-+            enable this option, a writable union file system is mounted
-+            on top of the Nix store to make it appear writable. This is
-+            necessary for tests that run Nix operations that modify the
-+            store.
-+          </para>
-+        </listitem>
-+      </varlistentry>
-+    </variablelist>
-+    <para>
-+      For more options, see the module
-+      <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/qemu-vm.nix"><literal>qemu-vm.nix</literal></link>.
-+    </para>
-+    <para>
-+      The test script is a sequence of Python statements that perform
-+      various actions, such as starting VMs, executing commands in the
-+      VMs, and so on. Each virtual machine is represented as an object
-+      stored in the variable <literal>name</literal> if this is also the
-+      identifier of the machine in the declarative config. If you
-+      specified a node <literal>nodes.machine</literal>, the following
-+      example starts the machine, waits until it has finished booting,
-+      then executes a command and checks that the output is more-or-less
-+      correct:
-+    </para>
-+    <programlisting language="python">
- machine.start()
- machine.wait_for_unit(&quot;default.target&quot;)
- if not &quot;Linux&quot; in machine.succeed(&quot;uname&quot;):
-   raise Exception(&quot;Wrong OS&quot;)
++    <programlisting>
+ $ ./result/bin/nixos-test-driver --keep-vm-state
  </programlisting>
 -  <para>
--    The first line is technically unnecessary; machines are implicitly
--    started when you first execute an action on them (such as
--    <literal>wait_for_unit</literal> or <literal>succeed</literal>). If
--    you have multiple machines, you can speed up the test by starting
--    them in parallel:
+-    The machine state is stored in the
+-    <literal>$TMPDIR/vm-state-machinename</literal> directory.
 -  </para>
--  <programlisting language="python">
 +    <para>
-+      The first line is technically unnecessary; machines are implicitly
-+      started when you first execute an action on them (such as
-+      <literal>wait_for_unit</literal> or <literal>succeed</literal>).
-+      If you have multiple machines, you can speed up the test by
-+      starting them in parallel:
++      The machine state is stored in the
++      <literal>$TMPDIR/vm-state-machinename</literal> directory.
 +    </para>
-+    <programlisting language="python">
- start_all()
- </programlisting>
 +  </section>
-   <section xml:id="ssec-machine-objects">
-     <title>Machine objects</title>
-     <para>
-@@ -563,7 +639,7 @@ machine.wait_for_unit(&quot;xautolock.service&quot;, &quot;x-session-user&quot;)
-       code-linters (this shouldn't be commited though):
-     </para>
-     <programlisting language="bash">
--import ./make-test-python.nix {
-+{
-   skipLint = true;
-   nodes.machine =
-     { config, pkgs, ... }:
-@@ -595,7 +671,7 @@ import ./make-test-python.nix {
-       the following way:
-     </para>
-     <programlisting language="bash">
--import ./make-test-python.nix {
-+{
-   skipTypeCheck = true;
-   nodes.machine =
-     { config, pkgs, ... }:
-@@ -669,7 +745,6 @@ def foo_running():
-       <literal>numpy</literal> like this:
-     </para>
-     <programlisting language="bash">
--import ./make-test-python.nix
- {
-   extraPythonPackages = p: [ p.numpy ];
- 
-diff --git a/nixos/lib/default.nix b/nixos/lib/default.nix
-index 2b3056e01457..65d91342d4d1 100644
---- a/nixos/lib/default.nix
-+++ b/nixos/lib/default.nix
-@@ -21,6 +21,8 @@ let
-   seqAttrsIf = cond: a: lib.mapAttrs (_: v: seqIf cond a v);
- 
-   eval-config-minimal = import ./eval-config-minimal.nix { inherit lib; };
-+
-+  testing-lib = import ./testing/default.nix { inherit lib; };
- in
- /*
-   This attribute set appears as lib.nixos in the flake, or can be imported
-@@ -30,4 +32,10 @@ in
-   inherit (seqAttrsIf (!featureFlags?minimalModules) minimalModulesWarning eval-config-minimal)
-     evalModules
-     ;
-+
-+  inherit (testing-lib)
-+    evalTest
-+    runTest
-+    ;
-+
- }
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index 1c331a3c5162..e72e5d476bfa 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -12,6 +12,10 @@
- 
- with pkgs;
- 
-+let
-+  nixos-lib = import ./default.nix { inherit (pkgs) lib; };
-+in
-+
- rec {
- 
-   inherit pkgs;
-@@ -166,26 +170,15 @@ rec {
-           ${lib.optionalString (interactive) "--add-flags --interactive"}
-       '');
- 
--  evalTest = module: lib.evalModules { modules = testModules ++ [ module ]; };
--  runTest = module: (evalTest module).config.run;
--
--  testModules = [
--    ./testing/driver.nix
--    ./testing/interactive.nix
--    ./testing/legacy.nix
--    ./testing/meta.nix
--    ./testing/name.nix
--    ./testing/network.nix
--    ./testing/nodes.nix
--    ./testing/pkgs.nix
--    ./testing/run.nix
--    ./testing/testScript.nix
--    {
--      config = {
--        hostPkgs = pkgs;
--      };
--    }
--  ];
-+  evalTest = module: nixos-lib.evalTest { imports = [ extraTestModule module ]; };
-+  runTest = module: nixos-lib.runTest { imports = [ extraTestModule module ]; };
-+
-+  extraTestModule = {
-+    config = {
-+      hostPkgs = pkgs;
-+      minimalResult = hydra;
-+    };
-+  };
- 
-   # Make a full-blown test
-   makeTest =
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-new file mode 100644
-index 000000000000..676d52f5c3fb
---- /dev/null
-+++ b/nixos/lib/testing/default.nix
-@@ -0,0 +1,24 @@
-+{ lib }:
-+let
-+
-+  evalTest = module: lib.evalModules { modules = testModules ++ [ module ]; };
-+  runTest = module: (evalTest module).config.result;
-+
-+  testModules = [
-+    ./call-test.nix
-+    ./driver.nix
-+    ./interactive.nix
-+    ./legacy.nix
-+    ./meta.nix
-+    ./name.nix
-+    ./network.nix
-+    ./nodes.nix
-+    ./pkgs.nix
-+    ./run.nix
-+    ./testScript.nix
-+  ];
-+
-+in
-+{
-+  inherit evalTest runTest testModules;
-+}
++  <section xml:id="sec-nixos-test-interactive-configuration">
++    <title>Interactive-only test configuration</title>
++    <para>
++      You can add configuration that is specific to the interactive test
++      driver, by adding to the <literal>interactive</literal> option.
++      <literal>interactive</literal> is a copy of the regular test
++      options namespace, and is used by the interactive test driver. It
++      can be helpful for troubleshooting changes that you don’t want to
++      apply to regular test runs.
++    </para>
++  </section>
+ </section>
