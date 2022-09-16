@@ -1,21 +1,34 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "cglm: install correct include/lib dir in pkg-config"
-Date: Fri, 16 Sep 2022 14:54:51 +0000
-Message-ID: <191506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "cglm: install correct include/lib dir in pkg-config"
+Date: Fri, 16 Sep 2022 14:54:52 +0000
+Message-ID: <191506.patch.e81407c1ada3@nixpkgs.nixlore.dev>
+In-Reply-To: <191506@nixpkgs.nixlore.dev>
+References: <191506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191506/commits/e81407c1ada309f37aae8c93edd9a4e379726e50
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#190982
-
-https://github.com/NixOS/nixpkgs/commit/3bf5a3cecfe22d1a26662edad3e235a7cb2550e2 is already on staging, so this fix will conflict with those changes. It's better to fix things on staging.
-
-I'm currently looking into just fixing this upstream (in cglm).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191506
-base-commit: 088fe6e97882af22c9a13a6137468e378dded0c8
+ pkgs/development/libraries/cglm/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/cglm/default.nix b/pkgs/development/libraries/cglm/default.nix
+index 9394eab133be..50a9bf62c54b 100644
+--- a/pkgs/development/libraries/cglm/default.nix
++++ b/pkgs/development/libraries/cglm/default.nix
+@@ -17,11 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = [
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-  ];
+-
+   meta = with lib; {
+     homepage = "https://github.com/recp/cglm";
+     description = "Highly Optimized Graphics Math (glm) for C";
