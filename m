@@ -1,54 +1,35 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] common-updater-scripts: Use custom fake temporary hash
-Date: Fri, 16 Sep 2022 16:41:26 +0000
-Message-ID: <191523.patch.31c21544652a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] sublime4: Avoid absolute exec paths in desktop file
+Date: Fri, 16 Sep 2022 16:41:27 +0000
+Message-ID: <191523.patch.98315b4307e2@nixpkgs.nixlore.dev>
 In-Reply-To: <191523@nixpkgs.nixlore.dev>
 References: <191523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191523/commits/31c21544652ae11bfb8a31d1f166d3cbc9c74db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191523/commits/98315b4307e237b042154e2eeb95ebd10378a2a4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some update scripts (e.g. sublime4) already use all-zeroes hashes
-for resetting a version when updating multiple sources.
-When `update-source-version "${attrPath}" 0 "${lib.fakeSha256}"`
-was executed, u-s-v would not be able to detect that the hash
-changed and would fail with the following message:
-
-    Failed to replace temporary source hash of '…' to the final source hash!
-
-The update script worked when we tested it because change detection itself
-was broken until recently: https://github.com/NixOS/nixpkgs/pull/190554
+When user installed a new version of ST (or just a different derivation),
+GNOME Shell would lose the association of the windows with the icon.
+Since the package needs to be installed in order for the desktop file
+to be available, having the path absolute is useless any way.
 ---
- pkgs/common-updater/scripts/update-source-version | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/sublime/4/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
-index 480fb7b2265c..12a63fa92605 100755
---- a/pkgs/common-updater/scripts/update-source-version
-+++ b/pkgs/common-updater/scripts/update-source-version
-@@ -177,15 +177,15 @@ elif [[ "$oldHashAlgo" = "null" ]]; then
- fi
- 
- case "$oldHashAlgo" in
--    # Lengths of hex-encoded hashes
--    sha256) hashLength=64 ;;
--    sha512) hashLength=128 ;;
-+    # Choose a temporary hash for given algorithm.
-+    # Not using all-zeroes hash, since that is sometimes
-+    # used for clean-up when updating multi-source packages.
-+    # Created by hashing “update-source-version” string.
-+    sha256) tempHash=AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE= ;;
-+    sha512) tempHash=KFj9Fvco4AuCgLJIGRnVzyssRf7VGP2oi5CkH6ADvj75ow3am3h8pxefOgQlO+i33Q/BBnG/ST/F7B/0BvWHxw== ;;
-     *) die "Unhandled hash algorithm '$oldHashAlgo' in '$attr'!" ;;
- esac
- 
--# Make a temporary all-zeroes hash of $hashLength characters
--tempHash=$(printf '%0*d' "$hashLength" 0)
--
- if [[ -n "$sri" ]]; then
-     # SRI hashes only support base64
-     # SRI hashes need to declare the hash type as part of the hash
+diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+index 41dc020e4ecf..ebf6cc2c53e1 100644
+--- a/pkgs/applications/editors/sublime/4/common.nix
++++ b/pkgs/applications/editors/sublime/4/common.nix
+@@ -116,7 +116,7 @@ in stdenv.mkDerivation (rec {
+     makeWrapper "''$${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
+   '' + builtins.concatStringsSep "" (map (binaryAlias: "ln -s $out/bin/${primaryBinary} $out/bin/${binaryAlias}\n") primaryBinaryAliases) + ''
+     mkdir -p "$out/share/applications"
+-    substitute "''$${primaryBinary}/${primaryBinary}.desktop" "$out/share/applications/${primaryBinary}.desktop" --replace "/opt/${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
++    substitute "''$${primaryBinary}/${primaryBinary}.desktop" "$out/share/applications/${primaryBinary}.desktop" --replace "/opt/${primaryBinary}/${primaryBinary}" "${primaryBinary}"
+     for directory in ''$${primaryBinary}/Icon/*; do
+       size=$(basename $directory)
+       mkdir -p "$out/share/icons/hicolor/$size/apps"
