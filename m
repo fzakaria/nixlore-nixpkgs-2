@@ -1,41 +1,70 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cyclonedx-python-lib: fix checkPhase
-Date: Fri, 16 Sep 2022 16:56:57 +0000
-Message-ID: <191525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cyclonedx-python-lib: fix checkPhase
+Date: Fri, 16 Sep 2022 16:56:58 +0000
+Message-ID: <191525.patch.383f3704160e@nixpkgs.nixlore.dev>
+In-Reply-To: <191525@nixpkgs.nixlore.dev>
+References: <191525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191525/commits/383f3704160e22957fe18cdde8497000c7d8e5d8
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The unit tests for this package require the tests directory to be on the `PYTHONPATH`. We also can switch to pytest to run most of the `TestOutputJson` test cases, explicitly disabling the few that require network access.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The unit tests for this package require the tests directory to be on the
+PYTHONPATH. We also can switch to pytest to run most of the
+TestOutputJson test cases, explicitly disabling the few that require
+network access.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191525
-base-commit: b515e72bd7e9613021d62f7604c43e3d9efaf051
+ .../cyclonedx-python-lib/default.nix               | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+index 731aef1c647f..7704e7b8d5a4 100644
+--- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
++++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+@@ -6,6 +6,7 @@
+ , lxml
+ , packageurl-python
+ , poetry-core
++, pytestCheckHook
+ , python
+ , pythonOlder
+ , requirements-parser
+@@ -14,7 +15,6 @@
+ , toml
+ , types-setuptools
+ , types-toml
+-, unittestCheckHook
+ , xmldiff
+ }:
+ 
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    unittestCheckHook
++    pytestCheckHook
+     jsonschema
+     lxml
+     xmldiff
+@@ -59,9 +59,17 @@ buildPythonPackage rec {
+   ];
+ 
+   preCheck = ''
+-    rm tests/test_output_json.py
++    export PYTHONPATH=tests''${PYTHONPATH+:$PYTHONPATH}
+   '';
+ 
++  pytestFlagsArray = [ "tests/" ];
++
++  disabledTests = [
++    # These tests require network access.
++    "test_bom_v1_3_with_metadata_component"
++    "test_bom_v1_4_with_metadata_component"
++  ];
++
+   meta = with lib; {
+     description = "Python library for generating CycloneDX SBOMs";
+     homepage = "https://github.com/CycloneDX/cyclonedx-python-lib";
