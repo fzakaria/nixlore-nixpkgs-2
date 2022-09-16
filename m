@@ -1,82 +1,81 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] python310Packages.mf2py: init at 1.1.2
-Date: Fri, 16 Sep 2022 17:59:25 +0000
-Message-ID: <191532.patch.ac7c5852e58f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] python310Packages.pyrdfa3: init at 3.5.3
+Date: Fri, 16 Sep 2022 17:59:26 +0000
+Message-ID: <191532.patch.8c3ae3902d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <191532@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/ac7c5852e58ff738895077979b87f34951da94b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/8c3ae3902d6c87c65cb7f5b90a66ac18cb61e6c4
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mf2py/default.nix          | 43 +++++++++++++++++++
+ .../python-modules/pyrdfa3/default.nix        | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/mf2py/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrdfa3/default.nix
 
-diff --git a/pkgs/development/python-modules/mf2py/default.nix b/pkgs/development/python-modules/mf2py/default.nix
+diff --git a/pkgs/development/python-modules/pyrdfa3/default.nix b/pkgs/development/python-modules/pyrdfa3/default.nix
 new file mode 100644
-index 000000000000..110da8e60f8f
+index 000000000000..97768e7fed50
 --- /dev/null
-+++ b/pkgs/development/python-modules/mf2py/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/pyrdfa3/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, beautifulsoup4
++, fetchPypi
++, isPy27
++, rdflib
 +, html5lib
-+, requests
-+, lxml
-+, mock
-+, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mf2py";
-+  version = "1.1.2";
++  pname = "pyrdfa3";
++  version = "3.5.3";
++  disabled = isPy27;
 +
-+  src = fetchFromGitHub {
-+    owner = "microformats";
-+    repo = "mf2py";
-+    rev = version;
-+    sha256 = "sha256-9pAD/eCmc/l7LGmKixDhZy3hhj1jCmcyo9wbqgtz/wI=";
++  src = fetchPypi {
++    inherit version;
++    pname = "pyRdfa3";
++    sha256 = "sha256-FXZjqSuH3zRbb2m94jXf9feXiRYI4S/h5PqNrWhxMa4=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'html = pyRdfa.rdflibparsers:StructuredDataParser'" "'html = pyRdfa.rdflibparsers:StructuredDataParser'," \
++      --replace "'hturtle = pyRdfa.rdflibparsers:HTurtleParser'" "'hturtle = pyRdfa.rdflibparsers:HTurtleParser',"
++  '';
++
 +  propagatedBuildInputs = [
-+    beautifulsoup4
++    rdflib
 +    html5lib
-+    requests
 +  ];
 +
-+  checkInputs = [
-+    lxml
-+    mock
-+    nose
-+  ];
++  # Does not work with python3
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "mf2py" ];
++  pythonImportsCheck = [ "pyRdfa" ];
 +
 +  meta = with lib; {
-+    description = "Microformats2 parser written in Python";
-+    homepage = "https://microformats.org/wiki/mf2py";
-+    license = licenses.mit;
++    description = "RDFa 1.1 distiller/parser library";
++    homepage = "https://www.w3.org/2012/pyRdfa/";
++    license = licenses.w3c;
 +    maintainers = with maintainers; [ ambroisie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc113f821504..642939177b10 100644
+index 642939177b10..80911fa28a81 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5712,6 +5712,8 @@ in {
+@@ -7017,6 +7017,8 @@ in {
  
-   mezzanine = callPackage ../development/python-modules/mezzanine { };
+   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
  
-+  mf2py = callPackage ../development/python-modules/mf2py { };
++  pyrdfa3 = callPackage ../development/python-modules/pyrdfa3 { };
 +
-   micawber = callPackage ../development/python-modules/micawber { };
+   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
  
-   microdata = callPackage ../development/python-modules/microdata { };
+   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };
