@@ -1,27 +1,29 @@
-From: "sepiabrown" <sepiabrown@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Fri, 16 Sep 2022 20:06:04 +0000
-Message-ID: <186697.rc973349413@nixpkgs.nixlore.dev>
-In-Reply-To: <186697.rc973348937@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev> <186697.rc973348937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
+Date: Fri, 16 Sep 2022 23:01:34 +0000
+Message-ID: <186689.rc973496213@nixpkgs.nixlore.dev>
+In-Reply-To: <186689.rc950749689@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev> <186689.rc950749689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#discussion_r973349413
-X-GitHub-Login: sepiabrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r973496213
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -0,0 +1,138 @@
 > [...]
-> +        --prefix PATH : ${lib.makeBinPath [ deno ]} \
-> +        --prefix QUARTO_PANDOC : ${lib.makeBinPath [ pandoc ]}/pandoc \
-> +        --prefix QUARTO_ESBUILD : ${lib.makeBinPath [ esbuild ]}/esbuild \
-> +        --prefix QUARTO_DART_SASS : ${lib.makeBinPath [ nodePackages.sass ]}/sass \
-> +        --prefix QUARTO_R : ${lib.makeBinPath [ (rWrapper.override { packages = [ rPackages.rmarkdown ]; }) ]}/R \
-> +        --prefix QUARTO_PYTHON : ${lib.makeBinPath [ (python3.withPackages (ps: with ps; with python3Packages; [
-> +                                                                                                                jupyter
-> +                                                                                                                ipython
+> +, pyqt6-sip
+> +, pyqt-builder
+> +, qt6Packages
+> +, withConnectivity ? false
+> +, withMultimedia ? false
+> +, withWebKit ? false
+> +, withWebSockets ? false
+> +, withLocation ? false
 
-Needs double spacing according to `nixpkg-fmt`
+why exactly is this problematic? Building with webengine by default may be a bit overkill for applications that don't need it, as webengine is a pretty heavy dependency both build time wise, and on disk.
+
+Also, when I packaged it, I put pyqt6-webengine in it's own package. It also has it's own [source](https://pypi.org/project/PyQt6-WebEngine/), so are you sure this even works? (I don't see you pulling the seperate pyqt-webengine source anywhere).
