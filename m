@@ -1,43 +1,43 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Only use compatible kernels for ZFS tests
-Date: Fri, 16 Sep 2022 12:58:43 +0000
-Message-ID: <191490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Only use compatible kernels for ZFS tests
+Date: Fri, 16 Sep 2022 12:58:44 +0000
+Message-ID: <191490.patch.373feb46cffa@nixpkgs.nixlore.dev>
+In-Reply-To: <191490@nixpkgs.nixlore.dev>
+References: <191490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191490/commits/373feb46cffabdbf76079789c1b60f2ebf8ba87e
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now, the latest kernel is version 5.19, for which there is no compatible upstream release for ZFS. However, our NixOS VM test always uses `linuxPackages_latest` and thus will fail with an evaluation error most of the time when a new mainline kernel is released.
+Right now, the latest kernel is version 5.19, for which there is no
+compatible upstream release for ZFS. However, our NixOS VM test always
+uses linuxPackages_latest and thus will fail with an evaluation error
+most of the time when a new mainline kernel is released.
 
-Since we expose a `latestCompatibleLinuxPackages` attribute for the ZFS packages, we already know what's the latest kernel version that is supported so let's use that instead of `linuxPackages_latest`.
+Since we expose a latestCompatibleLinuxPackages attribute for the ZFS
+packages, we already know what's the latest kernel version that is
+supported so let's use that instead of linuxPackages_latest.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: aszlig <aszlig@nix.build>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191490
-base-commit: 181151788cf0d609dec40c363a559e2d55c3b294
+ nixos/tests/zfs.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 0b44961a3deb..29df691cecbe 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -8,7 +8,9 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ let
+ 
+   makeZfsTest = name:
+-    { kernelPackage ? if enableUnstable then pkgs.linuxPackages_latest else pkgs.linuxPackages
++    { kernelPackage ? if enableUnstable
++                      then pkgs.zfsUnstable.latestCompatibleLinuxPackages
++                      else pkgs.linuxPackages
+     , enableUnstable ? false
+     , extraTest ? ""
+     }:
