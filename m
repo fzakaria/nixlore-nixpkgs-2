@@ -1,162 +1,434 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos/peertube: add plugin support
-Date: Fri, 16 Sep 2022 13:50:18 +0000
-Message-ID: <191497.patch.0d64092cc401@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos/tests/peertube: add test for plugins
+Date: Fri, 16 Sep 2022 13:50:19 +0000
+Message-ID: <191497.patch.47fc3aac4dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <191497@nixpkgs.nixlore.dev>
 References: <191497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191497/commits/0d64092cc401644f2c73984dcf62a5a2ed092d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191497/commits/47fc3aac4dccc79244c71a919a9fec57105c300e
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uses PeerTube’s plugin management scripts to install plugins from a
-Nix store path instead of the npm registry.
-
-Because they require a populated filesystem and database, it can’t do
-the setup before PeerTube’s first start. Therefore, it creates two
-separate systemd services. One is dependent on the files required
-already existing, which then is started before PeerTube. In the case the
-filesystem structure is not initialised yet, a service is started and
-polls for the files to exist. After that, it continues with the plugin
-installation and imperatively restarts PeerTube to ensure plugin
-activation.
-
 Co-authored-by: a-kenji <aks.kenji@protonmail.com>
 ---
- nixos/modules/services/web-apps/peertube.nix | 106 ++++++++++++++++++-
- 1 file changed, 105 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix                 |   2 +-
+ nixos/tests/web-apps/peertube.nix         | 132 ----------------------
+ nixos/tests/web-apps/peertube/base.nix    | 132 ++++++++++++++++++++++
+ nixos/tests/web-apps/peertube/default.nix |   7 ++
+ nixos/tests/web-apps/peertube/plugins.nix |  85 ++++++++++++++
+ pkgs/servers/peertube/default.nix         |   2 +-
+ 6 files changed, 226 insertions(+), 134 deletions(-)
+ delete mode 100644 nixos/tests/web-apps/peertube.nix
+ create mode 100644 nixos/tests/web-apps/peertube/base.nix
+ create mode 100644 nixos/tests/web-apps/peertube/default.nix
+ create mode 100644 nixos/tests/web-apps/peertube/plugins.nix
 
-diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index 1ac6c15dace9..2c1270e4b7b2 100644
---- a/nixos/modules/services/web-apps/peertube.nix
-+++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -67,7 +67,91 @@ let
-     node ~/dist/server/tools/peertube.js $@
-   '';
- 
--in {
-+  pluginModules = pkgs.runCommand "peertube-plugins" { } ''
-+    mkdir $out
-+    ${lib.concatMapStrings (plugin: ''
-+    ln -s ${plugin}/lib/node_modules/${plugin.packageName} $out/
-+    '') cfg.plugins}
-+  '';
-+
-+  mkPluginService = configured: {
-+    description = "Management of declaratively specified PeerTube plugins${lib.optionalString (!configured) " (initial)"}";
-+    wantedBy = [ "multi-user.target" ];
-+
-+    environment = env;
-+
-+    path = with pkgs; [ nodejs-16_x yarn ];
-+
-+    script =
-+      let
-+        nixosPluginsJson = pkgs.writeText
-+          "nixos-plugins.json"
-+          (builtins.toJSON (map (plugin: plugin.packageName) cfg.plugins));
-+      in
-+      ''
-+        set -euo pipefail
-+
-+        ${lib.optionalString (!configured) ''
-+        # Ensure peertube is configured after first start (HACK)
-+        while [ ! -d "${cfg.settings.storage.plugins}" ]; do
-+          sleep 1
-+        done
-+        ''}
-+
-+        if [ -e "${cfg.settings.storage.plugins}/package.json" ]; then
-+          packages_hash_pre="$(sha256sum ${cfg.settings.storage.plugins}/package.json)"
-+        else
-+          packages_hash_pre=""
-+        fi
-+
-+        ${lib.concatMapStrings (plugin: ''
-+        node ~/dist/scripts/plugin/install.js -p ${plugin}/lib/node_modules/${plugin.packageName}
-+        '') cfg.plugins}
-+
-+        if [ -e "${cfg.settings.storage.plugins}/nixos-plugins.json" ]; then
-+          for plugin in "$(${pkgs.jq}/bin/jq --slurp --raw-output '.[0] - .[1] | .[]' ${cfg.settings.storage.plugins}/nixos-plugins.json ${nixosPluginsJson})"; do
-+            # ignore trailing newline
-+            [ -z "$plugin" ] && continue
-+            echo "Removing plugin $plugin (even on success, a (wrong) error message is returned)"
-+            node ~/dist/scripts/plugin/uninstall.js -n "$plugin"
-+          done
-+        fi
-+        ln -sf ${nixosPluginsJson} ${cfg.settings.storage.plugins}/nixos-plugins.json
-+
-+        packages_hash_post="$(sha256sum ${cfg.settings.storage.plugins}/package.json)"
-+        [ "$packages_hash_pre" = "$packages_hash_post" ] || touch ${cfg.settings.storage.plugins}/.restart
-+      '';
-+
-+    serviceConfig = {
-+      ExecCondition = if configured
-+        then "${pkgs.coreutils}/bin/test -d ${cfg.settings.storage.plugins}"
-+        else "${pkgs.coreutils}/bin/test ! -d ${cfg.settings.storage.plugins}";
-+      ExecStartPost = "+${pkgs.writeShellScript "peertube-plugins-post" ''
-+        set -euo pipefail
-+
-+        if [ -e "${cfg.settings.storage.plugins}/.restart" ]; then
-+          systemctl restart --no-block peertube
-+          rm ${cfg.settings.storage.plugins}/.restart
-+        fi
-+      ''}";
-+      Type = "oneshot";
-+      WorkingDirectory = cfg.package;
-+      ReadWritePaths = [ "/var/lib/peertube" ] ++ cfg.dataDirs;
-+      # User and group
-+      User = cfg.user;
-+      Group = cfg.group;
-+      # Sandboxing
-+      RestrictAddressFamilies = [ ];
-+      # System Call Filtering
-+      SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "pipe" "pipe2" ];
-+    } // cfgService;
-+  } // (if configured then {
-+    before = [ "peertube.service" ];
-+  } else {
-+    after = [ "peertube.service" ];
-+  });
-+in
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9479c15918f0..d520b9a5ca62 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -433,7 +433,7 @@ in {
+   parsedmarc = handleTest ./parsedmarc {};
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
+   peerflix = handleTest ./peerflix.nix {};
+-  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
++  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube {};
+   pgadmin4 = handleTest ./pgadmin4.nix {};
+   pgadmin4-standalone = handleTest ./pgadmin4-standalone.nix {};
+   pgjwt = handleTest ./pgjwt.nix {};
+diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
+deleted file mode 100644
+index ecc45bff2e2c..000000000000
+--- a/nixos/tests/web-apps/peertube.nix
++++ /dev/null
+@@ -1,132 +0,0 @@
+-import ../make-test-python.nix ({pkgs, ...}:
+-{
+-  name = "peertube";
+-  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
+-
+-  nodes = {
+-    database = {
+-      networking = {
+-       interfaces.eth1 = {
+-          ipv4.addresses = [
+-            { address = "192.168.2.10"; prefixLength = 24; }
+-          ];
+-        };
+-        firewall.allowedTCPPorts = [ 5432 31638 ];
+-      };
+-
+-      services.postgresql = {
+-        enable = true;
+-        enableTCPIP = true;
+-        authentication = ''
+-          hostnossl peertube_local peertube_test 192.168.2.11/32 md5
+-        '';
+-        initialScript = pkgs.writeText "postgresql_init.sql" ''
+-          CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
+-          CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
+-          GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
+-          \connect peertube_local
+-          CREATE EXTENSION IF NOT EXISTS pg_trgm;
+-          CREATE EXTENSION IF NOT EXISTS unaccent;
+-        '';
+-      };
+-
+-      services.redis.servers.peertube = {
+-        enable = true;
+-        bind = "0.0.0.0";
+-        requirePass = "turrQfaQwnanGbcsdhxy";
+-        port = 31638;
+-      };
+-    };
+-
+-    server = { pkgs, ... }: {
+-      environment = {
+-        etc = {
+-          "peertube/password-posgressql-db".text = ''
+-            0gUN0C1mgST6czvjZ8T9
+-          '';
+-          "peertube/password-redis-db".text = ''
+-            turrQfaQwnanGbcsdhxy
+-          '';
+-        };
+-      };
+-
+-      networking = {
+-        interfaces.eth1 = {
+-          ipv4.addresses = [
+-            { address = "192.168.2.11"; prefixLength = 24; }
+-          ];
+-        };
+-        extraHosts = ''
+-          192.168.2.11 peertube.local
+-        '';
+-        firewall.allowedTCPPorts = [ 9000 ];
+-      };
+-
+-      services.peertube = {
+-        enable = true;
+-        localDomain = "peertube.local";
+-        enableWebHttps = false;
+-
+-        database = {
+-          host = "192.168.2.10";
+-          name = "peertube_local";
+-          user = "peertube_test";
+-          passwordFile = "/etc/peertube/password-posgressql-db";
+-        };
+-
+-        redis = {
+-          host = "192.168.2.10";
+-          port = 31638;
+-          passwordFile = "/etc/peertube/password-redis-db";
+-        };
+-
+-        settings = {
+-          listen = {
+-            hostname = "0.0.0.0";
+-          };
+-          instance = {
+-            name = "PeerTube Test Server";
+-          };
+-        };
+-      };
+-    };
+-
+-    client = {
+-      environment.systemPackages = [ pkgs.jq ];
+-      networking = {
+-       interfaces.eth1 = {
+-          ipv4.addresses = [
+-            { address = "192.168.2.12"; prefixLength = 24; }
+-          ];
+-        };
+-        extraHosts = ''
+-          192.168.2.11 peertube.local
+-        '';
+-      };
+-    };
+-
+-  };
+-
+-  testScript = ''
+-    start_all()
+-
+-    database.wait_for_unit("postgresql.service")
+-    database.wait_for_unit("redis-peertube.service")
+-
+-    database.wait_for_open_port(5432)
+-    database.wait_for_open_port(31638)
+-
+-    server.wait_for_unit("peertube.service")
+-    server.wait_for_open_port(9000)
+-
+-    # Check if PeerTube is running
+-    client.succeed("curl --fail http://peertube.local:9000/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube\ Test\ Server'")
+-
+-    # Check PeerTube CLI version
+-    assert "${pkgs.peertube.version}" in server.succeed('su - peertube -s /bin/sh -c "peertube --version"')
+-
+-    client.shutdown()
+-    server.shutdown()
+-    database.shutdown()
+-  '';
+-})
+diff --git a/nixos/tests/web-apps/peertube/base.nix b/nixos/tests/web-apps/peertube/base.nix
+new file mode 100644
+index 000000000000..869643bb07f5
+--- /dev/null
++++ b/nixos/tests/web-apps/peertube/base.nix
+@@ -0,0 +1,132 @@
++import ../../make-test-python.nix ({pkgs, ...}:
 +{
-   options.services.peertube = {
-     enable = lib.mkEnableOption (lib.mdDoc "Enable Peertube’s service");
- 
-@@ -255,6 +339,23 @@ in {
-       defaultText = lib.literalExpression "pkgs.peertube";
-       description = lib.mdDoc "Peertube package to use.";
-     };
++  name = "peertube";
++  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
 +
-+    plugins = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-+      default = [ ];
-+      example = lib.literalExpression ''
-+        with peertube.plugins; [
-+          peertube-plugin-hello-world
-+        ]
-+      '';
-+      description = lib.mdDoc ''
-+        List of Peertube plugins to declaratively install.
-+        Only plugins packaged in nixpkgs are supported.
-+        The plugins are installed after PeerTube is started,
-+        but it needs to be restarted afterwards,
-+        which can take some time.
-+      '';
++  nodes = {
++    database = {
++      networking = {
++       interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.10"; prefixLength = 24; }
++          ];
++        };
++        firewall.allowedTCPPorts = [ 5432 31638 ];
++      };
++
++      services.postgresql = {
++        enable = true;
++        enableTCPIP = true;
++        authentication = ''
++          hostnossl peertube_local peertube_test 192.168.2.11/32 md5
++        '';
++        initialScript = pkgs.writeText "postgresql_init.sql" ''
++          CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
++          CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
++          GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
++          \connect peertube_local
++          CREATE EXTENSION IF NOT EXISTS pg_trgm;
++          CREATE EXTENSION IF NOT EXISTS unaccent;
++        '';
++      };
++
++      services.redis.servers.peertube = {
++        enable = true;
++        bind = "0.0.0.0";
++        requirePass = "turrQfaQwnanGbcsdhxy";
++        port = 31638;
++      };
 +    };
++
++    server = { pkgs, ... }: {
++      environment = {
++        etc = {
++          "peertube/password-posgressql-db".text = ''
++            0gUN0C1mgST6czvjZ8T9
++          '';
++          "peertube/password-redis-db".text = ''
++            turrQfaQwnanGbcsdhxy
++          '';
++        };
++      };
++
++      networking = {
++        interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.11"; prefixLength = 24; }
++          ];
++        };
++        extraHosts = ''
++          192.168.2.11 peertube.local
++        '';
++        firewall.allowedTCPPorts = [ 9000 ];
++      };
++
++      services.peertube = {
++        enable = true;
++        localDomain = "peertube.local";
++        enableWebHttps = false;
++
++        database = {
++          host = "192.168.2.10";
++          name = "peertube_local";
++          user = "peertube_test";
++          passwordFile = "/etc/peertube/password-posgressql-db";
++        };
++
++        redis = {
++          host = "192.168.2.10";
++          port = 31638;
++          passwordFile = "/etc/peertube/password-redis-db";
++        };
++
++        settings = {
++          listen = {
++            hostname = "0.0.0.0";
++          };
++          instance = {
++            name = "PeerTube Test Server";
++          };
++        };
++      };
++    };
++
++    client = {
++      environment.systemPackages = [ pkgs.jq ];
++      networking = {
++       interfaces.eth1 = {
++          ipv4.addresses = [
++            { address = "192.168.2.12"; prefixLength = 24; }
++          ];
++        };
++        extraHosts = ''
++          192.168.2.11 peertube.local
++        '';
++      };
++    };
++
++  };
++
++  testScript = ''
++    start_all()
++
++    database.wait_for_unit("postgresql.service")
++    database.wait_for_unit("redis-peertube.service")
++
++    database.wait_for_open_port(5432)
++    database.wait_for_open_port(31638)
++
++    server.wait_for_unit("peertube.service")
++    server.wait_for_open_port(9000)
++
++    # Check if PeerTube is running
++    client.succeed("curl --fail http://peertube.local:9000/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube\ Test\ Server'")
++
++    # Check PeerTube CLI version
++    assert "${pkgs.peertube.version}" in server.succeed('su - peertube -s /bin/sh -c "peertube --version"')
++
++    client.shutdown()
++    server.shutdown()
++    database.shutdown()
++  '';
++})
+diff --git a/nixos/tests/web-apps/peertube/default.nix b/nixos/tests/web-apps/peertube/default.nix
+new file mode 100644
+index 000000000000..8bb6afc9e91e
+--- /dev/null
++++ b/nixos/tests/web-apps/peertube/default.nix
+@@ -0,0 +1,7 @@
++{ system ? builtins.currentSystem
++, pkgs ? import ../../../.. { inherit system; }
++}:
++{
++  base = import ./base.nix { inherit system pkgs; };
++  plugins = import ./plugins.nix { inherit system pkgs; };
++}
+diff --git a/nixos/tests/web-apps/peertube/plugins.nix b/nixos/tests/web-apps/peertube/plugins.nix
+new file mode 100644
+index 000000000000..c6d8b2cea657
+--- /dev/null
++++ b/nixos/tests/web-apps/peertube/plugins.nix
+@@ -0,0 +1,85 @@
++import ../../make-test-python.nix ({ pkgs, ... }: {
++  name = "peertube-plugins";
++  meta.maintainers = with pkgs.lib.maintainers; [ a-kenji sbruder ];
++
++  nodes = {
++    server = { lib, pkgs, ... }: {
++      services.peertube = {
++        enable = true;
++        localDomain = "peertube.local";
++        enableWebHttps = false;
++
++        database.createLocally = true;
++        redis.createLocally = true;
++
++        plugins = with pkgs.peertube.plugins; [
++          peertube-plugin-hello-world
++        ];
++      };
++      specialisation = {
++        no-plugins.configuration = {
++          services.peertube.plugins = lib.mkForce [ ];
++        };
++      };
++    };
++  };
++
++  testScript = { nodes, ... }: ''
++    import json
++    import re
++
++
++    def get_config():
++        content = server.succeed("curl --fail http://localhost:9000/")
++        return json.loads(
++            json.loads(
++                '"'
++                + re.search(
++                    r'<script type="application\/javascript">window.PeerTubeServerConfig = "(.*?)"<\/script>',
++                    content,
++                ).group(1)
++                + '"'
++            )
++        )
++
++
++    server.start()
++
++    # This waits for the peertube service starting,
++    # getting stopped by the plugin provisioning script
++    # and starting again.
++    server.wait_for_open_port(9000)
++    server.wait_for_closed_port(9000)
++    server.wait_for_open_port(9000)
++
++    config = get_config()
++
++    plugins = config["plugin"]["registered"]
++    assert len(plugins) == 1
++
++    hello_world_plugin = plugins[0]
++    assert hello_world_plugin["npmName"] == "peertube-plugin-hello-world"
++    assert (
++        hello_world_plugin["version"]
++        == "${pkgs.peertube.plugins.peertube-plugin-hello-world.version}"
++    )
++
++    client_scripts = [
++        f'http://localhost:9000/plugins/hello-world/{hello_world_plugin["version"]}/client-scripts/{script["script"]}'
++        for script in hello_world_plugin["clientScripts"].values()
++    ]
++    server.succeed(f"curl --fail {client_scripts[0]}")
++
++    server.succeed(
++        "${nodes.server.config.system.build.toplevel}/specialisation/no-plugins/bin/switch-to-configuration test >&2"
++    )
++
++    # This again waits for peertube to be restarted
++    server.wait_for_closed_port(9000)
++    server.wait_for_open_port(9000)
++
++    config = get_config()
++
++    assert len(config["plugin"]["registered"]) == 0
++  '';
++})
+diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+index 56b8a6a4cb88..8adbb3c69d9b 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -109,7 +109,7 @@ in stdenv.mkDerivation rec {
+ 
+   passthru = {
+     plugins = callPackage ./plugins { };
+-    tests.peertube = nixosTests.peertube;
++    tests = nixosTests.peertube;
    };
  
-   config = lib.mkIf cfg.enable {
-@@ -382,6 +483,9 @@ in {
-       } // cfgService;
-     };
- 
-+    systemd.services.peertube-plugins = mkPluginService true;
-+    systemd.services.peertube-plugins-initial = mkPluginService false;
-+
-     systemd.services.peertube = {
-       description = "PeerTube daemon";
-       after = [ "network.target" ]
+   meta = with lib; {
