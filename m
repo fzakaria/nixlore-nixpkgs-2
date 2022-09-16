@@ -1,70 +1,70 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] python310Packages.bleach-allowlist: init at 1.0.3
-Date: Fri, 16 Sep 2022 17:59:21 +0000
-Message-ID: <191532.patch.682ebaafa296@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] python310Packages.jstyleson: init at 2022-09-16
+Date: Fri, 16 Sep 2022 17:59:22 +0000
+Message-ID: <191532.patch.6505d75bd1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <191532@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/682ebaafa296239f78852eb456b5b1c7f5d32064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532/commits/6505d75bd1aaff52e2d9c7a676b543750e7c1e00
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bleach-allowlist/default.nix              | 31 +++++++++++++++++++
+ .../python-modules/jstyleson/default.nix      | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/bleach-allowlist/default.nix
+ create mode 100644 pkgs/development/python-modules/jstyleson/default.nix
 
-diff --git a/pkgs/development/python-modules/bleach-allowlist/default.nix b/pkgs/development/python-modules/bleach-allowlist/default.nix
+diff --git a/pkgs/development/python-modules/jstyleson/default.nix b/pkgs/development/python-modules/jstyleson/default.nix
 new file mode 100644
-index 000000000000..4c52df127b00
+index 000000000000..be6eff6755f5
 --- /dev/null
-+++ b/pkgs/development/python-modules/bleach-allowlist/default.nix
++++ b/pkgs/development/python-modules/jstyleson/default.nix
 @@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, bleach
++, fetchFromGitHub
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bleach-allowlist";
-+  version = "1.0.3";
++  pname = "jstyleson";
++  version = "0.0.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-VuIghgeaDmoxAK6Z5NuvIOslhUhlmOsOmUAIoRQo2ps=";
++  src = fetchFromGitHub {
++    owner = "linjackson78";
++    repo = "jstyleson";
++    # https://github.com/linjackson78/jstyleson/issues/6
++    rev = "544b9fdb43339cdd15dd03dc69a6d0f36dd73241";
++    sha256 = "sha256-s/0DDfy+07TuUNjHPqKRT3xMMQl6spZCacB7Dweof7A=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    bleach
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  # No tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "bleach_allowlist" ];
++  pythonImportsCheck = [ "jstyleson" ];
 +
 +  meta = with lib; {
-+    description = "Curated lists of tags and attributes for sanitizing html";
-+    homepage = "https://github.com/yourcelf/bleach-allowlist";
-+    license = licenses.bsd2;
++    description = "A python library to parse JSON with js-style comments";
++    homepage = "https://github.com/linjackson78/jstyleson";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ ambroisie ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f7f75a930d1..2c1c961e03d7 100644
+index 2c1c961e03d7..b47d55ad0e55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1385,6 +1385,8 @@ in {
+@@ -4872,6 +4872,8 @@ in {
  
-   bleach = callPackage ../development/python-modules/bleach { };
+   json-tricks = callPackage ../development/python-modules/json-tricks { };
  
-+  bleach-allowlist = callPackage ../development/python-modules/bleach-allowlist { };
++  jstyleson = callPackage ../development/python-modules/jstyleson { };
 +
-   bleak = callPackage ../development/python-modules/bleak { };
+   jug = callPackage ../development/python-modules/jug { };
  
-   bleak-retry-connector = callPackage ../development/python-modules/bleak-retry-connector { };
+   junitparser = callPackage ../development/python-modules/junitparser { };
