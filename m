@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: 0.42.0 -> 0.43.0
-Date: Fri, 16 Sep 2022 10:44:51 +0000
-Message-ID: <191394.c1249214025@nixpkgs.nixlore.dev>
-In-Reply-To: <191394@nixpkgs.nixlore.dev>
-References: <191394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: pin to openssl_1_1
+Date: Fri, 16 Sep 2022 10:47:25 +0000
+Message-ID: <191184.r1110495113@nixpkgs.nixlore.dev>
+In-Reply-To: <191184@nixpkgs.nixlore.dev>
+References: <191184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191394#issuecomment-1249214025
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191184#pullrequestreview-1110495113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Thanks.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
