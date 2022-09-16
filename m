@@ -1,20 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add ELFvx ABIs for PowerPC64
-Date: Wed, 14 Sep 2022 20:28:48 +0000
-Message-ID: <182807.c1247268226@nixpkgs.nixlore.dev>
-In-Reply-To: <182807@nixpkgs.nixlore.dev>
-References: <182807@nixpkgs.nixlore.dev>
+Date: Fri, 16 Sep 2022 03:26:36 +0000
+Message-ID: <182807.rc972581056@nixpkgs.nixlore.dev>
+In-Reply-To: <182807.patch.a8447c2d2eaa@nixpkgs.nixlore.dev>
+References: <182807@nixpkgs.nixlore.dev> <182807.patch.a8447c2d2eaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182807#issuecomment-1247268226
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182807#discussion_r972581056
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken `pkgsStatic` for ppc64, it did seem to work on 444208798aefb1787b8ef0851f5c3d49113bd014 just before this.  musl complains about being built for ELFv1 now, relevant part from `pkgsCross.ppc64.pkgsStatic.hello`:
-```
-checking preprocessor condition _CALL_ELF == 2... false
-./configure: error: unsupported powerpc64 ABI
-error: builder for '/nix/store/zgas30jqgi23s0gkk1vr9xhmbpmxzsry-musl-static-powerpc64-unknown-linux-musl-1.2.3.drv' failed with exit code 1;
-```
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -257,8 +259,6 @@ let
+>        crossSystem = {
+>          isStatic = true;
+>          parsed = makeMuslParsedPlatform stdenv.hostPlatform.parsed;
+> -      } // lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") {
+> -        gcc.abi = "elfv2";
+
+@OPNA2608, if you need a quick fix, the root cause is the deletion of these two lines in 82ff1f5db12f862e226e84254e54a10879f1629b.
