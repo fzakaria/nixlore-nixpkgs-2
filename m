@@ -1,38 +1,36 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.into-dbus-python: add pythonImportsCheck
-Date: Fri, 16 Sep 2022 14:30:09 +0000
-Message-ID: <191501.patch.5d5be01eb279@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.dbus-python-client-gen: add pythonImportsCheck
+Date: Fri, 16 Sep 2022 14:30:10 +0000
+Message-ID: <191501.patch.207e9aa1b38f@nixpkgs.nixlore.dev>
 In-Reply-To: <191501@nixpkgs.nixlore.dev>
 References: <191501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191501/commits/5d5be01eb27972f070a513c0131b779500c4569b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191501/commits/207e9aa1b38f8d7d71bd2a451d689448ba09273e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/into-dbus-python/default.nix | 3 +++
+ .../python-modules/dbus-python-client-gen/default.nix          | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/into-dbus-python/default.nix b/pkgs/development/python-modules/into-dbus-python/default.nix
-index 1d893cd69692..5ef92cf216a5 100644
---- a/pkgs/development/python-modules/into-dbus-python/default.nix
-+++ b/pkgs/development/python-modules/into-dbus-python/default.nix
-@@ -23,12 +23,15 @@ buildPythonPackage rec {
-     dbus-signature-pyparsing
+diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
+index 100144c152e4..02b973d145ce 100644
+--- a/pkgs/development/python-modules/dbus-python-client-gen/default.nix
++++ b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
+@@ -21,10 +21,13 @@ buildPythonPackage rec {
+     into-dbus-python
      dbus-python
    ];
 +
    checkInputs = [
      pytestCheckHook
-     hypothesis
-     hs-dbus-signature
    ];
  
-+  pythonImportsCheck = [ "into_dbus_python" ];
++  pythonImportsCheck = [ "dbus_python_client_gen" ];
 +
    meta = with lib; {
-     description = "A transformer to dbus-python types";
-     homepage = "https://github.com/stratis-storage/into-dbus-python";
+     description = "A Python library for generating dbus-python client code";
+     homepage = "https://github.com/stratis-storage/dbus-python-client-gen";
