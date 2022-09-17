@@ -1,82 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.asyauth: init at 0.0.3
-Date: Sat, 17 Sep 2022 11:05:15 +0000
-Message-ID: <191640.patch.24b4c08a1e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.aiosmb: 0.3.8 -> 0.4.2
+Date: Sat, 17 Sep 2022 11:05:16 +0000
+Message-ID: <191640.patch.913c4bd40667@nixpkgs.nixlore.dev>
 In-Reply-To: <191640@nixpkgs.nixlore.dev>
 References: <191640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191640/commits/24b4c08a1e013f4be1d578a651dfb7ab825d24a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191640/commits/913c4bd40667d433820b4e16770a8f0f20871217
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyauth/default.nix        | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyauth/default.nix
+ pkgs/development/python-modules/aiosmb/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
-new file mode 100644
-index 000000000000..1fd2aa6efbbf
---- /dev/null
-+++ b/pkgs/development/python-modules/asyauth/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, asn1crypto
-+, asysocks
-+, buildPythonPackage
-+, fetchPypi
-+, minikerberos
-+, pythonOlder
-+, unicrypto
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "asyauth";
-+  version = "0.0.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-8qSYaPgidfDH8aebLFtLhLxt253xTHTkC0xwV346KdM=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    asn1crypto
-+    asysocks
-+    minikerberos
-+    unicrypto
-+  ];
-+
-+  # Project doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "asyauth"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Unified authentication library";
-+    homepage = "https://github.com/skelsec/asyauth";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7e6e75901f2..78b0c2d42dfa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -782,6 +782,8 @@ in {
+diff --git a/pkgs/development/python-modules/aiosmb/default.nix b/pkgs/development/python-modules/aiosmb/default.nix
+index 20f38aef3634..25b9e6fd37c1 100644
+--- a/pkgs/development/python-modules/aiosmb/default.nix
++++ b/pkgs/development/python-modules/aiosmb/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, asyauth
+ , asysocks
+ , buildPythonPackage
+ , colorama
+@@ -15,17 +16,18 @@
  
-   astunparse = callPackage ../development/python-modules/astunparse { };
+ buildPythonPackage rec {
+   pname = "aiosmb";
+-  version = "0.3.8";
++  version = "0.4.2";
+   format = "setuptools";
  
-+  asyauth = callPackage ../development/python-modules/asyauth { };
-+
-   async_generator = callPackage ../development/python-modules/async_generator { };
+   disabled = pythonOlder "3.7";
  
-   async-dns = callPackage ../development/python-modules/async-dns { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-CvqQEJPwrZHQuEId7GbIC9LpyyN6jaQFmEQTpddHU5g=";
++    hash = "sha256-h8wYBuxLq2JiQyGQFPirGblcSjtGqoi9ODvCNLH9ec8=";
+   };
+ 
+   propagatedBuildInputs = [
++    asyauth
+     asysocks
+     colorama
+     minikerberos
