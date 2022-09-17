@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: 0.20.28 -> 0.20.29
-Date: Sat, 17 Sep 2022 09:21:30 +0000
-Message-ID: <191499.merged.1663406490@nixpkgs.nixlore.dev>
-In-Reply-To: <191499@nixpkgs.nixlore.dev>
-References: <191499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cyclonedx-python-lib: fix checkPhase
+Date: Sat, 17 Sep 2022 09:55:11 +0000
+Message-ID: <191525.r1111421748@nixpkgs.nixlore.dev>
+In-Reply-To: <191525@nixpkgs.nixlore.dev>
+References: <191525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191499
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191525#pullrequestreview-1111421748
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fda0f64a9b78ae08f78e75e746f3dfcee6bc555.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
