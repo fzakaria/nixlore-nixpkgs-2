@@ -1,29 +1,23 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SDAChess" <SDAChess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tdesktop: 4.1.1 -> 4.2.0, and required changes on kdeframework
-Date: Sat, 17 Sep 2022 16:44:25 +0000
-Message-ID: <191644.r1111452373@nixpkgs.nixlore.dev>
-In-Reply-To: <191644@nixpkgs.nixlore.dev>
-References: <191644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discord: 0.0.19 -> 0.0.20
+Date: Sat, 17 Sep 2022 16:44:35 +0000
+Message-ID: <191684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191644#pullrequestreview-1111452373
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191684
+X-GitHub-Login: SDAChess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 3fcf17c3484955b73d2e92efd3ab0da3176e02b1)
 
-Tested messaging and voice chat.
+###### Description of changes
 
-BTW: Could you replace me from the maintainer list of `tdesktop`? I'm not familiar with qt6 stuff.
+Backporting the Discord release to 22.05.
+
+For pull request details see : #191383
 
 ---
-Result of `nixpkgs-review pr 191644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- qt6Packages.kcoreaddons
-- tdesktop
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/191684
+base-commit: 71e4e76cfbd6dc7baf1dab529fddda464d1137db
