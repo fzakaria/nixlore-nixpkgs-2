@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.12.17 -> 1.12.18
-Date: Sat, 17 Sep 2022 16:53:49 +0000
-Message-ID: <191662.merged.1663433629@nixpkgs.nixlore.dev>
-In-Reply-To: <191662@nixpkgs.nixlore.dev>
-References: <191662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] wiki-js: 2.5.286 -> 2.5.287
+Date: Sat, 17 Sep 2022 16:57:55 +0000
+Message-ID: <191682.merged.1663433875@nixpkgs.nixlore.dev>
+In-Reply-To: <191682@nixpkgs.nixlore.dev>
+References: <191682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191662
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191682
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 485d32d5779636618f145e26ba653c4145260778.
+Merged into release-22.05 as 88fd427cb9b8afa5fc3b8fbfd24e621129c3dd99.
