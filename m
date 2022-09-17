@@ -1,15 +1,18 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: Disable autoupdate on darwin to fix build
-Date: Sat, 17 Sep 2022 20:31:51 +0000
-Message-ID: <191699.c1250136290@nixpkgs.nixlore.dev>
-In-Reply-To: <191699@nixpkgs.nixlore.dev>
-References: <191699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] rizin: add patches for multiple CVEs
+Date: Sat, 17 Sep 2022 20:50:43 +0000
+Message-ID: <191689.c1250138635@nixpkgs.nixlore.dev>
+In-Reply-To: <191689@nixpkgs.nixlore.dev>
+References: <191689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191699#issuecomment-1250136290
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191689#issuecomment-1250138635
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As witnessed by ofBorg this just let’s the build proceed to another failure.
+> Not if people are expecting stability from the stable branch. 
+
+Security has a higher precedence than stability.
+But this looks irrelevant, this stable version is too old, a bumping would be harder to achieve.
