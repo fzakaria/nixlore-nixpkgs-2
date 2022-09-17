@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-validate: 0.6.7 -> 0.6.8
-Date: Sat, 17 Sep 2022 11:04:39 +0000
-Message-ID: <191425.merged.1663412679@nixpkgs.nixlore.dev>
-In-Reply-To: <191425@nixpkgs.nixlore.dev>
-References: <191425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.6.0 -> 2.7.0
+Date: Sat, 17 Sep 2022 11:10:49 +0000
+Message-ID: <191415.merged.1663413049@nixpkgs.nixlore.dev>
+In-Reply-To: <191415@nixpkgs.nixlore.dev>
+References: <191415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191415
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73b1c42875d1387783bdba8c2024c2a964790163.
+Merged into master as 069eed261158f7f3b3e90dd353aa7ad0f98dba03.
