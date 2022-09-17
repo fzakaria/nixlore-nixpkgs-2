@@ -1,17 +1,17 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enyo-launcher: 2.0.2 -> 2.0.5, renamed from enyo-doom
-Date: Sat, 17 Sep 2022 00:27:11 +0000
-Message-ID: <188557.r1111378495@nixpkgs.nixlore.dev>
-In-Reply-To: <188557@nixpkgs.nixlore.dev>
-References: <188557@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcdr:_0.1.6_=E2=86=92_0.1.7,_fix_cross-compil?= =?utf-8?q?ation?=
+Date: Sat, 17 Sep 2022 10:28:16 +0000
+Message-ID: <188954.c1250045535@nixpkgs.nixlore.dev>
+In-Reply-To: <188954@nixpkgs.nixlore.dev>
+References: <188954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188557#pullrequestreview-1111378495
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188954#issuecomment-1250045535
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: tadfisher <tadfisher@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/1016/23
