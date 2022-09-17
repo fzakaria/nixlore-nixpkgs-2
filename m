@@ -1,19 +1,19 @@
 From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] otpauth: 0.4.3 -> 0.5.0
-Date: Sat, 17 Sep 2022 20:23:02 +0000
-Message-ID: <191692.r1111467928@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2022 20:24:25 +0000
+Message-ID: <191692.c1250135443@nixpkgs.nixlore.dev>
 In-Reply-To: <191692@nixpkgs.nixlore.dev>
 References: <191692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191692#pullrequestreview-1111467928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191692#issuecomment-1250135443
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 191692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested under x86_64-linux and x86_64-darwin
+  1 package built:
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+- otpauth
