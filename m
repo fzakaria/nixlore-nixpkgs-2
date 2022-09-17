@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorestic: 1.7.1 -> 1.7.3
-Date: Fri, 16 Sep 2022 10:10:11 +0000
-Message-ID: <187955.merged.1663323011@nixpkgs.nixlore.dev>
-In-Reply-To: <187955@nixpkgs.nixlore.dev>
-References: <187955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geographiclib: init at 2.1.1
+Date: Sat, 17 Sep 2022 10:29:18 +0000
+Message-ID: <187627.c1250045662@nixpkgs.nixlore.dev>
+In-Reply-To: <187627@nixpkgs.nixlore.dev>
+References: <187627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187955
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187627#issuecomment-1250045662
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 940f56da0199694bbbc0079a7b2819e92a2ab432.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/23
