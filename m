@@ -1,19 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otpauth: 0.4.3 -> 0.5.0
-Date: Sat, 17 Sep 2022 20:25:00 +0000
-Message-ID: <191692.c1250135503@nixpkgs.nixlore.dev>
-In-Reply-To: <191692@nixpkgs.nixlore.dev>
-References: <191692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgewars: Disable autoupdate on darwin to fix build
+Date: Sat, 17 Sep 2022 20:31:51 +0000
+Message-ID: <191699.c1250136290@nixpkgs.nixlore.dev>
+In-Reply-To: <191699@nixpkgs.nixlore.dev>
+References: <191699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191692#issuecomment-1250135503
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191699#issuecomment-1250136290
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191692` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- otpauth
+As witnessed by ofBorg this just let’s the build proceed to another failure.
