@@ -1,17 +1,21 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient preventing systemd Bootup finish
-Date: Sat, 17 Sep 2022 11:27:32 +0000
-Message-ID: <191105.c1250054072@nixpkgs.nixlore.dev>
-In-Reply-To: <191105@nixpkgs.nixlore.dev>
-References: <191105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
+Date: Sat, 17 Sep 2022 11:46:35 +0000
+Message-ID: <191235.rc973576623@nixpkgs.nixlore.dev>
+In-Reply-To: <191235.rc972943718@nixpkgs.nixlore.dev>
+References: <191235@nixpkgs.nixlore.dev> <191235.rc972943718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191105#issuecomment-1250054072
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235#discussion_r973576623
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It occurred to me that I was instructing ddclient to run as a daemon, but the systemd service already has an instruction to rerun the command on timer. So I removed the daemon line, and the issue went away. Now it is no longer hanging the boot sequence. May I suggest to make a note in the documentation for others, don't run ddclient as a daemon. Thank you
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -1,4 +1,4 @@
+> -{ frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
 
-    # daemon=1800
+Maybe `libstdc++` and `libc++` should be prefixed rather than suffixed? If that doesn't mess anything up but allows us to be explicit about things that'd be a net benefit I think.
+
+If you think the interactions of this would be too hard to foresee then I'm fine with the current state.
