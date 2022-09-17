@@ -1,27 +1,27 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Sat, 17 Sep 2022 19:06:25 +0000
-Message-ID: <191532.rc973618177@nixpkgs.nixlore.dev>
-In-Reply-To: <191532.rc973611746@nixpkgs.nixlore.dev>
-References: <191532@nixpkgs.nixlore.dev> <191532.rc973611746@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2022 19:11:13 +0000
+Message-ID: <191532.rc973618620@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.rc973611908@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.rc973611908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r973618177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r973618620
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/extruct/default.nix b/pkgs/development/python-modules/extruct/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/python-modules/django-js-reverse/default.nix b/pkgs/development/python-modules/django-js-reverse/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-hf6b/tZLggHzgFmZ6aldZIBd17Ni7vCTIIzhNlyjvxw=";
-> +  };
+> +    nodejs
+> +    js2py
+> +    six
+> +  ];
 > +
-> +  patches = [
-> +    # rdflib-jsonld functionality is part of rdblib from version 6 onwards
-> +    ./remove-rdflib-jsonld.patch
+> +  checkPhase = [
+> +    "python django_js_reverse/tests/unit_tests.py"
 > +  ];
 
-Actually, I think I can just use `pythonRelaxDepsHook`, will check.
+Not sure why I had written an array there...
