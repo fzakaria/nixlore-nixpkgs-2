@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] latte-integrale: init at 1.7.6
-Date: Sat, 17 Sep 2022 14:22:02 +0000
-Message-ID: <190683.merged.1663424522@nixpkgs.nixlore.dev>
-In-Reply-To: <190683@nixpkgs.nixlore.dev>
-References: <190683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud23: 23.0.8 -> 23.0.9, nextcloud24: 24.0.4 -> 24.0.5
+Date: Sat, 17 Sep 2022 21:14:18 +0000
+Message-ID: <190646.c1250141423@nixpkgs.nixlore.dev>
+In-Reply-To: <190646@nixpkgs.nixlore.dev>
+References: <190646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190646#issuecomment-1250141423
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b02d6e3754f2a6ed61114d62aa0a2d8d52eab493.
+Filed https://github.com/nextcloud/server/issues/34123 for the mysql problem.
