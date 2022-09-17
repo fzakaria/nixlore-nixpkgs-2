@@ -1,20 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.consul2: init at 0.1.5
-Date: Sat, 17 Sep 2022 19:11:44 +0000
-Message-ID: <191068.c1250126037@nixpkgs.nixlore.dev>
-In-Reply-To: <191068@nixpkgs.nixlore.dev>
-References: <191068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Sat, 17 Sep 2022 19:13:33 +0000
+Message-ID: <191532.rc973618810@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.rc973612086@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.rc973612086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191068#issuecomment-1250126037
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r973618810
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/django-autocomplete-light/default.nix b/pkgs/development/python-modules/django-autocomplete-light/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    django
+> +    six
+> +  ];
+> +
+> +  # Too many un-packaged dependencies
+> +  doCheck = false;
 
-  2 packages built:
-
-- python310Packages.consul2
-- python39Packages.consul2
+Did not investigate this question. Will come back to you once I have checked.
