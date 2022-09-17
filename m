@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] ftgl: drop an impure -dylib_file on darwin
-Date: Sat, 17 Sep 2022 13:32:38 +0000
-Message-ID: <191660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ftgl: drop an impure -dylib_file on darwin
+Date: Sat, 17 Sep 2022 13:32:39 +0000
+Message-ID: <191660.patch.0e814c68bfea@nixpkgs.nixlore.dev>
+In-Reply-To: <191660@nixpkgs.nixlore.dev>
+References: <191660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191660/commits/0e814c68bfea1e01dd92fd322e5564beb782e962
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #191577.
+The build may outright fail because of this on recent macOS:
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+ftgl> clang-11: error: no such file or directory: '/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib'
 
+(cherry picked from commit 795fbbf5ccae482a2f670baeb52cedf2d708eac1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191660
-base-commit: 7686dcfe8cf6f36ace5571ad02cd32934077f221
+ pkgs/development/libraries/ftgl/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
+index 466ffcbb73a0..46d6180eb1dc 100644
+--- a/pkgs/development/libraries/ftgl/default.nix
++++ b/pkgs/development/libraries/ftgl/default.nix
+@@ -23,6 +23,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-6TDNGoMeBLnucmHRgEDIVWcjlJb7N0sTluqBwRMMWn4=";
+   };
+ 
++  # GL_DYLIB is hardcoded to an impure path
++  # /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
++  # and breaks build on recent macOS versions
++  postPatch = ''
++    substituteInPlace m4/gl.m4 \
++      --replace ' -dylib_file $GL_DYLIB: $GL_DYLIB' ""
++  '';
++
+   nativeBuildInputs = [
+     autoreconfHook
+     doxygen
