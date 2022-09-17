@@ -1,27 +1,15 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] latte-integrale: init at 1.7.6
-Date: Sat, 17 Sep 2022 12:41:01 +0000
-Message-ID: <190683.rc973581779@nixpkgs.nixlore.dev>
-In-Reply-To: <190683.rc973580217@nixpkgs.nixlore.dev>
-References: <190683@nixpkgs.nixlore.dev> <190683.rc973580217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx5: 5.0.18 -> 5.0.19 with its plugins
+Date: Sat, 17 Sep 2022 14:06:16 +0000
+Message-ID: <190600.merged.1663423576@nixpkgs.nixlore.dev>
+In-Reply-To: <190600@nixpkgs.nixlore.dev>
+References: <190600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190683#discussion_r973581779
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190600
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/latte-integrale/default.nix b/pkgs/development/libraries/science/math/latte-integrale/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    let
-> +      inherit (finalAttrs) version;
-> +      tag = "version_${lib.replaceStrings ["."] ["_"] version}";
-> +    in
-> +    fetchurl {
-> +      url = "https://github.com/latte-int/latte/releases/download/${tag}/latte-int-${version}.tar.gz";
-> +      sha256 = "sha256-AGwQ6+XVv9ybFZy6YmSkQyhh/nY84F/oIWJKt9P8IXA=";
-> +    };
-
-Thanks, should I force push and squash this commit?
+Merged into master as 00f1aa08ed98b694cb27d6eae6311363564a83bb.
