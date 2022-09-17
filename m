@@ -1,40 +1,58 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ipfs-cluster: 1.0.2 -> 1.0.4
-Date: Sat, 17 Sep 2022 15:05:14 +0000
-Message-ID: <191671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipfs-cluster: 1.0.2 -> 1.0.3
+Date: Sat, 17 Sep 2022 15:05:15 +0000
+Message-ID: <191671.patch.c47f9e97ab93@nixpkgs.nixlore.dev>
+In-Reply-To: <191671@nixpkgs.nixlore.dev>
+References: <191671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191671/commits/c47f9e97ab93e045ac05ac68bb6b6bd7ce762818
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/ipfs-cluster/ipfs-cluster/releases/tag/v1.0.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/ipfs-cluster/ipfs-cluster/releases/tag/v1.0.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191671
-base-commit: 2b8f8ede46327f40a0e2c88eab40d56faed90285
+ pkgs/applications/networking/ipfs-cluster/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+index 49483ff7eb89..8a3e21355a9b 100644
+--- a/pkgs/applications/networking/ipfs-cluster/default.nix
++++ b/pkgs/applications/networking/ipfs-cluster/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "ipfs-cluster";
+-  version = "1.0.2";
++  version = "1.0.3";
+ 
+-  vendorSha256 = "sha256-4pCJnQ/X5bvlgyHcRVZ8LyOexaKmz+1xAntMpZCpvd0=";
++  vendorSha256 = "sha256-Mafm0gAeTSX+JoaJjSF37LqHYB33GGkYovEtoSKgLy8=";
+ 
+   src = fetchFromGitHub {
+     owner = "ipfs-cluster";
+     repo = "ipfs-cluster";
+     rev = "v${version}";
+-    sha256 = "sha256-Mbq4NzMNIGGFOWuHlToGmel/Oa/K6xzpZTVuXnKHq1M=";
++    sha256 = "sha256-mRmRIFygC5pkVzdaRXVv0vmYZHssm3dsIl/2A0DQ+ks=";
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a2cc2c965fa..538d0a60cbc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7792,7 +7792,9 @@ with pkgs;
+   ipfs = callPackage ../applications/networking/ipfs {
+     openssl = openssl_1_1;
+   };
+-  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
++  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
++    buildGoModule = buildGo119Module;
++  };
+ 
+   ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix { };
+   ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
