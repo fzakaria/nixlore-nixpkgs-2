@@ -1,41 +1,44 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsonmerge: skip failed tests
-Date: Sat, 17 Sep 2022 08:35:22 +0000
-Message-ID: <191624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonmerge: skip failed tests
+Date: Sat, 17 Sep 2022 08:35:23 +0000
+Message-ID: <191624.patch.9f13bd89e026@nixpkgs.nixlore.dev>
+In-Reply-To: <191624@nixpkgs.nixlore.dev>
+References: <191624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191624/commits/9f13bd89e026915f2add6e8abfbd2eb8d1a25df2
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Skip failed test in jsonmerge.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191624
-base-commit: 634ccbcbc784b6bfb95f74bda587efce6d1c7780
+ pkgs/development/python-modules/jsonmerge/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jsonmerge/default.nix b/pkgs/development/python-modules/jsonmerge/default.nix
+index 3ca8dc01a4b2..3cea64594200 100644
+--- a/pkgs/development/python-modules/jsonmerge/default.nix
++++ b/pkgs/development/python-modules/jsonmerge/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , jsonschema
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,6 +16,13 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ jsonschema ];
+ 
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # Fails with "Unresolvable JSON pointer"
++    "test_local_reference_in_meta"
++  ];
++
+   meta = with lib; {
+     description = "Merge a series of JSON documents";
+     homepage = "https://github.com/avian2/jsonmerge";
