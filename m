@@ -1,17 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.4.0 -> 5.5.0
-Date: Sat, 17 Sep 2022 21:45:38 +0000
-Message-ID: <191628.c1250145163@nixpkgs.nixlore.dev>
-In-Reply-To: <191628@nixpkgs.nixlore.dev>
-References: <191628@nixpkgs.nixlore.dev>
+Subject: package request: gnome-mobile / gnome-shell-mobile / "GNOME Shell Mobile"
+Date: Sat, 17 Sep 2022 21:45:48 +0000
+Message-ID: <191711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191628#issuecomment-1250145163
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191711
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm.. I've managed to get the patch for CVE-2022-38152 applying happily & tests passing with a few adjustments.
+**Project description**
 
-But CVE-2022-38153 is a different story. Big, complex patch.
+From what I can tell, this project seems to be called "GNOME Shell Mobile" or something along those lines, but it is the GNOME project's work-in-progress, to-be, official mobile interface. This would be an alternative to Phosh or Plasma Mobile.
+
+see: 
+* ["GNOME Shell on mobile: An update"](https://blogs.gnome.org/shell-dev/2022/09/09/gnome-shell-on-mobile-an-update/)
+* [pull request for postmarketos](https://gitlab.com/postmarketOS/pmaports/-/merge_requests/3404/commits)
+* from a quick skim of the pmos PR, maybe from this branch of gnome-shell: https://gitlab.gnome.org/verdre/gnome-shell/-/tree/mobile-shell, same user has a mutter fork, looks like maybe a temp gjs fork, etc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191711
