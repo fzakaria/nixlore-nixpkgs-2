@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prometheus-flask-exporter: 0.18.1 -> 0.20.3
-Date: Sat, 17 Sep 2022 12:16:42 +0000
-Message-ID: <191363.c1250061132@nixpkgs.nixlore.dev>
-In-Reply-To: <191363@nixpkgs.nixlore.dev>
-References: <191363@nixpkgs.nixlore.dev>
+Subject: Re: pcsx2 doesn't start from shortcut in GNOME system
+Date: Sat, 17 Sep 2022 12:17:13 +0000
+Message-ID: <191337.c1250061211@nixpkgs.nixlore.dev>
+In-Reply-To: <191337@nixpkgs.nixlore.dev>
+References: <191337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191363#issuecomment-1250061132
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191337#issuecomment-1250061211
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.prometheus-flask-exporter
+This seems to be caused by the fact that the desktop file sets `GDK_BACKEND=x11`. https://github.com/PCSX2/pcsx2/commit/8958b2042fc1877617dcdcc335b8a0f082e2ca89
+```
+Error: Unable to initialize GTK+, is DISPLAY set properly?
+```
+The problem also occurs on Plasma Wayland, so I guess it happens on Wayland in general. (Didn't test X11 window managers.)
