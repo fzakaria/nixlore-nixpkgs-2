@@ -1,19 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr-unstable: remove
-Date: Sat, 17 Sep 2022 13:31:53 +0000
-Message-ID: <191652.r1111437430@nixpkgs.nixlore.dev>
-In-Reply-To: <191652@nixpkgs.nixlore.dev>
-References: <191652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ftgl: drop an impure -dylib_file on darwin
+Date: Sat, 17 Sep 2022 13:32:38 +0000
+Message-ID: <191660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191652#pullrequestreview-1111437430
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191660
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #191577.
 
-Sounds good to me.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191660
+base-commit: 7686dcfe8cf6f36ace5571ad02cd32934077f221
