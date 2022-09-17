@@ -1,41 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.sensor-state-data: 2.6.0 -> 2.8.0
-Date: Sat, 17 Sep 2022 13:28:17 +0000
-Message-ID: <191658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.sensor-state-data: 2.6.0 -> 2.7.0
+Date: Sat, 17 Sep 2022 13:28:18 +0000
+Message-ID: <191658.patch.5243f0cacaf4@nixpkgs.nixlore.dev>
+In-Reply-To: <191658@nixpkgs.nixlore.dev>
+References: <191658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191658/commits/5243f0cacaf49ea13c52a068ec7955fd61e3ac8c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/bluetooth-devices/sensor-state-data/blob/main/CHANGELOG.md#v270-2022-09-06
-https://github.com/Bluetooth-Devices/sensor-state-data/releases/tag/v2.8.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191658
-base-commit: b6f93910d074361a415185c6e4581eed7407c9f8
+ pkgs/development/python-modules/sensor-state-data/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sensor-state-data/default.nix b/pkgs/development/python-modules/sensor-state-data/default.nix
+index 80755b26bcc4..7ccd5b941b97 100644
+--- a/pkgs/development/python-modules/sensor-state-data/default.nix
++++ b/pkgs/development/python-modules/sensor-state-data/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "sensor-state-data";
+-  version = "2.6.0";
++  version = "2.7.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qu8dP0HAu6szL/GwfX6ar3P0No5HDBbULNWdjLaiLwc=";
++    hash = "sha256-1wSSxUMx3/UxmDQp23k1Iyv38m7oIYewjtP4gmezEtY=";
+   };
+ 
+   nativeBuildInputs = [
