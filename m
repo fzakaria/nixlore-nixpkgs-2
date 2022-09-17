@@ -1,37 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] linux/hardened/patches/5.19: 5.19.8-hardened1 -> 5.19.8-hardened2
-Date: Sat, 17 Sep 2022 14:53:57 +0000
-Message-ID: <191670.patch.c2d301f7af8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] linux-hardened: fix update script
+Date: Sat, 17 Sep 2022 14:53:58 +0000
+Message-ID: <191670.patch.80228b73e9cf@nixpkgs.nixlore.dev>
 In-Reply-To: <191670@nixpkgs.nixlore.dev>
 References: <191670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191670/commits/c2d301f7af8c9dd1cca195540a2132c0693687ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191670/commits/80228b73e9cf9f8dd266ae58c2eeb7b554a2ddd2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We now have releases called `v5.19.x-hardened2` so make sure that the
+update script doesn't stumble upon this.
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index a27edf5260ec..141797bc7146 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -41,10 +41,10 @@
-     },
-     "5.19": {
-         "patch": {
--            "extra": "-hardened1",
--            "name": "linux-hardened-5.19.8-hardened1.patch",
--            "sha256": "1j7wg4hq06drxr42jl89za1f7x52d4ck5i38p4njz4j415ihsiys",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.19.8-hardened1/linux-hardened-5.19.8-hardened1.patch"
-+            "extra": "-hardened2",
-+            "name": "linux-hardened-5.19.8-hardened2.patch",
-+            "sha256": "1dfgnx2yr5d5kh2d8r7ywqkyjq1rfni2b5sdpqly0w986rlkw48k",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.19.8-hardened2/linux-hardened-5.19.8-hardened2.patch"
-         },
-         "sha256": "1kl7fifsa6vsm34xg3kd2svhx18n771hfj67nhwnlalmb9whhqv1",
-         "version": "5.19.8"
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index 8b40088756e1..e289a97c56ff 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -138,7 +138,7 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
+     if not sig_ok:
+         return None
+ 
+-    kernel_ver = release_info.release.tag_name.replace("-hardened1", "")
++    kernel_ver = re.sub(r"(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
+     major = kernel_ver.split('.')[0]
+     sha256_kernel, _ = nix_prefetch_url(f"mirror://kernel/linux/kernel/v{major}.x/linux-{kernel_ver}.tar.xz")
+ 
