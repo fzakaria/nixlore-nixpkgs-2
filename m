@@ -1,24 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: fallback to web.archive.org links
-Date: Sat, 17 Sep 2022 21:57:41 +0000
-Message-ID: <191492.rc973632678@nixpkgs.nixlore.dev>
-In-Reply-To: <191492.patch.9ddcd7dde6a9@nixpkgs.nixlore.dev>
-References: <191492@nixpkgs.nixlore.dev> <191492.patch.9ddcd7dde6a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stratis-cli: add checks to itself and various dependencies
+Date: Sat, 17 Sep 2022 22:15:04 +0000
+Message-ID: <191501.c1250148370@nixpkgs.nixlore.dev>
+In-Reply-To: <191501@nixpkgs.nixlore.dev>
+References: <191501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191492#discussion_r973632678
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191501#issuecomment-1250148370
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -95,6 +95,7 @@ let
->      x86_64-linux = fetchurl {
->        urls = [
->          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-> +        "https://web.archive.org/web/20220916130350/https://tor.eff.org/dist/torbreawser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+Result of `nixpkgs-review pr 191501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not sure if that's a good idea: when updating the version now, the `web.archive.org` link will be brokne because of the "timestamp", correct?
+  9 packages built:
 
-Not sure what would be a better solution here, though.
+- python310Packages.dbus-python-client-gen
+- python310Packages.dbus-signature-pyparsing
+- python310Packages.hs-dbus-signature
+- python310Packages.into-dbus-python
+- python39Packages.dbus-python-client-gen
+- python39Packages.dbus-signature-pyparsing
+- python39Packages.hs-dbus-signature
+- python39Packages.into-dbus-python
+- stratis-cli
