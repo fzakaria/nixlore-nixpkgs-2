@@ -1,73 +1,35 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] clang-tools_*: move to aliases
-Date: Sat, 17 Sep 2022 19:03:21 +0000
-Message-ID: <191698.patch.86e5c53b298e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] clang-tools: add release note entry about moving into llvmPackages
+Date: Sat, 17 Sep 2022 19:03:22 +0000
+Message-ID: <191698.patch.657517056c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <191698@nixpkgs.nixlore.dev>
 References: <191698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698/commits/86e5c53b298efd92380ea8f0fcaf39b9fe144efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698/commits/657517056c4b679451bad081d49982a5e652a15d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add 24.11 release note entry about moving clang-tools into llvmPackages
+and making clang-tools_<version> aliases.
 ---
- pkgs/top-level/aliases.nix      |  9 +++++++++
- pkgs/top-level/all-packages.nix | 10 +---------
- 2 files changed, 10 insertions(+), 9 deletions(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 95fc867172e5..09179f9fb40c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -244,7 +244,16 @@ mapAliases ({
-   clang_10 = throw "clang_10 has been removed from nixpkgs"; # Added 2024-01-26
-   clang_11 = throw "clang_11 has been removed from nixpkgs"; # Added 2023-01-24
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 2de4cf4d08af..f71fef49ba50 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -35,6 +35,10 @@
+   Also be aware that if you have set additional options in `services.wstunnel.{clients,servers}.<name>.extraArgs`,
+   that those might have been removed or modified upstream.
  
-+  clang-tools_12 = llvmPackages_12.clang-tools; # Added 2024-04-22
-+  clang-tools_13 = llvmPackages_13.clang-tools; # Added 2024-04-22
-+  clang-tools_14 = llvmPackages_14.clang-tools; # Added 2024-04-22
-+  clang-tools_15 = llvmPackages_15.clang-tools; # Added 2024-04-22
-+  clang-tools_16 = llvmPackages_16.clang-tools; # Added 2024-04-22
-+  clang-tools_17 = llvmPackages_17.clang-tools; # Added 2024-04-22
-+  clang-tools_18 = llvmPackages_18.clang-tools; # Added 2024-04-22
++- `clang-tools_<version>` packages have been moved into `llvmPackages_<version>` (i.e. `clang-tools_18` is now `llvmPackages_18.clang-tools`).
++  - For convenience, the top-level `clang-tools` attribute remains and is now bound to `llvmPackages.clang-tools`.
++  - Top-level `clang_tools_<version>` attributes are now aliases; these will be removed in a future release.
 +
-   cq-editor = throw "cq-editor has been removed, as it use a dependency that was disabled since python 3.8 and was last updated in 2021"; # Added 2024-05-13
-+
-   ### D ###
+ - `nginx` package no longer includes `gd` and `geoip` dependencies. For enabling it, override `nginx` package with the optionals `withImageFilter` and `withGeoIP`.
  
-   dagger = throw "'dagger' has been removed from nixpkgs, as the trademark policy of the upstream project is incompatible"; # Added 2023-10-16
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a81b9f262877..5a7a472e1b8b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15178,12 +15178,6 @@ with pkgs;
-   clang_17 = llvmPackages_17.clang;
- 
-   clang-tools = llvmPackages.clang-tools;
--  clang-tools_12 = llvmPackages_12.clang-tools;
--  clang-tools_13 = llvmPackages_13.clang-tools;
--  clang-tools_14 = llvmPackages_14.clang-tools;
--  clang-tools_15 = llvmPackages_15.clang-tools;
--  clang-tools_16 = llvmPackages_16.clang-tools;
--  clang-tools_17 = llvmPackages_17.clang-tools;
- 
-   clang-analyzer = callPackage ../development/tools/analysis/clang-analyzer {
-     llvmPackages = llvmPackages_14;
-@@ -16258,14 +16252,12 @@ with pkgs;
-       lld_18 = llvmPackages_18.lld;
-       lldb_18 = llvmPackages_18.lldb;
-       llvm_18 = llvmPackages_18.llvm;
--      clang-tools_18 = llvmPackages_18.clang-tools;
-     })
-       llvmPackages_18
-       clang_18
-       lld_18
-       lldb_18
--      llvm_18
--      clang-tools_18;
-+      llvm_18;
- 
-   lorri = callPackage ../tools/misc/lorri {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+ - `openssh` and `openssh_hpn` are now compiled without Kerberos 5 / GSSAPI support in an effort to reduce the attack surface of the components for the majority of users. Users needing this support can
