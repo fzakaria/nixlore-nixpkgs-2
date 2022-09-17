@@ -1,23 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "bezmuth" <bezmuth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Sat, 17 Sep 2022 21:41:55 +0000
-Message-ID: <191171.rc973631382@nixpkgs.nixlore.dev>
-In-Reply-To: <191171.rc973602980@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev> <191171.rc973602980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mynewt-newtmgr: init at 1.10.0
+Date: Sat, 17 Sep 2022 21:49:49 +0000
+Message-ID: <191233.rc973632037@nixpkgs.nixlore.dev>
+In-Reply-To: <191233.rc973312413@nixpkgs.nixlore.dev>
+References: <191233@nixpkgs.nixlore.dev> <191233.rc973312413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r973631382
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191233#discussion_r973632037
+X-GitHub-Login: bezmuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -113,8 +113,20 @@ rec {
->        name
->      , # Description of the type, defined recursively by embedding the wrapped type if any.
->        description ? null
-> -    , # Function applied to each definition that should return true if
-> +    , # ☠ DO NOT USE WITHOUT KNOWING WHAT YOU ARE DOING ☠
+> diff --git a/pkgs/tools/misc/mynewt-newtmgr/default.nix b/pkgs/tools/misc/mynewt-newtmgr/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "mynewt-newtmgr";
+> +    rev = "mynewt_${builtins.replaceStrings ["."] ["_"] version}_tag";
+> +    sha256 = "sha256-fobaMkYLLK5qclogtClGdOjgTbmuse/72T3APNssYa4=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-+vOZoueoMqlGnopLKc6pCgTmcgI34pxaMNbr6Y+JCfQ=";
+> +
+> +  doCheck = false;
 
-IMO it is, but I don't trust myself in renaming that function safely. But I'll remove the emoji while keeping the rest of the warning message.
+Apologies this was leftover from development, I'll fix it up now
