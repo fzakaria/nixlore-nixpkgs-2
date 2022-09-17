@@ -1,15 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shapeshifter-dispatcher: init at 3.0.1
-Date: Sat, 17 Sep 2022 06:26:26 +0000
-Message-ID: <190981.closed.1663395986@nixpkgs.nixlore.dev>
-In-Reply-To: <190981@nixpkgs.nixlore.dev>
-References: <190981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multitail: 6.5.0 -> 6.5.2
+Date: Sat, 17 Sep 2022 06:56:20 +0000
+Message-ID: <190755.c1250015450@nixpkgs.nixlore.dev>
+In-Reply-To: <190755@nixpkgs.nixlore.dev>
+References: <190755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190981
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190755#issuecomment-1250015450
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Indeed there is a tag for it. Will update shortly.
