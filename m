@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rizin: 0.4.0 -> 0.4.1
-Date: Sat, 17 Sep 2022 20:16:19 +0000
-Message-ID: <191582.c1250134437@nixpkgs.nixlore.dev>
-In-Reply-To: <191582@nixpkgs.nixlore.dev>
-References: <191582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpauth: 0.4.3 -> 0.5.0
+Date: Sat, 17 Sep 2022 20:23:02 +0000
+Message-ID: <191692.r1111467928@nixpkgs.nixlore.dev>
+In-Reply-To: <191692@nixpkgs.nixlore.dev>
+References: <191692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191582#issuecomment-1250134437
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191692#pullrequestreview-1111467928
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is a Meson misfeature (as mentioned in https://github.com/mesonbuild/meson/pull/9904) and we should not introduce hacks to accommodate it. Instead we should patch `rizin` to use `find_program` as using the Meson’s `python` module for finding the interpreter is bad anyway: https://github.com/hughsie/libxmlb/pull/116#issue-1118399756
+Approved.
+
+Tested under x86_64-linux and x86_64-darwin
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
