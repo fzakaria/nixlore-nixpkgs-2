@@ -1,19 +1,23 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
-Date: Sat, 17 Sep 2022 15:15:55 +0000
-Message-ID: <191235.rc973596576@nixpkgs.nixlore.dev>
-In-Reply-To: <191235.rc972943718@nixpkgs.nixlore.dev>
-References: <191235@nixpkgs.nixlore.dev> <191235.rc972943718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
+Date: Sat, 17 Sep 2022 15:32:31 +0000
+Message-ID: <191369.rc973598176@nixpkgs.nixlore.dev>
+In-Reply-To: <191369.rc973592101@nixpkgs.nixlore.dev>
+References: <191369@nixpkgs.nixlore.dev> <191369.rc973592101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235#discussion_r973596576
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r973598176
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-> @@ -1,4 +1,4 @@
-> -{ frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
+> diff --git a/pkgs/desktops/enlightenment/enlightenment/default.nix b/pkgs/desktops/enlightenment/enlightenment/default.nix
+> @@ -17,6 +17,8 @@
+>  , waylandSupport ? false, wayland-protocols, xwayland
+>  , bluetoothSupport ? true, bluez5
+>  , pulseSupport ? !stdenv.isDarwin, libpulseaudio
+> +
+> +, httpUpdater
 
-I feel like this is valuable reverse engineering, even if it's in part speculative. Do you think adding this as a comment in an appropriate place would allow the next person looking into it to have an easier time or refute the reasoning and be motivated to provide a better explanation?
+Done.
