@@ -1,25 +1,22 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add gnome theme for qt6
-Date: Sat, 17 Sep 2022 15:43:44 +0000
-Message-ID: <182580.rc973599356@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2022 15:44:31 +0000
+Message-ID: <182580.rc973599457@nixpkgs.nixlore.dev>
 In-Reply-To: <182580.patch.16f0d689deae@nixpkgs.nixlore.dev>
 References: <182580@nixpkgs.nixlore.dev> <182580.patch.16f0d689deae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#discussion_r973599356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#discussion_r973599457
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21489,10 +21489,8 @@ with pkgs;
+> @@ -25333,7 +25331,9 @@ with pkgs;
 >  
->    qgnomeplatform = libsForQt5.callPackage ../development/libraries/qgnomeplatform { };
+>    adwaita-qt = libsForQt5.callPackage ../data/themes/adwaita-qt { };
 >  
-> -  randomx = darwin.apple_sdk_11_0.callPackage ../development/libraries/randomx { };
-> -
-> -  remodel = callPackage ../development/tools/remodel {
-> -    inherit (darwin.apple_sdk.frameworks) Security;
+> -  adw-gtk3 = callPackage ../data/themes/adw-gtk3 { };
 
-Why are these packages being removed?
+Why is this package being removed?
