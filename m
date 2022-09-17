@@ -1,15 +1,1310 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ell: 0.52 -> 0.53
-Date: Sat, 17 Sep 2022 23:06:27 +0000
-Message-ID: <191290.merged.1663455987@nixpkgs.nixlore.dev>
-In-Reply-To: <191290@nixpkgs.nixlore.dev>
-References: <191290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
+Date: Sat, 17 Sep 2022 23:15:50 +0000
+Message-ID: <191357.c1250154146@nixpkgs.nixlore.dev>
+In-Reply-To: <191357@nixpkgs.nixlore.dev>
+References: <191357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191290
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1250154146
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2ba9b16c37380bbe6eef221334583dc0f14320d7.
+Result of `nixpkgs-review pr 191357` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  565 packages marked as broken and skipped:
+
+- gnome.gnome-books
+- gnome.gnome-documents
+- kexi
+- kotatogram-desktop
+- kotatogram-desktop-with-webkit
+- libsForQt5.neochat
+- libsForQt5.spacebar
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadi-mime
+- libsForQt512.akonadi-notes
+- libsForQt512.akonadi-search
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.alkimia
+- libsForQt512.angelfish
+- libsForQt512.ark
+- libsForQt512.aura-browser
+- libsForQt512.baloo
+- libsForQt512.baloo-widgets
+- libsForQt512.bismuth
+- libsForQt512.bluedevil
+- libsForQt512.bomber
+- libsForQt512.bovo
+- libsForQt512.breeze-grub
+- libsForQt512.breeze-gtk
+- libsForQt512.breeze-plymouth
+- libsForQt512.breeze-qt5
+- libsForQt512.buho
+- libsForQt512.calendarsupport
+- libsForQt512.clip
+- libsForQt512.communicator
+- libsForQt512.discover
+- libsForQt512.dolphin
+- libsForQt512.dolphin-plugins
+- libsForQt512.dragon
+- libsForQt512.elisa
+- libsForQt512.eventviews
+- libsForQt512.falkon
+- libsForQt512.ffmpegthumbs
+- libsForQt512.filelight
+- libsForQt512.frameworkintegration
+- libsForQt512.granatier
+- libsForQt512.grantleetheme
+- libsForQt512.gwenview
+- libsForQt512.incidenceeditor
+- libsForQt512.index
+- libsForQt512.k3b
+- libsForQt512.kaccounts-integration
+- libsForQt512.kaccounts-providers
+- libsForQt512.kactivities
+- libsForQt512.kactivities-stats
+- libsForQt512.kactivitymanagerd
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kalendar
+- libsForQt512.kalzium
+- libsForQt512.kamoso
+- libsForQt512.kapman
+- libsForQt512.kapptemplate
+- libsForQt512.kate
+- libsForQt512.katomic
+- libsForQt512.kblackbox
+- libsForQt512.kblocks
+- libsForQt512.kbookmarks
+- libsForQt512.kbounce
+- libsForQt512.kbreakout
+- libsForQt512.kcachegrind
+- libsForQt512.kcalc
+- libsForQt512.kcalutils
+- libsForQt512.kcharselect
+- libsForQt512.kclock
+- libsForQt512.kcmutils
+- libsForQt512.kcolorchooser
+- libsForQt512.kconfigwidgets
+- libsForQt512.kdav
+- libsForQt512.kde-cli-tools
+- libsForQt512.kde-gtk-config
+- libsForQt512.kde2-decoration
+- libsForQt512.kdeclarative
+- libsForQt512.kdeconnect-kde
+- libsForQt512.kdecoration
+- libsForQt512.kdegraphics-mobipocket
+- libsForQt512.kdegraphics-thumbnailers
+- libsForQt512.kdelibs4support
+- libsForQt512.kdenetwork-filesharing
+- libsForQt512.kdenlive
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kdesignerplugin
+- libsForQt512.kdev-php
+- libsForQt512.kdev-python
+- libsForQt512.kdevelop-unwrapped
+- libsForQt512.kdewebkit
+- libsForQt512.kdf
+- libsForQt512.kdialog
+- libsForQt512.kdiamond
+- libsForQt512.keditbookmarks
+- libsForQt512.kfind
+- libsForQt512.kfloppy
+- libsForQt512.kgamma5
+- libsForQt512.kgeography
+- libsForQt512.kget
+- libsForQt512.kgpg
+- libsForQt512.kguiaddons
+- libsForQt512.khelpcenter
+- libsForQt512.khotkeys
+- libsForQt512.khtml
+- libsForQt512.kiconthemes
+- libsForQt512.kidentitymanagement
+- libsForQt512.kig
+- libsForQt512.kigo
+- libsForQt512.killbots
+- libsForQt512.kimap
+- libsForQt512.kinfocenter
+- libsForQt512.kinit
+- libsForQt512.kio
+- libsForQt512.kio-extras
+- libsForQt512.kio-gdrive
+- libsForQt512.kipi-plugins
+- libsForQt512.kldap
+- libsForQt512.kleopatra
+- libsForQt512.klettres
+- libsForQt512.klines
+- libsForQt512.kmag
+- libsForQt512.kmahjongg
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.kmediaplayer
+- libsForQt512.kmenuedit
+- libsForQt512.kmines
+- libsForQt512.kmix
+- libsForQt512.kmousetool
+- libsForQt512.kmplot
+- libsForQt512.knavalbattle
+- libsForQt512.knetwalk
+- libsForQt512.knewstuff
+- libsForQt512.knights
+- libsForQt512.knotes
+- libsForQt512.knotifyconfig
+- libsForQt512.koko
+- libsForQt512.kolf
+- libsForQt512.kollision
+- libsForQt512.kolourpaint
+- libsForQt512.kompare
+- libsForQt512.konqueror
+- libsForQt512.konquest
+- libsForQt512.konsole
+- libsForQt512.kontact
+- libsForQt512.kontactinterface
+- libsForQt512.konversation
+- libsForQt512.korganizer
+- libsForQt512.kparts
+- libsForQt512.kpat
+- libsForQt512.kpimtextedit
+- libsForQt512.kpipewire
+- libsForQt512.kproperty
+- libsForQt512.kpurpose
+- libsForQt512.krdc
+- libsForQt512.kreport
+- libsForQt512.kreversi
+- libsForQt512.krfb
+- libsForQt512.krohnkite
+- libsForQt512.kross
+- libsForQt512.kruler
+- libsForQt512.krunner
+- libsForQt512.krunner-symbols
+- libsForQt512.kscreen
+- libsForQt512.kscreenlocker
+- libsForQt512.kshisen
+- libsForQt512.ksmtp
+- libsForQt512.kspaceduel
+- libsForQt512.ksquares
+- libsForQt512.ksshaskpass
+- libsForQt512.ksudoku
+- libsForQt512.ksystemlog
+- libsForQt512.ksystemstats
+- libsForQt512.kteatime
+- libsForQt512.ktexteditor
+- libsForQt512.ktextwidgets
+- libsForQt512.ktimer
+- libsForQt512.ktnef
+- libsForQt512.ktorrent
+- libsForQt512.ktouch
+- libsForQt512.ktrip
+- libsForQt512.kturtle
+- libsForQt512.kwallet
+- libsForQt512.kwallet-pam
+- libsForQt512.kwalletmanager
+- libsForQt512.kwave
+- libsForQt512.kwayland
+- libsForQt512.kwayland-integration
+- libsForQt512.kweather
+- libsForQt512.kwin
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.kwrited
+- libsForQt512.kxmlgui
+- libsForQt512.kxmlrpcclient
+- libsForQt512.layer-shell-qt
+- libsForQt512.libgravatar
+- libsForQt512.libkcddb
+- libsForQt512.libkdegames
+- libsForQt512.libkdepim
+- libsForQt512.libkgapi
+- libsForQt512.libkipi
+- libsForQt512.libkleo
+- libsForQt512.libkmahjongg
+- libsForQt512.libkomparediff2
+- libsForQt512.libksane
+- libsForQt512.libkscreen
+- libsForQt512.libksieve
+- libsForQt512.libksysguard
+- libsForQt512.libktorrent
+- libsForQt512.lightly
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.marble
+- libsForQt512.mauikit-accounts
+- libsForQt512.mauikit-filebrowsing
+- libsForQt512.mauikit-imagetools
+- libsForQt512.mauikit-texteditor
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.milou
+- libsForQt512.neochat
+- libsForQt512.nota
+- libsForQt512.okular
+- libsForQt512.oxygen
+- libsForQt512.parachute
+- libsForQt512.picmi
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt512.pix
+- libsForQt512.plank-player
+- libsForQt512.plasma-applet-caffeine-plus
+- libsForQt512.plasma-applet-virtual-desktop-bar
+- libsForQt512.plasma-bigscreen
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-framework
+- libsForQt512.plasma-integration
+- libsForQt512.plasma-mobile
+- libsForQt512.plasma-nano
+- libsForQt512.plasma-nm
+- libsForQt512.plasma-pa
+- libsForQt512.plasma-remotecontrollers
+- libsForQt512.plasma-sdk
+- libsForQt512.plasma-settings
+- libsForQt512.plasma-systemmonitor
+- libsForQt512.plasma-thunderbolt
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-wayland-protocols
+- libsForQt512.plasma-workspace
+- libsForQt512.plasma-workspace-wallpapers
+- libsForQt512.plasmatube
+- libsForQt512.polkit-kde-agent
+- libsForQt512.powerdevil
+- libsForQt512.print-manager
+- libsForQt512.qqc2-breeze-style
+- libsForQt512.qqc2-desktop-style
+- libsForQt512.qtcurve
+- libsForQt512.rocs
+- libsForQt512.sddm-kcm
+- libsForQt512.shelf
+- libsForQt512.skanlite
+- libsForQt512.skanpage
+- libsForQt512.spacebar
+- libsForQt512.spectacle
+- libsForQt512.systemsettings
+- libsForQt512.umbrello
+- libsForQt512.vvave
+- libsForQt512.xdg-desktop-portal-kde
+- libsForQt512.yakuake
+- libsForQt512.zanshin
+- libsForQt514.akonadi
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-calendar-tools
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadi-mime
+- libsForQt514.akonadi-notes
+- libsForQt514.akonadi-search
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.alkimia
+- libsForQt514.angelfish
+- libsForQt514.ark
+- libsForQt514.aura-browser
+- libsForQt514.baloo
+- libsForQt514.baloo-widgets
+- libsForQt514.bismuth
+- libsForQt514.bluedevil
+- libsForQt514.bomber
+- libsForQt514.bovo
+- libsForQt514.breeze-grub
+- libsForQt514.breeze-gtk
+- libsForQt514.breeze-plymouth
+- libsForQt514.breeze-qt5
+- libsForQt514.buho
+- libsForQt514.calendarsupport
+- libsForQt514.clip
+- libsForQt514.communicator
+- libsForQt514.discover
+- libsForQt514.dolphin
+- libsForQt514.dolphin-plugins
+- libsForQt514.dragon
+- libsForQt514.elisa
+- libsForQt514.eventviews
+- libsForQt514.falkon
+- libsForQt514.ffmpegthumbs
+- libsForQt514.filelight
+- libsForQt514.frameworkintegration
+- libsForQt514.granatier
+- libsForQt514.grantleetheme
+- libsForQt514.gwenview
+- libsForQt514.incidenceeditor
+- libsForQt514.index
+- libsForQt514.k3b
+- libsForQt514.kaccounts-integration
+- libsForQt514.kaccounts-providers
+- libsForQt514.kactivities
+- libsForQt514.kactivities-stats
+- libsForQt514.kactivitymanagerd
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kalendar
+- libsForQt514.kalzium
+- libsForQt514.kamoso
+- libsForQt514.kapman
+- libsForQt514.kapptemplate
+- libsForQt514.kate
+- libsForQt514.katomic
+- libsForQt514.kblackbox
+- libsForQt514.kblocks
+- libsForQt514.kbookmarks
+- libsForQt514.kbounce
+- libsForQt514.kbreakout
+- libsForQt514.kcachegrind
+- libsForQt514.kcalc
+- libsForQt514.kcalutils
+- libsForQt514.kcharselect
+- libsForQt514.kclock
+- libsForQt514.kcmutils
+- libsForQt514.kcolorchooser
+- libsForQt514.kconfigwidgets
+- libsForQt514.kdav
+- libsForQt514.kde-cli-tools
+- libsForQt514.kde-gtk-config
+- libsForQt514.kde2-decoration
+- libsForQt514.kdeclarative
+- libsForQt514.kdeconnect-kde
+- libsForQt514.kdecoration
+- libsForQt514.kdegraphics-mobipocket
+- libsForQt514.kdegraphics-thumbnailers
+- libsForQt514.kdelibs4support
+- libsForQt514.kdenetwork-filesharing
+- libsForQt514.kdenlive
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kdesignerplugin
+- libsForQt514.kdev-php
+- libsForQt514.kdev-python
+- libsForQt514.kdevelop-unwrapped
+- libsForQt514.kdewebkit
+- libsForQt514.kdf
+- libsForQt514.kdialog
+- libsForQt514.kdiamond
+- libsForQt514.keditbookmarks
+- libsForQt514.kfind
+- libsForQt514.kfloppy
+- libsForQt514.kgamma5
+- libsForQt514.kgeography
+- libsForQt514.kget
+- libsForQt514.kgpg
+- libsForQt514.kguiaddons
+- libsForQt514.khelpcenter
+- libsForQt514.khotkeys
+- libsForQt514.khtml
+- libsForQt514.kiconthemes
+- libsForQt514.kidentitymanagement
+- libsForQt514.kig
+- libsForQt514.kigo
+- libsForQt514.killbots
+- libsForQt514.kimap
+- libsForQt514.kinfocenter
+- libsForQt514.kinit
+- libsForQt514.kio
+- libsForQt514.kio-extras
+- libsForQt514.kio-gdrive
+- libsForQt514.kipi-plugins
+- libsForQt514.kldap
+- libsForQt514.kleopatra
+- libsForQt514.klettres
+- libsForQt514.klines
+- libsForQt514.kmag
+- libsForQt514.kmahjongg
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.kmediaplayer
+- libsForQt514.kmenuedit
+- libsForQt514.kmines
+- libsForQt514.kmix
+- libsForQt514.kmousetool
+- libsForQt514.kmplot
+- libsForQt514.knavalbattle
+- libsForQt514.knetwalk
+- libsForQt514.knewstuff
+- libsForQt514.knights
+- libsForQt514.knotes
+- libsForQt514.knotifyconfig
+- libsForQt514.koko
+- libsForQt514.kolf
+- libsForQt514.kollision
+- libsForQt514.kolourpaint
+- libsForQt514.kompare
+- libsForQt514.konqueror
+- libsForQt514.konquest
+- libsForQt514.konsole
+- libsForQt514.kontact
+- libsForQt514.kontactinterface
+- libsForQt514.konversation
+- libsForQt514.korganizer
+- libsForQt514.kparts
+- libsForQt514.kpat
+- libsForQt514.kpimtextedit
+- libsForQt514.kpipewire
+- libsForQt514.kproperty
+- libsForQt514.kpurpose
+- libsForQt514.krdc
+- libsForQt514.kreport
+- libsForQt514.kreversi
+- libsForQt514.krfb
+- libsForQt514.krohnkite
+- libsForQt514.kross
+- libsForQt514.kruler
+- libsForQt514.krunner
+- libsForQt514.krunner-symbols
+- libsForQt514.kscreen
+- libsForQt514.kscreenlocker
+- libsForQt514.kshisen
+- libsForQt514.ksmtp
+- libsForQt514.kspaceduel
+- libsForQt514.ksquares
+- libsForQt514.ksshaskpass
+- libsForQt514.ksudoku
+- libsForQt514.ksystemlog
+- libsForQt514.ksystemstats
+- libsForQt514.kteatime
+- libsForQt514.ktexteditor
+- libsForQt514.ktextwidgets
+- libsForQt514.ktimer
+- libsForQt514.ktnef
+- libsForQt514.ktorrent
+- libsForQt514.ktouch
+- libsForQt514.ktrip
+- libsForQt514.kturtle
+- libsForQt514.kwallet
+- libsForQt514.kwallet-pam
+- libsForQt514.kwalletmanager
+- libsForQt514.kwave
+- libsForQt514.kwayland
+- libsForQt514.kwayland-integration
+- libsForQt514.kweather
+- libsForQt514.kwin
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.kwrited
+- libsForQt514.kxmlgui
+- libsForQt514.kxmlrpcclient
+- libsForQt514.layer-shell-qt
+- libsForQt514.libgravatar
+- libsForQt514.libkcddb
+- libsForQt514.libkdegames
+- libsForQt514.libkdepim
+- libsForQt514.libkgapi
+- libsForQt514.libkipi
+- libsForQt514.libkleo
+- libsForQt514.libkmahjongg
+- libsForQt514.libkomparediff2
+- libsForQt514.libksane
+- libsForQt514.libkscreen
+- libsForQt514.libksieve
+- libsForQt514.libksysguard
+- libsForQt514.libktorrent
+- libsForQt514.lightly
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.marble
+- libsForQt514.mauikit-accounts
+- libsForQt514.mauikit-filebrowsing
+- libsForQt514.mauikit-imagetools
+- libsForQt514.mauikit-texteditor
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.milou
+- libsForQt514.neochat
+- libsForQt514.nota
+- libsForQt514.okular
+- libsForQt514.oxygen
+- libsForQt514.parachute
+- libsForQt514.picmi
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- libsForQt514.pix
+- libsForQt514.plank-player
+- libsForQt514.plasma-applet-caffeine-plus
+- libsForQt514.plasma-applet-virtual-desktop-bar
+- libsForQt514.plasma-bigscreen
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-framework
+- libsForQt514.plasma-integration
+- libsForQt514.plasma-mobile
+- libsForQt514.plasma-nano
+- libsForQt514.plasma-nm
+- libsForQt514.plasma-pa
+- libsForQt514.plasma-remotecontrollers
+- libsForQt514.plasma-sdk
+- libsForQt514.plasma-settings
+- libsForQt514.plasma-systemmonitor
+- libsForQt514.plasma-thunderbolt
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-wayland-protocols
+- libsForQt514.plasma-workspace
+- libsForQt514.plasma-workspace-wallpapers
+- libsForQt514.plasmatube
+- libsForQt514.polkit-kde-agent
+- libsForQt514.powerdevil
+- libsForQt514.print-manager
+- libsForQt514.qqc2-breeze-style
+- libsForQt514.qqc2-desktop-style
+- libsForQt514.qtcurve
+- libsForQt514.rocs
+- libsForQt514.sddm-kcm
+- libsForQt514.shelf
+- libsForQt514.skanlite
+- libsForQt514.skanpage
+- libsForQt514.spacebar
+- libsForQt514.spectacle
+- libsForQt514.systemsettings
+- libsForQt514.umbrello
+- libsForQt514.vvave
+- libsForQt514.xdg-desktop-portal-kde
+- libsForQt514.yakuake
+- libsForQt514.zanshin
+- libsForQt515.neochat
+- libsForQt515.spacebar
+- libsForQt5_openssl_1_1.neochat
+- libsForQt5_openssl_1_1.spacebar
+- pantheon.evince
+- plasma5Packages.neochat
+- plasma5Packages.spacebar
+- semantik
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  387 packages failed to build:
+
+- ajour
+- calligra
+- digikam
+- fcitx5-configtool
+- fcitx5-with-addons
+- gmic-qt-krita
+- gnome.sushi
+- goverlay
+- kaffeine
+- kaidan
+- kdiff3
+- kgraphviewer
+- kmymoney
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kphotoalbum
+- krename
+- krita
+- krunner-pass
+- kstars
+- latte-dock
+- libreoffice-qt
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-snes
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.citra
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx_rearmed
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.quicknes
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.yabause
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-import-wizard (libsForQt515.akonadi-import-wizard ,plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadi-search (libsForQt515.akonadi-search ,plasma5Packages.akonadi-search)
+- libsForQt5.akonadiconsole (libsForQt515.akonadiconsole ,plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (libsForQt515.akregator ,plasma5Packages.akregator)
+- libsForQt5.alkimia (libsForQt515.alkimia ,plasma5Packages.alkimia)
+- libsForQt5.angelfish (libsForQt515.angelfish ,plasma5Packages.angelfish)
+- libsForQt5.bismuth (libsForQt515.bismuth ,plasma5Packages.bismuth)
+- libsForQt5.bluedevil (libsForQt515.bluedevil ,plasma5Packages.bluedevil)
+- libsForQt5.breeze-gtk (libsForQt515.breeze-gtk ,plasma5Packages.breeze-gtk)
+- libsForQt5.breeze-qt5 (libsForQt515.breeze-qt5 ,plasma5Packages.breeze-qt5)
+- libsForQt5.buho (libsForQt515.buho ,plasma5Packages.buho)
+- libsForQt5.calendarsupport (libsForQt515.calendarsupport ,plasma5Packages.calendarsupport)
+- libsForQt5.clip (libsForQt515.clip ,plasma5Packages.clip)
+- libsForQt5.communicator (libsForQt515.communicator ,plasma5Packages.communicator)
+- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+- libsForQt5.dolphin (libsForQt515.dolphin ,plasma5Packages.dolphin)
+- libsForQt5.dolphin-plugins (libsForQt515.dolphin-plugins ,plasma5Packages.dolphin-plugins)
+- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
+- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
+- libsForQt5.eventviews (libsForQt515.eventviews ,plasma5Packages.eventviews)
+- libsForQt5.falkon (libsForQt515.falkon ,plasma5Packages.falkon)
+- libsForQt5.gwenview (libsForQt515.gwenview ,plasma5Packages.gwenview)
+- libsForQt5.incidenceeditor (libsForQt515.incidenceeditor ,plasma5Packages.incidenceeditor)
+- libsForQt5.index (libsForQt515.index ,plasma5Packages.index)
+- libsForQt5.k3b (libsForQt515.k3b ,plasma5Packages.k3b)
+- libsForQt5.kaddressbook (libsForQt515.kaddressbook ,plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (libsForQt515.kalarm ,plasma5Packages.kalarm)
+- libsForQt5.kalendar (libsForQt515.kalendar ,plasma5Packages.kalendar)
+- libsForQt5.kamoso (libsForQt515.kamoso ,plasma5Packages.kamoso)
+- libsForQt5.kate (libsForQt515.kate ,plasma5Packages.kate)
+- libsForQt5.kcalc (libsForQt515.kcalc ,plasma5Packages.kcalc)
+- libsForQt5.kclock (libsForQt515.kclock ,plasma5Packages.kclock)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.kdeconnect-kde (libsForQt515.kdeconnect-kde ,plasma5Packages.kdeconnect-kde)
+- libsForQt5.kdelibs4support (libsForQt515.kdelibs4support ,plasma5Packages.kdelibs4support)
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.kdepim-addons (libsForQt515.kdepim-addons ,plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (libsForQt515.kdepim-runtime ,plasma5Packages.kdepim-runtime)
+- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (libsForQt515.kdev-php ,plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (libsForQt515.kdev-python ,plasma5Packages.kdev-python)
+- libsForQt5.kdevelop-unwrapped (libsForQt515.kdevelop-unwrapped ,plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.kdialog (libsForQt515.kdialog ,plasma5Packages.kdialog)
+- libsForQt5.kget (libsForQt515.kget ,plasma5Packages.kget)
+- libsForQt5.khelpcenter (libsForQt515.khelpcenter ,plasma5Packages.khelpcenter)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
+- libsForQt5.kinit (libsForQt515.kinit ,plasma5Packages.kinit)
+- libsForQt5.kmail (libsForQt515.kmail ,plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (libsForQt515.kmail-account-wizard ,plasma5Packages.kmail-account-wizard)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.kmix (libsForQt515.kmix ,plasma5Packages.kmix)
+- libsForQt5.knights (libsForQt515.knights ,plasma5Packages.knights)
+- libsForQt5.knotes (libsForQt515.knotes ,plasma5Packages.knotes)
+- libsForQt5.koko (libsForQt515.koko ,plasma5Packages.koko)
+- libsForQt5.konqueror (libsForQt515.konqueror ,plasma5Packages.konqueror)
+- libsForQt5.konsole (libsForQt515.konsole ,plasma5Packages.konsole)
+- libsForQt5.kontact (libsForQt515.kontact ,plasma5Packages.kontact)
+- libsForQt5.korganizer (libsForQt515.korganizer ,plasma5Packages.korganizer)
+- libsForQt5.kpurpose (libsForQt515.kpurpose ,plasma5Packages.kpurpose)
+- libsForQt5.kreport (libsForQt515.kreport ,plasma5Packages.kreport)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.krunner (libsForQt515.krunner ,plasma5Packages.krunner)
+- libsForQt5.krunner-symbols (libsForQt515.krunner-symbols ,plasma5Packages.krunner-symbols)
+- libsForQt5.kscreen (libsForQt515.kscreen ,plasma5Packages.kscreen)
+- libsForQt5.kscreenlocker (libsForQt515.kscreenlocker ,plasma5Packages.kscreenlocker)
+- libsForQt5.ksystemstats (libsForQt515.ksystemstats ,plasma5Packages.ksystemstats)
+- libsForQt5.ktorrent (libsForQt515.ktorrent ,plasma5Packages.ktorrent)
+- libsForQt5.ktrip (libsForQt515.ktrip ,plasma5Packages.ktrip)
+- libsForQt5.kweather (libsForQt515.kweather ,plasma5Packages.kweather)
+- libsForQt5.kwin (libsForQt515.kwin ,plasma5Packages.kwin)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.libgravatar (libsForQt515.libgravatar ,plasma5Packages.libgravatar)
+- libsForQt5.libkdepim (libsForQt515.libkdepim ,plasma5Packages.libkdepim)
+- libsForQt5.libksieve (libsForQt515.libksieve ,plasma5Packages.libksieve)
+- libsForQt5.libksysguard (libsForQt515.libksysguard ,plasma5Packages.libksysguard)
+- libsForQt5.libktorrent (libsForQt515.libktorrent ,plasma5Packages.libktorrent)
+- libsForQt5.lightly (libsForQt515.lightly ,plasma5Packages.lightly)
+- libsForQt5.mailcommon (libsForQt515.mailcommon ,plasma5Packages.mailcommon)
+- libsForQt5.mailimporter (libsForQt515.mailimporter ,plasma5Packages.mailimporter)
+- libsForQt5.marble (libsForQt515.marble ,plasma5Packages.marble)
+- libsForQt5.mauikit-accounts (libsForQt515.mauikit-accounts ,plasma5Packages.mauikit-accounts)
+- libsForQt5.mauikit-filebrowsing (libsForQt515.mauikit-filebrowsing ,plasma5Packages.mauikit-filebrowsing)
+- libsForQt5.mauikit-imagetools (libsForQt515.mauikit-imagetools ,plasma5Packages.mauikit-imagetools)
+- libsForQt5.mauikit-texteditor (libsForQt515.mauikit-texteditor ,plasma5Packages.mauikit-texteditor)
+- libsForQt5.mbox-importer (libsForQt515.mbox-importer ,plasma5Packages.mbox-importer)
+- libsForQt5.messagelib (libsForQt515.messagelib ,plasma5Packages.messagelib)
+- libsForQt5.milou (libsForQt515.milou ,plasma5Packages.milou)
+- libsForQt5.nota (libsForQt515.nota ,plasma5Packages.nota)
+- libsForQt5.okular (libsForQt515.okular ,plasma5Packages.okular)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.picmi (libsForQt515.picmi ,plasma5Packages.picmi)
+- libsForQt5.pim-data-exporter (libsForQt515.pim-data-exporter ,plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (libsForQt515.pim-sieve-editor ,plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (libsForQt515.pimcommon ,plasma5Packages.pimcommon)
+- libsForQt5.pix (libsForQt515.pix ,plasma5Packages.pix)
+- libsForQt5.plasma-applet-caffeine-plus (libsForQt515.plasma-applet-caffeine-plus ,plasma5Packages.plasma-applet-caffeine-plus)
+- libsForQt5.plasma-applet-virtual-desktop-bar (libsForQt515.plasma-applet-virtual-desktop-bar ,plasma5Packages.plasma-applet-virtual-desktop-bar)
+- libsForQt5.plasma-bigscreen (libsForQt515.plasma-bigscreen ,plasma5Packages.plasma-bigscreen)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-framework (libsForQt515.plasma-framework ,plasma5Packages.plasma-framework)
+- libsForQt5.plasma-integration (libsForQt515.plasma-integration ,plasma5Packages.plasma-integration)
+- libsForQt5.plasma-mobile (libsForQt515.plasma-mobile ,plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-nano (libsForQt515.plasma-nano ,plasma5Packages.plasma-nano)
+- libsForQt5.plasma-nm (libsForQt515.plasma-nm ,plasma5Packages.plasma-nm)
+- libsForQt5.plasma-pa (libsForQt515.plasma-pa ,plasma5Packages.plasma-pa)
+- libsForQt5.plasma-remotecontrollers (libsForQt515.plasma-remotecontrollers ,plasma5Packages.plasma-remotecontrollers)
+- libsForQt5.plasma-sdk (libsForQt515.plasma-sdk ,plasma5Packages.plasma-sdk)
+- libsForQt5.plasma-settings (libsForQt515.plasma-settings ,plasma5Packages.plasma-settings)
+- libsForQt5.plasma-systemmonitor (libsForQt515.plasma-systemmonitor ,plasma5Packages.plasma-systemmonitor)
+- libsForQt5.plasma-thunderbolt (libsForQt515.plasma-thunderbolt ,plasma5Packages.plasma-thunderbolt)
+- libsForQt5.plasma-vault (libsForQt515.plasma-vault ,plasma5Packages.plasma-vault)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.plasmatube (libsForQt515.plasmatube ,plasma5Packages.plasmatube)
+- libsForQt5.polkit-kde-agent (libsForQt515.polkit-kde-agent ,plasma5Packages.polkit-kde-agent)
+- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
+- libsForQt5.print-manager (libsForQt515.print-manager ,plasma5Packages.print-manager)
+- libsForQt5.qqc2-breeze-style (libsForQt515.qqc2-breeze-style ,plasma5Packages.qqc2-breeze-style)
+- libsForQt5.qqc2-desktop-style (libsForQt515.qqc2-desktop-style ,plasma5Packages.qqc2-desktop-style)
+- libsForQt5.qtcurve (libsForQt515.qtcurve ,plasma5Packages.qtcurve)
+- libsForQt5.sddm-kcm (libsForQt515.sddm-kcm ,plasma5Packages.sddm-kcm)
+- libsForQt5.shelf (libsForQt515.shelf ,plasma5Packages.shelf)
+- libsForQt5.skanlite (libsForQt515.skanlite ,plasma5Packages.skanlite)
+- libsForQt5.skanpage (libsForQt515.skanpage ,plasma5Packages.skanpage)
+- libsForQt5.spectacle (libsForQt515.spectacle ,plasma5Packages.spectacle)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- libsForQt5.umbrello (libsForQt515.umbrello ,plasma5Packages.umbrello)
+- libsForQt5.vvave (libsForQt515.vvave ,plasma5Packages.vvave)
+- libsForQt5.xdg-desktop-portal-kde (libsForQt515.xdg-desktop-portal-kde ,plasma5Packages.xdg-desktop-portal-kde)
+- libsForQt5.yakuake (libsForQt515.yakuake ,plasma5Packages.yakuake)
+- libsForQt5.zanshin (libsForQt515.zanshin ,plasma5Packages.zanshin)
+- libsForQt5_openssl_1_1.akonadi-calendar-tools
+- libsForQt5_openssl_1_1.akonadi-import-wizard
+- libsForQt5_openssl_1_1.akonadi-search
+- libsForQt5_openssl_1_1.akonadiconsole
+- libsForQt5_openssl_1_1.akregator
+- libsForQt5_openssl_1_1.alkimia
+- libsForQt5_openssl_1_1.angelfish
+- libsForQt5_openssl_1_1.bismuth
+- libsForQt5_openssl_1_1.bluedevil
+- libsForQt5_openssl_1_1.breeze-gtk
+- libsForQt5_openssl_1_1.breeze-qt5
+- libsForQt5_openssl_1_1.buho
+- libsForQt5_openssl_1_1.calendarsupport
+- libsForQt5_openssl_1_1.clip
+- libsForQt5_openssl_1_1.communicator
+- libsForQt5_openssl_1_1.discover
+- libsForQt5_openssl_1_1.dolphin
+- libsForQt5_openssl_1_1.dolphin-plugins
+- libsForQt5_openssl_1_1.dragon
+- libsForQt5_openssl_1_1.elisa
+- libsForQt5_openssl_1_1.eventviews
+- libsForQt5_openssl_1_1.falkon
+- libsForQt5_openssl_1_1.gwenview
+- libsForQt5_openssl_1_1.incidenceeditor
+- libsForQt5_openssl_1_1.index
+- libsForQt5_openssl_1_1.k3b
+- libsForQt5_openssl_1_1.kaddressbook
+- libsForQt5_openssl_1_1.kalarm
+- libsForQt5_openssl_1_1.kalendar
+- libsForQt5_openssl_1_1.kamoso
+- libsForQt5_openssl_1_1.kate
+- libsForQt5_openssl_1_1.kcalc
+- libsForQt5_openssl_1_1.kclock
+- libsForQt5_openssl_1_1.kde-cli-tools
+- libsForQt5_openssl_1_1.kdeconnect-kde
+- libsForQt5_openssl_1_1.kdelibs4support
+- libsForQt5_openssl_1_1.kdenlive
+- libsForQt5_openssl_1_1.kdepim-addons
+- libsForQt5_openssl_1_1.kdepim-runtime
+- libsForQt5_openssl_1_1.kdeplasma-addons
+- libsForQt5_openssl_1_1.kdev-php
+- libsForQt5_openssl_1_1.kdev-python
+- libsForQt5_openssl_1_1.kdevelop-unwrapped
+- libsForQt5_openssl_1_1.kdialog
+- libsForQt5_openssl_1_1.kget
+- libsForQt5_openssl_1_1.khelpcenter
+- libsForQt5_openssl_1_1.khotkeys
+- libsForQt5_openssl_1_1.kinfocenter
+- libsForQt5_openssl_1_1.kinit
+- libsForQt5_openssl_1_1.kmail
+- libsForQt5_openssl_1_1.kmail-account-wizard
+- libsForQt5_openssl_1_1.kmenuedit
+- libsForQt5_openssl_1_1.kmix
+- libsForQt5_openssl_1_1.knights
+- libsForQt5_openssl_1_1.knotes
+- libsForQt5_openssl_1_1.koko
+- libsForQt5_openssl_1_1.konqueror
+- libsForQt5_openssl_1_1.konsole
+- libsForQt5_openssl_1_1.kontact
+- libsForQt5_openssl_1_1.korganizer
+- libsForQt5_openssl_1_1.kpurpose
+- libsForQt5_openssl_1_1.kreport
+- libsForQt5_openssl_1_1.krohnkite
+- libsForQt5_openssl_1_1.krunner
+- libsForQt5_openssl_1_1.krunner-symbols
+- libsForQt5_openssl_1_1.kscreen
+- libsForQt5_openssl_1_1.kscreenlocker
+- libsForQt5_openssl_1_1.ksystemstats
+- libsForQt5_openssl_1_1.ktorrent
+- libsForQt5_openssl_1_1.ktrip
+- libsForQt5_openssl_1_1.kweather
+- libsForQt5_openssl_1_1.kwin
+- libsForQt5_openssl_1_1.kwin-dynamic-workspaces
+- libsForQt5_openssl_1_1.kwin-tiling
+- libsForQt5_openssl_1_1.libgravatar
+- libsForQt5_openssl_1_1.libkdepim
+- libsForQt5_openssl_1_1.libksieve
+- libsForQt5_openssl_1_1.libksysguard
+- libsForQt5_openssl_1_1.libktorrent
+- libsForQt5_openssl_1_1.lightly
+- libsForQt5_openssl_1_1.mailcommon
+- libsForQt5_openssl_1_1.mailimporter
+- libsForQt5_openssl_1_1.marble
+- libsForQt5_openssl_1_1.mauikit-accounts
+- libsForQt5_openssl_1_1.mauikit-filebrowsing
+- libsForQt5_openssl_1_1.mauikit-imagetools
+- libsForQt5_openssl_1_1.mauikit-texteditor
+- libsForQt5_openssl_1_1.mbox-importer
+- libsForQt5_openssl_1_1.messagelib
+- libsForQt5_openssl_1_1.milou
+- libsForQt5_openssl_1_1.nota
+- libsForQt5_openssl_1_1.okular
+- libsForQt5_openssl_1_1.parachute
+- libsForQt5_openssl_1_1.picmi
+- libsForQt5_openssl_1_1.pim-data-exporter
+- libsForQt5_openssl_1_1.pim-sieve-editor
+- libsForQt5_openssl_1_1.pimcommon
+- libsForQt5_openssl_1_1.pix
+- libsForQt5_openssl_1_1.plasma-applet-caffeine-plus
+- libsForQt5_openssl_1_1.plasma-applet-virtual-desktop-bar
+- libsForQt5_openssl_1_1.plasma-bigscreen
+- libsForQt5_openssl_1_1.plasma-browser-integration
+- libsForQt5_openssl_1_1.plasma-desktop
+- libsForQt5_openssl_1_1.plasma-disks
+- libsForQt5_openssl_1_1.plasma-framework
+- libsForQt5_openssl_1_1.plasma-integration
+- libsForQt5_openssl_1_1.plasma-mobile
+- libsForQt5_openssl_1_1.plasma-nano
+- libsForQt5_openssl_1_1.plasma-nm
+- libsForQt5_openssl_1_1.plasma-pa
+- libsForQt5_openssl_1_1.plasma-remotecontrollers
+- libsForQt5_openssl_1_1.plasma-sdk
+- libsForQt5_openssl_1_1.plasma-settings
+- libsForQt5_openssl_1_1.plasma-systemmonitor
+- libsForQt5_openssl_1_1.plasma-thunderbolt
+- libsForQt5_openssl_1_1.plasma-vault
+- libsForQt5_openssl_1_1.plasma-workspace
+- libsForQt5_openssl_1_1.plasmatube
+- libsForQt5_openssl_1_1.polkit-kde-agent
+- libsForQt5_openssl_1_1.powerdevil
+- libsForQt5_openssl_1_1.print-manager
+- libsForQt5_openssl_1_1.qqc2-breeze-style
+- libsForQt5_openssl_1_1.qqc2-desktop-style
+- libsForQt5_openssl_1_1.qtcurve
+- libsForQt5_openssl_1_1.rocs
+- libsForQt5_openssl_1_1.sddm-kcm
+- libsForQt5_openssl_1_1.shelf
+- libsForQt5_openssl_1_1.skanlite
+- libsForQt5_openssl_1_1.skanpage
+- libsForQt5_openssl_1_1.spectacle
+- libsForQt5_openssl_1_1.systemsettings
+- libsForQt5_openssl_1_1.umbrello
+- libsForQt5_openssl_1_1.vvave
+- libsForQt5_openssl_1_1.xdg-desktop-portal-kde
+- libsForQt5_openssl_1_1.yakuake
+- libsForQt5_openssl_1_1.zanshin
+- lightly-qt
+- lxqt.lxqt-panel
+- maia-icon-theme
+- mangareader
+- mangohud
+- massif-visualizer
+- metadata-cleaner
+- meteo
+- nextcloud-client
+- okteta
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- pentobi
+- plasma-applet-volumewin7mixer
+- plasma-pass
+- playbar2
+- quassel
+- quasselClient
+- redshift-plasma-applet
+- retroarch
+- retroarchFull
+- snippetpixie
+- syncthingtray
+- systemdgenie
+- tilix
+- trojita
+- wacomtablet
+- zombietrackergps
+
+  330 packages built:
+
+- appstream
+- bookworm
+- calamares
+- calamares-nixos
+- crow-translate
+- denemo
+- evince (gnome.evince)
+- gamemode
+- giara
+- glom
+- gnome-feeds
+- gnome.gnome-software
+- gnonograms
+- heaptrack
+- hotspot
+- k4dirstat
+- kcollectd
+- kio-fuse
+- ksmoothdock
+- libretro.atari800
+- libretro.beetle-saturn
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.mame2003
+- libretro.mame2016
+- libretro.neocd
+- libretro.prosystem
+- libretro.sameboy
+- libretro.snes9x2002
+- libretro.virtualjaguar
+- libsForQt5.akonadi (libsForQt515.akonadi ,plasma5Packages.akonadi)
+- libsForQt5.akonadi-calendar (libsForQt515.akonadi-calendar ,plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-contacts (libsForQt515.akonadi-contacts ,plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-mime (libsForQt515.akonadi-mime ,plasma5Packages.akonadi-mime)
+- libsForQt5.akonadi-notes (libsForQt515.akonadi-notes ,plasma5Packages.akonadi-notes)
+- libsForQt5.appstream-qt (libsForQt515.appstream-qt ,plasma5Packages.appstream-qt)
+- libsForQt5.ark (libsForQt515.ark ,plasma5Packages.ark)
+- libsForQt5.aura-browser (libsForQt515.aura-browser ,plasma5Packages.aura-browser)
+- libsForQt5.baloo (libsForQt515.baloo ,plasma5Packages.baloo)
+- libsForQt5.baloo-widgets (libsForQt515.baloo-widgets ,plasma5Packages.baloo-widgets)
+- libsForQt5.bomber (libsForQt515.bomber ,plasma5Packages.bomber)
+- libsForQt5.bovo (libsForQt515.bovo ,plasma5Packages.bovo)
+- libsForQt5.breeze-grub (libsForQt515.breeze-grub ,plasma5Packages.breeze-grub)
+- libsForQt5.breeze-plymouth (libsForQt515.breeze-plymouth ,plasma5Packages.breeze-plymouth)
+- libsForQt5.ffmpegthumbs (libsForQt515.ffmpegthumbs ,plasma5Packages.ffmpegthumbs)
+- libsForQt5.filelight (libsForQt515.filelight ,plasma5Packages.filelight)
+- libsForQt5.frameworkintegration (libsForQt515.frameworkintegration ,plasma5Packages.frameworkintegration)
+- libsForQt5.granatier (libsForQt515.granatier ,plasma5Packages.granatier)
+- libsForQt5.grantleetheme (libsForQt515.grantleetheme ,plasma5Packages.grantleetheme)
+- libsForQt5.kaccounts-integration (libsForQt515.kaccounts-integration ,plasma5Packages.kaccounts-integration)
+- libsForQt5.kaccounts-providers (libsForQt515.kaccounts-providers ,plasma5Packages.kaccounts-providers)
+- libsForQt5.kactivities (libsForQt515.kactivities ,plasma5Packages.kactivities)
+- libsForQt5.kactivities-stats (libsForQt515.kactivities-stats ,plasma5Packages.kactivities-stats)
+- libsForQt5.kactivitymanagerd (libsForQt515.kactivitymanagerd ,plasma5Packages.kactivitymanagerd)
+- libsForQt5.kalzium (libsForQt515.kalzium ,plasma5Packages.kalzium)
+- libsForQt5.kapman (libsForQt515.kapman ,plasma5Packages.kapman)
+- libsForQt5.kapptemplate (libsForQt515.kapptemplate ,plasma5Packages.kapptemplate)
+- libsForQt5.katomic (libsForQt515.katomic ,plasma5Packages.katomic)
+- libsForQt5.kblackbox (libsForQt515.kblackbox ,plasma5Packages.kblackbox)
+- libsForQt5.kblocks (libsForQt515.kblocks ,plasma5Packages.kblocks)
+- libsForQt5.kbookmarks (libsForQt515.kbookmarks ,plasma5Packages.kbookmarks)
+- libsForQt5.kbounce (libsForQt515.kbounce ,plasma5Packages.kbounce)
+- libsForQt5.kbreakout (libsForQt515.kbreakout ,plasma5Packages.kbreakout)
+- libsForQt5.kcachegrind (libsForQt515.kcachegrind ,plasma5Packages.kcachegrind)
+- libsForQt5.kcalutils (libsForQt515.kcalutils ,plasma5Packages.kcalutils)
+- libsForQt5.kcharselect (libsForQt515.kcharselect ,plasma5Packages.kcharselect)
+- libsForQt5.kcmutils (libsForQt515.kcmutils ,plasma5Packages.kcmutils)
+- libsForQt5.kcolorchooser (libsForQt515.kcolorchooser ,plasma5Packages.kcolorchooser)
+- libsForQt5.kconfigwidgets (libsForQt515.kconfigwidgets ,plasma5Packages.kconfigwidgets)
+- libsForQt5.kdav (libsForQt515.kdav ,plasma5Packages.kdav)
+- libsForQt5.kde-gtk-config (libsForQt515.kde-gtk-config ,plasma5Packages.kde-gtk-config)
+- libsForQt5.kde2-decoration (libsForQt515.kde2-decoration ,plasma5Packages.kde2-decoration)
+- libsForQt5.kdeclarative (libsForQt515.kdeclarative ,plasma5Packages.kdeclarative)
+- libsForQt5.kdecoration (libsForQt515.kdecoration ,plasma5Packages.kdecoration)
+- libsForQt5.kdegraphics-mobipocket (libsForQt515.kdegraphics-mobipocket ,plasma5Packages.kdegraphics-mobipocket)
+- libsForQt5.kdegraphics-thumbnailers (libsForQt515.kdegraphics-thumbnailers ,plasma5Packages.kdegraphics-thumbnailers)
+- libsForQt5.kdenetwork-filesharing (libsForQt515.kdenetwork-filesharing ,plasma5Packages.kdenetwork-filesharing)
+- libsForQt5.kdesignerplugin (libsForQt515.kdesignerplugin ,plasma5Packages.kdesignerplugin)
+- libsForQt5.kdewebkit (libsForQt515.kdewebkit ,plasma5Packages.kdewebkit)
+- libsForQt5.kdf (libsForQt515.kdf ,plasma5Packages.kdf)
+- libsForQt5.kdiamond (libsForQt515.kdiamond ,plasma5Packages.kdiamond)
+- libsForQt5.keditbookmarks (libsForQt515.keditbookmarks ,plasma5Packages.keditbookmarks)
+- libsForQt5.kfind (libsForQt515.kfind ,plasma5Packages.kfind)
+- libsForQt5.kfloppy (libsForQt515.kfloppy ,plasma5Packages.kfloppy)
+- libsForQt5.kgamma5 (libsForQt515.kgamma5 ,plasma5Packages.kgamma5)
+- libsForQt5.kgeography (libsForQt515.kgeography ,plasma5Packages.kgeography)
+- libsForQt5.kgpg (libsForQt515.kgpg ,plasma5Packages.kgpg)
+- libsForQt5.kguiaddons (libsForQt515.kguiaddons ,plasma5Packages.kguiaddons)
+- libsForQt5.khtml (libsForQt515.khtml ,plasma5Packages.khtml)
+- libsForQt5.kiconthemes (libsForQt515.kiconthemes ,plasma5Packages.kiconthemes)
+- libsForQt5.kidentitymanagement (libsForQt515.kidentitymanagement ,plasma5Packages.kidentitymanagement)
+- libsForQt5.kig (libsForQt515.kig ,plasma5Packages.kig)
+- libsForQt5.kigo (libsForQt515.kigo ,plasma5Packages.kigo)
+- libsForQt5.killbots (libsForQt515.killbots ,plasma5Packages.killbots)
+- libsForQt5.kimap (libsForQt515.kimap ,plasma5Packages.kimap)
+- libsForQt5.kio (libsForQt515.kio ,plasma5Packages.kio)
+- libsForQt5.kio-extras (libsForQt515.kio-extras ,plasma5Packages.kio-extras)
+- libsForQt5.kio-gdrive (libsForQt515.kio-gdrive ,plasma5Packages.kio-gdrive)
+- libsForQt5.kipi-plugins (libsForQt515.kipi-plugins ,plasma5Packages.kipi-plugins)
+- libsForQt5.kldap (libsForQt515.kldap ,plasma5Packages.kldap)
+- libsForQt5.kleopatra (libsForQt515.kleopatra ,plasma5Packages.kleopatra)
+- libsForQt5.klettres (libsForQt515.klettres ,plasma5Packages.klettres)
+- libsForQt5.klines (libsForQt515.klines ,plasma5Packages.klines)
+- libsForQt5.kmag (libsForQt515.kmag ,plasma5Packages.kmag)
+- libsForQt5.kmahjongg (libsForQt515.kmahjongg ,plasma5Packages.kmahjongg)
+- libsForQt5.kmailtransport (libsForQt515.kmailtransport ,plasma5Packages.kmailtransport)
+- libsForQt5.kmediaplayer (libsForQt515.kmediaplayer ,plasma5Packages.kmediaplayer)
+- libsForQt5.kmines (libsForQt515.kmines ,plasma5Packages.kmines)
+- libsForQt5.kmousetool (libsForQt515.kmousetool ,plasma5Packages.kmousetool)
+- libsForQt5.kmplot (libsForQt515.kmplot ,plasma5Packages.kmplot)
+- libsForQt5.knavalbattle (libsForQt515.knavalbattle ,plasma5Packages.knavalbattle)
+- libsForQt5.knetwalk (libsForQt515.knetwalk ,plasma5Packages.knetwalk)
+- libsForQt5.knewstuff (libsForQt515.knewstuff ,plasma5Packages.knewstuff)
+- libsForQt5.knotifyconfig (libsForQt515.knotifyconfig ,plasma5Packages.knotifyconfig)
+- libsForQt5.kolf (libsForQt515.kolf ,plasma5Packages.kolf)
+- libsForQt5.kollision (libsForQt515.kollision ,plasma5Packages.kollision)
+- libsForQt5.kolourpaint (libsForQt515.kolourpaint ,plasma5Packages.kolourpaint)
+- libsForQt5.kompare (libsForQt515.kompare ,plasma5Packages.kompare)
+- libsForQt5.konquest (libsForQt515.konquest ,plasma5Packages.konquest)
+- libsForQt5.kontactinterface (libsForQt515.kontactinterface ,plasma5Packages.kontactinterface)
+- libsForQt5.konversation (libsForQt515.konversation ,plasma5Packages.konversation)
+- libsForQt5.kparts (libsForQt515.kparts ,plasma5Packages.kparts)
+- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
+- libsForQt5.kpimtextedit (libsForQt515.kpimtextedit ,plasma5Packages.kpimtextedit)
+- libsForQt5.kpipewire (libsForQt515.kpipewire ,plasma5Packages.kpipewire)
+- libsForQt5.kproperty (libsForQt515.kproperty ,plasma5Packages.kproperty)
+- libsForQt5.krdc (libsForQt515.krdc ,plasma5Packages.krdc)
+- libsForQt5.kreversi (libsForQt515.kreversi ,plasma5Packages.kreversi)
+- libsForQt5.krfb (libsForQt515.krfb ,plasma5Packages.krfb)
+- libsForQt5.kross (libsForQt515.kross ,plasma5Packages.kross)
+- libsForQt5.kruler (libsForQt515.kruler ,plasma5Packages.kruler)
+- libsForQt5.kshisen (libsForQt515.kshisen ,plasma5Packages.kshisen)
+- libsForQt5.ksmtp (libsForQt515.ksmtp ,plasma5Packages.ksmtp)
+- libsForQt5.kspaceduel (libsForQt515.kspaceduel ,plasma5Packages.kspaceduel)
+- libsForQt5.ksquares (libsForQt515.ksquares ,plasma5Packages.ksquares)
+- libsForQt5.ksshaskpass (libsForQt515.ksshaskpass ,plasma5Packages.ksshaskpass)
+- libsForQt5.ksudoku (libsForQt515.ksudoku ,plasma5Packages.ksudoku)
+- libsForQt5.ksystemlog (libsForQt515.ksystemlog ,plasma5Packages.ksystemlog)
+- libsForQt5.kteatime (libsForQt515.kteatime ,plasma5Packages.kteatime)
+- libsForQt5.ktexteditor (libsForQt515.ktexteditor ,plasma5Packages.ktexteditor)
+- libsForQt5.ktextwidgets (libsForQt515.ktextwidgets ,plasma5Packages.ktextwidgets)
+- libsForQt5.ktimer (libsForQt515.ktimer ,plasma5Packages.ktimer)
+- libsForQt5.ktnef (libsForQt515.ktnef ,plasma5Packages.ktnef)
+- libsForQt5.ktouch (libsForQt515.ktouch ,plasma5Packages.ktouch)
+- libsForQt5.kturtle (libsForQt515.kturtle ,plasma5Packages.kturtle)
+- libsForQt5.kwallet (libsForQt515.kwallet ,plasma5Packages.kwallet)
+- libsForQt5.kwallet-pam (libsForQt515.kwallet-pam ,plasma5Packages.kwallet-pam)
+- libsForQt5.kwalletmanager (libsForQt515.kwalletmanager ,plasma5Packages.kwalletmanager)
+- libsForQt5.kwave (libsForQt515.kwave ,plasma5Packages.kwave)
+- libsForQt5.kwayland (libsForQt515.kwayland ,plasma5Packages.kwayland)
+- libsForQt5.kwayland-integration (libsForQt515.kwayland-integration ,plasma5Packages.kwayland-integration)
+- libsForQt5.kwrited (libsForQt515.kwrited ,plasma5Packages.kwrited)
+- libsForQt5.kxmlgui (libsForQt515.kxmlgui ,plasma5Packages.kxmlgui)
+- libsForQt5.kxmlrpcclient (libsForQt515.kxmlrpcclient ,plasma5Packages.kxmlrpcclient)
+- libsForQt5.layer-shell-qt (libsForQt515.layer-shell-qt ,plasma5Packages.layer-shell-qt)
+- libsForQt5.libkcddb (libsForQt515.libkcddb ,plasma5Packages.libkcddb)
+- libsForQt5.libkdegames (libsForQt515.libkdegames ,plasma5Packages.libkdegames)
+- libsForQt5.libkgapi (libsForQt515.libkgapi ,plasma5Packages.libkgapi)
+- libsForQt5.libkipi (libsForQt515.libkipi ,plasma5Packages.libkipi)
+- libsForQt5.libkleo (libsForQt515.libkleo ,plasma5Packages.libkleo)
+- libsForQt5.libkmahjongg (libsForQt515.libkmahjongg ,plasma5Packages.libkmahjongg)
+- libsForQt5.libkomparediff2 (libsForQt515.libkomparediff2 ,plasma5Packages.libkomparediff2)
+- libsForQt5.libksane (libsForQt515.libksane ,plasma5Packages.libksane)
+- libsForQt5.libkscreen (libsForQt515.libkscreen ,plasma5Packages.libkscreen)
+- libsForQt5.oxygen (libsForQt515.oxygen ,plasma5Packages.oxygen)
+- libsForQt5.plank-player (libsForQt515.plank-player ,plasma5Packages.plank-player)
+- libsForQt5.plasma-wayland-protocols (libsForQt515.plasma-wayland-protocols ,plasma5Packages.plasma-wayland-protocols)
+- libsForQt5.plasma-workspace-wallpapers (libsForQt515.plasma-workspace-wallpapers ,plasma5Packages.plasma-workspace-wallpapers)
+- libsForQt5.rocs (libsForQt515.rocs ,plasma5Packages.rocs)
+- libsForQt512.appstream-qt
+- libsForQt514.appstream-qt
+- libsForQt5_openssl_1_1.akonadi
+- libsForQt5_openssl_1_1.akonadi-calendar
+- libsForQt5_openssl_1_1.akonadi-contacts
+- libsForQt5_openssl_1_1.akonadi-mime
+- libsForQt5_openssl_1_1.akonadi-notes
+- libsForQt5_openssl_1_1.appstream-qt
+- libsForQt5_openssl_1_1.ark
+- libsForQt5_openssl_1_1.aura-browser
+- libsForQt5_openssl_1_1.baloo
+- libsForQt5_openssl_1_1.baloo-widgets
+- libsForQt5_openssl_1_1.bomber
+- libsForQt5_openssl_1_1.bovo
+- libsForQt5_openssl_1_1.breeze-grub
+- libsForQt5_openssl_1_1.breeze-plymouth
+- libsForQt5_openssl_1_1.ffmpegthumbs
+- libsForQt5_openssl_1_1.filelight
+- libsForQt5_openssl_1_1.frameworkintegration
+- libsForQt5_openssl_1_1.granatier
+- libsForQt5_openssl_1_1.grantleetheme
+- libsForQt5_openssl_1_1.kaccounts-integration
+- libsForQt5_openssl_1_1.kaccounts-providers
+- libsForQt5_openssl_1_1.kactivities
+- libsForQt5_openssl_1_1.kactivities-stats
+- libsForQt5_openssl_1_1.kactivitymanagerd
+- libsForQt5_openssl_1_1.kalzium
+- libsForQt5_openssl_1_1.kapman
+- libsForQt5_openssl_1_1.kapptemplate
+- libsForQt5_openssl_1_1.katomic
+- libsForQt5_openssl_1_1.kblackbox
+- libsForQt5_openssl_1_1.kblocks
+- libsForQt5_openssl_1_1.kbookmarks
+- libsForQt5_openssl_1_1.kbounce
+- libsForQt5_openssl_1_1.kbreakout
+- libsForQt5_openssl_1_1.kcachegrind
+- libsForQt5_openssl_1_1.kcalutils
+- libsForQt5_openssl_1_1.kcharselect
+- libsForQt5_openssl_1_1.kcmutils
+- libsForQt5_openssl_1_1.kcolorchooser
+- libsForQt5_openssl_1_1.kconfigwidgets
+- libsForQt5_openssl_1_1.kdav
+- libsForQt5_openssl_1_1.kde-gtk-config
+- libsForQt5_openssl_1_1.kde2-decoration
+- libsForQt5_openssl_1_1.kdeclarative
+- libsForQt5_openssl_1_1.kdecoration
+- libsForQt5_openssl_1_1.kdegraphics-mobipocket
+- libsForQt5_openssl_1_1.kdegraphics-thumbnailers
+- libsForQt5_openssl_1_1.kdenetwork-filesharing
+- libsForQt5_openssl_1_1.kdesignerplugin
+- libsForQt5_openssl_1_1.kdewebkit
+- libsForQt5_openssl_1_1.kdf
+- libsForQt5_openssl_1_1.kdiamond
+- libsForQt5_openssl_1_1.keditbookmarks
+- libsForQt5_openssl_1_1.kfind
+- libsForQt5_openssl_1_1.kfloppy
+- libsForQt5_openssl_1_1.kgamma5
+- libsForQt5_openssl_1_1.kgeography
+- libsForQt5_openssl_1_1.kgpg
+- libsForQt5_openssl_1_1.kguiaddons
+- libsForQt5_openssl_1_1.khtml
+- libsForQt5_openssl_1_1.kiconthemes
+- libsForQt5_openssl_1_1.kidentitymanagement
+- libsForQt5_openssl_1_1.kig
+- libsForQt5_openssl_1_1.kigo
+- libsForQt5_openssl_1_1.killbots
+- libsForQt5_openssl_1_1.kimap
+- libsForQt5_openssl_1_1.kio
+- libsForQt5_openssl_1_1.kio-extras
+- libsForQt5_openssl_1_1.kio-gdrive
+- libsForQt5_openssl_1_1.kipi-plugins
+- libsForQt5_openssl_1_1.kldap
+- libsForQt5_openssl_1_1.kleopatra
+- libsForQt5_openssl_1_1.klettres
+- libsForQt5_openssl_1_1.klines
+- libsForQt5_openssl_1_1.kmag
+- libsForQt5_openssl_1_1.kmahjongg
+- libsForQt5_openssl_1_1.kmailtransport
+- libsForQt5_openssl_1_1.kmediaplayer
+- libsForQt5_openssl_1_1.kmines
+- libsForQt5_openssl_1_1.kmousetool
+- libsForQt5_openssl_1_1.kmplot
+- libsForQt5_openssl_1_1.knavalbattle
+- libsForQt5_openssl_1_1.knetwalk
+- libsForQt5_openssl_1_1.knewstuff
+- libsForQt5_openssl_1_1.knotifyconfig
+- libsForQt5_openssl_1_1.kolf
+- libsForQt5_openssl_1_1.kollision
+- libsForQt5_openssl_1_1.kolourpaint
+- libsForQt5_openssl_1_1.kompare
+- libsForQt5_openssl_1_1.konquest
+- libsForQt5_openssl_1_1.kontactinterface
+- libsForQt5_openssl_1_1.konversation
+- libsForQt5_openssl_1_1.kparts
+- libsForQt5_openssl_1_1.kpat
+- libsForQt5_openssl_1_1.kpimtextedit
+- libsForQt5_openssl_1_1.kpipewire
+- libsForQt5_openssl_1_1.kproperty
+- libsForQt5_openssl_1_1.krdc
+- libsForQt5_openssl_1_1.kreversi
+- libsForQt5_openssl_1_1.krfb
+- libsForQt5_openssl_1_1.kross
+- libsForQt5_openssl_1_1.kruler
+- libsForQt5_openssl_1_1.kshisen
+- libsForQt5_openssl_1_1.ksmtp
+- libsForQt5_openssl_1_1.kspaceduel
+- libsForQt5_openssl_1_1.ksquares
+- libsForQt5_openssl_1_1.ksshaskpass
+- libsForQt5_openssl_1_1.ksudoku
+- libsForQt5_openssl_1_1.ksystemlog
+- libsForQt5_openssl_1_1.kteatime
+- libsForQt5_openssl_1_1.ktexteditor
+- libsForQt5_openssl_1_1.ktextwidgets
+- libsForQt5_openssl_1_1.ktimer
+- libsForQt5_openssl_1_1.ktnef
+- libsForQt5_openssl_1_1.ktouch
+- libsForQt5_openssl_1_1.kturtle
+- libsForQt5_openssl_1_1.kwallet
+- libsForQt5_openssl_1_1.kwallet-pam
+- libsForQt5_openssl_1_1.kwalletmanager
+- libsForQt5_openssl_1_1.kwave
+- libsForQt5_openssl_1_1.kwayland
+- libsForQt5_openssl_1_1.kwayland-integration
+- libsForQt5_openssl_1_1.kwrited
+- libsForQt5_openssl_1_1.kxmlgui
+- libsForQt5_openssl_1_1.kxmlrpcclient
+- libsForQt5_openssl_1_1.layer-shell-qt
+- libsForQt5_openssl_1_1.libkcddb
+- libsForQt5_openssl_1_1.libkdegames
+- libsForQt5_openssl_1_1.libkgapi
+- libsForQt5_openssl_1_1.libkipi
+- libsForQt5_openssl_1_1.libkleo
+- libsForQt5_openssl_1_1.libkmahjongg
+- libsForQt5_openssl_1_1.libkomparediff2
+- libsForQt5_openssl_1_1.libksane
+- libsForQt5_openssl_1_1.libkscreen
+- libsForQt5_openssl_1_1.oxygen
+- libsForQt5_openssl_1_1.plank-player
+- libsForQt5_openssl_1_1.plasma-wayland-protocols
+- libsForQt5_openssl_1_1.plasma-workspace-wallpapers
+- lxqt.lxqt-config
+- pantheon.appcenter
+- pantheon.elementary-code
+- pantheon.elementary-feedback
+- pantheon.elementary-onboarding
+- pantheon.elementary-photos
+- retroarchBare
+- setzer
+- tellico
+- virt-manager-qt
