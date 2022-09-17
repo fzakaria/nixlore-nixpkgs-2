@@ -1,15 +1,29 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.1.0 -> 5.1.1
-Date: Sat, 17 Sep 2022 21:31:41 +0000
-Message-ID: <191203.merged.1663450301@nixpkgs.nixlore.dev>
-In-Reply-To: <191203@nixpkgs.nixlore.dev>
-References: <191203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Sat, 17 Sep 2022 21:40:42 +0000
+Message-ID: <191171.rc973631253@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.rc973601235@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.rc973601235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191203
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r973631253
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dfe0320829dc9ff5a3d84b8ff61a6cc3397c5fb.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -398,6 +410,14 @@ rec {
+> [...]
+>  
+> +    list = mkOptionType {
+> +      name = "list";
+> +      description = "list";
+> +      check = isList;
+> +      merge = loc: foldl' (res: def: res ++ def.value) [];
+> +      emptyValue = { value = []; };
+> +    };
+
+I initially had `let list = listOf anything;` locally, but it had a different description which I did not like. I decided to add it to `types.nix` to mirror the raw `attrs`, although I agree that we usually want to use neither of these.
+
+But I can move it back to the let binding if you want to, no strong opinions on my side.
