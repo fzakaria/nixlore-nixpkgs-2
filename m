@@ -1,46 +1,34 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mautrix-whatsapp: 0.6.1 -> 0.7.0
-Date: Sat, 17 Sep 2022 07:53:53 +0000
-Message-ID: <191621.patch.f862b9d38c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-whatsapp: build w/Go 1.18
+Date: Sat, 17 Sep 2022 07:53:54 +0000
+Message-ID: <191621.patch.26bff0c8428b@nixpkgs.nixlore.dev>
 In-Reply-To: <191621@nixpkgs.nixlore.dev>
 References: <191621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191621/commits/f862b9d38c199a252e769f3fd5e7e0fbc5275951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191621/commits/26bff0c8428b95950200e343ff0deb572d921d11
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.7.0
-(cherry picked from commit 0727ac8a482cba9924d9dfd6d918616f68f95247)
+As stated in the release notes, this is necessary now.
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index c32e1ef450cf..75d828ccf796 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afeb9db82d9e..1bfa5c118494 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7709,7 +7709,9 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.6.1";
-+  version = "0.7.0";
+   mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
  
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    sha256 = "1AcjcE57ttjypnLU/+qpPsvApiuJfSX0qbPEQKOWfIM=";
-+    hash = "sha256-OUGFp25M8wn8eWMuQHDh8Zp67x+VHVbyvuBHq+UE+NY=";
-   };
+-  mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp { };
++  mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp {
++    buildGoModule = buildGo118Module;
++  };
  
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "4CA/kDGohoJfdiXALN8M8fuPHQUrU2REHqVI7kKMnoY=";
-+  vendorSha256 = "sha256-9pOe7jHgyrFP1Sj8O1KEVxcEaUPEE0+41HUfQoPxa2E=";
- 
-   doCheck = false;
+   mcfly = callPackage ../tools/misc/mcfly { };
  
