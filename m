@@ -1,27 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Sat, 17 Sep 2022 19:21:36 +0000
-Message-ID: <191532.rc973619441@nixpkgs.nixlore.dev>
-In-Reply-To: <191532.rc973611810@nixpkgs.nixlore.dev>
-References: <191532@nixpkgs.nixlore.dev> <191532.rc973611810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-graft: 0.2.9 -> 0.2.11
+Date: Sat, 17 Sep 2022 19:24:20 +0000
+Message-ID: <191513.r1111463987@nixpkgs.nixlore.dev>
+In-Reply-To: <191513@nixpkgs.nixlore.dev>
+References: <191513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r973619441
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191513#pullrequestreview-1111463987
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-scopes/default.nix b/pkgs/development/python-modules/django-scopes/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "django-scopes";
-> +  version = "1.2.0.post1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "raphaelm";
-> +    repo = "django-scopes";
-> +    rev = "0b93cdb6a8335cb02a8ea7296511358ba841d137";
+Approved.
 
-https://github.com/raphaelm/django-scopes/issues/27
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
