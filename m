@@ -1,17 +1,19 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: use originalSrc for nixpkgs-update bot
-Date: Sat, 17 Sep 2022 20:40:23 +0000
-Message-ID: <191354.c1250137363@nixpkgs.nixlore.dev>
-In-Reply-To: <191354@nixpkgs.nixlore.dev>
-References: <191354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-watch, stdenv: resolve aarch64-darwin objc redefinition errors
+Date: Sat, 17 Sep 2022 20:41:49 +0000
+Message-ID: <191235.rc973626620@nixpkgs.nixlore.dev>
+In-Reply-To: <191235.rc972943718@nixpkgs.nixlore.dev>
+References: <191235@nixpkgs.nixlore.dev> <191235.rc972943718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191354#issuecomment-1250137363
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191235#discussion_r973626620
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up going with your suggestion to see about fixing this at the nixpkgs-update level in ryantm/nixpkgs-update#324.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -1,4 +1,4 @@
+> -{ frameworks, libs, libobjc, Libsystem, libnetwork }: with frameworks; with libs;
 
-This PR no longer engages in misleading sourcery--it uses a new attr that shouldn't be load-bearing in Nix or nixpkgs. :)
+I think it needs XPC, but because Libsystem also provides XPC two versions ended up in things. The first attempted fix was to have it depend on Libsystem instead but that still lead to two different versions.
