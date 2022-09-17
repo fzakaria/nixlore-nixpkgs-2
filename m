@@ -1,68 +1,40 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/make-options-doc: Explain docbook to markdown migration
-Date: Sat, 17 Sep 2022 12:39:38 +0000
-Message-ID: <191647.patch.5b52d552cb3c@nixpkgs.nixlore.dev>
-In-Reply-To: <191647@nixpkgs.nixlore.dev>
-References: <191647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.airthings-ble: 0.5.0 -> 0.5.1
+Date: Sat, 17 Sep 2022 12:39:50 +0000
+Message-ID: <191648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191647/commits/5b52d552cb3c4f162bc2783aea5d1730c94b7033
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/make-options-doc/mergeJSON.py | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Description of changes
+https://github.com/vincegio/airthings-ble/blob/main/CHANGELOG.md#v051-2022-09-10
 
-diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-index eae9ca031244..8a8498746bf6 100644
---- a/nixos/lib/make-options-doc/mergeJSON.py
-+++ b/nixos/lib/make-options-doc/mergeJSON.py
-@@ -259,20 +259,24 @@ def is_docbook(o, key):
- # check that every option has a description
- hasWarnings = False
- hasErrors = False
-+hasDocBookErrors = False
- for (k, v) in options.items():
-     if errorOnDocbook:
-         if isinstance(v.value.get('description', {}), str):
-             hasErrors = True
-+            hasDocBookErrors = True
-             print(
-                 f"\x1b[1;31merror: option {v.name} description uses DocBook\x1b[0m",
-                 file=sys.stderr)
-         elif is_docbook(v.value, 'defaultText'):
-             hasErrors = True
-+            hasDocBookErrors = True
-             print(
-                 f"\x1b[1;31merror: option {v.name} default uses DocBook\x1b[0m",
-                 file=sys.stderr)
-         elif is_docbook(v.value, 'example'):
-             hasErrors = True
-+            hasDocBookErrors = True
-             print(
-                 f"\x1b[1;31merror: option {v.name} example uses DocBook\x1b[0m",
-                 file=sys.stderr)
-@@ -287,6 +291,20 @@ for (k, v) in options.items():
-             f"\x1b[1;31m{severity}: option {v.name} has no type. Please specify a valid type, see " +
-             "https://nixos.org/manual/nixos/stable/index.html#sec-option-types\x1b[0m", file=sys.stderr)
- 
-+if hasDocBookErrors:
-+    print("Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. " +
-+        "NixOS is in the process of migrating from DocBook to Markdown, and " +
-+        "DocBook is disallowed for in-tree modules. To change your contribution to "+
-+        "use Markdown, apply mdDoc and literalMD. For example:\n" +
-+        "\n" +
-+        "  example.foo = mkOption {\n" +
-+        "    description = lib.mdDoc ''your description'';\n" +
-+        "    defaultText = lib.literalMD ''your description of default'';\n" +
-+        "  }\n" +
-+        "\n" +
-+        "  example.enable = mkEnableOption (lib.mdDoc ''your thing'');",
-+        file = sys.stderr)
-+
- if hasErrors:
-     sys.exit(1)
- if hasWarnings and warningsAreErrors:
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191648
+base-commit: 3784825b5a595a0e8b82988b0337a36e53bf9690
