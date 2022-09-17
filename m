@@ -1,27 +1,25 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add gnome theme for qt6
-Date: Sat, 17 Sep 2022 02:22:13 +0000
-Message-ID: <182580.rc973527863@nixpkgs.nixlore.dev>
-In-Reply-To: <182580.rc973513711@nixpkgs.nixlore.dev>
-References: <182580@nixpkgs.nixlore.dev> <182580.rc973513711@nixpkgs.nixlore.dev>
+Date: Sat, 17 Sep 2022 15:43:44 +0000
+Message-ID: <182580.rc973599356@nixpkgs.nixlore.dev>
+In-Reply-To: <182580.patch.16f0d689deae@nixpkgs.nixlore.dev>
+References: <182580@nixpkgs.nixlore.dev> <182580.patch.16f0d689deae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#discussion_r973527863
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#discussion_r973599356
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-> @@ -12,7 +12,13 @@ let
-> [...]
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21489,10 +21489,8 @@ with pkgs;
 >  
-> -  packages = if isQGnome then [ pkgs.qgnomeplatform pkgs.adwaita-qt ]
-> +  packages =
-> +    if isQGnome then [
-> +      pkgs.qgnomeplatform
-> +      pkgs.adwaita-qt
-> +      pkgs.qgnomeplatform-qt6
-> +      pkgs.adwaita-qt6
+>    qgnomeplatform = libsForQt5.callPackage ../development/libraries/qgnomeplatform { };
+>  
+> -  randomx = darwin.apple_sdk_11_0.callPackage ../development/libraries/randomx { };
+> -
+> -  remodel = callPackage ../development/tools/remodel {
+> -    inherit (darwin.apple_sdk.frameworks) Security;
 
-Then maybe rename the module to qt. QT4 apps are removing. I thought most users want to theme all qt apps.
+Why are these packages being removed?
