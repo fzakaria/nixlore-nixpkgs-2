@@ -1,50 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinniped: 0.17.0 -> 0.19.0
-Date: Sat, 17 Sep 2022 14:34:03 +0000
-Message-ID: <191668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinniped: 0.17.0 -> 0.19.0
+Date: Sat, 17 Sep 2022 14:34:04 +0000
+Message-ID: <191668.patch.8d44b220dca7@nixpkgs.nixlore.dev>
+In-Reply-To: <191668@nixpkgs.nixlore.dev>
+References: <191668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191668/commits/8d44b220dca7dcb90bbd6a6e7b56b79890758dd9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/vmware-tanzu/pinniped/releases/tag/v0.19.0
 https://github.com/vmware-tanzu/pinniped/releases/tag/v0.18.0
 
 Fixes CVE-2022-31677.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pinniped
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191668
-base-commit: 42c82cf06e575a09b876446eba7d9ef286c0f98b
+ pkgs/applications/networking/cluster/pinniped/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/pinniped/default.nix b/pkgs/applications/networking/cluster/pinniped/default.nix
+index 9ee8109a94e3..d05206e38300 100644
+--- a/pkgs/applications/networking/cluster/pinniped/default.nix
++++ b/pkgs/applications/networking/cluster/pinniped/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec{
+   pname = "pinniped";
+-  version = "0.17.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vmware-tanzu";
+     repo = "pinniped";
+     rev = "v${version}";
+-    sha256 = "sha256-0h7zyKe2gmC1n9EB5FRVI/io7Yj+91ZAtLy+1u3gyO0=";
++    sha256 = "sha256-VGvT0jj2f4+jiaPQkebL0GE+W4U8+RfSEsGr2sNBu2Q=";
+   };
+ 
+   subPackages = "cmd/pinniped";
+ 
+-  vendorSha256 = "sha256-8ohyyciL1ORYOxPu64W0jXASTv+vVZR8StutzbF9N4Y=";
++  vendorSha256 = "sha256-7jQRUYJiRdYuAy3x+VPK4Nh5GF6ME7juloagm85oOVg=";
+ 
+   meta = with lib; {
+     description = "Tool to securely log in to your Kubernetes clusters";
