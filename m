@@ -1,45 +1,54 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: add withPcsc flag to disable PC/SC support
-Date: Sat, 17 Sep 2022 02:35:12 +0000
-Message-ID: <191588.patch.d9a9dcca20f4@nixpkgs.nixlore.dev>
-In-Reply-To: <191588@nixpkgs.nixlore.dev>
-References: <191588@nixpkgs.nixlore.dev>
+Subject: profiles/hardened: combination of greetd and scudo memory allocator causes slowdown
+Date: Sat, 17 Sep 2022 02:37:38 +0000
+Message-ID: <191589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191588/commits/d9a9dcca20f43d793dce231536f1e9b9ef094d33
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191589
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcsclite pulls in a lot of dependencies, including spidermonkey, which is
-nearly or completely impossible to build on 32-bit architectures. PC/SC support
-is not commonly used, so provide a flag to allow users to disable it and
-significantly reduce the closure size.
----
- pkgs/tools/security/gnupg/23.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### Describe the bug
+greetd with scudo memory allocator causes a significant delay (around 25s on my system) when login, logout, shutdown, and reboot.  No slowdown when `environment.memoryAllocator.provider` is `"libc"`.
 
-diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
-index af28b4903df2..cb11e9f7eab6 100644
---- a/pkgs/tools/security/gnupg/23.nix
-+++ b/pkgs/tools/security/gnupg/23.nix
-@@ -2,7 +2,8 @@
- , libgpg-error, libiconv, npth, gettext, texinfo, buildPackages
- , guiSupport ? stdenv.isDarwin, enableMinimal ? false
- , adns, bzip2, gnutls, libusb1, openldap
--, tpm2-tss, pcsclite, pinentry, readline, sqlite, zlib
-+, tpm2-tss, pinentry, readline, sqlite, zlib
-+, withPcsc ? !enableMinimal, pcsclite
- }:
- 
- assert guiSupport -> enableMinimal == false;
-@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
-   ];
-   postPatch = ''
-     sed -i 's,\(hkps\|https\)://keyserver.ubuntu.com,hkps://keys.openpgp.org,g' configure configure.ac doc/dirmngr.texi doc/gnupg.info-1
--  '' + lib.optionalString (stdenv.isLinux && (!enableMinimal)) ''
-+  '' + lib.optionalString (stdenv.isLinux && withPcsc) ''
-     sed -i 's,"libpcsclite\.so[^"]*","${lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
-   '';
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. import hardened profile and enable greetd
+```
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.greetd.greetd}/bin/agreety";
+        user = "greeter";
+      };
+    };
+  };
+```
+2. logging in to a session with greetd, logging out from the session, or shutdown/reboot the system.
+3. greetd eats 100% of CPU core and causes a significant delay
+
+### Expected behavior
+greetd does not cause slowdown
+
+### Notify maintainers
+
+greetd: @queezle42
+hardened.nix: @joachifm @emilazy
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.64-hardened1, NixOS, 22.05 (Quokka), 22.05.20220909.45b56b5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191589
