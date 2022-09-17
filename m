@@ -1,40 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bluetooth-auto-recovery: 0.3.2 -> 0.3.3
-Date: Sat, 17 Sep 2022 20:04:54 +0000
-Message-ID: <191705.patch.bcbcdceb9baf@nixpkgs.nixlore.dev>
-In-Reply-To: <191705@nixpkgs.nixlore.dev>
-References: <191705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bleak-retry-connector: 1.11.0 -> 1.17.1
+Date: Sat, 17 Sep 2022 20:05:36 +0000
+Message-ID: <191700.c1250133061@nixpkgs.nixlore.dev>
+In-Reply-To: <191700@nixpkgs.nixlore.dev>
+References: <191700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191705/commits/bcbcdceb9bafb698aed1b1ae1e35b30ac30e7a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191700#issuecomment-1250133061
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 191700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index 00cdda89f81f..b24fb270b78c 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1lzg4OY2FRCgpOVK79Pi5J2zPsL+zDWYLeSX0Icknkw=";
-+    hash = "sha256-vzSpQ43vy0a+8PWdTz/RjdXGxwmebdBX/qXhF6Mnw4Y=";
-   };
- 
-   nativeBuildInputs = [
+  1 package failed to build:
+
+- python39Packages.yalexs-ble
+
+  27 packages built:
+
+- home-assistant-component-tests.august
+- home-assistant-component-tests.bluetooth
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aiohomekit
+- python310Packages.airthings-ble
+- python310Packages.bleak-retry-connector
+- python310Packages.cometblue-lite
+- python310Packages.dbus-fast
+- python310Packages.led-ble
+- python310Packages.pymicrobot
+- python310Packages.pyswitchbot
+- python310Packages.xiaomi-ble
+- python310Packages.yalexs-ble
+- python39Packages.aiohomekit
+- python39Packages.airthings-ble
+- python39Packages.bleak-retry-connector
+- python39Packages.cometblue-lite
+- python39Packages.dbus-fast
+- python39Packages.led-ble
+- python39Packages.pymicrobot
+- python39Packages.pyswitchbot
+- python39Packages.xiaomi-ble
