@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "buildPython*: wrap setuptools in hook for catching conflicts"
-Date: Sat, 17 Sep 2022 07:17:15 +0000
-Message-ID: <191470.closed.1663399035@nixpkgs.nixlore.dev>
-In-Reply-To: <191470@nixpkgs.nixlore.dev>
-References: <191470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningcss: Add passthru testVersion
+Date: Sat, 17 Sep 2022 07:23:07 +0000
+Message-ID: <191453.c1250019649@nixpkgs.nixlore.dev>
+In-Reply-To: <191453@nixpkgs.nixlore.dev>
+References: <191453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191470
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191453#issuecomment-1250019649
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @onny
+
+Please update commit name and rebase so that in changes only the pasthru test is added
