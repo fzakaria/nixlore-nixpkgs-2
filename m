@@ -1,43 +1,66 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gst_all_1: fix build with X11, Wayland or GL disabled
-Date: Sat, 17 Sep 2022 16:58:52 +0000
-Message-ID: <191685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gst_all_1: fix build with X11 and GL disabled
+Date: Sat, 17 Sep 2022 16:58:53 +0000
+Message-ID: <191685.patch.1859955b1588@nixpkgs.nixlore.dev>
+In-Reply-To: <191685@nixpkgs.nixlore.dev>
+References: <191685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191685/commits/1859955b158858ce91ed16a43e5c5ff41ce91c0d
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix the implementation of the `enableWayland`, `enableX11` and `enableGl` options.
-
-With this PR, all of `gst_all_1` (except for `gstreamermm`, which is broken for unrelated reasons) can be built with all valid combinations of these options (the only invalid one is GL enabled without X11 or Wayland).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The build was depending on several implicitly propagated dependencies, and was
+also missing progagations for dependencies listed in pkg-config files. Lastly,
+pango doesn't have anything to do with X11 in this case, and shouldn't be
+disabled with it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191685
-base-commit: 22080492aab18ce2e31d01832351d7fad1a6a0cc
+ pkgs/development/libraries/gstreamer/base/default.nix | 6 +++++-
+ pkgs/development/libraries/gstreamer/good/default.nix | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 395708c2a680..9877ac4c16c7 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -22,6 +22,7 @@
+ , enableX11 ? stdenv.isLinux
+ , libXv
+ , libXext
++, xorg
+ , enableWayland ? stdenv.isLinux
+ , wayland
+ , wayland-protocols
+@@ -78,7 +79,6 @@ stdenv.mkDerivation rec {
+     libpng
+     libjpeg
+     tremor
+-    libGL
+     pango
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     libvisual
+@@ -97,6 +97,10 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [
+     gstreamer
++  ] ++ lib.optionals (enableX11 && enableGl) [
++    xorg.libxcb
++  ] ++ lib.optionals enableGl [
++    libGL
+   ];
+ 
+   mesonFlags = [
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 1cd9eed123c5..ace366bfdc45 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -101,6 +101,7 @@ stdenv.mkDerivation rec {
+     libXext
+     libXfixes
+     ncurses
++    xorg.libX11
+     xorg.libXfixes
+     xorg.libXdamage
+     wavpack
