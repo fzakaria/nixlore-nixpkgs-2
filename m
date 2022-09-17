@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slides: 0.8.0 -> 0.9.0
-Date: Sat, 17 Sep 2022 20:10:14 +0000
-Message-ID: <191442.merged.1663445414@nixpkgs.nixlore.dev>
-In-Reply-To: <191442@nixpkgs.nixlore.dev>
-References: <191442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Sat, 17 Sep 2022 20:16:36 +0000
+Message-ID: <191532.rc973624267@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.rc973612522@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.rc973612522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191442
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r973624267
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d4f524f6a14f7bacfcab902fb50e710c6a2d03.
+> diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "TandoorRecipes";
+> +    repo = "recipes";
+> +    rev = version;
+> +    sha256 = srcSha256;
+> +  };
+> +
+
+True, I do agree that conforming to what the rest of nixpkgs does has value.
+
+Will do that appropriate changes.
