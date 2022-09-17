@@ -1,29 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
-Date: Fri, 16 Sep 2022 23:01:34 +0000
-Message-ID: <186689.rc973496213@nixpkgs.nixlore.dev>
-In-Reply-To: <186689.rc950749689@nixpkgs.nixlore.dev>
-References: <186689@nixpkgs.nixlore.dev> <186689.rc950749689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 1.2.0 -> 1.2.1
+Date: Sat, 17 Sep 2022 16:23:07 +0000
+Message-ID: <187038.merged.1663431787@nixpkgs.nixlore.dev>
+In-Reply-To: <187038@nixpkgs.nixlore.dev>
+References: <187038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r973496213
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187038
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +, pyqt6-sip
-> +, pyqt-builder
-> +, qt6Packages
-> +, withConnectivity ? false
-> +, withMultimedia ? false
-> +, withWebKit ? false
-> +, withWebSockets ? false
-> +, withLocation ? false
-
-why exactly is this problematic? Building with webengine by default may be a bit overkill for applications that don't need it, as webengine is a pretty heavy dependency both build time wise, and on disk.
-
-Also, when I packaged it, I put pyqt6-webengine in it's own package. It also has it's own [source](https://pypi.org/project/PyQt6-WebEngine/), so are you sure this even works? (I don't see you pulling the seperate pyqt-webengine source anywhere).
+Merged into master as 4d1f3104255d3359e35b8bb62a2eceaeef7bcf44.
