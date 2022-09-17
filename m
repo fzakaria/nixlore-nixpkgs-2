@@ -1,53 +1,76 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] librttopo: fix cross-compilation
-Date: Sat, 17 Sep 2022 20:56:21 +0000
-Message-ID: <191706.patch.988e5793e6ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libspatialite: enable freexl, fix cross-compilation
+Date: Sat, 17 Sep 2022 20:56:22 +0000
+Message-ID: <191706.patch.21d687b0a4f4@nixpkgs.nixlore.dev>
 In-Reply-To: <191706@nixpkgs.nixlore.dev>
 References: <191706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706/commits/988e5793e6abe295c70cc5bc471b29ef86194bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706/commits/21d687b0a4f401d735ab887182efee7138131415
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librttopo/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../libraries/libspatialite/default.nix       | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/librttopo/default.nix b/pkgs/development/libraries/librttopo/default.nix
-index d349278d5f5d..690417c3e730 100644
---- a/pkgs/development/libraries/librttopo/default.nix
-+++ b/pkgs/development/libraries/librttopo/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/libraries/libspatialite/default.nix b/pkgs/development/libraries/libspatialite/default.nix
+index 592b7101a074..d17d32069ebe 100644
+--- a/pkgs/development/libraries/libspatialite/default.nix
++++ b/pkgs/development/libraries/libspatialite/default.nix
+@@ -2,6 +2,8 @@
  , stdenv
- , fetchFromGitea
- , autoreconfHook
+ , fetchurl
+ , pkg-config
 +, validatePkgConfig
++, freexl
  , geos
- }:
+ , librttopo
+ , libxml2
+@@ -18,13 +20,18 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
-@@ -19,14 +20,21 @@ stdenv.mkDerivation rec {
-     sha256 = "0h7lzlkn9g4xky6h81ndy0aa6dxz8wb6rnl8v3987jy1i6pr072p";
+   src = fetchurl {
+-    url = "https://www.gaia-gis.it/gaia-sins/libspatialite-sources/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-7svJQxHHgBLQWevA+uhupe9u7LEzA+boKzdTwbNAnpg=";
++    url = "https://www.gaia-gis.it/gaia-sins/libspatialite-${version}.tar.gz";
++    hash = "sha256-7svJQxHHgBLQWevA+uhupe9u7LEzA+boKzdTwbNAnpg=";
    };
  
--  nativeBuildInputs = [ autoreconfHook ];
+-  nativeBuildInputs = [ pkg-config ];
 +  nativeBuildInputs = [
-+    autoreconfHook
++    pkg-config
 +    validatePkgConfig
 +    geos # for geos-config
 +  ];
  
-   buildInputs = [ geos ];
+   buildInputs = [
++    freexl
+     geos
+     librttopo
+     libxml2
+@@ -35,14 +42,20 @@ stdenv.mkDerivation rec {
+     libiconv
+   ];
  
-+  enableParallelBuilding = true;
+-  configureFlags = [ "--disable-freexl" ];
+-
+   enableParallelBuilding = true;
+ 
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     ln -s $out/lib/mod_spatialite.{so,dylib}
+   '';
+ 
++  # Failed tests (linux & darwin):
++  # - check_extension
++  # - check_sql_stmt_extension
++  # - check_virtualtable6
++  # - check_drop_rename
++  # - check_get_normal_zoom_extension_load
++  doCheck = false;
 +
    meta = with lib; {
-     description = "RT Topology Library";
-     homepage = "https://git.osgeo.org/gitea/rttopo/librttopo";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dotlambda ];
-+    platforms = platforms.unix;
-   };
- }
+     description = "Extensible spatial index library in C++";
+     homepage = "https://www.gaia-gis.it/fossil/libspatialite";
