@@ -1,43 +1,67 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] spatialite_tools: enable on darwin, fix cross-compilation
-Date: Sat, 17 Sep 2022 20:56:19 +0000
-Message-ID: <191706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] freexl: init at 1.0.6
+Date: Sat, 17 Sep 2022 20:56:20 +0000
+Message-ID: <191706.patch.1aec1e3b4ece@nixpkgs.nixlore.dev>
+In-Reply-To: <191706@nixpkgs.nixlore.dev>
+References: <191706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706/commits/1aec1e3b4ece35e0b8da5925d30bb7e5bc15caef
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
- * freexl: init [![Packaging status](https://repology.org/badge/tiny-repos/freexl.svg)](https://repology.org/project/freexl/versions)
- * librttopo: fix cross-compilation
- * libspatialite: fix cross-compilation, enable freexl
- * readosm: enable on darwin, cleanup, enable tests
- * spatialite_tools: enable on darwin, enable freexl, add version test
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191706
-base-commit: 9c2a7cc09d66fb7ffbc9609abe4d6d1521834152
+ pkgs/development/libraries/freexl/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/freexl/default.nix
+
+diff --git a/pkgs/development/libraries/freexl/default.nix b/pkgs/development/libraries/freexl/default.nix
+new file mode 100644
+index 000000000000..7bc1322ccc8c
+--- /dev/null
++++ b/pkgs/development/libraries/freexl/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchurl, validatePkgConfig, libiconv }:
++
++stdenv.mkDerivation rec {
++  pname = "freexl";
++  version = "1.0.6";
++
++  src = fetchurl {
++    url = "https://www.gaia-gis.it/gaia-sins/freexl-${version}.tar.gz";
++    hash = "sha256-Pei1ej0TDLKIHqUtOqnOH+7bG1e32qTrN/dRQE+Q/CI=";
++  };
++
++  nativeBuildInputs = [ validatePkgConfig ];
++
++  buildInputs = lib.optional stdenv.isDarwin libiconv;
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A library to extract valid data from within an Excel (.xls) spreadsheet";
++    homepage = "https://www.gaia-gis.it/fossil/freexl";
++    # They allow any of these
++    license = with licenses; [ gpl2Plus lgpl21Plus mpl11 ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sikmir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7829c35c2da9..7c95ee2138db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18291,6 +18291,8 @@ with pkgs;
+ 
+   freetype = callPackage ../development/libraries/freetype { };
+ 
++  freexl = callPackage ../development/libraries/freexl { };
++
+   frei0r = callPackage ../development/libraries/frei0r { };
+ 
+   fribidi = callPackage ../development/libraries/fribidi { };
