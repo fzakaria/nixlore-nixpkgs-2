@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jwcrypto: 1.3.1 -> 1.4.2
-Date: Sat, 17 Sep 2022 15:42:05 +0000
-Message-ID: <191101.merged.1663429325@nixpkgs.nixlore.dev>
-In-Reply-To: <191101@nixpkgs.nixlore.dev>
-References: <191101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.6.19 -> 1.6.29
+Date: Sat, 17 Sep 2022 15:48:53 +0000
+Message-ID: <191294.merged.1663429733@nixpkgs.nixlore.dev>
+In-Reply-To: <191294@nixpkgs.nixlore.dev>
+References: <191294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191101
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191294
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05ad04a27ac13e2182979c863edcf228b7d6185b.
+Merged into master as 97daf5da8a4e8611f3cb17d5406da3c423f812e2.
