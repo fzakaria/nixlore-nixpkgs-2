@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.httptools: 0.4.0 -> 0.5.0
-Date: Sat, 17 Sep 2022 14:49:51 +0000
-Message-ID: <191093.c1250084636@nixpkgs.nixlore.dev>
-In-Reply-To: <191093@nixpkgs.nixlore.dev>
-References: <191093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
+Date: Sat, 17 Sep 2022 14:49:54 +0000
+Message-ID: <191357.c1250084642@nixpkgs.nixlore.dev>
+In-Reply-To: <191357@nixpkgs.nixlore.dev>
+References: <191357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191093#issuecomment-1250084636
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1250084642
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Yes.
