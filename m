@@ -1,49 +1,41 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt-with-sidebar: remove, mutt provides sidebar
-Date: Sat, 17 Sep 2022 11:24:00 +0000
-Message-ID: <191641.patch.eaa981dcdcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <191641@nixpkgs.nixlore.dev>
-References: <191641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino-cli: 0.25.1 -> 0.27.1
+Date: Sat, 17 Sep 2022 11:36:27 +0000
+Message-ID: <191642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191641/commits/eaa981dcdcf2ce3789132ed04cb8d7279854526c
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191642
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sidebar patch has been included since 1.7.0 and is enabled by
-default in regular mutt. Move mutt-with-sidebar to aliases and let it
-provide regular mutt.
----
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 4 +---
- 2 files changed, 2 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6abfacc7d726..0df3ba637ae4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -913,6 +913,7 @@ mapAliases ({
-   multimc = throw "multimc was removed from nixpkgs; use polymc instead (see https://github.com/NixOS/nixpkgs/pull/154051 for more information)"; # Added 2022-01-08
-   mumble_git = pkgs.mumble; # Added 2019-08-01
-   murmur_git = pkgs.murmur; # Added 2019-08-01
-+  mutt-with-sidebar = mutt; # Added 2022-09-17
-   mysql-client = hiPrio mariadb.client;
-   mysql = mariadb; # moved from top-level 2021-03-14
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c094df38748b..93f189bb3aa8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29838,9 +29838,7 @@ with pkgs;
- 
-   mmh = callPackage ../applications/networking/mailreaders/mmh { };
-   mutt = callPackage ../applications/networking/mailreaders/mutt { };
--  mutt-with-sidebar = mutt.override {
--    withSidebar = true;
--  };
-+
-   mutt-wizard = callPackage ../tools/misc/mutt-wizard { };
- 
-   mutt-ics = callPackage ../tools/networking/mutt-ics { };
+https://github.com/arduino/arduino-cli/releases
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191642
+base-commit: 6ba6ece4c309e448dd5b301db44488dad8ba782f
