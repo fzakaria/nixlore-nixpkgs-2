@@ -1,17 +1,27 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.24.4+k3s1 -> 1.25.0+k3s1
-Date: Sun, 18 Sep 2022 23:19:19 +0000
-Message-ID: <191332.c1250408465@nixpkgs.nixlore.dev>
-In-Reply-To: <191332@nixpkgs.nixlore.dev>
-References: <191332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.82 -> 3.83
+Date: Sun, 18 Sep 2022 23:33:18 +0000
+Message-ID: <191377.c1250410982@nixpkgs.nixlore.dev>
+In-Reply-To: <191377@nixpkgs.nixlore.dev>
+References: <191377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191332#issuecomment-1250408465
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191377#issuecomment-1250410982
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing that!
+Result of `nixpkgs-review pr 191377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's unfortunate that aarch64-linux tests fail, but I agree it's okay to merge this and fix that separately. I'm happy to look into it a bit as well using AWS's graviton instances, unless you want to own digging into those test failures?
+  7 packages built:
+
+- adoptopenjdk-icedtea-web
+- firefox-esr-unwrapped (firefox-esr-102-unwrapped ,firefoxPackages.firefox-esr-102)
+- xulrunner (firefox-unwrapped)
+- librewolf-unwrapped
+- nss_latest
+- slimerjs
+- thunderbird-unwrapped (thunderbirdPackages.thunderbird ,thunderbirdPackages.thunderbird-102)
+
+Can't seem to get a bunch of them to build on aarch64-linux, but that's probably because my machine does not have enough memory.
