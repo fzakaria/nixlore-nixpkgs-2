@@ -1,17 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bpftools: decouple version from linux_latest
-Date: Sun, 18 Sep 2022 08:43:45 +0000
-Message-ID: <191746.c1250222764@nixpkgs.nixlore.dev>
-In-Reply-To: <191746@nixpkgs.nixlore.dev>
-References: <191746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.packageurl-python: 0.10.1 -> 0.10.3
+Date: Sun, 18 Sep 2022 08:44:02 +0000
+Message-ID: <191752.r1111509732@nixpkgs.nixlore.dev>
+In-Reply-To: <191752@nixpkgs.nixlore.dev>
+References: <191752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191746#issuecomment-1250222764
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191752#pullrequestreview-1111509732
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't help but feel this should be structured as a kernel package instead, but that's just goes in the opposite direction and doesn't solve our rebuild problem at all.
+Approved.
 
-Seems good to me.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
