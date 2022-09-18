@@ -1,27 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kluctl: init at 2.16.0
-Date: Sun, 18 Sep 2022 19:28:44 +0000
-Message-ID: <191560.c1250371765@nixpkgs.nixlore.dev>
-In-Reply-To: <191560@nixpkgs.nixlore.dev>
-References: <191560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] neovimUtils: put optional plugins in incorrect folder
+Date: Sun, 18 Sep 2022 19:29:32 +0000
+Message-ID: <191733.rc973765048@nixpkgs.nixlore.dev>
+In-Reply-To: <191733.patch.6f9683d5b854@nixpkgs.nixlore.dev>
+References: <191733@nixpkgs.nixlore.dev> <191733.patch.6f9683d5b854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191560#issuecomment-1250371765
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191733#discussion_r973765048
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's really strange, how build works for me...
-And here is resulting path:
-```
-$ /nix/store/4qv5i1zp3mr3i5ljyc6zjh0ij6aw6dm8-kluctl-2.14.1/bin/kluctl list-images
-✓ Your kluctl version is up-to-date
-✓ Loading kluctl project
-✗ invalid configuration: no configuration has been provided, try setting KUBERNETES_MASTER environment variable
-```
-Result of `nixpkgs-review pr 191560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+> @@ -222,4 +222,27 @@ rec {
+> [...]
+> +        (dashboard-nvim.overrideAttrs(old: { pname = old.pname + "-unique-for-tests-please-dont-use-opt"; }))
+> +      ];
+> +    };
+> +    configure.customRC = ''
+> +      try
+> +        Dashboard
+> +      catch /^Vim\%((\a\+)\)\=:E492/
+> +        echo "Dashboard not found"
 
-  1 package built:
-
-- kluctl
+this test always succeeds doesnt it ? we should fail if Dashboard succeeds (`cquit 1` for isntance in the try segment).
+And ideally we should rerun it after the packadd.
