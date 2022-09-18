@@ -1,29 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init phetch
-Date: Sun, 18 Sep 2022 16:36:02 +0000
-Message-ID: <191715.rc973746269@nixpkgs.nixlore.dev>
-In-Reply-To: <191715.patch.be57fca54a5b@nixpkgs.nixlore.dev>
-References: <191715@nixpkgs.nixlore.dev> <191715.patch.be57fca54a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.23.0 -> 1.23.1
+Date: Sun, 18 Sep 2022 16:36:44 +0000
+Message-ID: <191809.merged.1663519004@nixpkgs.nixlore.dev>
+In-Reply-To: <191809@nixpkgs.nixlore.dev>
+References: <191809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191715#discussion_r973746269
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191809
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4365,6 +4365,13 @@
-> [...]
->      name = "Andreas Fehn";
->    };
-> +  felixalbrigtsen = {
-> +    email = "felixalbrigtsen@gmail.com";
-> +    github = "felixalbrigtsen";
-> +    githubId = 64613093;
-> +    name = "Felix Albrigtsen";
-> +    matrix = "felixalb:pvv.ntnu.no";
-
-```suggestion
-    matrix = "@felixalb:pvv.ntnu.no";
-```
+Merged into master as bb11a152f48130666372a2c3b437c51f11302445.
