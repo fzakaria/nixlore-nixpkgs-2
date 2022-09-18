@@ -1,49 +1,55 @@
-From: "brendon-boldt" <brendon-boldt@users.noreply.github.com>
+From: "Brendon Boldt" <brendon.mb@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
-Date: Sun, 18 Sep 2022 18:10:41 +0000
-Message-ID: <191829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qmltermwidget: 2018-11-24 -> unstable-2022-09-16
+Date: Sun, 18 Sep 2022 18:10:42 +0000
+Message-ID: <191829.patch.551fa1fe57fb@nixpkgs.nixlore.dev>
+In-Reply-To: <191829@nixpkgs.nixlore.dev>
+References: <191829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829/commits/551fa1fe57fbdcfab7773bd115cd76e56c3f0889
 X-GitHub-Login: brendon-boldt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-First-time PR; reviewed the contribution notes on GitHub and the manual carefully but still might have missed something.
-
-Update `cool-retro-term` from `1.1.1` to `1.2.0` primarily for the reason that `Ctrl-Space`/`^@` was not working in `1.1.1` and was fixed in the new version.  It was also necessary to update `qmltermwidget` to fix the `cool-retro-term` build.
-
-[Release notes for `cool-retro-term`](https://github.com/Swordfish90/cool-retro-term/releases/tag/1.2.0).  `Swordfish90/qmltermwidget` does not have any release notes (just a commit is referenced in the git submodule), but the upstream `lxqt/qmltermwidget` has [release notes](https://github.com/lxqt/qtermwidget/releases) (`0.9.0` to the most recent are relevant to this update).
-
-Testing
-- `nix-build ../nixpkgs/ -A cool-retro-term.passthru.tests.test`
-- Ran the newly compiled binary briefly without issue
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191829
-base-commit: 00e30f7ae076f6d27d047895b42f133ed02f23fd
+ .../libraries/qmltermwidget/default.nix          | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/qmltermwidget/default.nix b/pkgs/development/libraries/qmltermwidget/default.nix
+index bd6ebbd8e375..80dc539d2d49 100644
+--- a/pkgs/development/libraries/qmltermwidget/default.nix
++++ b/pkgs/development/libraries/qmltermwidget/default.nix
+@@ -1,28 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, qtbase, qtquick1, qmake, qtmultimedia, utmp, fetchpatch }:
++{ lib, stdenv, fetchFromGitHub, qtbase, qtquick1, qmake, qtmultimedia, utmp }:
+ 
+ stdenv.mkDerivation {
+-  version = "2018-11-24";
+   pname = "qmltermwidget-unstable";
++  version = "unstable-2022-09-16";
+ 
+   src = fetchFromGitHub {
+     repo = "qmltermwidget";
+     owner = "Swordfish90";
+-    rev = "48274c75660e28d44af7c195e79accdf1bd44963";
+-    sha256 = "028nb1xp84jmakif5mmzx52q3rsjwckw27jdpahyaqw7j7i5znq6";
++    rev = "63228027e1f97c24abb907550b22ee91836929c5";
++    sha256 = "aVaiRpkYvuyomdkQYAgjIfi6a3wG2a6hNH1CfkA2WKQ=";
+   };
+ 
+   buildInputs = [ qtbase qtquick1 qtmultimedia ]
+                 ++ lib.optional stdenv.isDarwin utmp;
+   nativeBuildInputs = [ qmake ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-missing-includes.patch";
+-      url = "https://github.com/Swordfish90/qmltermwidget/pull/27/commits/485f8d6d841b607ba49e55a791f7f587e4e193bc.diff";
+-      sha256 = "186s8pv3642vr4lxsds919h0y2vrkl61r7wqq9mc4a5zk5vprinj";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace qmltermwidget.pro \
+       --replace '$$[QT_INSTALL_QML]' "/$qtQmlPrefix/"
