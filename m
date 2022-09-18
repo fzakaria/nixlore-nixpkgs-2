@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-09-15
-Date: Sun, 18 Sep 2022 22:48:26 +0000
-Message-ID: <191333.c1250403430@nixpkgs.nixlore.dev>
-In-Reply-To: <191333@nixpkgs.nixlore.dev>
-References: <191333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.4+k3s1 -> 1.25.0+k3s1
+Date: Sun, 18 Sep 2022 23:19:19 +0000
+Message-ID: <191332.c1250408465@nixpkgs.nixlore.dev>
+In-Reply-To: <191332@nixpkgs.nixlore.dev>
+References: <191332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333#issuecomment-1250403430
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191332#issuecomment-1250408465
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed.
+Thanks for testing that!
+
+It's unfortunate that aarch64-linux tests fail, but I agree it's okay to merge this and fix that separately. I'm happy to look into it a bit as well using AWS's graviton instances, unless you want to own digging into those test failures?
