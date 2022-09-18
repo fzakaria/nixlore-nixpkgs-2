@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.textdistance: 4.4.0 -> 4.5.0
-Date: Sun, 18 Sep 2022 21:08:04 +0000
-Message-ID: <191853.patch.4796f3809ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <191853@nixpkgs.nixlore.dev>
-References: <191853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appimageTools: usability improvements and cleanup
+Date: Sun, 18 Sep 2022 21:09:24 +0000
+Message-ID: <191718.rc973775503@nixpkgs.nixlore.dev>
+In-Reply-To: <191718.patch.625b947cb5ff@nixpkgs.nixlore.dev>
+References: <191718@nixpkgs.nixlore.dev> <191718.patch.625b947cb5ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191853/commits/4796f3809ef57899a07973927a70ee84bf94d04d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191718#discussion_r973775503
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textdistance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/builders/images/appimagetools.section.md b/doc/builders/images/appimagetools.section.md
+> @@ -28,21 +28,29 @@ Note how the type 1 AppImage is described as an `ISO 9660 CD-ROM filesystem`, an
+>  
+>  ## Wrapping {#ssec-pkgs-appimageTools-wrapping}
+>  
+> -Depending on the type of AppImage you're wrapping, you'll have to use `wrapType1` or `wrapType2`.
+> +To create a derivation for a appimage you can use the `wrapType2` builder, which is a wrapper around `buildFHSUserEnv` that extracts the appimage for you and generates a FHS environment to run it in. Any attribute `buildFHSUserEnv` accepts will also be valid in `wrapType2` derivations.
 
-diff --git a/pkgs/development/python-modules/textdistance/default.nix b/pkgs/development/python-modules/textdistance/default.nix
-index 598d6022d393..9b50727e7312 100644
---- a/pkgs/development/python-modules/textdistance/default.nix
-+++ b/pkgs/development/python-modules/textdistance/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "textdistance";
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MzGJQ/TV1fBdV3oNvtseToO/ajUVPovOrOUsxR4fCOM=";
-+    sha256 = "sha256-Nk1D9PZjV0JmLj5s9TcqhoWUFshKPJsu+dZtRPWkOFw=";
-   };
- 
-   # There aren't tests
+```suggestion
+To create a derivation for a appimage you can use the `wrapType2` builder. It is a wrapper around `buildFHSUserEnv` that extracts the appimage for you and generates a FHS environment to run it in. Any attribute `buildFHSUserEnv` accepts will also be valid in `wrapType2` derivations.
+```
