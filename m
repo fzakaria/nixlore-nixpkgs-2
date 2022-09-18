@@ -1,42 +1,47 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu-beta: 5.0-16793 -> 5.0-17269
-Date: Sun, 18 Sep 2022 13:00:00 +0000
-Message-ID: <191797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu-beta: 5.0-16793 -> 5.0-17269
+Date: Sun, 18 Sep 2022 13:00:01 +0000
+Message-ID: <191797.patch.d4339c0c884b@nixpkgs.nixlore.dev>
+In-Reply-To: <191797@nixpkgs.nixlore.dev>
+References: <191797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191797/commits/d4339c0c884b721434d2dcb5b7d31fe73887cdb6
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump version.
-Needed to remove `ENABLE_LTO`, as it made the compilation fail during the linking phase.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191797
-base-commit: 155a9192335bb8454661c442372e5ae9b84b7d1d
+ pkgs/applications/emulators/dolphin-emu/master.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dolphin-emu/master.nix b/pkgs/applications/emulators/dolphin-emu/master.nix
+index 80b01962bc9c..a5c6c4aa3aa9 100644
+--- a/pkgs/applications/emulators/dolphin-emu/master.nix
++++ b/pkgs/applications/emulators/dolphin-emu/master.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dolphin-emu";
+-  version = "5.0-16793";
++  version = "5.0-17269";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "3cd82b619388d0877436390093a6edc2319a6904";
+-    sha256 = "sha256-0k+kmq/jkCy52wGcmvtwmnLxUfxk3k0mvsr5wfX8p30=";
++    rev = "48c9c224cf9f82f0f9f2690b7cc6283d7448480c";
++    sha256 = "sha256-WC3jukRygZigLx987CzRmOmJ7DeS1atXrMzU98sRzEg=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -36,7 +36,6 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DUSE_SHARED_ENET=ON"
+-    "-DENABLE_LTO=ON"
+     "-DDOLPHIN_WC_REVISION=${src.rev}"
+     "-DDOLPHIN_WC_DESCRIBE=${version}"
+     "-DDOLPHIN_WC_BRANCH=master"
