@@ -1,17 +1,15 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim wrapper fails to build for some plugins
-Date: Sun, 18 Sep 2022 21:14:48 +0000
-Message-ID: <189804.c1250388336@nixpkgs.nixlore.dev>
-In-Reply-To: <189804@nixpkgs.nixlore.dev>
-References: <189804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 1.4.0 -> 1.4.2
+Date: Sun, 18 Sep 2022 21:18:51 +0000
+Message-ID: <189712.c1250388915@nixpkgs.nixlore.dev>
+In-Reply-To: <189712@nixpkgs.nixlore.dev>
+References: <189712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189804#issuecomment-1250388336
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189712#issuecomment-1250388915
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well, at the very least you can very much PR it and ask for review.
-
-Done, see #191852
+@risicle @SuperSandro2000 can we get this merged?
