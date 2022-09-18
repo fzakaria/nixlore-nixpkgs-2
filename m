@@ -1,27 +1,15 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Sun, 18 Sep 2022 13:09:32 +0000
-Message-ID: <189091.rc973718859@nixpkgs.nixlore.dev>
-In-Reply-To: <189091.rc969661221@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev> <189091.rc969661221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphone: 4.4.8 -> 4.4.9
+Date: Sun, 18 Sep 2022 14:31:00 +0000
+Message-ID: <189346.merged.1663511460@nixpkgs.nixlore.dev>
+In-Reply-To: <189346@nixpkgs.nixlore.dev>
+References: <189346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r973718859
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189346
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    mkdir -p "$out/share/gnome-shell/extensions/${uuid}"
-> +    cp -r dist/* "$out/share/gnome-shell/extensions/${uuid}/"
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Next-gen Clipboard Manager for Gnome Shell";
-> +    license = licenses.gpl2Only;
-
-Let's try it this way: https://github.com/oae/gnome-shell-pano/blame/master/package.json#L6
+Merged into master as 24039667e72bc86334a8418d230ac670cced0d05.
