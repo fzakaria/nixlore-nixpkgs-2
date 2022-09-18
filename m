@@ -1,43 +1,113 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] influxdb2-server: 2.1.1 -> 2.4.0
-Date: Sun, 18 Sep 2022 08:07:26 +0000
-Message-ID: <191753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] influxdb2-server: 2.1.1 -> 2.4.0 influxdb2-cli: 2.3.0 -> 2.4.0
+Date: Sun, 18 Sep 2022 08:07:27 +0000
+Message-ID: <191753.patch.0b0b187d1281@nixpkgs.nixlore.dev>
+In-Reply-To: <191753@nixpkgs.nixlore.dev>
+References: <191753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191753/commits/0b0b187d1281f3dc7f4ed9796a9d23e4bb9060f5
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-influxdb2-cli: 2.3.0 -> 2.4.0
-
-###### Description of changes
-
-Update to latest upstream release. Release notes don't suggest any breaking changes or required manual upgrade steps: https://docs.influxdata.com/influxdb/v2.4/reference/release-notes/influxdb/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: David Anderson <dave@natulte.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191753
-base-commit: 1f6e514962dc2e93a812f344422b398d0bfbe135
+ pkgs/servers/nosql/influxdb2/cli.nix     |  6 +++---
+ pkgs/servers/nosql/influxdb2/default.nix | 21 ++++++++++++---------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/servers/nosql/influxdb2/cli.nix b/pkgs/servers/nosql/influxdb2/cli.nix
+index a949ebee89a7..63e4f9f4557f 100644
+--- a/pkgs/servers/nosql/influxdb2/cli.nix
++++ b/pkgs/servers/nosql/influxdb2/cli.nix
+@@ -5,13 +5,13 @@
+ }:
+ 
+ let
+-  version = "2.3.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "influxdata";
+     repo = "influx-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-i3PN0mvSzPX/hu6fF2oizfioHZ2qU2V+mRwuxT1AYWo=";
++    sha256 = "sha256-l27BAHQtMA4kE7VEZLdOPFnSXtyWUOrcUFitaWqwvTw=";
+   };
+ 
+ in buildGoModule {
+@@ -19,7 +19,7 @@ in buildGoModule {
+   version = version;
+   src = src;
+ 
+-  vendorSha256 = "sha256-Boz1G8g0fjjlflxZh4V8sd/v0bE9Oy3DpqywOpKxjd0=";
++  vendorSha256 = "sha256-GnVLr9mWehgw8vs4RiOrFHVlPpPT/LP6XvCq94aJxJQ=";
+   subPackages = [ "cmd/influx" ];
+ 
+   ldflags = [ "-X main.commit=v${version}" "-X main.version=${version}" ];
+diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+index 3aee5977850b..8fbe6768a5a6 100644
+--- a/pkgs/servers/nosql/influxdb2/default.nix
++++ b/pkgs/servers/nosql/influxdb2/default.nix
+@@ -12,20 +12,23 @@
+ }:
+ 
+ let
+-  version = "2.1.1";
+-  ui_version = "2.1.2";
+-  libflux_version = "0.139.0";
++  version = "2.4.0";
++  # Despite the name, this is not a rolling release. This is the
++  # version of the UI assets for 2.4.0, as specified in
++  # scripts/fetch-ui-assets.sh in the 2.4.0 tag of influxdb.
++  ui_version = "Master";
++  libflux_version = "0.179.0";
+ 
+   src = fetchFromGitHub {
+     owner = "influxdata";
+     repo = "influxdb";
+     rev = "v${version}";
+-    sha256 = "sha256-wf01DhB1ampZuWPkHUEOf3KJK4GjeOAPL3LG2+g4NGY=";
++    sha256 = "sha256-ufJnrVWVfia2/xLRmFkauCw8ktdSJUybJkv42Gd0npg=";
+   };
+ 
+   ui = fetchurl {
+     url = "https://github.com/influxdata/ui/releases/download/OSS-${ui_version}/build.tar.gz";
+-    sha256 = "sha256-fXjShNJfKN/ZQNQHoX9/Ou4XBrXavCN+rcO+8AMc5Ug=";
++    sha256 = "sha256-YKDp1jLyo4n+YTeMaWl8dhN4Lr3H8FXV7stJ3p3zFe8=";
+   };
+ 
+   flux = rustPlatform.buildRustPackage {
+@@ -35,10 +38,10 @@ let
+       owner = "influxdata";
+       repo = "flux";
+       rev = "v${libflux_version}";
+-      sha256 = "sha256-cELeWZXGVLFoPYfBoBP8NeLBVFIb5o+lWyto42BLyXY=";
++      sha256 = "sha256-xcsmvT8Ve1WbfwrdVPnJcj7RAvrk795N3C95ubbGig0=";
+     };
+     sourceRoot = "source/libflux";
+-    cargoSha256 = "sha256-wFgawxgqZqoPnOXJD3r5t2n7Y2bTAkBbBxeBtFEF7N4=";
++    cargoSha256 = "sha256-+hJQFV0tWeTQDN560DzROUNpdkcZ5h2sc13akHCgqPc=";
+     nativeBuildInputs = [ llvmPackages.libclang ];
+     buildInputs = lib.optional stdenv.isDarwin libiconv;
+     LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+@@ -67,7 +70,7 @@ in buildGoModule {
+ 
+   nativeBuildInputs = [ go-bindata pkg-config ];
+ 
+-  vendorSha256 = "sha256-GVLAzVJzSsC10ZWDZPP8upydwZG21E+zQ6sMKm1lCY0=";
++  vendorSha256 = "sha256-DZsd6qPKfRbnvz0UAww+ubaeTEqQxLeil1S3SZAmmJk=";
+   subPackages = [ "cmd/influxd" "cmd/telemetryd" ];
+ 
+   PKG_CONFIG_PATH = "${flux}/pkgconfig";
+@@ -81,7 +84,7 @@ in buildGoModule {
+         exit 1
+       fi
+ 
+-      ui_ver=$(grep influxdata/ui/releases scripts/fetch-ui-assets.sh | ${perl}/bin/perl -pe 's#.*/OSS-([^/]+)/.*#$1#')
++      ui_ver=$(egrep 'influxdata/ui/releases/.*/sha256.txt' scripts/fetch-ui-assets.sh | ${perl}/bin/perl -pe 's#.*/OSS-([^/]+)/.*#$1#')
+       if [ "$ui_ver" != "${ui_version}" ]; then
+         echo "scripts/fetch-ui-assets.sh wants UI $ui_ver, but nix derivation provides ${ui_version}"
+         exit 1
