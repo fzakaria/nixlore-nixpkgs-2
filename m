@@ -1,44 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphinder: init at 1.11.5
-Date: Sun, 18 Sep 2022 07:08:09 +0000
-Message-ID: <191749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphinder: init at 1.11.5
+Date: Sun, 18 Sep 2022 07:08:10 +0000
+Message-ID: <191749.patch.0aec1e9c1b82@nixpkgs.nixlore.dev>
+In-Reply-To: <191749@nixpkgs.nixlore.dev>
+References: <191749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191749/commits/0aec1e9c1b82cd35adc5befe9b74ce9bf87e334a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to find GraphQL endpoints using subdomain enumeration
-
-https://github.com/Escape-Technologies/graphinder
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191749
-base-commit: 90aee0ae9a79120a1e877ab6f7778f84b2f214cc
+ pkgs/tools/security/graphinder/default.nix | 55 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/tools/security/graphinder/default.nix
+
+diff --git a/pkgs/tools/security/graphinder/default.nix b/pkgs/tools/security/graphinder/default.nix
+new file mode 100644
+index 000000000000..46081281fc5f
+--- /dev/null
++++ b/pkgs/tools/security/graphinder/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "graphinder";
++  version = "1.11.5";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "Escape-Technologies";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ds0XPDDeBtN9AXGIyxqj9aDJyQWekWVL8zbSYRKWw18=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    aiohttp
++    beautifulsoup4
++    requests
++    setuptools
++  ];
++
++  checkInputs = with python3.pkgs; [
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "graphinder"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_domain_class"
++    "test_extract_file_zip"
++    "test_fetch_assets"
++    "test_full_run"
++    "test_init_domain_tasks"
++    "test_is_gql_endpoint"
++  ];
++
++  meta = with lib; {
++    description = "Tool to find GraphQL endpoints using subdomain enumeration";
++    homepage = "https://github.com/Escape-Technologies/graphinder";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280a79821a39..2ddf7d681b79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17442,6 +17442,10 @@ with pkgs;
+ 
+   graphia = libsForQt5.callPackage ../applications/science/misc/graphia { };
+ 
++  graphinder = callPackage ../tools/security/graphinder {
++    python3 = python310;
++  };
++
+   icon-lang = callPackage ../development/interpreters/icon-lang { };
+ 
+   libgit2 = callPackage ../development/libraries/libgit2 {
