@@ -1,60 +1,39 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquid-dsp: fix darwin build
-Date: Sun, 18 Sep 2022 04:17:50 +0000
-Message-ID: <191734.patch.b6a2280681d2@nixpkgs.nixlore.dev>
-In-Reply-To: <191734@nixpkgs.nixlore.dev>
-References: <191734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.paperwm: 38.1 -> 38.2
+Date: Sun, 18 Sep 2022 04:39:27 +0000
+Message-ID: <191735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191734/commits/b6a2280681d2131b742d83381c067b48ca1e37e8
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191735
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liquid-dsp/default.nix | 11 ++++++++---
- pkgs/top-level/all-packages.nix                   |  2 +-
- 2 files changed, 9 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/liquid-dsp/default.nix b/pkgs/development/libraries/liquid-dsp/default.nix
-index a40882490177..144a215acb45 100644
---- a/pkgs/development/libraries/liquid-dsp/default.nix
-+++ b/pkgs/development/libraries/liquid-dsp/default.nix
-@@ -1,4 +1,9 @@
--{lib, stdenv, fetchFromGitHub, autoreconfHook }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, cctools
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "liquid-dsp";
-@@ -11,10 +16,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0mr86z37yycrqwbrmsiayi1vqrgpjq0pn1c3p1qrngipkw45jnn0";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  configureFlags = lib.optionals stdenv.isDarwin [ "LIBTOOL=${cctools}/bin/libtool" ];
-+  nativeBuildInputs = [ autoreconfHook ] ++ lib.optionals stdenv.isDarwin [ cctools ];
- 
-   meta = {
--    broken = stdenv.isDarwin;
-     homepage = "https://liquidsdr.org/";
-     description = "Digital signal processing library for software-defined radios";
-     license = lib.licenses.mit;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a73b98a6b17..be7713e1b2c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20546,7 +20546,7 @@ with pkgs;
- 
-   lirc = callPackage ../development/libraries/lirc { };
- 
--  liquid-dsp = callPackage ../development/libraries/liquid-dsp { };
-+  liquid-dsp = callPackage ../development/libraries/liquid-dsp { inherit (darwin) cctools; };
- 
-   liquidfun = callPackage ../development/libraries/liquidfun { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191735
+base-commit: 9c2a7cc09d66fb7ffbc9609abe4d6d1521834152
