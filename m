@@ -1,61 +1,52 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/31] haskellPackages: Bump hspec versions
-Date: Sun, 18 Sep 2022 11:54:30 +0000
-Message-ID: <191788.patch.2d4bd8892f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/31] haskellPackages: Move permanent overrides to configuration.nix
+Date: Sun, 18 Sep 2022 11:54:31 +0000
+Message-ID: <191788.patch.6f241f7cec70@nixpkgs.nixlore.dev>
 In-Reply-To: <191788@nixpkgs.nixlore.dev>
 References: <191788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/2d4bd8892f169f1755920bd5407c9c1a4dad14e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/6f241f7cec70bbacd6cb3e4c672987e09fb74e9d
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ pkgs/development/haskell-modules/configuration-nix.nix    | 5 ++++-
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2af3f162cc0c..a5d1ba5f3c09 100644
+index a5d1ba5f3c09..a0900d72cf17 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -817,12 +817,12 @@ self: super: {
-   # requires git at test-time *and* runtime, but we'll just rely on users to
-   # bring their own git at runtime
-   sensei = overrideCabal (drv: {
--    testHaskellDepends = drv.testHaskellDepends or [] ++ [ self.hspec-meta_2_9_3 ];
-+    testHaskellDepends = drv.testHaskellDepends or [] ++ [ self.hspec-meta_2_10_5 ];
-     testToolDepends = drv.testToolDepends or [] ++ [ pkgs.git ];
-   }) (super.sensei.override {
--    hspec = self.hspec_2_10_5;
-+    hspec = self.hspec_2_10_6;
-     hspec-wai = super.hspec-wai.override {
--      hspec = self.hspec_2_10_5;
-+      hspec = self.hspec_2_10_6;
-     };
-   });
+@@ -1010,11 +1010,6 @@ self: super: {
+   # https://github.com/haskell-hvr/hgettext/issues/14
+   hgettext = doJailbreak super.hgettext;
  
-@@ -1642,15 +1642,15 @@ self: super: {
-   servant-openapi3 = dontCheck super.servant-openapi3;
+-  # Generate shell completion.
+-  cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
+-
+-  ormolu = generateOptparseApplicativeCompletion "ormolu" super.ormolu;
+-
+   stack =
+     generateOptparseApplicativeCompletion "stack"
+       (doJailbreak # for Cabal constraint added on hackage
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index cc163ec74cec..503601a1b656 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -96,8 +96,11 @@ self: super: builtins.intersectAttrs super {
  
-   # Give hspec 2.10.* correct dependency versions without overrideScope
--  hspec_2_10_5 = doDistribute (super.hspec_2_10_5.override {
--    hspec-discover = self.hspec-discover_2_10_5;
--    hspec-core = self.hspec-core_2_10_5;
-+  hspec_2_10_6 = doDistribute (super.hspec_2_10_6.override {
-+    hspec-discover = self.hspec-discover_2_10_6;
-+    hspec-core = self.hspec-core_2_10_6;
-   });
--  hspec-discover_2_10_5 = super.hspec-discover_2_10_5.override {
--    hspec-meta = self.hspec-meta_2_9_3;
-+  hspec-discover_2_10_6 = super.hspec-discover_2_10_6.override {
-+    hspec-meta = self.hspec-meta_2_10_5;
-   };
--  hspec-core_2_10_5 = super.hspec-core_2_10_5.override {
--    hspec-meta = self.hspec-meta_2_9_3;
-+  hspec-core_2_10_6 = super.hspec-core_2_10_6.override {
-+    hspec-meta = self.hspec-meta_2_10_5;
-   };
+   # avoid compiling twice by providing executable as a separate output (with small closure size)
+   niv = enableSeparateBinOutput (generateOptparseApplicativeCompletion "niv" super.niv);
+-  ormolu = enableSeparateBinOutput super.ormolu;
+   ghcid = enableSeparateBinOutput super.ghcid;
++  ormolu = generateOptparseApplicativeCompletion "ormolu" (enableSeparateBinOutput super.ormolu);
++
++  # Generate shell completion.
++  cabal2nix = generateOptparseApplicativeCompletion "cabal2nix" super.cabal2nix;
  
-   # Point hspec 2.7.10 to correct dependencies
+   arbtt = overrideCabal (drv: {
+     # The test suite needs the packages's executables in $PATH to succeed.
