@@ -1,12 +1,12 @@
 From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Sun, 18 Sep 2022 13:07:22 +0000
-Message-ID: <189091.rc973718584@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2022 13:09:32 +0000
+Message-ID: <189091.rc973718859@nixpkgs.nixlore.dev>
 In-Reply-To: <189091.rc969661221@nixpkgs.nixlore.dev>
 References: <189091@nixpkgs.nixlore.dev> <189091.rc969661221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r973718584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r973718859
 X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Next-gen Clipboard Manager for Gnome Shell";
 > +    license = licenses.gpl2Only;
 
-Oops, sorry, fixed.
+Let's try it this way: https://github.com/oae/gnome-shell-pano/blame/master/package.json#L6
