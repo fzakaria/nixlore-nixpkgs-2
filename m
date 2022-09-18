@@ -1,15 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Sun, 18 Sep 2022 14:24:47 +0000
-Message-ID: <191665.c1250319799@nixpkgs.nixlore.dev>
-In-Reply-To: <191665@nixpkgs.nixlore.dev>
-References: <191665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] spatialite_tools: enable on darwin, fix cross-compilation
+Date: Sun, 18 Sep 2022 14:25:59 +0000
+Message-ID: <191706.rc973729439@nixpkgs.nixlore.dev>
+In-Reply-To: <191706.rc973710947@nixpkgs.nixlore.dev>
+References: <191706@nixpkgs.nixlore.dev> <191706.rc973710947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191665#issuecomment-1250319799
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706#discussion_r973729439
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius please re-add me to reviewers once there are changes to documentation.
+> diff --git a/pkgs/development/libraries/libspatialite/default.nix b/pkgs/development/libraries/libspatialite/default.nix
+> @@ -49,13 +49,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    # - check_drop_rename
+> -  # - check_get_normal_zoom_extension_load
+>    doCheck = false;
+>  
+> +  preCheck = ''
+> +    export LD_LIBRARY_PATH=$(pwd)/src/.libs
+> +    export DYLD_LIBRARY_PATH=$(pwd)/src/.libs
+> +  '';
+
+Wonder if it's expecting a specific sqlite version.
