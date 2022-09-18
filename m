@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.15.5 -> 4.16.2
-Date: Sat, 17 Sep 2022 13:53:40 +0000
-Message-ID: <179258.c1250075853@nixpkgs.nixlore.dev>
-In-Reply-To: <179258@nixpkgs.nixlore.dev>
-References: <179258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
+Date: Sun, 18 Sep 2022 20:37:34 +0000
+Message-ID: <179406.c1250382617@nixpkgs.nixlore.dev>
+In-Reply-To: <179406@nixpkgs.nixlore.dev>
+References: <179406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179258#issuecomment-1250075853
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1250382617
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.17 out now.
+[GDAL 3.5.2](https://github.com/OSGeo/gdal/blob/v3.5.2/NEWS.md) is out.
