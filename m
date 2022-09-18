@@ -1,42 +1,41 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] actionlint: 1.6.17 -> 1.6.18
-Date: Sun, 18 Sep 2022 01:47:13 +0000
-Message-ID: <191726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actionlint: 1.6.17 -> 1.6.18
+Date: Sun, 18 Sep 2022 01:47:14 +0000
+Message-ID: <191726.patch.8cb099e355b9@nixpkgs.nixlore.dev>
+In-Reply-To: <191726@nixpkgs.nixlore.dev>
+References: <191726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191726/commits/8cb099e355b94cd1fa3264ca94f013eb3f3701fd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 https://github.com/rhysd/actionlint/releases/tag/v1.6.18
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191726
-base-commit: 8eb4d4218f2ad94f9ac9b8228228aaae0de41b5a
+ pkgs/development/tools/analysis/actionlint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/actionlint/default.nix b/pkgs/development/tools/analysis/actionlint/default.nix
+index 1eae87f25f26..03a6d1e06c78 100644
+--- a/pkgs/development/tools/analysis/actionlint/default.nix
++++ b/pkgs/development/tools/analysis/actionlint/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule rec {
+   pname = "actionlint";
+-  version = "1.6.17";
++  version = "1.6.18";
+ 
+   subPackages = [ "cmd/actionlint" ];
+ 
+@@ -18,7 +18,7 @@ buildGoModule rec {
+     owner = "rhysd";
+     repo = "actionlint";
+     rev = "v${version}";
+-    sha256 = "sha256-Nt8t+tI4FjNLEo2zEkC7NNVH/hBsxXZmSUqr4KIh1wo=";
++    sha256 = "sha256-tRR7Pjxo4UdKklTMFDRW6Xi81IhH+NV3BbgWpgFd1zY=";
+   };
+ 
+   vendorSha256 = "sha256-icl6z41Y5H47U3EgFHL9/xJrfdk43ZfAPbWkKM73sa0=";
