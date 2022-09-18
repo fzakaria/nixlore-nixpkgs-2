@@ -1,41 +1,79 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] janet: build fixed on darwin
-Date: Sun, 18 Sep 2022 00:37:35 +0000
-Message-ID: <191721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] janet: build fixed on darwin
+Date: Sun, 18 Sep 2022 00:37:36 +0000
+Message-ID: <191721.patch.705a84219716@nixpkgs.nixlore.dev>
+In-Reply-To: <191721@nixpkgs.nixlore.dev>
+References: <191721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191721/commits/705a8421971676551858284b7ebe10e360c5a50d
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The build works now on darwin-intel. Ofborg passes for aarch64.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191721
-base-commit: f1a49e20e1b4a7eeb43d73d60bae5be84a1e7610
+ .../janet/darwin-remove-net-test.patch        | 20 -------------------
+ .../interpreters/janet/default.nix            |  8 +-------
+ 2 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/janet/darwin-remove-net-test.patch
+
+diff --git a/pkgs/development/interpreters/janet/darwin-remove-net-test.patch b/pkgs/development/interpreters/janet/darwin-remove-net-test.patch
+deleted file mode 100644
+index b2a66d5465ea..000000000000
+--- a/pkgs/development/interpreters/janet/darwin-remove-net-test.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/test/suite0009.janet b/test/suite0009.janet
+-index 6095bc60..25360d60 100644
+---- a/test/suite0009.janet
+-+++ b/test/suite0009.janet
+-@@ -174,15 +174,6 @@
+-   (defer (:close stream)
+-     (check-matching-names stream)))
+- 
+--# Test localname and peername
+--(repeat 20
+--  (with [s (net/server "127.0.0.1" "8000" names-handler)]
+--    (defn test-names []
+--      (with [conn (net/connect "127.0.0.1" "8000")]
+--        (check-matching-names conn)))
+--    (repeat 20 (test-names)))
+--  (gccollect))
+--
+- # Create pipe
+- 
+- (var pipe-counter 0)
+\ No newline at end of file
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index ec182705a37a..cb42276f7d4a 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -11,10 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-uGbaoWJAWbSQ7QkocU7gFZUiWb0GD8mtuO7V0sUXTv0=";
+   };
+ 
+-  # This release fails the test suite on darwin, remove when debugged.
+-  # See https://github.com/NixOS/nixpkgs/pull/150618 for discussion.
+-  patches = lib.optionals stdenv.isDarwin ./darwin-remove-net-test.patch;
+-
+   postPatch = ''
+     substituteInPlace janet.1 \
+       --replace /usr/local/ $out/
+@@ -29,7 +25,7 @@ stdenv.mkDerivation rec {
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
+-    $out/bin/janet --help
++    $out/bin/janet -e '(+ 1 2 3)'
+   '';
+ 
+   meta = with lib; {
+@@ -38,7 +34,5 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ andrewchambers peterhoeg ];
+     platforms = platforms.all;
+-    # Marked as broken when patch is applied, see comment above patch.
+-    broken = stdenv.isDarwin;
+   };
+ }
