@@ -1,37 +1,32 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_26/31]_haskell.compiler:_Don=E2=80=98t_filter_redundant_?= =?utf-8?q?major_version_jobs?=
-Date: Sun, 18 Sep 2022 11:54:49 +0000
-Message-ID: <191788.patch.39a02ce04175@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/31] haskellPackages.ghcide-bench: dontCheck
+Date: Sun, 18 Sep 2022 11:54:50 +0000
+Message-ID: <191788.patch.bc5a84685141@nixpkgs.nixlore.dev>
 In-Reply-To: <191788@nixpkgs.nixlore.dev>
 References: <191788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/39a02ce041750f27bc55ad4d38125f40fc7793eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/bc5a8468514170cac588c2ece88af7411674f90c
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 529194b1d135..167896af4d2b 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -140,13 +140,7 @@ let
-         # ghcjs attribute in their bootstrap package set (exposed via passthru) which
-         # would otherwise be ignored by Hydra.
-         bootGhcjs = (packagePlatforms pkgs.haskell.compiler.${ghcjsName}.passthru).bootGhcjs;
--      })) // {
--        ghc88 = {};
--        ghc810 = {};
--        ghc90 = {};
--        ghc92 = {};
--        ghc94 = {};
--      };
-+      }));
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 21016baede7b..6e341278b6e8 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1045,6 +1045,9 @@ self: super: builtins.intersectAttrs super {
  
-       tests.haskell = packagePlatforms pkgs.tests.haskell;
+   keid-render-basic = addBuildTool pkgs.glslang super.keid-render-basic;
  
++  # ghcide-bench tests need network
++  ghcide-bench = dontCheck super.ghcide-bench;
++
+ # haskell-language-server plugins all use the same test harness so we give them what we want in this loop.
+ } // pkgs.lib.mapAttrs
+   (_: overrideCabal (drv: {
