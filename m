@@ -1,59 +1,22 @@
-From: "Guanpeng Xu" <herberteuler@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: 13.0.1 -> 13.1.0
-Date: Sun, 18 Sep 2022 06:15:04 +0000
-Message-ID: <191745.patch.ba208e16347a@nixpkgs.nixlore.dev>
-In-Reply-To: <191745@nixpkgs.nixlore.dev>
-References: <191745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
+Date: Sun, 18 Sep 2022 06:19:03 +0000
+Message-ID: <191724.rc973666848@nixpkgs.nixlore.dev>
+In-Reply-To: <191724.patch.0bea4a194f71@nixpkgs.nixlore.dev>
+References: <191724@nixpkgs.nixlore.dev> <191724.patch.0bea4a194f71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191745/commits/ba208e16347ae3068fcac5217bb8b5b9cb5e2794
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#discussion_r973666848
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mathematica/generic.nix  | 4 ++++
- pkgs/applications/science/math/mathematica/versions.nix | 7 +++++++
- 2 files changed, 11 insertions(+)
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -69,10 +69,12 @@ ccWrapper_addCVars () {
+>      getHostRoleEnvHook
+>  
+>      if [ -d "$1/include" ]; then
+> +        (! echo $NIX_CFLAGS_COMPILE | grep $1 > /dev/null) &&
 
-diff --git a/pkgs/applications/science/math/mathematica/generic.nix b/pkgs/applications/science/math/mathematica/generic.nix
-index b081640c97d5..f8e6555d7632 100644
---- a/pkgs/applications/science/math/mathematica/generic.nix
-+++ b/pkgs/applications/science/math/mathematica/generic.nix
-@@ -41,6 +41,8 @@
- , pciutils
- , tre
- , unixODBC
-+, xcbutilimage
-+, xcbutilkeysyms
- , xkeyboard_config
- , xorg
- , zlib
-@@ -94,6 +96,8 @@ in stdenv.mkDerivation {
-     pciutils
-     tre
-     unixODBC
-+    xcbutilimage
-+    xcbutilkeysyms
-     xkeyboard_config
-   ] ++ (with xorg; [
-     libICE
-diff --git a/pkgs/applications/science/math/mathematica/versions.nix b/pkgs/applications/science/math/mathematica/versions.nix
-index 8f056a234270..225ceb6e3b2d 100644
---- a/pkgs/applications/science/math/mathematica/versions.nix
-+++ b/pkgs/applications/science/math/mathematica/versions.nix
-@@ -1,6 +1,13 @@
- { lib, requireFile }:
- 
- let versions = [
-+  {
-+    version = "13.1.0";
-+    lang = "en";
-+    language = "English";
-+    sha256 = "sha256-LIpGAJ3uTkZgjc0YykwusyyHQKlCnTvrZGStFfSOz60=";
-+    installer = "Mathematica_13.1.0_BNDL_LINUX.sh";
-+  }
-   {
-     version = "13.0.1";
-     lang = "en";
+Does this implementation change the search order or not? I guess the question is if (previously) the duplicates were found first, or the originals.
