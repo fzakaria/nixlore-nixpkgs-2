@@ -1,10 +1,10 @@
 From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Lego fails to bind to port 80 when obtaining certificates via `security.acme`
-Date: Sun, 18 Sep 2022 12:39:53 +0000
-Message-ID: <191794@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2022 12:49:04 +0000
+Message-ID: <191795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191795
 X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -69,6 +69,9 @@ When using port 50080 instead of 80, everything works as expected and without er
 
 ### Metadata
 
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
  - host os: `Linux 5.15.67, NixOS, 22.05 (Quokka), 22.05.3065.178fea1414a`
  - multi-user?: `yes`
@@ -76,6 +79,7 @@ When using port 50080 instead of 80, everything works as expected and without er
  - version: `nix-env (Nix) 2.8.1`
  - channels(root): `"nixos-22.05"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191794
+GitHub: https://github.com/NixOS/nixpkgs/issues/191795
