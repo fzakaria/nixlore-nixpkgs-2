@@ -1,46 +1,41 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 4.3.0 -> 4.4.0
-Date: Sun, 18 Sep 2022 00:23:05 +0000
-Message-ID: <191720.patch.087ce752ba83@nixpkgs.nixlore.dev>
-In-Reply-To: <191720@nixpkgs.nixlore.dev>
-References: <191720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janet: build fixed on darwin
+Date: Sun, 18 Sep 2022 00:37:35 +0000
+Message-ID: <191721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191720/commits/087ce752ba8344bcb8cd83c46054a642df8146f4
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191721
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index ed20c1d7a731..6c9a3aa418fe 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "plexamp";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name="${pname}-${version}.AppImage";
--    sha512 = "c9d2rp7tibb73tZdoFONW7eoy+u+GaUZ0RPhYWCBk5MYwtY81xrsdka64x60xzxOopWZ6JkmGs9AWI1XifqBTQ==";
-+    sha512 = "VYdeZUgVWDce9XGyf5AnwPV/Ja6p2i3IRAcnSj7J7KqTUdgoNsPl4gqs4HcdrSCEX8PfloimJihoBuEKtgXcNA==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -33,7 +33,7 @@ in appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/45";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/46";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+The build works now on darwin-intel. Ofborg passes for aarch64.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191721
+base-commit: f1a49e20e1b4a7eeb43d73d60bae5be84a1e7610
