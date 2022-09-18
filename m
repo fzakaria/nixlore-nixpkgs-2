@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2022-09-07T22-25-02Z -> 2022-09-17T00-09-45Z
-Date: Sun, 18 Sep 2022 19:14:34 +0000
-Message-ID: <191819.merged.1663528474@nixpkgs.nixlore.dev>
-In-Reply-To: <191819@nixpkgs.nixlore.dev>
-References: <191819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.9.6 -> 0.10.1
+Date: Sun, 18 Sep 2022 19:18:45 +0000
+Message-ID: <191710.r1111578417@nixpkgs.nixlore.dev>
+In-Reply-To: <191710@nixpkgs.nixlore.dev>
+References: <191710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191819
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191710#pullrequestreview-1111578417
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64a5d422d4dd8c47d53b2e5555a5b2a0eadc80bb.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
