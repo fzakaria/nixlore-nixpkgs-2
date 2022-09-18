@@ -1,42 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smpeg2: add "dev" and "man" outputs
-Date: Sun, 18 Sep 2022 10:41:12 +0000
-Message-ID: <191778.patch.7fe991a9b022@nixpkgs.nixlore.dev>
-In-Reply-To: <191778@nixpkgs.nixlore.dev>
-References: <191778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2022.9.2 -> 2022.9.5
+Date: Sun, 18 Sep 2022 10:41:21 +0000
+Message-ID: <191773.r1111522850@nixpkgs.nixlore.dev>
+In-Reply-To: <191773@nixpkgs.nixlore.dev>
+References: <191773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191778/commits/7fe991a9b022e7b6cf32854038c76b346833de03
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191773#pullrequestreview-1111522850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`smpeg2` is an `SDL2_mixer` runtime dependency, a popular game
-dependency. Split it's `dev` and `man` outputs to separate store path to
-reduce runtime closure size.
----
- pkgs/development/libraries/smpeg2/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/smpeg2/default.nix b/pkgs/development/libraries/smpeg2/default.nix
-index 48281ba04ec1..24dd9c9dc400 100644
---- a/pkgs/development/libraries/smpeg2/default.nix
-+++ b/pkgs/development/libraries/smpeg2/default.nix
-@@ -24,12 +24,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [ SDL2 ]
-     ++ lib.optional stdenv.isDarwin darwin.libobjc;
- 
-+  outputs = [ "out" "dev" "man" ];
-+
-   preConfigure = ''
-     sh autogen.sh
-   '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/smpeg2-config \
-+    moveToOutput bin/smpeg2-config "$dev"
-+    wrapProgram $dev/bin/smpeg2-config \
-       --prefix PATH ":" "${pkg-config}/bin" \
-       --prefix PKG_CONFIG_PATH ":" "${SDL2.dev}/lib/pkgconfig"
-   '';
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
