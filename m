@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.reportlab: Ignore special casing for m1 macs
-Date: Sun, 18 Sep 2022 18:21:03 +0000
-Message-ID: <191493.merged.1663525263@nixpkgs.nixlore.dev>
-In-Reply-To: <191493@nixpkgs.nixlore.dev>
-References: <191493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf-terraforming: init at 0.8.5
+Date: Sun, 18 Sep 2022 18:23:39 +0000
+Message-ID: <191522.c1250361535@nixpkgs.nixlore.dev>
+In-Reply-To: <191522@nixpkgs.nixlore.dev>
+References: <191522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191493
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191522#issuecomment-1250361535
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 4504569602248b5898cd1e8b9570c7cb71f50d71.
+> Could you also add `testers.testVersion`?
+
+I will add this, but as far as I know it won't accomplish very much because the build process embeds the version string from nixpkgs into the binary, so it won't actually be testing that the version matches the upstream code.
