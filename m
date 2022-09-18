@@ -1,32 +1,46 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.pypdf2: update meta
-Date: Sun, 18 Sep 2022 10:53:42 +0000
-Message-ID: <191781.patch.56b5923677d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pypdf2: add pythonImportsCheck
+Date: Sun, 18 Sep 2022 10:53:43 +0000
+Message-ID: <191781.patch.1663dfa1de3b@nixpkgs.nixlore.dev>
 In-Reply-To: <191781@nixpkgs.nixlore.dev>
 References: <191781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191781/commits/56b5923677d43351ea4897b67bb03b6470a976d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191781/commits/1663dfa1de3b96e199232df5437ab2a495c36144
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pypdf2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pypdf2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypdf2/default.nix b/pkgs/development/python-modules/pypdf2/default.nix
-index 9445c5e7040c..37d23ff32461 100644
+index 37d23ff32461..18cd8dcec572 100644
 --- a/pkgs/development/python-modules/pypdf2/default.nix
 +++ b/pkgs/development/python-modules/pypdf2/default.nix
-@@ -31,7 +31,8 @@ buildPythonPackage rec {
+@@ -5,7 +5,6 @@
+ , glibcLocales
+ , typing-extensions
+ , unittestCheckHook
+-, isPy3k
+ }:
  
+ buildPythonPackage rec {
+@@ -24,11 +23,12 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  # Tests broken on Python 3.x
+-  #doCheck = !(isPy3k);
+-
+   checkInputs = [ unittestCheckHook ];
+ 
++  pythonImportsCheck = [
++    "PyPDF2"
++  ];
++
    meta = with lib; {
      description = "A Pure-Python library built as a PDF toolkit";
--    homepage = "http://mstamy2.github.com/PyPDF2/";
-+    homepage = "https://github.com/py-pdf/PyPDF2";
-+    changelog = "https://github.com/py-pdf/PyPDF2/raw/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ desiderius vrthra ];
-   };
+     homepage = "https://github.com/py-pdf/PyPDF2";
