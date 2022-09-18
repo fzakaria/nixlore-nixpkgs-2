@@ -1,15 +1,17 @@
-From: "polarmutex" <polarmutex@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim wrapper fails to build for some plugins
-Date: Sun, 18 Sep 2022 17:09:27 +0000
-Message-ID: <189804.c1250349552@nixpkgs.nixlore.dev>
-In-Reply-To: <189804@nixpkgs.nixlore.dev>
-References: <189804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] duckdb: 0.4.0 -> 0.5.0
+Date: Sun, 18 Sep 2022 18:18:55 +0000
+Message-ID: <189993.c1250360701@nixpkgs.nixlore.dev>
+In-Reply-To: <189993@nixpkgs.nixlore.dev>
+References: <189993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189804#issuecomment-1250349552
-X-GitHub-Login: polarmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189993#issuecomment-1250360701
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that acceptable fix that can merged into nixpkgs?
+@ofborg build python310Packages.duckdb-engine
+
+For some reason `python39Packages.duckdb-engine` is fine for me on macos 10.15 but this always fails on `duckdb_engine/tests/test_basic.py::test_simple_string` :confused:
