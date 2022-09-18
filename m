@@ -1,17 +1,21 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: usability improvements and cleanup
-Date: Sun, 18 Sep 2022 14:42:48 +0000
-Message-ID: <191718.c1250323432@nixpkgs.nixlore.dev>
-In-Reply-To: <191718@nixpkgs.nixlore.dev>
-References: <191718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gallia: init at 1.0.3
+Date: Sun, 18 Sep 2022 14:43:02 +0000
+Message-ID: <191802.c1250323470@nixpkgs.nixlore.dev>
+In-Reply-To: <191802@nixpkgs.nixlore.dev>
+References: <191802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191718#issuecomment-1250323432
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191802#issuecomment-1250323470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, but ofborg seems to indicate there's an evaluation issue?
+Result of `nixpkgs-review pr 191802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm, I guess ofborg doesn't like `trace`. I'll drop the commit adding the deprecation warnings until I find a cleaner way to do it.
+  3 packages built:
+
+- gallia
+- python310Packages.msgspec
+- python39Packages.msgspec
