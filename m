@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "moben" <moben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg libinput configuration is ignored
-Date: Sat, 17 Sep 2022 15:07:54 +0000
-Message-ID: <188046.c1250087475@nixpkgs.nixlore.dev>
-In-Reply-To: <188046@nixpkgs.nixlore.dev>
-References: <188046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Heroic Game Launcher repackaging
+Date: Sun, 18 Sep 2022 13:17:55 +0000
+Message-ID: <187960.c1250269620@nixpkgs.nixlore.dev>
+In-Reply-To: <187960@nixpkgs.nixlore.dev>
+References: <187960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188046#issuecomment-1250087475
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187960#issuecomment-1250269620
+X-GitHub-Login: moben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/xorg-libinput-configuration-seems-to-be-ignored/15504/7
+Tested on top of NixOS unstable x86_64, installing and launching games from both stores works.
