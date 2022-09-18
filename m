@@ -1,43 +1,48 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opusfile: add "dev" output
-Date: Sun, 18 Sep 2022 11:03:27 +0000
-Message-ID: <191782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opusfile: add "dev" output
+Date: Sun, 18 Sep 2022 11:03:28 +0000
+Message-ID: <191782.patch.40368cccd24b@nixpkgs.nixlore.dev>
+In-Reply-To: <191782@nixpkgs.nixlore.dev>
+References: <191782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191782/commits/40368cccd24bfd46faf6486f883fac9070fbaed6
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`opusfile` is a a popular game dependency via `SDL2_mixer`. Split it's `dev` output to separate store path to reduce runtime closure size.
+`opusfile` is a a popular game dependency via `SDL2_mixer`. Split it's
+`dev` output to separate store path to reduce runtime closure size.
 
 While at it amend games's include paths.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191782
-base-commit: 538d26c9519ea9f0952b6c136cfa6d79e6d53561
+ pkgs/applications/audio/opusfile/default.nix | 1 +
+ pkgs/games/iortcw/sp.nix                     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/opusfile/default.nix b/pkgs/applications/audio/opusfile/default.nix
+index a6683904cb1d..f86595361b65 100644
+--- a/pkgs/applications/audio/opusfile/default.nix
++++ b/pkgs/applications/audio/opusfile/default.nix
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl libogg ];
+   propagatedBuildInputs = [ libopus ];
++  outputs = [ "out" "dev" ];
+   patches = [ ./include-multistream.patch ]
+     # fixes problem with openssl 1.1 dependency
+     # see https://github.com/xiph/opusfile/issues/13
+diff --git a/pkgs/games/iortcw/sp.nix b/pkgs/games/iortcw/sp.nix
+index d9faa177c17d..ba8a4dd10bd3 100644
+--- a/pkgs/games/iortcw/sp.nix
++++ b/pkgs/games/iortcw/sp.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = [
+     "-I${SDL2.dev}/include/SDL2"
+-    "-I${opusfile}/include/opus"
++    "-I${opusfile.dev}/include/opus"
+   ];
+   NIX_CFLAGS_LINK = [ "-lSDL2" ];
+ 
