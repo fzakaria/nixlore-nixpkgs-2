@@ -1,17 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbrelay: 1.0 -> 1.0.1
-Date: Sun, 18 Sep 2022 06:54:55 +0000
-Message-ID: <191569.r1111498485@nixpkgs.nixlore.dev>
-In-Reply-To: <191569@nixpkgs.nixlore.dev>
-References: <191569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt-with-sidebar: remove, mutt provides sidebar
+Date: Sun, 18 Sep 2022 07:02:39 +0000
+Message-ID: <191641.merged.1663484559@nixpkgs.nixlore.dev>
+In-Reply-To: <191641@nixpkgs.nixlore.dev>
+References: <191641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191569#pullrequestreview-1111498485
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191641
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Python package will have to be updated. I'll look at that later.
+Merged into master as 90aee0ae9a79120a1e877ab6f7778f84b2f214cc.
