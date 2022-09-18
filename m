@@ -1,39 +1,66 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hurl: 1.6.1 -> 1.7.0
-Date: Sun, 18 Sep 2022 12:03:44 +0000
-Message-ID: <191789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hurl: 1.6.1 -> 1.7.0
+Date: Sun, 18 Sep 2022 12:03:45 +0000
+Message-ID: <191789.patch.4dc355458cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <191789@nixpkgs.nixlore.dev>
+References: <191789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191789/commits/4dc355458cf7e0b871d6fe4fc9d9c0bae88c5364
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191789
-base-commit: 5ca15c206ced36966cc7560a8c56c4835356c99f
+ pkgs/tools/networking/hurl/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
+index 3e1ef2be501c..7454155c7841 100644
+--- a/pkgs/tools/networking/hurl/default.nix
++++ b/pkgs/tools/networking/hurl/default.nix
+@@ -3,7 +3,6 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+-, python3
+ , installShellFiles
+ , libxml2
+ , openssl
+@@ -12,18 +11,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hurl";
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Orange-OpenSource";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ud4ARpiyMcYwPKsLbeK4MMBLzkD/tecF1L1vWyYpKmY=";
++    sha256 = "sha256-bv51OOOQFHkFjtv/VXeemMybohtzrhyGfXQkVPDjcps=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    python3
+     installShellFiles
+   ];
+ 
+@@ -37,12 +35,10 @@ rustPlatform.buildRustPackage rec {
+   # Tests require network access to a test server
+   doCheck = false;
+ 
+-  cargoSha256 = "sha256-tmHP7xwVce/hh8nX1LO/zwPIlDZkICPMlBjZjuv37xU=";
++  cargoSha256 = "sha256-BIt8xZveOeDUktLldtymYQqlkgqa7MJjKeSPby70Czg=";
+ 
+   postInstall = ''
+-    python ci/gen_manpage.py docs/hurl.md > hurl.1
+-    python ci/gen_manpage.py docs/hurlfmt.md > hurlfmt.1
+-    installManPage hurl.1 hurlfmt.1
++    installManPage docs/manual/hurl.1 docs/manual/hurlfmt.1
+   '';
+ 
+   meta = with lib; {
