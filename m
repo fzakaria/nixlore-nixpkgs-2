@@ -1,35 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gallia: mark as broken on darwin
-Date: Sun, 18 Sep 2022 14:06:10 +0000
-Message-ID: <191802.patch.035cca50b7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <191802@nixpkgs.nixlore.dev>
-References: <191802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
+Date: Sun, 18 Sep 2022 14:14:15 +0000
+Message-ID: <191724.rc973727822@nixpkgs.nixlore.dev>
+In-Reply-To: <191724.rc973666848@nixpkgs.nixlore.dev>
+References: <191724@nixpkgs.nixlore.dev> <191724.rc973666848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191802/commits/035cca50b7dc3c1d281756b64b9c91f8e479884d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#discussion_r973727822
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gallia/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -69,10 +69,12 @@ ccWrapper_addCVars () {
+>      getHostRoleEnvHook
+>  
+>      if [ -d "$1/include" ]; then
+> +        (! echo $NIX_CFLAGS_COMPILE | grep $1 > /dev/null) &&
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index c52532117cc3..14657c6ecc7d 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , python3
- }:
-@@ -56,5 +57,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/Fraunhofer-AISEC/gallia";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-+    broken = stdenv.isDarwin;
-   };
- }
+For stability, sure, but I think relying (knowingly or unknowingly) on the search order is a bit hacky, and should be fixed in the packages themselves if this causes regressions. Idk.
+
+Now how to do that, I'm not sure.
