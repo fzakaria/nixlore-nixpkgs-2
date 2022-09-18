@@ -1,44 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `SDL_mixer` runtime closure pulls in `-dev` packages into games closures
-Date: Sun, 18 Sep 2022 10:03:31 +0000
-Message-ID: <191770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdu: 5.17.1 -> 5.18.0
+Date: Sun, 18 Sep 2022 10:06:23 +0000
+Message-ID: <191771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191770
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191771
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Normally I would expect games like `fheroes2` or `flare` not to contain `-dev` packages in their runtime closures. But there are a few:
+https://github.com/dundee/gdu/releases/tag/v5.18.0
 
-```
-$ nix path-info -r $(nix-build -A fheroes2) |& fgrep dev
-/nix/store/gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev
-/nix/store/mdyqkqmxd2vb6cjrcyijyw4xk0077rcl-libopus-1.3.1-dev
-/nix/store/znq2v8swihq83xdlcsf76mlkgbfdniqf-libogg-1.3.5-dev
-/nix/store/a9lxv170g1drg7p9mkp4ai4walb140vy-libvorbis-1.3.7-dev
-/nix/store/wgns1i6ds1alvqmm5wws6cr02hqg76g5-libxcb-1.14-dev
-/nix/store/npg5fczfkaq9mifp8kcv2rrvxj64wcj9-libX11-1.7.2-dev
-/nix/store/8k4nms0vmghmyyys2crahw3hasq0y63d-libglvnd-1.5.0-dev
-/nix/store/vl9lrrq65hhc9wl538ivccwk64hf4k7k-libGL-1.5.0-dev
-/nix/store/x96lmya2x8wg2fsimw5x57hckvz7zrd4-SDL2-2.0.22-dev
-/nix/store/zfzav1qv6ifaa123qcbhd36r9867vczm-flac-1.3.4-dev
+###### Description of changes
 
-$ nix path-info -r $(nix-build -A flare) |& fgrep dev
-/nix/store/gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev
-/nix/store/mdyqkqmxd2vb6cjrcyijyw4xk0077rcl-libopus-1.3.1-dev
-/nix/store/znq2v8swihq83xdlcsf76mlkgbfdniqf-libogg-1.3.5-dev
-/nix/store/a9lxv170g1drg7p9mkp4ai4walb140vy-libvorbis-1.3.7-dev
-/nix/store/wgns1i6ds1alvqmm5wws6cr02hqg76g5-libxcb-1.14-dev
-/nix/store/npg5fczfkaq9mifp8kcv2rrvxj64wcj9-libX11-1.7.2-dev
-/nix/store/8k4nms0vmghmyyys2crahw3hasq0y63d-libglvnd-1.5.0-dev
-/nix/store/vl9lrrq65hhc9wl538ivccwk64hf4k7k-libGL-1.5.0-dev
-/nix/store/x96lmya2x8wg2fsimw5x57hckvz7zrd4-SDL2-2.0.22-dev
-/nix/store/zfzav1qv6ifaa123qcbhd36r9867vczm-flac-1.3.4-dev
-```
+###### Things done
 
-I think it's a matter of adding `dev` output to a few multimedia packages.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191770
+GitHub: https://github.com/NixOS/nixpkgs/pull/191771
+base-commit: 2a0ed2ecb742933008ec50fed62ad15d2d623c9c
