@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add bun auto-update script
-Date: Sun, 18 Sep 2022 17:20:50 +0000
-Message-ID: <191784.c1250351281@nixpkgs.nixlore.dev>
-In-Reply-To: <191784@nixpkgs.nixlore.dev>
-References: <191784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2-server: 2.1.1 -> 2.4.0
+Date: Sun, 18 Sep 2022 17:22:51 +0000
+Message-ID: <191753.c1250351617@nixpkgs.nixlore.dev>
+In-Reply-To: <191753@nixpkgs.nixlore.dev>
+References: <191753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191784#issuecomment-1250351281
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191753#issuecomment-1250351617
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/add-auto-update-script-to-bun/21793/1
+Removed Valentin from reviewer list, I think he got added because of a mistaken docs change. The change doesn't have doc changes any more.
