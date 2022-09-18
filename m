@@ -1,59 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.{uucd,uucp}:_14.0.0_=E2=86=92_15.0.0?=
-Date: Sun, 18 Sep 2022 09:04:56 +0000
-Message-ID: <191759.patch.5beb875e7b8b@nixpkgs.nixlore.dev>
-In-Reply-To: <191759@nixpkgs.nixlore.dev>
-References: <191759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dismember: init at 0.0.1
+Date: Sun, 18 Sep 2022 09:05:41 +0000
+Message-ID: <191760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191759/commits/5beb875e7b8bde788c8f6e53171f590a65b80c25
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uucd/default.nix | 4 ++--
- pkgs/development/ocaml-modules/uucp/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
+Tool to scan memory for secrets
 
-diff --git a/pkgs/development/ocaml-modules/uucd/default.nix b/pkgs/development/ocaml-modules/uucd/default.nix
-index 0c71ddf0d700..c89a40a50b28 100644
---- a/pkgs/development/ocaml-modules/uucd/default.nix
-+++ b/pkgs/development/ocaml-modules/uucd/default.nix
-@@ -6,11 +6,11 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "ocaml-${pname}-${version}";
--  version = "14.0.0";
-+  version = "15.0.0";
- 
-   src = fetchurl {
-     url = "${webpage}/releases/${pname}-${version}.tbz";
--    sha256 = "sha256:0fc737v5gj3339jx4x9xr096lxrpwvp6vaiylhavcvsglcwbgm30";
-+    sha256 = "sha256-DksDi6Dfe/fNGBmeubwxv9dScTHPJRuaPrlX7M8QRrw=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
-diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
-index 42705e20d3f5..476a4529f3fe 100644
---- a/pkgs/development/ocaml-modules/uucp/default.nix
-+++ b/pkgs/development/ocaml-modules/uucp/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "uucp";
--  version = "14.0.0";
-+  version = "15.0.0";
-   webpage = "https://erratique.ch/software/${pname}";
-   minimumOCamlVersion = "4.03";
-   doCheck = true;
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "${webpage}/releases/${pname}-${version}.tbz";
--    sha256 = "sha256:1yx9nih3d9prb9zizq8fzmmqylf24a6yifhf81h33znrj5xn1mpj";
-+    sha256 = "sha256-rEeU9AWpCzuAtAOe7hJHBmJjP97BZsQsPFQQ8uZLUzA=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
+https://github.com/liamg/dismember
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191760
+base-commit: 8c630692843eb6317aef4f122c2cbd294cfb5251
