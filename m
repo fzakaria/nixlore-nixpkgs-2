@@ -1,15 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init phetch
-Date: Sun, 18 Sep 2022 16:42:29 +0000
-Message-ID: <191715.r1111564857@nixpkgs.nixlore.dev>
-In-Reply-To: <191715@nixpkgs.nixlore.dev>
-References: <191715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.4.0 -> 5.5.0
+Date: Sun, 18 Sep 2022 16:43:04 +0000
+Message-ID: <191628.c1250345174@nixpkgs.nixlore.dev>
+In-Reply-To: <191628@nixpkgs.nixlore.dev>
+References: <191628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191715#pullrequestreview-1111564857
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191628#issuecomment-1250345174
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+:confused: would have thought that would also catch the `pkgsStatic` case but it doesn't appear to
+
+Perhaps we should just unconditionally change it to `"linux-"', which seems to catch all cases because the code in context uses a wildcard after that.
