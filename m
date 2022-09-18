@@ -1,22 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bpftools: decouple version from linux_latest
-Date: Sun, 18 Sep 2022 06:34:59 +0000
-Message-ID: <191746.c1250203305@nixpkgs.nixlore.dev>
-In-Reply-To: <191746@nixpkgs.nixlore.dev>
-References: <191746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
+Date: Sun, 18 Sep 2022 06:39:33 +0000
+Message-ID: <191724.rc973668781@nixpkgs.nixlore.dev>
+In-Reply-To: <191724.rc973666848@nixpkgs.nixlore.dev>
+References: <191724@nixpkgs.nixlore.dev> <191724.rc973666848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191746#issuecomment-1250203305
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#discussion_r973668781
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there's real desire, we could add a _separate_ `bpftools_latest`, but I'd expect that occasional bump (merged into `staging` branch) will suffice.
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -69,10 +69,12 @@ ccWrapper_addCVars () {
+>      getHostRoleEnvHook
+>  
+>      if [ -d "$1/include" ]; then
+> +        (! echo $NIX_CFLAGS_COMPILE | grep $1 > /dev/null) &&
 
-Current rebuild impact of the package:
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-  16354 x86_64-linux
-```
-(and somewhat lower for aarch64, most likely)
+The scenario I'm thinking of is two packages, named a and b, providing the same named header file, and then they are added as build inputs in the following order: [ a b a ]. We should ensure this PR doesn't change the search order.
