@@ -1,21 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2-server: 2.1.1 -> 2.4.0
-Date: Sun, 18 Sep 2022 08:14:44 +0000
-Message-ID: <191753.c1250218044@nixpkgs.nixlore.dev>
-In-Reply-To: <191753@nixpkgs.nixlore.dev>
-References: <191753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: 0.10.1 -> 0.11.0
+Date: Sun, 18 Sep 2022 08:18:54 +0000
+Message-ID: <191680.merged.1663489134@nixpkgs.nixlore.dev>
+In-Reply-To: <191680@nixpkgs.nixlore.dev>
+References: <191680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191753#issuecomment-1250218044
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191680
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191753` [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- influxdb2
-- influxdb2-cli
-- influxdb2-server
+Merged into master as 830e228898ac7a66eeafb169dd3df0dc427674d4.
