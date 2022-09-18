@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-09-15
-Date: Sun, 18 Sep 2022 20:19:38 +0000
-Message-ID: <191333.c1250379745@nixpkgs.nixlore.dev>
-In-Reply-To: <191333@nixpkgs.nixlore.dev>
-References: <191333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aacgain: 1.9.0 -> 2.0.0 | dgilman fork
+Date: Sun, 18 Sep 2022 21:23:45 +0000
+Message-ID: <191144.c1250389570@nixpkgs.nixlore.dev>
+In-Reply-To: <191144@nixpkgs.nixlore.dev>
+References: <191144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333#issuecomment-1250379745
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191144#issuecomment-1250389570
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kirillrdy Can you take a look at awsebcli?
-
-https://github.com/NixOS/nixpkgs/pull/191844
+@ttuegel I see that you've touched this file. Would you mind reviewing this PR?
