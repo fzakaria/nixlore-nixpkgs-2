@@ -1,43 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Milo123459" <Milo123459@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2022.09.01 -> 2022.09.02
-Date: Sun, 18 Sep 2022 11:06:38 +0000
-Message-ID: <191783.patch.d21850c17579@nixpkgs.nixlore.dev>
-In-Reply-To: <191783@nixpkgs.nixlore.dev>
-References: <191783@nixpkgs.nixlore.dev>
+Subject: Add bun auto-update script
+Date: Sun, 18 Sep 2022 11:08:06 +0000
+Message-ID: <191784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191783/commits/d21850c17579e1e5343cf870190a5f61b2e72239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191784
+X-GitHub-Login: Milo123459
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/erigon.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
-index c1b49e4e8e87..9623856a76f9 100644
---- a/pkgs/applications/blockchains/erigon.nix
-+++ b/pkgs/applications/blockchains/erigon.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "erigon";
--  version = "2022.09.01";
-+  version = "2022.09.02";
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vcppzHJ6yLIqp/5Gl9JIgkTVR1mKKAj1vhWY/bCvbPQ=";
-+    sha256 = "sha256-ZLR6xdl3ckady+drYtN/kKK9xSRZ6jcWIxEQwN87MeU=";
-     fetchSubmodules = true;
-   };
- 
--  vendorSha256 = "sha256-mY8m5bXm09pmq1imCo8uiBBnzPzrVuka8XtZyxL9LWo=";
-+  vendorSha256 = "sha256-yUvz5ZrCegA69H0NDZfU9Yi97ljk4swnzPHJZ5Dl4Qs=";
-   proxyVendor = true;
- 
-   # Build errors in mdbx when format hardening is enabled:
+Bun should have an auto-update field so that it can be automatically updated.
+
+### Steps to reproduce
+
+N/A
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/191784
