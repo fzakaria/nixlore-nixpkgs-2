@@ -1,60 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-temp: init at 0.2.13
-Date: Sun, 18 Sep 2022 20:55:57 +0000
-Message-ID: <191850.patch.dbb5a3db1aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <191850@nixpkgs.nixlore.dev>
-References: <191850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usbrelay: 1.0 -> 1.0.1
+Date: Sun, 18 Sep 2022 20:59:15 +0000
+Message-ID: <191851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191850/commits/dbb5a3db1aa550f8dd1b287b973807065208c445
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191851
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-temp/default.nix         | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-temp/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-temp/default.nix b/pkgs/development/tools/rust/cargo-temp/default.nix
-new file mode 100644
-index 000000000000..4956ce52333d
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-temp/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-temp";
-+  version = "0.2.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "yozhgoor";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0g9ddzvgrb45ddflbcwpq320zwj4qrxfs07dydy6r86whdn1mlc0";
-+  };
-+
-+  cargoSha256 = "sha256-5E1Fkipqb2nONQNAuj9xKn8k2PhH9IZ48UosNlPpP6c=";
-+
-+  meta = with lib; {
-+    description = "A CLI tool that allow you to create a temporary new Rust project using cargo with already installed dependencies";
-+    homepage = "https://github.com/yozhgoor/cargo-temp";
-+    license = with licenses; [ mit /* or */ asl20 ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e35d9a37baba..10df36cd8968 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14688,6 +14688,7 @@ with pkgs;
-   cargo-tally = callPackage ../development/tools/rust/cargo-tally {
-     inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation IOKit;
-   };
-+  cargo-temp = callPackage ../development/tools/rust/cargo-temp { };
-   cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
-   };
+Mostly changes related to packaging in other distributions. See https://github.com/darrylb123/usbrelay/compare/1.0...1.0.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191851
+base-commit: 9413ebb2e1ddd5e2d9fea57aedc89d15a32c5a58
