@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim opt packages are put in start directory
-Date: Sun, 18 Sep 2022 21:24:03 +0000
-Message-ID: <191614.closed.1663536243@nixpkgs.nixlore.dev>
-In-Reply-To: <191614@nixpkgs.nixlore.dev>
-References: <191614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_20: 20.1.0 -> 20.1.3
+Date: Sun, 18 Sep 2022 21:39:42 +0000
+Message-ID: <191834.merged.1663537182@nixpkgs.nixlore.dev>
+In-Reply-To: <191834@nixpkgs.nixlore.dev>
+References: <191834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191614
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191834
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7df0b7e90343cf59fdbb9cad9a403625e61d4847.
