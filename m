@@ -1,39 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.paperwm: 38.1 -> 38.2
-Date: Sun, 18 Sep 2022 04:39:27 +0000
-Message-ID: <191735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.paperwm: 38.1 -> 38.2
+Date: Sun, 18 Sep 2022 04:39:28 +0000
+Message-ID: <191735.patch.c64a456c7292@nixpkgs.nixlore.dev>
+In-Reply-To: <191735@nixpkgs.nixlore.dev>
+References: <191735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191735/commits/c64a456c729211e6b73bbf4035d0b688cb234f01
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191735
-base-commit: 9c2a7cc09d66fb7ffbc9609abe4d6d1521834152
+ .../gnome/extensions/paperwm/default.nix      | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+index 627c4b3f2c3f..4880a9312954 100644
+--- a/pkgs/desktops/gnome/extensions/paperwm/default.nix
++++ b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+@@ -1,18 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-shell-extension-paperwm";
+-  version = "38.1";
++  version = "38.2";
+ 
+   src = fetchFromGitHub {
+     owner = "paperwm";
+     repo = "PaperWM";
+-    rev = version;
+-    sha256 = "1jq15qrq3khqpjsjbcc17amdr1k53jkvambdacdf56xbqkycvlgs";
++    rev = finalAttrs.version;
++    hash = "sha256-Unhz2+MOygOog6B5sOLtYTpdeodQH+/CMI93gC5nDvI=";
+   };
+ 
+-  passthru.extensionUuid = "paperwm@hedning:matrix.org";
+-
++  dontConfigure = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+@@ -23,9 +25,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Tiled scrollable window management for Gnome Shell";
+     homepage = "https://github.com/paperwm/PaperWM";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ hedning ];
++    description = "Tiled scrollable window management for Gnome Shell";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ hedning AndersonTorres ];
++    platforms = platforms.all;
+   };
+-}
++
++  passthru.extensionUuid = "paperwm@hedning:matrix.org";
++})
