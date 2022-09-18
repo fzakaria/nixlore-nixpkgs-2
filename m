@@ -1,39 +1,23 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: 5.17.1 -> 5.18.0
-Date: Sun, 18 Sep 2022 10:06:24 +0000
-Message-ID: <191771.patch.53c630aab745@nixpkgs.nixlore.dev>
-In-Reply-To: <191771@nixpkgs.nixlore.dev>
-References: <191771@nixpkgs.nixlore.dev>
+Subject: Re: `SDL_mixer` runtime closure pulls in `-dev` packages into games closures
+Date: Sun, 18 Sep 2022 10:06:35 +0000
+Message-ID: <191770.c1250235203@nixpkgs.nixlore.dev>
+In-Reply-To: <191770@nixpkgs.nixlore.dev>
+References: <191770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191771/commits/53c630aab74566afda7faf0f86f6f9ee76933bd3
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191770#issuecomment-1250235203
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dundee/gdu/releases/tag/v5.18.0
----
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] `openssl.dev` gets leaked via `libfido2`: https://github.com/NixOS/nixpkgs/pull/191775
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index 9d9a46164702..d589aaed25f2 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gdu";
--  version = "5.17.1";
-+  version = "5.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "dundee";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IKD28berto3OAuzFnk9oGByOLfNPBgF7hzOfjFKBes0=";
-+    sha256 = "sha256-JmxnpMKzQorStGJqwQoblmdsGZxd7/XTPDcfje/IkCQ=";
-   };
- 
-   vendorSha256 = "sha256-rppVLeX1VDOW+eUHSM77DgY2KjOrUHdyqGWRAYRIbUE=";
+```
+$ nix-store --query --graph $(nix-build -A fheroes2) |& fgrep openssl-3.0.5-dev
+"gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev" -> "b4rrfgjgjkrxqwx06davr3pqvlrp40aa-libfido2-1.11.0" [color = "magenta"];
+"gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev" [label = "openssl-3.0.5-dev", shape = box, style = filled, fillcolor = "#ff0000"];
+"5nh3xmnx2lybwzl3p328q7b9rfh1ssyb-openssl-3.0.5" -> "gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev" [color = "burlywood"];
+"mwkfjcx81j453lf3l670nxyfj210fz7h-openssl-3.0.5-bin" -> "gd8xbg6y246ri68pz4qkwdczydwm6liq-openssl-3.0.5-dev" [color = "black"];
+```
