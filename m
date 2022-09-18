@@ -1,44 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldapnomnom: init at unstable-2022-09-18
-Date: Sun, 18 Sep 2022 15:08:14 +0000
-Message-ID: <191806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldapnomnom: init at unstable-2022-09-18
+Date: Sun, 18 Sep 2022 15:08:15 +0000
+Message-ID: <191806.patch.b6d0414b2295@nixpkgs.nixlore.dev>
+In-Reply-To: <191806@nixpkgs.nixlore.dev>
+References: <191806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191806/commits/b6d0414b229541c79597b0abdfb302412897f3d9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to anonymously bruteforce usernames from Domain controllers
-
-https://github.com/lkarlslund/ldapnomnom
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191806
-base-commit: 8c630692843eb6317aef4f122c2cbd294cfb5251
+ pkgs/tools/security/ldapnomnom/default.nix | 25 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/ldapnomnom/default.nix
+
+diff --git a/pkgs/tools/security/ldapnomnom/default.nix b/pkgs/tools/security/ldapnomnom/default.nix
+new file mode 100644
+index 000000000000..15146232b1bd
+--- /dev/null
++++ b/pkgs/tools/security/ldapnomnom/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "ldapnomnom";
++  version = "unstable-2022-09-18";
++
++  src = fetchFromGitHub {
++    owner = "lkarlslund";
++    repo = pname;
++    rev = "c6560a58c74b663f46a5fed7b63986cf96f1e366";
++    hash = "sha256-tyPmCIO5ByO7pppe6dNtu+V8gtasQbzMkf5WrVG8S/I=";
++  };
++
++  vendorSha256 = "sha256-psITrOXWh+3XXLSdo862ln8n7AkO00KB4mHyTdbDCkY=";
++
++  meta = with lib; {
++    description = "Tool to anonymously bruteforce usernames from Domain controllers";
++    homepage = "https://github.com/lkarlslund/ldapnomnom";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5ce4aadbdbc..c87e95b414e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8515,6 +8515,8 @@ with pkgs;
+ 
+   ldapmonitor = callPackage ../tools/security/ldapmonitor { };
+ 
++  ldapnomnom = callPackage ../tools/security/ldapnomnom { };
++
+   ldapvi = callPackage ../tools/misc/ldapvi { };
+ 
+   ldeep = python3Packages.callPackage ../tools/security/ldeep { };
