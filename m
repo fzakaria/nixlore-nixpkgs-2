@@ -1,24 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.4.0 -> 5.5.0
-Date: Sun, 18 Sep 2022 14:21:12 +0000
-Message-ID: <191628.c1250319040@nixpkgs.nixlore.dev>
-In-Reply-To: <191628@nixpkgs.nixlore.dev>
-References: <191628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
+Date: Sun, 18 Sep 2022 14:24:47 +0000
+Message-ID: <191665.c1250319799@nixpkgs.nixlore.dev>
+In-Reply-To: <191665@nixpkgs.nixlore.dev>
+References: <191665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191628#issuecomment-1250319040
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191665#issuecomment-1250319799
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding to `postPatch`
-
-```
-  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-    substituteInPlace scripts/ocsp-stapling2.test \
-      --replace '"linux-gnu"' '"linux-musl"'
-  '';
-```
-
-fixes the tests on musl.
+@RaitoBezarius please re-add me to reviewers once there are changes to documentation.
