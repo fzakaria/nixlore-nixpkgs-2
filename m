@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Could Mathematica get updated from version 13.0.1 to version 13.1.0?
-Date: Sun, 18 Sep 2022 06:33:29 +0000
-Message-ID: <190419.closed.1663482809@nixpkgs.nixlore.dev>
-In-Reply-To: <190419@nixpkgs.nixlore.dev>
-References: <190419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.cmdliner: default to 1.1
+Date: Sun, 18 Sep 2022 13:03:10 +0000
+Message-ID: <190469.merged.1663506190@nixpkgs.nixlore.dev>
+In-Reply-To: <190469@nixpkgs.nixlore.dev>
+References: <190469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190419
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190469
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as af34e3be8c7d11b89779ccb5617c0c5f843dda6b.
