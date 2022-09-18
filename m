@@ -1,25 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: usability improvements and cleanup
-Date: Sun, 18 Sep 2022 06:30:11 +0000
-Message-ID: <191718.rc973667899@nixpkgs.nixlore.dev>
-In-Reply-To: <191718.patch.667f1e1022de@nixpkgs.nixlore.dev>
-References: <191718@nixpkgs.nixlore.dev> <191718.patch.667f1e1022de@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bpftools: decouple version from linux_latest
+Date: Sun, 18 Sep 2022 06:30:41 +0000
+Message-ID: <191746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191718#discussion_r973667899
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191746
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-> @@ -40,9 +40,9 @@ rec {
->      '';
->  
->    # for compatibility, deprecated
-> -  extractType1 = extract;
-> -  extractType2 = extract;
-> -  wrapType1 = wrapType2;
-> +  extractType1 = builtins.trace "appimageTools.extractType1 is an deprecated alias to appimageTools.extractType2!" extractType2;
+Usual checklist doesn't apply, as binary-wise we're returning everything to the hashes from yesterday.
 
-"an deprecated" -> "a deprecated" (and same below).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191746
+base-commit: b88fc8e098c175c233a8c761fda8b2fcddd845ff
