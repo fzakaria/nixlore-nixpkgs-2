@@ -1,95 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbmonster: init at unstable-2022-09-17
-Date: Sun, 18 Sep 2022 10:06:57 +0000
-Message-ID: <191772.patch.76af73962339@nixpkgs.nixlore.dev>
-In-Reply-To: <191772@nixpkgs.nixlore.dev>
-References: <191772@nixpkgs.nixlore.dev>
+Subject: Re: `SDL_mixer` runtime closure pulls in `-dev` packages into games closures
+Date: Sun, 18 Sep 2022 10:08:36 +0000
+Message-ID: <191770.c1250235558@nixpkgs.nixlore.dev>
+In-Reply-To: <191770@nixpkgs.nixlore.dev>
+References: <191770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191772/commits/76af73962339983f4c317218920d93442b95ead9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191770#issuecomment-1250235558
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/dbmonster/default.nix | 56 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/tools/security/dbmonster/default.nix
+- [x] `libopus-dev` gets leaked via `opusfile`: https://github.com/NixOS/nixpkgs/pull/191782
 
-diff --git a/pkgs/tools/security/dbmonster/default.nix b/pkgs/tools/security/dbmonster/default.nix
-new file mode 100644
-index 000000000000..13d0cded0a3e
---- /dev/null
-+++ b/pkgs/tools/security/dbmonster/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, aircrack-ng
-+, fetchFromGitHub
-+, iproute2
-+, networkmanager
-+, python3
-+, tshark
-+, wirelesstools
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "dbmonster";
-+  version = "unstable-2022-09-17";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "90N45-d3v";
-+    repo = "dBmonster";
-+    rev = "4c79549079782a2991309120a55c8158701a9b70";
-+    hash = "sha256-9RP3LmZF7P2c0+Jt/kMSVPb4cBtyH6P3FZ5UrQpBP0I=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aircrack-ng
-+    iproute2
-+    networkmanager
-+    tshark
-+    wirelesstools
-+  ] ++ (with python3.pkgs; [
-+    matplotlib
-+  ]);
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -vD dBmonster.py $out/bin/$pname.py
-+
-+    makeWrapper ${python3.interpreter} $out/bin/$pname \
-+      --set PYTHONPATH "$PYTHONPATH:$out/bin/$pname" \
-+      --add-flags "-O $out/bin/$pname.py"
-+
-+    runHook postInstall
-+  '';
-+
-+  # Only script available
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Tool to track WiFi devices by signal strength";
-+    homepage = "https://github.com/90N45-d3v/dBmonster";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c30e5a9a8db6..7076a4eda112 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13313,6 +13313,8 @@ with pkgs;
- 
-   dbmate = callPackage ../development/tools/database/dbmate { };
- 
-+  dbmonster = callPackage ../tools/security/dbmonster { };
-+
-   devpi-client = python3Packages.callPackage ../development/tools/devpi-client {};
- 
-   devpi-server = callPackage ../development/tools/devpi-server {};
+```
+nix-store --query --graph $(nix-build -A fheroes2) |& fgrep opus
+"7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" -> "8k2qyyk42yryiqi4mmfb3wf4f2d4c0pc-SDL2_mixer-2.0.4" [color = "red"];
+"7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [label = "opusfile-0.12", shape = box, style = filled, fillcolor = "#ff0000"];
+"5nh3xmnx2lybwzl3p328q7b9rfh1ssyb-openssl-3.0.5" -> "7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [color = "burlywood"];
+"bzd91shky9j9d43girrrj6vmqlw7x9m8-glibc-2.35-163" -> "7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [color = "black"];
+"mdyqkqmxd2vb6cjrcyijyw4xk0077rcl-libopus-1.3.1-dev" -> "7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [color = "red"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [color = "green"];
+"scsqn4bx6dbs31x3khakcnl5997h1ncb-libogg-1.3.5" -> "7n3s0j5g01jnbj75k53zmj45xzgd6sq2-opusfile-0.12" [color = "blue"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "2wms6bqcvdw5xcrqasf9yw1mrnibmjsi-libsndfile-1.1.0" [color = "green"];
+"mdyqkqmxd2vb6cjrcyijyw4xk0077rcl-libopus-1.3.1-dev" [label = "libopus-1.3.1-dev", shape = box, style = filled, fillcolor = "#ff0000"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "mdyqkqmxd2vb6cjrcyijyw4xk0077rcl-libopus-1.3.1-dev" [color = "magenta"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" [label = "libopus-1.3.1", shape = box, style = filled, fillcolor = "#ff0000"];
+"bzd91shky9j9d43girrrj6vmqlw7x9m8-glibc-2.35-163" -> "p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" [color = "green"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "qw56rjzw2a6mxgp7wjiyqrrqpz0a4j75-libjack2-1.9.19" [color = "burlywood"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "2aar3zl3mmw65g75pdqm3p7qnh10jwqk-gst-plugins-base-1.20.3" [color = "green"];
+"p2biarr7kbpnrmz0swb9pi0cmh5y0rf9-libopus-1.3.1" -> "lq9a2kmvwm278m9vyk48fp2a7n8hhg97-ffmpeg-4.4.2" [color = "red"];
+```
