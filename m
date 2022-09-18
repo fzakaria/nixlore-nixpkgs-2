@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: fix build on darwin x86_64
-Date: Sat, 17 Sep 2022 21:58:17 +0000
-Message-ID: <190805.merged.1663451897@nixpkgs.nixlore.dev>
-In-Reply-To: <190805@nixpkgs.nixlore.dev>
-References: <190805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 2.3.3 -> 2.4.1
+Date: Sun, 18 Sep 2022 01:33:55 +0000
+Message-ID: <190943.r1111482330@nixpkgs.nixlore.dev>
+In-Reply-To: <190943@nixpkgs.nixlore.dev>
+References: <190943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190943#pullrequestreview-1111482330
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6560d311d5cdcc4e2c6a9fb3b9c8fad6bcfef747.
+Approved.
+
+LGTM. End rings and end city details are both visible.
+
+Reviewed-by: hqurve <hqurve@users.noreply.github.com>
