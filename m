@@ -1,204 +1,265 @@
 From: "KFears" <kfearsoff@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/grafana: refactor dashboards for RFC42
-Date: Sun, 18 Sep 2022 09:55:14 +0000
-Message-ID: <191768.patch.89e30315e0d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/grafana: refactor datasources for RFC42
+Date: Sun, 18 Sep 2022 09:55:15 +0000
+Message-ID: <191768.patch.0852dc859ea3@nixpkgs.nixlore.dev>
 In-Reply-To: <191768@nixpkgs.nixlore.dev>
 References: <191768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768/commits/89e30315e0d141ca8fa1c0ab90608bb599c58d55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768/commits/0852dc859ea344d9e127c9160f0aec523218cfe5
 X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit refactors `services.grafana.provision.dashboards` towards
+This commit refactors `services.grafana.provision.datasources` towards
 the RFC42 style. To preserve backwards compatibility, we have to jump
 through a ton of hoops, introducing esoteric type signatures and bizarre
 structs. The Grafana module definition should hopefully become a lot
 cleaner after a release cycle or two once the old configuration style is
 completely deprecated.
 ---
- .../from_md/release-notes/rl-2211.section.xml |   9 ++
- .../manual/release-notes/rl-2211.section.md   |   2 +
- nixos/modules/services/monitoring/grafana.nix | 109 +++++++++++------
- nixos/tests/all-tests.nix                     |   2 +-
- nixos/tests/grafana.nix                       | 112 -----------------
- nixos/tests/grafana/basic.nix                 | 114 ++++++++++++++++++
- nixos/tests/grafana/default.nix               |   9 ++
- .../grafana/provision-dashboards/default.nix  |  92 ++++++++++++++
- .../provision-dashboards.yaml                 |   6 +
- .../provision-dashboards/test_dashboard.json  |  47 ++++++++
- 10 files changed, 354 insertions(+), 148 deletions(-)
- delete mode 100644 nixos/tests/grafana.nix
- create mode 100644 nixos/tests/grafana/basic.nix
- create mode 100644 nixos/tests/grafana/default.nix
- create mode 100644 nixos/tests/grafana/provision-dashboards/default.nix
- create mode 100644 nixos/tests/grafana/provision-dashboards/provision-dashboards.yaml
- create mode 100644 nixos/tests/grafana/provision-dashboards/test_dashboard.json
+ .../from_md/release-notes/rl-2211.section.xml |  10 +-
+ .../manual/release-notes/rl-2211.section.md   |   2 +-
+ nixos/modules/services/monitoring/grafana.nix | 186 ++++++++++++------
+ nixos/tests/grafana/default.nix               |   1 +
+ .../grafana/provision-datasources/default.nix |  95 +++++++++
+ .../provision-datasources.yaml                |   7 +
+ 6 files changed, 235 insertions(+), 66 deletions(-)
+ create mode 100644 nixos/tests/grafana/provision-datasources/default.nix
+ create mode 100644 nixos/tests/grafana/provision-datasources/provision-datasources.yaml
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index f0cd6e933293..de6142a0957f 100644
+index de6142a0957f..808f1b5a6829 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -833,6 +833,15 @@
-           has been hardened.
-         </para>
+@@ -835,11 +835,13 @@
        </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>services.grafana.provision.dashboards</literal>
-+          option was converted to a
-+          <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC
-+          0042</link> configuration. It also now supports specifying the
-+          provisioning YAML file with <literal>path</literal> option.
-+        </para>
-+      </listitem>
        <listitem>
          <para>
-           Matrix Synapse now requires entries in the
+-          The <literal>services.grafana.provision.dashboards</literal>
+-          option was converted to a
++          The <literal>services.grafana.provision.datasources</literal>
++          and <literal>services.grafana.provision.dashboards</literal>
++          options were converted to a
+           <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC
+-          0042</link> configuration. It also now supports specifying the
+-          provisioning YAML file with <literal>path</literal> option.
++          0042</link> configuration. They also now support specifying
++          the provisioning YAML file with <literal>path</literal>
++          option.
+         </para>
+       </listitem>
+       <listitem>
 diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 93faf15f9d1f..b06d73b2fdeb 100644
+index b06d73b2fdeb..447fe19878e9 100644
 --- a/nixos/doc/manual/release-notes/rl-2211.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -272,6 +272,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+@@ -272,7 +272,7 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
  
  - The `services.matrix-synapse` systemd unit has been hardened.
  
-+- The `services.grafana.provision.dashboards` option was converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration. It also now supports specifying the provisioning YAML file with `path` option.
-+
+-- The `services.grafana.provision.dashboards` option was converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration. It also now supports specifying the provisioning YAML file with `path` option.
++- The `services.grafana.provision.datasources` and `services.grafana.provision.dashboards` options were converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration. They also now support specifying the provisioning YAML file with `path` option.
+ 
  - Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
  
- - The `diamond` package has been update from 0.8.36 to 2.0.15. See the [upstream release notes](https://github.com/bbuchfink/diamond/releases) for more details.
 diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 15ca11a2e164..835389b5ca41 100644
+index 835389b5ca41..2cea038b8614 100644
 --- a/nixos/modules/services/monitoring/grafana.nix
 +++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -5,6 +5,7 @@ with lib;
- let
-   cfg = config.services.grafana;
-   opt = options.services.grafana;
-+  provisioningSettingsFormat = pkgs.formats.yaml {};
-   declarativePlugins = pkgs.linkFarm "grafana-plugins" (builtins.map (pkg: { name = pkg.pname; path = pkg; }) cfg.declarativePlugins);
-   useMysql = cfg.database.type == "mysql";
-   usePostgresql = cfg.database.type == "postgres";
-@@ -84,7 +85,8 @@ let
-     providers = cfg.provision.dashboards;
+@@ -78,7 +78,8 @@ let
+     datasources = cfg.provision.datasources;
    };
  
--  dashboardFile = pkgs.writeText "dashboard.yaml" (builtins.toJSON dashboardConfiguration);
-+  dashboardFileNew = if (cfg.provision.dashboards.path == null) then provisioningSettingsFormat.generate "dashboard.yaml" cfg.provision.dashboards.settings else cfg.provision.dashboards.path;
-+  dashboardFile = if (builtins.isList cfg.provision.dashboards) then provisioningSettingsFormat.generate "dashboard.yaml" dashboardConfiguration else dashboardFileNew;
+-  datasourceFile = pkgs.writeText "datasource.yaml" (builtins.toJSON datasourceConfiguration);
++  datasourceFileNew = if (cfg.provision.datasources.path == null) then provisioningSettingsFormat.generate "datasource.yaml" cfg.provision.datasources.settings else cfg.provision.datasources.path;
++  datasourceFile = if (builtins.isList cfg.provision.datasources) then provisioningSettingsFormat.generate "datasource.yaml" datasourceConfiguration else datasourceFileNew;
  
-   notifierConfiguration = {
+   dashboardConfiguration = {
      apiVersion = 1;
-@@ -198,47 +200,22 @@ let
+@@ -107,6 +108,8 @@ let
  
-   # http://docs.grafana.org/administration/provisioning/#dashboards
-   grafanaTypes.dashboardConfig = types.submodule {
+   # http://docs.grafana.org/administration/provisioning/#datasources
+   grafanaTypes.datasourceConfig = types.submodule {
 +    freeformType = provisioningSettingsFormat.type;
 +
      options = {
        name = mkOption {
          type = types.str;
-         default = "default";
--        description = lib.mdDoc "Provider name.";
--      };
+@@ -121,11 +124,6 @@ let
+         default = "proxy";
+         description = lib.mdDoc "Access mode. proxy or direct (Server or Browser in the UI). Required.";
+       };
 -      orgId = mkOption {
 -        type = types.int;
 -        default = 1;
--        description = lib.mdDoc "Organization ID.";
+-        description = lib.mdDoc "Org id. will default to orgId 1 if not specified.";
 -      };
--      folder = mkOption {
--        type = types.str;
--        default = "";
--        description = lib.mdDoc "Add dashboards to the specified folder.";
-+        description = lib.mdDoc "A unique provider name.";
+       uid = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -133,67 +131,46 @@ let
        };
-       type = mkOption {
+       url = mkOption {
          type = types.str;
-         default = "file";
-         description = lib.mdDoc "Dashboard provider type.";
++        default = "localhost";
+         description = lib.mdDoc "Url of the datasource.";
        };
--      disableDeletion = mkOption {
+-      password = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = lib.mdDoc "Database password, if used.";
+-      };
+-      user = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = lib.mdDoc "Database user, if used.";
+-      };
+-      database = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = lib.mdDoc "Database name, if used.";
+-      };
+-      basicAuth = mkOption {
+-        type = types.nullOr types.bool;
+-        default = null;
+-        description = lib.mdDoc "Enable/disable basic auth.";
++      editable = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc "Allow users to edit datasources from the UI.";
+       };
+-      basicAuthUser = mkOption {
++      password = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        description = lib.mdDoc "Basic auth username.";
++        description = lib.mdDoc ''
++          Database password, if used. Please note that the contents of this option
++          will end up in a world-readable Nix store. Use the file provider
++          pointing at a reasonably secured file in the local filesystem
++          to work around that. Look at the documentation for details:
++          <https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#file-provider>
++        '';
+       };
+       basicAuthPassword = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+-        description = lib.mdDoc "Basic auth password.";
+-      };
+-      withCredentials = mkOption {
 -        type = types.bool;
 -        default = false;
--        description = lib.mdDoc "Disable deletion when JSON file is removed.";
+-        description = lib.mdDoc "Enable/disable with credentials headers.";
 -      };
--      updateIntervalSeconds = mkOption {
+-      isDefault = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc "Mark as default datasource. Max one per org.";
+-      };
+-      jsonData = mkOption {
+-        type = types.nullOr types.attrs;
+-        default = null;
+-        description = lib.mdDoc "Datasource specific configuration.";
++        description = lib.mdDoc ''
++          Basic auth password. Please note that the contents of this option
++          will end up in a world-readable Nix store. Use the file provider
++          pointing at a reasonably secured file in the local filesystem
++          to work around that. Look at the documentation for details:
++          <https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#file-provider>
++        '';
+       };
+       secureJsonData = mkOption {
+         type = types.nullOr types.attrs;
+         default = null;
+-        description = lib.mdDoc "Datasource specific secure configuration.";
+-      };
+-      version = mkOption {
 -        type = types.int;
--        default = 10;
--        description = lib.mdDoc "How often Grafana will scan for changed dashboards.";
+-        default = 1;
+-        description = lib.mdDoc "Version.";
 -      };
--      options = {
--        path = mkOption {
--          type = types.path;
--          description = lib.mdDoc "Path grafana will watch for dashboards.";
--        };
--        foldersFromFilesStructure = mkOption {
--          type = types.bool;
--          default = false;
--          description = lib.mdDoc "Use folder names from filesystem to create folders in Grafana.";
--        };
-+      options.path = mkOption {
-+        type = types.path;
-+        description = lib.mdDoc "Path grafana will watch for dashboards. Required when using the 'file' type.";
+-      editable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc "Allow users to edit datasources from the UI.";
++        description = lib.mdDoc ''
++          Datasource specific secure configuration. Please note that the contents of this option
++          will end up in a world-readable Nix store. Use the file provider
++          pointing at a reasonably secured file in the local filesystem
++          to work around that. Look at the documentation for details:
++          <https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#file-provider>
++        '';
        };
      };
    };
-@@ -446,18 +423,69 @@ in {
- 
-     provision = {
+@@ -425,10 +402,79 @@ in {
        enable = mkEnableOption (lib.mdDoc "provision");
-+
+ 
        datasources = mkOption {
-         description = lib.mdDoc "Grafana datasources configuration.";
-         default = [];
-         type = types.listOf grafanaTypes.datasourceConfig;
-         apply = x: map _filter x;
-       };
-+
-+
-       dashboards = mkOption {
--        description = lib.mdDoc "Grafana dashboard configuration.";
+-        description = lib.mdDoc "Grafana datasources configuration.";
 +        description = lib.mdDoc ''
-+          Deprecated option for Grafana dashboard configuration. Use either
-+          `services.grafana.provision.dashboards.settings` or
-+          `services.grafana.provision.dashboards.path` instead.
++          Deprecated option for Grafana datasource configuration. Use either
++          `services.grafana.provision.datasources.settings` or
++          `services.grafana.provision.datasources.path` instead.
 +        '';
          default = [];
--        type = types.listOf grafanaTypes.dashboardConfig;
+-        type = types.listOf grafanaTypes.datasourceConfig;
 -        apply = x: map _filter x;
 +        apply = x: if (builtins.isList x) then map _filter x else x;
-+        type = with types; either (listOf grafanaTypes.dashboardConfig) (submodule {
++        type = with types; either (listOf grafanaTypes.datasourceConfig) (submodule {
 +          options.settings = mkOption {
 +            description = lib.mdDoc ''
-+              Grafana dashboard configuration in Nix. Can't be used with
-+              `services.grafana.provision.dashboards.path` simultaneously. See
-+              <link xlink:href="https://grafana.com/docs/grafana/latest/administration/provisioning/#dashboards"/>
++              Grafana datasource configuration in Nix. Can't be used with
++              `services.grafana.provision.datasources.path` simultaneously. See
++              <link xlink:href="https://grafana.com/docs/grafana/latest/administration/provisioning/#data-sources"/>
 +              for supported options.
 +            '';
 +            default = null;
 +            type = types.nullOr (types.submodule {
-+              options.apiVersion = mkOption {
-+                description = lib.mdDoc "Config file version.";
-+                default = 1;
-+                type = types.int;
-+              };
++              options = {
++                apiVersion = mkOption {
++                  description = lib.mdDoc "Config file version.";
++                  default = 1;
++                  type = types.int;
++                };
 +
-+              options.providers = mkOption {
-+                description = lib.mdDoc "List of dashboards to insert/update.";
-+                default = [];
-+                type = types.listOf grafanaTypes.dashboardConfig;
++                datasources = mkOption {
++                  description = lib.mdDoc "List of datasources to insert/update.";
++                  default = [];
++                  type = types.listOf grafanaTypes.datasourceConfig;
++                };
++
++                deleteDatasources = mkOption {
++                  description = lib.mdDoc "List of datasources that should be deleted from the database.";
++                  default = [];
++                  type = types.listOf (types.submodule {
++                    options.name = mkOption {
++                      description = lib.mdDoc "Name of the datasource to delete.";
++                      type = types.str;
++                    };
++
++                    options.orgId = mkOption {
++                      description = lib.mdDoc "Organization ID of the datasource to delete.";
++                      type = types.int;
++                    };
++                  });
++                };
 +              };
 +            });
 +            example = literalExpression ''
 +              {
 +                apiVersion = 1;
 +
-+                providers = [{
-+                    name = "default";
-+                    options.path = "/var/lib/grafana/dashboards";
++                datasources = [{
++                  name = "Graphite";
++                  type = "graphite";
++                }];
++
++                deleteDatasources = [{
++                  name = "Graphite";
++                  orgId = 1;
 +                }];
 +              }
 +            '';
@@ -206,316 +267,77 @@ index 15ca11a2e164..835389b5ca41 100644
 +
 +          options.path = mkOption {
 +            description = lib.mdDoc ''
-+              Path to YAML dashboard configuration. Can't be used with
-+              `services.grafana.provision.dashboards.settings` simultaneously.
++              Path to YAML datasource configuration. Can't be used with
++              `services.grafana.provision.datasources.settings` simultaneously.
 +            '';
 +            default = null;
 +            type = types.nullOr types.path;
 +          };
 +        });
        };
-+
-+
-       notifiers = mkOption {
-         description = lib.mdDoc "Grafana notifier configuration.";
-         default = [];
-@@ -699,6 +727,13 @@ in {
+ 
+ 
+@@ -722,11 +768,21 @@ in {
+         cfg.security.adminPassword != opt.security.adminPassword.default
+       ) "Grafana passwords will be stored as plaintext in the Nix store!")
+       (optional (
+-        any (x: x.password != null || x.basicAuthPassword != null || x.secureJsonData != null) cfg.provision.datasources
+-      ) "Datasource passwords will be stored as plaintext in the Nix store!")
++        let
++          checkOpts = opt: any (x: x.password != null || x.basicAuthPassword != null || x.secureJsonData != null) opt;
++          datasourcesUsed = if (cfg.provision.datasources.settings == null) then [] else cfg.provision.datasources.settings.datasources;
++        in if (builtins.isList cfg.provision.datasources) then checkOpts cfg.provision.datasources else checkOpts datasourcesUsed
++      ) "Datasource passwords will be stored as plaintext in the Nix store! Use file provider instead.")
        (optional (
          any (x: x.secure_settings != null) cfg.provision.notifiers
        ) "Notifier secure settings will be stored as plaintext in the Nix store!")
 +      (optional (
-+        builtins.isList cfg.provision.dashboards
++        builtins.isList cfg.provision.datasources
 +      ) ''
-+          Provisioning Grafana dashboards with options has been deprecated.
-+          Use `services.grafana.provision.dashboards.settings` or
-+          `services.grafana.provision.dashboards.path` instead.
++          Provisioning Grafana datasources with options has been deprecated.
++          Use `services.grafana.provision.datasources.settings` or
++          `services.grafana.provision.datasources.path` instead.
 +        '')
-     ];
- 
-     environment.systemPackages = [ cfg.package ];
-@@ -726,6 +761,10 @@ in {
-           cfg.provision.datasources;
+       (optional (
+         builtins.isList cfg.provision.dashboards
+       ) ''
+@@ -756,9 +812,17 @@ in {
+         message = "Cannot set both password and passwordFile";
+       }
+       {
+-        assertion = all
++        assertion = if (builtins.isList cfg.provision.datasources) then true else cfg.provision.datasources.settings == null || cfg.provision.datasources.path == null;
++        message = "Cannot set both datasources settings and datasources path";
++      }
++      {
++        assertion = let
++          prometheusIsNotDirect = opt: all
+           ({ type, access, ... }: type == "prometheus" -> access != "direct")
+-          cfg.provision.datasources;
++          opt;
++        in
++          if (builtins.isList cfg.provision.datasources) then prometheusIsNotDirect cfg.provision.datasources
++          else cfg.provision.datasources.settings == null || prometheusIsNotDirect cfg.provision.datasources.settings.datasources;
          message = "For datasources of type `prometheus`, the `direct` access mode is not supported anymore (since Grafana 9.2.0)";
        }
-+      {
-+        assertion = if (builtins.isList cfg.provision.dashboards) then true else cfg.provision.dashboards.settings == null || cfg.provision.dashboards.path == null;
-+        message = "Cannot set both dashboards settings and dashboards path";
-+      }
-     ];
- 
-     systemd.services.grafana = {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 91291d2bbfec..f3b65728e0a0 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -231,7 +231,7 @@ in {
-   gollum = handleTest ./gollum.nix {};
-   google-oslogin = handleTest ./google-oslogin {};
-   gotify-server = handleTest ./gotify-server.nix {};
--  grafana = handleTest ./grafana.nix {};
-+  grafana = handleTest ./grafana {};
-   grafana-agent = handleTest ./grafana-agent.nix {};
-   graphite = handleTest ./graphite.nix {};
-   graylog = handleTest ./graylog.nix {};
-diff --git a/nixos/tests/grafana.nix b/nixos/tests/grafana.nix
-deleted file mode 100644
-index 5364f0ca8b0b..000000000000
---- a/nixos/tests/grafana.nix
-+++ /dev/null
-@@ -1,112 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }:
--
--let
--  inherit (lib) mkMerge nameValuePair maintainers;
--
--  baseGrafanaConf = {
--    services.grafana = {
--      enable = true;
--      addr = "localhost";
--      analytics.reporting.enable = false;
--      domain = "localhost";
--      security = {
--        adminUser = "testadmin";
--        adminPassword = "snakeoilpwd";
--      };
--    };
--  };
--
--  extraNodeConfs = {
--    declarativePlugins = {
--      services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.grafana-clock-panel ];
--    };
--
--    postgresql = {
--      services.grafana.database = {
--        host = "127.0.0.1:5432";
--        user = "grafana";
--      };
--      services.postgresql = {
--        enable = true;
--        ensureDatabases = [ "grafana" ];
--        ensureUsers = [{
--          name = "grafana";
--          ensurePermissions."DATABASE grafana" = "ALL PRIVILEGES";
--        }];
--      };
--      systemd.services.grafana.after = [ "postgresql.service" ];
--    };
--
--    mysql = {
--      services.grafana.database.user = "grafana";
--      services.mysql = {
--        enable = true;
--        ensureDatabases = [ "grafana" ];
--        ensureUsers = [{
--          name = "grafana";
--          ensurePermissions."grafana.*" = "ALL PRIVILEGES";
--        }];
--        package = pkgs.mariadb;
--      };
--      systemd.services.grafana.after = [ "mysql.service" ];
--    };
--  };
--
--  nodes = builtins.listToAttrs (map (dbName:
--    nameValuePair dbName (mkMerge [
--    baseGrafanaConf
--    (extraNodeConfs.${dbName} or {})
--  ])) [ "sqlite" "declarativePlugins" "postgresql" "mysql" ]);
--
--in {
--  name = "grafana";
--
--  meta = with maintainers; {
--    maintainers = [ willibutz ];
--  };
--
--  inherit nodes;
--
--  testScript = ''
--    start_all()
--
--    with subtest("Declarative plugins installed"):
--        declarativePlugins.wait_for_unit("grafana.service")
--        declarativePlugins.wait_for_open_port(3000)
--        declarativePlugins.succeed(
--            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/plugins | grep grafana-clock-panel"
--        )
--        declarativePlugins.shutdown()
--
--    with subtest("Successful API query as admin user with sqlite db"):
--        sqlite.wait_for_unit("grafana.service")
--        sqlite.wait_for_open_port(3000)
--        print(sqlite.succeed(
--            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users -i"
--        ))
--        sqlite.succeed(
--            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
--        )
--        sqlite.shutdown()
--
--    with subtest("Successful API query as admin user with postgresql db"):
--        postgresql.wait_for_unit("grafana.service")
--        postgresql.wait_for_unit("postgresql.service")
--        postgresql.wait_for_open_port(3000)
--        postgresql.wait_for_open_port(5432)
--        postgresql.succeed(
--            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
--        )
--        postgresql.shutdown()
--
--    with subtest("Successful API query as admin user with mysql db"):
--        mysql.wait_for_unit("grafana.service")
--        mysql.wait_for_unit("mysql.service")
--        mysql.wait_for_open_port(3000)
--        mysql.wait_for_open_port(3306)
--        mysql.succeed(
--            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
--        )
--        mysql.shutdown()
--  '';
--})
-diff --git a/nixos/tests/grafana/basic.nix b/nixos/tests/grafana/basic.nix
-new file mode 100644
-index 000000000000..f674026b821e
---- /dev/null
-+++ b/nixos/tests/grafana/basic.nix
-@@ -0,0 +1,114 @@
-+args@{ pkgs, ... }:
-+
-+(import ../make-test-python.nix ({ lib, pkgs, ... }:
-+
-+let
-+  inherit (lib) mkMerge nameValuePair maintainers;
-+
-+  baseGrafanaConf = {
-+    services.grafana = {
-+      enable = true;
-+      addr = "localhost";
-+      analytics.reporting.enable = false;
-+      domain = "localhost";
-+      security = {
-+        adminUser = "testadmin";
-+        adminPassword = "snakeoilpwd";
-+      };
-+    };
-+  };
-+
-+  extraNodeConfs = {
-+    declarativePlugins = {
-+      services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.grafana-clock-panel ];
-+    };
-+
-+    postgresql = {
-+      services.grafana.database = {
-+        host = "127.0.0.1:5432";
-+        user = "grafana";
-+      };
-+      services.postgresql = {
-+        enable = true;
-+        ensureDatabases = [ "grafana" ];
-+        ensureUsers = [{
-+          name = "grafana";
-+          ensurePermissions."DATABASE grafana" = "ALL PRIVILEGES";
-+        }];
-+      };
-+      systemd.services.grafana.after = [ "postgresql.service" ];
-+    };
-+
-+    mysql = {
-+      services.grafana.database.user = "grafana";
-+      services.mysql = {
-+        enable = true;
-+        ensureDatabases = [ "grafana" ];
-+        ensureUsers = [{
-+          name = "grafana";
-+          ensurePermissions."grafana.*" = "ALL PRIVILEGES";
-+        }];
-+        package = pkgs.mariadb;
-+      };
-+      systemd.services.grafana.after = [ "mysql.service" ];
-+    };
-+  };
-+
-+  nodes = builtins.listToAttrs (map (dbName:
-+    nameValuePair dbName (mkMerge [
-+    baseGrafanaConf
-+    (extraNodeConfs.${dbName} or {})
-+  ])) [ "sqlite" "declarativePlugins" "postgresql" "mysql" ]);
-+
-+in {
-+  name = "grafana-basic";
-+
-+  meta = with maintainers; {
-+    maintainers = [ willibutz ];
-+  };
-+
-+  inherit nodes;
-+
-+  testScript = ''
-+    start_all()
-+
-+    with subtest("Declarative plugins installed"):
-+        declarativePlugins.wait_for_unit("grafana.service")
-+        declarativePlugins.wait_for_open_port(3000)
-+        declarativePlugins.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/plugins | grep grafana-clock-panel"
-+        )
-+        declarativePlugins.shutdown()
-+
-+    with subtest("Successful API query as admin user with sqlite db"):
-+        sqlite.wait_for_unit("grafana.service")
-+        sqlite.wait_for_open_port(3000)
-+        print(sqlite.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users -i"
-+        ))
-+        sqlite.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
-+        )
-+        sqlite.shutdown()
-+
-+    with subtest("Successful API query as admin user with postgresql db"):
-+        postgresql.wait_for_unit("grafana.service")
-+        postgresql.wait_for_unit("postgresql.service")
-+        postgresql.wait_for_open_port(3000)
-+        postgresql.wait_for_open_port(5432)
-+        postgresql.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
-+        )
-+        postgresql.shutdown()
-+
-+    with subtest("Successful API query as admin user with mysql db"):
-+        mysql.wait_for_unit("grafana.service")
-+        mysql.wait_for_unit("mysql.service")
-+        mysql.wait_for_open_port(3000)
-+        mysql.wait_for_open_port(3306)
-+        mysql.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/org/users | grep admin\@localhost"
-+        )
-+        mysql.shutdown()
-+  '';
-+})) args
+       {
 diff --git a/nixos/tests/grafana/default.nix b/nixos/tests/grafana/default.nix
-new file mode 100644
-index 000000000000..d72fbe4e3f7d
---- /dev/null
+index d72fbe4e3f7d..011600b0103d 100644
+--- a/nixos/tests/grafana/default.nix
 +++ b/nixos/tests/grafana/default.nix
-@@ -0,0 +1,9 @@
-+{ system ? builtins.currentSystem
-+, config ? { }
-+, pkgs ? import ../../.. { inherit system config; }
-+}:
-+
-+{
-+  basic = import ./basic.nix { inherit system pkgs; };
-+  provision-dashboards = import ./provision-dashboards { inherit system pkgs; };
-+}
-diff --git a/nixos/tests/grafana/provision-dashboards/default.nix b/nixos/tests/grafana/provision-dashboards/default.nix
+@@ -5,5 +5,6 @@
+ 
+ {
+   basic = import ./basic.nix { inherit system pkgs; };
++  provision-datasources = import ./provision-datasources { inherit system pkgs; };
+   provision-dashboards = import ./provision-dashboards { inherit system pkgs; };
+ }
+diff --git a/nixos/tests/grafana/provision-datasources/default.nix b/nixos/tests/grafana/provision-datasources/default.nix
 new file mode 100644
-index 000000000000..a0c64c8810d3
+index 000000000000..83d5c5607838
 --- /dev/null
-+++ b/nixos/tests/grafana/provision-dashboards/default.nix
-@@ -0,0 +1,92 @@
++++ b/nixos/tests/grafana/provision-datasources/default.nix
+@@ -0,0 +1,95 @@
 +args@{ pkgs, ... }:
 +
 +(import ../../make-test-python.nix ({ lib, pkgs, ... }:
@@ -535,33 +357,36 @@ index 000000000000..a0c64c8810d3
 +      };
 +      provision.enable = true;
 +    };
-+
-+    systemd.tmpfiles.rules = [
-+      "L /var/lib/grafana/dashboards/test.json 0700 grafana grafana - ${pkgs.writeText "test.json" (builtins.readFile ./test_dashboard.json)}"
-+    ];
 +  };
 +
 +  extraNodeConfs = {
-+    provisionDashboardOld = {
++    provisionDatasourceOld = {
 +      services.grafana.provision = {
-+        dashboards = [{ options.path = "/var/lib/grafana/dashboards"; }];
++        datasources = [{
++          name = "Test Datasource";
++          type = "testdata";
++          access = "proxy";
++          uid = "test_datasource";
++        }];
 +      };
 +    };
 +
-+    provisionDashboardNix = {
++    provisionDatasourceNix = {
 +      services.grafana.provision = {
-+        dashboards.settings = {
++        datasources.settings = {
 +          apiVersion = 1;
-+          providers = [{
-+            name = "default";
-+            options.path = "/var/lib/grafana/dashboards";
++          datasources = [{
++            name = "Test Datasource";
++            type = "testdata";
++            access = "proxy";
++            uid = "test_datasource";
 +          }];
 +        };
 +      };
 +    };
 +
-+    provisionDashboardYaml = {
-+      services.grafana.provision.dashboards.path = ./provision-dashboards.yaml;
++    provisionDatasourceYaml = {
++      services.grafana.provision.datasources.path = ./provision-datasources.yaml;
 +    };
 +  };
 +
@@ -569,10 +394,10 @@ index 000000000000..a0c64c8810d3
 +    nameValuePair provisionType (mkMerge [
 +    baseGrafanaConf
 +    (extraNodeConfs.${provisionType} or {})
-+  ])) [ "provisionDashboardOld" "provisionDashboardNix" "provisionDashboardYaml" ]);
++  ])) [ "provisionDatasourceOld" "provisionDatasourceNix" "provisionDatasourceYaml" ]);
 +
 +in {
-+  name = "grafana-provision-dashboards";
++  name = "grafana-provision-datasources";
 +
 +  meta = with maintainers; {
 +    maintainers = [ kfears willibutz ];
@@ -583,93 +408,41 @@ index 000000000000..a0c64c8810d3
 +  testScript = ''
 +    start_all()
 +
-+    with subtest("Successful dashboard provision with Nix (old format)"):
-+        provisionDashboardOld.wait_for_unit("grafana.service")
-+        provisionDashboardOld.wait_for_open_port(3000)
-+        provisionDashboardOld.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/dashboards/uid/test_dashboard | grep Test\ Dashboard"
++    with subtest("Successful datasource provision with Nix (old format)"):
++        provisionDatasourceOld.wait_for_unit("grafana.service")
++        provisionDatasourceOld.wait_for_open_port(3000)
++        provisionDatasourceOld.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/datasources/uid/test_datasource | grep Test\ Datasource"
 +        )
-+        provisionDashboardOld.shutdown()
++        provisionDatasourceOld.shutdown()
 +
-+    with subtest("Successful dashboard provision with Nix (new format)"):
-+        provisionDashboardNix.wait_for_unit("grafana.service")
-+        provisionDashboardNix.wait_for_open_port(3000)
-+        provisionDashboardNix.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/dashboards/uid/test_dashboard | grep Test\ Dashboard"
++    with subtest("Successful datasource provision with Nix (new format)"):
++        provisionDatasourceNix.wait_for_unit("grafana.service")
++        provisionDatasourceNix.wait_for_open_port(3000)
++        provisionDatasourceNix.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/datasources/uid/test_datasource | grep Test\ Datasource"
 +        )
-+        provisionDashboardNix.shutdown()
++        provisionDatasourceNix.shutdown()
 +
-+    with subtest("Successful dashboard provision with YAML"):
-+        provisionDashboardYaml.wait_for_unit("grafana.service")
-+        provisionDashboardYaml.wait_for_open_port(3000)
-+        provisionDashboardYaml.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/dashboards/uid/test_dashboard | grep Test\ Dashboard"
++    with subtest("Successful datasource provision with YAML"):
++        provisionDatasourceYaml.wait_for_unit("grafana.service")
++        provisionDatasourceYaml.wait_for_open_port(3000)
++        provisionDatasourceYaml.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/datasources/uid/test_datasource | grep Test\ Datasource"
 +        )
-+        provisionDashboardYaml.shutdown()
++        provisionDatasourceYaml.shutdown()
 +  '';
 +})) args
-diff --git a/nixos/tests/grafana/provision-dashboards/provision-dashboards.yaml b/nixos/tests/grafana/provision-dashboards/provision-dashboards.yaml
+diff --git a/nixos/tests/grafana/provision-datasources/provision-datasources.yaml b/nixos/tests/grafana/provision-datasources/provision-datasources.yaml
 new file mode 100644
-index 000000000000..dc83fe6b892d
+index 000000000000..ccf9481db7f3
 --- /dev/null
-+++ b/nixos/tests/grafana/provision-dashboards/provision-dashboards.yaml
-@@ -0,0 +1,6 @@
++++ b/nixos/tests/grafana/provision-datasources/provision-datasources.yaml
+@@ -0,0 +1,7 @@
 +apiVersion: 1
 +
-+providers:
-+  - name: 'default'
-+    options:
-+      path: /var/lib/grafana/dashboards
-diff --git a/nixos/tests/grafana/provision-dashboards/test_dashboard.json b/nixos/tests/grafana/provision-dashboards/test_dashboard.json
-new file mode 100644
-index 000000000000..6e7a5b37f22b
---- /dev/null
-+++ b/nixos/tests/grafana/provision-dashboards/test_dashboard.json
-@@ -0,0 +1,47 @@
-+{
-+  "annotations": {
-+    "list": [
-+      {
-+        "builtIn": 1,
-+        "datasource": {
-+          "type": "grafana",
-+          "uid": "-- Grafana --"
-+        },
-+        "enable": true,
-+        "hide": true,
-+        "iconColor": "rgba(0, 211, 255, 1)",
-+        "name": "Annotations & Alerts",
-+        "target": {
-+          "limit": 100,
-+          "matchAny": false,
-+          "tags": [],
-+          "type": "dashboard"
-+        },
-+        "type": "dashboard"
-+      }
-+    ]
-+  },
-+  "editable": true,
-+  "fiscalYearStartMonth": 0,
-+  "graphTooltip": 0,
-+  "id": 28,
-+  "links": [],
-+  "liveNow": false,
-+  "panels": [],
-+  "schemaVersion": 37,
-+  "style": "dark",
-+  "tags": [],
-+  "templating": {
-+    "list": []
-+  },
-+  "time": {
-+    "from": "now-6h",
-+    "to": "now"
-+  },
-+  "timepicker": {},
-+  "timezone": "",
-+  "title": "Test Dashboard",
-+  "uid": "test_dashboard",
-+  "version": 1,
-+  "weekStart": ""
-+}
++datasources:
++  - name: 'Test Datasource'
++    type: 'testdata'
++    access: 'proxy'
++    uid: 'test_datasource'
