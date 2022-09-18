@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBC: 2.3.9 -> 2.3.11
-Date: Wed, 14 Sep 2022 11:36:51 +0000
-Message-ID: <184732.r1107311010@nixpkgs.nixlore.dev>
-In-Reply-To: <184732@nixpkgs.nixlore.dev>
-References: <184732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubberband: 2.0.2 -> 3.0.0
+Date: Sun, 18 Sep 2022 14:47:14 +0000
+Message-ID: <184678.merged.1663512434@nixpkgs.nixlore.dev>
+In-Reply-To: <184678@nixpkgs.nixlore.dev>
+References: <184678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184732#pullrequestreview-1107311010
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184678
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 6d820d7190f8b7ccc1e060348c7752d1ddb46922.
