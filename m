@@ -1,19 +1,31 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: fix acme dns-01 example
-Date: Sun, 18 Sep 2022 22:35:09 +0000
-Message-ID: <190052.r1111595129@nixpkgs.nixlore.dev>
-In-Reply-To: <190052@nixpkgs.nixlore.dev>
-References: <190052@nixpkgs.nixlore.dev>
+Date: Sun, 18 Sep 2022 22:47:30 +0000
+Message-ID: <190052.rc973791603@nixpkgs.nixlore.dev>
+In-Reply-To: <190052.rc973784133@nixpkgs.nixlore.dev>
+References: <190052@nixpkgs.nixlore.dev> <190052.rc973784133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190052#pullrequestreview-1111595129
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190052#discussion_r973791603
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/acme/doc.xml b/nixos/modules/security/acme/doc.xml
+> @@ -249,18 +249,19 @@ systemd.services.dns-rfc2136-conf = {
+> [...]
+> +    while read x y; do if [ "$x" = "secret" ]; then secret="''${y:1:''${#y}-3}"; fi; done &lt; /var/lib/secrets/dnskeys.conf
+>  
+>      cat &gt; /var/lib/secrets/certs.secret &lt;&lt; EOF
+>      RFC2136_NAMESERVER='127.0.0.1:53'
+>      RFC2136_TSIG_ALGORITHM='hmac-sha256.'
+>      RFC2136_TSIG_KEY='rfc2136key.example.com'
+> -    RFC2136_TSIG_SECRET='your secret key'
+> +    RFC2136_TSIG_SECRET='$secret'
 
-Thanks for updating this. I have one syntax fix but that's it, I'll approve now. I might revamp this entire section of the acme doc since it's still more complex than I think it needs to be.
+Yes, this would not work at all due to this -- single quotes don't expand anything.
 
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+@JasonWoof Did you test this at all? I ask since it shouldn't work without double quotes here.
+
+Happy to merge once you fix this.
