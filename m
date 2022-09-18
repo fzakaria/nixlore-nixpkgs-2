@@ -1,86 +1,110 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] haskell-language-server: Default toplevel attribute to dynamic linking and one ghc version
-Date: Sun, 18 Sep 2022 11:54:45 +0000
-Message-ID: <191788.patch.bdcbbc7bd29c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] haskell.packages: Revert to minor version test names
+Date: Sun, 18 Sep 2022 11:54:46 +0000
+Message-ID: <191788.patch.188ea7b8c83d@nixpkgs.nixlore.dev>
 In-Reply-To: <191788@nixpkgs.nixlore.dev>
 References: <191788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/bdcbbc7bd29cbd7f1ad3abc039e506b3991aaf28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788/commits/188ea7b8c83d2b66ebdbabfca1e560da895ff25a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/from_md/release-notes/rl-2111.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md      |  2 ++
- .../haskell/haskell-language-server/withWrapper.nix    |  9 ++++-----
- 3 files changed, 16 insertions(+), 5 deletions(-)
+ pkgs/top-level/release-haskell.nix | 46 +++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index f1c433183475..484311980566 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1469,6 +1469,16 @@ Superuser created successfully.
-           extent.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>pkgs.haskell-language-server</literal> will now by
-+          default be linked dynamically to improve TemplateHaskell
-+          compatibility. To mitigate the increased closure size it will
-+          now by default only support our current default ghc (at the
-+          moment 9.0.2). Add other ghc versions via e.g.
-+          <literal>pkgs.haskell-language-server.override { supportedGhcVersions = [ &quot;90&quot; &quot;92&quot; ]; }</literal>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 1cf1ad72c07f..bc3bd639b1ba 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -437,6 +437,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- - `/usr` will always be included in the initial ramdisk. See the `fileSystems.<name>.neededForBoot` option.
-   If any files exist under `/usr` (which is not typical for NixOS), they will be included in the initial ramdisk, increasing its size to a possibly problematic extent.
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index e9be5e269b85..6b70511cf4c2 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -140,7 +140,13 @@ let
+         # ghcjs attribute in their bootstrap package set (exposed via passthru) which
+         # would otherwise be ignored by Hydra.
+         bootGhcjs = (packagePlatforms pkgs.haskell.compiler.${ghcjsName}.passthru).bootGhcjs;
+-      }));
++      })) // {
++        ghc88 = {};
++        ghc810 = {};
++        ghc90 = {};
++        ghc92 = {};
++        ghc94 = {};
++      };
  
-+- `pkgs.haskell-language-server` will now by default be linked dynamically to improve TemplateHaskell compatibility. To mitigate the increased closure size it will now by default only support our current default ghc (at the moment 9.0.2). Add other ghc versions via e.g. `pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "92" ]; }`.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
+       tests.haskell = packagePlatforms pkgs.tests.haskell;
  
- 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 616dcabd9cfd..e7ba49fa68dc 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -1,14 +1,14 @@
- { lib
- , stdenv
--, supportedGhcVersions ? [ "88" "810" "90" "92" ]
--, dynamic ? false
-+, supportedGhcVersions ? [ "90" ]
-+, dynamic ? true
- , haskellPackages
- , haskell
- }:
- #
- # The recommended way to override this package is
- #
--# pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" ]; }
-+# pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "92"]; }
- #
- # for example. Read more about this in the haskell-language-server section of the nixpkgs manual.
- #
-@@ -57,8 +57,7 @@ in stdenv.mkDerivation {
-         concatMapStringsSep ", " (x: concatStringsSep ", " (targets x))
-         supportedGhcVersions
-       }.
--
--      You can override the list supportedGhcVersions.
-+      You can choose for which ghc versions to install hls with pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "92" ]; }.
-     '';
-   };
- }
+@@ -366,30 +372,30 @@ let
+       nix-paths = released;
+       titlecase = released;
+       ghc-api-compat = [
+-        compilerNames.ghc88
+-        compilerNames.ghc810
+-        compilerNames.ghc90
++        compilerNames.ghc884
++        compilerNames.ghc8107
++        compilerNames.ghc902
+       ];
+       ghc-bignum = [
+-        compilerNames.ghc88
+-        compilerNames.ghc810
++        compilerNames.ghc884
++        compilerNames.ghc8107
+       ];
+       ghc-lib = released;
+       ghc-lib-parser = released;
+       ghc-lib-parser-ex = released;
+       spectacle = [
+-        compilerNames.ghc810
++        compilerNames.ghc8107
+       ];
+       weeder = [
+-        compilerNames.ghc810
+-        compilerNames.ghc90
+-        compilerNames.ghc92
++        compilerNames.ghc8107
++        compilerNames.ghc902
++        compilerNames.ghc924
+       ];
+       purescript-cst = [
+-        compilerNames.ghc810
++        compilerNames.ghc8107
+       ];
+       purescript-ast = [
+-        compilerNames.ghc810
++        compilerNames.ghc8107
+       ];
+     })
+     {
+@@ -454,14 +460,14 @@ let
+         constituents = accumulateDerivations [
+           jobs.pkgsMusl.haskell.compiler.ghc8102Binary
+           jobs.pkgsMusl.haskell.compiler.ghc8107Binary
+-          jobs.pkgsMusl.haskell.compiler.ghc88
+-          jobs.pkgsMusl.haskell.compiler.ghc810
+-          jobs.pkgsMusl.haskell.compiler.ghc90
+-          jobs.pkgsMusl.haskell.compiler.ghc92
++          jobs.pkgsMusl.haskell.compiler.ghc884
++          jobs.pkgsMusl.haskell.compiler.ghc8107
++          jobs.pkgsMusl.haskell.compiler.ghc902
++          jobs.pkgsMusl.haskell.compiler.ghc924
+           jobs.pkgsMusl.haskell.compiler.ghcHEAD
+-          jobs.pkgsMusl.haskell.compiler.integer-simple.ghc810
+-          jobs.pkgsMusl.haskell.compiler.native-bignum.ghc90
+-          jobs.pkgsMusl.haskell.compiler.native-bignum.ghc92
++          jobs.pkgsMusl.haskell.compiler.integer-simple.ghc8107
++          jobs.pkgsMusl.haskell.compiler.native-bignum.ghc902
++          jobs.pkgsMusl.haskell.compiler.native-bignum.ghc924
+           jobs.pkgsMusl.haskell.compiler.native-bignum.ghcHEAD
+         ];
+       };
+@@ -477,7 +483,7 @@ let
+         };
+         constituents = accumulateDerivations [
+           jobs.pkgsStatic.haskellPackages
+-          jobs.pkgsStatic.haskell.packages.native-bignum.ghc92
++          jobs.pkgsStatic.haskell.packages.native-bignum.ghc924
+         ];
+       };
+     }
