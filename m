@@ -1,15 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.112 -> 2.4.113
-Date: Sun, 18 Sep 2022 08:45:28 +0000
-Message-ID: <191247.merged.1663490728@nixpkgs.nixlore.dev>
-In-Reply-To: <191247@nixpkgs.nixlore.dev>
-References: <191247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.80 -> 3.83
+Date: Sun, 18 Sep 2022 08:48:57 +0000
+Message-ID: <191410.merged.1663490937@nixpkgs.nixlore.dev>
+In-Reply-To: <191410@nixpkgs.nixlore.dev>
+References: <191410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191410
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f41a1fbe080e217a409aa91228834e972e0a440f.
+Merged into staging as 538d26c9519ea9f0952b6c136cfa6d79e6d53561.
