@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.9.6 -> 0.10.1
-Date: Sun, 18 Sep 2022 19:18:45 +0000
-Message-ID: <191710.r1111578417@nixpkgs.nixlore.dev>
-In-Reply-To: <191710@nixpkgs.nixlore.dev>
-References: <191710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-gone: 0.3.8 -> 0.4.0
+Date: Sun, 18 Sep 2022 19:28:13 +0000
+Message-ID: <191838.merged.1663529293@nixpkgs.nixlore.dev>
+In-Reply-To: <191838@nixpkgs.nixlore.dev>
+References: <191838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191710#pullrequestreview-1111578417
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191838
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as e52bc012d9de5340d4b74e69c20068f4abd98f3f.
