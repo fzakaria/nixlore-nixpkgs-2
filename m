@@ -1,15 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: 6.1.0 -> 6.1.1
-Date: Sun, 18 Sep 2022 02:54:03 +0000
-Message-ID: <191295.merged.1663469643@nixpkgs.nixlore.dev>
-In-Reply-To: <191295@nixpkgs.nixlore.dev>
-References: <191295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.31.1 -> 0.32.1
+Date: Sun, 18 Sep 2022 02:56:29 +0000
+Message-ID: <191291.merged.1663469789@nixpkgs.nixlore.dev>
+In-Reply-To: <191291@nixpkgs.nixlore.dev>
+References: <191291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191291
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c906c29ef477244256063092c16688585e56ca4.
+Merged into master as 2b03570d0cfaad53227318bcafd889087e648bc5.
