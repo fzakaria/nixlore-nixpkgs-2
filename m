@@ -1,20 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.50.0 -> 0.51.2
-Date: Mon, 19 Sep 2022 20:32:32 +0000
-Message-ID: <191958.c1251518727@nixpkgs.nixlore.dev>
-In-Reply-To: <191958@nixpkgs.nixlore.dev>
-References: <191958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiodiscover: 1.4.11 -> 1.4.13
+Date: Mon, 19 Sep 2022 20:35:11 +0000
+Message-ID: <191655.c1251520868@nixpkgs.nixlore.dev>
+In-Reply-To: <191655@nixpkgs.nixlore.dev>
+References: <191655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191958#issuecomment-1251518727
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191655#issuecomment-1251520868
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- pony-corral
-- ponyc
+@ofborg eval
