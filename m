@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlitecpp: 3.1.1 -> 3.2.0
+Subject: [PATCH 1/2] micropad: Add updateScript
 Date: Mon, 19 Sep 2022 08:27:01 +0000
-Message-ID: <191893.patch.dd1d9567fadc@nixpkgs.nixlore.dev>
-In-Reply-To: <191893@nixpkgs.nixlore.dev>
-References: <191893@nixpkgs.nixlore.dev>
+Message-ID: <191894.patch.54f565593144@nixpkgs.nixlore.dev>
+In-Reply-To: <191894@nixpkgs.nixlore.dev>
+References: <191894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191893/commits/dd1d9567fadc41a2d8eb458d5bbdcf32c08610e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191894/commits/54f565593144c866e7deda41249fdf6dd572a6cb
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sqlitecpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/micropad/default.nix |  4 ++-
+ pkgs/applications/office/micropad/update.sh   | 27 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/applications/office/micropad/update.sh
 
-diff --git a/pkgs/development/libraries/sqlitecpp/default.nix b/pkgs/development/libraries/sqlitecpp/default.nix
-index ff2556d12479..81843628d42b 100644
---- a/pkgs/development/libraries/sqlitecpp/default.nix
-+++ b/pkgs/development/libraries/sqlitecpp/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/office/micropad/default.nix b/pkgs/applications/office/micropad/default.nix
+index c92cfdb97a18..e12fdbbb39b3 100644
+--- a/pkgs/applications/office/micropad/default.nix
++++ b/pkgs/applications/office/micropad/default.nix
+@@ -25,7 +25,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "sqlitecpp";
--  version = "3.1.1";
-+  version = "3.2.0";
+     micropad-core = fetchzip {
+       url = "https://github.com/MicroPad/MicroPad-Core/releases/download/v${version}/micropad.tar.xz";
+-      hash = "sha256-aqshYbVrQg6tYtTlO91FGiH7DuueOA0OU5KGCVc7XvI=";
++      sha256 = "sha256-aqshYbVrQg6tYtTlO91FGiH7DuueOA0OU5KGCVc7XvI=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "SRombauts";
-     repo = pname;
-     rev = version;
--    sha256 = "1c2yyipiqswi5sf9xmpsgw6l1illzmcpkjm56agk6kl2hay23lgr";
-+    sha256 = "sha256-Z1c2lQZ0UltcIf9dTnumZPhke4uEmsjg/Ygppvx3kxY=";
-   };
+     packageJSON = ./package.json;
+@@ -84,6 +84,8 @@ in
+       })
+     ];
  
-   nativeBuildInputs = [ cmake ];
++    passthru.updateScript = ./update.sh;
++
+     meta = with lib; {
+       description = "A powerful note-taking app that helps you organise + take notes without restrictions";
+       homepage = "https://getmicropad.com/";
+diff --git a/pkgs/applications/office/micropad/update.sh b/pkgs/applications/office/micropad/update.sh
+new file mode 100755
+index 000000000000..e6e3bdd92cc6
+--- /dev/null
++++ b/pkgs/applications/office/micropad/update.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl common-updater-scripts jq nix nodePackages.prettier yarn2nix
++
++set -eu -o pipefail
++
++latest_version=$(curl -s https://api.github.com/repos/MicroPad/Micropad-Electron/releases/latest | jq --raw-output '.tag_name[1:]')
++old_core_hash=$(nix-instantiate --eval --strict -A "micropad.micropad-core.drvAttrs.outputHash" | tr -d '"' | sed -re 's|[+]|\\&|g')
++
++{
++    read new_core_hash
++    read store_path
++} < <(
++    nix-prefetch-url --unpack --print-path "https://github.com/MicroPad/MicroPad-Core/releases/download/v$latest_version/micropad.tar.xz"
++)
++
++nixFile=$(nix-instantiate --eval --strict -A "micropad.meta.position" | sed -re 's/^"(.*):[0-9]+"$/\1/')
++nixFolder=$(dirname "$nixFile")
++
++sed -i "$nixFile" -re "s|\"$old_core_hash\"|\"$new_core_hash\"|"
++
++curl -o "$nixFolder/package.json" -s "https://raw.githubusercontent.com/MicroPad/MicroPad-Electron/v$latest_version/package.json"
++curl -o "$nixFolder/yarn.lock" -s "https://raw.githubusercontent.com/MicroPad/MicroPad-Electron/v$latest_version/yarn.lock"
++
++prettier --write "$nixFolder/package.json"
++yarn2nix --lockfile "$nixFolder/yarn.lock" >"$nixFolder/yarn.nix"
++
++update-source-version micropad "$latest_version"
