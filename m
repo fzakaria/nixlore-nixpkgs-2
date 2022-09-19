@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plenary.nvim is outdated
-Date: Sun, 18 Sep 2022 21:56:38 +0000
-Message-ID: <183304.closed.1663538198@nixpkgs.nixlore.dev>
-In-Reply-To: <183304@nixpkgs.nixlore.dev>
-References: <183304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: rename from ipfs
+Date: Mon, 19 Sep 2022 01:52:10 +0000
+Message-ID: <183349.c1250463476@nixpkgs.nixlore.dev>
+In-Reply-To: <183349@nixpkgs.nixlore.dev>
+References: <183349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183304
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183349#issuecomment-1250463476
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+LGTM, haven't noticed any issues.
+
+Built and running on NixOS
