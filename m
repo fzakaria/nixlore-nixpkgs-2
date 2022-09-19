@@ -1,15 +1,22 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: 0.0.19 -> 0.0.20
-Date: Mon, 19 Sep 2022 20:03:10 +0000
-Message-ID: <191684.merged.1663617790@nixpkgs.nixlore.dev>
-In-Reply-To: <191684@nixpkgs.nixlore.dev>
-References: <191684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
+Date: Mon, 19 Sep 2022 20:06:59 +0000
+Message-ID: <191724.rc974637356@nixpkgs.nixlore.dev>
+In-Reply-To: <191724.rc973886523@nixpkgs.nixlore.dev>
+References: <191724@nixpkgs.nixlore.dev> <191724.rc973886523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191684
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#discussion_r974637356
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6dd5255fc4f61624361226ef8528bea508d7f4d0.
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -69,10 +69,12 @@ ccWrapper_addCVars () {
+>      getHostRoleEnvHook
+>  
+>      if [ -d "$1/include" ]; then
+> +        (! echo $NIX_CFLAGS_COMPILE | grep $1 > /dev/null) &&
+
+make sense! Should be good now
