@@ -1,19 +1,18 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokete: 0.8.2 -> 0.9.0
-Date: Mon, 19 Sep 2022 13:19:11 +0000
-Message-ID: <191527.c1251010531@nixpkgs.nixlore.dev>
-In-Reply-To: <191527@nixpkgs.nixlore.dev>
-References: <191527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: R59 -> R60
+Date: Mon, 19 Sep 2022 13:19:34 +0000
+Message-ID: <191370.c1251010990@nixpkgs.nixlore.dev>
+In-Reply-To: <191370@nixpkgs.nixlore.dev>
+References: <191370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191527#issuecomment-1251010531
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191370#issuecomment-1251010990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Note to reviewers:
+> _VapourSynth currently does not build on darwin. This has something to do with the .withPlugin functionality. Fixing that particular issue is out of scope of this Pull Request_
 
-  1 package built:
-
-- pokete
+The package is marked as broken so that is not really a problem.
