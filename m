@@ -1,15 +1,27 @@
-From: "raiford" <raiford@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change clickhouse's module conf directory to permit overrides
-Date: Sun, 18 Sep 2022 22:56:44 +0000
-Message-ID: <186660.c1250404483@nixpkgs.nixlore.dev>
-In-Reply-To: <186660@nixpkgs.nixlore.dev>
-References: <186660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PyQt6: init at 6.4.0
+Date: Mon, 19 Sep 2022 00:25:21 +0000
+Message-ID: <186689.rc973803037@nixpkgs.nixlore.dev>
+In-Reply-To: <186689.rc950749689@nixpkgs.nixlore.dev>
+References: <186689@nixpkgs.nixlore.dev> <186689.rc950749689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186660#issuecomment-1250404483
-X-GitHub-Login: raiford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186689#discussion_r973803037
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping.  This would be very useful to have for customizing.
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +, pyqt6-sip
+> +, pyqt-builder
+> +, qt6Packages
+> +, withConnectivity ? false
+> +, withMultimedia ? false
+> +, withWebKit ? false
+> +, withWebSockets ? false
+> +, withLocation ? false
+
+Updated the ones that work to true, added comments otherwise.
