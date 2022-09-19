@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_18-bin: add support for aarch64-linux
-Date: Mon, 19 Sep 2022 20:35:34 +0000
-Message-ID: <191800.c1251521173@nixpkgs.nixlore.dev>
-In-Reply-To: <191800@nixpkgs.nixlore.dev>
-References: <191800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.170.5 -> 1.171.0
+Date: Mon, 19 Sep 2022 20:37:08 +0000
+Message-ID: <191880.r1112851394@nixpkgs.nixlore.dev>
+In-Reply-To: <191880@nixpkgs.nixlore.dev>
+References: <191880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191800#issuecomment-1251521173
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191880#pullrequestreview-1112851394
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
