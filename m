@@ -1,60 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_webkitgtk:_2.37.1_=E2=86=92_2.37.90?=
-Date: Mon, 19 Sep 2022 14:22:53 +0000
-Message-ID: <191931.patch.721f56d3b95d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] webkitgtk: Display ABI version in name
+Date: Mon, 19 Sep 2022 14:22:54 +0000
+Message-ID: <191931.patch.13887af971a9@nixpkgs.nixlore.dev>
 In-Reply-To: <191931@nixpkgs.nixlore.dev>
 References: <191931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191931/commits/721f56d3b95da6e60d282ae65c3059942bdfccf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191931/commits/13887af971a90edd89a00e0d46d7e995dffc88b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/08/19/webkitgtk2.37.90-released.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.37.1...webkitgtk-2.37.90
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+To make it easier to distinguish which versions are in the closure.
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 3f0c4ebdeeab..0f2898a11a5d 100644
+index 0f2898a11a5d..24132fb44d5e 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -13,7 +13,6 @@
- , pkg-config
- , gettext
- , gobject-introspection
--, libnotify
- , gnutls
- , libgcrypt
- , libgpg-error
-@@ -69,7 +68,7 @@
+@@ -66,16 +66,17 @@
+ , systemdSupport ? stdenv.isLinux
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "webkitgtk";
--  version = "2.37.1";
-+  version = "2.37.90";
+   version = "2.37.90";
++  name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "5.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
  
    outputs = [ "out" "dev" "devdoc" ];
  
-@@ -77,7 +76,7 @@ stdenv.mkDerivation rec {
+   separateDebugInfo = stdenv.isLinux;
  
    src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
-+    sha256 = "sha256-5VRyTvUnhJ02+3VNQrDNs5/0pscRhhtU25h0DV3mD5E=";
+-    url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
++    url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+     sha256 = "sha256-5VRyTvUnhJ02+3VNQrDNs5/0pscRhhtU25h0DV3mD5E=";
    };
  
-   patches = lib.optionals stdenv.isLinux [
-@@ -139,7 +138,6 @@ stdenv.mkDerivation rec {
-     libidn
-     libintl
-     lcms2
--    libnotify
-     libpthreadstubs
-     libtasn1
-     libwebp
+@@ -163,7 +164,7 @@ stdenv.mkDerivation rec {
+     # (We pick just that one because using the other headers from `sdk` is not
+     # compatible with our C++ standard library. This header is already in
+     # the standard library on aarch64)
+-    runCommand "${pname}_headers" { } ''
++    runCommand "webkitgtk_headers" { } ''
+       install -Dm444 "${lib.getDev apple_sdk.sdk}"/include/libproc.h "$out"/include/libproc.h
+     ''
+   ) ++ lib.optionals stdenv.isLinux [
+@@ -242,4 +243,4 @@ stdenv.mkDerivation rec {
+     maintainers = teams.gnome.members;
+     broken = stdenv.isDarwin;
+   };
+-}
++})
