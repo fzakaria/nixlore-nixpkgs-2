@@ -1,15 +1,15 @@
-From: "tartavull" <tartavull@users.noreply.github.com>
+From: "brendon-boldt" <brendon-boldt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hmm: Adds h-m-m.
-Date: Mon, 19 Sep 2022 00:37:05 +0000
-Message-ID: <191826.c1250425906@nixpkgs.nixlore.dev>
-In-Reply-To: <191826@nixpkgs.nixlore.dev>
-References: <191826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
+Date: Mon, 19 Sep 2022 00:46:15 +0000
+Message-ID: <191829.c1250428902@nixpkgs.nixlore.dev>
+In-Reply-To: <191829@nixpkgs.nixlore.dev>
+References: <191829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191826#issuecomment-1250425906
-X-GitHub-Login: tartavull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#issuecomment-1250428902
+X-GitHub-Login: brendon-boldt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk Thank you for the handholding on my first contribution!
+I think this can be backported, but I do not see a way to add the label/tag.
