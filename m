@@ -1,31 +1,15 @@
-From: "revol-xut" <revol-xut@protonmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lingua-franca: incorrect verion bump
-Date: Mon, 19 Sep 2022 22:17:08 +0000
-Message-ID: <191976.patch.6dbfa0c26ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <191976@nixpkgs.nixlore.dev>
-References: <191976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.protonvpn-nm-lib: 3.12.0 -> 3.13.0
+Date: Mon, 19 Sep 2022 22:18:29 +0000
+Message-ID: <191761.c1251627972@nixpkgs.nixlore.dev>
+In-Reply-To: <191761@nixpkgs.nixlore.dev>
+References: <191761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191976/commits/6dbfa0c26ee5494e8e9856b69e4bddb0003cb1cb
-X-GitHub-Login: tanneberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191761#issuecomment-1251627972
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/lingua-franca/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/lingua-franca/default.nix b/pkgs/development/compilers/lingua-franca/default.nix
-index 5f5de16b44b8..9ccef23856b0 100644
---- a/pkgs/development/compilers/lingua-franca/default.nix
-+++ b/pkgs/development/compilers/lingua-franca/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace bin/lfc \
-       --replace 'base=`dirname $(dirname ''${abs_path})`' "base='$out'" \
--      --replace "run_lfc_with_args" "${jdk17_headless}/bin/java -jar $out/lib/jars/org.lflang.lfc-${version}-SNAPSHOT-all.jar"
-+      --replace "run_lfc_with_args" "${jdk17_headless}/bin/java -jar $out/lib/jars/org.lflang.lfc-${version}-all.jar"
-   '';
- 
-   installPhase = ''
+@onny to solve this, you can run `unset PYTHONPATH` on `nixpkgs-review` shell. Now, did the connection work? I didn't approve it because I was having issues when connecting, so I wanted to verify if that was a problem related to my machine.
