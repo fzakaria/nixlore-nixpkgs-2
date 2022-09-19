@@ -1,131 +1,119 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librasterlite2: init at 1.1.0-beta1
-Date: Mon, 19 Sep 2022 18:19:00 +0000
-Message-ID: <191953.patch.08eb1cf02c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spatialite_gui: init at 2.1.0-beta1
+Date: Mon, 19 Sep 2022 18:19:01 +0000
+Message-ID: <191953.patch.57ec8cf4b38b@nixpkgs.nixlore.dev>
 In-Reply-To: <191953@nixpkgs.nixlore.dev>
 References: <191953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191953/commits/08eb1cf02c2d6a325936de1fcb7cbd708c38f162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191953/commits/57ec8cf4b38bc5b4726d5c75c14b3b8bfd3bb20f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/librasterlite2/default.nix      | 90 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/libraries/librasterlite2/default.nix
+ .../gis/spatialite-gui/default.nix            | 77 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/gis/spatialite-gui/default.nix
 
-diff --git a/pkgs/development/libraries/librasterlite2/default.nix b/pkgs/development/libraries/librasterlite2/default.nix
+diff --git a/pkgs/applications/gis/spatialite-gui/default.nix b/pkgs/applications/gis/spatialite-gui/default.nix
 new file mode 100644
-index 000000000000..de9fa02d44db
+index 000000000000..541d0da8d734
 --- /dev/null
-+++ b/pkgs/development/libraries/librasterlite2/default.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/applications/gis/spatialite-gui/default.nix
+@@ -0,0 +1,77 @@
 +{ lib
 +, stdenv
 +, fetchurl
 +, pkg-config
-+, validatePkgConfig
-+, cairo
++, desktopToDarwinBundle
 +, curl
-+, fontconfig
-+, freetype
 +, freexl
 +, geos
-+, giflib
-+, libgeotiff
-+, libjpeg
-+, libpng
++, librasterlite2
 +, librttopo
 +, libspatialite
-+, libtiff
 +, libwebp
++, libxlsxwriter
 +, libxml2
 +, lz4
 +, minizip
 +, openjpeg
-+, pixman
++, postgresql
 +, proj
 +, sqlite
++, virtualpg
++, wxGTK
++, wxmac
 +, zstd
-+, ApplicationServices
++, Carbon
++, Cocoa
++, IOKit
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "librasterlite2";
-+  version = "1.1.0-beta1";
++  pname = "spatialite-gui";
++  version = "2.1.0-beta1";
 +
 +  src = fetchurl {
-+    url = "https://www.gaia-gis.it/gaia-sins/librasterlite2-sources/librasterlite2-${version}.tar.gz";
-+    hash = "sha256-9yhM38B600OjFOSHjfAwCHSwFF2dMxsGOwlrSC5+RPQ=";
++    url = "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/spatialite_gui-${version}.tar.gz";
++    hash = "sha256-ukjZbfGM68P/I/aXlyB64VgszmL0WWtpuuMAyjwj2zM=";
 +  };
 +
-+  # Fix error: unknown type name 'time_t'
-+  postPatch = ''
-+    sed -i '49i #include <time.h>' headers/rasterlite2_private.h
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    validatePkgConfig
-+    geos # for geos-config
-+  ];
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
 +
 +  buildInputs = [
-+    cairo
 +    curl
-+    fontconfig
-+    freetype
 +    freexl
-+    giflib
 +    geos
-+    libgeotiff
-+    libjpeg
-+    libpng
++    librasterlite2
 +    librttopo
 +    libspatialite
-+    libtiff
 +    libwebp
++    libxlsxwriter
 +    libxml2
 +    lz4
 +    minizip
 +    openjpeg
-+    pixman
++    postgresql
 +    proj
 +    sqlite
++    virtualpg
 +    zstd
-+  ] ++ lib.optional stdenv.isDarwin ApplicationServices;
++  ] ++ lib.optional stdenv.isLinux wxGTK
++    ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa IOKit wxmac ];
 +
 +  enableParallelBuilding = true;
 +
-+  # Failed tests:
-+  # - check_sql_stmt
-+  doCheck = false;
++  postFixup = lib.optionalString stdenv.isDarwin ''
++    rm -fr $out/share
++  '';
 +
 +  meta = with lib; {
-+    description = "Advanced library supporting raster handling methods";
-+    homepage = "https://www.gaia-gis.it/fossil/librasterlite2";
-+    # They allow any of these
-+    license = with licenses; [ gpl2Plus lgpl21Plus mpl11 ];
++    description = "Graphical user interface for SpatiaLite";
++    homepage = "https://www.gaia-gis.it/fossil/spatialite_gui";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ sikmir ];
++    mainProgram = "spatialite_gui";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2419337a44dd..20265a0d10bc 100644
+index 20265a0d10bc..372d7c93b07e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24621,6 +24621,10 @@ with pkgs;
-     python = python3;
+@@ -26478,6 +26478,11 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
    };
  
-+  librasterlite2 = callPackage ../development/libraries/librasterlite2 {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
++  spatialite_gui = callPackage ../applications/gis/spatialite-gui {
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit;
++    wxGTK = wxGTK30-gtk3;
 +  };
 +
-   libraw = callPackage ../development/libraries/libraw { };
-   libraw_unstable = callPackage ../development/libraries/libraw/unstable.nix { };
+   spatialite_tools = callPackage ../applications/gis/spatialite-tools { };
  
+   udig = callPackage ../applications/gis/udig { };
