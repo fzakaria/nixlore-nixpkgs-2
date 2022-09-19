@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dask-image: 2021.12.0 -> 2022.9.0
-Date: Mon, 19 Sep 2022 16:42:41 +0000
-Message-ID: <191945.patch.890a98ccf6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <191945@nixpkgs.nixlore.dev>
-References: <191945@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.lektor fails to build: Could not find a version that satisfies the requirement mistune<2,>=0.7.0
+Date: Mon, 19 Sep 2022 16:58:18 +0000
+Message-ID: <191943.c1251292728@nixpkgs.nixlore.dev>
+In-Reply-To: <191943@nixpkgs.nixlore.dev>
+References: <191943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191945/commits/890a98ccf6ac3dad5d332026e00638aa39b3b7dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191943#issuecomment-1251292728
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-image/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
-index 1d2189f8a739..7f278b50a592 100644
---- a/pkgs/development/python-modules/dask-image/default.nix
-+++ b/pkgs/development/python-modules/dask-image/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "dask-image";
--  version = "2021.12.0";
-+  version = "2022.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Nb5JYmvQHD44khKBJqJ9XuMmahmKjjx+MNWervcS/Pk=";
-+    hash = "sha256-8SPf0Wp9FcdmYqasFHeFCe1e7ZtJT0Mi5ZRemxWSNUc=";
-   };
- 
-   propagatedBuildInputs = [
+It looks like mistune 2.x compatibility was added in 9b8613da5e9b67924a3289553a709199f3d344b4 which included in Lektor v3.3.6.
