@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ScottFreeCode" <ScottFreeCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud23: 23.0.8 -> 23.0.9, nextcloud24: 24.0.4 -> 24.0.5
-Date: Sat, 17 Sep 2022 21:14:18 +0000
-Message-ID: <190646.c1250141423@nixpkgs.nixlore.dev>
-In-Reply-To: <190646@nixpkgs.nixlore.dev>
-References: <190646@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Neutralino
+Date: Mon, 19 Sep 2022 00:10:02 +0000
+Message-ID: <190686.closed.1663546202@nixpkgs.nixlore.dev>
+In-Reply-To: <190686@nixpkgs.nixlore.dev>
+References: <190686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190646#issuecomment-1250141423
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190686
+X-GitHub-Login: ScottFreeCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed https://github.com/nextcloud/server/issues/34123 for the mysql problem.
+Closed.
