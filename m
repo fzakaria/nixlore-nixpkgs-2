@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fntsample: fix hash
-Date: Mon, 19 Sep 2022 14:37:30 +0000
-Message-ID: <191925.r1112375712@nixpkgs.nixlore.dev>
-In-Reply-To: <191925@nixpkgs.nixlore.dev>
-References: <191925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] spatialite_tools: enable on darwin, fix cross-compilation
+Date: Mon, 19 Sep 2022 14:38:15 +0000
+Message-ID: <191706.r1112377022@nixpkgs.nixlore.dev>
+In-Reply-To: <191706@nixpkgs.nixlore.dev>
+References: <191706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191925#pullrequestreview-1112375712
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191706#pullrequestreview-1112377022
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants of `spatialite_tools` build happily.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
