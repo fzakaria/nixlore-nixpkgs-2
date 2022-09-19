@@ -1,15 +1,15 @@
-From: "18kimn" <18kimn@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] figma: init at 0.8.1
-Date: Sun, 18 Sep 2022 04:34:58 +0000
-Message-ID: <136387.c1250189176@nixpkgs.nixlore.dev>
-In-Reply-To: <136387@nixpkgs.nixlore.dev>
-References: <136387@nixpkgs.nixlore.dev>
+Subject: Re: No packages in node_modules folder after successful mkYarnModules
+Date: Mon, 19 Sep 2022 17:56:14 +0000
+Message-ID: <136132.closed.1663610174@nixpkgs.nixlore.dev>
+In-Reply-To: <136132@nixpkgs.nixlore.dev>
+References: <136132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136387#issuecomment-1250189176
-X-GitHub-Login: 18kimn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136132
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello! are there perhaps any updates on this PR? Would love to see figma on nixos. I'm a new user but can assist if given direction
+Closed.
