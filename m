@@ -1,102 +1,166 @@
 From: "tu-maurice" <valentin.gehrke@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] btrbk: Use sudo or doas based on configuration
-Date: Mon, 19 Sep 2022 21:47:58 +0000
-Message-ID: <191974.patch.00ae655e639e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] btrbk: add doas variant of module test
+Date: Mon, 19 Sep 2022 21:47:59 +0000
+Message-ID: <191974.patch.3144b00d2486@nixpkgs.nixlore.dev>
 In-Reply-To: <191974@nixpkgs.nixlore.dev>
 References: <191974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974/commits/00ae655e639e620ee5dcfd6f1bd9ccb4e337eea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974/commits/3144b00d2486ca5d85098a688a76a5e945de411d
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/btrbk.nix | 57 ++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 15 deletions(-)
+ nixos/tests/all-tests.nix           |   1 +
+ nixos/tests/btrbk-doas.nix          | 114 ++++++++++++++++++++++++++++
+ pkgs/tools/backup/btrbk/default.nix |   2 +-
+ 3 files changed, 116 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/btrbk-doas.nix
 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index b6eb68cc43f1..b838c174553d 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -47,7 +47,12 @@ let
-     then [ "${name} ${value}" ]
-     else concatLists (mapAttrsToList (genSection name) value);
- 
--  addDefaults = settings: { backend = "btrfs-progs-sudo"; } // settings;
-+  sudo_doas =
-+    if config.security.sudo.enable then "sudo"
-+    else if config.security.doas.enable then "doas"
-+    else throw "The btrbk nixos module needs either sudo or doas enabled in the configuration";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 96330bd40f60..59df1e9e3961 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -102,6 +102,7 @@ in {
+   breitbandmessung = handleTest ./breitbandmessung.nix {};
+   brscan5 = handleTest ./brscan5.nix {};
+   btrbk = handleTest ./btrbk.nix {};
++  btrbk-doas = handleTest ./btrbk-doas.nix {};
+   btrbk-no-timer = handleTest ./btrbk-no-timer.nix {};
+   btrbk-section-order = handleTest ./btrbk-section-order.nix {};
+   buildbot = handleTest ./buildbot.nix {};
+diff --git a/nixos/tests/btrbk-doas.nix b/nixos/tests/btrbk-doas.nix
+new file mode 100644
+index 000000000000..1e3f8d56addb
+--- /dev/null
++++ b/nixos/tests/btrbk-doas.nix
+@@ -0,0 +1,114 @@
++import ./make-test-python.nix ({ pkgs, ... }:
 +
-+  addDefaults = settings: { backend = "btrfs-progs-${sudo_doas}"; } // settings;
++  let
++    privateKey = ''
++      -----BEGIN OPENSSH PRIVATE KEY-----
++      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
++      QyNTUxOQAAACBx8UB04Q6Q/fwDFjakHq904PYFzG9pU2TJ9KXpaPMcrwAAAJB+cF5HfnBe
++      RwAAAAtzc2gtZWQyNTUxOQAAACBx8UB04Q6Q/fwDFjakHq904PYFzG9pU2TJ9KXpaPMcrw
++      AAAEBN75NsJZSpt63faCuaD75Unko0JjlSDxMhYHAPJk2/xXHxQHThDpD9/AMWNqQer3Tg
++      9gXMb2lTZMn0pelo8xyvAAAADXJzY2h1ZXR6QGt1cnQ=
++      -----END OPENSSH PRIVATE KEY-----
++    '';
++    publicKey = ''
++      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHxQHThDpD9/AMWNqQer3Tg9gXMb2lTZMn0pelo8xyv
++    '';
++  in
++  {
++    name = "btrbk-doas";
++    meta = with pkgs.lib; {
++      maintainers = with maintainers; [ symphorien tu-maurice ];
++    };
++
++    nodes = {
++      archive = { ... }: {
++        security.sudo.enable = false;
++        security.doas.enable = true;
++        environment.systemPackages = with pkgs; [ btrfs-progs ];
++        # note: this makes the privateKey world readable.
++        # don't do it with real ssh keys.
++        environment.etc."btrbk_key".text = privateKey;
++        services.btrbk = {
++          extraPackages = [ pkgs.lz4 ];
++          instances = {
++            remote = {
++              onCalendar = "minutely";
++              settings = {
++                ssh_identity = "/etc/btrbk_key";
++                ssh_user = "btrbk";
++                stream_compress = "lz4";
++                volume = {
++                  "ssh://main/mnt" = {
++                    target = "/mnt";
++                    snapshot_dir = "btrbk/remote";
++                    subvolume = "to_backup";
++                  };
++                };
++              };
++            };
++          };
++        };
++      };
++
++      main = { ... }: {
++        security.sudo.enable = false;
++        security.doas.enable = true;
++        environment.systemPackages = with pkgs; [ btrfs-progs ];
++        services.openssh = {
++          enable = true;
++          passwordAuthentication = false;
++          kbdInteractiveAuthentication = false;
++        };
++        services.btrbk = {
++          extraPackages = [ pkgs.lz4 ];
++          sshAccess = [
++            {
++              key = publicKey;
++              roles = [ "source" "send" "info" "delete" ];
++            }
++          ];
++          instances = {
++            local = {
++              onCalendar = "minutely";
++              settings = {
++                volume = {
++                  "/mnt" = {
++                    snapshot_dir = "btrbk/local";
++                    subvolume = "to_backup";
++                  };
++                };
++              };
++            };
++          };
++        };
++      };
++    };
++
++    testScript = ''
++      start_all()
++
++      # create btrfs partition at /mnt
++      for machine in (archive, main):
++        machine.succeed("dd if=/dev/zero of=/data_fs bs=120M count=1")
++        machine.succeed("mkfs.btrfs /data_fs")
++        machine.succeed("mkdir /mnt")
++        machine.succeed("mount /data_fs /mnt")
++
++      # what to backup and where
++      main.succeed("btrfs subvolume create /mnt/to_backup")
++      main.succeed("mkdir -p /mnt/btrbk/{local,remote}")
++
++      # check that local snapshots work
++      with subtest("local"):
++          main.succeed("echo foo > /mnt/to_backup/bar")
++          main.wait_until_succeeds("cat /mnt/btrbk/local/*/bar | grep foo")
++          main.succeed("echo bar > /mnt/to_backup/bar")
++          main.succeed("cat /mnt/btrbk/local/*/bar | grep foo")
++
++      # check that btrfs send/receive works and ssh access works
++      with subtest("remote"):
++          archive.wait_until_succeeds("cat /mnt/*/bar | grep bar")
++          main.succeed("echo baz > /mnt/to_backup/bar")
++          archive.succeed("cat /mnt/*/bar | grep bar")
++    '';
++  })
+diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
+index e1aaafa3d1f6..34bd7c56178d 100644
+--- a/pkgs/tools/backup/btrbk/default.nix
++++ b/pkgs/tools/backup/btrbk/default.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   mkConfigFile = name: settings: pkgs.writeTextFile {
-     name = "btrbk-${name}.conf";
-@@ -152,20 +157,41 @@ in
+   passthru.tests = {
+-    inherit (nixosTests) btrbk btrbk-no-timer btrbk-section-order;
++    inherit (nixosTests) btrbk btrbk-no-timer btrbk-section-order btrbk-doas;
    };
-   config = mkIf (sshEnabled || serviceEnabled) {
-     environment.systemPackages = [ pkgs.btrbk ] ++ cfg.extraPackages;
--    security.sudo.extraRules = [
--      {
--        users = [ "btrbk" ];
--        commands = [
--          { command = "${pkgs.btrfs-progs}/bin/btrfs"; options = [ "NOPASSWD" ]; }
--          { command = "${pkgs.coreutils}/bin/mkdir"; options = [ "NOPASSWD" ]; }
--          { command = "${pkgs.coreutils}/bin/readlink"; options = [ "NOPASSWD" ]; }
--          # for ssh, they are not the same than the one hard coded in ${pkgs.btrbk}
--          { command = "/run/current-system/bin/btrfs"; options = [ "NOPASSWD" ]; }
--          { command = "/run/current-system/sw/bin/mkdir"; options = [ "NOPASSWD" ]; }
--          { command = "/run/current-system/sw/bin/readlink"; options = [ "NOPASSWD" ]; }
-+    security.sudo = mkIf (sudo_doas == "sudo") {
-+      extraRules = [
-+        {
-+            users = [ "btrbk" ];
-+            commands = [
-+            { command = "${pkgs.btrfs-progs}/bin/btrfs"; options = [ "NOPASSWD" ]; }
-+            { command = "${pkgs.coreutils}/bin/mkdir"; options = [ "NOPASSWD" ]; }
-+            { command = "${pkgs.coreutils}/bin/readlink"; options = [ "NOPASSWD" ]; }
-+            # for ssh, they are not the same than the one hard coded in ${pkgs.btrbk}
-+            { command = "/run/current-system/bin/btrfs"; options = [ "NOPASSWD" ]; }
-+            { command = "/run/current-system/sw/bin/mkdir"; options = [ "NOPASSWD" ]; }
-+            { command = "/run/current-system/sw/bin/readlink"; options = [ "NOPASSWD" ]; }
-+            ];
-+        }
-+      ];
-+    };
-+    security.doas = mkIf (sudo_doas == "doas") {
-+      extraRules = let
-+        doasCmdNoPass = cmd: { users = [ "btrbk" ]; cmd = cmd; noPass = true; };
-+      in
-+        [
-+            (doasCmdNoPass "${pkgs.btrfs-progs}/bin/btrfs")
-+            (doasCmdNoPass "${pkgs.coreutils}/bin/mkdir")
-+            (doasCmdNoPass "${pkgs.coreutils}/bin/readlink")
-+            # for ssh, they are not the same than the one hard coded in ${pkgs.btrbk}
-+            (doasCmdNoPass "/run/current-system/bin/btrfs")
-+            (doasCmdNoPass "/run/current-system/sw/bin/mkdir")
-+            (doasCmdNoPass "/run/current-system/sw/bin/readlink")
-+
-+            # doas matches command, not binary
-+            (doasCmdNoPass "btrfs")
-+            (doasCmdNoPass "mkdir")
-+            (doasCmdNoPass "readlink")
-         ];
--      }
--    ];
-+    };
-     users.users.btrbk = {
-       isSystemUser = true;
-       # ssh needs a home directory
-@@ -183,8 +209,9 @@ in
-               "best-effort" = 2;
-               "realtime" = 1;
-             }.${cfg.ioSchedulingClass};
-+            sudo_doas_flag = "--${sudo_doas}";
-           in
--          ''command="${pkgs.util-linux}/bin/ionice -t -c ${toString ioniceClass} ${optionalString (cfg.niceness >= 1) "${pkgs.coreutils}/bin/nice -n ${toString cfg.niceness}"} ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh --sudo ${options}" ${v.key}''
-+          ''command="${pkgs.util-linux}/bin/ionice -t -c ${toString ioniceClass} ${optionalString (cfg.niceness >= 1) "${pkgs.coreutils}/bin/nice -n ${toString cfg.niceness}"} ${pkgs.btrbk}/share/btrbk/scripts/ssh_filter_btrbk.sh ${sudo_doas_flag} ${options}" ${v.key}''
-         )
-         cfg.sshAccess;
-     };
+ 
+   passthru.updateScript = genericUpdater {
