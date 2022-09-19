@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: 0.25.1 -> 0.27.1
-Date: Mon, 19 Sep 2022 12:18:05 +0000
-Message-ID: <191642.c1250943227@nixpkgs.nixlore.dev>
-In-Reply-To: <191642@nixpkgs.nixlore.dev>
-References: <191642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [22.05] cosign: 1.8.0 -> 1.12.0
+Date: Mon, 19 Sep 2022 12:19:55 +0000
+Message-ID: <191885.c1250945047@nixpkgs.nixlore.dev>
+In-Reply-To: <191885@nixpkgs.nixlore.dev>
+References: <191885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191642#issuecomment-1250943227
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191885#issuecomment-1250945047
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Hmm build fails for me on macos 10.15 as it does in ofborg
