@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "polarmutex" <polarmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.phonopy: 2.16.1 -> 2.16.2
-Date: Mon, 19 Sep 2022 23:15:40 +0000
-Message-ID: <191979.patch.58ffeba9cf28@nixpkgs.nixlore.dev>
-In-Reply-To: <191979@nixpkgs.nixlore.dev>
-References: <191979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: fix remote plugin manifest generation
+Date: Mon, 19 Sep 2022 23:19:12 +0000
+Message-ID: <191852.c1251667042@nixpkgs.nixlore.dev>
+In-Reply-To: <191852@nixpkgs.nixlore.dev>
+References: <191852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191979/commits/58ffeba9cf28eb7f20274fe415c16c04c170345c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191852#issuecomment-1251667042
+X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonopy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+AutoCommands that have the vim special variable "afile" are the ones that are broken like vim-polyglot and neogit when generating the rplugin.vim
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index 883381d057e0..d8a56ab714f5 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "phonopy";
--  version = "2.16.1";
-+  version = "2.16.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-vtOHZpnrAGd8rBh0cyynrfUqTXq41ePRZpEre9HXRWU=";
-+    sha256 = "sha256-tOTkI71BkqKgnX5HrzlPLVohSMtrSpHs9PzeuWQOVis=";
-   };
- 
-   propagatedBuildInputs = [
+Afile is replace with the file name of the current buffer when running the autocommand so running it in ex mode there is nothing to replace it with. 
+
+The neovim commit that broke this (references in the issue) was a refactor in this area. I am not fully confident in my understanding of why this is happening now, but the commit looks right so I believe this needs fixed in nixpkgs. 
+
+So if the -E command option is not needed I think that is the best solution. This is not just a problem in one plugin but any plugin using afile in autocommands and the neovim conmit that broke it looks correct for neovim
