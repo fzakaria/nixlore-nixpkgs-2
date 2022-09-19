@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systeroid: 0.2.2 -> 0.3.0
-Date: Mon, 19 Sep 2022 13:39:37 +0000
-Message-ID: <191895.merged.1663594777@nixpkgs.nixlore.dev>
-In-Reply-To: <191895@nixpkgs.nixlore.dev>
-References: <191895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.173 -> 1.2.174
+Date: Mon, 19 Sep 2022 13:41:25 +0000
+Message-ID: <191900.r1112273253@nixpkgs.nixlore.dev>
+In-Reply-To: <191900@nixpkgs.nixlore.dev>
+References: <191900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191900#pullrequestreview-1112273253
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fb971264521061ad25999def23e7baaadef036b.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
