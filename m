@@ -1,44 +1,32 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] disable builds globally for manually downloaded packages
-Date: Mon, 19 Sep 2022 23:41:45 +0000
-Message-ID: <191983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] disable builds globally for manually downloaded packages
+Date: Mon, 19 Sep 2022 23:41:46 +0000
+Message-ID: <191983.patch.4e404ca665ee@nixpkgs.nixlore.dev>
+In-Reply-To: <191983@nixpkgs.nixlore.dev>
+References: <191983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191983/commits/4e404ca665eeb36b4d4fde7d78bae344af908dc7
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[wip]
-
-* disable builds globally for manually downloaded packages
-  (that cannot be built at hydra/nixpkgs-review)
-* revert individually disabled builds for manually downloaded packages
-  - pixinsight
-  - displaylink
-  - ndi
-  - obs-ndi
-
-Goal is to avoid false positive failures on automated builds of unfree packages.
-
-* Sample list of manually downloaded packages for testing this PR:
-    - citrix-workspace
-    - ib-tws
-    - mathematica
-    - wolfram-engine
-    - javacard-devkit
-    - oraclejdk
-    - everspace
-    - koboredux
-    - sm64ex
-    - snapdragon-profiler
-    - sqldeveloper
-    - worldofgoo
-
-Pending:
-* Investigating testing method used to validate this solution.
-
+Co-authored-by: @PedroHLC
+Reviewed-by: @SuperSandro2000
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191983
-base-commit: 49f07e866c519ba983d4ee859950e1b17785940a
+ pkgs/build-support/trivial-builders.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index e73cb9c5decb..46d9a04f3601 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -726,6 +726,7 @@ rec {
+         _EOF_
+         exit 1
+       '';
++      meta.hydraPlatforms = [];
+     };
+ 
+ 
