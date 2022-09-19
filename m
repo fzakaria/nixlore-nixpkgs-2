@@ -1,40 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Sat, 17 Sep 2022 21:20:22 +0000
-Message-ID: <186316.c1250142136@nixpkgs.nixlore.dev>
-In-Reply-To: <186316@nixpkgs.nixlore.dev>
-References: <186316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trivial-builders.nix: Add input argument `passthru` to makeSetupHook
+Date: Mon, 19 Sep 2022 08:06:00 +0000
+Message-ID: <186323.c1250697160@nixpkgs.nixlore.dev>
+In-Reply-To: <186323@nixpkgs.nixlore.dev>
+References: <186323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1250142136
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186323#issuecomment-1250697160
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Sandro (2022-09-17 22:19:04)
-> > +assert lib.versionAtLeast nodejs.version "16.0.0";
-> 
-> nodejs points to 18 already
+The Ofborg failure is probably a `wrapGAppsHook.passthru.tests` issue, as this PR should not even change the build process.
 
-Outdated check removed :+1:
-
-> > +      makeWrapper \
-> +        '${nodejs}/bin/node' \
-> +        "$out/bin/${pname}-$(basename $toolPath .js)" \
-> 
-> Please revert
-
-Revert the long lines wrapping? I find it clearer and easier to work
-with once wrapped, for both diffing and reading.
-
-> > -#!/usr/bin/env nix-shell
-> > -#!nix-shell -I nixpkgs=../../../ -i bash -p wget yarn2nix
-> > [...]
-> 
-> Please keep that
-
-> Please add an update script instead
-
-Update script restored (and simplified due to not needing to run
-`yarn2nix` manually anymore).
+Update: `wrapGappsHook.passthru.tests` just build locally on my machine.
