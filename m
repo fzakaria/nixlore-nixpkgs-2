@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.82 -> 3.83
-Date: Sun, 18 Sep 2022 23:33:30 +0000
-Message-ID: <191377.r1111609594@nixpkgs.nixlore.dev>
-In-Reply-To: <191377@nixpkgs.nixlore.dev>
-References: <191377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.59.0 -> 0.60.0
+Date: Mon, 19 Sep 2022 00:14:18 +0000
+Message-ID: <191417.merged.1663546458@nixpkgs.nixlore.dev>
+In-Reply-To: <191417@nixpkgs.nixlore.dev>
+References: <191417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191377#pullrequestreview-1111609594
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191417
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Merged into master as 362e300b3ab96c3711d07246aff9ed5957dca4a5.
