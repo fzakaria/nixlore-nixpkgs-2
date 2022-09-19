@@ -1,19 +1,19 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.streamdeck: 0.9.1 -> 0.9.2
-Date: Mon, 19 Sep 2022 03:42:47 +0000
-Message-ID: <191843.r1111670348@nixpkgs.nixlore.dev>
-In-Reply-To: <191843@nixpkgs.nixlore.dev>
-References: <191843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_18-bin: add support for aarch64-linux
+Date: Mon, 19 Sep 2022 03:56:43 +0000
+Message-ID: <191800.c1250539837@nixpkgs.nixlore.dev>
+In-Reply-To: <191800@nixpkgs.nixlore.dev>
+References: <191800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191843#pullrequestreview-1111670348
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191800#issuecomment-1250539837
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On Sun 18 Sep 2022, ofborg[bot] wrote:
+> 
+> @ofborg[bot] requested your review on: NixOS/nixpkgs#191800 julia_18-bin: add support for aarch64-linux.
 
-Tested by upgrading `streamdeck-ui` to `2.0.5`, which depends on `0.9.2` of this library. Everything's working with my Stream Deck XL.
-
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+Looks good to me. Would you be happy to stand as co-maintainer? I think both myself and @7c6f434c only have access to x86_64 and I have seen test failures in the past on aarch64 that I was unable to debug due to my lack of hardware access.
