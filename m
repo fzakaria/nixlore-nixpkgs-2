@@ -1,15 +1,19 @@
-From: "joee" <joee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to perform a docker login on an AWS ECR repository
-Date: Wed, 07 Sep 2022 21:57:04 +0000
-Message-ID: <151920.c1239946380@nixpkgs.nixlore.dev>
-In-Reply-To: <151920@nixpkgs.nixlore.dev>
-References: <151920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rc: fix static build
+Date: Mon, 19 Sep 2022 20:08:00 +0000
+Message-ID: <152020.c1251496802@nixpkgs.nixlore.dev>
+In-Reply-To: <152020@nixpkgs.nixlore.dev>
+References: <152020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151920#issuecomment-1239946380
-X-GitHub-Login: joee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152020#issuecomment-1251496802
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be explicit: Removing `{"credsStore": "ecr-login"}` from ~/.docker/config.json solved the problem for me.
+Result of `nixpkgs-review pr 152020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rc
