@@ -1,15 +1,27 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.lektor fails to build: Could not find a version that satisfies the requirement mistune<2,>=0.7.0
-Date: Mon, 19 Sep 2022 17:04:33 +0000
-Message-ID: <191943.c1251299356@nixpkgs.nixlore.dev>
-In-Reply-To: <191943@nixpkgs.nixlore.dev>
-References: <191943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedroidrpg: remove build-time flags embedding into binary
+Date: Mon, 19 Sep 2022 17:05:35 +0000
+Message-ID: <191810.rc974484466@nixpkgs.nixlore.dev>
+In-Reply-To: <191810.rc974238047@nixpkgs.nixlore.dev>
+References: <191810@nixpkgs.nixlore.dev> <191810.rc974238047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191943#issuecomment-1251299356
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191810#discussion_r974484466
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And 3.4.0 introduces a new dependency on (at least) the unpackaged `deprecated` package.
+> diff --git a/pkgs/games/freedroidrpg/drop-build-deps.patch b/pkgs/games/freedroidrpg/drop-build-deps.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/src/savestruct_internal.c
+> ++++ b/src/savestruct_internal.c
+> +@@ -486,8 +486,6 @@ void save_game_data(struct auto_string *strout)
+> + 	autostr_append(strout,
+> + 		"SAVEGAME: %s %s %s;sizeof(tux_t)=%d;sizeof(enemy)=%d;sizeof(bullet)=%d;MAXBULLETS=%d\n",
+> + 		SAVEGAME_VERSION, SAVEGAME_REVISION, VERSION, (int)sizeof(tux_t), (int)sizeof(enemy), (int)sizeof(bullet), (int)MAXBULLETS);
+> +-	autostr_append(strout, "BUILD_CFLAGS: %s\n", BUILD_CFLAGS);
+> +-	autostr_append(strout, "BUILD_LDFLAGS: %s\n", BUILD_LDFLAGS);
+
+Sounds good. I used `"<hidden>"` wording.
