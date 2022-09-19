@@ -1,15 +1,15 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoneminder # .nix-profile/share/applications/zoneminder.desktop" has Type= "Link" instead of "Application" or "Service"
-Date: Wed, 07 Sep 2022 18:36:06 +0000
-Message-ID: <173882.c1239739988@nixpkgs.nixlore.dev>
-In-Reply-To: <173882@nixpkgs.nixlore.dev>
-References: <173882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 1.5.0 -> 2.0.5 and remove deprecated CE
+Date: Mon, 19 Sep 2022 07:36:49 +0000
+Message-ID: <173896.c1250672047@nixpkgs.nixlore.dev>
+In-Reply-To: <173896@nixpkgs.nixlore.dev>
+References: <173896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173882#issuecomment-1239739988
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173896#issuecomment-1250672047
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a link. That's why there's a URL.
+see #191886
