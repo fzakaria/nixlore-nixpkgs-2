@@ -1,35 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libchipcard: 5.0.4 -> 5.1.6
-Date: Mon, 19 Sep 2022 14:17:07 +0000
-Message-ID: <191929.patch.86cab4e24a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gwenhyfar: 5.6.0 -> 5.9.0
+Date: Mon, 19 Sep 2022 14:17:08 +0000
+Message-ID: <191929.patch.151ea1305d73@nixpkgs.nixlore.dev>
 In-Reply-To: <191929@nixpkgs.nixlore.dev>
 References: <191929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191929/commits/86cab4e24a6f6f5c9f8438e3e222a7d398c9bbf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191929/commits/151ea1305d73a42f7efc3f75f7df382cd9ef1769
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81804181d1beac7b4019202d1781d48045166b89)
+(cherry picked from commit 77af6669db8e39b5fecbbac968751b0cb6d3aa44)
 ---
- pkgs/development/libraries/aqbanking/libchipcard.nix |  6 ++----
- pkgs/development/libraries/aqbanking/sources.nix     | 10 +++++++---
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/aqbanking/gwenhywfar.nix | 4 ++--
+ pkgs/development/libraries/aqbanking/sources.nix    | 9 ++++++---
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/aqbanking/libchipcard.nix b/pkgs/development/libraries/aqbanking/libchipcard.nix
-index f483f232e37b..9190e1ad9b79 100644
---- a/pkgs/development/libraries/aqbanking/libchipcard.nix
-+++ b/pkgs/development/libraries/aqbanking/libchipcard.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, pkg-config, gwenhywfar, pcsclite, zlib }:
+diff --git a/pkgs/development/libraries/aqbanking/gwenhywfar.nix b/pkgs/development/libraries/aqbanking/gwenhywfar.nix
+index 2eb67a022b82..e6b535ffe4cf 100644
+--- a/pkgs/development/libraries/aqbanking/gwenhywfar.nix
++++ b/pkgs/development/libraries/aqbanking/gwenhywfar.nix
+@@ -11,14 +11,14 @@
+ }:
  
  let
--  inherit ((import ./sources.nix).libchipcard) sha256 releaseId version;
-+  inherit ((import ./sources.nix).libchipcard) hash releaseId version;
+-  inherit ((import ./sources.nix).gwenhywfar) sha256 releaseId version;
++  inherit ((import ./sources.nix).gwenhywfar) hash releaseId version;
  in stdenv.mkDerivation rec {
-   pname = "libchipcard";
+   pname = "gwenhywfar";
    inherit version;
  
    src = fetchurl {
@@ -38,34 +38,22 @@ index f483f232e37b..9190e1ad9b79 100644
 +    inherit hash;
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -17,8 +17,6 @@ in stdenv.mkDerivation rec {
- 
-   makeFlags = [ "crypttokenplugindir=$(out)/lib/gwenhywfar/plugins/ct" ];
- 
--  configureFlags = [ "--with-gwen-dir=${gwenhywfar}" ];
--
-   meta = with lib; {
-     description = "Library for access to chipcards";
-     homepage = "https://www.aquamaniac.de/rdm/projects/libchipcard";
+   configureFlags = [
 diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
-index 615071b2574c..4d95b09118af 100644
+index 4d95b09118af..2adea166da55 100644
 --- a/pkgs/development/libraries/aqbanking/sources.nix
 +++ b/pkgs/development/libraries/aqbanking/sources.nix
-@@ -2,9 +2,13 @@
-   gwenhywfar.version = "5.6.0";
-   gwenhywfar.sha256 = "1isbj4a7vdgagp3kkvx2pjcjy8lba6kzjr11fmr06aci1694dbsp";
-   gwenhywfar.releaseId = "364";
--  libchipcard.version = "5.0.4";
--  libchipcard.sha256 = "0fj2h39ll4kiv28ch8qgzdbdbnzs8gl812qnm660bw89rynpjnnj";
--  libchipcard.releaseId = "158";
-+
-+  # https://www.aquamaniac.de/rdm/projects/libchipcard/files
-+  libchipcard = {
-+    version = "5.1.6";
-+    hash = "sha256-bAf1J0F/dWIHT5kBLaTRHrTbr9M/SeZrRCzNbjuM/SA=";
-+    releaseId = "382";
+@@ -1,7 +1,10 @@
+ {
+-  gwenhywfar.version = "5.6.0";
+-  gwenhywfar.sha256 = "1isbj4a7vdgagp3kkvx2pjcjy8lba6kzjr11fmr06aci1694dbsp";
+-  gwenhywfar.releaseId = "364";
++  # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
++  gwenhywfar = {
++    version = "5.9.0";
++    hash = "sha256-6Ix9M4Ojy75Gyzsimfcd+55vpWX1oWaLQpc5HIdLDhI=";
++    releaseId = "415";
 +  };
  
-   # https://www.aquamaniac.de/rdm/projects/aqbanking/files
-   aqbanking = {
+   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
+   libchipcard = {
