@@ -1,24 +1,15 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package-request: emoji-fzf
-Date: Mon, 19 Sep 2022 18:08:42 +0000
-Message-ID: <191951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ansible-doctor: 1.4.1 -> 1.4.4
+Date: Mon, 19 Sep 2022 18:08:43 +0000
+Message-ID: <191581.merged.1663610923@nixpkgs.nixlore.dev>
+In-Reply-To: <191581@nixpkgs.nixlore.dev>
+References: <191581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191951
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191581
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-detectiveemoji picker that pairs nicely with fzf --preview
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/emoji-fzf/0.0.5/
-* source URL: https://github.com/noahp/emoji-fzf
-* license: 
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/191951
+Merged into master as b95061d5983d46e20a8dc25d3e11fbe1e0c18ea1.
