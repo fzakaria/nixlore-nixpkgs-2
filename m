@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system/boot/initrd-network: Add explicit enable option for UDHCPC
-Date: Thu, 25 Aug 2022 03:53:24 +0000
-Message-ID: <147088.c1226741640@nixpkgs.nixlore.dev>
-In-Reply-To: <147088@nixpkgs.nixlore.dev>
-References: <147088@nixpkgs.nixlore.dev>
+Subject: Re: Super+L doesn't lock screen in LightDM
+Date: Mon, 19 Sep 2022 17:51:25 +0000
+Message-ID: <147102.c1251348853@nixpkgs.nixlore.dev>
+In-Reply-To: <147102@nixpkgs.nixlore.dev>
+References: <147102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147088#issuecomment-1226741640
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147102#issuecomment-1251348853
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated for some bitrot (re. change to markdown doc).
+N/A, no longer using LightDM.
