@@ -1,18 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package/module request: tandoor recipes
-Date: Sat, 17 Sep 2022 16:11:49 +0000
-Message-ID: <145244.c1250097788@nixpkgs.nixlore.dev>
-In-Reply-To: <145244@nixpkgs.nixlore.dev>
-References: <145244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages: fix cross compilation for some packages
+Date: Mon, 19 Sep 2022 19:41:24 +0000
+Message-ID: <145448.c1251467884@nixpkgs.nixlore.dev>
+In-Reply-To: <145448@nixpkgs.nixlore.dev>
+References: <145448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145244#issuecomment-1250097788
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145448#issuecomment-1251467884
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a first draft of the module set-up, see the `add-tandoor-recipes-module` branch on my nixpkgs fork.
-It's probably not working correctly for now, but does pass the basic NixOS test I added.
-
-@ulrikstrid @bachp would you want to try it out?
+Most changes in this PR have already been integrated. So I'm closing this as it is very outdated by now.
