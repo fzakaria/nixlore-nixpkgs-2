@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_{15,16,17}.lldb: broken, "ModuleNotFoundError: No module named 'lldb'"
-Date: Tue, 13 Sep 2022 23:24:24 +0000
-Message-ID: <166604.c1246048861@nixpkgs.nixlore.dev>
-In-Reply-To: <166604@nixpkgs.nixlore.dev>
-References: <166604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renderdoc: 1.18 -> 1.19 +
+Date: Mon, 19 Sep 2022 22:50:58 +0000
+Message-ID: <166727.c1251649649@nixpkgs.nixlore.dev>
+In-Reply-To: <166727@nixpkgs.nixlore.dev>
+References: <166727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166604#issuecomment-1246048861
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166727#issuecomment-1251649649
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Any chance you could PR your WIP fix? Even if it's not perfect, it's better than the current state of LLDB 14 in nixpkgs.
+Looks like github does not allow reopening PRs if there have been changes to the branch in between. Rebased & reopened as #191978
