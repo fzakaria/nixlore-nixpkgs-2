@@ -1,41 +1,50 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "Zaripov Kamil" <zaripov-kamil@yandex-team.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Move user-defined -idirafter to the end of args
-Date: Mon, 19 Sep 2022 11:38:31 +0000
-Message-ID: <191903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Move user-defined -idirafter to the end of args
+Date: Mon, 19 Sep 2022 11:38:32 +0000
+Message-ID: <191903.patch.35ca3b80eda4@nixpkgs.nixlore.dev>
+In-Reply-To: <191903@nixpkgs.nixlore.dev>
+References: <191903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903/commits/35ca3b80eda422789cb59fa8b64d323e89d53a6b
 X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As discussed in https://github.com/NixOS/nixpkgs/issues/190005 we have an issue with `-idirafter` arg in cc-wrapper. In this PR we add logic that moves all `-idirafter` to the end of arg list.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191903
-base-commit: 15967b867833ad004d6aeebeaa7952aaeda13299
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 83b6817798f2..11017077f1cc 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -135,6 +135,27 @@ source @out@/nix-support/add-hardening.sh
+ extraAfter=($NIX_CFLAGS_COMPILE_@suffixSalt@)
+ extraBefore=(${hardeningCFlags[@]+"${hardeningCFlags[@]}"} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@)
+ 
++# Move all user-defined -idirafter from params to the extraAfter, so -idirafter with libs include
++# paths will be defined before user-defined -idirafter
++kept=()
++n=0
++N=${#params[@]}
++while (( $n < $N )); do
++    if [[ ${params[n]} =~ ^\-idirafter$ ]]; then
++        extraAfter+=("${params[n]}")
++        if (( $n+1 < $N )); then
++            extraAfter+=("${params[n+1]}")
++        fi
++        n+=1
++    elif [[ ${params[n]} =~ ^\-idirafter.+$ ]]; then
++        extraAfter+=("${params[n]}")
++    else
++        kept+=("${params[n]}")
++    fi
++    n+=1
++done
++params=(${kept+"${kept[@]}"})
++
+ if [ "$dontLink" != 1 ]; then
+ 
+     # Add the flags that should only be passed to the compiler when
