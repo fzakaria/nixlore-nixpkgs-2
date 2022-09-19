@@ -1,72 +1,63 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xcaddy: init at 0.3.1.
-Date: Mon, 19 Sep 2022 07:10:56 +0000
-Message-ID: <191883.patch.157918af5d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xcaddy: use temp dir on Darwin
+Date: Mon, 19 Sep 2022 07:10:57 +0000
+Message-ID: <191883.patch.7a23457bac0d@nixpkgs.nixlore.dev>
 In-Reply-To: <191883@nixpkgs.nixlore.dev>
 References: <191883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191883/commits/157918af5d7f29bc0adc467e5a5b87c03ec3971e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191883/commits/7a23457bac0d4e5af1408e24ca8ca1550b713e8f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool that can be used to build the Caddy webserver with plugins.
+Upstream xcaddy uses the $HOME directory as the temp directory on Darwin
+in order to fix an interesting bug.
 
-It functions as its own package manager and calls out to the network, so
-it can't build Caddy in nixpkgs, but it's useful for environments that:
+In order to find version information for Caddy, it runs a command that
+needs to operate on file system without "noexec" set, but Darwin's temp
+directory has it set.
 
-1. Do not need sandboxed and reproducible builds.
-
-2. Pin Caddy and plugin versions when using the tool and trust it to be
-   a reproducible, fixed derivation.
+We can tolerate losing version information, since the alternative is
+that xcaddy does not run on Darwin.
 ---
- pkgs/servers/caddy/xcaddy/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/caddy/xcaddy/default.nix
+ pkgs/servers/caddy/xcaddy/default.nix               |  4 ++++
+ pkgs/servers/caddy/xcaddy/use_tmpdir_on_darwin.diff | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/servers/caddy/xcaddy/use_tmpdir_on_darwin.diff
 
 diff --git a/pkgs/servers/caddy/xcaddy/default.nix b/pkgs/servers/caddy/xcaddy/default.nix
-new file mode 100644
-index 000000000000..d064d7e5464f
---- /dev/null
+index d064d7e5464f..634a6aed1402 100644
+--- a/pkgs/servers/caddy/xcaddy/default.nix
 +++ b/pkgs/servers/caddy/xcaddy/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "xcaddy";
-+  version = "0.3.1";
-+
-+  subPackages = [ "cmd/xcaddy" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "caddyserver";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-oGTtS5UlEebIqv4SM4q0YclASJNu8DNOLrGLRRAtkd8=";
-+  };
-+
-+  vendorHash = "sha256-RpbnoXyTrqGOI7DpgkO+J47P17T4QCVvM1CfS6kRO9Y=";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/caddyserver/xcaddy";
-+    description = "Build Caddy with plugins";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ tjni ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cd3ea826e86..57d2f3053845 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3221,6 +3221,8 @@ with pkgs;
+@@ -13,6 +13,10 @@ buildGoModule rec {
+     hash = "sha256-oGTtS5UlEebIqv4SM4q0YclASJNu8DNOLrGLRRAtkd8=";
+   };
  
-   caddy = callPackage ../servers/caddy { };
- 
-+  xcaddy = callPackage ../servers/caddy/xcaddy { };
++  patches = [
++    ./use_tmpdir_on_darwin.diff
++  ];
 +
-   traefik = callPackage ../servers/traefik { };
+   vendorHash = "sha256-RpbnoXyTrqGOI7DpgkO+J47P17T4QCVvM1CfS6kRO9Y=";
  
-   traefik-certs-dumper = callPackage ../tools/misc/traefik-certs-dumper { };
+   meta = with lib; {
+diff --git a/pkgs/servers/caddy/xcaddy/use_tmpdir_on_darwin.diff b/pkgs/servers/caddy/xcaddy/use_tmpdir_on_darwin.diff
+new file mode 100644
+index 000000000000..064d8feb5a05
+--- /dev/null
++++ b/pkgs/servers/caddy/xcaddy/use_tmpdir_on_darwin.diff
+@@ -0,0 +1,13 @@
++diff --git a/builder.go b/builder.go
++index ed6c5ef..36e8055 100644
++--- a/builder.go
+++++ b/builder.go
++@@ -200,7 +200,7 @@ func NewReplace(old, new string) Replace {
++ // It is the caller's responsibility to remove the folder when finished.
++ func newTempFolder() (string, error) {
++ 	var parentDir string
++-	if runtime.GOOS == "darwin" {
+++	if false && runtime.GOOS == "darwin" {
++ 		// After upgrading to macOS High Sierra, Caddy builds mysteriously
++ 		// started missing the embedded version information that -ldflags
++ 		// was supposed to produce. But it only happened on macOS after
