@@ -1,30 +1,40 @@
-From: "happysalada" <raphael@megzari.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] erigon: add happysalada as maintainer
-Date: Mon, 19 Sep 2022 00:57:53 +0000
-Message-ID: <191864.patch.539db8941a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <191864@nixpkgs.nixlore.dev>
-References: <191864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uutils-coreutils: 0.0.14 -> 0.0.15
+Date: Mon, 19 Sep 2022 01:08:37 +0000
+Message-ID: <191865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191864/commits/539db8941a7a41213b6309bb740e81a03f1c5779
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191865
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/erigon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
+https://github.com/uutils/coreutils/releases/tag/0.0.15
 
-diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
-index 9623856a76f9..40bb27f22a2e 100644
---- a/pkgs/applications/blockchains/erigon.nix
-+++ b/pkgs/applications/blockchains/erigon.nix
-@@ -30,6 +30,6 @@ buildGoModule rec {
-     homepage = "https://github.com/ledgerwatch/erigon/";
-     description = "Ethereum node implementation focused on scalability and modularity";
-     license = with licenses; [ lgpl3Plus gpl3Plus ];
--    maintainers = with maintainers; [ d-xo ];
-+    maintainers = with maintainers; [ d-xo happysalada ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191865
+base-commit: b3a4ac83b0fae395337cf04b9da97a7eaf659561
