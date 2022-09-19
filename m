@@ -1,15 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [22.05] cosign: 1.8.0 -> 1.12.0
-Date: Mon, 19 Sep 2022 12:46:33 +0000
-Message-ID: <191885.c1250973207@nixpkgs.nixlore.dev>
-In-Reply-To: <191885@nixpkgs.nixlore.dev>
-References: <191885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-securitycenter: 1.15.0 -> 1.16.0
+Date: Mon, 19 Sep 2022 12:49:12 +0000
+Message-ID: <191592.c1250975930@nixpkgs.nixlore.dev>
+In-Reply-To: <191592@nixpkgs.nixlore.dev>
+References: <191592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191885#issuecomment-1250973207
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191592#issuecomment-1250975930
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what to do here: maybe provide 1.8.0 with the patch proposed in #187071 for macOS with the knownVulnerabilities flag and provide 1.12.0 for everyone else?
+Result of `nixpkgs-review pr 191592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.google-cloud-securitycenter
+- python39Packages.google-cloud-securitycenter
