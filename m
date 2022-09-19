@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{uucd,uucp}:_14.0.0_=E2=86=92_15.?= =?utf-8?q?0.0?=
-Date: Mon, 19 Sep 2022 11:55:29 +0000
-Message-ID: <191759.r1112127072@nixpkgs.nixlore.dev>
-In-Reply-To: <191759@nixpkgs.nixlore.dev>
-References: <191759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-js: 2.5.287 -> 2.5.288
+Date: Mon, 19 Sep 2022 11:56:58 +0000
+Message-ID: <191871.c1250921998@nixpkgs.nixlore.dev>
+In-Reply-To: <191871@nixpkgs.nixlore.dev>
+References: <191871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191759#pullrequestreview-1112127072
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191871#issuecomment-1250921998
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There seems to be a fix for a small side-channel issue: https://github.com/requarks/wiki/commit/4b3005057f99cd7008b4aff4ecd7cf90968eb072
 
-Noticed `uucd`'s META version has a `v`. (Likely an upstream issue.)
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Hence added the `security` label.
