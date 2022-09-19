@@ -1,38 +1,208 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.setproctitle: 1.2.3 -> 1.3.2
-Date: Mon, 19 Sep 2022 21:11:27 +0000
-Message-ID: <191969.patch.9235a0486b54@nixpkgs.nixlore.dev>
-In-Reply-To: <191969@nixpkgs.nixlore.dev>
-References: <191969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_mixer: add "dev" output
+Date: Mon, 19 Sep 2022 21:18:34 +0000
+Message-ID: <191779.c1251569769@nixpkgs.nixlore.dev>
+In-Reply-To: <191779@nixpkgs.nixlore.dev>
+References: <191779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191969/commits/9235a0486b5455ab67a3c828e9c76f06f8e4121f
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191779#issuecomment-1251569769
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/setproctitle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 191779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/setproctitle/default.nix b/pkgs/development/python-modules/setproctitle/default.nix
-index c48b7b9e1b3c..cfcd221c5abb 100644
---- a/pkgs/development/python-modules/setproctitle/default.nix
-+++ b/pkgs/development/python-modules/setproctitle/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "setproctitle";
--  version = "1.2.3";
-+  version = "1.3.2";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-7PKLHAenmddvQyblCBV7ca7aB7hLkDaOpFHAcQ29MsA=";
-+    sha256 = "sha256-ufuXkHyDDSYPoGWO1Yr9SKhrK4iqxSETXDUv9/00d/0=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+  3 packages marked as broken and skipped:
+
+- itch
+- python310Packages.rl-coach
+- python39Packages.rl-coach
+
+  1 package blacklisted:
+
+- appimage-run-tests
+
+  33 packages failed to build:
+
+- anytype
+- bottles
+- buttercup-desktop
+- cdogs-sdl
+- electron-mail
+- firefly-desktop
+- flexoptix-app
+- frescobaldi
+- keeweb
+- lutris
+- marktext
+- minigalaxy
+- mobilecoin-wallet
+- neo4j-desktop
+- playonlinux
+- python310Packages.kivy
+- python310Packages.pyautogui
+- python310Packages.pysdl2
+- python310Packages.pytmx
+- python39Packages.kivy
+- python39Packages.pyautogui
+- python39Packages.pysdl2
+- python39Packages.pytmx
+- standardnotes
+- tauon
+- timeular
+- toppler
+- trezor-suite
+- unityhub
+- video2midi
+- worldofgoo
+- xivlauncher
+- zettlr
+
+  144 packages built:
+
+- SDL2_mixer
+- Sylk
+- _1oom
+- _20kly
+- abbaye-des-morts
+- altair
+- anki-bin
+- appimage-run
+- apple-music-electron
+- augustus
+- beekeeper-studio
+- betterdiscord-installer
+- blobwars
+- blockattack
+- bloomrpc
+- bootstrap-studio
+- brutalmaze
+- caprine-bin
+- cataclysm-dda
+- cataclysm-dda-git
+- chocolateDoom
+- chromium-bsu
+- chrysalis
+- cider
+- commandergenius
+- cozy-drive
+- craftos-pc
+- crawlTiles
+- crispyDoom
+- crypto-org-wallet
+- davinci-resolve
+- devdocs-desktop
+- eduke32
+- electronplayer
+- endgame-singularity
+- enigma
+- eternity
+- fheroes2
+- flare
+- framesh
+- freeciv (freeciv_gtk)
+- freeciv_qt
+- freeciv_sdl2
+- frogatto
+- fspy
+- gemrb
+- guile-sdl2
+- haskellPackages.Raincat
+- haskellPackages.grid-proto
+- haskellPackages.piyo
+- haskellPackages.sdl2-mixer
+- hedgewars
+- heroic
+- infra-arcana
+- instead
+- instead-launcher
+- irccloud
+- ivan
+- joplin-desktop
+- julius
+- jumpnbump
+- kodiPackages.steam-launcher
+- lbreakouthd
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- liberal-crime-squad
+- lightspark
+- lincity_ng
+- losslesscut-bin
+- lpairs2
+- lunar-client
+- lzwolf
+- manaplus
+- mar1d
+- mathpix-snipping-tool
+- methane
+- molotov
+- mycrypto
+- notable
+- notion-app-enhanced
+- np2kai
+- nuclear
+- nxengine-evo
+- octant-desktop
+- opendune
+- opensupaplex
+- p3x-onenote
+- passky-desktop
+- pingus
+- plexamp
+- prboom-plus
+- protontricks
+- pysolfc
+- python310Packages.pygame
+- python310Packages.pygame-gui
+- python310Packages.pygame_sdl2
+- python310Packages.pygetwindow
+- python310Packages.pyrect
+- python39Packages.pygame
+- python39Packages.pygame-gui
+- python39Packages.pygame_sdl2
+- python39Packages.pygetwindow
+- python39Packages.pyrect
+- radicle-upstream
+- rambox-pro
+- raven-reader
+- remnote
+- renpy
+- retrofe
+- rocksndiamonds
+- ryujinx
+- saleae-logic-2
+- session-desktop
+- sfrotz
+- sonixd
+- space-cadet-pinball
+- srb2
+- srb2kart
+- ssb-patchwork
+- station
+- steam
+- steam-rom-manager
+- steam-run
+- steam-tui
+- steamcmd
+- taisei
+- the-legend-of-edgar
+- trackballs
+- tusk
+- uhk-agent
+- uhk-udev-rules
+- ultrastardx
+- vcmi
+- vengi-tools
+- via
+- vial
+- wargus
+- wesnoth (wesnoth-dev)
+- wootility
+- ytmdesktop
+- zecwallet-lite
+- zulip
