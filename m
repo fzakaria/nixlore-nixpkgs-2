@@ -1,19 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfarranger: 1.8.2 -> 1.9.0
-Date: Mon, 19 Sep 2022 11:34:07 +0000
-Message-ID: <191858.c1250900829@nixpkgs.nixlore.dev>
+Date: Mon, 19 Sep 2022 11:34:53 +0000
+Message-ID: <191858.r1112104177@nixpkgs.nixlore.dev>
 In-Reply-To: <191858@nixpkgs.nixlore.dev>
 References: <191858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191858#issuecomment-1250900829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191858#pullrequestreview-1112104177
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Builds & runs for me.
 
-- pdfarranger
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
