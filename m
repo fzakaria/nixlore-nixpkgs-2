@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neovim: fix remote plugin manifest generation
-Date: Mon, 19 Sep 2022 22:45:45 +0000
-Message-ID: <191852.c1251646521@nixpkgs.nixlore.dev>
-In-Reply-To: <191852@nixpkgs.nixlore.dev>
-References: <191852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Renderdoc: cleanup
+Date: Mon, 19 Sep 2022 22:50:07 +0000
+Message-ID: <191978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191852#issuecomment-1251646521
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191978
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you a better explanation/the commit responsible for that ? `-E` doesnt look needed here but still it would be nice to understand. Isn't that a vim-polyglot change ?
+Rebased #166727 to get the PySide changes & derivation location changes in.
 
-> Fix works in my neovim-flake
-
-What does that mean ? nightly neovim ? neovim ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191978
+base-commit: dc08caa8a3398c73d81b64060740d4e9dc37394f
