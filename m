@@ -1,19 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 11.0.2 -> 11.0.3
-Date: Mon, 19 Sep 2022 15:16:45 +0000
-Message-ID: <191878.r1112442984@nixpkgs.nixlore.dev>
-In-Reply-To: <191878@nixpkgs.nixlore.dev>
-References: <191878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: disabled tests on x86_64-darwin
+Date: Mon, 19 Sep 2022 15:21:03 +0000
+Message-ID: <191892.c1251171837@nixpkgs.nixlore.dev>
+In-Reply-To: <191892@nixpkgs.nixlore.dev>
+References: <191892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191878#pullrequestreview-1112442984
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191892#issuecomment-1251171837
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Typically, you would also need to update the datasets for this package.  However, for this point release there were no updates to the datasets, so this update looks good!
-
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+Merged, as Hydra won't maintain native x86_64-darwin builders, at least over longer term.
