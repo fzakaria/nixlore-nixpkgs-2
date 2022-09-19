@@ -1,26 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uuseg:_14.0.0_=E2=86=92_15.0.0?=
-Date: Mon, 19 Sep 2022 18:31:57 +0000
-Message-ID: <191946.c1251395094@nixpkgs.nixlore.dev>
-In-Reply-To: <191946@nixpkgs.nixlore.dev>
-References: <191946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.angr: 9.2.15 -> 9.2.18
+Date: Mon, 19 Sep 2022 18:32:10 +0000
+Message-ID: <191927.c1251395465@nixpkgs.nixlore.dev>
+In-Reply-To: <191927@nixpkgs.nixlore.dev>
+References: <191927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191946#issuecomment-1251395094
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191927#issuecomment-1251395465
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 191946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- jackline
-- ocamlformat (ocamlformat_0_24_1)
-- ocamlformat_0_19_0
-- ocamlformat_0_20_0
-- ocamlformat_0_20_1
-- ocamlformat_0_21_0
-- ocamlformat_0_22_4
-- ocamlformat_0_23_0
+@ofborg eval
