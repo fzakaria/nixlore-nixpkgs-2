@@ -1,15 +1,19 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-lldb: 1.6.10 -> 1.7.4
-Date: Mon, 19 Sep 2022 00:42:18 +0000
-Message-ID: <191133.merged.1663548138@nixpkgs.nixlore.dev>
-In-Reply-To: <191133@nixpkgs.nixlore.dev>
-References: <191133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.24.4+k3s1 -> 1.25.0+k3s1
+Date: Mon, 19 Sep 2022 00:46:28 +0000
+Message-ID: <191332.c1250428974@nixpkgs.nixlore.dev>
+In-Reply-To: <191332@nixpkgs.nixlore.dev>
+References: <191332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191133
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191332#issuecomment-1250428974
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3a4ac83b0fae395337cf04b9da97a7eaf659561.
+> Thanks for testing that!
+> 
+> It's unfortunate that aarch64-linux tests fail, but I agree it's okay to merge this and fix that separately. I'm happy to look into it a bit as well using AWS's graviton instances, unless you want to own digging into those test failures?
+
+I have used Raspberry Pi 4 to test it. I guess your idea is better. :)
