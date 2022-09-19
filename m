@@ -1,33 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildRustPackage: allow not passing a FOD hash
-Date: Mon, 19 Sep 2022 05:26:52 +0000
-Message-ID: <190925.rc973871681@nixpkgs.nixlore.dev>
+Date: Mon, 19 Sep 2022 08:46:14 +0000
+Message-ID: <190925.rc974000824@nixpkgs.nixlore.dev>
 In-Reply-To: <190925.patch.c37add40901f@nixpkgs.nixlore.dev>
 References: <190925@nixpkgs.nixlore.dev> <190925.patch.c37add40901f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#discussion_r973871681
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190925#discussion_r974000824
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -52,8 +52,6 @@
->  , buildAndTestSubdir ? null
->  , ... } @ args:
->  
-> -assert cargoVendorDir == null && cargoLock == null -> !(args ? cargoSha256) && !(args ? cargoHash)
-> -  -> throw "cargoSha256, cargoHash, cargoVendorDir, or cargoLock must be set";
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -55,20 +55,9 @@ used for [SRI](https://www.w3.org/TR/SRI/) hashes. For example:
+> [...]
+> -For `cargoHash` you can use:
+> -
+> -```nix
+> -  cargoHash = lib.fakeHash;
+> -```
+> +Cargo hash is obtained by building the package once without
+> +`cargoSha256` or `cargoHash` set. The correct checksum can then be
+> +taken from the failed build.
 
-> This PR fixes a few problems ...
->
-> Previously cargoHash/cargoSha256 would be required arguments, if both were unset buildRustPackage would throw an error and the user would have to set either to an empty string/lib.fakeHash. 
-
-I don't agree that this is a problem. I think the throw is correct and is useful.
-
-> This allows you to write an expression that "prefetches" the hashes with less boilerplate, which is always nice.
-
-I don't see that there is any actual benefit from this.
-
-I do agree that `cargoHash = "";` should work, currently only `cargoSha256 = "";` does.
+Why did you remove this? PR [#191378](https://github.com/NixOS/nixpkgs/pull/191378/files#diff-99f4eb67c3def9d78bbb9ec86a7dced190f46ee7151c77dcbb15a6a08727a330R483) seems relevant.
