@@ -1,119 +1,42 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spatialite_gui: init at 2.1.0-beta1
-Date: Mon, 19 Sep 2022 18:19:01 +0000
-Message-ID: <191953.patch.57ec8cf4b38b@nixpkgs.nixlore.dev>
-In-Reply-To: <191953@nixpkgs.nixlore.dev>
-References: <191953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tally: 1.0.13 -> 1.0.14
+Date: Mon, 19 Sep 2022 18:21:10 +0000
+Message-ID: <191954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191953/commits/57ec8cf4b38bc5b4726d5c75c14b3b8bfd3bb20f
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191954
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gis/spatialite-gui/default.nix            | 77 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/applications/gis/spatialite-gui/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/gis/spatialite-gui/default.nix b/pkgs/applications/gis/spatialite-gui/default.nix
-new file mode 100644
-index 000000000000..541d0da8d734
---- /dev/null
-+++ b/pkgs/applications/gis/spatialite-gui/default.nix
-@@ -0,0 +1,77 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, pkg-config
-+, desktopToDarwinBundle
-+, curl
-+, freexl
-+, geos
-+, librasterlite2
-+, librttopo
-+, libspatialite
-+, libwebp
-+, libxlsxwriter
-+, libxml2
-+, lz4
-+, minizip
-+, openjpeg
-+, postgresql
-+, proj
-+, sqlite
-+, virtualpg
-+, wxGTK
-+, wxmac
-+, zstd
-+, Carbon
-+, Cocoa
-+, IOKit
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "spatialite-gui";
-+  version = "2.1.0-beta1";
-+
-+  src = fetchurl {
-+    url = "https://www.gaia-gis.it/gaia-sins/spatialite-gui-sources/spatialite_gui-${version}.tar.gz";
-+    hash = "sha256-ukjZbfGM68P/I/aXlyB64VgszmL0WWtpuuMAyjwj2zM=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ]
-+    ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
-+
-+  buildInputs = [
-+    curl
-+    freexl
-+    geos
-+    librasterlite2
-+    librttopo
-+    libspatialite
-+    libwebp
-+    libxlsxwriter
-+    libxml2
-+    lz4
-+    minizip
-+    openjpeg
-+    postgresql
-+    proj
-+    sqlite
-+    virtualpg
-+    zstd
-+  ] ++ lib.optional stdenv.isLinux wxGTK
-+    ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa IOKit wxmac ];
-+
-+  enableParallelBuilding = true;
-+
-+  postFixup = lib.optionalString stdenv.isDarwin ''
-+    rm -fr $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "Graphical user interface for SpatiaLite";
-+    homepage = "https://www.gaia-gis.it/fossil/spatialite_gui";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ sikmir ];
-+    mainProgram = "spatialite_gui";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20265a0d10bc..372d7c93b07e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26478,6 +26478,11 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
-+  spatialite_gui = callPackage ../applications/gis/spatialite-gui {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit;
-+    wxGTK = wxGTK30-gtk3;
-+  };
-+
-   spatialite_tools = callPackage ../applications/gis/spatialite-tools { };
- 
-   udig = callPackage ../applications/gis/udig { };
+https://github.com/dtolnay/cargo-tally/compare/1.0.13...1.0.14
+https://github.com/dtolnay/cargo-tally/releases/tag/1.0.14
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/191954
+base-commit: b95061d5983d46e20a8dc25d3e11fbe1e0c18ea1
