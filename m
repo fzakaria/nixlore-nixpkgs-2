@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.corn:_8.13.0_=E2=86=92_8.16.0?=
-Date: Mon, 19 Sep 2022 11:05:52 +0000
-Message-ID: <190920.merged.1663585552@nixpkgs.nixlore.dev>
-In-Reply-To: <190920@nixpkgs.nixlore.dev>
-References: <190920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapidfuzz-cpp: 1.3.0 -> 1.10.0
+Date: Mon, 19 Sep 2022 14:53:29 +0000
+Message-ID: <191025.c1251135252@nixpkgs.nixlore.dev>
+In-Reply-To: <191025@nixpkgs.nixlore.dev>
+References: <191025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190920
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191025#issuecomment-1251135252
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2abc215de587149fa14d78d846a4f3550538f92.
+Same problems for me
+
+@ofborg build python3Packages.rapidfuzz
