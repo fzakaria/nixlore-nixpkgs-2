@@ -1,22 +1,19 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
-Date: Mon, 19 Sep 2022 17:22:14 +0000
-Message-ID: <191724.rc974498655@nixpkgs.nixlore.dev>
-In-Reply-To: <191724.rc973886523@nixpkgs.nixlore.dev>
-References: <191724@nixpkgs.nixlore.dev> <191724.rc973886523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: build fixed on darwin
+Date: Mon, 19 Sep 2022 17:24:11 +0000
+Message-ID: <191721.r1112616759@nixpkgs.nixlore.dev>
+In-Reply-To: <191721@nixpkgs.nixlore.dev>
+References: <191721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#discussion_r974498655
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191721#pullrequestreview-1112616759
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-> @@ -69,10 +69,12 @@ ccWrapper_addCVars () {
->      getHostRoleEnvHook
->  
->      if [ -d "$1/include" ]; then
-> +        (! echo $NIX_CFLAGS_COMPILE | grep $1 > /dev/null) &&
+Approved.
 
-done
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64. `pkgsMusl` variant still builds.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
