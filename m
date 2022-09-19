@@ -1,32 +1,19 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: fix emacs packages with new fetchers
-Date: Mon, 19 Sep 2022 10:42:42 +0000
-Message-ID: <191769.rc974105578@nixpkgs.nixlore.dev>
-In-Reply-To: <191769.patch.eff9931ef8ba@nixpkgs.nixlore.dev>
-References: <191769@nixpkgs.nixlore.dev> <191769.patch.eff9931ef8ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: disable tests on musl
+Date: Mon, 19 Sep 2022 10:44:55 +0000
+Message-ID: <191884.c1250856998@nixpkgs.nixlore.dev>
+In-Reply-To: <191884@nixpkgs.nixlore.dev>
+References: <191884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191769#discussion_r974105578
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191884#issuecomment-1250856998
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-> @@ -35,11 +35,24 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-> [...]
-> +      rev = "c3c535e93d9dc92acd21ebc4b15016b5c3b90e7d";
-> +      sha256 = "17z0wbqdd6fspbj43yq8biff6wfggk74xgnaf1xx6ynsp1i74is5";
-> +    };
-> +
-> +    patches = [ ./package-build-dont-use-mtime.patch ];
-> +
-> +    dontConfigure = true;
-> +    dontBuild = true;
+> The "Fixes" tag is a useful convention for identifying fixes for regressions
 
-if you remove that, does it success? afaik generally don't do that if not really needed.
+> It certainly doesn't hurt anybody to include it
 
-```diff
--    dontConfigure = true;
--    dontBuild = true;
-```
+Can't say I agree with either of these points but feel free to merge this as is.
