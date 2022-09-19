@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: fix static build
-Date: Mon, 19 Sep 2022 19:14:09 +0000
-Message-ID: <191915.c1251436955@nixpkgs.nixlore.dev>
-In-Reply-To: <191915@nixpkgs.nixlore.dev>
-References: <191915@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uuseg:_14.0.0_=E2=86=92_15.0.0?=
+Date: Mon, 19 Sep 2022 19:18:25 +0000
+Message-ID: <191946.merged.1663615105@nixpkgs.nixlore.dev>
+In-Reply-To: <191946@nixpkgs.nixlore.dev>
+References: <191946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191915#issuecomment-1251436955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191946
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess that's a yes? So I'll rebase this on top of `staging`, and change the PR base to `staging`?
-
-Yes.
+Merged into master as b632aa0031fef7e1748dbc7d06d614bc6e89fa4a.
