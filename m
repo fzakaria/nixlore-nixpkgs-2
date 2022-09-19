@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome files "trash:///" Operation not supported
-Date: Thu, 15 Sep 2022 19:30:41 +0000
-Message-ID: <140860.c1248523842@nixpkgs.nixlore.dev>
-In-Reply-To: <140860@nixpkgs.nixlore.dev>
-References: <140860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: non-invasive fix for permanent disconnects on unstable network (e.g. laptops) from dyndns endpoints
+Date: Mon, 19 Sep 2022 17:22:21 +0000
+Message-ID: <140890.c1251318415@nixpkgs.nixlore.dev>
+In-Reply-To: <140890@nixpkgs.nixlore.dev>
+References: <140890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140860#issuecomment-1248523842
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140890#issuecomment-1251318415
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that too can be seen in the code – it requires the trash protocol, which is provided by gvfs, to restore files: https://github.com/GNOME/glib/blob/d37beda25e5d7b93c06e214f967b5cb5254e535f/gio/gio-tool-trash.c#L258
+@jian-lin @Majiir I added an (optional) option `dynamicEndpointRefreshRestartSeconds` to set the retry delay directly. 
+If the option is not set, the value `dynamicEndpointRefreshSeconds` will be used, so the default behaviour is unchanged vs the previous version of this PR.
