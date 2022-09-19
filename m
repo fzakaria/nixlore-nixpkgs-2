@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.3.0 -> 4.4.0
-Date: Mon, 19 Sep 2022 11:41:41 +0000
-Message-ID: <191720.merged.1663587701@nixpkgs.nixlore.dev>
-In-Reply-To: <191720@nixpkgs.nixlore.dev>
-References: <191720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move user-defined -idirafter to the end of args
+Date: Mon, 19 Sep 2022 11:41:58 +0000
+Message-ID: <191903.rc974152796@nixpkgs.nixlore.dev>
+In-Reply-To: <191903.patch.35ca3b80eda4@nixpkgs.nixlore.dev>
+References: <191903@nixpkgs.nixlore.dev> <191903.patch.35ca3b80eda4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191720
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903#discussion_r974152796
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 381a38953f44704055a68b2d9d50831f200b233c.
+> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+> @@ -135,6 +135,23 @@ source @out@/nix-support/add-hardening.sh
+> [...]
+> 
+> +# Move all user-defined -idirafter from params to the extraAfter, so -idirafter with libs include
+> +# paths will be defined before user-defined -idirafter
+> +kept=()
+> +n=0
+> +while (( $n < ${#params[@]} )); do
+> +    if [[ ${params[n]} =~ ^\-idirafter$ ]]; then
+> +        extraAfter+=("${params[n]}" "${params[n+1]}")
+
+I forget to check if `${params[n+1]}` exists - will fix it.
