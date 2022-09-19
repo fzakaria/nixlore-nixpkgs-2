@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygltf: 2.5.0 -> 2.6.3
-Date: Mon, 19 Sep 2022 14:57:56 +0000
-Message-ID: <191868.c1251141318@nixpkgs.nixlore.dev>
-In-Reply-To: <191868@nixpkgs.nixlore.dev>
-References: <191868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: enable on aarch64-linux and disable on older x86s and non-linux
+Date: Mon, 19 Sep 2022 15:01:45 +0000
+Message-ID: <191808.c1251146715@nixpkgs.nixlore.dev>
+In-Reply-To: <191808@nixpkgs.nixlore.dev>
+References: <191808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191868#issuecomment-1251141318
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191808#issuecomment-1251146715
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2022-3008
+Result of `nixpkgs-review pr 191808` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- cargo-rr
+- rr
+- rr-unstable
