@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libffi: 3.4.2 -> 3.4.3
-Date: Mon, 19 Sep 2022 19:07:07 +0000
-Message-ID: <191957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libffi: 3.4.2 -> 3.4.3
+Date: Mon, 19 Sep 2022 19:07:08 +0000
+Message-ID: <191957.patch.62dc18c5bca1@nixpkgs.nixlore.dev>
+In-Reply-To: <191957@nixpkgs.nixlore.dev>
+References: <191957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191957/commits/62dc18c5bca16e41f84a61e5f32b8caad7c82cdf
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,64 @@ Mostly bug fixes and new architectures support.
 While at it dropped upstream libffi-powerpc64.patch.
 
 Changes: https://github.com/libffi/libffi/releases/tag/v3.4.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191957
-base-commit: 5fa64c31c54969a1e759fb5d2b64a659994e65a0
+ pkgs/development/libraries/libffi/default.nix |  5 ++--
+ .../libraries/libffi/libffi-powerpc64.patch   | 23 -------------------
+ 2 files changed, 2 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libffi/libffi-powerpc64.patch
+
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 4c3e00150abf..2904e6e45671 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libffi";
+-  version = "3.4.2";
++  version = "3.4.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "081nx7wpzds168jbr59m34n6s3lyiq6r8zggvqxvlslsc4hvf3sl";
++    sha256 = "sha256-RBbdkrauj8tbEEIecRxNPLMSA9d1Iad9hdAQIxHmw7g=";
+   };
+ 
+   # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -21,7 +21,6 @@ stdenv.mkDerivation rec {
+   # cgit) that are needed here should be included directly in Nixpkgs as
+   # files.
+   patches = [
+-    ./libffi-powerpc64.patch
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/development/libraries/libffi/libffi-powerpc64.patch b/pkgs/development/libraries/libffi/libffi-powerpc64.patch
+deleted file mode 100644
+index 5748ac084982..000000000000
+--- a/pkgs/development/libraries/libffi/libffi-powerpc64.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-https://github.com/libffi/libffi/issues/668
+---- a/src/powerpc/linux64.S
+-+++ b/src/powerpc/linux64.S
+-@@ -29,6 +29,8 @@
+- #include <fficonfig.h>
+- #include <ffi.h>
+- 
+-+	.machine altivec
+-+
+- #ifdef POWERPC64
+- 	.hidden	ffi_call_LINUX64
+- 	.globl	ffi_call_LINUX64
+---- a/src/powerpc/linux64_closure.S
+-+++ b/src/powerpc/linux64_closure.S
+-@@ -30,6 +30,8 @@
+- 
+- 	.file	"linux64_closure.S"
+- 
+-+	.machine altivec
+-+
+- #ifdef POWERPC64
+- 	FFI_HIDDEN (ffi_closure_LINUX64)
+- 	.globl  ffi_closure_LINUX64
