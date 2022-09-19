@@ -1,72 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_webkitgtk:_2.36.7_=E2=86=92_2.37.1?=
-Date: Mon, 19 Sep 2022 14:22:52 +0000
-Message-ID: <191931.patch.a1e63b0ee9ba@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_webkitgtk:_2.37.1_=E2=86=92_2.37.90?=
+Date: Mon, 19 Sep 2022 14:22:53 +0000
+Message-ID: <191931.patch.721f56d3b95d@nixpkgs.nixlore.dev>
 In-Reply-To: <191931@nixpkgs.nixlore.dev>
 References: <191931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191931/commits/a1e63b0ee9baa179ddab57c8565168b5d483df31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191931/commits/721f56d3b95da6e60d282ae65c3059942bdfccf5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/07/12/webkitgtk2.37.1-released.html
+https://webkitgtk.org/2022/08/19/webkitgtk2.37.90-released.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.37.1...webkitgtk-2.37.90
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 87b216e82f9a..3f0c4ebdeeab 100644
+index 3f0c4ebdeeab..0f2898a11a5d 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -5,6 +5,7 @@
- , perl
- , python3
- , ruby
-+, gi-docgen
- , bison
- , gperf
- , cmake
-@@ -68,15 +69,15 @@
+@@ -13,7 +13,6 @@
+ , pkg-config
+ , gettext
+ , gobject-introspection
+-, libnotify
+ , gnutls
+ , libgcrypt
+ , libgpg-error
+@@ -69,7 +68,7 @@
  
  stdenv.mkDerivation rec {
    pname = "webkitgtk";
--  version = "2.36.7";
-+  version = "2.37.1";
+-  version = "2.37.1";
++  version = "2.37.90";
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
-   separateDebugInfo = stdenv.isLinux;
+@@ -77,7 +76,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-DCYM8rMvBIHQF2cN/tG2HlVJZ80GcZVgbJ+etf5zF0M=";
-+    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
+-    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
++    sha256 = "sha256-5VRyTvUnhJ02+3VNQrDNs5/0pscRhhtU25h0DV3mD5E=";
    };
  
    patches = lib.optionals stdenv.isLinux [
-@@ -116,6 +117,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3
-     ruby
-+    gi-docgen
-     glib # for gdbus-codegen
-   ] ++ lib.optionals stdenv.isLinux [
-     wayland # for wayland-scanner
-@@ -227,6 +229,11 @@ stdenv.mkDerivation rec {
-     sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
-   '';
- 
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-   requiredSystemFeatures = [ "big-parallel" ];
- 
-   meta = with lib; {
+@@ -139,7 +138,6 @@ stdenv.mkDerivation rec {
+     libidn
+     libintl
+     lcms2
+-    libnotify
+     libpthreadstubs
+     libtasn1
+     libwebp
