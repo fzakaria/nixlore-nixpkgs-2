@@ -1,15 +1,17 @@
-From: "brendon-boldt" <brendon-boldt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
-Date: Mon, 19 Sep 2022 00:46:15 +0000
-Message-ID: <191829.c1250428902@nixpkgs.nixlore.dev>
-In-Reply-To: <191829@nixpkgs.nixlore.dev>
-References: <191829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-temp: init at 0.2.13
+Date: Mon, 19 Sep 2022 00:46:40 +0000
+Message-ID: <191850.r1111620290@nixpkgs.nixlore.dev>
+In-Reply-To: <191850@nixpkgs.nixlore.dev>
+References: <191850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#issuecomment-1250428902
-X-GitHub-Login: brendon-boldt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191850#pullrequestreview-1111620290
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be backported, but I do not see a way to add the label/tag.
+Approved.
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
