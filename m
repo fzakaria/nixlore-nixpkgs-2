@@ -1,39 +1,28 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] naproche: 2022-04-19 -> 2022-10-24
-Date: Mon, 19 Sep 2022 20:43:19 +0000
-Message-ID: <191966.patch.269c1f5e9047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] scala_3: expose scala3-bare as attribute
+Date: Mon, 19 Sep 2022 20:43:20 +0000
+Message-ID: <191966.patch.c012d55d9f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <191966@nixpkgs.nixlore.dev>
 References: <191966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966/commits/269c1f5e9047559328b9259be64884809812f996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966/commits/c012d55d9f6fdd1c9c873d0d389c59ea1a53c031
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/naproche/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/scala/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/naproche/default.nix b/pkgs/applications/science/logic/naproche/default.nix
-index 047ed73262ee..ecc347080081 100644
---- a/pkgs/applications/science/logic/naproche/default.nix
-+++ b/pkgs/applications/science/logic/naproche/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/compilers/scala/default.nix b/pkgs/development/compilers/scala/default.nix
+index 11787f1aa690..2ad68ffec3b3 100644
+--- a/pkgs/development/compilers/scala/default.nix
++++ b/pkgs/development/compilers/scala/default.nix
+@@ -21,4 +21,4 @@ stdenv.mkDerivation {
+   '';
  
- with haskellPackages; mkDerivation {
-   pname = "Naproche-SAD";
--  version = "2022-04-19";
-+  version = "2022-10-24";
- 
-   src = fetchFromGitHub {
-     owner = "naproche";
-     repo = "naproche";
--    rev = "2514c04e715395b7a839e11b63046eafb9c6a1da";
--    sha256 = "1bdgyk4fk65xi7n778rbgddpg4zhggj8wjslxbizrzi81my9a3vm";
-+    rev = "c8c4ca2d5fdb92bf17e0e54c99bd2a9691255d80";
-+    sha256 = "0xvh6kkl5k5ygp2nrbq3k0snvzczbmcp1yrwdkah3fzhf9i3yykx";
-   };
- 
-   isExecutable = true;
+   inherit (bare) meta;
+-}
++} // { inherit bare; }
