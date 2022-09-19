@@ -1,78 +1,47 @@
-From: "nullishamy" <nullishamy@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: protonvpn-gui / protonvpn-cli failing to launch
-Date: Sun, 18 Sep 2022 23:52:15 +0000
-Message-ID: <191860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/acme: Various fixes
+Date: Mon, 19 Sep 2022 00:12:37 +0000
+Message-ID: <191861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191860
-X-GitHub-Login: nullishamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191861
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When launching the protonvpn cli / gui tools, they error out with various errors.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the protonvpn tools
-2. Launch one of them
-3. Observe
+Closes #191794 - Adds an AmbientCapabilities line to permit binding on port 80
 
-### Expected behavior
-The tools should launch without issue
+Closes #190493 - Adds a check for an actual account key file rather than any file/folder in accounts
 
-### Screenshots
-N/A
+~WIP #180980 - Will fix the web server config for nginx.~ No response will fix in another PR.
 
-### Additional context
-The mentioned errors:
-```py
-[nix-shell:~]$ protonvpn
-Traceback (most recent call last):
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/keyring/linuxkeyring.py", line 21, in __getitem__
-    stored_data = self.__keyring_backend.get_password(
-  File "/nix/store/clkgdj9mpr2ips9qv9ymf87fkg6cv9i3-python3.9-keyring-23.5.1/lib/python3.9/site-packages/keyring/backends/kwallet.py", line 110, in get_password
-    if not self.connected(service):
-  File "/nix/store/clkgdj9mpr2ips9qv9ymf87fkg6cv9i3-python3.9-keyring-23.5.1/lib/python3.9/site-packages/keyring/backends/kwallet.py", line 94, in connected
-    bus = dbus.SessionBus(mainloop=DBusGMainLoop())
-NameError: name 'dbus' is not defined
+CC @NixOS/acme
 
-During handling of the above exception, another exception occurred:
+###### Things done
 
-Traceback (most recent call last):
-  File "/nix/store/xwbpfig11lq1bbyxiawhvixfbdrw58iy-protonvpn-gui-1.8.0/lib/python3.9/site-packages/protonvpn_gui/main.py", line 262, in do_activate
-    if not protonvpn.check_session_exists():
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/api.py", line 356, in check_session_exists
-    return self._env.api_session.is_valid
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/environment.py", line 56, in api_session
-    self.__api_session = APISession()
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/session/session.py", line 224, in __init__
-    self.__keyring_load_session()
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/session/session.py", line 253, in __keyring_load_session
-    keyring_data_user = ExecutionEnvironment().keyring[
-  File "/nix/store/rlrjgw5pc61h4f661j0j0z141664p38r-python3.9-protonvpn-nm-lib-3.9.0/lib/python3.9/site-packages/protonvpn_nm_lib/core/keyring/linuxkeyring.py", line 32, in __getitem__
-    raise exceptions.KeyringError(e)
-protonvpn_nm_lib.exceptions.KeyringError: name 'dbus' is not defined
-```
-
-### Notify maintainers
-@WolfangAukang
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-amy:~/ $ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                [0:55:59]
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.67, NixOS, 22.05 (Quokka), 22.05.3050.d86a4619b7e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
- - channels(amy): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/191860
+GitHub: https://github.com/NixOS/nixpkgs/pull/191861
+base-commit: 3d849d830cd392671b9ebb5d273769285f05d48f
