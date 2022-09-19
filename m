@@ -1,22 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Mon, 19 Sep 2022 09:35:11 +0000
-Message-ID: <191171.rc974049159@nixpkgs.nixlore.dev>
-In-Reply-To: <191171.rc973998328@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev> <191171.rc973998328@nixpkgs.nixlore.dev>
+Date: Mon, 19 Sep 2022 10:47:33 +0000
+Message-ID: <191171.rc974108927@nixpkgs.nixlore.dev>
+In-Reply-To: <191171.rc974002041@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev> <191171.rc974002041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r974049159
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#discussion_r974108927
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -158,6 +158,9 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
->  
->  - riak package removed along with `services.riak` module, due to lack of maintainer to update the package.
->  
-> +- The (previously undocumented) nixpkgs configuration option `checkMeta` now defaults to `true`. This may cause evaulation
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -248,45 +244,67 @@ let
+> [...]
+> +  # purposes and in the hope that they will be used eventually.
+> +  # See https://github.com/NixOS/nixpkgs/pull/191171 for an attempt
+> +  # to fix this, or mkOptionType in lib/types.nix for more information.
+> +  metaTypes = with lib.types; let
+> +    /* In `types.nix` there is a `attrs` type but no `list` type. Since those
+> +     * are too generic and should not be used under normal circumstances, declare
+> +     * the type locally in here.
+> +     */
 
-also "evaulation"
+The only difference is that in the error message `listOf anything` would show instead of `list`, which I thought misleading. So I could equally do `list = (listOf anything) // { description = "list"; }` if you prefer to.
