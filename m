@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package adw-gtk3, a port of Gnome's GTK4 libadwaita GTK theme to GTK3
-Date: Thu, 15 Sep 2022 01:55:01 +0000
-Message-ID: <162432.closed.1663206901@nixpkgs.nixlore.dev>
-In-Reply-To: <162432@nixpkgs.nixlore.dev>
-References: <162432@nixpkgs.nixlore.dev>
+Subject: Re: `rustc.x86_64-darwin` presumably failing on M1 machines
+Date: Mon, 19 Sep 2022 15:29:43 +0000
+Message-ID: <162137.reopened.1663601383@nixpkgs.nixlore.dev>
+In-Reply-To: <162137@nixpkgs.nixlore.dev>
+References: <162137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162432
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162137
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
