@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cftime: 1.6.1 -> 1.6.2
-Date: Mon, 19 Sep 2022 20:00:19 +0000
-Message-ID: <191908.c1251484282@nixpkgs.nixlore.dev>
-In-Reply-To: <191908@nixpkgs.nixlore.dev>
-References: <191908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: 0.0.19 -> 0.0.20
+Date: Mon, 19 Sep 2022 20:03:10 +0000
+Message-ID: <191684.merged.1663617790@nixpkgs.nixlore.dev>
+In-Reply-To: <191684@nixpkgs.nixlore.dev>
+References: <191684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191908#issuecomment-1251484282
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191684
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into release-22.05 as 6dd5255fc4f61624361226ef8528bea508d7f4d0.
