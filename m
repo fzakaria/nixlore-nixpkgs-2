@@ -1,50 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyproxy: add patch for CVE-2022-40468
-Date: Tue, 20 Sep 2022 20:51:11 +0000
-Message-ID: <192127.patch.32f4104b6610@nixpkgs.nixlore.dev>
-In-Reply-To: <192127@nixpkgs.nixlore.dev>
-References: <192127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 0.40.1 -> 1.0.0
+Date: Tue, 20 Sep 2022 20:54:35 +0000
+Message-ID: <192113.merged.1663707275@nixpkgs.nixlore.dev>
+In-Reply-To: <192113@nixpkgs.nixlore.dev>
+References: <192113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192127/commits/32f4104b6610d31a17cc06f71a88bc27a677f538
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192113
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tinyproxy/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
-index 44bca62e8f09..12c8a0d0447e 100644
---- a/pkgs/tools/networking/tinyproxy/default.nix
-+++ b/pkgs/tools/networking/tinyproxy/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, perl, withDebug ? false }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, autoreconfHook
-+, perl
-+, withDebug ? false
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "tinyproxy";
-@@ -11,6 +18,14 @@ stdenv.mkDerivation rec {
-     owner = "tinyproxy";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-40468.patch";
-+      url = "https://github.com/tinyproxy/tinyproxy/commit/3764b8551463b900b5b4e3ec0cd9bb9182191cb7.patch";
-+      sha256 = "sha256-P0c4mUK227ld3703ss5MQhi8Vo2QVTCVXhKmc9fcufk=";
-+    })
-+  ];
-+
-   # perl is needed for man page generation.
-   nativeBuildInputs = [ autoreconfHook perl ];
- 
+Merged into master as 2f8b8bc98da3cbcf287df9cb4fae4857282fe60a.
