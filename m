@@ -1,39 +1,55 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sfsexp: 1.3 -> 1.4.0
-Date: Tue, 20 Sep 2022 11:29:55 +0000
-Message-ID: <192066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sfsexp: 1.3 -> 1.4.0
+Date: Tue, 20 Sep 2022 11:29:56 +0000
+Message-ID: <192066.patch.f594000f56e3@nixpkgs.nixlore.dev>
+In-Reply-To: <192066@nixpkgs.nixlore.dev>
+References: <192066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192066/commits/f594000f56e362e829a2f82c06031e0153da8e87
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192066
-base-commit: cf02f98991a151c0b8eed9ee507571841adec8aa
+ pkgs/development/libraries/sfsexp/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/sfsexp/default.nix b/pkgs/development/libraries/sfsexp/default.nix
+index 7c3fbb9f39e4..4090a68bf62b 100644
+--- a/pkgs/development/libraries/sfsexp/default.nix
++++ b/pkgs/development/libraries/sfsexp/default.nix
+@@ -1,19 +1,23 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sfsexp";
+-  version = "1.3";
++  version = "1.4.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/sexpr/sexpr-${version}.tar.gz";
+-    sha256 = "18gdwxjja0ip378hlzs8sp7q2g6hrmy7x10yf2wnxfmmylbpqn8k";
++  src = fetchFromGitHub {
++    owner = "mjsottile";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-TCAxofSRbyIdwowhHhPn483UA+QOHkLMz0P2LIi0ncA=";
+   };
+ 
++  nativeBuildInputs = [ autoreconfHook ];
++
+   meta = with lib; {
+-    description = "Small, fast s-expression library";
+-    homepage = "http://sexpr.sourceforge.net/";
++    description = "Small Fast S-Expression Library";
++    homepage = "https://github.com/mjsottile/sfsexp";
+     maintainers = with maintainers; [ jb55 ];
+-    license = licenses.gpl3;
+-    platforms = with platforms; unix;
++    license = licenses.lgpl21Plus;
++    platforms = platforms.all;
+   };
+ }
