@@ -1,210 +1,102 @@
-From: "Evan Goode" <mail@evangoo.de>
+From: "spagy" <spagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] processing: 3 -> 4.0.1
-Date: Tue, 20 Sep 2022 23:07:02 +0000
-Message-ID: <192148.patch.68ef099f5343@nixpkgs.nixlore.dev>
-In-Reply-To: <192148@nixpkgs.nixlore.dev>
-References: <192148@nixpkgs.nixlore.dev>
+Subject: Semgrep crashes on `semgrep scan`
+Date: Tue, 20 Sep 2022 23:22:07 +0000
+Message-ID: <192149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192148/commits/68ef099f53431b44ddc965cce7b0801a3ae94a43
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192149
+X-GitHub-Login: spagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Credit to @matyklug for initial work on packaging Processing 4.
+### Describe the bug
+When you run `semgrep scan` it crashes with `Permission denied`, due to it trying to execute the `semgrep-core` binary, which doesn't have  that doesn't have it's executable bit set.
+The `semgrep-core` binary has permissions `-r--r--r--`.
 
-Signed-off-by: Evan Goode <mail@evangoo.de>
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Get a hold of `semgrep` packaged by nix
+  `nix-shell -p semgrep`
+2. Make a valid semgrep config file, otherwise `semgrep` complains about this and exits before it has the chance to crash.
+    ```sh
+    cat <<EOF > rule.yaml
+    rules:
+      - id: test-rule
+        patterns:
+          - pattern: "test"
+        message: This is a message
+        severity: WARNING
+        languages:
+          - typescript
+    EOF
+    ```
+4. Make an empty directory for semgrep to look through, this helps it to crash quickly.
+    `mkdir emptydir`
+5. Run semgrep
+    `semgrep scan --config=rule.yaml emptydir`
+6. See that semgrep crashed which `Permission denied: '/nix/store/...-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/bin/semgrep-core'`
+
+### Expected behavior
+Semgrep doesn't crash, and reports/acts as specified in the config file.
+
+### Additional context
+
+Full stderr output
+```
+[Errno 13] Permission denied: '/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/bin/semgrep-core'
+Traceback (most recent call last):
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/commands/wrapper.py", line 35, in wrapper
+    func(*args, **kwargs)
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/commands/scan.py", line 817, in scan
+    ) = semgrep.semgrep_main.main(
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/semgrep_main.py", line 410, in main
+    ) = run_rules(
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/semgrep_main.py", line 168, in run_rules
+    ) = core_runner.invoke_semgrep(
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/core_runner.py", line 951, in invoke_semgrep
+    ) = self._run_rules_direct_to_semgrep_core(
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/core_runner.py", line 869, in _run_rules_direct_to_semgrep_core
+    returncode = runner.execute()
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/core_runner.py", line 396, in execute
+    rc = asyncio.run(self._stream_exec_subprocess())
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/base_events.py", line 646, in run_until_complete
+    return future.result()
+  File "/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/core_runner.py", line 307, in _stream_exec_subprocess
+    process = await asyncio.create_subprocess_exec(
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/subprocess.py", line 218, in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/base_events.py", line 1667, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/unix_events.py", line 207, in _make_subprocess_transport
+    transp = _UnixSubprocessTransport(self, protocol, args, shell,
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/base_subprocess.py", line 36, in __init__
+    self._start(args=args, shell=shell, stdin=stdin, stdout=stdout,
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/asyncio/unix_events.py", line 799, in _start
+    self._proc = subprocess.Popen(
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/subprocess.py", line 969, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/sz0j8k8ljh7y8qgyfxgqb3ws11bcy4gs-python3-3.10.6/lib/python3.10/subprocess.py", line 1845, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 13] Permission denied: '/nix/store/8br1kry2ww91q8pp46ljjm5c46hly6x9-semgrep-0.112.1/lib/python3.10/site-packages/semgrep/bin/semgrep-core'
+```
+### Notify maintainers
+@06kellyjac @ambroisie
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.5, NixOS, 22.11 (Raccoon), 22.11pre405560.2da64a81275`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(user): `"home-manager"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- maintainers/maintainer-list.nix               |   7 +
- .../graphics/processing/default.nix           | 129 +++++++++++-------
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 86 insertions(+), 52 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2aa42ded3dfe..0b07a497d66a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4442,6 +4442,13 @@
-       fingerprint = "8129 5B85 9C5A F703 C2F4  1E29 2D1D 402E 1776 3DD6";
-     }];
-   };
-+  evan-goode = {
-+    email = "mail@evangoo.de";
-+    name = "Evan Goode";
-+    github = "evan-goode";
-+    githubId = 7495216;
-+    matrix = "@goode:matrix.org";
-+  };
-   evanjs = {
-     email = "evanjsx@gmail.com";
-     github = "evanjs";
-diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
-index 2e61e40b01fe..65c02102f03d 100644
---- a/pkgs/applications/graphics/processing/default.nix
-+++ b/pkgs/applications/graphics/processing/default.nix
-@@ -1,73 +1,100 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, fetchurl, xmlstarlet, makeWrapper, ant, jdk, rsync, javaPackages, libXxf86vm, gsettings-desktop-schemas }:
-+{ lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, javaPackages, rsync, ffmpeg, batik, gsettings-desktop-schemas, xorg, wrapGAppsHook }:
-+let
-+  buildNumber = "1289";
-+  vaqua = fetchurl {
-+    name = "VAqua9.jar";
-+    url = "https://violetlib.org/release/vaqua/9/VAqua9.jar";
-+    sha256 = "cd0b82df8e7434c902ec873364bf3e9a3e6bef8b59cbf42433130d71bf1a779c";
-+  };
-+
-+  jna = fetchurl {
-+    name = "jna-5.10.0.zip";
-+    url = "https://github.com/java-native-access/jna/archive/5.10.0.zip";
-+    sha256 = "B5CakOQ8225xNsk2TMV8CbK3RcsLlb+pHzjaY5JNwg0=";
-+  };
-+
-+  flatlaf = fetchurl {
-+    name = "flatlaf-2.4.jar";
-+    url = "https://repo1.maven.org/maven2/com/formdev/flatlaf/2.4/flatlaf-2.4.jar";
-+    sha256 = "NVMYiCd+koNCJ6X3EiRx1Aj+T5uAMSJ9juMmB5Os+zc=";
-+  };
-+
-+  lsp4j = fetchurl {
-+    name = "org.eclipse.lsp4j-0.19.0.jar";
-+    url = "https://repo1.maven.org/maven2/org/eclipse/lsp4j/org.eclipse.lsp4j/0.19.0/org.eclipse.lsp4j-0.19.0.jar";
-+    sha256 = "sha256-1DI5D9KW+GL4gT1qjwVZveOl5KVOEjt6uXDwsFzi8Sg=";
-+  };
-+
-+  lsp4j-jsonrpc = fetchurl {
-+    name = "org.eclipse.lsp4j.jsonrpc-0.19.0.jar";
-+    url = "https://repo1.maven.org/maven2/org/eclipse/lsp4j/org.eclipse.lsp4j.jsonrpc/0.19.0/org.eclipse.lsp4j.jsonrpc-0.19.0.jar";
-+    sha256 = "sha256-ozYTkvv7k0psCeX/PbSM3/Bl17qT3upX3trt65lmM9I=";
-+  };
-+
-+  gson = fetchurl {
-+    name = "gson-2.9.1.jar";
-+    url = "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.9.1/gson-2.9.1.jar";
-+    sha256 = "sha256-N4U04znm5tULFzb7Ort28cFdG+P0wTzsbVNkEuI9pgM=";
-+  };
- 
-+in
- stdenv.mkDerivation rec {
-   pname = "processing";
--  version = "3.5.4";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "processing";
--    repo = "processing";
--    rev = "processing-0270-${version}";
--    sha256 = "0cvv8jda9y8qnfcsziasyv3w7h3w22q78ihr23cm4an63ghxci58";
-+    repo = "processing4";
-+    rev = "processing-${buildNumber}-${version}";
-+    sha256 = "sha256-OjTqANxzcW/RrAdqmVYAegrlLPu6w2pjzSyZyvUYIt4=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "oraclejdk-8u281-compat.patch";
--      url = "https://github.com/processing/processing/commit/7e176876173c93e3a00a922e7ae37951366d1761.patch";
--      sha256 = "g+zwpoIVgw7Sp6QWW3vyPZ/fKHk+o/YCY6xnrX8IGKo=";
--    })
--  ];
-+  nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
-+  buildInputs = [ jdk javaPackages.jogl_2_3_2 ant rsync ffmpeg batik ];
- 
--  nativeBuildInputs = [ ant rsync makeWrapper ];
--  buildInputs = [ jdk ];
-+  dontWrapGApps = true;
- 
-   buildPhase = ''
--    # use compiled jogl to avoid patchelf'ing .so files inside jars
--    rm core/library/*.jar
--    cp ${javaPackages.jogl_2_3_2}/share/java/*.jar core/library/
--
--    # do not download a file during build
--    ${xmlstarlet}/bin/xmlstarlet ed --inplace -P -d '//get[@src="http://download.processing.org/reference.zip"]' build/build.xml
--    install -D -m0444 ${fetchurl {
--                          # Use archive.org link for reproducibility until the following issue is fixed:
--                          # https://github.com/processing/processing/issues/5711
--                          url = "https://web.archive.org/web/20200406132357/https://download.processing.org/reference.zip";
--                          sha256 = "093hc7kc9wfxqgf5dzfmfp68pbsy8x647cj0a25vgjm1swi61zbi";
--                        }
--                       } ./java/reference.zip
--
--    # suppress "Not fond of this Java VM" message box
--    substituteInPlace app/src/processing/app/platform/LinuxPlatform.java \
--      --replace 'Messages.showWarning' 'if (false) Messages.showWarning'
--
--    ( cd build
--      substituteInPlace build.xml --replace "jre-download," ""  # do not download jre1.8.0_144
--      mkdir -p linux/jre1.8.0_144                               # fake dir to avoid error
--      ant build )
-+    echo "tarring jdk"
-+    tar --checkpoint=10000 -czf build/linux/jdk-17.0.5-amd64.tgz ${jdk}
-+    cp ${ant}/lib/ant/lib/{ant.jar,ant-launcher.jar} app/lib/
-+    mkdir -p core/library
-+    ln -s ${javaPackages.jogl_2_3_2}/share/java/* core/library/
-+    ln -s ${vaqua} app/lib/VAqua9.jar
-+    ln -s ${flatlaf} app/lib/flatlaf.jar
-+    ln -s ${lsp4j} java/mode/org.eclipse.lsp4j.jar
-+    ln -s ${lsp4j-jsonrpc} java/mode/org.eclipse.lsp4j.jsonrpc.jar
-+    ln -s ${gson} java/mode/gson.jar
-+    unzip -qo ${jna} -d app/lib/
-+    mv app/lib/{jna-5.10.0/dist/jna.jar,}
-+    mv app/lib/{jna-5.10.0/dist/jna-platform.jar,}
-+    ln -sf ${batik}/* java/libraries/svg/library/
-+    cp java/libraries/svg/library/lib/batik-all-${batik.version}.jar java/libraries/svg/library/batik.jar
-+    echo "tarring ffmpeg"
-+    tar --checkpoint=10000 -czf build/shared/tools/MovieMaker/ffmpeg-5.0.1.gz ${ffmpeg}
-+    cd build
-+    ant build
-+    cd ..
-   '';
- 
-   installPhase = ''
--    mkdir $out
--    cp -dpR build/linux/work $out/${pname}
--
--    rmdir $out/${pname}/java
--    ln -s ${jdk} $out/${pname}/java
--
--    makeWrapper $out/${pname}/processing      $out/bin/processing \
--        --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
--        --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd \
--        --prefix LD_LIBRARY_PATH : ${libXxf86vm}/lib
--    makeWrapper $out/${pname}/processing-java $out/bin/processing-java \
--        --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
--        --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd \
--        --prefix LD_LIBRARY_PATH : ${libXxf86vm}/lib
-+    mkdir -p $out/share/
-+    cp -dpr build/linux/work $out/share/${pname}
-+    rmdir $out/share/${pname}/java
-+    ln -s ${jdk} $out/share/${pname}/java
-+    makeWrapper $out/share/${pname}/processing $out/bin/processing \
-+      ''${gappsWrapperArgs[@]} \
-+      --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
-+    makeWrapper $out/share/${pname}/processing-java $out/bin/processing-java \
-+      ''${gappsWrapperArgs[@]} \
-+      --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd
-   '';
- 
-   meta = with lib; {
-     description = "A language and IDE for electronic arts";
-     homepage = "https://processing.org";
--    license = licenses.gpl2Plus;
-+    license = with licenses; [ gpl2Only lgpl21Only ];
-     platforms = platforms.linux;
-+    maintainers = with maintainers; [ evan-goode ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3bf06292fba7..7bfbe1e256db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31935,7 +31935,7 @@ with pkgs;
-   process-cpp = callPackage ../development/libraries/process-cpp { };
- 
-   processing = callPackage ../applications/graphics/processing {
--    jdk = oraclejdk8;
-+    jdk = jdk17;
-   };
- 
-   # perhaps there are better apps for this task? It's how I had configured my preivous system.
+GitHub: https://github.com/NixOS/nixpkgs/issues/192149
