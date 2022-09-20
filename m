@@ -1,19 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardinal: 22.07 -> 22.09
-Date: Tue, 20 Sep 2022 20:19:18 +0000
-Message-ID: <192075.r1114424958@nixpkgs.nixlore.dev>
-In-Reply-To: <192075@nixpkgs.nixlore.dev>
-References: <192075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.dparse: 0.6.0 -> 0.6.2
+Date: Tue, 20 Sep 2022 20:24:08 +0000
+Message-ID: <192120.c1252872187@nixpkgs.nixlore.dev>
+In-Reply-To: <192120@nixpkgs.nixlore.dev>
+References: <192120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192075#pullrequestreview-1114424958
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192120#issuecomment-1252872187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 192120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Works for me!
+  4 packages built:
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+- python310Packages.dparse
+- safety-cli (python310Packages.safety)
+- python39Packages.dparse
+- python39Packages.safety
