@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone fails to build
-Date: Tue, 20 Sep 2022 14:08:07 +0000
-Message-ID: <192056.c1252409427@nixpkgs.nixlore.dev>
-In-Reply-To: <192056@nixpkgs.nixlore.dev>
-References: <192056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: Fix build error
+Date: Tue, 20 Sep 2022 14:16:20 +0000
+Message-ID: <192077.r1113914061@nixpkgs.nixlore.dev>
+In-Reply-To: <192077@nixpkgs.nixlore.dev>
+References: <192077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192056#issuecomment-1252409427
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192077#pullrequestreview-1113914061
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not able to reproduce this on 6d8215281b2 or on master ( 078c6493e1bdbe9d )
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
