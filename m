@@ -1,39 +1,311 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] madonctl: 1.1.0 -> 2.3.2
-Date: Tue, 20 Sep 2022 03:16:30 +0000
-Message-ID: <191998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] madonctl: 1.1.0 -> 2.3.2
+Date: Tue, 20 Sep 2022 03:16:31 +0000
+Message-ID: <191998.patch.ef4a5b8f8928@nixpkgs.nixlore.dev>
+In-Reply-To: <191998@nixpkgs.nixlore.dev>
+References: <191998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191998/commits/ef4a5b8f8928538f2e909e7476d3fc7379b87391
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191998
-base-commit: 749458e780f3db9e143e0e6bf23e00f0525bd2e7
+ pkgs/applications/misc/madonctl/default.nix |  35 +--
+ pkgs/applications/misc/madonctl/deps.nix    | 228 --------------------
+ 2 files changed, 21 insertions(+), 242 deletions(-)
+ delete mode 100644 pkgs/applications/misc/madonctl/deps.nix
+
+diff --git a/pkgs/applications/misc/madonctl/default.nix b/pkgs/applications/misc/madonctl/default.nix
+index 2a65fc25af2f..141bdac87da7 100644
+--- a/pkgs/applications/misc/madonctl/default.nix
++++ b/pkgs/applications/misc/madonctl/default.nix
+@@ -1,31 +1,38 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, madonctl }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "madonctl";
+-  version = "1.1.0";
+-
+-  goPackagePath = "github.com/McKael/madonctl";
++  version = "2.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "McKael";
+     repo = "madonctl";
+-    rev  = "v${version}";
+-    sha256 = "1dnc1xaafhwhhf5afhb0wc2wbqq0s1r7qzj5k0xzc58my541gadc";
++    rev = "v${version}";
++    sha256 = "sha256-mo185EKjLkiujAKcAFM1XqkXWvcfYbnv+r3dF9ywaf8=";
+   };
+ 
+-  # How to update:
+-  # go get -u github.com/McKael/madonctl
+-  # cd $GOPATH/src/github.com/McKael/madonctl
+-  # git checkout v<version-number>
+-  # go2nix save
++  vendorSha256 = null;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-s" "-w" ];
+ 
+-  goDeps = ./deps.nix;
++  postInstall = ''
++    installShellCompletion --cmd madonctl \
++      --bash <($out/bin/madonctl completion bash) \
++      --zsh <($out/bin/madonctl completion zsh)
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = madonctl;
++    command = "madonctl version";
++  };
+ 
+   meta = with lib; {
+     description = "CLI for the Mastodon social network API";
+     homepage = "https://github.com/McKael/madonctl";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ aaronjheng ];
+   };
+ }
+diff --git a/pkgs/applications/misc/madonctl/deps.nix b/pkgs/applications/misc/madonctl/deps.nix
+deleted file mode 100644
+index 9f94bb09ce4e..000000000000
+--- a/pkgs/applications/misc/madonctl/deps.nix
++++ /dev/null
+@@ -1,228 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.0
+-[
+-  {
+-    goPackagePath = "github.com/McKael/madon";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/McKael/madon";
+-      rev = "e580cd41ac42bbb0b2ea5b3843b3f1f854db357c";
+-      sha256 = "0jvvfkf3wlzisvcq54xv3jxncx178ks5wxd6cx8k8215437b3hra";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/fsnotify/fsnotify";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/fsnotify/fsnotify";
+-      rev = "4da3e2cfbabc9f751898f250b49f2439785783a1";
+-      sha256 = "1y2l9jaf99j6gidcfdgq3hifxyiwv4f7awpll80p170ixdbqxvl3";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/ghodss/yaml";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ghodss/yaml";
+-      rev = "0ca9ea5df5451ffdf184b4428c902747c2c11cd7";
+-      sha256 = "0skwmimpy7hlh7pva2slpcplnm912rp3igs98xnqmn859kwa5v8g";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/gorilla/websocket";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/gorilla/websocket";
+-      rev = "a91eba7f97777409bc2c443f5534d41dd20c5720";
+-      sha256 = "13cg6wwkk2ddqbm0nh9fpx4mq7f6qym12ch4lvs53n028ycdgw87";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/hashicorp/hcl";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/hashicorp/hcl";
+-      rev = "392dba7d905ed5d04a5794ba89f558b27e2ba1ca";
+-      sha256 = "1rfm67kma2hpakabf7hxlj196jags4rpjpcirwg4kan4g9b6j0kb";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/kr/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/kr/text";
+-      rev = "7cafcd837844e784b526369c9bce262804aebc60";
+-      sha256 = "0br693pf6vdr1sfvzdz6zxq7hjpdgci0il4wj0v636r8lyy21vsx";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/m0t0k1ch1/gomif";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/m0t0k1ch1/gomif";
+-      rev = "f5864f63e1ed5a138f015cc2cb71a2e99c148d21";
+-      sha256 = "0djg8chax1g0m02xz84ic19758jzv5m50b7vpwjkpjk3181j5z9k";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/magiconair/properties";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/magiconair/properties";
+-      rev = "51463bfca2576e06c62a8504b5c0f06d61312647";
+-      sha256 = "0d7hr78y8gg2mrm5z4jjgm2w3awkznz383b7wvyzk3l33jw6i288";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mattn/go-isatty";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mattn/go-isatty";
+-      rev = "fc9e8d8ef48496124e79ae0df75490096eccf6fe";
+-      sha256 = "1r5f9gkavkb1w6sr0qs5kj16706xirl3qnlq3hqpszkw9w27x65a";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mitchellh/mapstructure";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mitchellh/mapstructure";
+-      rev = "cc8532a8e9a55ea36402aa21efdf403a60d34096";
+-      sha256 = "0705c0hq7b993sabnjy65yymvpy9w1j84bg9bjczh5607z16nw86";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/pelletier/go-buffruneio";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pelletier/go-buffruneio";
+-      rev = "c37440a7cf42ac63b919c752ca73a85067e05992";
+-      sha256 = "0l83p1gg6g5mmhmxjisrhfimhbm71lwn1r2w7d6siwwqm9q08sd2";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/pelletier/go-toml";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pelletier/go-toml";
+-      rev = "5c26a6ff6fd178719e15decac1c8196da0d7d6d1";
+-      sha256 = "0f4l7mq0nb2p2vjfjqx251s6jzkl646n1vw45chykwvv1sbad8nq";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/pkg/errors";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pkg/errors";
+-      rev = "c605e284fe17294bda444b34710735b29d1a9d90";
+-      sha256 = "1izjk4msnc6wn1mclg0ypa6i31zfwb1r3032k8q4jfbd57hp0bz6";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/sendgrid/rest";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/sendgrid/rest";
+-      rev = "14de1ac72d9ae5c3c0d7c02164c52ebd3b951a4e";
+-      sha256 = "0wrggvgnqdmhscim52hvhg77jhksprxp52sc4ipd69kasd32b5dm";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/afero";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/afero";
+-      rev = "9be650865eab0c12963d8753212f4f9c66cdcf12";
+-      sha256 = "12dhh6d07304lsjv7c4p95hkip0hnshqhwivdw39pbypgg0p8y34";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/cast";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/cast";
+-      rev = "acbeb36b902d72a7a4c18e8f3241075e7ab763e4";
+-      sha256 = "0w25s6gjbbwv47b9208hysyqqphd6pib3d2phg24mjy4wigkm050";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/cobra";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/cobra";
+-      rev = "ca5710c94eabe15aa1f74490b8e5976dc652e8c6";
+-      sha256 = "1z5fxh9akwn95av6ra8p6804nhyxjc63m0s6abxi3l424n30b08i";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/jwalterweatherman";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/jwalterweatherman";
+-      rev = "8f07c835e5cc1450c082fe3a439cf87b0cbb2d99";
+-      sha256 = "1dhl6kdbyczhnsgiyc8mcb7kmxd9garx8gy3q2gx5mmv96xxzxx7";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/pflag";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/pflag";
+-      rev = "e57e3eeb33f795204c1ca35f56c44f83227c6e66";
+-      sha256 = "13mhx4i913jil32j295m3a36jzvq1y64xig0naadiz7q9ja011r2";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/spf13/viper";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/spf13/viper";
+-      rev = "0967fc9aceab2ce9da34061253ac10fb99bba5b2";
+-      sha256 = "016syis0rvccp2indjqi1vnz3wk7c9dhkvkgam0j79sb019kl80f";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/net";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/net";
+-      rev = "513929065c19401a1c7b76ecd942f9f86a0c061b";
+-      sha256 = "19ziin0k3n45nccjbk094f61hr198wzqnas93cmcxdja8f8fz27q";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/oauth2";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/oauth2";
+-      rev = "f047394b6d14284165300fd82dad67edb3a4d7f6";
+-      sha256 = "1l1a2iz1nmfmzzbjj1h8066prag4jvjqh13iv1jdlh05fgv6769i";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/sys";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/sys";
+-      rev = "a2e06a18b0d52d8cb2010e04b372a1965d8e3439";
+-      sha256 = "0m0r2w2qk8jkdk21h52n66g4yqckmzpx3mph73cilkhvdfgwfd21";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/text";
+-      rev = "19e51611da83d6be54ddafce4a4af510cb3e9ea4";
+-      sha256 = "09pcfzx7nrma0gjv93jx57c28farf8m1qm4x07vk5505wlcgvvfl";
+-    };
+-  }
+-  {
+-    goPackagePath = "gopkg.in/yaml.v2";
+-    fetch = {
+-      type = "git";
+-      url = "https://gopkg.in/yaml.v2";
+-      rev = "cd8b52f8269e0feb286dfeef29f8fe4d5b397e0b";
+-      sha256 = "1hj2ag9knxflpjibck0n90jrhsrqz7qvad4qnif7jddyapi9bqzl";
+-    };
+-  }
+-]
