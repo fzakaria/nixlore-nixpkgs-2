@@ -1,40 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.atenpdu: 0.3.4 -> 0.3.5
-Date: Tue, 20 Sep 2022 20:26:57 +0000
-Message-ID: <192121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.atenpdu: 0.3.4 -> 0.3.5
+Date: Tue, 20 Sep 2022 20:26:58 +0000
+Message-ID: <192121.patch.c6e5c83346e5@nixpkgs.nixlore.dev>
+In-Reply-To: <192121@nixpkgs.nixlore.dev>
+References: <192121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192121/commits/c6e5c83346e58e0288ad5dccaffef65d19fc431c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 0.3.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192121
-base-commit: 68255282fd7ef803b583cb961f6830e85ddf88f9
+ .../python-modules/atenpdu/default.nix        | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/atenpdu/default.nix b/pkgs/development/python-modules/atenpdu/default.nix
+index d2f4cc0af8ce..a4bbb82af97a 100644
+--- a/pkgs/development/python-modules/atenpdu/default.nix
++++ b/pkgs/development/python-modules/atenpdu/default.nix
+@@ -1,23 +1,34 @@
+ { lib
++, async-timeout
+ , buildPythonPackage
+ , fetchPypi
+ , pysnmp
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "atenpdu";
+-  version = "0.3.4";
++  version = "0.3.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-vvq8InmJUgvm/PpvZutpsBR3Fj1gR+xrkgfEGlw04Ek=";
++    hash = "sha256-MGxlzAEcd2EzIjAjY7/1xg1ZQhyL7dcFmCzfY9+jGJ4=";
+   };
+ 
+-  propagatedBuildInputs = [ pysnmp ];
++  propagatedBuildInputs = [
++    async-timeout
++    pysnmp
++  ];
+ 
+   # Project has no test
+   doCheck = false;
+-  pythonImportsCheck = [ "atenpdu" ];
++
++  pythonImportsCheck = [
++    "atenpdu"
++  ];
+ 
+   meta = with lib; {
+     description = "Python interface to control ATEN PE PDUs";
