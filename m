@@ -1,44 +1,54 @@
 From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lsp-inlayhints-nvim: init at 2022-09-06
-Date: Tue, 20 Sep 2022 02:09:18 +0000
-Message-ID: <191994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lsp-inlayhints-nvim: init at 2022-09-06
+Date: Tue, 20 Sep 2022 02:09:19 +0000
+Message-ID: <191994.patch.cd76326cac3e@nixpkgs.nixlore.dev>
+In-Reply-To: <191994@nixpkgs.nixlore.dev>
+References: <191994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191994/commits/cd76326cac3e74af41037a142313e98f31676c9a
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Plugin repo: https://github.com/lvimuser/lsp-inlayhints.nvim
-It provides inlay hints for LSP clients like rust-analyzer.
-
-Note: Update of other plugins are not included here, to avoid merge conflict.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/191994
-base-commit: 998f0f7924198b2460458728de59fe738997f28e
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 069704f17628..51b28eb11b47 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4149,6 +4149,18 @@ final: prev:
+     meta.homepage = "https://github.com/lukas-reineke/lsp-format.nvim/";
+   };
+ 
++  lsp-inlayhints-nvim = buildVimPluginFrom2Nix {
++    pname = "lsp-inlayhints.nvim";
++    version = "2022-09-06";
++    src = fetchFromGitHub {
++      owner = "lvimuser";
++      repo = "lsp-inlayhints.nvim";
++      rev = "9bcd6fe25417b7808fe039ab63d4224f2071d24a";
++      sha256 = "1dla9mlvqsm0mvmcdz734sjimrq24af9pbirgsf17fsqsyrlf9hg";
++    };
++    meta.homepage = "https://github.com/lvimuser/lsp-inlayhints.nvim/";
++  };
++
+   lsp-overloads-nvim = buildVimPluginFrom2Nix {
+     pname = "lsp-overloads.nvim";
+     version = "2022-08-12";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index be5e80fb9db8..1089c0f3c169 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -347,6 +347,7 @@ https://github.com/ldelossa/litee-symboltree.nvim/,,
+ https://github.com/ldelossa/litee.nvim/,,
+ https://github.com/folke/lsp-colors.nvim/,,
+ https://github.com/lukas-reineke/lsp-format.nvim/,HEAD,
++https://github.com/lvimuser/lsp-inlayhints.nvim/,HEAD,
+ https://github.com/Issafalcon/lsp-overloads.nvim/,main,
+ https://github.com/ahmedkhalf/lsp-rooter.nvim/,,
+ https://github.com/nvim-lua/lsp-status.nvim/,,
