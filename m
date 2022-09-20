@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.thermobeacon-ble: 0.3.1 -> 0.3.2
-Date: Tue, 20 Sep 2022 07:21:51 +0000
-Message-ID: <192028.c1251944252@nixpkgs.nixlore.dev>
-In-Reply-To: <192028@nixpkgs.nixlore.dev>
-References: <192028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gavrasm: 5.1 -> 5.4
+Date: Tue, 20 Sep 2022 07:22:33 +0000
+Message-ID: <191933.c1251944921@nixpkgs.nixlore.dev>
+In-Reply-To: <191933@nixpkgs.nixlore.dev>
+References: <191933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192028#issuecomment-1251944252
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191933#issuecomment-1251944921
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 191933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- home-assistant-component-tests.thermobeacon
-- python310Packages.thermobeacon-ble
-- python39Packages.thermobeacon-ble
+- gavrasm
