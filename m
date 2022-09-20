@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 22.1.8 -> 22.2.0
-Date: Tue, 20 Sep 2022 08:27:54 +0000
-Message-ID: <192043.patch.d3169ad410a8@nixpkgs.nixlore.dev>
-In-Reply-To: <192043@nixpkgs.nixlore.dev>
-References: <192043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optifinePackages: update versions, refactor version generation
+Date: Tue, 20 Sep 2022 08:30:10 +0000
+Message-ID: <192041.c1252017166@nixpkgs.nixlore.dev>
+In-Reply-To: <192041@nixpkgs.nixlore.dev>
+References: <192041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192043/commits/d3169ad410a80c96bafc40b3438903e236a76aef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192041#issuecomment-1252017166
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks! This is looking great :)
 
-diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
-index 9f5c342bbd7d..039a5cb41619 100644
---- a/pkgs/development/libraries/intel-gmmlib/default.nix
-+++ b/pkgs/development/libraries/intel-gmmlib/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "22.1.8";
-+  version = "22.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "gmmlib";
-     rev = "intel-gmmlib-${version}";
--    sha256 = "sha256-l6FCFYdHQrH00phcncmeCGrFDs5lmyTRjQXH13nWZwg=";
-+    sha256 = "sha256-Wy2OroZI4bo+3OdKaa0e5N+QNKKgWVOJrK1Cdda8yDI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Few things: 
+
+* You should set `passthru.updateScript` so that this can be automatically updated.
+* Should also make sure that the updater runs from the [maintainer script](https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/update.nix). It has a bit of trouble when the updater isn't meant to be used from nixpkgs root IIRC.
+* Maybe this could automatically write a commit message, if its not too much trouble? That's not a blocker for this PR, just something I think would be nice since comparing all versions by hand seems a bit tedious.
