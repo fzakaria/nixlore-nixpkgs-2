@@ -1,19 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeswitch: init at 0.7.2
-Date: Tue, 20 Sep 2022 07:56:32 +0000
-Message-ID: <192009.c1251980645@nixpkgs.nixlore.dev>
-In-Reply-To: <192009@nixpkgs.nixlore.dev>
-References: <192009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.7.0 -> 1.8.0
+Date: Tue, 20 Sep 2022 07:58:31 +0000
+Message-ID: <191993.r1113321328@nixpkgs.nixlore.dev>
+In-Reply-To: <191993@nixpkgs.nixlore.dev>
+References: <191993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192009#issuecomment-1251980645
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191993#pullrequestreview-1113321328
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- kubeswitch
+Reviewed-by: raboof <raboof@users.noreply.github.com>
