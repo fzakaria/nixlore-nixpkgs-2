@@ -1,23 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.{compiler,packages}: Add aliases without minor versions
-Date: Tue, 20 Sep 2022 14:13:34 +0000
-Message-ID: <191991.r1113908717@nixpkgs.nixlore.dev>
-In-Reply-To: <191991@nixpkgs.nixlore.dev>
-References: <191991@nixpkgs.nixlore.dev>
+Subject: Re: lapce segfaults when opening a file or folder
+Date: Tue, 20 Sep 2022 14:15:01 +0000
+Message-ID: <191563.c1252419522@nixpkgs.nixlore.dev>
+In-Reply-To: <191563@nixpkgs.nixlore.dev>
+References: <191563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191991#pullrequestreview-1113908717
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563#issuecomment-1252419522
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+0.2.0 is successfully built but the GSettings error persists. Right now I'm compiling with `wrapGAppsHook` added to `nativeBuildInputs` and see what happens.
 
-We talked about this before and I think we all agreed it would be nice to have these aliases.
-
-Thanks!
-
-Maybe if you're feeling generous you could also add a note about these additional aliases to the release notes (but even if you don't, I feel like no big deal, its not like these aliases would hurt anyone).
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+Can you explain the magic for that patch? @0x715C
