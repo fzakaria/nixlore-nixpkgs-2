@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.8.4 > 1.9.2
-Date: Tue, 20 Sep 2022 10:26:31 +0000
-Message-ID: <188839.rc975174765@nixpkgs.nixlore.dev>
-In-Reply-To: <188839.rc957739753@nixpkgs.nixlore.dev>
-References: <188839@nixpkgs.nixlore.dev> <188839.rc957739753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pagsuite: init at 1.80
+Date: Tue, 20 Sep 2022 10:41:54 +0000
+Message-ID: <188718.rc975188627@nixpkgs.nixlore.dev>
+In-Reply-To: <188718.rc958869477@nixpkgs.nixlore.dev>
+References: <188718@nixpkgs.nixlore.dev> <188718.rc958869477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188839#discussion_r975174765
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188718#discussion_r975188627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-> @@ -1,19 +1,61 @@
+> diff --git a/pkgs/applications/science/math/pagsuite/default.nix b/pkgs/applications/science/math/pagsuite/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  buildInputs = [ qtEnv ];
+> +  buildInputs = [
+> +    gmp
+> +    scalp
+> +  ];
 > +
-> +  outputs = [ "out" "dev" ];
+> +  enableParallelBuilding = false;
 > +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +
-> +    qbs setup-qt --settings-dir . ${qtEnv}/bin/qmake qtenv
+> +  meta = with lib; {
 
-It is not clear to me where does `env` come from but it probably will not work. Why do you need it as opposed to adding the dependencies to inputs directly? Does keeping `qmake` in `nativeBuildInputs` not work – will qbs not use `qmake` from `PATH` by default?
+Thanks! Set to `unfree`.
