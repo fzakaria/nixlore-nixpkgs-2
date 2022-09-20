@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.7.0 -> 1.8.0
-Date: Tue, 20 Sep 2022 07:29:47 +0000
-Message-ID: <191993.r1113280929@nixpkgs.nixlore.dev>
-In-Reply-To: <191993@nixpkgs.nixlore.dev>
-References: <191993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hiyapyco: 0.5.0 -> 0.5.1
+Date: Tue, 20 Sep 2022 07:30:42 +0000
+Message-ID: <191597.c1251953559@nixpkgs.nixlore.dev>
+In-Reply-To: <191597@nixpkgs.nixlore.dev>
+References: <191597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191993#pullrequestreview-1113280929
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191597#issuecomment-1251953559
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval
