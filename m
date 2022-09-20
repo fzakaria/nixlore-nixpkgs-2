@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Documentation: Add UML diagrams
-Date: Tue, 20 Sep 2022 14:44:15 +0000
-Message-ID: <192058.c1252462449@nixpkgs.nixlore.dev>
-In-Reply-To: <192058@nixpkgs.nixlore.dev>
-References: <192058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: Fix build error
+Date: Tue, 20 Sep 2022 14:51:45 +0000
+Message-ID: <192077.c1252474579@nixpkgs.nixlore.dev>
+In-Reply-To: <192077@nixpkgs.nixlore.dev>
+References: <192077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192058#issuecomment-1252462449
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192077#issuecomment-1252474579
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the commits, added only one diagram for now, with proper links.
+Result of `nixpkgs-review pr 192077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Question, where do you see this diagram in the documentation?
+  1 package built:
+
+- freeswitch
