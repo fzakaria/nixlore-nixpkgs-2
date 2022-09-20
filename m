@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers: add passthru.updateScript
-Date: Tue, 20 Sep 2022 00:10:15 +0000
-Message-ID: <190929.c1251695572@nixpkgs.nixlore.dev>
-In-Reply-To: <190929@nixpkgs.nixlore.dev>
-References: <190929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.QuickChick:_1.6.2_=E2=86=92_1.6.4?=
+Date: Tue, 20 Sep 2022 02:26:37 +0000
+Message-ID: <191009.merged.1663640797@nixpkgs.nixlore.dev>
+In-Reply-To: <191009@nixpkgs.nixlore.dev>
+References: <191009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190929#issuecomment-1251695572
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191009
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Do we need to do something else for `nixpkgs-update` here? I can't see anything in the `r.ryantm` logs since this was merged?
+Merged into master as c5bfd9b4d1518a98ab38c4b4cdaf33859250f5c5.
