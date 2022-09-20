@@ -1,41 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-esr-102-unwrapped: 102.2.0esr -> 102.3.0esr
-Date: Tue, 20 Sep 2022 01:32:11 +0000
-Message-ID: <191990.patch.f559d89cd03c@nixpkgs.nixlore.dev>
-In-Reply-To: <191990@nixpkgs.nixlore.dev>
-References: <191990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.{compiler,packages}: Add aliases without minor versions
+Date: Tue, 20 Sep 2022 01:45:37 +0000
+Message-ID: <191991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191990/commits/f559d89cd03c7fa9cea1b534e97a20d1f9b1fb13
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191991
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/102.3.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-41/
+###### Description of changes
 
-Fixes: CVE-2022-40959, CVE-2022-40960, CVE-2022-40958, CVE-2022-40956
-       CVE-2022-40957, CVE-2022-40962
+We frequently have to bump a lot of references when a minor version of a ghc get’s released. These shorter names lead to less churn for us and downstream users.
+By keeping the long version name we still have the option to have multiple versions at the same time and don‘t break any downstreams.
+
+I fear that the change as is will do wrong things to hydra. Would appreciate feedback.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 34cc5e0d9465..3b2a6782accb 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -28,11 +28,11 @@ rec {
- 
-   firefox-esr-102 = buildMozillaMach rec {
-     pname = "firefox-esr-102";
--    version = "102.2.0esr";
-+    version = "102.3.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "06d753867ccfe1b2c79148cc60bc816b47a2abfa98219808868e9028bef1763d982ef7012698d06b8959cce79163d7926baf5f9d5ca9daa18c51fbf0efc59993";
-+      sha512 = "35357791f4de8b474780083a22fb52b7846b8012cbf01403f2b9526151d11c196ce0f9fba8e0f16d8235d7259af6fba1bc3acbb5b7e79129a28f390467aa7556";
-     };
- 
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/191991
+base-commit: 89c97c03edb3b645b0604ea9415bb4a06eb40921
