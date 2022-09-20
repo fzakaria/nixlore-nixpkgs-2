@@ -1,29 +1,19 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix acme dns-01 example
-Date: Mon, 19 Sep 2022 23:21:47 +0000
-Message-ID: <190052.rc974760726@nixpkgs.nixlore.dev>
-In-Reply-To: <190052.rc973784133@nixpkgs.nixlore.dev>
-References: <190052@nixpkgs.nixlore.dev> <190052.rc973784133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2: 2.0.22 -> 2.24.0
+Date: Tue, 20 Sep 2022 00:25:25 +0000
+Message-ID: <189911.r1113009458@nixpkgs.nixlore.dev>
+In-Reply-To: <189911@nixpkgs.nixlore.dev>
+References: <189911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190052#discussion_r974760726
-X-GitHub-Login: JasonWoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189911#pullrequestreview-1113009458
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/doc.xml b/nixos/modules/security/acme/doc.xml
-> @@ -249,18 +249,19 @@ systemd.services.dns-rfc2136-conf = {
-> [...]
-> +    while read x y; do if [ "$x" = "secret" ]; then secret="''${y:1:''${#y}-3}"; fi; done &lt; /var/lib/secrets/dnskeys.conf
->  
->      cat &gt; /var/lib/secrets/certs.secret &lt;&lt; EOF
->      RFC2136_NAMESERVER='127.0.0.1:53'
->      RFC2136_TSIG_ALGORITHM='hmac-sha256.'
->      RFC2136_TSIG_KEY='rfc2136key.example.com'
-> -    RFC2136_TSIG_SECRET='your secret key'
-> +    RFC2136_TSIG_SECRET='$secret'
+Approved.
 
-It works with single quotes. That's how it is in the version I'm using.
+I have built SDL2 and +2000 downstream packages. Build did not finish because I ran out of disk space. But seemed good still.
 
-The single quotes don't interfere with $secret expanding.  bash expands variables in that whole line because it's within a  <<EOF section
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
