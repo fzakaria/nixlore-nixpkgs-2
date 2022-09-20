@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapFish: Add `localConfig` and `shellAliases` parameters.
-Date: Tue, 20 Sep 2022 14:15:35 +0000
-Message-ID: <191679.rc975424417@nixpkgs.nixlore.dev>
-In-Reply-To: <191679.rc975404112@nixpkgs.nixlore.dev>
-References: <191679@nixpkgs.nixlore.dev> <191679.rc975404112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-unwrapped: 104.0.2 -> 105.0; firefox-esr-102-unwrapped: 102.2.0esr -> 102.3.0esr
+Date: Tue, 20 Sep 2022 14:24:33 +0000
+Message-ID: <191990.merged.1663683873@nixpkgs.nixlore.dev>
+In-Reply-To: <191990@nixpkgs.nixlore.dev>
+References: <191990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191679#discussion_r975424417
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191990
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
-> @@ -1,19 +1,43 @@
-> -{ lib, writeShellScriptBin, fish }:
-> +{ lib, writeShellScriptBin, fish, writeTextFile }:
->  
->  with lib;
-
-What do you suggest? To completely remove it?
+Merged into master as f802caee6a20f75663f0792352a8884a11247cea.
