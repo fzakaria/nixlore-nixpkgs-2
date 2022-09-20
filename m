@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Avoid hardcoding toolchains in build tools / compilers
-Date: Tue, 20 Sep 2022 06:52:02 +0000
-Message-ID: <185742.c1251916109@nixpkgs.nixlore.dev>
-In-Reply-To: <185742@nixpkgs.nixlore.dev>
-References: <185742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
+Date: Tue, 20 Sep 2022 12:56:49 +0000
+Message-ID: <185825.c1252316167@nixpkgs.nixlore.dev>
+In-Reply-To: <185825@nixpkgs.nixlore.dev>
+References: <185825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185742#issuecomment-1251916109
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#issuecomment-1252316167
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also a good approach to take for some of the more complex build tools, but not sure if it's generally applicable: https://github.com/tweag/jupyterWith.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1199
