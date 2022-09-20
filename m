@@ -1,33 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeswitch: Fix build error
-Date: Tue, 20 Sep 2022 13:03:28 +0000
-Message-ID: <192077.patch.58ba28355501@nixpkgs.nixlore.dev>
-In-Reply-To: <192077@nixpkgs.nixlore.dev>
-References: <192077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freefilesync: init at 11.25
+Date: Tue, 20 Sep 2022 13:09:19 +0000
+Message-ID: <192078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192077/commits/58ba28355501849635bc5d41c11bc07f55a3f9ab
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sip/freeswitch/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index c6c594ecaec8..66c294f5d4a8 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -125,6 +125,10 @@ stdenv.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error";
- 
-+  # Using c++14 because of build error
-+  # gsm_at.h:94:32: error: ISO C++17 does not allow dynamic exception specifications
-+  CXXFLAGS = "-std=c++14";
-+
-   CFLAGS = "-D_ANSI_SOURCE";
- 
-   hardeningDisable = [ "format" ];
+FreeFileSync is a folder comparison and synchronization software that creates and manages backup copies of all your important files.
+
+The package targets:
+- C++23 (requiring Linux + GCC 12)
+- wxGTK 3.1.6+ (~we only have 3.1.5 in nixpkgs~ now using 3.2.1)
+
+Maybe someone could backport it to C++17 or C++20, so that it can also be built on macOS + SDK 11.0?
+
+Closes #191122.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192078
+base-commit: 3a670440863a130e12ff5c220dad6c87883a4a94
