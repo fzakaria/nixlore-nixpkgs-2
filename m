@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] aqbanking: 6.5.0 -> 6.5.3
-Date: Tue, 20 Sep 2022 08:40:27 +0000
-Message-ID: <192046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aqbanking: 6.5.0 -> 6.5.3
+Date: Tue, 20 Sep 2022 08:40:28 +0000
+Message-ID: <191930.c1252028937@nixpkgs.nixlore.dev>
+In-Reply-To: <191930@nixpkgs.nixlore.dev>
+References: <191930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191930#issuecomment-1252028937
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #191930.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/192046
-base-commit: e64df9c5c8ffa0c9a82006e410ad630e32e6063d
+Successfully created backport PR #192046 for `release-22.05`.
