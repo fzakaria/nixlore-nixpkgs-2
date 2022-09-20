@@ -1,82 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silenthound: init at unstable-2022-09-02
-Date: Tue, 20 Sep 2022 09:06:31 +0000
-Message-ID: <192049.patch.575d83db5062@nixpkgs.nixlore.dev>
-In-Reply-To: <192049@nixpkgs.nixlore.dev>
-References: <192049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.50.0 -> 0.51.2
+Date: Tue, 20 Sep 2022 09:06:51 +0000
+Message-ID: <191958.rc975086504@nixpkgs.nixlore.dev>
+In-Reply-To: <191958.rc974704950@nixpkgs.nixlore.dev>
+References: <191958@nixpkgs.nixlore.dev> <191958.rc974704950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192049/commits/575d83db506213021948b7a4530b579883c35eac
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191958#discussion_r975086504
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/silenthound/default.nix | 43 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/security/silenthound/default.nix
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -32,8 +32,8 @@ stdenv.mkDerivation (rec {
+>        googletest = fetchFromGitHub {
+>          owner = "google";
+>          repo = "googletest";
+> -        rev = "release-1.10.0";
+> -        sha256 = "1zbmab9295scgg4z2vclgfgjchfjailjnvzc6f5x9jvlsdi3dpwz";
+> +        rev = "release-1.11.0";
 
-diff --git a/pkgs/tools/security/silenthound/default.nix b/pkgs/tools/security/silenthound/default.nix
-new file mode 100644
-index 000000000000..d1a86adf0189
---- /dev/null
-+++ b/pkgs/tools/security/silenthound/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "silenthound";
-+  version = "unstable-2022-09-02";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "layer8secure";
-+    repo = "SilentHound";
-+    rev = "44d361f6c95b79bd848603c8050af86db3d072b0";
-+    hash = "sha256-6JcU6FIE+9fsMawI1RSNQyx9ubjxmchEKmeg6/kmI4s=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    colorama
-+    ldap
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -vD $pname.py $out/bin/$pname
-+
-+    runHook postInstall
-+  '';
-+
-+  # Only script available
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Tool to enumerate an Active Directory Domain";
-+    homepage = "https://github.com/layer8secure/SilentHound";
-+    # Unknown license, https://github.com/layer8secure/SilentHound/issues/1
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c30e5a9a8db6..6b74d38dd936 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11001,6 +11001,8 @@ with pkgs;
-     lua = lua5_3;
-   };
- 
-+  silenthound = callPackage ../tools/security/silenthound { };
-+
-   silice = callPackage ../development/compilers/silice { };
- 
-   silver-searcher = callPackage ../tools/text/silver-searcher { };
+> diverge from the versions used by every other distribution build.
+
+At Nix, the philosophy is always use latest as long as is not breaking software.
+Notice: Duplicating versions makes general upgrade harder, duplicates builds, etc.
+Ideally we should avoid specific versions and prefer a general package whenever possible.
+`googletest` package is not generally packaged at nixpkgs yet, and it is just being duplicated at specific version.
+What I am trying to figure out is if `googletest` downstream packages really require a specific version or would a general version would work for all/most.
+
+In case of a specific version, there is two requirements:
+* Comment the source of version at project -> file -> line. (Mandatory)
+* Customized update script (to enable bot upgrades). (Desirable)
