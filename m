@@ -1,15 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: unstable-2022-09-11 -> unstable-2022-09-16
-Date: Tue, 20 Sep 2022 10:22:01 +0000
-Message-ID: <191330.c1252148185@nixpkgs.nixlore.dev>
-In-Reply-To: <191330@nixpkgs.nixlore.dev>
-References: <191330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_activity: 2.3.1 -> 3.0.0
+Date: Tue, 20 Sep 2022 10:22:26 +0000
+Message-ID: <191521.c1252148675@nixpkgs.nixlore.dev>
+In-Reply-To: <191521@nixpkgs.nixlore.dev>
+References: <191521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191330#issuecomment-1252148185
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191521#issuecomment-1252148675
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who set this up with automatic updates, and why? Nixpkgs is kind of not fit for daily updates of packages. @SuperSandro2000 or is it?
+Result of `nixpkgs-review pr 191521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pg_activity
