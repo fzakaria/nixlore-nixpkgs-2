@@ -1,27 +1,15 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.overpy: init at 0.6
-Date: Tue, 20 Sep 2022 10:44:27 +0000
-Message-ID: <191891.rc975190775@nixpkgs.nixlore.dev>
-In-Reply-To: <191891.rc974148383@nixpkgs.nixlore.dev>
-References: <191891@nixpkgs.nixlore.dev> <191891.rc974148383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: remove not required or true
+Date: Tue, 20 Sep 2022 10:44:55 +0000
+Message-ID: <191904.c1252171319@nixpkgs.nixlore.dev>
+In-Reply-To: <191904@nixpkgs.nixlore.dev>
+References: <191904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191891#discussion_r975190775
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191904#issuecomment-1252171319
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/overpy/default.nix b/pkgs/development/python-modules/overpy/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "DinoTools";
-> +    repo = "python-overpy";
-> +    rev = version;
-> +    hash = "sha256-Tl+tzxnPASL4J6D/BYCEWhXe/mI12OVgNT5lyby3s7A=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pytest-runner ];  # pytest-runner included in setup file
-
-Thanks @fabaff!
+Follow-up of https://github.com/NixOS/nixpkgs/pull/191032.
