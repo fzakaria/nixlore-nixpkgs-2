@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selene: 0.21.0 -> 0.21.1
-Date: Tue, 20 Sep 2022 11:37:24 +0000
-Message-ID: <191985.merged.1663673844@nixpkgs.nixlore.dev>
-In-Reply-To: <191985@nixpkgs.nixlore.dev>
-References: <191985@nixpkgs.nixlore.dev>
+Subject: Re: lapce segfaults when opening a file or folder
+Date: Tue, 20 Sep 2022 11:42:35 +0000
+Message-ID: <191563.c1252232913@nixpkgs.nixlore.dev>
+In-Reply-To: <191563@nixpkgs.nixlore.dev>
+References: <191563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191985
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563#issuecomment-1252232913
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8680c7ba3c517100b44a88cbe27e6a7c93e9fe80.
+Right now I'm building it against the latest version `0.2.0`, so I hope it would fix the problem.
