@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciidoctorj: 2.5.5 -> 2.5.6
-Date: Tue, 20 Sep 2022 06:09:41 +0000
-Message-ID: <192010.patch.eaa8efc63805@nixpkgs.nixlore.dev>
-In-Reply-To: <192010@nixpkgs.nixlore.dev>
-References: <192010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmonster: init at unstable-2022-09-17
+Date: Tue, 20 Sep 2022 06:16:19 +0000
+Message-ID: <191772.merged.1663654579@nixpkgs.nixlore.dev>
+In-Reply-To: <191772@nixpkgs.nixlore.dev>
+References: <191772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192010/commits/eaa8efc63805c64d5c985f4b7a0d7d1342147cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/asciidoctorj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/asciidoctorj/default.nix b/pkgs/tools/typesetting/asciidoctorj/default.nix
-index 80872b0fdff0..3d02278ddc56 100644
---- a/pkgs/tools/typesetting/asciidoctorj/default.nix
-+++ b/pkgs/tools/typesetting/asciidoctorj/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "asciidoctorj";
--  version = "2.5.5";
-+  version = "2.5.6";
- 
-   src = fetchzip {
-     url = "mirror://maven/org/asciidoctor/${pname}/${version}/${pname}-${version}-bin.zip";
--    sha256 = "sha256-0MWZKT4TkgNEJPP0HRc316P2AFeZ2gh+mu30X0y3Otc=";
-+    sha256 = "sha256-oAakldNmSWMAgbHRZm9jY9QRFdQamrAsDyD0havivr0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 263f1e2be33b7431c97a7af5c388d61f4be1effa.
