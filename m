@@ -1,39 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klipper: patchPhase -> postPatch, little cleanups
-Date: Tue, 20 Sep 2022 11:51:57 +0000
-Message-ID: <192067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klipper: patchPhase -> postPatch, little cleanups
+Date: Tue, 20 Sep 2022 11:51:58 +0000
+Message-ID: <192067.patch.d8646a704e06@nixpkgs.nixlore.dev>
+In-Reply-To: <192067@nixpkgs.nixlore.dev>
+References: <192067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192067/commits/d8646a704e06c298738eab6bdc9e0361a98d816b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192067
-base-commit: c96dd1d30a9a245b15800b1abb5128af1bbe3e30
+ pkgs/servers/klipper/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index cc2f635e6201..3ca708e5f4ed 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -4,6 +4,7 @@
+ , python3
+ , unstableGitUpdater
+ }:
++
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+   version = "unstable-2022-09-11";
+@@ -23,13 +24,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ (python3.withPackages (p: with p; [ cffi pyserial greenlet jinja2 markupsafe ])) ];
+ 
+   # we need to run this to prebuild the chelper.
+-  postBuild = "python ./chelper/__init__.py";
++  postBuild = ''
++    python ./chelper/__init__.py
++  '';
+ 
+-  # 2022-06-28: Python 3 is already supported in klipper, alas shebangs remained
+-  # the same - we replace them in patchPhase.
+-  patchPhase = ''
+-    for F in klippy.py console.py parsedump.py; do
+-      substituteInPlace $F \
++  # Python 3 is already supported but shebangs aren't updated yet
++  postPatch = ''
++    for file in klippy.py console.py parsedump.py; do
++      substituteInPlace $file \
+         --replace '/usr/bin/env python2' '/usr/bin/env python'
+     done
+   '';
