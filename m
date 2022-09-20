@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvim-treesitter: declarative install of parsers causes errors
-Date: Tue, 20 Sep 2022 00:51:14 +0000
-Message-ID: <189838.c1251714337@nixpkgs.nixlore.dev>
-In-Reply-To: <189838@nixpkgs.nixlore.dev>
-References: <189838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.6 -> 5.7
+Date: Tue, 20 Sep 2022 01:45:55 +0000
+Message-ID: <189720.c1251739466@nixpkgs.nixlore.dev>
+In-Reply-To: <189720@nixpkgs.nixlore.dev>
+References: <189720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189838#issuecomment-1251714337
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189720#issuecomment-1251739466
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that solution still pick up your declaratively installed tree sitters?
+What do you mean?
