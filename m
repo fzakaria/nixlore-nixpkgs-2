@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-08-02 -> unstable-2022-10-03
-Date: Mon, 19 Sep 2022 10:25:24 +0000
-Message-ID: <187449.c1250838570@nixpkgs.nixlore.dev>
+Date: Tue, 20 Sep 2022 14:20:08 +0000
+Message-ID: <187449.c1252426947@nixpkgs.nixlore.dev>
 In-Reply-To: <187449@nixpkgs.nixlore.dev>
 References: <187449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#issuecomment-1250838570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#issuecomment-1252426947
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,7 @@ meta.changelog for open-watcom-v2-unwrapped is: ""
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/open-watcom/open-watcom-v2/compare/4bdb73995b871982dd106838296903701ded29c2...81ca0d1ceae5a2d2faa66cee4f5f8bc6e4b3d630)
+- [Compare changes on GitHub](https://github.com/open-watcom/open-watcom-v2/compare/4bdb73995b871982dd106838296903701ded29c2...c84ff4e9556f088d2e2ee3c3042da8884091a643)
 
 ###### Impact
 
@@ -34,7 +34,7 @@ meta.changelog for open-watcom-v2-unwrapped is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found unstable-2022-09-19 in filename of file in /nix/store/ivjjil5lwjf3bdllj71g3sl33pnxabzk-open-watcom-v2-unwrapped-unstable-2022-09-19
+- found unstable-2022-09-20 in filename of file in /nix/store/jca1z4f99hg4mhrak8mabw8wca4f6hvd-open-watcom-v2-unwrapped-unstable-2022-09-20
 
 ---
 
@@ -53,7 +53,7 @@ open-watcom-v2-unwrapped
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/ivjjil5lwjf3bdllj71g3sl33pnxabzk-open-watcom-v2-unwrapped-unstable-2022-09-19 \
+nix-store -r /nix/store/jca1z4f99hg4mhrak8mabw8wca4f6hvd-open-watcom-v2-unwrapped-unstable-2022-09-20 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -65,12 +65,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A open-watcom-v2-unwrapped https://github.com/r-ryantm/nixpkgs/archive/f13fd9764c8e4840b0d748b2f2da215659ba17f0.tar.gz
+nix-build -A open-watcom-v2-unwrapped https://github.com/r-ryantm/nixpkgs/archive/8233deda5d15d17e4a5597f7caf862b9d1cdd187.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/ivjjil5lwjf3bdllj71g3sl33pnxabzk-open-watcom-v2-unwrapped-unstable-2022-09-19
-ls -la /nix/store/ivjjil5lwjf3bdllj71g3sl33pnxabzk-open-watcom-v2-unwrapped-unstable-2022-09-19/bin
+ls -la /nix/store/jca1z4f99hg4mhrak8mabw8wca4f6hvd-open-watcom-v2-unwrapped-unstable-2022-09-20
+ls -la /nix/store/jca1z4f99hg4mhrak8mabw8wca4f6hvd-open-watcom-v2-unwrapped-unstable-2022-09-20/bin
 ```
 ---
 
