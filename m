@@ -1,53 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-*: set .meta.mainProgram
-Date: Tue, 20 Sep 2022 11:14:10 +0000
-Message-ID: <192065.patch.f60377210e92@nixpkgs.nixlore.dev>
-In-Reply-To: <192065@nixpkgs.nixlore.dev>
-References: <192065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Documentation: Add UML diagrams
+Date: Tue, 20 Sep 2022 11:24:31 +0000
+Message-ID: <192058.rc975229010@nixpkgs.nixlore.dev>
+In-Reply-To: <192058.patch.84bff12f55ae@nixpkgs.nixlore.dev>
+References: <192058@nixpkgs.nixlore.dev> <192058.patch.84bff12f55ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192065/commits/f60377210e92df7dbd4d89682e476d6cb17e747d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192058#discussion_r975229010
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it's clear what "main program" is in these cases.
-It seems unclear if this change is useful, but it's very simple
-and it shouldn't hurt anything.
----
- pkgs/servers/dns/knot-dns/default.nix      | 1 +
- pkgs/servers/dns/knot-resolver/default.nix | 2 ++
- 2 files changed, 3 insertions(+)
+> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+> @@ -120,3 +120,34 @@ Additional syntax extensions are available, though not all extensions can be use
+>    > :   green fruit with red flesh
+>  
+>  For contributing to the legacy parts, please see [DocBook: The Definitive Guide](https://tdg.docbook.org/) or the [DocBook rocks! primer](https://web.archive.org/web/20200816233747/https://docbook.rocks/).
+> +
+> +## Diagrams
+> +
+> +Diagrams are provided to contextualize the amount of information and processes
+> +into something more visual.
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 02b8e01437d0..6ed706c53786 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -81,5 +81,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.vcunat ];
-+    mainProgram = "knotd";
-   };
- }
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index dc14049b9dbb..192400faea9e 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -112,6 +112,7 @@ unwrapped = stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.vcunat /* upstream developer */ ];
-+    mainProgram = "kresd";
-   };
- };
- 
-@@ -126,6 +127,7 @@ wrapped-full = runCommand unwrapped.name
-     ];
-     preferLocalBuild = true;
-     allowSubstitutes = false;
-+    inherit (unwrapped) meta;
-   }
-   ''
-     mkdir -p "$out"/bin
+I don't think we need to motivate this here.
+
+```suggestion
+```
+
+But we may add a note at the end that more diagrams are welcome.
