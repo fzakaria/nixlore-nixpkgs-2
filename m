@@ -1,27 +1,15 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
-Date: Tue, 20 Sep 2022 15:00:23 +0000
-Message-ID: <192089.rc975485590@nixpkgs.nixlore.dev>
-In-Reply-To: <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
-References: <192089@nixpkgs.nixlore.dev> <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrapProgram: preserve the original program filename
+Date: Tue, 20 Sep 2022 15:02:12 +0000
+Message-ID: <192086.c1252490443@nixpkgs.nixlore.dev>
+In-Reply-To: <192086@nixpkgs.nixlore.dev>
+References: <192086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#discussion_r975485590
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192086#issuecomment-1252490443
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -369,13 +369,13 @@ let
-> [...]
->        sha256 = if cudaSupport then
-> -        "sha256-KtVReqHL3zxE8TPrqIerSOt59Mgke/ftoFZKMzgX/u8="
-> +        "sha256-KtVReqHL3zxE8TPrqIerSOt59Mgke/ftoFZKMzgX/u1="
->        else
->          if stdenv.isDarwin then
->            # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
-> -          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
-> +          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr1="
-
-this and one above is fake, will need to update
+See https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-487127185, https://github.com/NixOS/nixpkgs/issues/142674#issuecomment-950331288, and https://github.com/NixOS/nixpkgs/commit/9deb7f8aae431ed7725cfaa13edf8645d19d91f2#commitcomment-7626782.
