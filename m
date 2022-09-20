@@ -1,17 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: is the code for kvm-intel/kvm-amd still needed?
-Date: Mon, 12 Sep 2022 15:05:14 +0000
-Message-ID: <112983.c1243878935@nixpkgs.nixlore.dev>
-In-Reply-To: <112983@nixpkgs.nixlore.dev>
-References: <112983@nixpkgs.nixlore.dev>
+Subject: Re: Include support for rootless container and user creation in oci-containers
+Date: Tue, 20 Sep 2022 13:12:35 +0000
+Message-ID: <112902.c1252335250@nixpkgs.nixlore.dev>
+In-Reply-To: <112902@nixpkgs.nixlore.dev>
+References: <112902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112983#issuecomment-1243878935
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-1252335250
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still happens, I guess?
-
-Edit: Shouldn't this be removed in order for this issue to be solved, a quick PR could remove this code ? And maybe a pre-release or beta/alpha release could be rolled out to users who want to do the testing ?
+some scripts use docker as build system, so it would be fast track for nixification before going nix deep
