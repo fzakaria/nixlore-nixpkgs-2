@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm musl changes
-Date: Tue, 20 Sep 2022 06:04:26 +0000
-Message-ID: <191372.merged.1663653866@nixpkgs.nixlore.dev>
-In-Reply-To: <191372@nixpkgs.nixlore.dev>
-References: <191372@nixpkgs.nixlore.dev>
+Subject: Re: pysam supported platforms excludes macOS
+Date: Tue, 20 Sep 2022 06:04:45 +0000
+Message-ID: <191512.c1251880023@nixpkgs.nixlore.dev>
+In-Reply-To: <191512@nixpkgs.nixlore.dev>
+References: <191512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191372
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191512#issuecomment-1251880023
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6485a02fb3ca5c799cd0676856cdb1f271f32272.
+per https://github.com/NixOS/nixpkgs/pull/34532#issuecomment-363357113, `aarch64-linux` failed due to lack of `bcftools` on aarch64. But nothing is marked as broken in [bcftools](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/applications/science/biology/bcftools/default.nix#L38).
+FWIW, I successfully built both `bcftools` and `pysam` on `aarch64-darwin`.
+Any volunteers to test it on `aarch64-linux`?
