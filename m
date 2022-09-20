@@ -1,17 +1,22 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lapce segfaults when opening a file or folder
-Date: Tue, 20 Sep 2022 14:15:01 +0000
-Message-ID: <191563.c1252419522@nixpkgs.nixlore.dev>
-In-Reply-To: <191563@nixpkgs.nixlore.dev>
-References: <191563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFish: Add `localConfig` and `shellAliases` parameters.
+Date: Tue, 20 Sep 2022 14:15:35 +0000
+Message-ID: <191679.rc975424417@nixpkgs.nixlore.dev>
+In-Reply-To: <191679.rc975404112@nixpkgs.nixlore.dev>
+References: <191679@nixpkgs.nixlore.dev> <191679.rc975404112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563#issuecomment-1252419522
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191679#discussion_r975424417
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.2.0 is successfully built but the GSettings error persists. Right now I'm compiling with `wrapGAppsHook` added to `nativeBuildInputs` and see what happens.
+> diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+> @@ -1,19 +1,43 @@
+> -{ lib, writeShellScriptBin, fish }:
+> +{ lib, writeShellScriptBin, fish, writeTextFile }:
+>  
+>  with lib;
 
-Can you explain the magic for that patch? @0x715C
+What do you suggest? To completely remove it?
