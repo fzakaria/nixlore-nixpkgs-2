@@ -1,41 +1,50 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxgw-wenkai: 1.222 -> 1.245.1
-Date: Tue, 20 Sep 2022 23:51:58 +0000
-Message-ID: <192152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxgw-wenkai: 1.222 -> 1.245.1
+Date: Tue, 20 Sep 2022 23:51:59 +0000
+Message-ID: <192152.patch.703878418fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <192152@nixpkgs.nixlore.dev>
+References: <192152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152/commits/703878418fd940d0770954ba8188f4184340f66f
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/lxgw/LxgwWenKai/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192152
-base-commit: 2d11b1e23857fb0119d41b949a75f740c563a9a9
+ pkgs/data/fonts/lxgw-wenkai/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/data/fonts/lxgw-wenkai/default.nix b/pkgs/data/fonts/lxgw-wenkai/default.nix
+index a5ead2274b80..bb36d9a920a5 100644
+--- a/pkgs/data/fonts/lxgw-wenkai/default.nix
++++ b/pkgs/data/fonts/lxgw-wenkai/default.nix
+@@ -1,17 +1,21 @@
+ { lib, fetchzip }:
+ 
+-let version = "1.222"; in
+-fetchzip {
+-  name = "lxgw-wenkai-${version}";
++fetchzip rec {
++  pname = "lxgw-wenkai";
++  version = "1.245.1";
++
+   url = "https://github.com/lxgw/LxgwWenKai/releases/download/v${version}/lxgw-wenkai-v${version}.tar.gz";
+ 
+   postFetch = ''
+-    tar -xzvf $downloadedFile --strip-components=1
+     mkdir -p $out/share/fonts/truetype
+-    cp *.ttf $out/share/fonts/truetype
++    mv $out/*.ttf $out/share/fonts/truetype
++
++    shopt -s extglob dotglob
++    rm -rf $out/!(share)
++    shopt -u extglob dotglob
+   '';
+ 
+-  sha256 = "sha256-u2NTEYZrotOHktc2R5RWMFqeZ775/IpYJSUBO6PWijM=";
++  hash = "sha256-4RQ+aqAZPQH3t6v2KvrNWgYT3J3uMuY34XTuvyLEOeI=";
+ 
+   meta = with lib; {
+     homepage = "https://lxgw.github.io/";
