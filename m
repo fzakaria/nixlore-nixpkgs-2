@@ -1,17 +1,19 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 104.0.2 -> 105.0
-Date: Tue, 20 Sep 2022 14:42:38 +0000
-Message-ID: <192088.c1252459932@nixpkgs.nixlore.dev>
-In-Reply-To: <192088@nixpkgs.nixlore.dev>
-References: <192088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidel: fix openssl connections
+Date: Tue, 20 Sep 2022 14:44:13 +0000
+Message-ID: <192085.r1113967150@nixpkgs.nixlore.dev>
+In-Reply-To: <192085@nixpkgs.nixlore.dev>
+References: <192085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192088#issuecomment-1252459932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192085#pullrequestreview-1113967150
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was made possible by https://github.com/NixOS/nixpkgs/pull/192085
+Approved.
 
-... though another option is to just run the updater on older nixpkgs.
+The stack trace was there even before openssl update.  Let me not complicate this fix by that.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
