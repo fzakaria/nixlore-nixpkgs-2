@@ -1,39 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keydb: init at 6.3.1
-Date: Tue, 20 Sep 2022 13:59:12 +0000
-Message-ID: <191973.rc975403722@nixpkgs.nixlore.dev>
-In-Reply-To: <191973.patch.c5ee4613f6ec@nixpkgs.nixlore.dev>
-References: <191973@nixpkgs.nixlore.dev> <191973.patch.c5ee4613f6ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFish: Add `localConfig` and `shellAliases` parameters.
+Date: Tue, 20 Sep 2022 13:59:30 +0000
+Message-ID: <191679.rc975404112@nixpkgs.nixlore.dev>
+In-Reply-To: <191679.patch.ee0a5955040f@nixpkgs.nixlore.dev>
+References: <191679@nixpkgs.nixlore.dev> <191679.patch.ee0a5955040f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191973#discussion_r975403722
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191679#discussion_r975404112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/keydb/default.nix b/pkgs/servers/nosql/keydb/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "snapchat";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-00Dx6GRAXVpJUXhu4kjsVCEsoN615vhGvc7+gViERqI=";
-> +  };
-> +
+> diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+> @@ -1,19 +1,43 @@
+> -{ lib, writeShellScriptBin, fish }:
+> +{ lib, writeShellScriptBin, fish, writeTextFile }:
+>  
+>  with lib;
 
-Fix cross-compilation (`pkgsCross.aarch64-multiplatform.keydb`):
 ```suggestion
-  postPatch = ''
-    substituteInPlace deps/lua/src/Makefile \
-      --replace "ar rcu" "${stdenv.cc.targetPrefix}ar rcu"
-    substituteInPlace src/Makefile \
-      --replace "as --64 -g" "${stdenv.cc.targetPrefix}as --64 -g"
-    substituteInPlace deps/Makefile \
-      --replace "cd jemalloc && ./configure" "cd jemalloc && ./configure --host=${stdenv.buildPlatform.config}"
-  '';
-
 ```
-It would be better to make a proper PR to upstream and use `fetchpatch` here.
+with shouldn't be used over the entire file like this.
