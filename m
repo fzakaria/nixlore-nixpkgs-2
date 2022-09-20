@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.12.0 -> 1.13.0
-Date: Mon, 19 Sep 2022 18:27:17 +0000
-Message-ID: <189486.merged.1663612037@nixpkgs.nixlore.dev>
-In-Reply-To: <189486@nixpkgs.nixlore.dev>
-References: <189486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.9.294 -> 1.9.371
+Date: Tue, 20 Sep 2022 15:31:22 +0000
+Message-ID: <189133.rc975523604@nixpkgs.nixlore.dev>
+In-Reply-To: <189133.rc968212996@nixpkgs.nixlore.dev>
+References: <189133@nixpkgs.nixlore.dev> <189133.rc968212996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189486
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189133#discussion_r975523604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fc194da99331f5b1dbc01534b3c2f565f472529.
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+> @@ -114,6 +115,10 @@ stdenv.mkDerivation rec {
+>    # Builds in 2+h with 2 cores, and ~10m with a big-parallel builder.
+>    requiredSystemFeatures = [ "big-parallel" ];
+>  
+> +  passthru.tests = {
+> +    inherit nix;
+> +  };
+> +
+
+good idea, added
