@@ -1,28 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt-6/modules/qtbase: add systemdSupport parameter
-Date: Tue, 20 Sep 2022 10:18:07 +0000
-Message-ID: <192057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt-6/modules/qtbase: add systemdSupport parameter
+Date: Tue, 20 Sep 2022 10:18:08 +0000
+Message-ID: <192057.patch.ed480cbff608@nixpkgs.nixlore.dev>
+In-Reply-To: <192057@nixpkgs.nixlore.dev>
+References: <192057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192057/commits/ed480cbff6084073160c243d0ff2a966f37664b8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Defaults to `stdenv.isLinux`.  Tested by building `ladybird` with `.override { systemdSupport = false; }`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`: `ladybird`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192057
-base-commit: 3cc18bf489401989b415e2f49c13696ea1b628aa
+ pkgs/development/libraries/qt-6/modules/qtbase.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+index 5bbed5cb51e5..07070438b94f 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+@@ -23,6 +23,7 @@
+ , double-conversion
+ , util-linux
+ , systemd
++, systemdSupport ? stdenv.isLinux
+ , libb2
+ , md4c
+ , mtdev
+@@ -219,7 +220,7 @@ stdenv.mkDerivation rec {
+     "-DQT_FEATURE_openssl_linked=ON"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     "-DQT_FEATURE_sctp=ON"
+-    "-DQT_FEATURE_journald=ON"
++    "-DQT_FEATURE_journald=${if systemdSupport then "ON" else "OFF"}"
+     "-DQT_FEATURE_vulkan=ON"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # build as a set of dynamic libraries
