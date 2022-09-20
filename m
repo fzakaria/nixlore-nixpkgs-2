@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
-Date: Tue, 20 Sep 2022 21:42:33 +0000
-Message-ID: <191729.rc975839244@nixpkgs.nixlore.dev>
-In-Reply-To: <191729.patch.6ddbcccb6ee3@nixpkgs.nixlore.dev>
-References: <191729@nixpkgs.nixlore.dev> <191729.patch.6ddbcccb6ee3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_mixer: add "dev" output
+Date: Tue, 20 Sep 2022 22:02:04 +0000
+Message-ID: <191779.c1252960219@nixpkgs.nixlore.dev>
+In-Reply-To: <191779@nixpkgs.nixlore.dev>
+References: <191779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#discussion_r975839244
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191779#issuecomment-1252960219
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +      database support, HTML viewing and printing, and much more.
-> +    '';
-> +    license = licenses.wxWindows;
-> +    maintainers = with maintainers; [ tfmoraes ];
-> +    platforms = platforms.unix;
-> +  };
-> +
-> +  passthru = {
-
-You should move this to above `meta`, having that at the bottom of your derivation is the standard.
+Aha, at least `pysdl2` was fixed in 05f43a9321f4c948426f2bd74623720ad31e6062. Does nixpks-review tests merge against `master` or `staging`? I tested the build in the branch itself.
