@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.6 -> 5.7
-Date: Tue, 20 Sep 2022 01:45:55 +0000
-Message-ID: <189720.c1251739466@nixpkgs.nixlore.dev>
-In-Reply-To: <189720@nixpkgs.nixlore.dev>
-References: <189720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grb unstable init, vul 2020-02-15 -> 2022-07-02
+Date: Tue, 20 Sep 2022 02:47:24 +0000
+Message-ID: <189873.merged.1663642044@nixpkgs.nixlore.dev>
+In-Reply-To: <189873@nixpkgs.nixlore.dev>
+References: <189873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189720#issuecomment-1251739466
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189873
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean?
+Merged into master as 9cca3b582938ac7f42b0a70446c50136fce84473.
