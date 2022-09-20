@@ -1,39 +1,44 @@
-From: "prtzl" <prtzl@users.noreply.github.com>
+From: "prtzl" <matej.blagsic@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tio: 1.35 -> 2.0
-Date: Tue, 20 Sep 2022 09:56:03 +0000
-Message-ID: <192055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tio: 1.35 -> 2.0
+Date: Tue, 20 Sep 2022 09:56:04 +0000
+Message-ID: <192055.patch.605a599b2dea@nixpkgs.nixlore.dev>
+In-Reply-To: <192055@nixpkgs.nixlore.dev>
+References: <192055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192055/commits/605a599b2dea626608dd3a8b491756e9aaae49f8
 X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated version, added build inputs required by meson build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192055
-base-commit: b5bd7192ff687588b3d0c05a6767a8fb69d48ebf
+ pkgs/tools/misc/tio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
+index 36983368d6d8..9f324e064d71 100644
+--- a/pkgs/tools/misc/tio/default.nix
++++ b/pkgs/tools/misc/tio/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja }:
++{ lib, stdenv, fetchFromGitHub, meson, ninja, cmake, pkg-config, inih, bash-completion }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tio";
+-  version = "1.35";
++  version = "2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tio";
+     repo = "tio";
+     rev = "v${version}";
+-    hash = "sha256-JXY6C2gYG7UmTrYIvHjn/8mL70uvXTsXbNoFr09qhcw=";
++    hash = "sha256-0gLkfHGU3f/GU2PuSEoKD1K2Z42JNpfcIyIOFYcGLbk=";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja ];
++  nativeBuildInputs = [ meson ninja cmake pkg-config inih bash-completion ];
+ 
+   meta = with lib; {
+     description = "Serial console TTY";
