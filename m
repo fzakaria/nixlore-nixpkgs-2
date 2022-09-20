@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2022.9.2 -> 2022.9.5
-Date: Tue, 20 Sep 2022 08:36:50 +0000
-Message-ID: <191773.merged.1663663010@nixpkgs.nixlore.dev>
-In-Reply-To: <191773@nixpkgs.nixlore.dev>
-References: <191773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: unstable-2022-09-03 -> unstable-2022-09-15
+Date: Tue, 20 Sep 2022 08:38:37 +0000
+Message-ID: <192044.c1252026834@nixpkgs.nixlore.dev>
+In-Reply-To: <192044@nixpkgs.nixlore.dev>
+References: <192044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191773
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192044#issuecomment-1252026834
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a10476efd469b4c51bd9eff527fe1fef5e21ed71.
+Goddammit. Do we want this in -next too then?
