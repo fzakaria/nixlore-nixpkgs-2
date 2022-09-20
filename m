@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
-Date: Tue, 20 Sep 2022 13:58:52 +0000
-Message-ID: <185825.r1113870024@nixpkgs.nixlore.dev>
-In-Reply-To: <185825@nixpkgs.nixlore.dev>
-References: <185825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: cleanup unused NIX_CFLAGS_COMPILE
+Date: Tue, 20 Sep 2022 17:40:09 +0000
+Message-ID: <185775.r1114237078@nixpkgs.nixlore.dev>
+In-Reply-To: <185775@nixpkgs.nixlore.dev>
+References: <185775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#pullrequestreview-1113870024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185775#pullrequestreview-1114237078
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
