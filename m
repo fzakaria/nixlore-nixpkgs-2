@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-asset: 3.13.1 -> 3.14.0
-Date: Tue, 20 Sep 2022 21:12:26 +0000
-Message-ID: <192134.patch.879dda199e70@nixpkgs.nixlore.dev>
-In-Reply-To: <192134@nixpkgs.nixlore.dev>
-References: <192134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.22.0 -> 0.22.1
+Date: Tue, 20 Sep 2022 21:13:41 +0000
+Message-ID: <192129.c1252919700@nixpkgs.nixlore.dev>
+In-Reply-To: <192129@nixpkgs.nixlore.dev>
+References: <192129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192134/commits/879dda199e706d5ab9c24856eedf6bf6557698e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192129#issuecomment-1252919700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 192129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index 769648273770..82598d1f3a4f 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.13.1";
-+  version = "3.14.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FEgsqN1rgkryreNNotwzfErYAdwAjiJ9M7TfVJtQXUc=";
-+    hash = "sha256-gRM4tOq3nXV6koBNqBxwY3OS576E8gnVjzwDAsS2Ols=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python310Packages.plugwise
+- python39Packages.plugwise
