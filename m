@@ -1,18 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llpp fails to build
-Date: Tue, 20 Sep 2022 09:30:58 +0000
-Message-ID: <188525.c1252089278@nixpkgs.nixlore.dev>
-In-Reply-To: <188525@nixpkgs.nixlore.dev>
-References: <188525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: docker: switch to pname+version
+Date: Tue, 20 Sep 2022 14:49:36 +0000
+Message-ID: <188396.c1252470732@nixpkgs.nixlore.dev>
+In-Reply-To: <188396@nixpkgs.nixlore.dev>
+References: <188396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188525#issuecomment-1252089278
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188396#issuecomment-1252470732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Response from clamky@hotmail.com:
-> I had/ve plans, back in february have decided not to code as long as RF
-> wages a war. I have no control over or.cz, i still can push (my ssh key
-> is intact) but have no means of changing anything else (html and such).
+@ofborg eval
