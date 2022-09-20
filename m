@@ -1,19 +1,19 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: 1.5.00.10453 -> 1.5.00.23861 (linux), 1.5.00.22362 (darwin)
-Date: Tue, 20 Sep 2022 07:18:48 +0000
-Message-ID: <192013.r1113266399@nixpkgs.nixlore.dev>
-In-Reply-To: <192013@nixpkgs.nixlore.dev>
-References: <192013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripdrag: 0.1.5 -> 0.2.0
+Date: Tue, 20 Sep 2022 07:19:57 +0000
+Message-ID: <191959.c1251942498@nixpkgs.nixlore.dev>
+In-Reply-To: <191959@nixpkgs.nixlore.dev>
+References: <191959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192013#pullrequestreview-1113266399
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191959#issuecomment-1251942498
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 191959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Linux version builds and runs.
+  1 package built:
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+- ripdrag
