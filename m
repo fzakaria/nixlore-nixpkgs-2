@@ -1,21 +1,15 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
-Date: Thu, 08 Sep 2022 06:52:58 +0000
-Message-ID: <154304.c1240299958@nixpkgs.nixlore.dev>
-In-Reply-To: <154304@nixpkgs.nixlore.dev>
-References: <154304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemail: init at 1.131.4-1795
+Date: Tue, 20 Sep 2022 13:48:35 +0000
+Message-ID: <154284.c1252382901@nixpkgs.nixlore.dev>
+In-Reply-To: <154284@nixpkgs.nixlore.dev>
+References: <154284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1240299958
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154284#issuecomment-1252382901
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fails to build for me
-> 
-> ```
-> error: Function called without required argument "testVersion" at /home/onny/.cache/nixpkgs-review/pr-154304/nixpkgs/pkgs/applications/misc/gitmux/default.nix:1
-> ```
-
-Is there a change in ``callPackage`` in relation to ``testVersion``? Anyone know?
+Got it to work, thanks to the comment by @VolodiaPG here https://github.com/NixOS/nixpkgs/pull/168121#issuecomment-1246861361
