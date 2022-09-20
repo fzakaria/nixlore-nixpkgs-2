@@ -1,15 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripdrag: 0.1.5 -> 0.2.0
-Date: Tue, 20 Sep 2022 07:20:09 +0000
-Message-ID: <191959.c1251942696@nixpkgs.nixlore.dev>
-In-Reply-To: <191959@nixpkgs.nixlore.dev>
-References: <191959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dbus-fast: init at 1.4.0
+Date: Tue, 20 Sep 2022 07:21:21 +0000
+Message-ID: <192026.c1251943779@nixpkgs.nixlore.dev>
+In-Reply-To: <192026@nixpkgs.nixlore.dev>
+References: <192026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191959#issuecomment-1251942696
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192026#issuecomment-1251943779
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Result of `nixpkgs-review pr 192026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.dbus-fast
+- python39Packages.dbus-fast
