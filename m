@@ -1,17 +1,17 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] cmark-gfm: 0.29.0.gfm.3 -> 0.29.0.gfm.6
-Date: Tue, 20 Sep 2022 18:39:04 +0000
-Message-ID: <191955.r1114308238@nixpkgs.nixlore.dev>
-In-Reply-To: <191955@nixpkgs.nixlore.dev>
-References: <191955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uniffi-bindgen: 0.19.6 -> 0.20.0, add figsoda as a maintainer
+Date: Tue, 20 Sep 2022 18:43:53 +0000
+Message-ID: <191841.c1252767776@nixpkgs.nixlore.dev>
+In-Reply-To: <191841@nixpkgs.nixlore.dev>
+References: <191841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191955#pullrequestreview-1114308238
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191841#issuecomment-1252767776
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the PR! Did not know about `fetchCrate`, looks much better now.
 
-Reviewed-by: cyplo <cyplo@users.noreply.github.com>
+One question: Will there still be automatic updates via `nixpkgs-update`, even without any update script?
