@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
-Date: Tue, 20 Sep 2022 18:52:39 +0000
-Message-ID: <191729.c1252776422@nixpkgs.nixlore.dev>
-In-Reply-To: <191729@nixpkgs.nixlore.dev>
-References: <191729@nixpkgs.nixlore.dev>
+Subject: Re: lapce segfaults when opening a file or folder
+Date: Tue, 20 Sep 2022 18:57:16 +0000
+Message-ID: <191563.c1252781030@nixpkgs.nixlore.dev>
+In-Reply-To: <191563@nixpkgs.nixlore.dev>
+References: <191563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#issuecomment-1252776422
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563#issuecomment-1252781030
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only package that uses wxgtk-gtk2 that I found is audacity-gtk2, but audacity-gtk3 works too. If there isn't any problem, I think it's better to remove audacity-gtk2 and remove wxgtk-gtk2.
+0.2.0 has this ticket: #189571. it turns out a plausible solution would be https://github.com/NixOS/nixpkgs/issues/189571#issuecomment-1252609999 @tengkuizdihar
