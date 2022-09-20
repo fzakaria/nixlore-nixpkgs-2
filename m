@@ -1,27 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
-Date: Tue, 20 Sep 2022 13:41:59 +0000
-Message-ID: <191729.rc975381827@nixpkgs.nixlore.dev>
-In-Reply-To: <191729.rc973739419@nixpkgs.nixlore.dev>
-References: <191729@nixpkgs.nixlore.dev> <191729.rc973739419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-auditable: init at 0.5.1
+Date: Tue, 20 Sep 2022 13:44:48 +0000
+Message-ID: <191821.merged.1663681488@nixpkgs.nixlore.dev>
+In-Reply-To: <191821@nixpkgs.nixlore.dev>
+References: <191821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#discussion_r975381827
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191821
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gstreamer
-> +  ]
-> +  ++ lib.optionals (!stdenv.isDarwin) [
-> +    gtk
-
-wrapGAppsHook was not included in any wxgtk version. It seems to be not necessary.
+Merged into master as 078c6493e1bdbe9d3c808c859fcdfcaabbce40d2.
