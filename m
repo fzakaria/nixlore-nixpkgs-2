@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidfuzz-cpp: 1.3.0 -> 1.10.0
-Date: Mon, 19 Sep 2022 14:53:29 +0000
-Message-ID: <191025.c1251135252@nixpkgs.nixlore.dev>
-In-Reply-To: <191025@nixpkgs.nixlore.dev>
-References: <191025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers: add passthru.updateScript
+Date: Tue, 20 Sep 2022 00:10:15 +0000
+Message-ID: <190929.c1251695572@nixpkgs.nixlore.dev>
+In-Reply-To: <190929@nixpkgs.nixlore.dev>
+References: <190929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191025#issuecomment-1251135252
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190929#issuecomment-1251695572
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problems for me
-
-@ofborg build python3Packages.rapidfuzz
+@ryantm Do we need to do something else for `nixpkgs-update` here? I can't see anything in the `r.ryantm` logs since this was merged?
