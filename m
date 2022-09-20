@@ -1,35 +1,21 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] superTux: set meta.mainProgram
-Date: Tue, 20 Sep 2022 15:43:03 +0000
-Message-ID: <192095.patch.357e6335ed33@nixpkgs.nixlore.dev>
-In-Reply-To: <192095@nixpkgs.nixlore.dev>
-References: <192095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.05] firefox-unwrapped: 104.0.2 -> 105.0; firefox-esr-102-unwrapped: 102.2.0esr -> 102.3.0esr
+Date: Tue, 20 Sep 2022 15:47:13 +0000
+Message-ID: <192093.c1252552246@nixpkgs.nixlore.dev>
+In-Reply-To: <192093@nixpkgs.nixlore.dev>
+References: <192093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192095/commits/357e6335ed33f85e3c2a7897e2fb7085eac39f30
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192093#issuecomment-1252552246
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also use https for homepage
----
- pkgs/games/supertux/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
-index 227cfdcb6dc8..679500f974c3 100644
---- a/pkgs/games/supertux/default.nix
-+++ b/pkgs/games/supertux/default.nix
-@@ -58,9 +58,10 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Classic 2D jump'n run sidescroller game";
--    homepage = "http://supertux.github.io/";
-+    homepage = "https://supertux.github.io/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ pSub ];
-     platforms = with platforms; linux;
-+    mainProgram = "supertux2";
-   };
- }
+```
+ 0:18.85(B ERROR: Rust compiler 1.60.0 is too old.(B(B
+ 0:18.85(B (B(B
+ 0:18.85(B To compile Rust language sources please install at least(B(B
+ 0:18.85(B version 1.61.0 of the 'rustc' toolchain (or, if using nightly,(B(B
+ 0:18.85(B at least one version newer than 1.61.0) and make sure it is(B(B
+ 0:18.85(B first in your path.(B(B
