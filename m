@@ -1,43 +1,73 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "Dmitry Ivankov" <dmitry.ivankov@cognite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
-Date: Tue, 20 Sep 2022 14:56:46 +0000
-Message-ID: <192089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bazel: 5.2.0 -> 5.3.1
+Date: Tue, 20 Sep 2022 14:56:47 +0000
+Message-ID: <192089.patch.214ea931f08a@nixpkgs.nixlore.dev>
+In-Reply-To: <192089@nixpkgs.nixlore.dev>
+References: <192089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089/commits/214ea931f08ac87ed33212c3fb3c9fc4852a937b
 X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://blog.bazel.build/2022/08/23/bazel-5.3.html
-
-to superceed https://github.com/NixOS/nixpkgs/pull/187943 (5.3.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192089
-base-commit: 19aa0eb4dec3c60436387771057de998298b3cd6
+ pkgs/development/python-modules/tensorflow/default.nix      | 6 +++---
+ pkgs/development/tools/bazel-watcher/default.nix            | 2 +-
+ .../tools/build-managers/bazel/bazel_5/default.nix          | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 338affcbf156..7d87689a3e6e 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -369,13 +369,13 @@ let
+     fetchAttrs = {
+       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+       sha256 = if cudaSupport then
+-        "sha256-KtVReqHL3zxE8TPrqIerSOt59Mgke/ftoFZKMzgX/u8="
++        "sha256-KtVReqHL3zxE8TPrqIerSOt59Mgke/ftoFZKMzgX/u1="
+       else
+         if stdenv.isDarwin then
+           # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
+-          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
++          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr1="
+         else
+-          "sha256-zH3xNFEU2JR0Ww8bpD4mCiorGtao0WVPP4vklVMgS4A=";
++          "sha256-/oP3+S1p2njHrl/PqIq2NfYm+5cn+jOeLHTTMf64pcA=";
+     };
+ 
+     buildAttrs = {
+diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+index 816326489d8c..e431c39a385a 100644
+--- a/pkgs/development/tools/bazel-watcher/default.nix
++++ b/pkgs/development/tools/bazel-watcher/default.nix
+@@ -81,7 +81,7 @@ buildBazelPackage rec {
+       rm -rf $bazelOut/external/com_google_protobuf
+     '';
+ 
+-    sha256 = "sha256-R+Hc9ldYcKgAXETKr2+Hk7IrjJ93WkrjyJ1SQRoM9V4=";
++    sha256 = "sha256-ea3hAvcjXEazigWlSY54O7deZEskZtZG3j4e+qDlx7o=";
+   };
+ 
+   buildAttrs = {
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index 491a02d74d0d..dc1264404434 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+@@ -26,12 +26,12 @@
+ }:
+ 
+ let
+-  version = "5.2.0";
++  version = "5.3.1";
+   sourceRoot = ".";
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "sha256-ggqU27FAce1tjCZs8MCA7LJlpe6mUwdXlInEZiwtWCo=";
++    sha256 = "sha256-GEhucVLKJrJlhemypvSfMysRYxDTt+W3BYPx8fJLuK4=";
+   };
+ 
+   # Update with `eval $(nix-build -A bazel_5.updater)`,
