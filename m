@@ -1,43 +1,25 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lapce: 0.1.2 -> 0.2.0
-Date: Tue, 20 Sep 2022 16:33:50 +0000
-Message-ID: <189571.c1252609999@nixpkgs.nixlore.dev>
-In-Reply-To: <189571@nixpkgs.nixlore.dev>
-References: <189571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-packages: use findutils from buildPackages in hooks
+Date: Tue, 20 Sep 2022 16:37:18 +0000
+Message-ID: <189603.rc975592801@nixpkgs.nixlore.dev>
+In-Reply-To: <189603.rc975270337@nixpkgs.nixlore.dev>
+References: <189603@nixpkgs.nixlore.dev> <189603.rc975270337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189571#issuecomment-1252609999
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189603#discussion_r975592801
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it to build locally by using a more recent commit than 0.2.0, and it works nicely. Also had to add gtk-schema dirs. Here's the override if anyone wants to try it or refine it into update material.
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -107,7 +106,7 @@ in rec {
+>        };
+>      } ./python-imports-check-hook.sh) {};
+>  
+> -  pythonNamespacesHook = callPackage ({}:
+> +  pythonNamespacesHook = callPackage ({ findutils }:
+>      makeSetupHook {
+>        name = "python-namespaces-hook.sh";
 
-```nix
-  lapce = prev.lapce.overrideAttrs (old: rec {
-    pname = "lapce";
-    version = "0.2.0";
-
-    src = prev.fetchFromGitHub {
-      owner = "lapce";
-      repo = "lapce";
-      rev = "7867f5050e9d3102121b5746de77805324d3b07f";
-      sha256 = "sha256-qm5HDBSMTPS3lLvaNFie+SPAf4fHirn1qAHHQRZ5xIg=";
-    };
-
-    cargoDeps = old.cargoDeps.overrideAttrs (_: {
-      inherit src;
-      name = "${pname}-${version}-vendor.tar.gz";
-      outputHash = "sha256-k/CVJ1TGD3/L/m53bxV6J4zckTDfzT0IiUzgyRDI2BE=";
-    });
-    
-    nativeBuildInputs = old.nativeBuildInputs ++ [prev.makeWrapper];
-    
-    postInstall = ''
-      install -Dm0644 $src/extra/images/logo.svg $out/share/icons/hicolor/scalable/apps/lapce.svg
-      wrapProgram $out/bin/lapce \
-        --prefix XDG_DATA_DIRS : "${prev.gtk3}/share/gsettings-schemas/${prev.gtk3.name}/"
-    '';
-  });
-```
+not necessary, please undo this change. findutils is already substituted below
