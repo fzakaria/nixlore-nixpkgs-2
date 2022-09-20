@@ -1,15 +1,17 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.400 -> 6.0.401
-Date: Tue, 20 Sep 2022 21:32:05 +0000
-Message-ID: <191962.r1114499685@nixpkgs.nixlore.dev>
-In-Reply-To: <191962@nixpkgs.nixlore.dev>
-References: <191962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
+Date: Tue, 20 Sep 2022 21:39:47 +0000
+Message-ID: <191729.c1252943645@nixpkgs.nixlore.dev>
+In-Reply-To: <191729@nixpkgs.nixlore.dev>
+References: <191729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191962#pullrequestreview-1114499685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#issuecomment-1252943645
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Left you some comments.
+> The only package that uses wxgtk-gtk2 that I found is audacity-gtk2, but audacity-gtk3 works too. If there isn't any problem, I think it's better to remove audacity-gtk2 and remove wxgtk-gtk2.
+
+Agreed, we should try to move away from any gtk2-based packages. Because of that I think not including gtk2 support in this newer version is preferable.
