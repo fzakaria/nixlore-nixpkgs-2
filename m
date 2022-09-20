@@ -1,15 +1,15 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ydotool: module init
-Date: Tue, 20 Sep 2022 17:14:15 +0000
-Message-ID: <191911.c1252658249@nixpkgs.nixlore.dev>
-In-Reply-To: <191911@nixpkgs.nixlore.dev>
-References: <191911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_webkitgtk:_2.36.7_=E2=86=92_2.38.0?=
+Date: Tue, 20 Sep 2022 17:35:24 +0000
+Message-ID: <191931.merged.1663695324@nixpkgs.nixlore.dev>
+In-Reply-To: <191931@nixpkgs.nixlore.dev>
+References: <191931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191911#issuecomment-1252658249
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191931
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry i didn't check existing PR;s before but found https://github.com/NixOS/nixpkgs/pull/107210 just now.
+Merged into master as 225103487a8f2ba013584d689844cca3e80ecc0b.
