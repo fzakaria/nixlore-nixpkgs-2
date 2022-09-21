@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: Fix STEP format support
-Date: Wed, 21 Sep 2022 11:54:16 +0000
-Message-ID: <191824.c1253599717@nixpkgs.nixlore.dev>
-In-Reply-To: <191824@nixpkgs.nixlore.dev>
-References: <191824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-esr-91-unwrapped: drop
+Date: Wed, 21 Sep 2022 13:01:19 +0000
+Message-ID: <191727.c1253678363@nixpkgs.nixlore.dev>
+In-Reply-To: <191727@nixpkgs.nixlore.dev>
+References: <191727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191824#issuecomment-1253599717
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191727#issuecomment-1253678363
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into whether we can move it out into a better location.
-
-https://github.com/prusa3d/PrusaSlicer/blob/stable/src/libslic3r/Format/STEP.cpp#L38-L43
+So, we won't add dummy attributes with `throw`?
