@@ -1,41 +1,65 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lapce: 0.1.2 -> unstable-2022-09-21
-Date: Wed, 21 Sep 2022 01:40:08 +0000
-Message-ID: <192163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update lapce 0.1.2 -> unstable-2022-09-21
+Date: Wed, 21 Sep 2022 01:40:09 +0000
+Message-ID: <192163.patch.5d543bf6960c@nixpkgs.nixlore.dev>
+In-Reply-To: <192163@nixpkgs.nixlore.dev>
+References: <192163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163/commits/5d543bf6960c1ec977be00e32ca13d1b21fb2439
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/lapce/lapce/releases/tag/v0.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192163
-base-commit: 77e90cd16d2cfeba7cbf474f6f21e63149bbf307
+ pkgs/applications/editors/lapce/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+index 715b7ee9c68c..c67abdda98f5 100644
+--- a/pkgs/applications/editors/lapce/default.nix
++++ b/pkgs/applications/editors/lapce/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , rustPlatform
+ , cmake
+ , pkg-config
+@@ -17,26 +18,29 @@
+ , ApplicationServices
+ , Carbon
+ , AppKit
++, wrapGAppsHook
++, gobject-introspection
+ }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "lapce";
+-  version = "0.1.2";
++  version = "unstable-2022-09-21";
+ 
+   src = fetchFromGitHub {
+     owner = "lapce";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-jH473FdBI3rGt90L3WwMDPP8M3w0rtG5D758ceCMw94=";
++    rev = "c5a924ef34250e9117e2b57c19c1f29f6b9b3ea7";
++    sha256 = "sha256-0nAUbtokDgSxPcJCa9xGM8Rpbu282o7OHAQtAfdNmJU=";
+   };
+ 
+-  cargoSha256 = "sha256-0Kya2KcyBDlt0TpFV60VAA3+JPfwId/+k8k+H97EhB0=";
++  cargoSha256 = "sha256-uIFC5x8TzsvTGylQ0AttIRAUWU0k0P7UeF96vUc7cKw=";
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     perl
+     copyDesktopItems
++    wrapGAppsHook # FIX: No GSettings schemas are installed on the system
++    gobject-introspection
+   ];
+ 
+   # Get openssl-sys to use pkg-config
