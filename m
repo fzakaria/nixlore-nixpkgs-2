@@ -1,27 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: Add auto-updater script
-Date: Wed, 21 Sep 2022 15:53:03 +0000
-Message-ID: <192265.rc976689891@nixpkgs.nixlore.dev>
-In-Reply-To: <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
-References: <192265@nixpkgs.nixlore.dev> <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.elasticsearch: Remove notice about breakage
+Date: Wed, 21 Sep 2022 15:53:25 +0000
+Message-ID: <192268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192265#discussion_r976689891
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192268
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-> @@ -64,4 +64,20 @@ stdenvNoCC.mkDerivation rec {
-> [...]
-> +      FORMATTED_OLD="bun-v${version}"
-> +      if [[ "${FORMATTED_OLD}" = "$NEW_VERSION" ]]; then
-> +          echo "The new version same as the old version."
-> +          exit 0
-> +      fi
-> +      USABLE_NEW_VERSION = printf '%s\n' "${NEW_VERSION//bun-v/}"
-> +      for platform in ${lib.escapeShellArgs meta.platforms}; do
-> +        update-source-version "bun" "0" "${lib.fakeSha256}" --source-key="sources.$platform"
+###### Description of changes
+Remove an old comment about future version breakage, which isn't needed anymore, since we're not packaging the OSS version of elasticsearch (as it no longer exists).
 
-You need to have `sources` attribute containing the per-platform sources for this to work. You can add it to `passthru` too.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192268
+base-commit: 0ba6b83dd3200858f0ea2860e54248de2129a0c8
