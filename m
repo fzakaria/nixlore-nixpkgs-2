@@ -1,42 +1,42 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] exercism: 3.0.13 -> 3.1.0
+Subject: [PATCH 1/1] lightningcss: 1.15.1 -> 1.16.0
 Date: Wed, 21 Sep 2022 22:29:51 +0000
-Message-ID: <192316.patch.0b0a6816be26@nixpkgs.nixlore.dev>
-In-Reply-To: <192316@nixpkgs.nixlore.dev>
-References: <192316@nixpkgs.nixlore.dev>
+Message-ID: <192317.patch.ce18748983e2@nixpkgs.nixlore.dev>
+In-Reply-To: <192317@nixpkgs.nixlore.dev>
+References: <192317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/0b0a6816be262104f476025a370d8ce740d9b433
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192317/commits/ce18748983e21a51de91a1648263fc2d30dd1d1c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/exercism/default.nix | 6 +++---
+ pkgs/development/tools/lightningcss/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
-index 79420eacec82..f13d45059473 100644
---- a/pkgs/applications/misc/exercism/default.nix
-+++ b/pkgs/applications/misc/exercism/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+index b05f8c402ba0..d9cdfe21ad74 100644
+--- a/pkgs/development/tools/lightningcss/default.nix
++++ b/pkgs/development/tools/lightningcss/default.nix
+@@ -6,16 +6,16 @@
  
- buildGoModule rec {
-   pname = "exercism";
--  version = "3.0.13";
-+  version = "3.1.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "lightningcss";
+-  version = "1.15.1";
++  version = "1.16.0";
  
    src = fetchFromGitHub {
-     owner  = "exercism";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "17gvz9a0sn4p36hf4l77bxhhfipf4x998iay31layqwbnzmb4xy7";
-+    sha256 = "sha256-9GdkQaxYvxMGI5aFwUtQnctjpZfjZaKP3CsMjC/ZBSo";
+     owner = "parcel-bundler";
+     repo = "lightningcss";
+     rev = "v${version}";
+-    sha256 = "sha256-VRRSi4VF58E+d8cpX/shb4lBVBeTXHAaHJriTYYte/8=";
++    sha256 = "sha256-ze8+/34KeSQi2ftcpJYjF/EEFKYxkYijkpf+5eTo0Nk=";
    };
  
--  vendorSha256 = "0b2m9xkac60k5rbxmb03cxf530m23av14pnsjk8067l998sm4vqi";
-+  vendorSha256 = "sha256-EW9SNUqJHgPQlNpeErYaooJRXGcDrNpXLhMYpmZPVSw";
+-  cargoSha256 = "sha256-duGCc+tWJ2J4wJL2ErZ3bGslxBERH0Xrb2taVaEOdas=";
++  cargoSha256 = "sha256-4lJi1jCJoJdOz+NrlXS4O59rSq9Mz4e4O3zFNE/v+dE=";
  
-   doCheck = false;
+   buildFeatures = [ "cli" ];
  
