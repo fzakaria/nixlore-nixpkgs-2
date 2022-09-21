@@ -1,50 +1,17 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openalSoft: remove leaked reference to pipewire.dev output
-Date: Wed, 21 Sep 2022 01:58:41 +0000
-Message-ID: <192165.patch.3c0d96a18dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <192165@nixpkgs.nixlore.dev>
-References: <192165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt-6/modules/qtbase: add systemdSupport parameter
+Date: Wed, 21 Sep 2022 01:59:06 +0000
+Message-ID: <192057.c1253112647@nixpkgs.nixlore.dev>
+In-Reply-To: <192057@nixpkgs.nixlore.dev>
+References: <192057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192165/commits/3c0d96a18dbf5fa018e580a69b88e6c5e952235e
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192057#issuecomment-1253112647
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The compiled library ends up containing a path to a pipewire.dev header
-file, which is an unnecessary reference. Manually get rid of it.
----
- pkgs/development/libraries/openal-soft/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> Notice that udev is also systemd under the hood, better check if that matters.
 
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index fa1d5af48042..05fcee876f29 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, removeReferencesTo
- , alsaSupport ? !stdenv.isDarwin, alsa-lib
- , dbusSupport ? !stdenv.isDarwin, dbus
- , pipewireSupport ? !stdenv.isDarwin, pipewire
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pkg-config removeReferencesTo ];
- 
-   buildInputs = lib.optional alsaSupport alsa-lib
-     ++ lib.optional dbusSupport dbus
-@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
-     "-DOSS_INCLUDE_DIR=${stdenv.cc.libc}/include"
-   ];
- 
-+  postInstall = lib.optional pipewireSupport ''
-+    remove-references-to -t ${pipewire.dev} $(readlink -f $out/lib/*.so)
-+  '';
-+
-   meta = with lib; {
-     description = "OpenAL alternative";
-     homepage = "https://kcat.strangesoft.net/openal.html";
+Ah yes, I keep forgetting about that.  Such a footgun.  Why can't we just call `udev` `udev` anymore...
