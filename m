@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/listmonk: init module
-Date: Wed, 21 Sep 2022 21:36:42 +0000
-Message-ID: <188949.rc977006040@nixpkgs.nixlore.dev>
-In-Reply-To: <188949.rc975940465@nixpkgs.nixlore.dev>
-References: <188949@nixpkgs.nixlore.dev> <188949.rc975940465@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 21:42:03 +0000
+Message-ID: <188949.merged.1663796523@nixpkgs.nixlore.dev>
+In-Reply-To: <188949@nixpkgs.nixlore.dev>
+References: <188949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r977006040
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
-> @@ -0,0 +1,223 @@
-> [...]
-> +        Type = "exec";
-> +        EnvironmentFile = mkIf (cfg.secretFile != null) [ cfg.secretFile ];
-> +        ExecStartPre = [
-> +          # StateDirectory cannot be used when DynamicUser = true is set this way.
-> +          # Indeed, it will try to create all the folders and realize one of them already exist.
-> +          # Therefore, we have to create it ourselves.
-> +          # $STATE_DIRECTORY is not available at this step.
-> +          ''${pkgs.coreutils}/bin/mkdir -p "''${STATE_DIRECTORY}/listmonk/uploads"''
-
-Thanks!
+Merged into master as fad61ad09cd5cd9ec67ff1be1c9f2ad736111c05.
