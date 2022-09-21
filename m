@@ -1,32 +1,23 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Milo123459" <Milo123459@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tmate-ssh-server: use optionals
-Date: Wed, 21 Sep 2022 15:57:33 +0000
-Message-ID: <192270.patch.3ded2110c110@nixpkgs.nixlore.dev>
-In-Reply-To: <192270@nixpkgs.nixlore.dev>
-References: <192270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: Add auto-updater script
+Date: Wed, 21 Sep 2022 15:58:30 +0000
+Message-ID: <192265.rc976698893@nixpkgs.nixlore.dev>
+In-Reply-To: <192265.rc976695231@nixpkgs.nixlore.dev>
+References: <192265@nixpkgs.nixlore.dev> <192265.rc976695231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270/commits/3ded2110c1106aba406a491e4e7cb4de68791558
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192265#discussion_r976698893
+X-GitHub-Login: Milo123459
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
----
- nixos/modules/services/networking/tmate-ssh-server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -52,7 +52,7 @@ stdenvNoCC.mkDerivation rec {
+>    meta = with lib; {
+>      homepage = "https://bun.sh";
+>      changelog = "https://github.com/Jarred-Sumner/bun/releases/tag/bun-v${version}";
+> -    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one";
+> +    description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one";
 
-diff --git a/nixos/modules/services/networking/tmate-ssh-server.nix b/nixos/modules/services/networking/tmate-ssh-server.nix
-index 1707b18cb591..1b8f6662ef4c 100644
---- a/nixos/modules/services/networking/tmate-ssh-server.nix
-+++ b/nixos/modules/services/networking/tmate-ssh-server.nix
-@@ -62,7 +62,7 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ cfg.port ] else [ ];
-+    networking.firewall.allowedTCPPorts = optionals cfg.openFirewall [ cfg.port ];
- 
-     services.tmate-ssh-server = {
-       advertisedPort = mkDefault cfg.port;
+Not sure, my editor seems to have automatically done that, even when I didn't tell it to.
