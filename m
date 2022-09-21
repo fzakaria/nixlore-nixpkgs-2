@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macchina: 6.1.4 -> 6.1.5
-Date: Wed, 21 Sep 2022 23:09:02 +0000
-Message-ID: <192318.merged.1663801742@nixpkgs.nixlore.dev>
-In-Reply-To: <192318@nixpkgs.nixlore.dev>
-References: <192318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] lighttpd: 1.4.66 -> 1.4.67
+Date: Wed, 21 Sep 2022 23:09:22 +0000
+Message-ID: <192271.merged.1663801762@nixpkgs.nixlore.dev>
+In-Reply-To: <192271@nixpkgs.nixlore.dev>
+References: <192271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192318
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192271
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2e5117c30bfef63305e0242d6f6229db84982ba.
+Merged into release-22.05 as a0d6c6d8ed3e904f7fe0135f580a666829d57ae8.
