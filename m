@@ -1,15 +1,17 @@
-From: "evan-goode" <evan-goode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] processing: 3 -> 4
-Date: Tue, 20 Sep 2022 23:09:27 +0000
-Message-ID: <145778.c1253005033@nixpkgs.nixlore.dev>
-In-Reply-To: <145778@nixpkgs.nixlore.dev>
-References: <145778@nixpkgs.nixlore.dev>
+Subject: Re: yarn sets $NODE env variable to the node version from nix which breaks some usages
+Date: Wed, 21 Sep 2022 01:20:02 +0000
+Message-ID: <145634.c1253082150@nixpkgs.nixlore.dev>
+In-Reply-To: <145634@nixpkgs.nixlore.dev>
+References: <145634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145778#issuecomment-1253005033
-X-GitHub-Login: evan-goode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634#issuecomment-1253082150
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a new PR for Processing 4.0.1: https://github.com/NixOS/nixpkgs/pull/192148.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-use-pnpm-with-recent-nodejs/21867/1
