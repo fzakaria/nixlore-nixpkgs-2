@@ -1,47 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: fix cross compilation
-Date: Wed, 21 Sep 2022 02:39:35 +0000
-Message-ID: <192173.patch.f412bce03a63@nixpkgs.nixlore.dev>
-In-Reply-To: <192173@nixpkgs.nixlore.dev>
-References: <192173@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Pantheon: libsoup_3 build fixes
+Date: Wed, 21 Sep 2022 02:41:59 +0000
+Message-ID: <192174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192173/commits/f412bce03a634406d929b22e615765a65ef61606
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192174
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Continuation of #185252 
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 0e176e1971e8..7f4b42351ff0 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+{ stdenv, lib, buildGoModule, fetchFromGitHub, installShellFiles, buildPackages }:
- 
- buildGoModule rec {
-   pname = "hugo";
-@@ -25,13 +25,13 @@ buildGoModule rec {
- 
-   ldflags = [ "-s" "-w" "-X github.com/gohugoio/hugo/common/hugo.vendorInfo=nixpkgs" ];
- 
--  postInstall = ''
--    $out/bin/hugo gen man
-+  postInstall = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
-+    ${emulator} $out/bin/hugo gen man
-     installManPage man/*
-     installShellCompletion --cmd hugo \
--      --bash <($out/bin/hugo completion bash) \
--      --fish <($out/bin/hugo completion fish) \
--      --zsh <($out/bin/hugo completion zsh)
-+      --bash <(${emulator} $out/bin/hugo completion bash) \
-+      --fish <(${emulator} $out/bin/hugo completion fish) \
-+      --zsh  <(${emulator} $out/bin/hugo completion zsh)
-   '';
- 
-   meta = with lib; {
+Many patches in this PR are not merged on upstream yet and any reviews to upstream PRs are appreciated.
+
+##### How to test
+
+https://github.com/bobby285271/test-pantheon
+
+##### Status
+
+All changes in this PR have been cherry-picked to the gnome branch. Scroll to bottom to see latest known issues.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192174
+base-commit: 928aff7893b611c7e12b29789c062dc0d6f1d7df
