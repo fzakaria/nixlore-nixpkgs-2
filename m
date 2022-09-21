@@ -1,41 +1,57 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "Cody P Schafer" <dev@codyps.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: enable videotoolbox for hw accelerated encode on darwin
-Date: Wed, 21 Sep 2022 03:07:57 +0000
-Message-ID: <192175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: enable videotoolbox for hw accelerated encode on darwin
+Date: Wed, 21 Sep 2022 03:07:58 +0000
+Message-ID: <192175.patch.8b56c422e4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <192175@nixpkgs.nixlore.dev>
+References: <192175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192175/commits/8b56c422e4c10ccadef50f4747d4a79e79059ba6
 X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Plain ffmpeg already includes VideoToolbox, but ffmpeg-full is missing the VideoToolbox dependency, resulting in it lacking hw accelerated encoding on darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Plain ffmpeg already includes this, but ffmpeg-full was missing the
+VideoToolbox dependency, resulting in it lacking hw accelerated encoding
+on darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192175
-base-commit: 490f918fe65e5f53c48e509582f489e1e2d522e7
+ pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index e4c6d4b013c6..b9fd88d86561 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -154,7 +154,7 @@
+  *  Darwin frameworks
+  */
+ , Cocoa, CoreAudio, CoreServices, AVFoundation, MediaToolbox
+-, VideoDecodeAcceleration
++, VideoDecodeAcceleration, VideoToolbox
+ }:
+ 
+ /* Maintainer notes:
+@@ -454,7 +454,7 @@ stdenv.mkDerivation rec {
+     ++ optional (nvdec || nvenc) nv-codec-headers
+     ++ optional cuda-llvm clang
+     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
+-                                   MediaToolbox VideoDecodeAcceleration
++                                   MediaToolbox VideoDecodeAcceleration VideoToolbox
+                                    libiconv ];
+ 
+   buildFlags = [ "all" ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 769d249e006b..23a97234e700 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18217,7 +18217,7 @@ with pkgs;
+     samba = if stdenv.isDarwin then null else samba;
+     inherit (darwin.apple_sdk.frameworks)
+       Cocoa CoreServices CoreAudio AVFoundation MediaToolbox
+-      VideoDecodeAcceleration;
++      VideoDecodeAcceleration VideoToolbox;
+   };
+ 
+   ffmpeg_5-full = ffmpeg-full.override {
