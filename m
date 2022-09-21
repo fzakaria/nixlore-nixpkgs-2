@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "0x715C" <0x715C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: Upgrade tesseract; python3Packages.ocrmypdf: Upgrade tesseract
-Date: Wed, 21 Sep 2022 22:18:09 +0000
-Message-ID: <192249.c1254288369@nixpkgs.nixlore.dev>
-In-Reply-To: <192249@nixpkgs.nixlore.dev>
-References: <192249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lapce: 0.1.2 -> unstable-2022-09-21
+Date: Wed, 21 Sep 2022 22:22:26 +0000
+Message-ID: <192163.r1116156439@nixpkgs.nixlore.dev>
+In-Reply-To: <192163@nixpkgs.nixlore.dev>
+References: <192163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192249#issuecomment-1254288369
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163#pullrequestreview-1116156439
+X-GitHub-Login: 0x715C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unpaper should be marked gpl2Only, I think.
+Approved.
+
+Reviewed-by: 0x715C <0x715C@users.noreply.github.com>
