@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.0.7 -> 1.0.8
-Date: Wed, 21 Sep 2022 00:15:31 +0000
-Message-ID: <192030.merged.1663719331@nixpkgs.nixlore.dev>
-In-Reply-To: <192030@nixpkgs.nixlore.dev>
-References: <192030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: add missing mkdir to caCertificates derivation
+Date: Wed, 21 Sep 2022 00:20:00 +0000
+Message-ID: <191988.merged.1663719600@nixpkgs.nixlore.dev>
+In-Reply-To: <191988@nixpkgs.nixlore.dev>
+References: <191988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192030
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191988
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9125d3bf2883bb5cba036896cd3b9c4f5fb41926.
+Merged into master as 97f6e8b3e63837ebd54e5401c1be2a3ba4d44638.
