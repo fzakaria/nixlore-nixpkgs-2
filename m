@@ -1,155 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] mariadb: patch release
-Date: Wed, 21 Sep 2022 21:04:16 +0000
-Message-ID: <192294.c1254226107@nixpkgs.nixlore.dev>
-In-Reply-To: <192294@nixpkgs.nixlore.dev>
-References: <192294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.18 -> 9.2.19
+Date: Wed, 21 Sep 2022 21:06:07 +0000
+Message-ID: <192303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192294#issuecomment-1254226107
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192303
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Update `angr` stack to 9.2.19
 
-  73 packages marked as broken and skipped:
+###### Things done
 
-- libsForQt512.akonadi
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadi-calendar-tools
-- libsForQt512.akonadi-contacts
-- libsForQt512.akonadi-import-wizard
-- libsForQt512.akonadi-mime
-- libsForQt512.akonadi-notes
-- libsForQt512.akonadi-search
-- libsForQt512.akonadiconsole
-- libsForQt512.akregator
-- libsForQt512.calendarsupport
-- libsForQt512.eventviews
-- libsForQt512.incidenceeditor
-- libsForQt512.kaddressbook
-- libsForQt512.kalarm
-- libsForQt512.kalendar
-- libsForQt512.kdepim-addons
-- libsForQt512.kdepim-runtime
-- libsForQt512.kgpg
-- libsForQt512.kmail
-- libsForQt512.kmail-account-wizard
-- libsForQt512.kmailtransport
-- libsForQt512.knotes
-- libsForQt512.kontact
-- libsForQt512.korganizer
-- libsForQt512.libgravatar
-- libsForQt512.libkdepim
-- libsForQt512.libksieve
-- libsForQt512.mailcommon
-- libsForQt512.mailimporter
-- libsForQt512.mbox-importer
-- libsForQt512.messagelib
-- libsForQt512.pim-data-exporter
-- libsForQt512.pim-sieve-editor
-- libsForQt512.pimcommon
-- libsForQt512.zanshin
-- libsForQt514.akonadi
-- libsForQt514.akonadi-calendar
-- libsForQt514.akonadi-calendar-tools
-- libsForQt514.akonadi-contacts
-- libsForQt514.akonadi-import-wizard
-- libsForQt514.akonadi-mime
-- libsForQt514.akonadi-notes
-- libsForQt514.akonadi-search
-- libsForQt514.akonadiconsole
-- libsForQt514.akregator
-- libsForQt514.calendarsupport
-- libsForQt514.eventviews
-- libsForQt514.incidenceeditor
-- libsForQt514.kaddressbook
-- libsForQt514.kalarm
-- libsForQt514.kalendar
-- libsForQt514.kdepim-addons
-- libsForQt514.kdepim-runtime
-- libsForQt514.kgpg
-- libsForQt514.kmail
-- libsForQt514.kmail-account-wizard
-- libsForQt514.kmailtransport
-- libsForQt514.knotes
-- libsForQt514.kontact
-- libsForQt514.korganizer
-- libsForQt514.libgravatar
-- libsForQt514.libkdepim
-- libsForQt514.libksieve
-- libsForQt514.mailcommon
-- libsForQt514.mailimporter
-- libsForQt514.mbox-importer
-- libsForQt514.messagelib
-- libsForQt514.pim-data-exporter
-- libsForQt514.pim-sieve-editor
-- libsForQt514.pimcommon
-- libsForQt514.zanshin
-- unixODBCDrivers.mysql
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages failed to build:
-
-- kmymoney
-- snabb
-
-  56 packages built:
-
-- automysqlbackup
-- calligra
-- diesel-cli
-- digikam
-- libsForQt5.akonadi
-- libsForQt5.akonadi-calendar
-- libsForQt5.akonadi-calendar-tools
-- libsForQt5.akonadi-contacts
-- libsForQt5.akonadi-import-wizard
-- libsForQt5.akonadi-mime
-- libsForQt5.akonadi-notes
-- libsForQt5.akonadi-search
-- libsForQt5.akonadiconsole
-- libsForQt5.akregator
-- libsForQt5.calendarsupport
-- libsForQt5.eventviews
-- libsForQt5.incidenceeditor
-- libsForQt5.kaddressbook
-- libsForQt5.kalarm
-- libsForQt5.kalendar
-- libsForQt5.kdepim-addons
-- libsForQt5.kdepim-runtime
-- libsForQt5.kgpg
-- libsForQt5.kmail
-- libsForQt5.kmail-account-wizard
-- libsForQt5.kmailtransport
-- libsForQt5.knotes
-- libsForQt5.kontact
-- libsForQt5.korganizer
-- libsForQt5.libgravatar
-- libsForQt5.libkdepim
-- libsForQt5.libksieve
-- libsForQt5.mailcommon
-- libsForQt5.mailimporter
-- libsForQt5.mbox-importer
-- libsForQt5.messagelib
-- libsForQt5.pim-data-exporter
-- libsForQt5.pim-sieve-editor
-- libsForQt5.pimcommon
-- libsForQt5.zanshin
-- lua51Packages.luadbi-mysql
-- lua52Packages.luadbi-mysql
-- lua53Packages.luadbi-mysql
-- luajitPackages.luadbi-mysql
-- mariadb
-- mariadb_107
-- mariadb_108
-- ocamlPackages.caqti-driver-mariadb
-- ocamlPackages.mariadb
-- perl532Packages.MySQLDiff
-- perl534Packages.MySQLDiff
-- shmig
-- sogo
-- sope
-- trojita
-- zoneminder
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192303
+base-commit: 55ebfc59e08a536970a1088a5de839320aeeab41
