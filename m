@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nil: init at unstable-2022-09-10
-Date: Tue, 20 Sep 2022 08:01:42 +0000
-Message-ID: <190594.c1251985920@nixpkgs.nixlore.dev>
-In-Reply-To: <190594@nixpkgs.nixlore.dev>
-References: <190594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldmud: init at 3.6.6
+Date: Wed, 21 Sep 2022 17:04:34 +0000
+Message-ID: <190682.rc976786990@nixpkgs.nixlore.dev>
+In-Reply-To: <190682.patch.0650000314d6@nixpkgs.nixlore.dev>
+References: <190682@nixpkgs.nixlore.dev> <190682.patch.0650000314d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190594#issuecomment-1251985920
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#discussion_r976786990
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/ldmud/default.nix b/pkgs/games/ldmud/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    export CPPFLAGS="-I${lib.getDev libmysqlclient}/include/mysql"
+> +    export LDFLAGS="-L${libmysqlclient}/lib/mysql"
+> +  '';
+> +
+> +  installTargets = [ "install-driver" "install-utils" "install-headers" ];
+> +
+> +  postInstall = ''
+> +    mkdir -p "$out/share/"; cp -v ../COPYRIGHT $out/share/;
 
-https://discourse.nixos.org/t/nil-yet-another-new-language-server-for-nix/21843/1
+```suggestion
+    mkdir -p "$out/share/"
+    cp -v ../COPYRIGHT $out/share/
+```
