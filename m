@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.7.2 -> 4.7.3
-Date: Wed, 21 Sep 2022 16:43:39 +0000
-Message-ID: <192272.merged.1663778619@nixpkgs.nixlore.dev>
-In-Reply-To: <192272@nixpkgs.nixlore.dev>
-References: <192272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] pdns-recursor: 4.7.2 -> 4.7.3
+Date: Wed, 21 Sep 2022 16:48:57 +0000
+Message-ID: <192275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192272
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192275
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24f881299bf9e0eb74591f82a44629ca1eab471f.
+Bot-based backport to `release-22.05`, triggered by a label in #192272.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192275
+base-commit: 9bdbbaa634aa666eb6a27096bdcb991c59181244
