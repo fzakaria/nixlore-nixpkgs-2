@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pcscd: allow use without polkit
-Date: Wed, 21 Sep 2022 08:24:45 +0000
-Message-ID: <189718.rc976196206@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 08:37:18 +0000
+Message-ID: <189718.rc976209847@nixpkgs.nixlore.dev>
 In-Reply-To: <189718.rc975953956@nixpkgs.nixlore.dev>
 References: <189718@nixpkgs.nixlore.dev> <189718.rc975953956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718#discussion_r976196206
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718#discussion_r976209847
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  ] else [
 > -    "--disable-libsystemd"
 
-Notice the `lib.enableFeature stdenv.isLinux "systemd"` above: it should be equivalent but cleaner..
+Ah, I see.  (Please mark this resolved).
