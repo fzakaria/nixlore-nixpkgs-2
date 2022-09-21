@@ -1,62 +1,41 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eventstore: add updateScript
-Date: Wed, 21 Sep 2022 14:27:17 +0000
-Message-ID: <192257.patch.2cd8c29a7583@nixpkgs.nixlore.dev>
-In-Reply-To: <192257@nixpkgs.nixlore.dev>
-References: <192257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotnet-sdk_5: 5.0.403 -> 5.0.408
+Date: Wed, 21 Sep 2022 14:29:54 +0000
+Message-ID: <192258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192257/commits/2cd8c29a758383d5fbe831193dff30c0defc06ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192258
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/eventstore/default.nix |  2 ++
- pkgs/servers/nosql/eventstore/updater.sh  | 23 +++++++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100755 pkgs/servers/nosql/eventstore/updater.sh
+###### Description of changes
 
-diff --git a/pkgs/servers/nosql/eventstore/default.nix b/pkgs/servers/nosql/eventstore/default.nix
-index f0e4fca7dfd8..177525700b6a 100644
---- a/pkgs/servers/nosql/eventstore/default.nix
-+++ b/pkgs/servers/nosql/eventstore/default.nix
-@@ -71,6 +71,8 @@ buildDotnetModule rec {
-     kill "$PID";
-   '';
- 
-+  passthru.updateScript = ./updater.sh;
-+
-   meta = with lib; {
-     homepage = "https://geteventstore.com/";
-     description = "Event sourcing database with processing logic in JavaScript";
-diff --git a/pkgs/servers/nosql/eventstore/updater.sh b/pkgs/servers/nosql/eventstore/updater.sh
-new file mode 100755
-index 000000000000..85be2c8aa8cc
---- /dev/null
-+++ b/pkgs/servers/nosql/eventstore/updater.sh
-@@ -0,0 +1,23 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
-+# shellcheck shell=bash
-+
-+set -euo pipefail
-+
-+cd "$(dirname "${BASH_SOURCE[0]}")"
-+
-+deps_file="$(realpath "./deps.nix")"
-+
-+new_version="$(curl -s "https://api.github.com/repos/EventStore/EventStore/releases/latest" | jq -r '.name')"
-+new_version="${new_version#oss-v}"
-+old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
-+
-+if [[ "$new_version" == "$old_version" ]]; then
-+  echo "Already up to date!"
-+  exit 0
-+fi
-+
-+cd ../../../..
-+update-source-version eventstore "${new_version//v}"
-+
-+$(nix-build -A eventstore.fetch-deps --no-out-link) "$deps_file"
+Updated to the latest available version. Looks like we won't be getting rid of it for a while, due to dependant packages.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192258
+base-commit: 7e72f178f71d843fdb72384eb5c3a43d994ce1bf
