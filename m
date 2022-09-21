@@ -1,41 +1,63 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oven-media-engine: 0.13.2 -> 0.14.10
-Date: Wed, 21 Sep 2022 22:13:44 +0000
-Message-ID: <192314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oven-media-engine: 0.13.2 -> 0.14.10
+Date: Wed, 21 Sep 2022 22:13:45 +0000
+Message-ID: <192314.patch.2d582d641b52@nixpkgs.nixlore.dev>
+In-Reply-To: <192314@nixpkgs.nixlore.dev>
+References: <192314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192314/commits/2d582d641b52fad9386880118c618fb58c4c2a32
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes #162446
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192314
-base-commit: ace121e8992004db04d8136e5c2bc185abdd4c49
+ pkgs/servers/misc/oven-media-engine/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/misc/oven-media-engine/default.nix b/pkgs/servers/misc/oven-media-engine/default.nix
+index 76357bb4d8ab..2c49da684616 100644
+--- a/pkgs/servers/misc/oven-media-engine/default.nix
++++ b/pkgs/servers/misc/oven-media-engine/default.nix
+@@ -14,17 +14,18 @@
+ , srtp
+ , jemalloc
+ , pcre2
++, hiredis
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "oven-media-engine";
+-  version = "0.13.2";
++  version = "0.14.10";
+ 
+   src = fetchFromGitHub {
+     owner = "AirenSoft";
+     repo = "OvenMediaEngine";
+     rev = "v${version}";
+-    sha256 = "0lkpidx4r890mcdk9m69j4iahm7qr7w34h11w1nmi132v0rqm0h8";
++    sha256 = "09diqgv5pbv8igb4x9lzrmaf5ic1fd3m8y7rlpwh4w145qwjxc8y";
+   };
+ 
+   sourceRoot = "source/src";
+@@ -32,13 +33,17 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ bc pkg-config perl ];
+-  buildInputs = [ openssl srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid ];
++  buildInputs = [ openssl srt zlib ffmpeg libvpx libopus srtp jemalloc pcre2 libuuid hiredis ];
+ 
+   preBuild = ''
+     patchShebangs core/colorg++
+     patchShebangs core/colorgcc
+     patchShebangs projects/main/update_git_info.sh
+ 
++    sed -i -e 's/const AVOutputFormat /AVOutputFormat /g' \
++      projects/modules/mpegts/mpegts_writer.cpp \
++      projects/modules/file/file_writer.cpp \
++      projects/modules/rtmp/rtmp_writer.cpp
+     sed -i -e '/^CC =/d' -e '/^CXX =/d' -e '/^AR =/d' projects/third_party/pugixml-1.9/scripts/pugixml.make
+   '';
+ 
