@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.{compiler,packages}: Add aliases without minor versions
-Date: Wed, 21 Sep 2022 14:15:48 +0000
-Message-ID: <191991.merged.1663769748@nixpkgs.nixlore.dev>
-In-Reply-To: <191991@nixpkgs.nixlore.dev>
-References: <191991@nixpkgs.nixlore.dev>
+Subject: Re: librewolf is outdated on Nixos 22.05 and maybe on unstable as well
+Date: Wed, 21 Sep 2022 14:30:46 +0000
+Message-ID: <191944.c1253797049@nixpkgs.nixlore.dev>
+In-Reply-To: <191944@nixpkgs.nixlore.dev>
+References: <191944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191991
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191944#issuecomment-1253797049
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as e2c64253989d47b6571fc89dbcfa7ae91ee36d28.
+It has been pulled now. Thank you and sorry if i did something wrong.
