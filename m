@@ -1,58 +1,52 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_gopass:_1.14.6_=E2=86=92_1.14.7?=
-Date: Wed, 21 Sep 2022 06:29:26 +0000
-Message-ID: <192191.patch.dd8c6e41d181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_git-credential-gopass:_1.14.6_=E2=86=92_1.14.7?=
+Date: Wed, 21 Sep 2022 06:29:27 +0000
+Message-ID: <192191.patch.84df22f64031@nixpkgs.nixlore.dev>
 In-Reply-To: <192191@nixpkgs.nixlore.dev>
 References: <192191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191/commits/dd8c6e41d1811da009b7f98b22c3c2d417ec7603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191/commits/84df22f64031e0189ceb9f8d863c3e7a121bd411
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gopass/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/security/gopass/git-credential.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index b7c909bfcc88..aaeb6a5e38ad 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
+index b8e58ba31b58..585af9e48e14 100644
+--- a/pkgs/tools/security/gopass/git-credential.nix
++++ b/pkgs/tools/security/gopass/git-credential.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "gopass";
+   pname = "git-credential-gopass";
 -  version = "1.14.6";
 +  version = "1.14.7";
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
-@@ -21,10 +21,10 @@ buildGoModule rec {
+   src = fetchFromGitHub {
      owner = "gopasspw";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-TTifpIZdv2KVsWQGHR1seYL+A8MSmngnvm/zUqrz5CM=";
-+    hash = "sha256-MPKEz+tX07Vi59co8qUEnDmm02WoNdqIEyzkH06He2U=";
+-    sha256 = "sha256-sguhKK3YBVitv4/tFLZtto2ZgUXWDdCKMksKC3zVgrY=";
++    hash = "sha256-wxaghZth3soT1r7Hh9oYoyhE0pslo1HPUv2TEvZpMrU==";
    };
  
--  vendorSha256 = "sha256-57fvb0UF90S+OhZcxi5ZFMOLXW72kKVjls5cia9pitA=";
-+  vendorHash = "sha256-qL97uRDvrDEgNsAMfdrs4EKsQPvypZqYbLrV27wXsyM=";
+-  vendorSha256 = "sha256-OADJVtnggv3y5tjyiJxhKQsWs0svLN63M1wCOqBEKpU=";
++  vendorHash = "sha256-K6nYgy+fLvMQCse3CN8sGBkTW6fw1eSN5TjEOzzOToY=";
  
    subPackages = [ "." ];
  
-@@ -40,9 +40,10 @@ buildGoModule rec {
+@@ -27,7 +27,8 @@ buildGoModule rec {
+   ];
  
-   postInstall = ''
-     installManPage gopass.1
--    installShellCompletion --zsh --name _gopass zsh.completion
--    installShellCompletion --bash --name gopass.bash bash.completion
--    installShellCompletion --fish --name gopass.fish fish.completion
-+    installShellCompletion --cmd gopass \
-+      --zsh zsh.completion \
-+      --bash bash.completion \
-+      --fish fish.completion
-   '' + lib.optionalString passAlias ''
-     ln -s $out/bin/gopass $out/bin/pass
+   postFixup = ''
+-    wrapProgram $out/bin/git-credential-gopass --prefix PATH : "${lib.makeBinPath [ gopass ]}"
++    wrapProgram $out/bin/git-credential-gopass \
++      --prefix PATH : "${lib.makeBinPath [ gopass ]}"
    '';
+ 
+   meta = with lib; {
