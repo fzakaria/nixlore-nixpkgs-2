@@ -1,30 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: build on hydra again
-Date: Wed, 21 Sep 2022 09:31:22 +0000
-Message-ID: <192220.patch.33e48b13d913@nixpkgs.nixlore.dev>
-In-Reply-To: <192220@nixpkgs.nixlore.dev>
-References: <192220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
+Date: Wed, 21 Sep 2022 09:32:27 +0000
+Message-ID: <192089.rc976284197@nixpkgs.nixlore.dev>
+In-Reply-To: <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
+References: <192089@nixpkgs.nixlore.dev> <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192220/commits/33e48b13d9133626950156ee00e673490e9280b5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#discussion_r976284197
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix       | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -369,13 +369,13 @@ let
+> [...]
+>        else
+>          if stdenv.isDarwin then
+>            # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
+> -          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
+> +          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr1="
+>          else
+> -          "sha256-zH3xNFEU2JR0Ww8bpD4mCiorGtao0WVPP4vklVMgS4A=";
+> +          "sha256-9IZPHo0Rv9TzgkCnIkkk/b6A9FftgXo3D4KjcwrWxuk=";
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 58456a53d3b1..416ea09be69d 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -429,7 +429,6 @@ stdenv.mkDerivation rec {
-     platforms = attrNames srcs;
-     maintainers = with maintainers; [ offline matejc thoughtpolice joachifm hax404 KarlJoad ];
-     mainProgram = "tor-browser";
--    hydraPlatforms = [];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
-     # the compound is "libre" in a strict sense (some components place certain
-     # restrictions on redistribution), it's free enough for our purposes.
+```suggestion
+          "sha256-/oP3+S1p2njHrl/PqIq2NfYm+5cn+jOeLHTTMf64pcA=";
+```
