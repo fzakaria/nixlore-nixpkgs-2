@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "akr2002" <akr2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lammps-mpi: 30Sep2026_update1 -> 30Sep2026_update2
-Date: Sun, 13 Dec 2026 08:03:30 +0000
-Message-ID: <601737.patch.aeeacb0b0325@nixpkgs.nixlore.dev>
-In-Reply-To: <601737@nixpkgs.nixlore.dev>
-References: <601737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microsoft-edge: 104.0.1293.54 -> 105.0.1343.42
+Date: Wed, 21 Sep 2022 13:59:03 +0000
+Message-ID: <192252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601737/commits/aeeacb0b0325eceb3cfca5c23e1a49b6f1b4ea56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192252
+X-GitHub-Login: akr2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lammps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/by-name/la/lammps/package.nix b/pkgs/by-name/la/lammps/package.nix
-index 8a3df52be115..5a7023a120ba 100644
---- a/pkgs/by-name/la/lammps/package.nix
-+++ b/pkgs/by-name/la/lammps/package.nix
-@@ -55,7 +55,7 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "30Sep2026_update1";
-+  version = "30Sep2026_update2";
-   pname = "lammps";
- 
-   __structuredAttrs = true;
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "lammps";
-     repo = "lammps";
-     tag = "stable_${finalAttrs.version}";
--    hash = "sha256-7WSHwQm09YkVXs0bMNs7bvrcSDD1lAk9GWkMCRlqFQE=";
-+    hash = "sha256-+pQwtQ2rd7CQoqewkxeVBYaAnDdvsoqz519+ET8LWg0=";
-   };
-   preConfigure = ''
-     cd cmake
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192252
+base-commit: dc509fd9ad39c01e1a828a5a0d1edfa9d99cb5fd
