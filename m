@@ -1,32 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/update-terraform-providers.yml: add nixpkgs-unstable for nix-shell
-Date: Wed, 21 Sep 2022 02:14:32 +0000
-Message-ID: <192168.patch.4f768d60cebb@nixpkgs.nixlore.dev>
-In-Reply-To: <192168@nixpkgs.nixlore.dev>
-References: <192168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] casync: fix cross compilation by passing the correct sphinx
+Date: Wed, 21 Sep 2022 02:15:31 +0000
+Message-ID: <192169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192168/commits/4f768d60cebbe082035306430eff1638b74c50f8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192169
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix_path was removed from the update scripts in 3e63fa279f035df1d3650aa392f3a55a374e4cb4
----
- .github/workflows/update-terraform-providers.yml | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index 5a7a23f9c789..593ddf14f3ec 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -18,6 +18,8 @@ jobs:
-     steps:
-       - uses: actions/checkout@v3
-       - uses: cachix/install-nix-action@v17
-+        with:
-+          nix_path: nixpkgs=channel:nixpkgs-unstable
-       - name: setup
-         id: setup
-         run: |
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192169
+base-commit: 0fdc7224a24203d9489bc52892e3d6121cacb110
