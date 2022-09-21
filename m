@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.1 -> 3.24.2
-Date: Wed, 21 Sep 2022 15:39:59 +0000
-Message-ID: <191281.merged.1663774799@nixpkgs.nixlore.dev>
-In-Reply-To: <191281@nixpkgs.nixlore.dev>
-References: <191281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: fix with openssl 3
+Date: Wed, 21 Sep 2022 16:05:57 +0000
+Message-ID: <191494.c1253919384@nixpkgs.nixlore.dev>
+In-Reply-To: <191494@nixpkgs.nixlore.dev>
+References: <191494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191281
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191494#issuecomment-1253919384
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cedd23b2156d5237401ad44e3280bdf7e1bc376b.
+Just saw that [v4.3.0](https://github.com/Chocobozzz/PeerTube/releases/tag/v4.3.0) was released. It also includes an update of `babel-loader`, which might remove the need for `--openssl-legacy-provider`. However, it is still affected by https://github.com/Chocobozzz/PeerTube/issues/5263.
