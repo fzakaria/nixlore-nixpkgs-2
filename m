@@ -1,31 +1,42 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] jitsi-videobridge: fix link in docs
-Date: Wed, 21 Sep 2022 22:30:32 +0000
-Message-ID: <192316.patch.1e430612dc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] roon-server: 1.8-1105 -> 2.0-1128
+Date: Wed, 21 Sep 2022 22:30:33 +0000
+Message-ID: <192316.patch.9b4fc6915437@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/1e430612dc9d784ab0abe51f05e3ffe356bdafc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/9b4fc6915437eb04ae6a568d2ab8aedb894f194b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/jitsi-videobridge.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/roon-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/jitsi-videobridge.nix b/nixos/modules/services/networking/jitsi-videobridge.nix
-index 4455b7bcee4a..eefaa70604cd 100644
---- a/nixos/modules/services/networking/jitsi-videobridge.nix
-+++ b/nixos/modules/services/networking/jitsi-videobridge.nix
-@@ -70,7 +70,7 @@ in
-       description = lib.mdDoc ''
-         Videobridge configuration.
+diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+index 755b7920c1e0..5beeb9b6011f 100644
+--- a/pkgs/servers/roon-server/default.nix
++++ b/pkgs/servers/roon-server/default.nix
+@@ -15,7 +15,7 @@
+ , stdenv
+ }:
+ let
+-  version = "1.8-1105";
++  version = "2.0-1128";
+   urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "0" ] version;
+ in
+ stdenv.mkDerivation {
+@@ -23,8 +23,8 @@ stdenv.mkDerivation {
+   inherit version;
  
--        See <https://github.com/jitsi/jitsi-videobridge/blob/master/src/main/resources/reference.conf>
-+        See <https://github.com/jitsi/jitsi-videobridge/blob/master/jvb/src/main/resources/reference.conf>
-         for default configuration with comments.
-       '';
-     };
+   src = fetchurl {
+-    url = "https://download.roonlabs.com/builds/RoonServer_linuxx64_${urlVersion}.tar.bz2";
+-    hash = "sha256-YijqoJ0JqAhaNQ7GNaOilEhbVqmd62Plp1ykjwQw3aw=";
++    url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
++    hash = "sha256-PR3LR7u9X6eUAyoAW1tXv3LzqoVz3RQ0MZwdF0iAXJ8=";
+   };
+ 
+   dontConfigure = true;
