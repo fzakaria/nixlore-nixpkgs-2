@@ -1,40 +1,31 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lttng-ust: reduce runtime closure size
-Date: Wed, 21 Sep 2022 16:28:54 +0000
-Message-ID: <192274.patch.0e2ed4b8ae1a@nixpkgs.nixlore.dev>
-In-Reply-To: <192274@nixpkgs.nixlore.dev>
-References: <192274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: Add auto-updater script
+Date: Wed, 21 Sep 2022 16:34:37 +0000
+Message-ID: <192265.rc976755914@nixpkgs.nixlore.dev>
+In-Reply-To: <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
+References: <192265@nixpkgs.nixlore.dev> <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192274/commits/0e2ed4b8ae1a00b7543e985add2dbb45157649b8
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192265#discussion_r976755914
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/lttng-ust/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -64,4 +64,39 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +            url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
+> +            sha256 = "sha256-N3hGPyp9wvb7jjpaFLJcdNIRyLvegjAe+MiV2aMS1nE=";
+> +        };
+> +    };
+> +    updateScript = writeShellScript "update-bun" ''
+> +      set -o errexit
+> +      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts ]}"
+> +      NEW_VERSION=$(curl -s https://api.github.com/repos/oven-sh/bun/releases | jq ".[1].tag_name" --raw-output)
 
-diff --git a/pkgs/development/tools/misc/lttng-ust/generic.nix b/pkgs/development/tools/misc/lttng-ust/generic.nix
-index e6e67352c859..56ad3b19e520 100644
---- a/pkgs/development/tools/misc/lttng-ust/generic.nix
-+++ b/pkgs/development/tools/misc/lttng-ust/generic.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
-+  outputs = [ "bin" "out" "dev" "devdoc" ];
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ numactl python3 ];
- 
-@@ -29,6 +31,8 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
- 
-+  configureFlags = [ "--disable-examples" ];
-+
-   propagatedBuildInputs = [ liburcu ];
- 
-   enableParallelBuilding = true;
+Or maybe even nicer:
+
+```suggestion
+      NEW_VERSION=$(curl --silent https://api.github.com/repos/oven-sh/bun/releases/latest | jq '.tag_name | ltrimstr("bun-v")' --raw-output)
+```
