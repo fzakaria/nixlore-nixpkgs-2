@@ -1,20 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "LennartSpitzner" <LennartSpitzner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.game-music-emu: fix build
-Date: Wed, 21 Sep 2022 12:43:45 +0000
-Message-ID: <192228.c1253656019@nixpkgs.nixlore.dev>
-In-Reply-To: <192228@nixpkgs.nixlore.dev>
-References: <192228@nixpkgs.nixlore.dev>
+Subject: Re: populated, chowned directories with `nixpkgs.dockerTools.streamLayeredImage`
+Date: Wed, 21 Sep 2022 12:50:27 +0000
+Message-ID: <192240.c1253665226@nixpkgs.nixlore.dev>
+In-Reply-To: <192240@nixpkgs.nixlore.dev>
+References: <192240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192228#issuecomment-1253656019
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192240#issuecomment-1253665226
+X-GitHub-Login: LennartSpitzner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm:
+I also managed to cause this problem while testing:
 
-1. build is failing at master:
-![image](https://user-images.githubusercontent.com/5861043/191506764-b6c5b1a4-61fd-47ba-b003-239f52b3c652.png)
+> warning: skipping suspicious writable file '/nix/store/iqmbzkvrk40gx100biizbnn3vnbr3k7s-blah/some/file.txt'
 
-2. this PR fixes: `nix build .#pkgsMusl.game-music-emu`
+by some overzealous `chmod` in one of these scripts. I don't know if this was caused by `runAsRoot` or `fakeRootCommands`. Ideally this could not happen, otherwise there should be a warning to not call the `chmod` the wrong way (and that you should check against this).
