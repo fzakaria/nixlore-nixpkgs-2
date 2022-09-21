@@ -1,20 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.5.2 -> 2.6.0
-Date: Wed, 21 Sep 2022 07:41:30 +0000
-Message-ID: <192114.c1253326853@nixpkgs.nixlore.dev>
-In-Reply-To: <192114@nixpkgs.nixlore.dev>
-References: <192114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.2.2 -> 1.2.3
+Date: Wed, 21 Sep 2022 07:43:32 +0000
+Message-ID: <192140.merged.1663746212@nixpkgs.nixlore.dev>
+In-Reply-To: <192140@nixpkgs.nixlore.dev>
+References: <192140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192114#issuecomment-1253326853
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192140
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- caddy
-- styx
+Merged into master as dcae7f3a8405a2d2ec7453ad75cc6288fb8269c3.
