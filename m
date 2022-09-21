@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 22.1.7 -> 22.2.0
-Date: Wed, 21 Sep 2022 16:08:57 +0000
-Message-ID: <192243.c1253923575@nixpkgs.nixlore.dev>
-In-Reply-To: <192243@nixpkgs.nixlore.dev>
-References: <192243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.79.0 -> 1.81.0
+Date: Wed, 21 Sep 2022 16:14:49 +0000
+Message-ID: <192255.merged.1663776889@nixpkgs.nixlore.dev>
+In-Reply-To: <192255@nixpkgs.nixlore.dev>
+References: <192255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192243#issuecomment-1253923575
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192255
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here in the first paragraph is the phrase they've been repeating for years: https://docs.mesa3d.org/relnotes/22.1.0.html#mesa-22-1-0-release-notes-2022-05-18
+Merged into master as dc509fd9ad39c01e1a828a5a0d1edfa9d99cb5fd.
