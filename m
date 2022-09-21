@@ -1,44 +1,103 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stylua: 0.14.3 -> 0.15.0
-Date: Wed, 21 Sep 2022 18:16:35 +0000
-Message-ID: <192279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stylua: 0.14.3 -> 0.15.0
+Date: Wed, 21 Sep 2022 18:16:36 +0000
+Message-ID: <192279.patch.2147265500c3@nixpkgs.nixlore.dev>
+In-Reply-To: <192279@nixpkgs.nixlore.dev>
+References: <192279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192279/commits/2147265500c35a02464892cc24477731e86432fe
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I don't know what the default feature set should be. The original repo has no default features, but I haven't been following the original. I also don't want to break backwards compatibility in nixpkgs, but 5.2 is kinda a weird version to stop at, so I changed to default to 5.4
-
-https://github.com/JohnnyMorganz/StyLua/compare/v0.14.3...v0.15.0
-https://github.com/JohnnyMorganz/StyLua/blob/main/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192279
-base-commit: 3b5ee8a0baec8d8a3552b7d2098256af93d551e9
+ .../from_md/release-notes/rl-2211.section.xml |  9 ++++++
+ .../manual/release-notes/rl-2211.section.md   |  2 ++
+ pkgs/development/tools/stylua/default.nix     | 28 ++++++++-----------
+ 3 files changed, 22 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 6c4bc01cc16b..eeefd6fff54f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -548,6 +548,15 @@
+           option, and it is enabled by default, for servers.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>stylua</literal> no longer accepts
++          <literal>lua52Support</literal> and
++          <literal>luauSupport</literal> overrides, use
++          <literal>features</literal> instead, which defaults to
++          <literal>[ &quot;lua54&quot; &quot;luau&quot; ]</literal>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.11-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 720603ef1ad8..15eb87d81c9b 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -188,6 +188,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - `k3s` supports `clusterInit` option, and it is enabled by default, for servers.
+ 
++- `stylua` no longer accepts `lua52Support` and `luauSupport` overrides, use `features` instead, which defaults to `[ "lua54" "luau" ]`.
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Other Notable Changes {#sec-release-22.11-notable-changes}
+diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
+index 383a6534671b..305311afcc52 100644
+--- a/pkgs/development/tools/stylua/default.nix
++++ b/pkgs/development/tools/stylua/default.nix
+@@ -1,34 +1,28 @@
+-{ fetchFromGitHub
+-, lib
++{ lib
+ , rustPlatform
+-, lua52Support ? true
+-, luauSupport ? false
+-, fetchpatch
++, fetchFromGitHub
++, features ? [ "lua54" "luau" ]
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "stylua";
+-  version = "0.14.3";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "johnnymorganz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-l4q6Qlgdxgm4K5+NkWMZI3Hhtx6m/0DG9PE4gvo/ylo=";
++    sha256 = "sha256-x4/DmFi/6bIQVn8sfSFEOJIv4Zd/3oHKXbrd6yIsSYU=";
+   };
+ 
+-  cargoSha256 = "sha256-zlk9KdiSKWknyuJTTqpzCeSJUXJGDK2A0g1ss8AHoYs=";
++  cargoSha256 = "sha256-lY18so+uG3yri18zd29B479nl0l1C0F1mw+sPrccRQs=";
+ 
+-  cargoPatches = [
+-    # fixes broken 0.14.3 lockfile
+-    (fetchpatch {
+-      url = "https://github.com/JohnnyMorganz/StyLua/commit/834f632f67af6425e7773eaade8d23a880946843.patch";
+-      sha256 = "sha256-oM2gaILwiNMqTGFRQBw6/fxbjljNWxeIb0lcXcAJR3w=";
+-    })
+-  ];
++  # remove cargo config so it can find the linker on aarch64-unknown-linux-gnu
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
+ 
+-  buildFeatures = lib.optional lua52Support "lua52"
+-    ++ lib.optional luauSupport "luau";
++  buildFeatures = features;
+ 
+   meta = with lib; {
+     description = "An opinionated Lua code formatter";
