@@ -1,67 +1,48 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] paperless-ngx: 1.8.0 -> 1.9.1
-Date: Wed, 21 Sep 2022 14:47:06 +0000
-Message-ID: <192260.patch.e79ac5627518@nixpkgs.nixlore.dev>
-In-Reply-To: <192260@nixpkgs.nixlore.dev>
-References: <192260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet-sdk_5: 5.0.403 -> 5.0.408
+Date: Wed, 21 Sep 2022 14:50:45 +0000
+Message-ID: <192258.c1253824472@nixpkgs.nixlore.dev>
+In-Reply-To: <192258@nixpkgs.nixlore.dev>
+References: <192258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192260/commits/e79ac5627518c17a194e44f0a9452de4fbecce56
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192258#issuecomment-1253824472
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../office/paperless-ngx/default.nix             | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index e85f13b892f7..41be39ee131a 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -26,17 +26,12 @@ let
-         src = fetchFromGitHub {
-           owner = "paperless-ngx";
-           repo = "django-q";
--          sha256 = "sha256-aoDuPig8Nf8fLzn7GjBn69aF2zH2l8gxascAu9lIG3U=";
--          rev = "71abc78fdaec029cf71e9849a3b0fa084a1678f7";
-+          hash = "sha256-alu7tZwUn77xhUF9c/aGmwRwO//mR/FucXjvXUl/6ek=";
-+          rev = "8b5289d8caf36f67fb99448e76ead20d5b498c1b";
-         };
-         # due to paperless-ngx modification of the pyproject.toml file
-         # the patch is not needed any more
--        patches = [];
--      });
--
--      # django-extensions 3.1.5 is required, but its tests are incompatible with Django 4
--      django-extensions = super.django-extensions.overridePythonAttrs (_: {
--        doCheck = false;
-+        patches = [ ];
-       });
- 
-       aioredis = super.aioredis.overridePythonAttrs (oldAttrs: rec {
-@@ -62,12 +57,12 @@ let
- in
- python.pkgs.pythonPackages.buildPythonApplication rec {
-   pname = "paperless-ngx";
--  version = "1.8.0";
-+  version = "1.9.1";
- 
-   # Fetch the release tarball instead of a git ref because it contains the prebuilt fontend
-   src = fetchurl {
-     url = "https://github.com/paperless-ngx/paperless-ngx/releases/download/v${version}/${pname}-v${version}.tar.xz";
--    hash = "sha256-BLfhh04RvBJFRQiPXkMl8XlWqZOWKmjjl+6lZ326stU=";
-+    hash = "sha256-KWq3zUES8klXexNO9krlqZKZEajOhkTHF13t/3rxrPc=";
-   };
- 
-   format = "other";
-@@ -116,6 +111,7 @@ python.pkgs.pythonPackages.buildPythonApplication rec {
-     inotifyrecursive
-     joblib
-     langdetect
-+    pkgs.libmysqlclient
-     lxml
-     msgpack
-     numpy
+Looks like `roslyn` breaks with this PR, while it did build on [hydra](https://hydra.nixos.org/build/190855481) a few days ago.
+ ```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/8i235sfsbxkc18x4c52ksddsm882q0cw-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+/build/source/src/Tools/Source/CompilerGeneratorTools/Source/CSharpSyntaxGenerator/CSharpSyntaxGenerator.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.>
+/build/source/src/Interactive/csi/csi.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.Host.linux-x64 (= 3.1.25)' for '.NETCoreApp,Version=v3.1'. [/build/>
+  Restored /build/source/src/Compilers/VisualBasic/Portable/Microsoft.CodeAnalysis.VisualBasic.vbproj (in 351 ms).
+  Failed to restore /build/source/src/Interactive/csi/csi.csproj (in 350 ms).
+  Restored /build/source/src/Compilers/Core/MSBuildTask/Microsoft.Build.Tasks.CodeAnalysis.csproj (in 363 ms).
+  Restored /build/source/src/Compilers/VisualBasic/vbc/vbc.csproj (in 350 ms).
+  Failed to restore /build/source/src/Tools/Source/CompilerGeneratorTools/Source/CSharpSyntaxGenerator/CSharpSyntaxGenerator.csproj (in 350 ms).
+  Restored /build/source/src/Compilers/Server/VBCSCompiler/VBCSCompiler.csproj (in 350 ms).
+  Restored /build/source/src/Compilers/CSharp/Portable/Microsoft.CodeAnalysis.CSharp.csproj (in 350 ms).
+  Restored /build/source/src/Scripting/Core/Microsoft.CodeAnalysis.Scripting.csproj (in 350 ms).
+  Restored /build/source/src/Scripting/CSharp/Microsoft.CodeAnalysis.CSharp.Scripting.csproj (in 364 ms).
+  Restored /build/source/src/Compilers/CSharp/csc/csc.csproj (in 351 ms).
+  Restored /build/source/src/Compilers/Core/Portable/Microsoft.CodeAnalysis.csproj (in 351 ms).
+  Restored /build/source/src/NuGet/Microsoft.Net.Compilers.Toolset/Microsoft.Net.Compilers.Toolset.Package.csproj (in 350 ms).
+```
+`msbuild` depends on that package so it doesn't build either.
