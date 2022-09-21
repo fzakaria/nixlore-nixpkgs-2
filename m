@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.103.0 -> 0.103.1
-Date: Wed, 21 Sep 2022 04:49:32 +0000
-Message-ID: <192184.patch.ea93f058d1c4@nixpkgs.nixlore.dev>
-In-Reply-To: <192184@nixpkgs.nixlore.dev>
-References: <192184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitch: init at 0.1.6
+Date: Wed, 21 Sep 2022 04:50:29 +0000
+Message-ID: <192145.rc976031917@nixpkgs.nixlore.dev>
+In-Reply-To: <192145.patch.f80f96218c7a@nixpkgs.nixlore.dev>
+References: <192145@nixpkgs.nixlore.dev> <192145.patch.f80f96218c7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192184/commits/ea93f058d1c4ab10885f76b51ceddd4570e73de8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192145#discussion_r976031917
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/nitch/default.nix b/pkgs/tools/misc/nitch/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +nimPackages.buildNimPackage rec {
+> +  pname = "nitch";
+> +  version = "0.1.6";
+> +  nimBinOnly = true;
+> +  src = fetchFromGitHub {
+> +    owner = "quasigod-io";
+> +    repo = "nitch";
+> +    rev = "42ad6899931dd5e0cec7b021c2b7e383fcc891f3";
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 0e176e1971e8..a8068bd2a1b9 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.103.0";
-+  version = "0.103.1";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-X78wmxEjw2noOjOj3uujXZHsPOSdZJ4KPz4Ia5sOu3I=";
-+    sha256 = "sha256-KSNBbSJROx65WxOd98XLLbbSDL0x4ESEKVIsrZV911k=";
-   };
- 
-   vendorSha256 = "sha256-Y0+D5H7kWi+bacJm1pouYDPHnnSRPatOt6qPfkk92X4=";
+I see you're the maintainer. Would you like to tag the release, so it can be referred here by the tag name instead of a bare hash? It makes future updates simpler.
