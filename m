@@ -1,70 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] vimPlugins.noice-nvim: init at 2022-10-04
-Date: Wed, 21 Sep 2022 22:30:17 +0000
-Message-ID: <192316.patch.c0a4495169ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python310Packages.discogs-client: 2.4 -> 2.5
+Date: Wed, 21 Sep 2022 22:30:18 +0000
+Message-ID: <192316.patch.0826bc33b694@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/c0a4495169ac65e87a52be632e675965ca4203c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/0826bc33b694a83a45704c503a0234e9c0c4e091
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 17 insertions(+)
+ pkgs/development/python-modules/discogs-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f149422e7c04..0cef634c2899 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5109,6 +5109,18 @@ final: prev:
-     meta.homepage = "https://github.com/mcchrish/nnn.vim/";
+diff --git a/pkgs/development/python-modules/discogs-client/default.nix b/pkgs/development/python-modules/discogs-client/default.nix
+index a07500aba1b6..65463eca207a 100644
+--- a/pkgs/development/python-modules/discogs-client/default.nix
++++ b/pkgs/development/python-modules/discogs-client/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "discogs-client";
+-  version = "2.4";
++  version = "2.5";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "joalla";
+     repo = "discogs_client";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-gGAtRhAg/W0dREhCOmif1XlQ4gldIGQ2hIC8gzifRu8=";
++    sha256 = "sha256-whLneq8RE1bok8jPlOteqIb5U07TvEa0O2mrzORp5HU=";
    };
  
-+  noice-nvim = buildVimPluginFrom2Nix {
-+    pname = "noice.nvim";
-+    version = "2022-10-04";
-+    src = fetchFromGitHub {
-+      owner = "folke";
-+      repo = "noice.nvim";
-+      rev = "15f3bbd607feee3dd4ea255ea2344c3d7d647406";
-+      sha256 = "0kps8h4wrlidkjlklmhwdxabgfkb57qr5qmmn3b0bzlqamph21f7";
-+    };
-+    meta.homepage = "https://github.com/folke/noice.nvim/";
-+  };
-+
-   nord-vim = buildVimPluginFrom2Nix {
-     pname = "nord-vim";
-     version = "2022-05-31";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 204ac0d298f3..69f07ef40fec 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -612,6 +612,10 @@ self: super: {
-     dependencies = with self; [ plenary-nvim ];
-   });
- 
-+  noice-nvim = super.noice-nvim.overrideAttrs(old: {
-+    dependencies = with self; [ nui-nvim nvim-notify ];
-+  });
-+
-   null-ls-nvim = super.null-ls-nvim.overrideAttrs (old: {
-     dependencies = with self; [ plenary-nvim ];
-   });
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index e02ef4471aae..746a46a0bd20 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -429,6 +429,7 @@ https://github.com/EdenEast/nightfox.nvim/,,
- https://github.com/zah/nim.vim/,,
- https://github.com/tjdevries/nlua.nvim/,,
- https://github.com/mcchrish/nnn.vim/,,
-+https://github.com/folke/noice.nvim/,HEAD,
- https://github.com/arcticicestudio/nord-vim/,,
- https://github.com/shaunsingh/nord.nvim/,,
- https://github.com/andersevenrud/nordic.nvim/,,
+   propagatedBuildInputs = [
