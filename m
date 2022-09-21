@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bjornrud" <bjornrud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: fix cross compile
-Date: Wed, 21 Sep 2022 16:43:01 +0000
-Message-ID: <190182.merged.1663778581@nixpkgs.nixlore.dev>
-In-Reply-To: <190182@nixpkgs.nixlore.dev>
-References: <190182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Address misspelled `befor` in docs, nothing more
+Date: Wed, 21 Sep 2022 18:14:37 +0000
+Message-ID: <190062.c1254061899@nixpkgs.nixlore.dev>
+In-Reply-To: <190062@nixpkgs.nixlore.dev>
+References: <190062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190182
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190062#issuecomment-1254061899
+X-GitHub-Login: bjornrud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 73f3eedb29272774a33062120e59bafbd109a2cd.
+Closing as not worth collective attention for such a small edit.  Respect that the build system and procedures are in place for a reason and provide more value.  All the more reason to understand the community and doc tooling better, and come back with some more substantial edits.
