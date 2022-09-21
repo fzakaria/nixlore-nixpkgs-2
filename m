@@ -1,39 +1,62 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-pagetoc: init at unstable-2022-09-20
-Date: Wed, 21 Sep 2022 19:52:52 +0000
-Message-ID: <192298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-pagetoc: init at unstable-2022-09-20
+Date: Wed, 21 Sep 2022 19:52:53 +0000
+Message-ID: <192298.patch.c93870756fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <192298@nixpkgs.nixlore.dev>
+References: <192298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192298/commits/c93870756fd25054773edfdfafe70d1ae2f087ca
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for https://github.com/JorelAli/mdBook-pagetoc/issues/12
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192298
-base-commit: 78c04a7dd5b13aeb789ec26e73a84c4d10f57503
+ pkgs/tools/text/mdbook-pagetoc/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/text/mdbook-pagetoc/default.nix
+
+diff --git a/pkgs/tools/text/mdbook-pagetoc/default.nix b/pkgs/tools/text/mdbook-pagetoc/default.nix
+new file mode 100644
+index 000000000000..ab4790f47852
+--- /dev/null
++++ b/pkgs/tools/text/mdbook-pagetoc/default.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-pagetoc";
++  version = "unstable-2022-09-20";
++
++  src = fetchFromGitHub {
++    owner = "JorelAli";
++    repo = pname;
++    rev = "dc68cb088062bbcc31d72e7c921d7e81666a8754";
++    sha256 = "sha256-YRkAHLsEBtEB3sxSF/cng9Ftdt4m/EupB9gKcbNoSN8=";
++  };
++
++  cargoSha256 = "sha256-sV/1caeXq/he92cvAajDL7pZJN1XCzf/DDXKnPKU1XQ=";
++
++  meta = with lib; {
++    description = "A page table of contents for mdBook";
++    homepage = "https://github.com/JorelAli/mdbook-pagetoc";
++    license = [ licenses.wtfpl ];
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cd3ea826e86..eea5b793c49f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8324,6 +8324,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  mdbook-pagetoc = callPackage ../tools/text/mdbook-pagetoc { };
++
+   mdbook-pdf = callPackage ../tools/text/mdbook-pdf {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
