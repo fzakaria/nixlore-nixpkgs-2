@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/listmonk: init module
-Date: Wed, 21 Sep 2022 17:53:52 +0000
-Message-ID: <188949.rc976830587@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 17:57:30 +0000
+Message-ID: <188949.rc976833954@nixpkgs.nixlore.dev>
 In-Reply-To: <188949.rc975940465@nixpkgs.nixlore.dev>
 References: <188949@nixpkgs.nixlore.dev> <188949.rc975940465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r976830587
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188949#discussion_r976833954
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          # $STATE_DIRECTORY is not available at this step.
 > +          ''${pkgs.coreutils}/bin/mkdir -p "''${STATE_DIRECTORY}/listmonk/uploads"''
 
-It is not possible alas, @aanderse ; as stated in the comments above (I should remove the `$STATE_DIRECTORY` comment).
-Adding this path will fail as it will remark that `/var/lib/listmonk` is already created.
+Sorry, I just didn't (still don't) understand the comment :man_shrugging:
