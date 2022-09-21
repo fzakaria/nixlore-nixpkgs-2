@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune-release: 1.5.2 -> 1.6.1
-Date: Mon, 19 Sep 2022 09:53:21 +0000
-Message-ID: <168179.closed.1663581201@nixpkgs.nixlore.dev>
-In-Reply-To: <168179@nixpkgs.nixlore.dev>
-References: <168179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popcorntime: init at 0.4.9
+Date: Wed, 21 Sep 2022 03:05:02 +0000
+Message-ID: <168121.c1253148233@nixpkgs.nixlore.dev>
+In-Reply-To: <168121@nixpkgs.nixlore.dev>
+References: <168121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168179
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168121#issuecomment-1253148233
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for this!
+If there are problems with this, we can always correct them in future PRs.
