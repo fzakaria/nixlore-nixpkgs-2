@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.12.20 -> 1.12.21
-Date: Wed, 21 Sep 2022 20:11:36 +0000
-Message-ID: <192290.merged.1663791096@nixpkgs.nixlore.dev>
-In-Reply-To: <192290@nixpkgs.nixlore.dev>
-References: <192290@nixpkgs.nixlore.dev>
+Subject: Re: bottles 2022.8.28-brescia-2
+Date: Wed, 21 Sep 2022 20:23:43 +0000
+Message-ID: <192292.c1254190219@nixpkgs.nixlore.dev>
+In-Reply-To: <192292@nixpkgs.nixlore.dev>
+References: <192292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192290
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192292#issuecomment-1254190219
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7af6ee5da081189585ecc86ac0c00e6731a9b9b.
+Kinda duplicate of #181501.
