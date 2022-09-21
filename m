@@ -1,27 +1,17 @@
-From: "gpl" <gpl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: 20220905.0 -> 20220919.0
-Date: Wed, 21 Sep 2022 15:48:32 +0000
-Message-ID: <192188.rc976683069@nixpkgs.nixlore.dev>
-In-Reply-To: <192188.rc976257146@nixpkgs.nixlore.dev>
-References: <192188@nixpkgs.nixlore.dev> <192188.rc976257146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: Upgrade tesseract; python3Packages.ocrmypdf: Upgrade tesseract
+Date: Wed, 21 Sep 2022 15:50:20 +0000
+Message-ID: <192249.c1253899778@nixpkgs.nixlore.dev>
+In-Reply-To: <192249@nixpkgs.nixlore.dev>
+References: <192249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192188#discussion_r976683069
-X-GitHub-Login: gpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192249#issuecomment-1253899778
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
-> @@ -9,19 +9,27 @@
-> [...]
-> +  vendorSha256 = "sha256-iGLWxx/Kn1QaJTNOZcc+mwoF3ecEDOkaqmA0DH4pdgU=";
->  
->    nativeBuildInputs = [ makeWrapper ];
->  
-> +  CGO_ENABLED = 0;
-> +
-> +  dontPatchELF = true;
-> +
+There is an old discussion about higher memory consumption and OOM errors [here](https://github.com/paperless-ngx/paperless-ngx/issues/768). It's probably not easy to debug. I haven't noticed it, either.
 
-good spot; I don't think we do - removed.
+Does it occur with every document? Or does it correlate with its size and/or amount of text?
