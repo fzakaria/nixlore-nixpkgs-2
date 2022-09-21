@@ -1,19 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.79.0 -> 1.81.0
-Date: Wed, 21 Sep 2022 14:22:32 +0000
-Message-ID: <192255.c1253786202@nixpkgs.nixlore.dev>
-In-Reply-To: <192255@nixpkgs.nixlore.dev>
-References: <192255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: Upgrade tesseract; python3Packages.ocrmypdf: Upgrade tesseract
+Date: Wed, 21 Sep 2022 14:22:37 +0000
+Message-ID: <192249.c1253786303@nixpkgs.nixlore.dev>
+In-Reply-To: <192249@nixpkgs.nixlore.dev>
+References: <192249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192255#issuecomment-1253786202
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192249#issuecomment-1253786303
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I tried the OCR with tesseract locally and it constrained itself to ~2.2GB on my desktop machine where it would otherwise have plenty of memory.
 
-  1 package built:
+Also checked that ocrmypdf is compatible: 
 
-- doctl
+> Tesseract 4.1.1 or later
+
+https://ocrmypdf.readthedocs.io/en/latest/installation.html#requirements-for-pip-and-head-install
+
+I also think we might need to update tesseract in ocrmypdf for this to work.
