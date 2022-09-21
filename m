@@ -1,21 +1,29 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTux: set meta.mainProgram
-Date: Wed, 21 Sep 2022 10:13:43 +0000
-Message-ID: <192095.c1253495375@nixpkgs.nixlore.dev>
-In-Reply-To: <192095@nixpkgs.nixlore.dev>
-References: <192095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
+Date: Wed, 21 Sep 2022 10:14:15 +0000
+Message-ID: <192089.rc976325309@nixpkgs.nixlore.dev>
+In-Reply-To: <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
+References: <192089@nixpkgs.nixlore.dev> <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192095#issuecomment-1253495375
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#discussion_r976325309
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Confirmed by running `nix run .#superTux` on a local checkout.
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -369,13 +369,13 @@ let
+> [...]
+>        else
+>          if stdenv.isDarwin then
+>            # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
+> -          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
+> +          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr1="
+>          else
+> -          "sha256-zH3xNFEU2JR0Ww8bpD4mCiorGtao0WVPP4vklVMgS4A=";
+> +          "sha256-/oP3+S1p2njHrl/PqIq2NfYm+5cn+jOeLHTTMf64pcA=";
 
-Thank you for the confirmation. For other occasions, if you dont want to deal with a local checkout, you can also test it like so:
-
-```
-nix run github:NixOS/nixpkgs/pull/192095/merge#superTux
+```suggestion
+          "sha256-9IZPHo0Rv9TzgkCnIkkk/b6A9FftgXo3D4KjcwrWxuk=";
 ```
