@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: use native remove-references-to when cross compiling statically-linked library
-Date: Wed, 21 Sep 2022 12:37:38 +0000
-Message-ID: <190252.rc976452185@nixpkgs.nixlore.dev>
-In-Reply-To: <190252.rc975435500@nixpkgs.nixlore.dev>
-References: <190252@nixpkgs.nixlore.dev> <190252.rc975435500@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 12:37:51 +0000
+Message-ID: <190252.closed.1663763871@nixpkgs.nixlore.dev>
+In-Reply-To: <190252@nixpkgs.nixlore.dev>
+References: <190252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190252#discussion_r976452185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190252
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -154,7 +153,7 @@ let
->      postInstall =
->      (if static then ''
->        # OPENSSLDIR has a reference to self
-> -      ${removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
-> +      ${buildPackages.removeReferencesTo}/bin/remove-references-to -t $out $out/lib/*.a
-
-In a replace we cannot really use nativeBuildInputs.
+Closed without merging.
