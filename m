@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] haskellPackages: update stackage and hackage
-Date: Wed, 21 Sep 2022 16:14:25 +0000
-Message-ID: <191788.merged.1663776865@nixpkgs.nixlore.dev>
-In-Reply-To: <191788@nixpkgs.nixlore.dev>
-References: <191788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: Fix STEP format support
+Date: Wed, 21 Sep 2022 16:15:47 +0000
+Message-ID: <191824.c1253932533@nixpkgs.nixlore.dev>
+In-Reply-To: <191824@nixpkgs.nixlore.dev>
+References: <191824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191788
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191824#issuecomment-1253932533
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4bdcaa0708cfb6d9f53cbe06c0fa310610a5bdc.
+I think bringing this to upstreams attention is worthwhile. In the meantime we should apply a patch locally to get dynamic lookups going.
+
+Feel free to update this PR if you want to.
