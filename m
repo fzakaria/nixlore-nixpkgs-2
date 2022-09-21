@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.qtstyleplugin-kvantum: 1.0.4 -> 1.0.5
-Date: Wed, 21 Sep 2022 07:48:13 +0000
-Message-ID: <192112.merged.1663746493@nixpkgs.nixlore.dev>
-In-Reply-To: <192112@nixpkgs.nixlore.dev>
-References: <192112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pywlroots: 0.15.21 -> 0.15.22
+Date: Wed, 21 Sep 2022 07:48:42 +0000
+Message-ID: <192177.c1253333986@nixpkgs.nixlore.dev>
+In-Reply-To: <192177@nixpkgs.nixlore.dev>
+References: <192177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192112
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192177#issuecomment-1253333986
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c00812848445f928480cc6575c9d3b183c1090b.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/192040
