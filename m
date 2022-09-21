@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytenable: 1.4.7 -> 1.4.8
-Date: Wed, 21 Sep 2022 07:00:02 +0000
-Message-ID: <192171.merged.1663743602@nixpkgs.nixlore.dev>
-In-Reply-To: <192171@nixpkgs.nixlore.dev>
-References: <192171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.diff-cover: 6.5.1 -> 7.0.1
+Date: Wed, 21 Sep 2022 07:00:20 +0000
+Message-ID: <192119.merged.1663743620@nixpkgs.nixlore.dev>
+In-Reply-To: <192119@nixpkgs.nixlore.dev>
+References: <192119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192119
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fff9cb6d5c1c273615e20c4322fba18a99da92f.
+Merged into master as d6aa15213a2d3602dc8ec53544374fe426b69569.
