@@ -1,34 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.18 -> 9.2.19
-Date: Wed, 21 Sep 2022 21:17:14 +0000
-Message-ID: <192303.c1254237117@nixpkgs.nixlore.dev>
-In-Reply-To: <192303@nixpkgs.nixlore.dev>
-References: <192303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.14.6 -> 0.14.7
+Date: Wed, 21 Sep 2022 21:17:39 +0000
+Message-ID: <192280.c1254237543@nixpkgs.nixlore.dev>
+In-Reply-To: <192280@nixpkgs.nixlore.dev>
+References: <192280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192303#issuecomment-1254237117
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192280#issuecomment-1254237543
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Shell completion is available but missing from package.
 
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Test with:
+> $ ./results/faas-cli/bin/faas-cli completion --shell bash
