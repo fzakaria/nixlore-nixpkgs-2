@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kdsoap: 2.0.0 -> 2.1.1
-Date: Wed, 21 Sep 2022 08:50:18 +0000
-Message-ID: <192213.patch.580d54e27d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <192213@nixpkgs.nixlore.dev>
-References: <192213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] thunderbird-91-unwrapped: 91.13.0 -> 91.13.1
+Date: Wed, 21 Sep 2022 08:50:52 +0000
+Message-ID: <192214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192213/commits/580d54e27d0f5fb0563c7da52c1ccd5a81eca226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192214
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kdsoap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #192202.
 
-diff --git a/pkgs/development/libraries/kdsoap/default.nix b/pkgs/development/libraries/kdsoap/default.nix
-index 0d3c20651c75..80eb6d683207 100644
---- a/pkgs/development/libraries/kdsoap/default.nix
-+++ b/pkgs/development/libraries/kdsoap/default.nix
-@@ -7,11 +7,11 @@
- 
- mkDerivation rec {
-   pname = "kdsoap";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/KDAB/KDSoap/releases/download/kdsoap-${version}/kdsoap-${version}.tar.gz";
--    sha256 = "sha256-0YljEE+m99ArBEYxzdvnjxj3DgbGB69oDHrOBNbPBO4=";
-+    sha256 = "sha256-rtV/ayAN33YvXSiY9+kijdBwCIHESRrv5ABvf6X1xic=";
-   };
- 
-   outputs = [ "out" "dev" ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192214
+base-commit: cafad185b7486732d6b6e0b8447588e22216c020
