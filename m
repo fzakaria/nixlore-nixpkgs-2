@@ -1,74 +1,66 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] gnome.mutter338: Fix build with separate sysprof
-Date: Wed, 21 Sep 2022 02:42:03 +0000
-Message-ID: <192174.patch.28a2a2ce8357@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] pantheon.switchboard-plug-onlineaccounts: Fix build with evolution-data-server 3.46
+Date: Wed, 21 Sep 2022 02:42:04 +0000
+Message-ID: <192174.patch.d109009ac332@nixpkgs.nixlore.dev>
 In-Reply-To: <192174@nixpkgs.nixlore.dev>
 References: <192174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192174/commits/28a2a2ce835775199987424572fd6d5b79ef26eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192174/commits/d109009ac33249d66aa3f3d3c7623ddb5f752e0c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae5ff0c09bc2d0903b10fb6a0b899646dd6b8642)
 ---
- .../gnome/core/mutter/3.38/default.nix        | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ .../switchboard-plugs/onlineaccounts/default.nix   | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/3.38/default.nix b/pkgs/desktops/gnome/core/mutter/3.38/default.nix
-index 3c2d30b813ba..464cd285a780 100644
---- a/pkgs/desktops/gnome/core/mutter/3.38/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/3.38/default.nix
-@@ -1,4 +1,5 @@
- { fetchurl
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+index a3d8d049e3b1..7b9fb8bf6989 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
 +, fetchpatch
- , substituteAll
- , runCommand
- , lib
-@@ -36,12 +37,12 @@
- , python3
- , wrapGAppsHook
- , sysprof
-+, libsysprof-capture
- , desktop-file-utils
- , libcap_ng
- , egl-wayland
- , graphene
- , wayland-protocols
--, pantheon
+ , nix-update-script
+ , meson
+ , ninja
+@@ -10,9 +11,7 @@
+ , glib
+ , granite
+ , gtk3
+-, libgdata
+ , libhandy
+-, sqlite
+ , switchboard
  }:
  
- let self = stdenv.mkDerivation rec {
-@@ -65,6 +66,20 @@ let self = stdenv.mkDerivation rec {
-     # https://gitlab.gnome.org/GNOME/mutter/issues/536
-     ./fix-glitches-in-gala.patch
+@@ -27,6 +26,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Q/vvXKyeedn5o7HnL9F5ixSjJS3OWrvvHbzvx2fW2qY=";
+   };
  
-+    # Stop using source_root()/build_root().
-+    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/1957
++  patches = [
++    # build: support evolution-data-server 3.45
++    # https://github.com/elementary/switchboard-plug-onlineaccounts/pull/244
 +    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/6288763671692edbc953a2b80225e9a7c7fc87e7.patch";
-+      sha256 = "immnfZiY+Cgu7xTbo5y8xs0olTa6UGsKgDJ1Xhkhns0=";
++      url = "https://github.com/elementary/switchboard-plug-onlineaccounts/commit/b60f0458a23a2f76ad14d399f145e150e1ab82d3.patch";
++      sha256 = "sha256-C7woN4shPrVlSWZeW0Fz+xFi5CTQd2K5BsF5YeI9x0Y=";
 +    })
++  ];
 +
-+    # Fix build with separate sysprof.
-+    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2572
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
-+      sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
-+    })
-+
-     (substituteAll {
-       src = ./fix-paths.patch;
-       inherit zenity;
-@@ -122,7 +137,8 @@ let self = stdenv.mkDerivation rec {
-     libXdamage
-     pango
-     pipewire
--    sysprof
-+    sysprof # for D-Bus interfaces
-+    libsysprof-capture
-     xkeyboard_config
-     xwayland
-     wayland-protocols
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -39,9 +47,7 @@ stdenv.mkDerivation rec {
+     glib
+     granite
+     gtk3
+-    libgdata
+     libhandy
+-    sqlite # needed for camel-1.2
+     switchboard
+   ];
+ 
