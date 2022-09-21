@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.12.1 -> 2.13.0
-Date: Wed, 21 Sep 2022 22:42:45 +0000
-Message-ID: <192251.c1254308222@nixpkgs.nixlore.dev>
-In-Reply-To: <192251@nixpkgs.nixlore.dev>
-References: <192251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioprocessing: 2.0.0 -> 2.0.1
+Date: Wed, 21 Sep 2022 22:46:03 +0000
+Message-ID: <192244.merged.1663800363@nixpkgs.nixlore.dev>
+In-Reply-To: <192244@nixpkgs.nixlore.dev>
+References: <192244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192251#issuecomment-1254308222
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick Would you mind refactoring this package by phases order?
+Merged into master as 106342cebc75742746fba47912cb0e2a5109336f.
