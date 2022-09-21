@@ -1,27 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad-unstable: 2022-06-21 -> 2022-09-18
-Date: Wed, 21 Sep 2022 07:06:15 +0000
-Message-ID: <191887.rc976121384@nixpkgs.nixlore.dev>
-In-Reply-To: <191887.rc976063593@nixpkgs.nixlore.dev>
-References: <191887@nixpkgs.nixlore.dev> <191887.rc976063593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optifinePackages: update versions, refactor version generation
+Date: Wed, 21 Sep 2022 07:06:34 +0000
+Message-ID: <192041.rc976121645@nixpkgs.nixlore.dev>
+In-Reply-To: <192041.rc975804254@nixpkgs.nixlore.dev>
+References: <192041@nixpkgs.nixlore.dev> <192041.rc975804254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191887#discussion_r976121384
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192041#discussion_r976121645
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -151,15 +153,19 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/games/minecraft/optifine/default.nix b/pkgs/tools/games/minecraft/optifine/default.nix
+> @@ -1,67 +1,10 @@
 > [...]
->    ++ optional (withScripting) wxPython
->    ++ optional (withNgspice) libngspice
->    ++ optional (withOCC) opencascade-occt
->    ++ optional (debug) valgrind
->    ;
->  
-> +  # started becoming necessary halfway into 2022, not sure what changed to break a test...
-> +  preInstallCheck = optionals (withNgspice) [ "export LD_LIBRARY_PATH=${libngspice}/lib" ];
+> -  };
+> -
+> -  optifine_1_7_10 = callPackage ./generic.nix {
+> -    version = "1.7.10_HD_U_E7";
+> -    sha256 = "sha256-i82dg94AGgWR9JgQXzafBwxH0skZJ3TVpbafZG5E+rQ=";
+> -  };
+> -}
+> +recurseIntoAttrs (
 
-fair point, i didn't actually test the spice simulation part, as i'm not familiar with that...
+It's done. :D
