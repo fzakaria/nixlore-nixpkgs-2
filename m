@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] thunderbird-91-unwrapped: 91.13.0 -> 91.13.1
-Date: Wed, 21 Sep 2022 09:35:05 +0000
-Message-ID: <192214.r1115100228@nixpkgs.nixlore.dev>
-In-Reply-To: <192214@nixpkgs.nixlore.dev>
-References: <192214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: drop flag that was renamed
+Date: Wed, 21 Sep 2022 09:35:26 +0000
+Message-ID: <192083.merged.1663752926@nixpkgs.nixlore.dev>
+In-Reply-To: <192083@nixpkgs.nixlore.dev>
+References: <192083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192214#pullrequestreview-1115100228
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into master as 19aa0eb4dec3c60436387771057de998298b3cd6.
