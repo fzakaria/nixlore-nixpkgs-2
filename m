@@ -1,19 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krapslog: 0.4.0 -> 0.4.1
-Date: Wed, 21 Sep 2022 23:07:58 +0000
-Message-ID: <192306.c1254322695@nixpkgs.nixlore.dev>
-In-Reply-To: <192306@nixpkgs.nixlore.dev>
-References: <192306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macchina: 6.1.4 -> 6.1.5
+Date: Wed, 21 Sep 2022 23:08:58 +0000
+Message-ID: <192318.r1116185283@nixpkgs.nixlore.dev>
+In-Reply-To: <192318@nixpkgs.nixlore.dev>
+References: <192318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192306#issuecomment-1254322695
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192318#pullrequestreview-1116185283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- krapslog
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
