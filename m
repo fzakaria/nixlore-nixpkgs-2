@@ -1,29 +1,29 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_git-credential-gopass:_1.14.6_=E2=86=92_1.14.7?=
-Date: Wed, 21 Sep 2022 06:29:27 +0000
-Message-ID: <192191.patch.84df22f64031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_gopass-hibp:_1.14.6_=E2=86=92_1.14.7?=
+Date: Wed, 21 Sep 2022 06:29:28 +0000
+Message-ID: <192191.patch.0c94297c2b05@nixpkgs.nixlore.dev>
 In-Reply-To: <192191@nixpkgs.nixlore.dev>
 References: <192191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191/commits/84df22f64031e0189ceb9f8d863c3e7a121bd411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191/commits/0c94297c2b05d32fe478c81193fdde917f549f9b
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gopass/git-credential.nix | 9 +++++----
+ pkgs/tools/security/gopass/hibp.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index b8e58ba31b58..585af9e48e14 100644
---- a/pkgs/tools/security/gopass/git-credential.nix
-+++ b/pkgs/tools/security/gopass/git-credential.nix
+diff --git a/pkgs/tools/security/gopass/hibp.nix b/pkgs/tools/security/gopass/hibp.nix
+index 2d97235b1045..97d65df86854 100644
+--- a/pkgs/tools/security/gopass/hibp.nix
++++ b/pkgs/tools/security/gopass/hibp.nix
 @@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "git-credential-gopass";
+   pname = "gopass-hibp";
 -  version = "1.14.6";
 +  version = "1.14.7";
  
@@ -31,12 +31,12 @@ index b8e58ba31b58..585af9e48e14 100644
      owner = "gopasspw";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-sguhKK3YBVitv4/tFLZtto2ZgUXWDdCKMksKC3zVgrY=";
-+    hash = "sha256-wxaghZth3soT1r7Hh9oYoyhE0pslo1HPUv2TEvZpMrU==";
+-    sha256 = "sha256-BVL6gLaZmGFa72gpfYFs2U6gVJL7LgoxyAs16vk13Rc=";
++    hash = "sha256-A9CrqDKALbe46WYDOLByzqHVm4Z9rAbhpakGnkCPobI=";
    };
  
--  vendorSha256 = "sha256-OADJVtnggv3y5tjyiJxhKQsWs0svLN63M1wCOqBEKpU=";
-+  vendorHash = "sha256-K6nYgy+fLvMQCse3CN8sGBkTW6fw1eSN5TjEOzzOToY=";
+-  vendorSha256 = "sha256-ouFZlZaJhlgCIanWgpzlXEKr9ua/wa7exk7QTNpxAaM=";
++  vendorHash = "sha256-7JnARe14TSjz4D64MAEAnw/BhAaZ5JxVuRMObbRP3iU=";
  
    subPackages = [ "." ];
  
@@ -44,8 +44,8 @@ index b8e58ba31b58..585af9e48e14 100644
    ];
  
    postFixup = ''
--    wrapProgram $out/bin/git-credential-gopass --prefix PATH : "${lib.makeBinPath [ gopass ]}"
-+    wrapProgram $out/bin/git-credential-gopass \
+-    wrapProgram $out/bin/gopass-hibp --prefix PATH : "${lib.makeBinPath [ gopass ]}"
++    wrapProgram $out/bin/gopass-hibp \
 +      --prefix PATH : "${lib.makeBinPath [ gopass ]}"
    '';
  
