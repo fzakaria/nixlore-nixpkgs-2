@@ -1,15 +1,17 @@
-From: "boozedog" <boozedog@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin 6.12 failed to build
-Date: Wed, 21 Sep 2022 14:53:17 +0000
-Message-ID: <191511.c1253827876@nixpkgs.nixlore.dev>
-In-Reply-To: <191511@nixpkgs.nixlore.dev>
-References: <191511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.1 -> 3.24.2
+Date: Wed, 21 Sep 2022 15:39:53 +0000
+Message-ID: <191281.r1115671925@nixpkgs.nixlore.dev>
+In-Reply-To: <191281@nixpkgs.nixlore.dev>
+References: <191281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191511#issuecomment-1253827876
-X-GitHub-Login: boozedog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191281#pullrequestreview-1115671925
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador thanks that's what I'll do!
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
