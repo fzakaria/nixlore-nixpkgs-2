@@ -1,17 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.79.0 -> 1.81.0
-Date: Wed, 21 Sep 2022 14:23:31 +0000
-Message-ID: <192255.r1115527221@nixpkgs.nixlore.dev>
-In-Reply-To: <192255@nixpkgs.nixlore.dev>
-References: <192255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.jebbs.plantuml: init at 2.17.4
+Date: Wed, 21 Sep 2022 14:25:52 +0000
+Message-ID: <192253.c1253790636@nixpkgs.nixlore.dev>
+In-Reply-To: <192253@nixpkgs.nixlore.dev>
+References: <192253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192255#pullrequestreview-1115527221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192253#issuecomment-1253790636
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 192253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  1 package built:
+
+- vscode-extensions.jebbs.plantuml
