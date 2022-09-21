@@ -1,15 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: update 2022-09-21
-Date: Wed, 21 Sep 2022 06:37:56 +0000
-Message-ID: <192186.merged.1663742276@nixpkgs.nixlore.dev>
-In-Reply-To: <192186@nixpkgs.nixlore.dev>
-References: <192186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercury: use jdk_headless to allow non-gui builds
+Date: Wed, 21 Sep 2022 06:40:11 +0000
+Message-ID: <192192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192186
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192192
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c2dc147ee48d417a1bb5b84c2b4b4745756c0b.
+###### Description of changes
+
+Verified by building and testing `notmuch-bower`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] powerpc64le-linux
+- [x] Tested compilation of `notmuch-bower`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192192
+base-commit: 7ab926e57bac5a0b92f38bed5f3b35bb5e9a846a
