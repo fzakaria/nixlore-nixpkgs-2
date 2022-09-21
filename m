@@ -1,19 +1,17 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfido2: add "dev" and "man" outputs
-Date: Wed, 21 Sep 2022 01:22:21 +0000
-Message-ID: <191775.r1114642769@nixpkgs.nixlore.dev>
-In-Reply-To: <191775@nixpkgs.nixlore.dev>
-References: <191775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opusfile: add "dev" output
+Date: Wed, 21 Sep 2022 01:25:09 +0000
+Message-ID: <191782.r1114649288@nixpkgs.nixlore.dev>
+In-Reply-To: <191782@nixpkgs.nixlore.dev>
+References: <191782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191775#pullrequestreview-1114642769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191782#pullrequestreview-1114649288
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-Was about to send a PR doing the same :) Thanks!
 
 Reviewed-by: delroth <delroth@users.noreply.github.com>
