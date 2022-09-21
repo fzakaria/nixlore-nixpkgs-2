@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.15.0 -> 2.16.0
-Date: Wed, 21 Sep 2022 21:48:57 +0000
-Message-ID: <192310.merged.1663796937@nixpkgs.nixlore.dev>
-In-Reply-To: <192310@nixpkgs.nixlore.dev>
-References: <192310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.9.4 -> 3.10.0
+Date: Wed, 21 Sep 2022 21:50:16 +0000
+Message-ID: <192308.merged.1663797016@nixpkgs.nixlore.dev>
+In-Reply-To: <192308@nixpkgs.nixlore.dev>
+References: <192308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192308
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
