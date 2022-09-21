@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_gopass:_1.14.6_=E2=86=92_1.14.7?=
-Date: Wed, 21 Sep 2022 19:15:53 +0000
-Message-ID: <192191.merged.1663787753@nixpkgs.nixlore.dev>
-In-Reply-To: <192191@nixpkgs.nixlore.dev>
-References: <192191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infra: init at 0.15.1
+Date: Wed, 21 Sep 2022 19:22:14 +0000
+Message-ID: <192241.merged.1663788134@nixpkgs.nixlore.dev>
+In-Reply-To: <192241@nixpkgs.nixlore.dev>
+References: <192241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192241
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9cc26750d0be657de666f8791b0d7bf35012471.
+Merged into master as bf76a5254d56a18b988fe642bcdd3cedfd9d329e.
