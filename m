@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytenable: 1.4.7 -> 1.4.8
-Date: Wed, 21 Sep 2022 02:30:38 +0000
-Message-ID: <192171.patch.07270e6356cf@nixpkgs.nixlore.dev>
-In-Reply-To: <192171@nixpkgs.nixlore.dev>
-References: <192171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pulumi-aws: mark as working on darwin and aarch64
+Date: Wed, 21 Sep 2022 02:33:18 +0000
+Message-ID: <192172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192171/commits/07270e6356cf294697429fc957438d610c4e482e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192172
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytenable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index 4a411c7685d7..2b08e6129fad 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytenable";
--  version = "1.4.7";
-+  version = "1.4.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "tenable";
-     repo = "pyTenable";
-     rev = "refs/tags/${version}";
--    hash = "sha256-w6IM82nxv6rg3XbrHZfoN517usOOo/ly1GGgjnIdcEw=";
-+    hash = "sha256-alBEKCYwLIbQanKTzkd3NnfOudhGhKhg4sFqddWdzQA=";
-   };
- 
-   propagatedBuildInputs = [
+Marked as failing on specific archs for some reason, but actually the failure was: (https://hydra.nixos.org/log/jrabyrc0qifzc71hkiz4a9d2m0kn3s8a-python3.9-pulumi-aws-5.3.0.drv)
+```
+Requirement already satisfied: semver>=2.8.1 in /nix/store/80405vi4kb6847lmi8dpbpvxha44hqh1-python3.9-semver-2.13.0/lib/python3.9/site-packages (from pulumi-aws==0.0.0) (2.13.0)
+Requirement already satisfied: parver>=0.2.1 in /nix/store/5935b9ypf09zdr9p7c4mafbxaq5j49ig-python3.9-parver-0.3.1/lib/python3.9/site-packages (from pulumi-aws==0.0.0) (0.3.1)
+ERROR: Could not find a version that satisfies the requirement pulumi<4.0.0,>=3.0.0 (from pulumi-aws) (from versions: none)
+ERROR: No matching distribution found for pulumi<4.0.0,>=3.0.0
+```
+Mark working everywhere again.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192172
+base-commit: 0fdc7224a24203d9489bc52892e3d6121cacb110
