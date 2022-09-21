@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lighttpd: 1.4.66 -> 1.4.67
-Date: Wed, 21 Sep 2022 09:00:43 +0000
-Message-ID: <192217.patch.1ca49a3cf4b6@nixpkgs.nixlore.dev>
-In-Reply-To: <192217@nixpkgs.nixlore.dev>
-References: <192217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
+Date: Wed, 21 Sep 2022 09:01:29 +0000
+Message-ID: <192089.c1253412673@nixpkgs.nixlore.dev>
+In-Reply-To: <192089@nixpkgs.nixlore.dev>
+References: <192089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192217/commits/1ca49a3cf4b68431c59d90d5ecce2299f8f07fa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#issuecomment-1253412673
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/lighttpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 2885676279dc..f2d8187f81f3 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lighttpd";
--  version = "1.4.66";
-+  version = "1.4.67";
- 
-   src = fetchurl {
-     url = "https://download.lighttpd.net/lighttpd/releases-${lib.versions.majorMinor version}.x/${pname}-${version}.tar.xz";
--    sha256 = "sha256-R6xuYCcaoBluZUctAtAZVW3HxtCd87Zd8sGraGY0jjs=";
-+    sha256 = "sha256-fgTXZ/UajYJLMuJIPvKVCYKSDUJ9EnLvRmf0nW+J81g=";
-   };
- 
-   postPatch = ''
+@ofborg build python3Packages.tensorflow
