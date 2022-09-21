@@ -1,39 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] linux/hardened/patches/5.4: 5.4.214-hardened1 -> 5.4.215-hardened1
-Date: Wed, 21 Sep 2022 22:30:59 +0000
-Message-ID: <192316.patch.287084ca5b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Merge #194541: linux: 5.19.12 -> 5.19.14
+Date: Wed, 21 Sep 2022 22:31:00 +0000
+Message-ID: <192316.patch.37bd39839acf@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/287084ca5b2b209f357d4cd7eab894c78e4d288f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/37bd39839acf99c5b738319f42478296f827f274
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index e8f559a7a28a..c9e600657bf0 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.214-hardened1.patch",
--            "sha256": "0j96knplhwvk1w1af4fs818ninvrs38ykg76mb80pjjvi3fdl402",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.214-hardened1/linux-hardened-5.4.214-hardened1.patch"
-+            "name": "linux-hardened-5.4.215-hardened1.patch",
-+            "sha256": "1xfyvppf16y7bjmjkhpps9vp4zw2dcrk18kajj1lkzhh441y1g94",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.215-hardened1/linux-hardened-5.4.215-hardened1.patch"
-         },
--        "sha256": "1ny57g5agk8sq6cbp2crjiay5bfkwqy32i4a5yw7x0lch2s7kg4s",
--        "version": "5.4.214"
-+        "sha256": "1gafnf9gbsfzvp9jq6y8qhpvas5cv9y0m9bad2sg55sjlb1zfard",
-+        "version": "5.4.215"
-     }
- }
+[nixlore: commit 37bd39839acf99c5b738319f42478296f827f274 is a merge and has no patch of its own.]
