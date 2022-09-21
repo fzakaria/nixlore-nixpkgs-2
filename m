@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_14.{mlir,flang}: init
-Date: Tue, 20 Sep 2022 19:21:00 +0000
-Message-ID: <163878.rc975732223@nixpkgs.nixlore.dev>
-In-Reply-To: <163878.patch.2cfb66453be2@nixpkgs.nixlore.dev>
-References: <163878@nixpkgs.nixlore.dev> <163878.patch.2cfb66453be2@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 09:33:52 +0000
+Message-ID: <163878.rc976285575@nixpkgs.nixlore.dev>
+In-Reply-To: <163878.rc975732223@nixpkgs.nixlore.dev>
+References: <163878@nixpkgs.nixlore.dev> <163878.rc975732223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878#discussion_r975732223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878#discussion_r976285575
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for x in **/CMakeLists.txt; do
 > +      substituteInPlace "$x" --replace 'if(TARGET ''${LLVM_NATIVE_ARCH})' 'if (1)'
 
-In LLVM git / v15 there is inverse check too, so we'd need to add this to avoid build breakage:
-
-```
-substituteInPlace "$x" --replace 'if(NOT TARGET ''${LLVM_NATIVE_ARCH})' 'if (0)'
-```
+globstar doesn't seem to be enabled in stdenv/bash, so the for loop doesn't process files recursively. We can use `find -name CMakeLists.txt | while read f; do ...; done` instead.
