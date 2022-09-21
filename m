@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: include lldb libs instead of just the executable
-Date: Wed, 21 Sep 2022 21:54:08 +0000
-Message-ID: <192144.closed.1663797248@nixpkgs.nixlore.dev>
-In-Reply-To: <192144@nixpkgs.nixlore.dev>
-References: <192144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kapp: 0.52.0 -> 0.53.0
+Date: Wed, 21 Sep 2022 22:06:17 +0000
+Message-ID: <192212.merged.1663797977@nixpkgs.nixlore.dev>
+In-Reply-To: <192212@nixpkgs.nixlore.dev>
+References: <192212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192144
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192212
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as cb7b71a6b671a8838dfeeefe1e6a88bf5ced0336.
