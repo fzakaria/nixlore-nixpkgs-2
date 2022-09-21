@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
-Date: Wed, 21 Sep 2022 19:04:04 +0000
-Message-ID: <189807.rc976892196@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 19:06:17 +0000
+Message-ID: <189807.rc976894308@nixpkgs.nixlore.dev>
 In-Reply-To: <189807.rc975923679@nixpkgs.nixlore.dev>
 References: <189807@nixpkgs.nixlore.dev> <189807.rc975923679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r976892196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r976894308
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    users.groups = mkIf (cfg.group == "uptimekuma") { uptimekuma = { }; };
 
-@aanderse this seems to be completely https://github.com/systemd/systemd/issues/16060
+which seems to suggest we should use `LoadCredential` here, but it would only give read only access IMHO
