@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-esr-91-unwrapped: drop
-Date: Wed, 21 Sep 2022 13:01:19 +0000
-Message-ID: <191727.c1253678363@nixpkgs.nixlore.dev>
-In-Reply-To: <191727@nixpkgs.nixlore.dev>
-References: <191727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.400 -> 6.0.401
+Date: Wed, 21 Sep 2022 13:06:40 +0000
+Message-ID: <191962.rc976483881@nixpkgs.nixlore.dev>
+In-Reply-To: <191962.patch.328fe3216125@nixpkgs.nixlore.dev>
+References: <191962@nixpkgs.nixlore.dev> <191962.patch.328fe3216125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191727#issuecomment-1253678363
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191962#discussion_r976483881
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, we won't add dummy attributes with `throw`?
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -121,6 +122,24 @@ stdenv.mkDerivation (finalAttrs: rec {
+> [...]
+>      };
+>  
+> +    updateScript =
+> +      if type != "sdk" then
+> +        lib.warn "${pname}-${version}: only the SDK package can be updated - this script will do nothing!"
+> +        writeShellScript "dummy-update" ''
+> +          echo "Doing nothing..."
+> +          echo "Run the updateScript from the SDK package"
+
+Any reason we don't just throw with this message?
