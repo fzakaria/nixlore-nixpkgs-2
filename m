@@ -1,27 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
-Date: Wed, 21 Sep 2022 22:44:58 +0000
-Message-ID: <191729.rc977043992@nixpkgs.nixlore.dev>
-In-Reply-To: <191729.rc975839244@nixpkgs.nixlore.dev>
-References: <191729@nixpkgs.nixlore.dev> <191729.rc975839244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldapnomnom: init at unstable-2022-09-18
+Date: Wed, 21 Sep 2022 22:46:13 +0000
+Message-ID: <191806.merged.1663800373@nixpkgs.nixlore.dev>
+In-Reply-To: <191806@nixpkgs.nixlore.dev>
+References: <191806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#discussion_r977043992
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191806
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +      database support, HTML viewing and printing, and much more.
-> +    '';
-> +    license = licenses.wxWindows;
-> +    maintainers = with maintainers; [ tfmoraes ];
-> +    platforms = platforms.unix;
-> +  };
-> +
-> +  passthru = {
-
-Done!
+Merged into master as f4b211eb9145bca69cb38a044bb1b2f0677113e3.
