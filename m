@@ -1,41 +1,37 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "Florian Paul Schmidt" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lilv: add libsndfile build input to enable lv2apply
-Date: Wed, 21 Sep 2022 07:19:31 +0000
-Message-ID: <192198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lilv: add libsndfile build input to enable lv2apply
+Date: Wed, 21 Sep 2022 07:19:32 +0000
+Message-ID: <192198.patch.9468602feb38@nixpkgs.nixlore.dev>
+In-Reply-To: <192198@nixpkgs.nixlore.dev>
+References: <192198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192198/commits/9468602feb386f1c8bba1e8b301d0f7ff68c194a
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add libsndfile as buildInput to enable building of the lv2apply tool, which was previously disabled by the missing dependency
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192198
-base-commit: 6fe602417c42a307dcabed5d378bf1418f2f640d
+ pkgs/development/libraries/audio/lilv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
+index 14b0d4c5e46f..b0200f4a9baf 100644
+--- a/pkgs/development/libraries/audio/lilv/default.nix
++++ b/pkgs/development/libraries/audio/lilv/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, lv2, pkg-config, python3, serd, sord, sratom, wafHook
++{ lib, stdenv, fetchurl, lv2, pkg-config, python3, serd, sord, sratom, libsndfile, wafHook
+ 
+ # test derivations
+ , pipewire
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./lilv-pkgconfig.patch ];
+ 
+-  nativeBuildInputs = [ pkg-config python3 wafHook ];
++  nativeBuildInputs = [ pkg-config python3 wafHook libsndfile ];
+   buildInputs = [ serd sord sratom ];
+   propagatedBuildInputs = [ lv2 ];
+   dontAddWafCrossFlags = true;
