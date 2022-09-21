@@ -1,27 +1,27 @@
-From: "JasonWoof" <JasonWoof@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix acme dns-01 example
-Date: Wed, 21 Sep 2022 18:31:36 +0000
-Message-ID: <190052.rc976862559@nixpkgs.nixlore.dev>
-In-Reply-To: <190052.rc973784133@nixpkgs.nixlore.dev>
-References: <190052@nixpkgs.nixlore.dev> <190052.rc973784133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
+Date: Wed, 21 Sep 2022 19:04:04 +0000
+Message-ID: <189807.rc976892196@nixpkgs.nixlore.dev>
+In-Reply-To: <189807.rc975923679@nixpkgs.nixlore.dev>
+References: <189807@nixpkgs.nixlore.dev> <189807.rc975923679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190052#discussion_r976862559
-X-GitHub-Login: JasonWoof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r976892196
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/doc.xml b/nixos/modules/security/acme/doc.xml
-> @@ -249,18 +249,19 @@ systemd.services.dns-rfc2136-conf = {
+> diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +    while read x y; do if [ "$x" = "secret" ]; then secret="''${y:1:''${#y}-3}"; fi; done &lt; /var/lib/secrets/dnskeys.conf
->  
->      cat &gt; /var/lib/secrets/certs.secret &lt;&lt; EOF
->      RFC2136_NAMESERVER='127.0.0.1:53'
->      RFC2136_TSIG_ALGORITHM='hmac-sha256.'
->      RFC2136_TSIG_KEY='rfc2136key.example.com'
-> -    RFC2136_TSIG_SECRET='your secret key'
-> +    RFC2136_TSIG_SECRET='$secret'
+> +    users.users = mkIf (cfg.user == "uptimekuma") {
+> +      uptimekuma = {
+> +        isSystemUser = true;
+> +        group = cfg.group;
+> +      };
+> +    };
+> +
+> +    users.groups = mkIf (cfg.group == "uptimekuma") { uptimekuma = { }; };
 
-I thought you had found a bug until I looked at my in-production working version, and saw that it was working with single quotes. Then I figured out why it works this way :)
+@aanderse this seems to be completely https://github.com/systemd/systemd/issues/16060
