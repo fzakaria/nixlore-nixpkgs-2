@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.moderngl: propagate build input glcontext
-Date: Wed, 21 Sep 2022 08:43:46 +0000
-Message-ID: <191950.r1115021179@nixpkgs.nixlore.dev>
+Date: Wed, 21 Sep 2022 08:43:52 +0000
+Message-ID: <191950.merged.1663749832@nixpkgs.nixlore.dev>
 In-Reply-To: <191950@nixpkgs.nixlore.dev>
 References: <191950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191950#pullrequestreview-1115021179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191950
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c6475fc5db4851d2e37eff1cb63b15b4d75378de.
