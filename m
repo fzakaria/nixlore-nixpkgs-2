@@ -1,33 +1,15 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyvows: init at 3.0.0
-Date: Wed, 21 Sep 2022 11:52:13 +0000
-Message-ID: <192081.rc976409508@nixpkgs.nixlore.dev>
-In-Reply-To: <192081.rc976182434@nixpkgs.nixlore.dev>
-References: <192081@nixpkgs.nixlore.dev> <192081.rc976182434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.vim-caddyfile: init at 2022-05-09
+Date: Wed, 21 Sep 2022 11:57:03 +0000
+Message-ID: <192102.merged.1663761423@nixpkgs.nixlore.dev>
+In-Reply-To: <192102@nixpkgs.nixlore.dev>
+References: <192102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192081#discussion_r976409508
-X-GitHub-Login: joachimschmidt557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192102
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyvows/default.nix b/pkgs/development/python-modules/pyvows/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "sha256-2+4umWLNkbFlCpfFwX0FA2N0zOZhst/YM4ozBfXoaMI=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    gevent
-> +    preggy
-> +  ];
-> +
-
-```suggestion
-  checkPhase = ''
-    ${python.interpreter} pyvows/cli.py --cover --cover-package=pyvows --cover-threshold=80.0 --profile tests/
-  '';
-```
-
-Replicating the command in the Makefile looks like this. This works using the pypi package too. Should I go with this?
+Merged into master as d6490a0bd9dfb298fcd8382d3363b86870dc7340.
