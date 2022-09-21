@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapserver: 7.6.4 -> 8.0.0
-Date: Wed, 21 Sep 2022 16:37:33 +0000
-Message-ID: <192264.merged.1663778253@nixpkgs.nixlore.dev>
-In-Reply-To: <192264@nixpkgs.nixlore.dev>
-References: <192264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: Add auto-updater script
+Date: Wed, 21 Sep 2022 16:37:56 +0000
+Message-ID: <192265.rc976760941@nixpkgs.nixlore.dev>
+In-Reply-To: <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
+References: <192265@nixpkgs.nixlore.dev> <192265.patch.0a08b8a83e5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192264
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192265#discussion_r976760941
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f26ecd1ec02eec636aec64480b08de9a152965c.
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -64,4 +64,38 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +            sha256 = "sha256-N3hGPyp9wvb7jjpaFLJcdNIRyLvegjAe+MiV2aMS1nE=";
+> +        };
+> +    };
+> +    updateScript = writeShellScript "update-bun" ''
+> +      set -o errexit
+> +      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts ]}"
+> +      NEW_VERSION=$(curl --silent https://api.github.com/repos/oven-sh/bun/releases/latest | jq '.tag_name | ltrimstr("bun-v")' --raw-output)
+> +      FORMATTED_OLD="bun-v${version}"
+
+Still here.
