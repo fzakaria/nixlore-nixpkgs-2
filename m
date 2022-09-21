@@ -1,36 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.7.2 -> 4.7.3
-Date: Wed, 21 Sep 2022 16:12:56 +0000
-Message-ID: <192272.patch.7cc305fa5943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.7.2 -> 4.7.3
+Date: Wed, 21 Sep 2022 16:14:33 +0000
+Message-ID: <192272.c1253931162@nixpkgs.nixlore.dev>
 In-Reply-To: <192272@nixpkgs.nixlore.dev>
 References: <192272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192272/commits/7cc305fa594353ef5084dae6329d2646d6789513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192272#issuecomment-1253931162
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 35d79d6b1439..4e9e2f014f9b 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.7.2";
-+  version = "4.7.3";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "sha256-vbQZB5D+dZd41vBRWvu8wKKLPn4bg8Vwyq84QZ1Xgg0=";
-+    sha256 = "sha256-IG12bMjwGJ951pr2TY2TfsxhpNE+jqZZTXj+MOYUBfI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+cc: @mweinelt
