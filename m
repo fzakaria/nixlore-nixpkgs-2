@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calamares: fix locale errors and update
-Date: Thu, 15 Sep 2022 12:45:46 +0000
-Message-ID: <184061.c1248053191@nixpkgs.nixlore.dev>
-In-Reply-To: <184061@nixpkgs.nixlore.dev>
-References: <184061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.happy-eyeballs: 0.1.3 -> 0.3.0
+Date: Wed, 21 Sep 2022 20:09:53 +0000
+Message-ID: <184393.closed.1663790993@nixpkgs.nixlore.dev>
+In-Reply-To: <184393@nixpkgs.nixlore.dev>
+References: <184393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061#issuecomment-1248053191
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184393
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
-
-@ofborg eval
+Closed without merging.
