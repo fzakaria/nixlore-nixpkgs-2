@@ -1,86 +1,72 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] proggyfonts: rename name to pname&version (#193937)
-Date: Wed, 21 Sep 2022 22:30:09 +0000
-Message-ID: <192316.patch.9a2bba46e197@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] libertine: rename name to pname&version (#193940)
+Date: Wed, 21 Sep 2022 22:30:10 +0000
+Message-ID: <192316.patch.9ae4531199d7@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/9a2bba46e1975a54503e006d69f357f2d0757d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/9ae4531199d71e4e809f0ac71e25e016987710d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/proggyfonts/default.nix | 47 +++++++++++++------------
- 1 file changed, 25 insertions(+), 22 deletions(-)
+ pkgs/data/fonts/libertine/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
-index 81ecb7354095..e8881fce3674 100644
---- a/pkgs/data/fonts/proggyfonts/default.nix
-+++ b/pkgs/data/fonts/proggyfonts/default.nix
-@@ -1,38 +1,41 @@
- { lib, stdenv, fetchurl, mkfontscale }:
+diff --git a/pkgs/data/fonts/libertine/default.nix b/pkgs/data/fonts/libertine/default.nix
+index b3c8fd048b52..e24096e74f4e 100644
+--- a/pkgs/data/fonts/libertine/default.nix
++++ b/pkgs/data/fonts/libertine/default.nix
+@@ -1,18 +1,22 @@
+ { lib, stdenv, fetchurl, fontforge }:
  
--stdenv.mkDerivation {
--  name = "proggyfonts-0.1";
-+stdenv.mkDerivation rec {
-+  pname = "proggyfonts";
-+  version = "0.1";
+ stdenv.mkDerivation {
+-  name = "linux-libertine-5.3.0";
++  pname = "linux-libertine";
++  version = "5.3.0";
  
    src = fetchurl {
--    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-0.1.tar.gz";
--    sha256 = "1plcm1sjpa3hdqhhin48fq6zmz3ndm4md72916hd8ff0w6596q0n";
-+    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-${version}.tar.gz";
-+    hash = "sha256-SsLzZdR5icVJNbr5rcCPbagPPtWghbqs2Jxmrtufsa4=";
+     url = "mirror://sourceforge/linuxlibertine/5.3.0/LinLibertineSRC_5.3.0_2012_07_02.tgz";
+-    sha256 = "0x7cz6hvhpil1rh03rax9zsfzm54bh7r4bbrq8rz673gl9h47v0v";
++    hash = "sha256-G+xDYKJvHPMzwnktkg9cpNTv9E9d5QFgDjReuKH57HQ=";
    };
  
-   nativeBuildInputs = [ mkfontscale ];
+   sourceRoot = ".";
  
--  installPhase =
--    ''
--      # compress pcf fonts
--      mkdir -p $out/share/fonts/misc
--      rm Speedy.pcf # duplicated as Speedy11.pcf
--      for f in *.pcf; do
--        gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
--      done
+   nativeBuildInputs = [ fontforge ];
+ 
 +  dontConfigure = true;
-+  dontBuild = true;
++
+   buildPhase = ''
++    runHook preBuild
+     for i in *.sfd; do
+       fontforge -lang=ff -c \
+         'Open($1);
+@@ -28,20 +32,23 @@ stdenv.mkDerivation {
+         Generate($1:r + ".enc");
+         ' $i;
+     done
++    runHook postBuild
+   '';
  
--      install -D -m 644 *.bdf -t "$out/share/fonts/misc"
--      install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
--      install -D -m 644 Licence.txt -t "$out/share/doc/$name"
-+  installPhase = ''
+   installPhase = ''
 +    runHook preInstall
- 
--      mkfontscale "$out/share/fonts/truetype"
--      mkfontdir   "$out/share/fonts/misc"
--    '';
-+    # compress pcf fonts
-+    mkdir -p $out/share/fonts/misc
-+    rm Speedy.pcf # duplicated as Speedy11.pcf
-+    for f in *.pcf; do
-+      gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
-+    done
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "1x196rp3wqjd7m57bgp5kfy5jmj97qncxi1vwibs925ji7dqzfgf";
-+    install -D -m 644 *.bdf -t "$out/share/fonts/misc"
-+    install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
-+    install -D -m 644 Licence.txt -t "$out/share/doc/$name"
-+
-+    mkfontscale "$out/share/fonts/truetype"
-+    mkfontdir   "$out/share/fonts/misc"
-+
+     install -m444 -Dt $out/share/fonts/opentype/public *.otf
+     install -m444 -Dt $out/share/fonts/truetype/public *.ttf
+     install -m444 -Dt $out/share/fonts/type1/public    *.pfb
+     install -m444 -Dt $out/share/texmf/fonts/enc       *.enc
+     install -m444 -Dt $out/share/texmf/fonts/map       *.map
 +    runHook postInstall
-+  '';
+   '';
  
    meta = with lib; {
--    homepage = "http://upperbounds.net";
-+    homepage = "http://www.upperbounds.net";
-     description = "A set of fixed-width screen fonts that are designed for code listings";
-     license = licenses.mit;
-     platforms = platforms.all;
+     description = "Linux Libertine Fonts";
+     homepage = "http://linuxlibertine.sf.net";
+-    maintainers = [ ];
++    maintainers = with maintainers; [ erdnaxe ];
+     license = licenses.ofl;
+   };
+ }
