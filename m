@@ -1,40 +1,27 @@
-From: "WilliButz" <willibutz@posteo.de>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechatScripts.wee-slack: 2.8.0 -> 2.9.0
-Date: Wed, 21 Sep 2022 08:01:03 +0000
-Message-ID: <192203.patch.9d9aca3988a5@nixpkgs.nixlore.dev>
-In-Reply-To: <192203@nixpkgs.nixlore.dev>
-References: <192203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v2ray: 4.45.0 -> 5.1.0 and refactor
+Date: Wed, 21 Sep 2022 08:01:27 +0000
+Message-ID: <192196.rc976172561@nixpkgs.nixlore.dev>
+In-Reply-To: <192196.rc976162246@nixpkgs.nixlore.dev>
+References: <192196@nixpkgs.nixlore.dev> <192196.rc976162246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192203/commits/9d9aca3988a5b79f9d5cb32250a4a1677be506ba
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192196#discussion_r976172561
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wee-slack/wee-slack/releases/tag/v2.9.0
-(cherry picked from commit 514fecc96d8238eeca4fcee5dff2883674cd4216)
----
- .../networking/irc/weechat/scripts/wee-slack/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
+> @@ -83,13 +83,11 @@ with lib;
+> [...]
+> -      };
+> -    };
+> +    environment.etc."v2ray/config.json".source = configFile;
+> +
+> +    systemd.packages = [ cfg.package ];
+> +
+> +    # Workaround: https://github.com/NixOS/nixpkgs/issues/81138
+> +    systemd.services.v2ray.wantedBy = [ "multi-user.target" ];
 
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-index aebe906659ef..8a3802248327 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wee-slack";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     repo = "wee-slack";
-     owner = "wee-slack";
-     rev = "v${version}";
--    sha256 = "0xfklr0gsc9jgxfyrrb2j756lclz9g8imcb0pk0xgyj8mhsw23zk";
-+    sha256 = "sha256-WMZo+X8G/Dnl1Vv0LuBYcvxdfll9cy/3Z/fpNJSxCQY=";
-   };
- 
-   patches = [
+Added `restartTriggers`. It doesn't seem to support online reloading.
