@@ -1,15 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: 3.6.0 -> 3.7.0
-Date: Wed, 21 Sep 2022 13:05:33 +0000
-Message-ID: <192209.c1253683494@nixpkgs.nixlore.dev>
-In-Reply-To: <192209@nixpkgs.nixlore.dev>
-References: <192209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_gopass:_1.14.6_=E2=86=92_1.14.7?=
+Date: Wed, 21 Sep 2022 13:07:48 +0000
+Message-ID: <192191.r1115389678@nixpkgs.nixlore.dev>
+In-Reply-To: <192191@nixpkgs.nixlore.dev>
+References: <192191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192209#issuecomment-1253683494
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192191#pullrequestreview-1115389678
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* kubebuilder is missing shell completion.
+Approved.
+
+LGTM
+
+Reviewed-by: maxhbr <maxhbr@users.noreply.github.com>
