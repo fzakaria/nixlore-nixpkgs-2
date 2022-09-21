@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-spanner: 3.20.0 -> 3.21.0
-Date: Wed, 21 Sep 2022 07:26:28 +0000
-Message-ID: <192139.merged.1663745188@nixpkgs.nixlore.dev>
-In-Reply-To: <192139@nixpkgs.nixlore.dev>
-References: <192139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v2ray: 4.45.0 -> 5.1.0 and refactor
+Date: Wed, 21 Sep 2022 07:26:31 +0000
+Message-ID: <192196.rc976139053@nixpkgs.nixlore.dev>
+In-Reply-To: <192196.rc976110148@nixpkgs.nixlore.dev>
+References: <192196@nixpkgs.nixlore.dev> <192196.rc976110148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192196#discussion_r976139053
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f83c028b7487bc820b341e9e32922a18c50b8960.
+> diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
+> @@ -1,69 +1,63 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+>  
+> -    installPhase = ''
+> -      install -Dm755 v2ray v2ctl -t $out/bin
+> -    '';
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm555 "$NIX_BUILD_TOP"/go/bin/main $out/bin/v2ray
+
+Oops, I just incorrectly read `buildGoPackage`'s code to find this. Fixed now.
