@@ -1,39 +1,55 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lemmy: inline localPostgres into database assertion
-Date: Wed, 21 Sep 2022 07:59:16 +0000
-Message-ID: <192201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lemmy: inline localPostgres into database assertion
+Date: Wed, 21 Sep 2022 07:59:17 +0000
+Message-ID: <192201.patch.d5a6869d83ac@nixpkgs.nixlore.dev>
+In-Reply-To: <192201@nixpkgs.nixlore.dev>
+References: <192201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192201/commits/d5a6869d83ac5a917ed05c02673488a18aae1307
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] ~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~
-- [ ] ~Tested basic functionality of all binary files (usually in `./result/bin/`)~
-- ~[22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)~
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Shahar Dawn Or <mightyiampresence@gmail.com>
+Co-authored-by: Ctem <c@ctem.me>
+Co-authored-by: a-kenji <aks.kenji@protonmail.com>
+Co-authored-by: Brian Leung <leungbk@posteo.net>
+Co-authored-by: Ilan Joselevich <personal@ilanjoselevich.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192201
-base-commit: 9b83d13c7ee7c05ef9f333081fc75c3726cab107
+ nixos/modules/services/web-apps/lemmy.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+index 925156e7c4ab..24ba91df6148 100644
+--- a/nixos/modules/services/web-apps/lemmy.nix
++++ b/nixos/modules/services/web-apps/lemmy.nix
+@@ -71,9 +71,6 @@ in
+   };
+ 
+   config =
+-    let
+-      localPostgres = (cfg.settings.database.host == "localhost" || cfg.settings.database.host == "/run/postgresql");
+-    in
+     lib.mkIf cfg.enable {
+       services.lemmy.settings = (mapAttrs (name: mkDefault)
+         {
+@@ -100,7 +97,7 @@ in
+         };
+       });
+ 
+-      services.postgresql = mkIf localPostgres {
++      services.postgresql = mkIf cfg.database.createLocally {
+         enable = mkDefault true;
+       };
+ 
+@@ -141,7 +138,7 @@ in
+       };
+ 
+       assertions = [{
+-        assertion = cfg.database.createLocally -> localPostgres;
++        assertion = cfg.database.createLocally -> cfg.settings.database.host == "localhost" || cfg.settings.database.host == "/run/postgresql";
+         message = "if you want to create the database locally, you need to use a local database";
+       }];
+ 
