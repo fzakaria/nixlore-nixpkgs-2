@@ -1,41 +1,64 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add readstat and pyreadstat
-Date: Wed, 21 Sep 2022 17:39:16 +0000
-Message-ID: <192277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] readstat: init at 1.1.8
+Date: Wed, 21 Sep 2022 17:39:17 +0000
+Message-ID: <192277.patch.35d5dd798958@nixpkgs.nixlore.dev>
+In-Reply-To: <192277@nixpkgs.nixlore.dev>
+References: <192277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192277/commits/35d5dd7989580540453f47dd331bc1975949c7d8
 X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds the readstat and pyreadstat packages allowing users to read SAS, SPSS and Stata data files from within Python.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The readstat package allows for reading and manipulating
+SAS/Stata/SPSS data files.  This can be useful for interacting and
+interoperating with datasets distributed in these formats.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192277
-base-commit: 960e4e772bff4c1900e5730df1d1da9016c17aa5
+ .../science/math/readstat/default.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/science/math/readstat/default.nix
+
+diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
+new file mode 100644
+index 000000000000..51ee824b6ff1
+--- /dev/null
++++ b/pkgs/applications/science/math/readstat/default.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
++
++stdenv.mkDerivation rec {
++  name = "readstat";
++  version = "1.1.8";
++
++  src = fetchFromGitHub {
++    owner = "WizardMac";
++    repo = "ReadStat";
++    rev = "v${version}";
++    sha256 = "1r04lq45h1yn34v1mgfiqjfzyaqv4axqlby0nkandamcsqyhc7y4";
++  };
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++
++  meta = {
++    homepage = "https://github.com/WizardMac/ReadStat";
++    description = "Command-line tool (+ C library) for converting SAS, Stata, and SPSS files";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ swflint ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac351e13aba7..e0925431a8c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10510,6 +10510,8 @@ with pkgs;
+ 
+   read-edid = callPackage ../os-specific/linux/read-edid { };
+ 
++  readstat = callPackage ../applications/science/math/readstat { };
++
+   redir = callPackage ../tools/networking/redir { };
+ 
+   redmine = callPackage ../applications/version-management/redmine { };
