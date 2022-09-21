@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Pantheon: libsoup_3 build fixes
-Date: Wed, 21 Sep 2022 11:43:30 +0000
-Message-ID: <192174.c1253588032@nixpkgs.nixlore.dev>
-In-Reply-To: <192174@nixpkgs.nixlore.dev>
-References: <192174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.05] firefox-unwrapped: 104.0.2 -> 105.0; firefox-esr-102-unwrapped: 102.2.0esr -> 102.3.0esr
+Date: Wed, 21 Sep 2022 11:47:07 +0000
+Message-ID: <192093.c1253591954@nixpkgs.nixlore.dev>
+In-Reply-To: <192093@nixpkgs.nixlore.dev>
+References: <192093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192174#issuecomment-1253588032
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192093#issuecomment-1253591954
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flatpak changelog and diff looks okay, updated fuse, will require newer appstream to avoid bugs ([already in master](https://github.com/NixOS/nixpkgs/pull/188568)).
+> The build times really are long nowadays. (since profiling, I presume)
+
+Two builds & profiling in between. Before pgo it was ~21 minutes for me. WIth pgo it's ~52 minutes.
