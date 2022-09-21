@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: drop flag that was renamed
-Date: Wed, 21 Sep 2022 09:35:26 +0000
-Message-ID: <192083.merged.1663752926@nixpkgs.nixlore.dev>
-In-Reply-To: <192083@nixpkgs.nixlore.dev>
-References: <192083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elements: fix build on aarch64-darwin (apply changes from bitcoin)
+Date: Wed, 21 Sep 2022 09:38:41 +0000
+Message-ID: <192100.c1253456502@nixpkgs.nixlore.dev>
+In-Reply-To: <192100@nixpkgs.nixlore.dev>
+References: <192100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192083
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192100#issuecomment-1253456502
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19aa0eb4dec3c60436387771057de998298b3cd6.
+@ofborg build bitcoind
