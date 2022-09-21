@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "gpl" <gpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
-Date: Wed, 21 Sep 2022 04:11:54 +0000
-Message-ID: <189807.rc976015631@nixpkgs.nixlore.dev>
-In-Reply-To: <189807.rc975923679@nixpkgs.nixlore.dev>
-References: <189807@nixpkgs.nixlore.dev> <189807.rc975923679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvisor: 20210518.0 -> 20220905.0
+Date: Wed, 21 Sep 2022 06:02:15 +0000
+Message-ID: <189698.rc976066103@nixpkgs.nixlore.dev>
+In-Reply-To: <189698.rc964640334@nixpkgs.nixlore.dev>
+References: <189698@nixpkgs.nixlore.dev> <189698.rc964640334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r976015631
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189698#discussion_r976066103
+X-GitHub-Login: gpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
-> @@ -0,0 +1,108 @@
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -1,127 +1,43 @@
 > [...]
-> +    users.users = mkIf (cfg.user == "uptimekuma") {
-> +      uptimekuma = {
-> +        isSystemUser = true;
-> +        group = cfg.group;
-> +      };
-> +    };
-> +
-> +    users.groups = mkIf (cfg.group == "uptimekuma") { uptimekuma = { }; };
+> 
+>    src = fetchFromGitHub {
+>      owner = "google";
+> -    repo  = "gvisor";
+> -    rev   = "release-${version}";
+> -    sha256 = "15a6mlclnyfc9mx3bjksnnf4vla0xh0rv9kxdp34la4gw3c4hksn";
+> +    repo = "gvisor";
+> +    rev = "442a3cd44a0858ac2a8e773b6fbba67cf3bd3767";
 
-I'll give this some thought.
+https://github.com/NixOS/nixpkgs/pull/192188
