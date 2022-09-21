@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nats-top: 0.5.2 -> 0.5.3
-Date: Wed, 21 Sep 2022 22:31:01 +0000
-Message-ID: <192316.patch.e89c54347760@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python310Packages.homematicip: 1.0.7 -> 1.0.8
+Date: Wed, 21 Sep 2022 22:31:02 +0000
+Message-ID: <192316.patch.ddccd3a95e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/e89c54347760b86848c859a750d95858121a69a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/ddccd3a95e4d50255210146464935894906e0ac1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/nats-top/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/homematicip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/nats-top/default.nix b/pkgs/tools/system/nats-top/default.nix
-index ca91ba823f53..f394f54ff39e 100644
---- a/pkgs/tools/system/nats-top/default.nix
-+++ b/pkgs/tools/system/nats-top/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index 451a383f84a6..3831e4d61d32 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -17,7 +17,7 @@
  
- buildGoModule rec {
-   pname = "nats-top";
--  version = "0.5.2";
-+  version = "0.5.3";
+ buildPythonPackage rec {
+   pname = "homematicip";
+-  version = "1.0.7";
++  version = "1.0.8";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yPaaHSCLocgX0KQtHSBAi9GQqPlggdLAADr9ow7WlnU=";
-+    sha256 = "sha256-G2rUN+eFYWz78xDJcwYVtooTtNSNWR2nUTzar5ztWwE=";
+   disabled = pythonOlder "3.6";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "hahn-th";
+     repo = "homematicip-rest-api";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1nT5P3HNwwEJSSRbl77DXCuPPxGqiVFXNUK6Q3ZiByU=";
++    hash = "sha256-xltdHxmCiVQopyVw+a/Ra9NaWIujTfqvx7hBx7l104w=";
    };
  
--  vendorSha256 = "sha256-cBCR/OXUOa+Lh8UvL/VraDAW0hGGwV7teyvdswZQ5Lo=";
-+  vendorSha256 = "sha256-UOy3kyKtOXADdyoZ2rVgIQEOPs2oPBkMTYXxfQzVFmc=";
- 
-   meta = with lib; {
-     description = "top-like tool for monitoring NATS servers";
+   propagatedBuildInputs = [
