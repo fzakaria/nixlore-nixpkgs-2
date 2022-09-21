@@ -1,38 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] mariadb: remove dangling symlink
-Date: Wed, 21 Sep 2022 22:31:24 +0000
-Message-ID: <192316.patch.06b147f6b3fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] freedv: fix build on x86_64-darwin
+Date: Wed, 21 Sep 2022 22:31:25 +0000
+Message-ID: <192316.patch.7b68078ea7b5@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/06b147f6b3fe4231ef2bfdd96600a7d9853ea696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/7b68078ea7b5b7442336e7fd6fa5b61ff43a16e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a symlink `libmariadb.a` → `libmariadbclient.a`
-but we are removing the latter file. This causes `nixos-rebuild`
-to complain:
-
-    system-path> warning: creating dangling symlink
-
-Let’s remove the symlink as well.
 ---
- pkgs/servers/sql/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/radio/freedv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index f8a87ae81424..7190f1209e08 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -106,7 +106,7 @@ commonOptions = packageSettings: rec { # attributes common to both builds
-   postInstall = ''
-     # Remove Development components. Need to use libmysqlclient.
-     rm "$out"/lib/mysql/plugin/daemon_example.ini
--    rm "$out"/lib/{libmariadbclient.a,libmysqlclient.a,libmysqlclient_r.a,libmysqlservices.a}
-+    rm "$out"/lib/{libmariadb.a,libmariadbclient.a,libmysqlclient.a,libmysqlclient_r.a,libmysqlservices.a}
-     rm -f "$out"/bin/{mariadb-config,mariadb_config,mysql_config}
-     rm -r $out/include
-     rm -r $out/lib/pkgconfig
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+index 9e400a11bee5..2cb2e6582bfc 100644
+--- a/pkgs/applications/radio/freedv/default.nix
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -60,6 +60,10 @@ stdenv.mkDerivation rec {
+     "-DUSE_STATIC_DEPS:BOOL=FALSE"
+   ] ++ lib.optionals pulseSupport [ "-DUSE_PULSEAUDIO:BOOL=TRUE" ];
+ 
++  NIX_CFLAGS_COMPILE = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    "-DAPPLE_OLD_XCODE"
++  ];
++
+   meta = with lib; {
+     homepage = "https://freedv.org/";
+     description = "Digital voice for HF radio";
