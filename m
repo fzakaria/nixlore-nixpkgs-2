@@ -1,44 +1,41 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glew110: split out/dev outputs
-Date: Wed, 21 Sep 2022 01:53:01 +0000
-Message-ID: <192164.patch.ee85543dd9b9@nixpkgs.nixlore.dev>
-In-Reply-To: <192164@nixpkgs.nixlore.dev>
-References: <192164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openalSoft: remove leaked reference to pipewire.dev output
+Date: Wed, 21 Sep 2022 01:58:40 +0000
+Message-ID: <192165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192164/commits/ee85543dd9b935716094389f747cb096bb3adaef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192165
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces closure size from 55.9M -> 44.8M by removing propagated
-dependencies to other dev packages in the main output.
----
- pkgs/development/libraries/glew/1.10.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
-index ab2e740cd864..dadab6e610ff 100644
---- a/pkgs/development/libraries/glew/1.10.nix
-+++ b/pkgs/development/libraries/glew/1.10.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-   buildInputs = if stdenv.isDarwin then [ AGL ] else [ xlibsWrapper libXmu libXi ];
-   propagatedBuildInputs = if stdenv.isDarwin then [ OpenGL ] else [ libGLU ]; # GL/glew.h includes GL/glu.h
- 
-+  outputs = [ "out" "dev" ];
-+
-   patchPhase = ''
-     sed -i 's|lib64|lib|' config/Makefile.linux
-     ${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -32,8 +34,8 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     mkdir -pv $out/share/doc/glew
--    mkdir -p $out/lib/pkgconfig
--    cp glew*.pc $out/lib/pkgconfig
-+    mkdir -p $dev/lib/pkgconfig
-+    cp glew*.pc $dev/lib/pkgconfig
-     cp -r README.txt LICENSE.txt doc $out/share/doc/glew
-   '';
- 
+The compiled library ends up containing a path to a pipewire.dev header file, which is an unnecessary reference. Manually get rid of it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192165
+base-commit: 1b62f291263bd01a7695a6540acdcddc5d4d825a
