@@ -1,41 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.glyphslib: 6.0.7 -> 6.1.0
-Date: Wed, 21 Sep 2022 22:30:31 +0000
-Message-ID: <192316.patch.37abfd38c1a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] jitsi-videobridge: fix link in docs
+Date: Wed, 21 Sep 2022 22:30:32 +0000
+Message-ID: <192316.patch.1e430612dc9d@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/37abfd38c1a1ff4b382e4af37032959970d738ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/1e430612dc9d784ab0abe51f05e3ffe356bdafc8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glyphslib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/jitsi-videobridge.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/glyphslib/default.nix b/pkgs/development/python-modules/glyphslib/default.nix
-index 67cd4093374b..6e960f9b62e0 100644
---- a/pkgs/development/python-modules/glyphslib/default.nix
-+++ b/pkgs/development/python-modules/glyphslib/default.nix
-@@ -16,15 +16,15 @@
+diff --git a/nixos/modules/services/networking/jitsi-videobridge.nix b/nixos/modules/services/networking/jitsi-videobridge.nix
+index 4455b7bcee4a..eefaa70604cd 100644
+--- a/nixos/modules/services/networking/jitsi-videobridge.nix
++++ b/nixos/modules/services/networking/jitsi-videobridge.nix
+@@ -70,7 +70,7 @@ in
+       description = lib.mdDoc ''
+         Videobridge configuration.
  
- buildPythonPackage rec {
-   pname = "glyphslib";
--  version = "6.0.7";
-+  version = "6.1.0";
- 
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "glyphsLib";
--    rev = "v${version}";
--    sha256 = "sha256-PrHK9uEgs0DcNYW6EQ5Qw29CN4R2OcxOHrMeIswsxdA=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-TulMOubqY1hI1No0yW4d9Wo5xjqBm0qXqmo17+Fvq0w=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-        See <https://github.com/jitsi/jitsi-videobridge/blob/master/src/main/resources/reference.conf>
++        See <https://github.com/jitsi/jitsi-videobridge/blob/master/jvb/src/main/resources/reference.conf>
+         for default configuration with comments.
+       '';
+     };
