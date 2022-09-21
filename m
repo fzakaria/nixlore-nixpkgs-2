@@ -1,39 +1,61 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-resolver: 5.5.2 -> 5.5.3
-Date: Wed, 21 Sep 2022 12:38:03 +0000
-Message-ID: <192242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-resolver: 5.5.2 -> 5.5.3
+Date: Wed, 21 Sep 2022 12:38:04 +0000
+Message-ID: <192242.patch.14384cf3cae6@nixpkgs.nixlore.dev>
+In-Reply-To: <192242@nixpkgs.nixlore.dev>
+References: <192242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192242/commits/14384cf3cae6bbd85224e438ffead3136ae36eb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2022-40188 and also the patches were included in the release. https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.5.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] N/A Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] N/A Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+CVE-2022-40188 and also the patches were included in the release.
+https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.5.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192242
-base-commit: 982b560b2a97adfdec347773d6e06a07277737d8
+ pkgs/servers/dns/knot-resolver/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index dc14049b9dbb..cccc366c9291 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -1,5 +1,4 @@
+ { lib, stdenv, fetchurl
+-, fetchpatch
+ # native deps.
+ , runCommand, pkg-config, meson, ninja, makeWrapper
+ # build+runtime deps.
+@@ -18,28 +17,15 @@ lua = luajitPackages;
+ 
+ unwrapped = stdenv.mkDerivation rec {
+   pname = "knot-resolver";
+-  version = "5.5.2";
++  version = "5.5.3";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
+-    sha256 = "3f78aa69c3f28edc42b5900b9788fba39498d8bffda7fb9c772bb470865780cb";
++    sha256 = "a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-config-tests-on-darwin.patch";
+-      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/48ad9d436cf80f58c107774c313a561d852148a0.diff";
+-      sha256 = "CEX1XkeYLUSe31xUhNdMRMl1VUXtKFCs5noNJaqL5x0=";
+-    })
+-    (fetchpatch {
+-      name = "fix-config-tests-on-aarch64-darwin.patch";
+-      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/adaac913c50a5db2f226a081ddc419b0d56d1757.diff";
+-      sha256 = "1LrL74luzPTyJ7VBi7fskDga4lYAh7cSUmDcd1BNO78=";
+-    })
+-  ];
+-
+   # Path fixups for the NixOS service.
+   postPatch = ''
+     patch meson.build <<EOF
