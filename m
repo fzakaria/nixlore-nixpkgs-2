@@ -1,38 +1,38 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] postgresqlPackages.pg_ivm: 1.2 -> 1.3
-Date: Wed, 21 Sep 2022 22:31:23 +0000
-Message-ID: <192316.patch.8d807a102645@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] mariadb: remove dangling symlink
+Date: Wed, 21 Sep 2022 22:31:24 +0000
+Message-ID: <192316.patch.06b147f6b3fe@nixpkgs.nixlore.dev>
 In-Reply-To: <192316@nixpkgs.nixlore.dev>
 References: <192316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/8d807a1026457b4963ba91d24201bf83575cb5dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192316/commits/06b147f6b3fe4231ef2bfdd96600a7d9853ea696
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There was a symlink `libmariadb.a` → `libmariadbclient.a`
+but we are removing the latter file. This causes `nixos-rebuild`
+to complain:
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-index 7e19ce2956a1..be044befb266 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg_ivm";
--  version = "1.2";
-+  version = "1.3";
- 
-   src = fetchFromGitHub {
-     owner = "sraoss";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-q/iAMrT9npmtIKFKi/vSeYGvFSE+SgsKTP08YfBOpik=";
-+    hash = "sha256-HdIqAB/A6+EvioKhS2OKmlABjpeTAgkbU5ihbt/OzdI=";
-   };
- 
-   buildInputs = [ postgresql ];
+    system-path> warning: creating dangling symlink
+
+Let’s remove the symlink as well.
+---
+ pkgs/servers/sql/mariadb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index f8a87ae81424..7190f1209e08 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -106,7 +106,7 @@ commonOptions = packageSettings: rec { # attributes common to both builds
+   postInstall = ''
+     # Remove Development components. Need to use libmysqlclient.
+     rm "$out"/lib/mysql/plugin/daemon_example.ini
+-    rm "$out"/lib/{libmariadbclient.a,libmysqlclient.a,libmysqlclient_r.a,libmysqlservices.a}
++    rm "$out"/lib/{libmariadb.a,libmariadbclient.a,libmysqlclient.a,libmysqlclient_r.a,libmysqlservices.a}
+     rm -f "$out"/bin/{mariadb-config,mariadb_config,mysql_config}
+     rm -r $out/include
+     rm -r $out/lib/pkgconfig
