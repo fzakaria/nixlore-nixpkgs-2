@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.6.0 -> 2.6.1
-Date: Thu, 22 Sep 2022 20:17:42 +0000
-Message-ID: <192351.merged.1663877862@nixpkgs.nixlore.dev>
-In-Reply-To: <192351@nixpkgs.nixlore.dev>
-References: <192351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop -l$NIX_BUILD_CORES
+Date: Thu, 22 Sep 2022 20:18:15 +0000
+Message-ID: <192447.r1117627426@nixpkgs.nixlore.dev>
+In-Reply-To: <192447@nixpkgs.nixlore.dev>
+References: <192447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192351
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192447#pullrequestreview-1117627426
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ecdc112cb16eadd8322b604c0425c7d30c3f36.
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
