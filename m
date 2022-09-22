@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "felix-andreas" <felix-andreas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fails code integrity check
-Date: Thu, 22 Sep 2022 09:07:18 +0000
-Message-ID: <192400.c1254742122@nixpkgs.nixlore.dev>
-In-Reply-To: <192400@nixpkgs.nixlore.dev>
-References: <192400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper: init at unstable-2022-09-21
+Date: Thu, 22 Sep 2022 09:09:47 +0000
+Message-ID: <192391.c1254745048@nixpkgs.nixlore.dev>
+In-Reply-To: <192391@nixpkgs.nixlore.dev>
+References: <192391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192400#issuecomment-1254742122
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192391#issuecomment-1254745048
+X-GitHub-Login: felix-andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the patch is valid in our case, though (as described in the patch message).
-
-The question is if there's something we can/should do about this warning or just leave it because it's a valid distro-level patch.
-
-cc @aanderse @yayayayaka @lheckemann @nlewo  for opinions.
+just as a note, whisper can also be used as a Python library
