@@ -1,15 +1,27 @@
-From: "polarmutex" <polarmutex@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim wrapper fails to build for some plugins
-Date: Thu, 22 Sep 2022 18:48:25 +0000
-Message-ID: <189804.closed.1663872505@nixpkgs.nixlore.dev>
-In-Reply-To: <189804@nixpkgs.nixlore.dev>
-References: <189804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
+Date: Thu, 22 Sep 2022 20:17:01 +0000
+Message-ID: <189676.rc978048647@nixpkgs.nixlore.dev>
+In-Reply-To: <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
+References: <189676@nixpkgs.nixlore.dev> <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189804
-X-GitHub-Login: polarmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#discussion_r978048647
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch b/pkgs/os-specific/linux/cryptsetup/relative-token-path.patch
+> @@ -0,0 +1,50 @@
+> [...]
+> +default library search path. This approach is not accepted upstream [3]
+> +due to security concerns, but the potential attack vectors require
+> +root access and they are sufficiently addressed:
+> +
+> +- cryptsetup could be used as a setuid binary (not used in NixOS).
+> +  In this case, LD_LIBRARY_PATH is ignored because of secure-execution
+> +  mode.
+> +- cryptsetup running as root could lead to a malicious token handler
+
+This line should stay
