@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: drop -l$NIX_BUILD_CORES
-Date: Thu, 22 Sep 2022 23:06:22 +0000
-Message-ID: <192447.merged.1663887982@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2022 23:06:42 +0000
+Message-ID: <192447.c1255644597@nixpkgs.nixlore.dev>
 In-Reply-To: <192447@nixpkgs.nixlore.dev>
 References: <192447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192447#issuecomment-1255644597
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1379da109868bfebf7811b78f4e40fac9bb0a183.
+If this causes problems, let's consider a revert and see what happens :).
