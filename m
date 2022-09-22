@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: re-do virtualHosts option
-Date: Thu, 22 Sep 2022 15:32:55 +0000
-Message-ID: <192446.c1255199243@nixpkgs.nixlore.dev>
-In-Reply-To: <192446@nixpkgs.nixlore.dev>
-References: <192446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 9.1.5 -> 9.1.6, fix CVE-2022-35957 & CVE-2022-36062
+Date: Thu, 22 Sep 2022 15:33:27 +0000
+Message-ID: <192410.r1117276361@nixpkgs.nixlore.dev>
+In-Reply-To: <192410@nixpkgs.nixlore.dev>
+References: <192410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192446#issuecomment-1255199243
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192410#pullrequestreview-1117276361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I am wondering what changes are needed to make this backport-able to stable channel?~~
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
