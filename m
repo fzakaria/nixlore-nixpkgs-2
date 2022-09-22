@@ -1,44 +1,144 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.phonenumbers: 8.12.51 -> 8.12.55
-Date: Thu, 22 Sep 2022 07:45:33 +0000
-Message-ID: <192393.patch.5a4a5acfbf61@nixpkgs.nixlore.dev>
-In-Reply-To: <192393@nixpkgs.nixlore.dev>
-References: <192393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ngx: 1.8.0 -> 1.9.1
+Date: Thu, 22 Sep 2022 07:48:21 +0000
+Message-ID: <192260.c1254654378@nixpkgs.nixlore.dev>
+In-Reply-To: <192260@nixpkgs.nixlore.dev>
+References: <192260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192393/commits/5a4a5acfbf61275d44082fb84753516f19629b1c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192260#issuecomment-1254654378
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index f0538c25d376..dd7583d7462d 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -2,16 +2,19 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.51";
-+  version = "8.12.55";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nUqUYBJ//SiK4HHdH3lC4jKdpbXF1X2Kq+cQNCfKfL8=";
-+    hash = "sha256-G+PHNT6TJd3qqQmrF5NkI8YpWNVwDWjl2lvpUDxG0Ic=";
-   };
- 
-   checkInputs = [
+Result of `nixpkgs-review pr 192260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- paperless
+- paperless-ng
+
+15 packages built:
+
+- cups-filters
+- img2pdf (python310Packages.img2pdf)
+- manga-cli
+- ocrmypdf (python310Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- pdfmixtool
+- pdfslicer
+- python310Packages.pikepdf
+- python39Packages.img2pdf
+- python39Packages.ocrmypdf
+- python39Packages.pikepdf
+- qpdf
+- splix
+- system-config-printer
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+cups-filters:
+
+got build log for '/nix/store/x5p1a85ybfa99b7m65x36ix31vr78bkl-cups-filters-1.28.15' from 'daemon'
+When evaluating attribute ‘cups-filters’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/cups/filters.nix:102:3:
+```
+    |
+102 |   meta = {
+    |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+warning: unclear-gpl
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/cups/filters.nix:105:5:
+```
+    |
+105 |     license = lib.licenses.gpl2;
+    |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+warning: stale-substitute
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'execve' doesn't match anything in file 'filter/gstoraster.c'
+Near pkgs/misc/cups/filters.nix:104:
+```
+    |
+104 |     description = "Backends, filters, and other software that was once part of the core CUPS distribution but is no longer maintained by Apple Inc";
+    | ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md
+
+python39Packages.img2pdf:
+
+got build log for '/nix/store/j6ih1y8cbll256j0k2r1ckha1f3ikjm4-python3.9-img2pdf-0.4.4' from 'daemon'
+When evaluating attribute ‘python39Packages.img2pdf’:
+warning: unclear-gpl
+`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/img2pdf/default.nix:71:5:
+```
+   |
+71 |     license = licenses.lgpl2;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+
+splix:
+
+got build log for '/nix/store/3ghdc1kmakw1yd7mj8lpxpfqn53h9b7d-splix-svn-315' from 'daemon'
+When evaluating attribute ‘splix’:
+warning: unclear-gpl
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/cups/drivers/splix/default.nix:50:5:
+```
+   |
+50 |     license = licenses.gpl2;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+
+system-config-printer:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+got build log for '/nix/store/x6gbfw5i705kp2668hl1b5j9n91xa6hx-system-config-printer-1.5.15' from 'daemon'
+When evaluating attribute ‘system-config-printer’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/misc/system-config-printer/default.nix:78:3:
+```
+   |
+78 |   meta = {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+warning: unclear-gpl
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/system-config-printer/default.nix:81:5:
+```
+   |
+81 |     license = lib.licenses.gpl2;
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+warning: unused-argument
+Unused argument: `fetchpatch`.
+Near pkgs/tools/misc/system-config-printer/default.nix:1:33:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, fetchpatch, udev, intltool, pkg-config, glib, xmlto, wrapGAppsHook
+  |                                 ^
+```
