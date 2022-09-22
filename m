@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncstorage-rs: 0.12.0 -> 0.12.3
-Date: Thu, 22 Sep 2022 10:15:52 +0000
-Message-ID: <192376.c1254819254@nixpkgs.nixlore.dev>
-In-Reply-To: <192376@nixpkgs.nixlore.dev>
-References: <192376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oven-media-engine: 0.13.2 -> 0.14.10
+Date: Thu, 22 Sep 2022 10:21:21 +0000
+Message-ID: <192314.c1254824544@nixpkgs.nixlore.dev>
+In-Reply-To: <192314@nixpkgs.nixlore.dev>
+References: <192314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192376#issuecomment-1254819254
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192314#issuecomment-1254824544
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also needs a module update. will update the 0.12.1 pr we made as soon as feasible.
+@ofborg build oven-media-engine
