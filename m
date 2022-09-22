@@ -1,31 +1,31 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akonadi: Add package argument for PostgreSQL support
-Date: Tue, 20 Sep 2022 17:36:01 +0000
-Message-ID: <182195.rc975645087@nixpkgs.nixlore.dev>
-In-Reply-To: <182195.patch.f3c2f298c4d4@nixpkgs.nixlore.dev>
-References: <182195@nixpkgs.nixlore.dev> <182195.patch.f3c2f298c4d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pomodoro: init at 0.1.0
+Date: Thu, 22 Sep 2022 09:09:25 +0000
+Message-ID: <182212.rc977401839@nixpkgs.nixlore.dev>
+In-Reply-To: <182212.patch.37b39a41a58b@nixpkgs.nixlore.dev>
+References: <182212@nixpkgs.nixlore.dev> <182212.patch.37b39a41a58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182195#discussion_r975645087
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182212#discussion_r977401839
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
-> @@ -26,17 +32,21 @@ mkDerivation {
-> [...]
-> +    ''-DNIXPKGS_POSTGRES_INITDB=\"${lib.optionalString postgresSupport "${lib.getBin postgresql}/bin/initdb"}\"''
->      ''-DNIX_OUT=\"${placeholder "out"}\"''
->      ''-I${lib.getDev kio}/include/KF5''  # Fixes: kio_version.h: No such file or directory
->    ];
->  
-> +  cmakeFlags = [
-> +    "-DDATABASE_BACKEND=${defaultDriver}"
-> +  ];
+> diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, fetchFromGitHub, rustPlatform }:
+> +
+> +let
+> +  pname = "pomodoro";
+> +  version = "0.1.0";
+> +in rustPlatform.buildRustPackage {
+> +  inherit pname;
+> +  inherit version;
 
-We should be able to avoid the rebuilds by making `cmakeFlags` optional:
- 
 ```suggestion
-  cmakeFlags = lib.optional (defaultDriver != "MYSQL") "-DDATABASE_BACKEND=${defaultDriver}";
+rustPlatform.buildRustPackage rec {
+  pname = "pomodoro";
+  version = "unstable-2021-06-18";
+
 ```
