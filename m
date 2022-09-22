@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adlfs: 2022.7.0 -> 2022.9.1
-Date: Thu, 22 Sep 2022 06:48:58 +0000
-Message-ID: <192322.merged.1663829338@nixpkgs.nixlore.dev>
-In-Reply-To: <192322@nixpkgs.nixlore.dev>
-References: <192322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aliyun-python-sdk-cdn: 3.7.2 -> 3.7.5, python310Packages.aliyun-python-sdk-iot: 8.42.0 -> 8.44.0
+Date: Thu, 22 Sep 2022 06:49:21 +0000
+Message-ID: <192320.merged.1663829361@nixpkgs.nixlore.dev>
+In-Reply-To: <192320@nixpkgs.nixlore.dev>
+References: <192320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2215bf84117f78a3a85c0a3185c0d6219fb8b1e9.
+Merged into master as f51ac55a36471d42e5ee5119736f4c0a7e48087b.
