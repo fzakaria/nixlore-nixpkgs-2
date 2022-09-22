@@ -1,19 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: drop -l$NIX_BUILD_CORES
-Date: Thu, 22 Sep 2022 17:54:50 +0000
-Message-ID: <192447.r1117468226@nixpkgs.nixlore.dev>
-In-Reply-To: <192447@nixpkgs.nixlore.dev>
-References: <192447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.29.0 -> 3.30.0
+Date: Thu, 22 Sep 2022 17:56:11 +0000
+Message-ID: <192458.c1255364941@nixpkgs.nixlore.dev>
+In-Reply-To: <192458@nixpkgs.nixlore.dev>
+References: <192458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192447#pullrequestreview-1117468226
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192458#issuecomment-1255364941
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 192458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think the proper path forward would be to introduce a `NIX_MAX_CORES` or some similar option which would default to `$JOBS * $CORES`, as there are many cases where you want run many jobs as most builds have long single threaded sections, but it can be really detrimental to have many jobs suddenly spike in thread + RAM usage.
+  2 packages built:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python310Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
