@@ -1,34 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone fails to build
-Date: Thu, 22 Sep 2022 22:09:35 +0000
-Message-ID: <192056.c1255606462@nixpkgs.nixlore.dev>
-In-Reply-To: <192056@nixpkgs.nixlore.dev>
-References: <192056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octavePackages.symbolic: unstable-2021-10-16 -> 3.0.1
+Date: Thu, 22 Sep 2022 22:16:04 +0000
+Message-ID: <192239.rc978132493@nixpkgs.nixlore.dev>
+In-Reply-To: <192239.patch.6c7d5e25b53d@nixpkgs.nixlore.dev>
+References: <192239@nixpkgs.nixlore.dev> <192239.patch.6c7d5e25b53d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192056#issuecomment-1255606462
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192239#discussion_r978132493
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checksum of `jwt` has been removed in https://github.com/zerotier/ZeroTierOne/commit/1300cf23c58bfa5c21c3b6fd587177dfb41e2d48 just before the release of 1.10.1. I think that's the culprit. To get around this, I set
+> diff --git a/pkgs/development/octave-modules/symbolic/default.nix b/pkgs/development/octave-modules/symbolic/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+> +  ]);
+>  
+> -in buildOctavePackage rec {
+> +in
+> +buildOctavePackage rec {
+>    pname = "symbolic";
+> -  version = "unstable-2021-10-16";
+> +  version = "v3.0.1";
 
-```nix
-{
-  services.zerotierone = {
-    enable = true;
-    package = with pkgs; zerotierone.overrideAttrs (old: {
-      cargoDeps = rustPlatform.importCargoLock {
-        lockFile = fetchurl {
-          url = "https://raw.githubusercontent.com/zerotier/ZeroTierOne/${old.version}/zeroidc/Cargo.lock";
-          sha256 = "sha256-pn7t7udZ8A72WC9svaIrmqXMBiU2meFIXv/GRDPYloc=";
-        };
-        outputHashes = {
-          "jwt-0.16.0" = "sha256-P5aJnNlcLe9sBtXZzfqHdRvxNfm6DPBcfcKOVeLZxcM=";
-        };
-      };
-    });
-  };
-}
+```suggestion
+  version = "3.0.1";
 ```
