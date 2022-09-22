@@ -1,24 +1,15 @@
-From: "petitengineer" <petitengineer@users.noreply.github.com>
+From: "pvgmenegasso" <pvgmenegasso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't find dual-function-keys package
-Date: Thu, 22 Sep 2022 21:42:30 +0000
-Message-ID: <192487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix for #192479
+Date: Thu, 22 Sep 2022 21:45:09 +0000
+Message-ID: <192481.closed.1663883109@nixpkgs.nixlore.dev>
+In-Reply-To: <192481@nixpkgs.nixlore.dev>
+References: <192481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192487
-X-GitHub-Login: petitengineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192481
+X-GitHub-Login: pvgmenegasso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A plug-in for interception tools. Helps configure things like utilizing capslock as both escape on release and control when held. Helpful for Wayland users in particular.
-
-**Metadata**
-
-* homepage URL: https://gitlab.com/interception/linux/plugins/dual-function-keys
-* source URL: https://gitlab.com/interception/linux/plugins/dual-function-keys
-* license: mit.
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/192487
+Closed without merging.
