@@ -1,19 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.12.3 -> 0.12.4
-Date: Thu, 22 Sep 2022 20:32:02 +0000
-Message-ID: <192413.c1255518805@nixpkgs.nixlore.dev>
-In-Reply-To: <192413@nixpkgs.nixlore.dev>
-References: <192413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vt-py: 0.15.0 -> 0.16.0
+Date: Thu, 22 Sep 2022 20:32:43 +0000
+Message-ID: <192478.r1117642998@nixpkgs.nixlore.dev>
+In-Reply-To: <192478@nixpkgs.nixlore.dev>
+References: <192478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192413#issuecomment-1255518805
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192478#pullrequestreview-1117642998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- cilium-cli
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
