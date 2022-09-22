@@ -1,27 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 22 Sep 2022 11:41:10 +0000
-Message-ID: <192285.rc977550142@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.patch.a6f1bae94614@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.patch.a6f1bae94614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faas-cli: add shell completion and version test
+Date: Thu, 22 Sep 2022 11:42:22 +0000
+Message-ID: <192426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r977550142
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192426
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +, ...
-> +}:
-> +
-> +beamPackages.mixRelease rec {
-> +  pname = "pleroma";
-> +  version = "3.1.0";
-> +
-> +  src = fetchgit {
+faas-cli:
+* add shell completion
+* add version test
+* minor refactor
 
-This could use fetchFromGitea
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192426
+base-commit: 8fcb549a66d1996c88a63fb9b74a28e4663923c9
