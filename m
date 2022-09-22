@@ -1,41 +1,65 @@
-From: "benoitlouy" <benoitlouy@users.noreply.github.com>
+From: "Benoit Louy" <benoit.louy@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: add grammar for smithy
-Date: Thu, 22 Sep 2022 16:24:09 +0000
-Message-ID: <192454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-smithy: init
+Date: Thu, 22 Sep 2022 16:24:10 +0000
+Message-ID: <192454.patch.dcd7afb8728b@nixpkgs.nixlore.dev>
+In-Reply-To: <192454@nixpkgs.nixlore.dev>
+References: <192454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192454/commits/dcd7afb8728bcde5c4df7106f6f09a85f1d49d12
 X-GitHub-Login: benoitlouy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a tree-sitter grammar for the Smithy language.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192454
-base-commit: cbb16e90e60fce2427002f5f319e715fd57f1a1b
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-smithy.json      | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 18c7ebd1c3cc..9786412e9192 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -78,6 +78,7 @@
+   tree-sitter-scala = lib.importJSON ./tree-sitter-scala.json;
+   tree-sitter-scheme = lib.importJSON ./tree-sitter-scheme.json;
+   tree-sitter-scss = lib.importJSON ./tree-sitter-scss.json;
++  tree-sitter-smithy = lib.importJSON ./tree-sitter-smithy.json;
+   tree-sitter-sparql = lib.importJSON ./tree-sitter-sparql.json;
+   tree-sitter-sql = lib.importJSON ./tree-sitter-sql.json;
+   tree-sitter-supercollider = lib.importJSON ./tree-sitter-supercollider.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json
+new file mode 100644
+index 000000000000..dbf91927edda
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/indoorvivants/tree-sitter-smithy",
++  "rev": "1cdb3578dfec76f19e566ea4c1e305632e88026a",
++  "date": "2022-05-21T16:39:36+01:00",
++  "path": "/nix/store/smvp9nkdg6amfzspfj0inmfvcsjgrsjz-tree-sitter-smithy",
++  "sha256": "14xaflvz43m1c892jh0bg2yzsj1mrambkvsj6xkx84j141nnf4vm",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index b92eb6cca066..81c9debe84b5 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -343,6 +343,10 @@ let
+       orga = "nickel-lang";
+       repo = "tree-sitter-nickel";
+     };
++    "tree-sitter-smithy" = {
++      orga = "indoorvivants";
++      repo = "tree-sitter-smithy";
++    };
+   };
+ 
+   allGrammars =
