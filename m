@@ -1,66 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.elastic-transport: init at 8.4.0
-Date: Thu, 22 Sep 2022 00:19:23 +0000
-Message-ID: <192340.patch.d9f84d89bb35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.elasticsearch: 7.16.3 -> 8.4.2
+Date: Thu, 22 Sep 2022 00:19:24 +0000
+Message-ID: <192340.patch.3d646b10c42e@nixpkgs.nixlore.dev>
 In-Reply-To: <192340@nixpkgs.nixlore.dev>
 References: <192340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192340/commits/d9f84d89bb35ec0afd0557758943f05988baf5c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192340/commits/3d646b10c42e26fc7085ef3b728e1b19c11617e5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elastic-transport/default.nix             | 93 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/development/python-modules/elastic-transport/default.nix
+Build the documentation, enable the tests, prune dependencies, expose
+optional-dependencies.
 
-diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-new file mode 100644
-index 000000000000..ab66f4bebefd
---- /dev/null
-+++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -0,0 +1,93 @@
+Drop inactive maintainer.
+---
+ .../python-modules/elasticsearch/default.nix  | 79 +++++++++++++++----
+ 1 file changed, 64 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
+index 33e91ebc22c1..3f08efb797f9 100644
+--- a/pkgs/development/python-modules/elasticsearch/default.nix
++++ b/pkgs/development/python-modules/elasticsearch/default.nix
+@@ -1,29 +1,78 @@
+-{ buildPythonPackage
+-, fetchPypi
+-, urllib3, requests
+-, nosexcover, mock
+-, lib
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
 +
 +# docs
-+, furo
-+, sphinx-autodoc-typehints
++, sphinx-rtd-theme
 +, sphinxHook
 +
 +# propagates
-+, certifi
-+, urllib3
++, elastic-transport
++
++# extras
++, aiohttp
++, requests
 +
 +# tests
-+, aiohttp
-+, mock
++, numpy
++, pandas
 +, pytest-asyncio
-+, pytest-httpserver
-+, pytest-mock
-+, requests
 +, pytestCheckHook
-+, trustme
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "elastic-transport";
-+  version = "8.4.0";
++, python-dateutil
++, pyyaml
+ }:
+ 
+ buildPythonPackage (rec {
+   pname = "elasticsearch";
+-  version = "7.16.3";
++  version = "8.4.2";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "elastic";
-+    repo = "elastic-transport-python";
++    repo = "elasticsearch-py";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-rZdl2gjY5Yg2Ls777tj12pPATMn//xVvEM4wkrZ3qUY=";
++    hash = "sha256-OjgfqEcKQH8ESvkcr2Ue2Q7KW2ykfrZccxm8kxzOClU=";
 +  };
 +
 +  postPatch = ''
@@ -73,60 +77,44 @@ index 000000000000..ab66f4bebefd
 +  ];
 +
 +  nativeBuildInputs = [
-+    furo
-+    sphinx-autodoc-typehints
++    sphinx-rtd-theme
 +    sphinxHook
 +  ];
 +
 +  sphinxRoot = "docs/sphinx";
 +
-+  propgatedBuildInputs = [
-+    certifi
-+    urllib3
++  propagatedBuildInputs = [
++    elastic-transport
 +  ];
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "8adf8bc351ed55df7296be1009d38a1c999c0abc7d8700fa88533f1ad6087c5e";
++  passthru.optional-dependencies = {
++    async = [ aiohttp ];
++    requests = [ requests ];
+   };
+ 
+-  # Check is disabled because running them destroy the content of the local cluster!
+-  # https://github.com/elasticsearch/elasticsearch-py/tree/master/test_elasticsearch
+-  doCheck = false;
+-  propagatedBuildInputs = [ urllib3 requests ];
+-  buildInputs = [ nosexcover mock ];
 +  checkInputs = [
-+    aiohttp
-+    mock
++    numpy
++    pandas
 +    pytest-asyncio
-+    pytest-httpserver
-+    pytest-mock
 +    pytestCheckHook
-+    requests
-+    trustme
-+  ];
-+
-+  disabledTests = [
-+    # network access
-+    "test_unsupported_tls_versions"
-+    "test_supported_tls_versions"
-+    "test_assert_fingerprint_in_cert_chain"
-+    "test_assert_fingerprint_in_cert_chain_failure"
-+    "test_ssl_assert_fingerprint"
-+    "test_head"
-+    "test_custom_user_agent"
-+    "test_custom_headers"
-+    "test_default_headers"
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/v${version}";
-+    description = "Transport classes and utilities shared among Python Elastic client libraries";
-+    homepage = "https://github.com/elastic/elastic-transport-python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9f094990292..2c183f60541a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2914,6 +2914,8 @@ in {
++    python-dateutil
++    pyyaml
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
  
-   elastic-apm = callPackage ../development/python-modules/elastic-apm { };
- 
-+  elastic-transport = callPackage ../development/python-modules/elastic-transport { };
-+
-   elasticsearch = callPackage ../development/python-modules/elasticsearch { };
- 
-   elasticsearch-dsl = callPackage ../development/python-modules/elasticsearch-dsl { };
+   meta = with lib; {
++    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${version}";
+     description = "Official low-level client for Elasticsearch";
+     homepage = "https://github.com/elasticsearch/elasticsearch-py";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ desiderius ];
++    maintainers = with maintainers; [ ];
+   };
+ })
