@@ -1,17 +1,19 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
-Date: Thu, 22 Sep 2022 21:57:41 +0000
-Message-ID: <191698.r1117729048@nixpkgs.nixlore.dev>
-In-Reply-To: <191698@nixpkgs.nixlore.dev>
-References: <191698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: use openssl_1_1
+Date: Thu, 22 Sep 2022 23:13:16 +0000
+Message-ID: <191659.c1255648148@nixpkgs.nixlore.dev>
+In-Reply-To: <191659@nixpkgs.nixlore.dev>
+References: <191659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#pullrequestreview-1117729048
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191659#issuecomment-1255648148
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 191659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+  1 package built:
+
+- cinny-desktop
