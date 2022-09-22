@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: remove k4leg
-Date: Thu, 22 Sep 2022 17:35:51 +0000
-Message-ID: <192457.c1255342264@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2022 17:37:24 +0000
+Message-ID: <192457.c1255344233@nixpkgs.nixlore.dev>
 In-Reply-To: <192457@nixpkgs.nixlore.dev>
 References: <192457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192457#issuecomment-1255342264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192457#issuecomment-1255344233
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
