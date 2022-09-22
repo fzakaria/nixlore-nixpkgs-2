@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't find dual-function-keys package
-Date: Thu, 22 Sep 2022 22:43:02 +0000
-Message-ID: <192487.c1255631042@nixpkgs.nixlore.dev>
-In-Reply-To: <192487@nixpkgs.nixlore.dev>
-References: <192487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tinyproxy: add patch for CVE-2022-40468
+Date: Thu, 22 Sep 2022 22:47:59 +0000
+Message-ID: <192494.c1255634043@nixpkgs.nixlore.dev>
+In-Reply-To: <192494@nixpkgs.nixlore.dev>
+References: <192494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192487#issuecomment-1255631042
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192494#issuecomment-1255634043
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already there, was added in https://github.com/NixOS/nixpkgs/pull/94097 :)
+This also resolves the listed issue for CVE-2022-40468, tested linux x86_64.
