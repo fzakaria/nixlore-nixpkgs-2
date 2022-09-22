@@ -1,13 +1,13 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Thu, 22 Sep 2022 20:17:01 +0000
-Message-ID: <189676.rc978048647@nixpkgs.nixlore.dev>
-In-Reply-To: <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
-References: <189676@nixpkgs.nixlore.dev> <189676.patch.f42cdfe227d9@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2022 20:25:54 +0000
+Message-ID: <189676.rc978055060@nixpkgs.nixlore.dev>
+In-Reply-To: <189676.rc978048647@nixpkgs.nixlore.dev>
+References: <189676@nixpkgs.nixlore.dev> <189676.rc978048647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#discussion_r978048647
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#discussion_r978055060
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  mode.
 > +- cryptsetup running as root could lead to a malicious token handler
 
-This line should stay
+Assuming that you mistook it for a deletion (-), this is part of the commit message and not the diff. Let me change it to `*` so it looks better in GitHub.
