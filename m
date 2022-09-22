@@ -1,33 +1,40 @@
-From: "Prata" <15230675+pvgmenegasso@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update installing-from-other-distro.section.md
-Date: Thu, 22 Sep 2022 22:15:35 +0000
-Message-ID: <192491.patch.fdeb9103a033@nixpkgs.nixlore.dev>
-In-Reply-To: <192491@nixpkgs.nixlore.dev>
-References: <192491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pylutron-caseta: 0.14.0 -> 0.15.2
+Date: Thu, 22 Sep 2022 22:17:41 +0000
+Message-ID: <192492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192491/commits/fdeb9103a0335ae8f12e03571e1343278d016d87
-X-GitHub-Login: pvgmenegasso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../installation/installing-from-other-distro.section.md      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+Update to latest upstream release 0.15.2
 
-diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-index e513329086ed..f3b943434565 100644
---- a/nixos/doc/manual/installation/installing-from-other-distro.section.md
-+++ b/nixos/doc/manual/installation/installing-from-other-distro.section.md
-@@ -21,8 +21,8 @@ The first steps to all these are the same:
-     Short version:
- 
-     ```ShellSession
--    sh <(curl -L https://nixos.org/nix/install) --no-daemon && |  
--    . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
-+    sh <(curl -L https://nixos.org/nix/install) --no-daemon && \
-+    . $HOME/.nix-profile/etc/profile.d/nix.sh
-     ```
- 
-     More details in the [ Nix
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192492
+base-commit: b11b13845d37065dec584f4fa9ef0f1d09c502b0
