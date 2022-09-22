@@ -1,19 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mnuccioarpae" <mnuccioarpae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: init at 11.25
-Date: Thu, 22 Sep 2022 06:11:26 +0000
-Message-ID: <192078.c1254572494@nixpkgs.nixlore.dev>
-In-Reply-To: <192078@nixpkgs.nixlore.dev>
-References: <192078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion with openssl_3 hangs connecting to https server, rollback to openssl_1_1 fixes it
+Date: Thu, 22 Sep 2022 07:09:38 +0000
+Message-ID: <192225.c1254618885@nixpkgs.nixlore.dev>
+In-Reply-To: <192225@nixpkgs.nixlore.dev>
+References: <192225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192078#issuecomment-1254572494
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192225#issuecomment-1254618885
+X-GitHub-Login: mnuccioarpae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192078` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I want to write some tests to avoid future regressions, but I have not found any example or documentation on how to do this.
 
-  1 package built:
-
-- freefilesync
+Can someone give me a pointer to something helpful to get started?
