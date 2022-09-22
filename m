@@ -1,73 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.logging-journald: init at 0.6.1
-Date: Thu, 22 Sep 2022 23:21:42 +0000
-Message-ID: <192505.patch.37a839d6f643@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.logging-journald: 0.6.1 -> 0.6.2
+Date: Thu, 22 Sep 2022 23:21:43 +0000
+Message-ID: <192505.patch.1ed0f23ecbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <192505@nixpkgs.nixlore.dev>
 References: <192505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192505/commits/37a839d6f6432df3edf909f482b44b3bd3f7738a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192505/commits/1ed0f23ecbe44f2b3f2d0f00e5313fc0287e29f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../logging-journald/default.nix              | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/logging-journald/default.nix
+ .../python-modules/logging-journald/default.nix      | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/logging-journald/default.nix b/pkgs/development/python-modules/logging-journald/default.nix
-new file mode 100644
-index 000000000000..0ceee6218d15
---- /dev/null
+index 0ceee6218d15..6abd9efeda27 100644
+--- a/pkgs/development/python-modules/logging-journald/default.nix
 +++ b/pkgs/development/python-modules/logging-journald/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "logging-journald";
-+  version = "0.6.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "mosquito";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-lR2bRtw9kUY/22ij5Ge79nY4hzEq9zRl+GhFPZHW/0E=";
-+  };
-+
-+  # Circular dependency with aiomisc
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "logging_journald"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Logging handler for writing logs to the journald";
-+    homepage = "https://github.com/mosquito/logging-journald";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9283376236d..5e37154f2217 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5369,6 +5369,8 @@ in {
+@@ -1,21 +1,19 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , pythonOlder
+ }:
  
-   logfury = callPackage ../development/python-modules/logfury { };
+ buildPythonPackage rec {
+   pname = "logging-journald";
+-  version = "0.6.1";
++  version = "0.6.2";
+   format = "setuptools";
  
-+  logging-journald = callPackage ../development/python-modules/logging-journald { };
-+
-   logi-circle = callPackage ../development/python-modules/logi-circle { };
+   disabled = pythonOlder "3.7";
  
-   logical-unification = callPackage ../development/python-modules/logical-unification { };
+-  src = fetchFromGitHub {
+-    owner = "mosquito";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-lR2bRtw9kUY/22ij5Ge79nY4hzEq9zRl+GhFPZHW/0E=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-U6kqAvMSyLDbThc6wAN/ri0vmt/vAxgFFZT65Csbpss=";
+   };
+ 
+   # Circular dependency with aiomisc
