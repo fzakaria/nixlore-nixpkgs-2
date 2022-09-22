@@ -1,19 +1,21 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgtpuzzles: 20220802 -> 20220913
-Date: Thu, 22 Sep 2022 00:24:41 +0000
-Message-ID: <191177.c1254361484@nixpkgs.nixlore.dev>
-In-Reply-To: <191177@nixpkgs.nixlore.dev>
-References: <191177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aacgain: 1.9.0 -> 2.0.0 | dgilman fork
+Date: Thu, 22 Sep 2022 00:38:51 +0000
+Message-ID: <191144.rc977085161@nixpkgs.nixlore.dev>
+In-Reply-To: <191144.patch.b573215001b5@nixpkgs.nixlore.dev>
+References: <191144@nixpkgs.nixlore.dev> <191144.patch.b573215001b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191177#issuecomment-1254361484
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191144#discussion_r977085161
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg-eval failed. Per https://gist.github.com/GrahamcOfBorg/f25deda0577ec29fe344ec31119535d3 , it looks like the ofborg-eval failed was due to disk space issues.
+> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
+> @@ -1,56 +1,33 @@
+> -{ lib, stdenv, fetchFromGitLab, fetchpatch }:
+> +{ lib, pkgs, stdenv, fetchFromGitHub }:
 
-> error: creating directory '/nix/store/add-3679506-0/x/pkgs/os-specific/linux/psftools': No space left on device
-
-I'll look into forcing a re-run of ofborg.
+Never ever use `pkgs`.
+Each package should be explicitly listed.
