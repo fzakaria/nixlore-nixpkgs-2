@@ -1,35 +1,52 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] linux-hardened: fix update script
-Date: Thu, 22 Sep 2022 09:11:55 +0000
-Message-ID: <192406.patch.681729f23b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/kernel-generic: build linux_5_19_hardened
+Date: Thu, 22 Sep 2022 09:11:56 +0000
+Message-ID: <192406.patch.d5d408c6e245@nixpkgs.nixlore.dev>
 In-Reply-To: <192406@nixpkgs.nixlore.dev>
 References: <192406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192406/commits/681729f23b06dda75dc4859c3dbb211b8d8083cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192406/commits/d5d408c6e245c994fd3e77924a5939a0d25a4c0b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now have releases called `v5.19.x-hardened2` so make sure that the
-update script doesn't stumble upon this.
-
-(cherry picked from commit 80228b73e9cf9f8dd266ae58c2eeb7b554a2ddd2)
+(cherry picked from commit 073f7b179c18ec771d3a3bd06aba16a8de70dfcc)
 ---
- pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/kernel-generic.nix   | 1 +
+ pkgs/top-level/linux-kernels.nix | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
-index d0f8c77c783f..543537b13adb 100755
---- a/pkgs/os-specific/linux/kernel/hardened/update.py
-+++ b/pkgs/os-specific/linux/kernel/hardened/update.py
-@@ -138,7 +138,7 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
-     if not sig_ok:
-         return None
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index f34d5d607940..452c15a3a058 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -30,6 +30,7 @@ let
+       linux_5_4_hardened
+       linux_5_10_hardened
+       linux_5_15_hardened
++      linux_5_19_hardened
  
--    kernel_ver = release_info.release.tag_name.replace("-hardened1", "")
-+    kernel_ver = re.sub(r"(.*)(-hardened[\d]+)$", r'\1', release_info.release.tag_name)
-     major = kernel_ver.split('.')[0]
-     sha256_kernel, _ = nix_prefetch_url(f"mirror://kernel/linux/kernel/v{major}.x/linux-{kernel_ver}.tar.xz")
+       linux_testing;
+   };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 2a9b219726e3..7443c63361d0 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -240,6 +240,7 @@ in {
+     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
+     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
++    linux_5_19_hardened = hardenedKernelFor kernels.linux_5_19 { };
  
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
+@@ -546,6 +547,7 @@ in {
+     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
+     linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
++    linux_5_19_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_19 { });
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
