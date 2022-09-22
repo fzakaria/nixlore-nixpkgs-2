@@ -1,39 +1,20 @@
-From: "pvgmenegasso" <pvgmenegasso@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Typo in command shown in manual
-Date: Thu, 22 Sep 2022 20:42:50 +0000
-Message-ID: <192479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] librewolf: 104.0-1 -> 105.0-1
+Date: Thu, 22 Sep 2022 20:45:57 +0000
+Message-ID: <192480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192479
-X-GitHub-Login: pvgmenegasso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192480
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Bot-based backport to `release-22.05`, triggered by a label in #192464.
 
-The command shown on the [NixOs Manual page](https://nixpkgs-manual-sphinx-markedown-example.netlify.app/installation/installing-from-other-distro.xml.html)  about installing from another linux distro has a typo
-
-The page says:
-
-> Install the Nix package manager:
-  Short version:
-  ``` bash
-      $ curl https://nixos.org/nix/install | sh$ . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
-  ```
-it **should** say:
-   ``` bash
-      $ curl https://nixos.org/nix/install | $sh . $HOME/.nix-profile/etc/profile.d/nix.sh # …or open a fresh shell
-   ```
-notice the position of the **$** character on the sh command.
-
-## Proposal
-
-Change:
-
-Change to the command specified at [NixOS Manual](https://nixos.org/manual/nix/stable/installation/installing-binary.html)
-
-`$ sh <(curl -L https://nixos.org/nix/install) --no-daemon`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/192479
+GitHub: https://github.com/NixOS/nixpkgs/pull/192480
+base-commit: 4e10ae831a9b7fc55a179366c984aa64045e9209
