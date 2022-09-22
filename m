@@ -1,43 +1,63 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apsw: 3.39.2.1 -> 3.39.3.0
-Date: Thu, 22 Sep 2022 08:37:17 +0000
-Message-ID: <192402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.apsw: 3.39.2.1 -> 3.39.3.0
+Date: Thu, 22 Sep 2022 08:37:18 +0000
+Message-ID: <192402.patch.749f0fd1f6d3@nixpkgs.nixlore.dev>
+In-Reply-To: <192402@nixpkgs.nixlore.dev>
+References: <192402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192402/commits/749f0fd1f6d3d011fdd37f48bf4dd8f1e7b8c12b
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- remove now-included patch
 
-remove now-included patch
-
-[Changelog](https://github.com/rogerbinns/apsw/releases)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192402
-base-commit: 7c37d78bc4b21460b0150bdd3ce4e4e1b7839fbc
+ pkgs/development/python-modules/apsw/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+index 8e8cab580ea8..3ee5d9076cd2 100644
+--- a/pkgs/development/python-modules/apsw/default.nix
++++ b/pkgs/development/python-modules/apsw/default.nix
+@@ -5,12 +5,11 @@
+ , sqlite
+ , isPyPy
+ , python
+-, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "apsw";
+-  version = "3.39.2.1";
++  version = "3.39.3.0";
+   format = "setuptools";
+ 
+   disabled = isPyPy;
+@@ -19,22 +18,13 @@ buildPythonPackage rec {
+     owner = "rogerbinns";
+     repo = "apsw";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-W1uQFya/IQUBAPAjwdCJ1K5LVc4spcYj0dN2YP2vtN0=";
++    hash = "sha256-rUG6TXGdF+XaRTFn2luffYw+1EEChxtLgQx2Gn+7J6A=";
+   };
+ 
+   buildInputs = [
+     sqlite
+   ];
+ 
+-  patches = [
+-    # ongoing issue: https://github.com/rogerbinns/apsw/issues/363
+-    # apsw needs to know the compile flags of sqlite to match features
+-    (fetchpatch {
+-      url = "https://github.com/rogerbinns/apsw/commit/e92f019ff785d8e52d381dc541d3f4f8236fb356.patch";
+-      hash = "sha256-Zdy0ukfWkak9lTdU5WMNzWNp7uDROJgXLcfvQdfm2Oo=";
+-    })
+-  ];
+-
+   # Project uses custom test setup to exclude some tests by default, so using pytest
+   # requires more maintenance
+   # https://github.com/rogerbinns/apsw/issues/335
