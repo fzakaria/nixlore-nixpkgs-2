@@ -1,43 +1,92 @@
-From: "TheZombie1999" <TheZombie1999@users.noreply.github.com>
+From: "TheZombie1999" <ninja110tim@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upscayl: init at 2.0.1
-Date: Thu, 22 Sep 2022 18:58:47 +0000
-Message-ID: <192465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upscayl: init at 2.0.1
+Date: Thu, 22 Sep 2022 18:58:48 +0000
+Message-ID: <192465.patch.86eb24108228@nixpkgs.nixlore.dev>
+In-Reply-To: <192465@nixpkgs.nixlore.dev>
+References: <192465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192465/commits/86eb24108228256fbcf0ad588880f85ce560f594
 X-GitHub-Login: TheZombie1999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I added the upscaly appimage to nixpkgs.
-
-This is my very first contribution so any feedback is very welcome.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192465
-base-commit: e8abe5d2e0588d93812093310a112ed92c0fa58a
+ maintainers/maintainer-list.nix             |  6 ++++
+ pkgs/applications/video/upscayl/default.nix | 35 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/video/upscayl/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3db5bdef519f..9c8f98145792 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15105,6 +15105,12 @@
+     githubId = 4322055;
+     name = "Till Höppner";
+   };
++  tim = {
++    name = "Tim Schneider";
++    email = "TimSchneiderMain@hotmail.de";
++    github = "TheZombie1999";
++    githubId = 36491567;
++  };
+   timbertson = {
+     email = "tim@gfxmonk.net";
+     github = "timbertson";
+diff --git a/pkgs/applications/video/upscayl/default.nix b/pkgs/applications/video/upscayl/default.nix
+new file mode 100644
+index 000000000000..0313b3421cb0
+--- /dev/null
++++ b/pkgs/applications/video/upscayl/default.nix
+@@ -0,0 +1,35 @@
++{appimageTools, fetchurl, lib}:
++
++let
++  pname = "upscayl";
++  version = "2.0.1";
++  src = fetchurl {
++    url = "https://github.com/upscayl/upscayl/releases/download/v${version}/upscayl-${version}-linux.AppImage";
++    sha256 = "sha256-qsFYWUK5GwuiAaU7Y3tAM8Eea1G+R/MwoDSFUZvo/cM=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 rec {
++  inherit pname version src;
++
++  name = pname;
++
++  extraInstallCommands = ''
++    mkdir -p $out/share/{applications,pixmaps}
++
++    cp ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++    cp ${appimageContents}/${pname}.png $out/share/pixmaps/${pname}.png
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
++  '';
++
++  extraPkgs = pkgs: with pkgs; [ vulkan-headers vulkan-loader ];
++
++  meta = with lib; {
++    description = "Free and Open Source AI Image Upscaler";
++    homepage = "https://upscayl.github.io/";
++    maintainers = with maintainers; [ tim ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b3b9f9e41e2..f13742abc880 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27135,6 +27135,8 @@ with pkgs;
+ 
+   upower = callPackage ../os-specific/linux/upower { };
+ 
++  upscayl = callPackage ../applications/video/upscayl { };
++
+   usbguard = callPackage ../os-specific/linux/usbguard { };
+ 
+   usbrelay = callPackage ../os-specific/linux/usbrelay { };
