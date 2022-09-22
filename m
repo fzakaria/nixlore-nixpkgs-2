@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.green: 3.4.2 -> 3.4.3
-Date: Thu, 22 Sep 2022 04:33:56 +0000
-Message-ID: <192373.patch.e91659286d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.green: update disabled
+Date: Thu, 22 Sep 2022 04:33:57 +0000
+Message-ID: <192373.patch.fc33893aef4e@nixpkgs.nixlore.dev>
 In-Reply-To: <192373@nixpkgs.nixlore.dev>
 References: <192373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192373/commits/e91659286d16103e9b749fa0a3b4a3978304fa83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192373/commits/fc33893aef4e3edcc3a082c78c298ce8df147e67
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
-index 103bcd2a526c..47cb8ad08031 100644
+index 47cb8ad08031..b1bc8a007b72 100644
 --- a/pkgs/development/python-modules/green/default.nix
 +++ b/pkgs/development/python-modules/green/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "green";
--  version = "3.4.2";
-+  version = "3.4.3";
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, isPy3k
++, pythonOlder
+ , fetchPypi
+ , django
+ , colorama
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "3.4.3";
    format = "setuptools";
  
-   disabled = !isPy3k;
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Jbmes0KDoYVbLzDJHSuNwB22ystzFBZkAXkce8CWwiE=";
-+    sha256 = "sha256-iGXQt3tcsThR3WAaWK0sgry1LafKEG8FOMV4fxJzaKY=";
-   };
- 
-   patches = [
