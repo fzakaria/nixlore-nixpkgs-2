@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion with openssl_3 hangs connecting to https server, rollback to openssl_1_1 fixes it
-Date: Thu, 22 Sep 2022 16:58:27 +0000
-Message-ID: <192225.c1255301863@nixpkgs.nixlore.dev>
-In-Reply-To: <192225@nixpkgs.nixlore.dev>
-References: <192225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octavePackages.symbolic: unstable-2021-10-16 -> 3.0.1
+Date: Thu, 22 Sep 2022 19:34:23 +0000
+Message-ID: <192239.c1255464441@nixpkgs.nixlore.dev>
+In-Reply-To: <192239@nixpkgs.nixlore.dev>
+References: <192239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192225#issuecomment-1255301863
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192239#issuecomment-1255464441
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general? The tests are documented here https://nixos.org/manual/nixos/stable/#sec-nixos-tests.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We have snakeoil TLS certs for tests somewhere in `nixos/tests`, which you can reuse. I'm not sure there are any good examples tests for testing something like subversion. Maybe one of the git* tests like https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/gitea.nix?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1202
