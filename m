@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] teams: 1.5.00.10453 -> 1.5.00.23861 (linux), 1.5.00.22362 (darwin)
-Date: Thu, 22 Sep 2022 16:59:01 +0000
-Message-ID: <192407.merged.1663865941@nixpkgs.nixlore.dev>
-In-Reply-To: <192407@nixpkgs.nixlore.dev>
-References: <192407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop -l$NIX_BUILD_CORES
+Date: Thu, 22 Sep 2022 17:00:27 +0000
+Message-ID: <192447.c1255303855@nixpkgs.nixlore.dev>
+In-Reply-To: <192447@nixpkgs.nixlore.dev>
+References: <192447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192407
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192447#issuecomment-1255303855
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as d27844e020f77e4466c983a07b2ff4f9752b68f7.
+I'm not a fan of this, but OK I hope.  It does solve a real problem with how Hydra.nixos.org builders are set up.
+
+It probably makes things worse for people who want(ed) to combine small and big builds on the same machine "fast", with many cores.  (`--max-jobs $(nproc) --cores $(nproc)`)
+
+After merging this, we could try to rethink some other approach, possibly based on PR https://github.com/NixOS/nixpkgs/pull/184886  Also we might see more real-life feedback in the meantime.
