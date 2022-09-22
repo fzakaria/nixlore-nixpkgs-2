@@ -1,31 +1,15 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipewire: remove kranzes as maintainer
-Date: Thu, 22 Sep 2022 22:39:52 +0000
-Message-ID: <192500.patch.be987ea23075@nixpkgs.nixlore.dev>
-In-Reply-To: <192500@nixpkgs.nixlore.dev>
-References: <192500@nixpkgs.nixlore.dev>
+Subject: Re: Can't find dual-function-keys package
+Date: Thu, 22 Sep 2022 22:43:02 +0000
+Message-ID: <192487.c1255631042@nixpkgs.nixlore.dev>
+In-Reply-To: <192487@nixpkgs.nixlore.dev>
+References: <192487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192500/commits/be987ea23075ce2242206912e49978a3975b8bda
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192487#issuecomment-1255631042
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 2f74ed27bb1e..edaa0ad3e759 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -243,7 +243,7 @@ let
-       homepage = "https://pipewire.org/";
-       license = licenses.mit;
-       platforms = platforms.linux;
--      maintainers = with maintainers; [ jtojnar kranzes ];
-+      maintainers = with maintainers; [ jtojnar ];
-     };
-   };
- 
+It's already there, was added in https://github.com/NixOS/nixpkgs/pull/94097 :)
