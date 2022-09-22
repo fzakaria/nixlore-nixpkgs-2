@@ -1,19 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfz: 0.7.0 -> 0.7.1
-Date: Thu, 22 Sep 2022 06:05:00 +0000
-Message-ID: <192365.r1116430156@nixpkgs.nixlore.dev>
-In-Reply-To: <192365@nixpkgs.nixlore.dev>
-References: <192365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nearcore: 1.28.1 -> 1.29.0
+Date: Thu, 22 Sep 2022 06:05:17 +0000
+Message-ID: <192380.c1254568645@nixpkgs.nixlore.dev>
+In-Reply-To: <192380@nixpkgs.nixlore.dev>
+References: <192380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192365#pullrequestreview-1116430156
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192380#issuecomment-1254568645
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+The process '/usr/bin/git' failed with exit code 1
