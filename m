@@ -1,24 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgadmin4: 6.12 -> 6.13, add email module options
-Date: Thu, 22 Sep 2022 15:10:21 +0000
-Message-ID: <188575.rc977779658@nixpkgs.nixlore.dev>
-In-Reply-To: <188575.rc960636898@nixpkgs.nixlore.dev>
-References: <188575@nixpkgs.nixlore.dev> <188575.rc960636898@nixpkgs.nixlore.dev>
+Date: Thu, 22 Sep 2022 15:10:51 +0000
+Message-ID: <188575.rc977780220@nixpkgs.nixlore.dev>
+In-Reply-To: <188575.patch.73f09f2145b4@nixpkgs.nixlore.dev>
+References: <188575@nixpkgs.nixlore.dev> <188575.patch.73f09f2145b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188575#discussion_r977779658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188575#discussion_r977780220
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
-> @@ -0,0 +1,25 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl wget jq yarn2nix yarn common-updater-scripts
-> +
-> +set -eu -o pipefail
-> +
-> +nixpkgs="$(git rev-parse --show-toplevel)"
+> diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+> @@ -115,10 +171,15 @@ in
+> [...]
+>      environment.etc."pgadmin/config_system.py" = {
+> -      text = formatPy cfg.settings;
+> +      text =
+> +        (if cfg.emailServer.enable then ''
+> +          with open("${cfg.emailServer.passwordFile}") as f:
+> +            pw = f.read()
+> +          MAIL_PASSWORD = pw
+> +        '' else "") + formatPy cfg.settings;
 
-Then we need to prepend a ``./`` I think.
+```suggestion
+      text = lib.optional cfg.emailServer.enable then ''
+          with open("${cfg.emailServer.passwordFile}") as f:
+            pw = f.read()
+          MAIL_PASSWORD = pw
+        '' + formatPy cfg.settings;
+```
