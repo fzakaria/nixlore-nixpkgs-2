@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octavePackages.symbolic: unstable-2021-10-16 -> 3.0.1
-Date: Thu, 22 Sep 2022 19:34:23 +0000
-Message-ID: <192239.c1255464441@nixpkgs.nixlore.dev>
-In-Reply-To: <192239@nixpkgs.nixlore.dev>
-References: <192239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-09-12 -> 2022-09-19
+Date: Thu, 22 Sep 2022 20:09:21 +0000
+Message-ID: <192195.merged.1663877361@nixpkgs.nixlore.dev>
+In-Reply-To: <192195@nixpkgs.nixlore.dev>
+References: <192195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192239#issuecomment-1255464441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192195
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1202
+Merged into master as 9a6b598e6fde3886af7a852a1a439f63e49c9119.
