@@ -1,29 +1,32 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
-Date: Sun, 18 Sep 2022 02:23:16 +0000
-Message-ID: <158554.rc973650029@nixpkgs.nixlore.dev>
-In-Reply-To: <158554.rc849854413@nixpkgs.nixlore.dev>
-References: <158554@nixpkgs.nixlore.dev> <158554.rc849854413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
+Date: Thu, 22 Sep 2022 14:35:25 +0000
+Message-ID: <158079.rc977738504@nixpkgs.nixlore.dev>
+In-Reply-To: <158079.patch.0597622af7b7@nixpkgs.nixlore.dev>
+References: <158079@nixpkgs.nixlore.dev> <158079.patch.0597622af7b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#discussion_r973650029
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r977738504
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/nixos/modules/hardware/gpu.nix b/nixos/modules/hardware/gpu.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +buildGoModule {
-> +  inherit pname version;
-> +  src = "${src}/service";
-> +  vendorSha256 = "sha256-E3UAOaUo28Bztmsy1URr6VNAT7Ice3Gqlh47rnLcHWg=";
-> +  subPackages = [ "." ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  preBuild = ''
-> +    cp -a ${web} server/router/web
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    hardware.drivers.enable = true;
+> +
+> +  };
+> +
 
-> Can we use a symlink here? It should also be faster.
+Then `relatedPackages` can be uncommented above.
+```suggestion
 
-I tried use symlink but cause build fails
+  # uses relatedPackages
+  meta.buildDocsInSandbox = false;
+```
