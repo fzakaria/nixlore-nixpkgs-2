@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2022.9.5 -> 2022.9.6
-Date: Thu, 22 Sep 2022 22:25:47 +0000
-Message-ID: <192493.c1255619738@nixpkgs.nixlore.dev>
-In-Reply-To: <192493@nixpkgs.nixlore.dev>
-References: <192493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plantuml-c4: init at unstable-2022-08-21
+Date: Thu, 22 Sep 2022 22:26:33 +0000
+Message-ID: <192483.rc978137512@nixpkgs.nixlore.dev>
+In-Reply-To: <192483.patch.dd77deb65c4b@nixpkgs.nixlore.dev>
+References: <192483@nixpkgs.nixlore.dev> <192483.patch.dd77deb65c4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192493#issuecomment-1255619738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192483#discussion_r978137512
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +let
+> +
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "plantuml-c4";
+> +
 
-  3 packages built:
-
-- home-assistant-component-tests.litterrobot
-- python310Packages.pylitterbot
-- python39Packages.pylitterbot
+Use pname and version? Do they make releases? If not you can use ISO date as version.
