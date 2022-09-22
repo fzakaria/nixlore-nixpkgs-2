@@ -1,40 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.dulwich: 0.20.45 -> 0.20.46
-Date: Thu, 22 Sep 2022 07:39:13 +0000
-Message-ID: <192392.patch.6b7659232eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pygit2: 1.9.2 -> 1.10.1
+Date: Thu, 22 Sep 2022 07:39:14 +0000
+Message-ID: <192392.patch.9b63f833c7fe@nixpkgs.nixlore.dev>
 In-Reply-To: <192392@nixpkgs.nixlore.dev>
 References: <192392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192392/commits/6b7659232eb5cff01ec97c201318445336205039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192392/commits/9b63f833c7fe8d8d2f3f39ce08119b3c3ba88de0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygit2/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index d95fef43fad0..4b0fb7d224a0 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -17,7 +17,7 @@
- }:
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index 9e293e65a09b..565cd6d67ec9 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -4,7 +4,6 @@
+ , cacert
+ , cached-property
+ , cffi
+-, fetchpatch
+ , fetchPypi
+ , isPyPy
+ , libgit2
+@@ -15,25 +14,16 @@
  
  buildPythonPackage rec {
--  version = "0.20.45";
-+  version = "0.20.46";
-   pname = "dulwich";
+   pname = "pygit2";
+-  version = "1.9.2";
++  version = "1.10.1";
    format = "setuptools";
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-cHEN2coqRCGQx+UGiS2wdMMYrHYuIh91KbjONIAgQbc=";
-+    hash = "sha256-Tw6I//9dsVI9k9kvFSX+X6FhMY/7qtUCwbmzvnoGcXI=";
+-    hash = "sha256-IIlEM98RRkgarK434rDzu7/eoCbbL1UGEXC9mCPkCxk=";
++    hash = "sha256-NUZRvwYsAtHwgEHW+/GptL96k6/OZZeb3Ai9xlZTqi4=";
    };
  
-   LC_ALL = "en_US.UTF-8";
+-  patches = [
+-    # libgit 2 fix
+-    (fetchpatch {
+-      url = "https://github.com/libgit2/pygit2/commit/14b1df84060ea4ab085202382e80672ec1a104e3.patch";
+-      includes = [ "src/types.h" ];
+-      sha256 = "sha256-2krkyAT30l/olSEl2ugWCsylvGuT7VvkuSFVshIXktA=";
+-    })
+-  ];
+-
+   preConfigure = lib.optionalString stdenv.isDarwin ''
+     export DYLD_LIBRARY_PATH="${libgit2}/lib"
+   '';
