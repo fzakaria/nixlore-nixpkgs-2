@@ -1,15 +1,17 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: patch lldb instead of replacing
-Date: Thu, 22 Sep 2022 10:56:36 +0000
-Message-ID: <192418.c1254860974@nixpkgs.nixlore.dev>
-In-Reply-To: <192418@nixpkgs.nixlore.dev>
-References: <192418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-22.05] linux/hardened: fix update script and build for 5.19
+Date: Thu, 22 Sep 2022 10:58:33 +0000
+Message-ID: <192406.r1116829114@nixpkgs.nixlore.dev>
+In-Reply-To: <192406@nixpkgs.nixlore.dev>
+References: <192406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192418#issuecomment-1254860974
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192406#pullrequestreview-1116829114
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sveitser
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
