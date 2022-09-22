@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.unifi-discovery: 1.1.6 -> 1.1.7
-Date: Thu, 22 Sep 2022 20:32:01 +0000
-Message-ID: <192477.r1117642207@nixpkgs.nixlore.dev>
-In-Reply-To: <192477@nixpkgs.nixlore.dev>
-References: <192477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.12.3 -> 0.12.4
+Date: Thu, 22 Sep 2022 20:32:02 +0000
+Message-ID: <192413.c1255518805@nixpkgs.nixlore.dev>
+In-Reply-To: <192413@nixpkgs.nixlore.dev>
+References: <192413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192477#pullrequestreview-1117642207
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192413#issuecomment-1255518805
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 192413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- cilium-cli
