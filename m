@@ -1,15 +1,16 @@
-From: "petitengineer" <petitengineer@users.noreply.github.com>
+From: "Zylanx" <Zylanx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't find dual-function-keys package
-Date: Fri, 23 Sep 2022 01:35:57 +0000
-Message-ID: <192487.c1255713577@nixpkgs.nixlore.dev>
-In-Reply-To: <192487@nixpkgs.nixlore.dev>
-References: <192487@nixpkgs.nixlore.dev>
+Subject: Re: EasyEffects and Nemo: GSettings Schema folders not added to XDG_DATA_DIRS
+Date: Fri, 23 Sep 2022 01:38:20 +0000
+Message-ID: <192434.c1255714466@nixpkgs.nixlore.dev>
+In-Reply-To: <192434@nixpkgs.nixlore.dev>
+References: <192434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192487#issuecomment-1255713577
-X-GitHub-Login: petitengineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192434#issuecomment-1255714466
+X-GitHub-Login: Zylanx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, Okay. Can you commit the change to https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/top-level/all-packages.nix ?
+Thanks for the information Jan!
+I tried searching around, but I guess I totally missed that. Must have messed up my search by adding on specific programs
