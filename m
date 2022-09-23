@@ -1,40 +1,34 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libelf: fix android cross-compile
-Date: Fri, 23 Sep 2022 14:50:50 +0000
-Message-ID: <192629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libelf: fix android cross-compile
+Date: Fri, 23 Sep 2022 14:50:51 +0000
+Message-ID: <192629.patch.df3298f2ef7a@nixpkgs.nixlore.dev>
+In-Reply-To: <192629@nixpkgs.nixlore.dev>
+References: <192629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192629/commits/df3298f2ef7a6732ac6a246d2d9a318914d8f240
 X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-libelf is currently broken on android-prebuilt, fix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192629
-base-commit: dae204faa0243b4d0c0234a5f5f83a2549ecb5b7
+ pkgs/development/libraries/libelf/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/libelf/default.nix b/pkgs/development/libraries/libelf/default.nix
+index 6d894da17d0e..65c34b854f8e 100644
+--- a/pkgs/development/libraries/libelf/default.nix
++++ b/pkgs/development/libraries/libelf/default.nix
+@@ -27,6 +27,11 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  preConfigure = lib.optionalString (stdenv.hostPlatform.useAndroidPrebuilt) ''
++    sed -i 's|DISTSUBDIRS = lib po|DISTSUBDIRS = lib|g' Makefile.in
++    sed -i 's|SUBDIRS = lib @POSUB@|SUBDIRS = lib|g' Makefile.in
++  '';
++
+   configureFlags = []
+        # Configure check for dynamic lib support is broken, see
+        # http://lists.uclibc.org/pipermail/uclibc-cvs/2005-August/019383.html
