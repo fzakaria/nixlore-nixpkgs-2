@@ -1,22 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
-Date: Fri, 23 Sep 2022 15:15:15 +0000
-Message-ID: <191369.rc978791827@nixpkgs.nixlore.dev>
-In-Reply-To: <191369.rc978714954@nixpkgs.nixlore.dev>
-References: <191369@nixpkgs.nixlore.dev> <191369.rc978714954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Fri, 23 Sep 2022 16:11:24 +0000
+Message-ID: <191532.c1256404097@nixpkgs.nixlore.dev>
+In-Reply-To: <191532@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r978791827
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#issuecomment-1256404097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -130,6 +130,8 @@ with pkgs;
->  
->    httpTwoLevelsUpdater = callPackage ../common-updater/http-two-levels-updater.nix { };
->  
-> +  httpUpdater = callPackage ../common-updater/http-updater.nix { };
-
-Ok.
+The commit messages are not quite right. For example ``pythonPackages: django-annoying: init at 0.10.6`` should be ``python310Packages.django-annoying: init at 0.10.6`` to trigger ofborg.
