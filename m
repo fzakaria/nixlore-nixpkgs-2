@@ -1,17 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: 0.21.0 -> 0.22.1
-Date: Fri, 23 Sep 2022 07:24:59 +0000
-Message-ID: <192421.r1118016153@nixpkgs.nixlore.dev>
-In-Reply-To: <192421@nixpkgs.nixlore.dev>
-References: <192421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.moonraker: fix config options location
+Date: Fri, 23 Sep 2022 07:25:58 +0000
+Message-ID: <192496.merged.1663917958@nixpkgs.nixlore.dev>
+In-Reply-To: <192496@nixpkgs.nixlore.dev>
+References: <192496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192421#pullrequestreview-1118016153
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192496
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
+Merged into master as 9ee2ceb492946c7f0e9c09ee5b55edb21041221d.
