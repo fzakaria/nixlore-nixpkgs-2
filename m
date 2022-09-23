@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonDocs: 3.7 -> 3.10
-Date: Fri, 23 Sep 2022 13:19:00 +0000
-Message-ID: <191073.merged.1663939140@nixpkgs.nixlore.dev>
-In-Reply-To: <191073@nixpkgs.nixlore.dev>
-References: <191073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Fri, 23 Sep 2022 13:20:09 +0000
+Message-ID: <191532.rc978654387@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.rc978596795@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.rc978596795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191073
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978654387
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52117cce92412a2b921449e11cd3d4716e56f382.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5036,6 +5058,8 @@ in {
+>  
+>    lark = callPackage ../development/python-modules/lark { };
+>  
+> +  language-tags = callPackage ../development/python-modules/language-tags { };
+> +
+
+Oops.
