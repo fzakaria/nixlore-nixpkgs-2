@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.coinmetrics-api-client: 2022.8.29.6 -> 2022.9.22.15
-Date: Fri, 23 Sep 2022 02:23:17 +0000
-Message-ID: <192541.patch.2aaefa64ecb0@nixpkgs.nixlore.dev>
-In-Reply-To: <192541@nixpkgs.nixlore.dev>
-References: <192541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
+Date: Fri, 23 Sep 2022 02:26:40 +0000
+Message-ID: <192540.c1255737511@nixpkgs.nixlore.dev>
+In-Reply-To: <192540@nixpkgs.nixlore.dev>
+References: <192540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192541/commits/2aaefa64ecb093a850b3788eb29ffdf4cba194e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540#issuecomment-1255737511
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coinmetrics-api-client/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-index 5192ef131f5a..11b3f859d0a2 100644
---- a/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-+++ b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-@@ -4,13 +4,13 @@
- 
- buildPythonPackage rec {
-   pname = "coinmetrics-api-client";
--  version = "2022.8.29.6";
-+  version = "2022.9.22.15";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EPPRKOdFbLLYw0K5C4nojR8GueekoFW7xIlwKeSV1EY=";
-+    hash = "sha256-37tuZDsGQAmbWSEGc7rjrXtCoSxuBN3MDMmjWHr0eS4=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+Wow, the editorconfig wants me to update a script which currently differs in three lines from upstream to swap spaces for tabs so it differs in ~100 lines from upstream. Is there a way I can work around this?
