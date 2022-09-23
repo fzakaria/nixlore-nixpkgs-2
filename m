@@ -1,40 +1,25 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cntk: mark broken
-Date: Fri, 23 Sep 2022 13:04:23 +0000
-Message-ID: <192612.patch.fb83696690fd@nixpkgs.nixlore.dev>
-In-Reply-To: <192612@nixpkgs.nixlore.dev>
-References: <192612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: 0.6pre1 -> 0.6pre1.5
+Date: Fri, 23 Sep 2022 13:22:29 +0000
+Message-ID: <192589.r1118462420@nixpkgs.nixlore.dev>
+In-Reply-To: <192589@nixpkgs.nixlore.dev>
+References: <192589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192612/commits/fb83696690fd575d1841a0f46df7a740d86fbb07
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192589#pullrequestreview-1118462420
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cntk/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/math/cntk/default.nix b/pkgs/applications/science/math/cntk/default.nix
-index d39c04e8feec..bffd208f9ef6 100644
---- a/pkgs/applications/science/math/cntk/default.nix
-+++ b/pkgs/applications/science/math/cntk/default.nix
-@@ -120,13 +120,14 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    # Newer cub is included with cudatoolkit now and it breaks the build.
--    # https://github.com/Microsoft/CNTK/issues/3191
--    broken = cudaSupport;
-     homepage = "https://github.com/Microsoft/CNTK";
-     description = "An open source deep-learning toolkit";
-     license = if onebitSGDSupport then licenses.unfreeRedistributable else licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ abbradar ];
-+    # Newer cub is included with cudatoolkit now and it breaks the build.
-+    # https://github.com/Microsoft/CNTK/issues/3191
-+    # broken = cudaSupport;
-+    broken = true; # at 2022-11-23
-   };
- }
+Result of `nixpkgs-review pr 192589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- furnace
+
+Launches, plays music, shows correct version, CI passes on all platforms. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
