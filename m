@@ -1,21 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "walkah" <walkah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapProgram: preserve the original program filename
-Date: Fri, 23 Sep 2022 18:47:35 +0000
-Message-ID: <192086.c1256553486@nixpkgs.nixlore.dev>
-In-Reply-To: <192086@nixpkgs.nixlore.dev>
-References: <192086@nixpkgs.nixlore.dev>
+Subject: Re: pleroma: could not lookup Ecto repo Pleroma.Repo
+Date: Fri, 23 Sep 2022 19:38:41 +0000
+Message-ID: <192090.c1256604174@nixpkgs.nixlore.dev>
+In-Reply-To: <192090@nixpkgs.nixlore.dev>
+References: <192090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192086#issuecomment-1256553486
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192090#issuecomment-1256604174
+X-GitHub-Login: walkah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really like the idea of providing such an option, but I don't think we should change the default. There's a lot of third-party code out there which may rely on the current behavior.
-
-I suggest something along the lines of this (one or more):
-- Introduce a `--wrapper-directory`/`--no-wrapper-directory` parameter, default to the old behavior
-- Introduce a `pkgs.makeWrapper.override { wrapperDirectory = true; }` to specify the default CLI parameter, defaults to `false`
-- Introduce a new `pkgs.makeWrapperV2` with a changed default and alias `makeWrapper = makeWrapperV1`. Deprecate `pkgs.makeWrapper` after the next release.
-- Same thing but with bash functions: Introduce `makeWrapperV2()`, alias `makeWrapper` to `makeWrapperV1()` and deprecate `makeWrapper` after the next release.
+Well, as of de3758e31a3a1bc79d569f5deb5dac39791bf9b6 the issue seems to no longer occur. Perhaps it was just a glitch on my server 👻
