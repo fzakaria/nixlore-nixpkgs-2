@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntk: mark broken
-Date: Fri, 23 Sep 2022 14:18:38 +0000
-Message-ID: <192612.merged.1663942718@nixpkgs.nixlore.dev>
-In-Reply-To: <192612@nixpkgs.nixlore.dev>
-References: <192612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: mark broken for linux-x86_64
+Date: Fri, 23 Sep 2022 14:27:27 +0000
+Message-ID: <192610.r1118565038@nixpkgs.nixlore.dev>
+In-Reply-To: <192610@nixpkgs.nixlore.dev>
+References: <192610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192610#pullrequestreview-1118565038
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c9d7867b2dceeae4b9d901fd82e5fd49cc914d.
+Changes requested.
+
+openvino seems to build on aarch64-linux [(hydra)](https://hydra.nixos.org/eval/1781838?filter=openvino&compare=1781791&full=#tabs-still-succeed)
