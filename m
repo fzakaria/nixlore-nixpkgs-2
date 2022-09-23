@@ -1,15 +1,15 @@
-From: "ChrisJefferson" <ChrisJefferson@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
-Date: Fri, 23 Sep 2022 09:09:16 +0000
-Message-ID: <192548.c1255970181@nixpkgs.nixlore.dev>
-In-Reply-To: <192548@nixpkgs.nixlore.dev>
-References: <192548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.7.1 -> 0.7.2
+Date: Fri, 23 Sep 2022 09:11:08 +0000
+Message-ID: <192531.merged.1663924268@nixpkgs.nixlore.dev>
+In-Reply-To: <192531@nixpkgs.nixlore.dev>
+References: <192531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#issuecomment-1255970181
-X-GitHub-Login: ChrisJefferson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192531
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be interested to know what these crashes are, is there a way to see them? -- people are successfully running GAP 4.12 on aarch64 as far as I know.
+Merged into master as baa485066e18093d462ccbb739699ce2e4b3c37f.
