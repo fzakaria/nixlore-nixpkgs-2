@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinny-desktop: 2.1.3 -> 2.2.0
-Date: Fri, 23 Sep 2022 20:00:47 +0000
-Message-ID: <192603.r1118987443@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 20:00:52 +0000
+Message-ID: <192603.merged.1663963252@nixpkgs.nixlore.dev>
 In-Reply-To: <192603@nixpkgs.nixlore.dev>
 References: <192603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192603#pullrequestreview-1118987443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192603
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 3576b67eb1b86c113910c3838ddab9ecaf8c20da.
