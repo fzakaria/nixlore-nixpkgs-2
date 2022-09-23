@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Fri, 23 Sep 2022 12:38:55 +0000
-Message-ID: <191532.rc978592535@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 12:40:25 +0000
+Message-ID: <191532.rc978593735@nixpkgs.nixlore.dev>
 In-Reply-To: <191532.patch.8c3ae3902d6c@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev> <191532.patch.8c3ae3902d6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978592535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978593735
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,44 @@
 > [...]
 > +
-> +buildPythonPackage rec {
-> +  pname = "pyRdfa3";
-> +  version = "3.5.3";
-> +  disabled = isPy27;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
+> +  patches = [
+> +    # Syntax error in the setup.py file
+> +    (fetchpatch {
+> +      url = "https://github.com/chartbeat-labs/pyrdfa3/commit/498205ee6c9bd48f406e3460e4ebd83183fcfbad.patch";
+> +      sha256 = "sha256-AOp+o5eBWYgrdb+XdOwAGEiI5AmYSqs8x9Wf1qS9/wQ=";
+> +    })
+> +  ];
 
-Which in turn requires a fixup here.
-
-```suggestion
-    pname = "pyRdfa3";
-    inherit version;
-```
+This also applies a binary patch for a wheel. Can we use `substituteInPlace` in `postPatch` instead? Should be simple enough.
