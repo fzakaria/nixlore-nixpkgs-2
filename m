@@ -1,72 +1,21 @@
-From: "Candy Cloud" <candyc1oud@outlook.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lux: init at 0.15.0
-Date: Fri, 23 Sep 2022 13:26:50 +0000
-Message-ID: <192616.patch.4bdd6b834d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <192616@nixpkgs.nixlore.dev>
-References: <192616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncnn: mark broken
+Date: Fri, 23 Sep 2022 13:28:06 +0000
+Message-ID: <192617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192616/commits/4bdd6b834d7a4a07a5a921c8e0539b95ce805533
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192617
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/lux/default.nix | 33 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/video/lux/default.nix
+ncnn: mark broken
 
-diff --git a/pkgs/tools/video/lux/default.nix b/pkgs/tools/video/lux/default.nix
-new file mode 100644
-index 000000000000..520ab6b42a2c
---- /dev/null
-+++ b/pkgs/tools/video/lux/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildGoModule, fetchFromGitHub, makeWrapper, ffmpeg }:
-+
-+buildGoModule rec {
-+  pname = "lux";
-+  version = "0.15.0";
-+  src = fetchFromGitHub {
-+    owner = "iawia002";
-+    repo = "lux";
-+    rev = "v${version}";
-+    sha256 = "sha256-fZR+Q0duITZq3Ynr2WTZAhDnmEkXrT2gXUlpuN0+aFo=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  vendorSha256 = "sha256-SHUtyfGRGriEaESo6th7gGQn6V4REdk3XT0ZlGwky7E=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/lux \
-+      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
-+  '';
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Fast and simple video download library and CLI tool written in Go";
-+    homepage = "https://github.com/iawia002/lux";
-+    changelog = "https://github.com/iawia002/lux/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ candyc1oud ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff3535c7c78d..289cfc97c132 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8782,6 +8782,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  lux = callPackage ../tools/video/lux { };
-+
-   lv = callPackage ../tools/text/lv { };
- 
-   lxc = callPackage ../os-specific/linux/lxc {
+![image](https://user-images.githubusercontent.com/5861043/191970848-593477c8-c3e4-4768-ae81-5c9a7508d5b6.png)
+
+logs: https://termbin.com/4mro
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192617
+base-commit: 52117cce92412a2b921449e11cd3d4716e56f382
