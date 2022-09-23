@@ -1,25 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjpeg: fix cmake files
-Date: Fri, 23 Sep 2022 19:53:28 +0000
-Message-ID: <192644.rc979021400@nixpkgs.nixlore.dev>
-In-Reply-To: <192644.patch.02c85e57b96e@nixpkgs.nixlore.dev>
-References: <192644@nixpkgs.nixlore.dev> <192644.patch.02c85e57b96e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron apps: fix wayland window decorations
+Date: Fri, 23 Sep 2022 19:54:31 +0000
+Message-ID: <192659.rc979022025@nixpkgs.nixlore.dev>
+In-Reply-To: <192659.rc979011298@nixpkgs.nixlore.dev>
+References: <192659@nixpkgs.nixlore.dev> <192659.rc979011298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192644#discussion_r979021400
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192659#discussion_r979022025
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-> @@ -24,6 +25,19 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> +  patches = [
-> +    # modernise cmake files, also fixes them for mutliple outputs
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -109,7 +109,7 @@ let
+>        gappsWrapperArgs+=(
+>          # Add gio to PATH so that moving files to the trash works when not using a desktop environment
+>          --prefix PATH : ${glib.bin}/bin
+> -        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
+> +        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
 
-```suggestion
-    # modernise cmake files, also fixes them for multiple outputs
-```
+Yes, `auto` also works and enables wayland correctly. I'm not sure it should be enabled by default though, I think it's still considered experimental. In vscode at least.
