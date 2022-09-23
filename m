@@ -1,19 +1,35 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.idasen: 0.9.2 -> 0.9.3
-Date: Fri, 23 Sep 2022 20:39:27 +0000
-Message-ID: <192666.r1119020624@nixpkgs.nixlore.dev>
-In-Reply-To: <192666@nixpkgs.nixlore.dev>
-References: <192666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/direnv: init
+Date: Fri, 23 Sep 2022 20:42:57 +0000
+Message-ID: <192667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192666#pullrequestreview-1119020624
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192667
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Same as #192663
+[nix-direnv](https://github.com/nix-community/nix-direnv) is surprisingly annoying to configure correctly, due to it needing both system-wide adjustments (`nix.conf` changes), but also user-wide adjustments (telling direnv to load nix-direnv using ~/.config/direnv/direnvrc).
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+This module puts an end to that, allowing a [direnv](https://direnv.net/) + nix-direnv installation with just
+
+```nix
+{
+  programs.direnv.enable = true;
+}
+```
+
+Currently this module comes with nix-direnv enabled by default and there's no way to turn it off. If there ever is a need to only enable direnv without nix-direnv we can do that in another PR. I don't need that myself.
+
+Ping @zimbatm @Mic92 @bbenne10 
+
+###### Things done
+
+- [x] Tested the module
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192667
+base-commit: b27e246858ce2f43189ab1768aeff9fae02a66ff
