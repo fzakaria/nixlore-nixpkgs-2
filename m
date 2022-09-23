@@ -1,17 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: mark broken
-Date: Fri, 23 Sep 2022 13:41:10 +0000
-Message-ID: <192609.c1256231122@nixpkgs.nixlore.dev>
-In-Reply-To: <192609@nixpkgs.nixlore.dev>
-References: <192609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrscope: fix build
+Date: Fri, 23 Sep 2022 13:49:49 +0000
+Message-ID: <192604.r1118503881@nixpkgs.nixlore.dev>
+In-Reply-To: <192604@nixpkgs.nixlore.dev>
+References: <192604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192609#issuecomment-1256231122
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192604#pullrequestreview-1118503881
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> that error is fixed by #191887
+Approved.
 
-Sorry. I should have searched for that. Will have a look.
+Result of `nixpkgs-review pr 192604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- corrscope
+
+Builds & launches, LGTM. Thanks!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
