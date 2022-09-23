@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: 0.7.1 -> 0.7.2
-Date: Fri, 23 Sep 2022 09:11:08 +0000
-Message-ID: <192531.merged.1663924268@nixpkgs.nixlore.dev>
-In-Reply-To: <192531@nixpkgs.nixlore.dev>
-References: <192531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flask-security-too: fix build failure
+Date: Fri, 23 Sep 2022 09:16:35 +0000
+Message-ID: <192456.c1255977206@nixpkgs.nixlore.dev>
+In-Reply-To: <192456@nixpkgs.nixlore.dev>
+References: <192456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192531
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192456#issuecomment-1255977206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baa485066e18093d462ccbb739699ce2e4b3c37f.
+@ofborg build python310Packages.flask-security-too python310Packages.flask-mailman
