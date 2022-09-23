@@ -1,27 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Fri, 23 Sep 2022 13:22:36 +0000
-Message-ID: <191532.rc978659405@nixpkgs.nixlore.dev>
-In-Reply-To: <191532.rc978591348@nixpkgs.nixlore.dev>
-References: <191532@nixpkgs.nixlore.dev> <191532.rc978591348@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 13:27:03 +0000
+Message-ID: <191532.rc978666644@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.patch.d8b1d3480664@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.patch.d8b1d3480664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978659405
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978666644
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/microdata/default.nix b/pkgs/development/python-modules/microdata/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+> @@ -0,0 +1,148 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-BAygCLBLxZ033ZWRFSR52dSM2nPY8jXplDXQ8WW3KPo=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    html5lib
-> +  ];
-> +
+> +    in
+> +    pkgs.writeShellScript "manage" ''
+> +      ${setupEnv}
+> +      exec ${pkg}/bin/tandoor-recipes "$@"
+> +    '';
+> +in
+> +{
+> +  # FIXME
 
-Weird, I couldn't see it in my build log.
+Fix what?
