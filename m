@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: mark broken for linux-x86_64
-Date: Fri, 23 Sep 2022 14:27:27 +0000
-Message-ID: <192610.r1118565038@nixpkgs.nixlore.dev>
-In-Reply-To: <192610@nixpkgs.nixlore.dev>
-References: <192610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.44 -> 0.8.45
+Date: Fri, 23 Sep 2022 14:55:20 +0000
+Message-ID: <192591.r1118613702@nixpkgs.nixlore.dev>
+In-Reply-To: <192591@nixpkgs.nixlore.dev>
+References: <192591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192610#pullrequestreview-1118565038
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192591#pullrequestreview-1118613702
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-openvino seems to build on aarch64-linux [(hydra)](https://hydra.nixos.org/eval/1781838?filter=openvino&compare=1781791&full=#tabs-still-succeed)
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
