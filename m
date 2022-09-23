@@ -1,34 +1,80 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] licenses: add BOLA license
-Date: Fri, 23 Sep 2022 17:12:21 +0000
-Message-ID: <192650.patch.b89b4f83549a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sphinxcontrib-mscgen: init at 0.6
+Date: Fri, 23 Sep 2022 17:12:22 +0000
+Message-ID: <192650.patch.19b2fafffef1@nixpkgs.nixlore.dev>
 In-Reply-To: <192650@nixpkgs.nixlore.dev>
 References: <192650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192650/commits/b89b4f83549aa048cda9c3456150eca39ffa527b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192650/commits/19b2fafffef1bc89981129cf0a5744de4ca820b3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../sphinxcontrib-mscgen/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 6eeba6588be1..1408eda523d4 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -103,6 +103,11 @@ in mkLicense lset) ({
-     fullName = "Apache License 2.0";
-   };
- 
-+  bola11 = {
-+    url = "https://blitiri.com.ar/p/bola/";
-+    fullName = "Buena Onda License Agreement 1.1";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+new file mode 100644
+index 000000000000..0a283dd81a4d
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, sphinx
++, mscgen
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-mscgen";
++  version = "0.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-AXfSWRq3CepT/jNOgHxiYT7vkdKZejPu/LeUqxZ8T5A=";
 +  };
 +
-   boost = {
-     spdxId = "BSL-1.0";
-     fullName = "Boost Software License 1.0";
++  propagatedBuildInputs = [
++    mscgen
++    sphinx
++  ];
++
++  # There are no unit tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "sphinxcontrib.mscgen"
++  ];
++
++  meta = with lib; {
++    description = "Sphinx extension using mscgen to render diagrams";
++    homepage = "https://github.com/sphinx-contrib/mscgen";
++    license = licenses.bola11;
++    maintainers = with maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eb4600bcaaec..c0a60d799ba8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10396,6 +10396,10 @@ in {
+ 
+   sphinxcontrib-katex = callPackage ../development/python-modules/sphinxcontrib-katex { };
+ 
++  sphinxcontrib-mscgen = callPackage ../development/python-modules/sphinxcontrib-mscgen {
++    inherit (pkgs) mscgen;
++  };
++
+   sphinxcontrib-nwdiag = callPackage ../development/python-modules/sphinxcontrib-nwdiag { };
+ 
+   sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
