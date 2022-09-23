@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lambda-rie: 1.3 -> 1.8
-Date: Fri, 23 Sep 2022 09:38:22 +0000
-Message-ID: <192595.patch.7fd1d7813706@nixpkgs.nixlore.dev>
-In-Reply-To: <192595@nixpkgs.nixlore.dev>
-References: <192595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: make timeout configurable
+Date: Fri, 23 Sep 2022 09:43:30 +0000
+Message-ID: <192593.rc978455524@nixpkgs.nixlore.dev>
+In-Reply-To: <192593.patch.c25c10e91940@nixpkgs.nixlore.dev>
+References: <192593@nixpkgs.nixlore.dev> <192593.patch.c25c10e91940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192595/commits/7fd1d7813706e670de6ad58a42c39097de2d6f37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192593#discussion_r978455524
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../admin/aws-lambda-runtime-interface-emulator/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -643,7 +643,7 @@ def check_failure(_: Any) -> bool:
+>              return status != 0
+>  
+>          with self.nested("waiting for failure: {}".format(command)):
+> -            retry(check_failure)
+> +            retry(check_failure, timeout)
 
-diff --git a/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix b/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix
-index 9528d6e7aee4..21981897cf4f 100644
---- a/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix
-+++ b/pkgs/tools/admin/aws-lambda-runtime-interface-emulator/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "aws-lambda-runtime-interface-emulator";
--  version = "1.3";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-lambda-runtime-interface-emulator";
-     rev = "v${version}";
--    sha256 = "sha256-h4T4Go5gzKF1g1jSNZkx5U0icFxEZMYyS4L6cZMTFEY=";
-+    sha256 = "sha256-KpMfgPcBih4pRKwTBExy080HIkx3i0M1EujU4yqj6p8=";
-   };
- 
-   vendorSha256 = "sha256-ncUtJKJnWiut0ZVKm3MLWKq8eyHrTgv6Nva8xcvvqSI=";
+is this `timeout` here really needed? the `self.execute` call already has one, and now it looks like we have two timeouts on the same thing.
