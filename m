@@ -1,29 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjpeg: 2.4.0 -> 2.5.0
-Date: Fri, 23 Sep 2022 06:45:09 +0000
-Message-ID: <187808.c1255850924@nixpkgs.nixlore.dev>
-In-Reply-To: <187808@nixpkgs.nixlore.dev>
-References: <187808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] `command-not-found` flake support
+Date: Fri, 23 Sep 2022 15:37:37 +0000
+Message-ID: <187894.rc978813010@nixpkgs.nixlore.dev>
+In-Reply-To: <187894.rc959994532@nixpkgs.nixlore.dev>
+References: <187894@nixpkgs.nixlore.dev> <187894.rc959994532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187808#issuecomment-1255850924
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187894#discussion_r978813010
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 34dbaede64a094d59b04a8e76f366f4da4f396c `openjpeg: 2.4.0 -> 2.5.0` broke `poppler` in `staging`:
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+> @@ -23,6 +23,16 @@
+>  
+>  my $len = !defined $res ? 0 : scalar @$res;
+>  
+> +sub nix_shell_run {
+> +    my ($package, @ARGV) = @_;
+> +    if ($ENV{"NIX_AUTO_RUN_FLAKE"} // "") {
 
-```
-$ nix build -f. -L poppler
-...
-poppler-glib> -- Configuring done
-poppler-glib> CMake Error in CMakeLists.txt:
-poppler-glib>   Imported target "openjp2" includes non-existent path
-poppler-glib>     "/nix/store/r74nd1znbb1vd061zj8d6g9yz56hnjw9-openjpeg-2.5.0/include/openjpeg-2.5"
-poppler-glib>   in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-poppler-glib>   * The path was deleted, renamed, or moved to another location.
-poppler-glib>   * An install or uninstall procedure did not complete successfully.
-poppler-glib>   * The installation package was faulty and references files it does not
-poppler-glib>   provide.
-```
+That makes sense, but I can't seem to find a way to determine whether a system was built with a flake or not
