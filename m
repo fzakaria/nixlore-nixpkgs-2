@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-man: init at unstable-2021-08-26
-Date: Fri, 23 Sep 2022 03:19:25 +0000
-Message-ID: <192296.c1255760826@nixpkgs.nixlore.dev>
-In-Reply-To: <192296@nixpkgs.nixlore.dev>
-References: <192296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202209170841 -> 202209220104
+Date: Fri, 23 Sep 2022 03:20:11 +0000
+Message-ID: <192489.merged.1663903211@nixpkgs.nixlore.dev>
+In-Reply-To: <192489@nixpkgs.nixlore.dev>
+References: <192489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192296#issuecomment-1255760826
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192489
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg keeps giving `Commit not found` and my nixpkgs-review is giving me merge errors as well. Could you check if something went wrong?
+Merged into master as 1ff786cd889d0118f28061a643eb94a1d818e0d9.
