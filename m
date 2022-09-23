@@ -1,15 +1,19 @@
-From: "Occhioverde" <Occhioverde@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't execute standalone KDE Connect
-Date: Fri, 23 Sep 2022 13:01:44 +0000
-Message-ID: <192608.closed.1663938104@nixpkgs.nixlore.dev>
-In-Reply-To: <192608@nixpkgs.nixlore.dev>
-References: <192608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cntk: mark broken
+Date: Fri, 23 Sep 2022 13:04:22 +0000
+Message-ID: <192612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192608
-X-GitHub-Login: Occhioverde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192612
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+cntk: mark broken
+
+logs: https://termbin.com/07ld
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192612
+base-commit: 4ef0605835371846fb317f1cb874b342069d5615
