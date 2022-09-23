@@ -1,15 +1,15 @@
-From: "sagie-shamay" <sagie-shamay@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] twingate: init at 1.0.60
-Date: Thu, 22 Sep 2022 18:43:24 +0000
-Message-ID: <144455.c1255413290@nixpkgs.nixlore.dev>
-In-Reply-To: <144455@nixpkgs.nixlore.dev>
-References: <144455@nixpkgs.nixlore.dev>
+Subject: Re: citra: needs devendoring
+Date: Fri, 23 Sep 2022 23:08:37 +0000
+Message-ID: <144395.closed.1663974517@nixpkgs.nixlore.dev>
+In-Reply-To: <144395@nixpkgs.nixlore.dev>
+References: <144395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455#issuecomment-1255413290
-X-GitHub-Login: sagie-shamay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144395
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can you please help us understand the problem in the NixOS manual build?
+Closed as not planned.
