@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Fri, 23 Sep 2022 14:45:12 +0000
-Message-ID: <191532.rc978753152@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 14:46:00 +0000
+Message-ID: <191532.rc978753975@nixpkgs.nixlore.dev>
 In-Reply-To: <191532.rc978739049@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev> <191532.rc978739049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978753152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978753975
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    django-cors-headers
 > +    django-crispy-forms
 
-I fixed the issue, needed to export `DEBUG=0` during `buildPhase`.
+I think adding a debug-only dependency for an end-user deployment makes little sense, which I why I prefer that fix.
