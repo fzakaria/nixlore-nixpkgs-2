@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: Add auto-updater script
-Date: Fri, 23 Sep 2022 09:53:11 +0000
-Message-ID: <192265.merged.1663926791@nixpkgs.nixlore.dev>
-In-Reply-To: <192265@nixpkgs.nixlore.dev>
-References: <192265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-man: init at unstable-2021-08-26
+Date: Fri, 23 Sep 2022 09:58:13 +0000
+Message-ID: <192296.c1256015478@nixpkgs.nixlore.dev>
+In-Reply-To: <192296@nixpkgs.nixlore.dev>
+References: <192296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192265
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192296#issuecomment-1256015478
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866431777b6c766cea0db7aad347824d3816be68.
+Rebased on latest master.
