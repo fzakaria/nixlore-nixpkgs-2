@@ -1,32 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openjpeg: fix typo
-Date: Fri, 23 Sep 2022 16:28:29 +0000
-Message-ID: <192644.patch.02c85e57b96e@nixpkgs.nixlore.dev>
-In-Reply-To: <192644@nixpkgs.nixlore.dev>
-References: <192644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: optionally run bazel tests in checkPhase
+Date: Fri, 23 Sep 2022 16:29:47 +0000
+Message-ID: <192639.rc978857703@nixpkgs.nixlore.dev>
+In-Reply-To: <192639.patch.6b1a33bede0e@nixpkgs.nixlore.dev>
+References: <192639@nixpkgs.nixlore.dev> <192639.patch.6b1a33bede0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192644/commits/02c85e57b96eae7c3fe841d16b4e2a351b2d607a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192639#discussion_r978857703
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
----
- pkgs/development/libraries/openjpeg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/verible/default.nix b/pkgs/development/tools/verible/default.nix
+> @@ -45,14 +49,56 @@ buildBazelPackage rec {
+> [...]
+> +      verilog/tools/formatter/format_stdin_inplace_test.sh \
+> +      verilog/tools/lint/lint_tool_test.sh \
+> +      verilog/tools/kythe/verilog_kythe_extractor_test.sh \
+> +      verilog/tools/kythe/verification_test.sh \
+> +      verilog/tools/obfuscator/obfuscate_test.sh \
+> +      verilog/tools/ls/verible-verilog-ls_test.sh \
+> +      bazel/build-version.py \
+> +      releasing/docker-run.sh \
 
-diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-index 05ab1e529e2c..8dd2415433a6 100644
---- a/pkgs/development/libraries/openjpeg/default.nix
-+++ b/pkgs/development/libraries/openjpeg/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   patches = [
--    # modernise cmake files, also fixes them for mutliple outputs
-+    # modernise cmake files, also fixes them for multiple outputs
-     (fetchpatch {
-       url = "https://github.com/uclouvain/openjpeg/pull/1424.patch";
-       sha256 = "sha256-CxVRt1u4HVOMUjWiZ2plmZC29t/zshCpSY+N4Wlrlvg=";
+The files in `releasing/` are probably not needed to patchshebang
