@@ -1,17 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.paperless: check if /metadata/ can be accessed
-Date: Fri, 23 Sep 2022 00:17:24 +0000
-Message-ID: <191198.r1117801479@nixpkgs.nixlore.dev>
-In-Reply-To: <191198@nixpkgs.nixlore.dev>
-References: <191198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: remove duplicate C{C,XX}${role_post}
+Date: Fri, 23 Sep 2022 01:47:32 +0000
+Message-ID: <191134.c1255718733@nixpkgs.nixlore.dev>
+In-Reply-To: <191134@nixpkgs.nixlore.dev>
+References: <191134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191198#pullrequestreview-1117801479
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191134#issuecomment-1255718733
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To avoid this error I consider adding this to CI https://github.com/Vankka/pr-target-branch-action So staging is when a 5000+ or 500+ ?
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Also concerning approvals tags it can be added on CI. It help count approved number ? or number required ?
