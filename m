@@ -1,25 +1,21 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ldmud: init at 3.6.6
-Date: Thu, 22 Sep 2022 22:01:38 +0000
-Message-ID: <190682.c1255600149@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 14:27:28 +0000
+Message-ID: <190682.r1118565074@nixpkgs.nixlore.dev>
 In-Reply-To: <190682@nixpkgs.nixlore.dev>
 References: <190682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#issuecomment-1255600149
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190682#pullrequestreview-1118565074
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you want, yeah. Probably better to have it in a state where you can reformat the entire file and produce no diff for future changes.
+Approved.
 
-Makes sense :+1: Updated with the `nixpkgs-fmt` form.
+Just noticed there's tests but it seems they're a [somewhat big pile of shell](https://github.com/ldmud/ldmud/blob/cf009941c0aefa593dc353fe62d938a3b0b4bcb5/test/run.sh). Up to you if you wanna add them since they don't seem to set up any environment and are probably only useful for the built-in stuff that should already have been ran for a release.
 
-> L9 would look nicer if the }: was on its own line
+(Also, the commit hash is cool and it'd be cool to merge now)
 
-`nixpkgs-fmt` agreed and made the change for me :partying_face: 
-
->  the review: commits should be squashed into ldmud.
-
-:heavy_check_mark:  Rebased to just the one commit - [065000](https://github.com/NixOS/nixpkgs/pull/190682/commits/0650000314d6a3bff5d63a74f14a2094946126f6) (_strange commit hash!_ :four_leaf_clover: )
+Reviewed-by: ckiee <ckiee@users.noreply.github.com>
