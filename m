@@ -1,17 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python hooks: use buildPackages in hooks
-Date: Fri, 23 Sep 2022 19:22:24 +0000
-Message-ID: <192624.r1118952501@nixpkgs.nixlore.dev>
-In-Reply-To: <192624@nixpkgs.nixlore.dev>
-References: <192624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron apps: fix wayland window decorations
+Date: Fri, 23 Sep 2022 19:24:50 +0000
+Message-ID: <192659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192624#pullrequestreview-1118952501
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192659
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Using `NIXOS_OZONE_WL=1` on a gnome wayland session results in missing window decorations.
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+The arguments recommended on ArchLinux fixes the issue: https://wiki.archlinux.org/title/Wayland#Electron
+
+This PR only patches vscode but maybe it would make sense to apply this patch to all other pkgs using `NIXOS_OZONE_WL`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192659
+base-commit: 854fdc68881791812eddd33b2fed94b954979a8e
