@@ -1,44 +1,36 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcdnum: 17-01-15 -> 18-00-00
-Date: Fri, 23 Sep 2022 08:20:11 +0000
-Message-ID: <192581.patch.de529b107b89@nixpkgs.nixlore.dev>
-In-Reply-To: <192581@nixpkgs.nixlore.dev>
-References: <192581@nixpkgs.nixlore.dev>
+Subject: The titles of the manuals start with `Nix - `
+Date: Fri, 23 Sep 2022 08:27:00 +0000
+Message-ID: <192582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192581/commits/de529b107b89f75a6853f83fbbc6948bfbf076dc
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192582
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog at https://www.nikhef.nl/~h24/qcdnum/QcdnumDownload.html says:
+## Problem
+This is confusing and might mislead potential users.
 
-  Same as qcdnum-17-01/15 with a few minor fixes.
+![image](https://user-images.githubusercontent.com/65275785/191920488-5002b483-2d4a-4aee-8c2d-b10bbd4f6a63.png)
 
-One of these fixes is to replace real*16 with double precision for a few
-variables to be standards compliant. This resolves following error:
+## Checklist
 
-  Error: Old-style type declaration REAL*16 not supported at (1)
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual]] \[source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+I suggest removing the prefix.
+
 ---
- pkgs/development/libraries/physics/qcdnum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/physics/qcdnum/default.nix b/pkgs/development/libraries/physics/qcdnum/default.nix
-index f09a1a0e19bd..e25b98498ddb 100644
---- a/pkgs/development/libraries/physics/qcdnum/default.nix
-+++ b/pkgs/development/libraries/physics/qcdnum/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "QCDNUM";
--  version = "17-01-15";
-+  version = "18-00-00";
- 
-   src = fetchurl {
-     url = "http://www.nikhef.nl/user/h24/qcdnum-files/download/qcdnum${builtins.replaceStrings ["-"] [""] version}.tar.gz";
--    sha256 = "0ibk1sppss45qh0g8i2c99alkx82xdbss3p55f5367bxjx4iqvvg";
-+    hash = "sha256-4Qj5JreEA1LkCAunGRTTQD7YEYNk+HcQ4iH97DIO4gA=";
-   };
- 
-   nativeBuildInputs = [ gfortran ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/192582
