@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf-terraforming: 0.8.6 -> 0.8.7
-Date: Fri, 23 Sep 2022 16:03:51 +0000
-Message-ID: <192602.merged.1663949031@nixpkgs.nixlore.dev>
-In-Reply-To: <192602@nixpkgs.nixlore.dev>
-References: <192602@nixpkgs.nixlore.dev>
+Subject: Re: users.user."user".openssh.authorizedKeys.keys doesnt have expected behaviour
+Date: Fri, 23 Sep 2022 17:00:30 +0000
+Message-ID: <192598.c1256448082@nixpkgs.nixlore.dev>
+In-Reply-To: <192598@nixpkgs.nixlore.dev>
+References: <192598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192602
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192598#issuecomment-1256448082
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3ab776974cbd9c410c769e9aa7e2ed9715ceac.
+I've never had any issues with this option. Maybe you're using some kind of custom sshd configuration? Check if your `/etc/ssh/sshd_config` has `AuthorizedKeysFile %h/.ssh/authorized_keys %h/.ssh/authorized_keys2 /etc/ssh/authorized_keys.d/%u`.
