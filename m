@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: 2.0.69 -> 2.0.70
-Date: Fri, 23 Sep 2022 22:28:38 +0000
-Message-ID: <192513.merged.1663972118@nixpkgs.nixlore.dev>
-In-Reply-To: <192513@nixpkgs.nixlore.dev>
-References: <192513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.0.4 -> 1.0.5
+Date: Fri, 23 Sep 2022 23:02:56 +0000
+Message-ID: <192519.r1119104622@nixpkgs.nixlore.dev>
+In-Reply-To: <192519@nixpkgs.nixlore.dev>
+References: <192519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192513
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192519#pullrequestreview-1119104622
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdecf8e9eee8cc5bca94f8deff7df73e1776e87e.
+Approved.
+
+LGTM
+
+Reviewed-by: Elinvention <Elinvention@users.noreply.github.com>
