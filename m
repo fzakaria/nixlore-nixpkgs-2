@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 221 -> 222
-Date: Fri, 23 Sep 2022 08:17:35 +0000
-Message-ID: <192580.patch.903a3c32ab5a@nixpkgs.nixlore.dev>
-In-Reply-To: <192580@nixpkgs.nixlore.dev>
-References: <192580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qcdnum: 17-01-15 -> 18-00-00
+Date: Fri, 23 Sep 2022 08:20:10 +0000
+Message-ID: <192581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192580/commits/903a3c32ab5a39ef69c1fb41c45b1b91756361e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192581
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog at https://www.nikhef.nl/~h24/qcdnum/QcdnumDownload.html says:
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 7409453a4708..25a63a8c7bc6 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -11,11 +11,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "221";
-+  version = "222";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-E4p8uBICWIbplszgP8zdghO7qEI46WCk3eeP71jas9o=";
-+    sha256 = "sha256-2TiDHWPwkAXBHnfQ+1h98F+YvqpxcEmmHXt0EWL3MKY=";
-   };
- 
-   outputs = [ "out" "man" ];
+  Same as qcdnum-17-01/15 with a few minor fixes.
+
+One of these fixes is to replace real*16 with double precision for a few variables to be standards compliant. This resolves following error:
+
+  Error: Old-style type declaration REAL*16 not supported at (1)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192581
+base-commit: 8a5d400919479abfd8e87849476510f8fe5da8ee
