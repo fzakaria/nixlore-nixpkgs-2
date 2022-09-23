@@ -1,68 +1,83 @@
 From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] apache-directory-server: init at 2.0.0.AM26
-Date: Fri, 23 Sep 2022 16:47:08 +0000
-Message-ID: <192649.patch.2c5c239958bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] janusgraph: init at 0.6.2
+Date: Fri, 23 Sep 2022 16:47:09 +0000
+Message-ID: <192649.patch.5ec24ce090a8@nixpkgs.nixlore.dev>
 In-Reply-To: <192649@nixpkgs.nixlore.dev>
 References: <192649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649/commits/2c5c239958bc9f9e7fda9f37c3515586f793f7b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649/commits/5ec24ce090a82ee341cbdca458aec72f0f0f4a5a
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apache-directory-server/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/apache-directory-server/default.nix
+ pkgs/servers/nosql/janusgraph/default.nix | 44 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/nosql/janusgraph/default.nix
 
-diff --git a/pkgs/servers/apache-directory-server/default.nix b/pkgs/servers/apache-directory-server/default.nix
+diff --git a/pkgs/servers/nosql/janusgraph/default.nix b/pkgs/servers/nosql/janusgraph/default.nix
 new file mode 100644
-index 000000000000..7008e0e40d25
+index 000000000000..3fc63a91cd36
 --- /dev/null
-+++ b/pkgs/servers/apache-directory-server/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/servers/nosql/janusgraph/default.nix
+@@ -0,0 +1,44 @@
 +{ lib, stdenv, fetchzip, jdk11, makeWrapper }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "apache-directory-server";
-+  version = "2.0.0.AM26";
++  pname = "janusgraph";
++  version = "0.6.2";
 +
 +  src = fetchzip {
-+    url = "https://dlcdn.apache.org//directory/apacheds/dist/${version}/apacheds-${version}.zip";
-+    sha256 = "sha256-36kDvfSy5rt/3+nivEFTepnIKf6sX0NTgPRm28M+1v4=";
++    url = "https://github.com/JanusGraph/janusgraph/releases/download/v${version}/janusgraph-${version}.zip";
++    sha256 = "sha256-8TMYk8gGyL71zcFk0Lgo7Isvm4k3eh/H6PjfVePpkI4=";
 +  };
 +
 +  nativeBuildInputs = [ makeWrapper ];
 +
 +  installPhase = ''
-+    mkdir -p $out/bin $out/share/apacheds
-+    install -D $src/lib/*.jar $out/share/apacheds
-+    classpath=$(jars=($out/share/apacheds/*.jar); IFS=:; echo "''${jars[*]}")
-+    makeWrapper ${jdk11}/bin/java $out/bin/apache-directory-server \
-+      --add-flags "-classpath $classpath org.apache.directory.server.UberjarMain"
++    mkdir -p $out/bin $out/share/janusgraph
++    install -D $src/lib/*.jar $out/share/janusgraph
++    cd $src
++    find conf scripts -type f -exec install -D {} $out/share/janusgraph/{} \;
++
++    JANUSGRAPH_LIB=$out/share/janusgraph
++    classpath=""
++    # Add the slf4j-log4j12 binding
++    classpath="$classpath":$(find -L $JANUSGRAPH_LIB -name 'slf4j-log4j12*.jar' | sort | tr '\n' ':')
++    # Add the jars in $JANUSGRAPH_LIB that start with "janusgraph"
++    classpath="$classpath":$(find -L $JANUSGRAPH_LIB -name 'janusgraph*.jar' | sort | tr '\n' ':')
++    # Add the remaining jars in $JANUSGRAPH_LIB.
++    classpath="$classpath":$(find -L $JANUSGRAPH_LIB -name '*.jar' \
++                    \! -name 'janusgraph*' \
++                    \! -name 'slf4j-log4j12*.jar' | sort | tr '\n' ':')
++
++    makeWrapper ${jdk11}/bin/java $out/bin/janusgraph-server \
++      --add-flags "-classpath $classpath org.janusgraph.graphdb.server.JanusGraphServer"
 +  '';
 +
 +  meta = with lib; {
-+    description = "An extensible and embeddable directory server";
-+    homepage = "https://directory.apache.org/apacheds/";
++    description = "An open-source, distributed graph database";
++    homepage = "https://janusgraph.org/";
++    mainProgram = "janusgraph-server";
 +    license = licenses.asl20;
 +    platforms = platforms.unix;
 +    maintainers = [ maintainers.ners ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31e774dcad04..2464fe98b7c9 100644
+index 2464fe98b7c9..3c10bb56aecc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26821,6 +26821,8 @@ with pkgs;
+@@ -23297,6 +23297,8 @@ with pkgs;
  
-   ao = libfive;
+   janus-gateway = callPackage ../servers/janus-gateway { };
  
-+  apache-directory-server = callPackage ../servers/apache-directory-server {};
++  janusgraph = callPackage ../servers/nosql/janusgraph { };
 +
-   apache-directory-studio = callPackage ../applications/networking/apache-directory-studio {};
+   jboss = callPackage ../servers/http/jboss { };
  
-   apkeep = callPackage ../tools/misc/apkeep {
+   jboss_mysql_jdbc = callPackage ../servers/http/jboss/jdbc/mysql { };
