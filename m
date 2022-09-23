@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.gbulb,_pythonPackages.pygtkspell?= =?utf-8?q?check:_fix_SkyTemple=E2=80=99s_dependencies?=
-Date: Fri, 23 Sep 2022 14:08:11 +0000
-Message-ID: <188479.r1118534055@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 14:08:19 +0000
+Message-ID: <188479.merged.1663942099@nixpkgs.nixlore.dev>
 In-Reply-To: <188479@nixpkgs.nixlore.dev>
 References: <188479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188479#pullrequestreview-1118534055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188479
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 2818455f0af42aa4822e2e6730de5ec9f8cf3764.
