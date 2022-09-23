@@ -1,19 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.paperless: check if /metadata/ can be accessed
-Date: Fri, 23 Sep 2022 08:32:54 +0000
-Message-ID: <191198.r1118096175@nixpkgs.nixlore.dev>
-In-Reply-To: <191198@nixpkgs.nixlore.dev>
-References: <191198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Fri, 23 Sep 2022 12:23:37 +0000
+Message-ID: <191532.rc978577464@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.patch.5c71b2335b8e@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.patch.5c71b2335b8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191198#pullrequestreview-1118096175
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978577464
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/django-hcaptcha/default.nix b/pkgs/development/python-modules/django-hcaptcha/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  # No tests
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "hcaptcha" ];
+> +
+> +  meta = with lib; {
+> +    description = "Django hCaptcha provides a simple way to protect your django forms using hCaptcha";
+> +    homepage = "https://github.com/django-hcaptcha";
 
-LGTM
-
-Reviewed-by: gador <gador@users.noreply.github.com>
+Incomplete URL.
