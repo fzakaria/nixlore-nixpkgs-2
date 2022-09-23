@@ -1,26 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-packages: use findutils from buildPackages in hooks
-Date: Fri, 23 Sep 2022 14:05:03 +0000
-Message-ID: <189603.rc978712120@nixpkgs.nixlore.dev>
-In-Reply-To: <189603.rc975593790@nixpkgs.nixlore.dev>
-References: <189603@nixpkgs.nixlore.dev> <189603.rc975593790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: add `definitionsWithLocations` to evaluated options
+Date: Fri, 23 Sep 2022 19:06:28 +0000
+Message-ID: <189836.r1118933816@nixpkgs.nixlore.dev>
+In-Reply-To: <189836@nixpkgs.nixlore.dev>
+References: <189836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189603#discussion_r978712120
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189836#pullrequestreview-1118933816
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -107,9 +106,10 @@ in rec {
->        };
->      } ./python-imports-check-hook.sh) {};
->  
-> -  pythonNamespacesHook = callPackage ({}:
-> +  pythonNamespacesHook = callPackage ({ findutils }:
->      makeSetupHook {
->        name = "python-namespaces-hook.sh";
-> +      deps = [ findutils ];
+Approved.
 
-See also https://github.com/NixOS/nixpkgs/pull/192624
+Sounds alright to me, I feel like I could've used such an attribute in the past as well. Sure you can piece it back together from `.files` and `.definitions`, but having it all together simplifies things.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
