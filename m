@@ -1,51 +1,59 @@
-From: "Baitinq" <Baitinq@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: users.user."user".openssh.authorizedKeys.keys doesnt have expected behaviour
-Date: Fri, 23 Sep 2022 10:45:19 +0000
-Message-ID: <192598@nixpkgs.nixlore.dev>
+Subject: Chrome does not use hardware acceleration
+Date: Fri, 23 Sep 2022 11:01:28 +0000
+Message-ID: <192599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192598
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192599
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Adding a public key fingerprint to users.user."user".openssh.authorizedKeys.keys creates the /etc/ssh/authorized_keys.d/user file but is not read/works by the sshd daemon.
 
-It does work if I use the traditional method of creating a ~/.ssh/authorized_keys file including the public key manually.
+A lot of features are disabled at chrome://gpu/.
 
-Maybe Im missunderstanding how this options should work?
+![Screenshot from 2022-09-23 04-23-30](https://user-images.githubusercontent.com/91113/191944225-7a81e399-305d-4475-a3e1-78c9ee321058.png)
+
+>Use hardware acceleration when available
+
+is enabled at chrome://settings/system and i have working drivers for my GPU.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Add your ssh public key's fingerprint to the users.user."user".openssh.authorizedKeys.keys  array
-2. Rebuild
-3. Try to login to your machine with ssh
-4. Fail (denied publickey)
+1. open chrome://gpu/
+2. check if hardware acceleration works
 
 ### Expected behavior
-SSH public key login works
+In best case, everything should work.
 
 ### Additional context
-- NixOS unstable
-- Using a gpg-agent "generated" ssh key
+I specifically need WebGL to test Third Room (https://github.com/matrix-org/thirdroom/issues/330).
+
+My GPU is an AMD RX 6600XT using `amdgpu` driver.
+
+Also using:
+
+`hardware.opengl.extraPackages = with pkgs; [ amdvlk rocm-opencl-icd rocm-opencl-runtime ];`
+
+HW Acceleration for open source AMD driver is blacklisted by default. Ignoring the blacklist does not help.
+
+https://www.khronos.org/webgl/wiki/BlacklistsAndWhitelists#Chrome_on_Linux
+
+**Workaround**: It works out-of-the-box in Edge, so i used that for testing.
 
 ### Notify maintainers
-@edolstra  ?
+@primeos
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 5.19.10-zen1, NixOS, 22.11 (Raccoon), 22.11.20220921.d6490a0`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.67, NixOS, 22.05 (Quokka), 22.05.3065.178fea1414a`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware, nixos-unstable"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/192598
+GitHub: https://github.com/NixOS/nixpkgs/issues/192599
