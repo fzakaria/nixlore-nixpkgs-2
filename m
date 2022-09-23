@@ -1,31 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildBazelPackage: optionally run bazel tests in checkPhase
-Date: Fri, 23 Sep 2022 20:48:16 +0000
-Message-ID: <192639.rc979054141@nixpkgs.nixlore.dev>
-In-Reply-To: <192639.patch.b739da06931e@nixpkgs.nixlore.dev>
-References: <192639@nixpkgs.nixlore.dev> <192639.patch.b739da06931e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.idasen: 0.9.2 -> 0.9.3
+Date: Fri, 23 Sep 2022 20:48:46 +0000
+Message-ID: <192666.r1119028384@nixpkgs.nixlore.dev>
+In-Reply-To: <192666@nixpkgs.nixlore.dev>
+References: <192666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192639#discussion_r979054141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192666#pullrequestreview-1119028384
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-> @@ -50,13 +53,59 @@ let
->    fArgs = removeAttrs args [ "buildAttrs" "fetchAttrs" "removeRulesCC" ];
->    fBuildAttrs = fArgs // buildAttrs;
->    fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "sha256" ];
-> +  bazelCmd = { cmd, additionalFlags, targets }:
-> +    if targets == [ ] then "" else
-> +      ''
-> +          # Bazel sandboxes the execution of the tools it invokes, so even though we are
-> +          # calling the correct nix wrappers, the values of the environment variables
+Approved.
 
-```suggestion
-    lib.optionalString (targets != [ ]) ''
-      # Bazel sandboxes the execution of the tools it invokes, so even though we are
-      # calling the correct nix wrappers, the values of the environment variables
-```
-in nix files we use 2 spaces to intend
+Reviewed-by: newAM <newAM@users.noreply.github.com>
