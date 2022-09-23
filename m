@@ -1,24 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: Add parentheses where description is ambiguous
-Date: Fri, 23 Sep 2022 18:59:29 +0000
-Message-ID: <191353.rc978983401@nixpkgs.nixlore.dev>
-In-Reply-To: <191353.patch.1cbe950384a2@nixpkgs.nixlore.dev>
-References: <191353@nixpkgs.nixlore.dev> <191353.patch.1cbe950384a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: adhoc hack to fix the build
+Date: Fri, 23 Sep 2022 22:26:47 +0000
+Message-ID: <191467.c1256738232@nixpkgs.nixlore.dev>
+In-Reply-To: <191467@nixpkgs.nixlore.dev>
+References: <191467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191353#discussion_r978983401
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191467#issuecomment-1256738232
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -216,19 +250,22 @@ rec {
->      };
->  
->      unspecified = mkOptionType {
-> -      name = "unspecified";
-> +      name = "unspecified value";
-> +      descriptionClass = "noun";
+built and running fine on aarch64/raspberry pi 400.
 
-This isn't right, the `name` shouldn't be changed, but instead a `description` should be added
+the fix looks fine to me. surprised that the upstream PR has been sitting there for 3 months with little response. any idea what other distros are doing in the meantime?
