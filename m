@@ -1,15 +1,27 @@
-From: "samlich" <samlich@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pymol complains that Qt is not available
-Date: Fri, 23 Sep 2022 19:37:53 +0000
-Message-ID: <192555.c1256603631@nixpkgs.nixlore.dev>
-In-Reply-To: <192555@nixpkgs.nixlore.dev>
-References: <192555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.aiofile: init at 3.8.0
+Date: Fri, 23 Sep 2022 20:40:11 +0000
+Message-ID: <192505.rc979049367@nixpkgs.nixlore.dev>
+In-Reply-To: <192505.patch.1ed0f23ecbe4@nixpkgs.nixlore.dev>
+References: <192505@nixpkgs.nixlore.dev> <192505.patch.1ed0f23ecbe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192555#issuecomment-1256603631
-X-GitHub-Login: samlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192505#discussion_r979049367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks; should be fixed by that pull request. `nix run "github:samlich/nixpkgs#pymol"` should work. Since I'm not on unstable, I have to use `QT_PLUGIN_PATH="" nix run "github:samlich/nixpkgs#pymol"` though.
+> diff --git a/pkgs/development/python-modules/logging-journald/default.nix b/pkgs/development/python-modules/logging-journald/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-U6kqAvMSyLDbThc6wAN/ri0vmt/vAxgFFZT65Csbpss=";
+> +  };
+> +
+> +  # Circular dependency with aiomisc
+> +  doCheck = false;
+
+Please execute the tests in passthru with overwriteAttrs.
