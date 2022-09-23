@@ -1,39 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ngtcp2-gnutls: 0.8.1 -> 0.9.0
-Date: Fri, 23 Sep 2022 12:21:54 +0000
-Message-ID: <192607.patch.14a749900604@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ngtcp2-gnutls: add passthru.tests
+Date: Fri, 23 Sep 2022 12:21:55 +0000
+Message-ID: <192607.patch.a791d4059cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <192607@nixpkgs.nixlore.dev>
 References: <192607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192607/commits/14a7499006045d0af6388b9128d47fd19df3e851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192607/commits/a791d4059cd428134c3859f6825c1781bbb85182
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngtcp2/ngtcp2/releases/tag/v0.9.0
 ---
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index 08b0ecea74a6..b8b0e03308ae 100644
+index b8b0e03308ae..ed0e3c9dfa12 100644
 --- a/pkgs/development/libraries/ngtcp2/gnutls.nix
 +++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -6,13 +6,13 @@
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub
+ , autoreconfHook, pkg-config
+ , gnutls
+-, cunit, ncurses
++, cunit, ncurses, knot-dns
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "0.8.1";
-+  version = "0.9.0";
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+   checkInputs = [ cunit ]
+     ++ lib.optional stdenv.isDarwin ncurses;
  
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    sha256 = "sha256-Sn03nY80UmL5oeoK6ScPye1oSUmEKxgoz2VLHcvor3U=";
-+    sha256 = "sha256-nfXEX1GxtmOcb0reRyO0OyQkSHeUWtQW+SZ8thxor+s=";
-   };
- 
-   outputs = [ "out" "dev" ];
++  passthru.tests = knot-dns.passthru.tests; # the only consumer so far
++
+   meta = with lib; {
+     homepage = "https://github.com/ngtcp2/ngtcp2";
+     description = "an effort to implement RFC9000 QUIC protocol.";
