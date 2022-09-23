@@ -1,15 +1,15 @@
-From: "walkah" <walkah@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pleroma: could not lookup Ecto repo Pleroma.Repo
-Date: Fri, 23 Sep 2022 19:38:41 +0000
-Message-ID: <192090.closed.1663961921@nixpkgs.nixlore.dev>
-In-Reply-To: <192090@nixpkgs.nixlore.dev>
-References: <192090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-mobile: Add QtFeedback
+Date: Fri, 23 Sep 2022 19:53:02 +0000
+Message-ID: <192180.merged.1663962782@nixpkgs.nixlore.dev>
+In-Reply-To: <192180@nixpkgs.nixlore.dev>
+References: <192180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192090
-X-GitHub-Login: walkah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192180
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 50237ca3b9d29c774d1df34fac552c11077663dd.
