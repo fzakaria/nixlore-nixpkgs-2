@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/40] Merge #192278: unbound: fix CVE-2022-3204
-Date: Fri, 23 Sep 2022 05:46:06 +0000
-Message-ID: <192564.patch.0a9a49a932f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/40] Merge branch 'staging-22.05' into staging-next-22.05
+Date: Fri, 23 Sep 2022 05:46:07 +0000
+Message-ID: <192564.patch.92626510b67f@nixpkgs.nixlore.dev>
 In-Reply-To: <192564@nixpkgs.nixlore.dev>
 References: <192564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192564/commits/0a9a49a932f78b5577250703ad76c116273f4ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192564/commits/92626510b67ffef7cbc758b07fc52617380e9efb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a9a49a932f78b5577250703ad76c116273f4ab5 is a merge and has no patch of its own.]
+[nixlore: commit 92626510b67ffef7cbc758b07fc52617380e9efb is a merge and has no patch of its own.]
