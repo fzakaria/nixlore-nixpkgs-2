@@ -1,40 +1,52 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
+From: "Occhioverde" <Occhioverde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ngtcp2-gnutls: add passthru.tests
-Date: Fri, 23 Sep 2022 12:21:55 +0000
-Message-ID: <192607.patch.a791d4059cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <192607@nixpkgs.nixlore.dev>
-References: <192607@nixpkgs.nixlore.dev>
+Subject: Can't execute standalone KDE Connect
+Date: Fri, 23 Sep 2022 12:32:31 +0000
+Message-ID: <192608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192607/commits/a791d4059cd428134c3859f6825c1781bbb85182
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192608
+X-GitHub-Login: Occhioverde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+Trying to execute KDE Connect CLI commands on a standalone setup (i.e. downloaded through `nix shell nixpkgs#libsForQt5.kdeconnect-kde` without having enabled KDE Plasma in NixOS config) leads to app crash with the following error:
+```console
+error activating kdeconnectd: QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.kde.kdeconnect was not provided by any .service files")
+error: The name org.kde.kdeconnect was not provided by any .service files
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Setup NixOS to only provide a wl-roots compositor (e.g. Hyprland)
+2. Open a Nix Shell with `nix shell nixpkgs#libsForQt5.kdeconnect-kde`
+3. Run `kdeconnect-cli --refresh`, `kdeconnect-cli --list-available`, `kdeconnect-cli --pair` or similar
+4. See error
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index b8b0e03308ae..ed0e3c9dfa12 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub
- , autoreconfHook, pkg-config
- , gnutls
--, cunit, ncurses
-+, cunit, ncurses, knot-dns
- }:
- 
- stdenv.mkDerivation rec {
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-   checkInputs = [ cunit ]
-     ++ lib.optional stdenv.isDarwin ncurses;
- 
-+  passthru.tests = knot-dns.passthru.tests; # the only consumer so far
-+
-   meta = with lib; {
-     homepage = "https://github.com/ngtcp2/ngtcp2";
-     description = "an effort to implement RFC9000 QUIC protocol.";
+### Expected behavior
+KDE Connect should start without errors and pair to other devices
+
+### Screenshots
+N/A
+
+### Additional context
+N/A
+
+### Notify maintainers
+
+@FRidh
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68, NixOS, 22.11 (Raccoon), 22.11.20220918.f677051`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/192608
