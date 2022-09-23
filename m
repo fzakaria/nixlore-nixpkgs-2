@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 6.12 -> 6.13, add email module options
-Date: Thu, 22 Sep 2022 15:44:39 +0000
-Message-ID: <188575.c1255216403@nixpkgs.nixlore.dev>
-In-Reply-To: <188575@nixpkgs.nixlore.dev>
-References: <188575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baserow: unbreak the backend
+Date: Fri, 23 Sep 2022 13:00:28 +0000
+Message-ID: <188872.c1256181638@nixpkgs.nixlore.dev>
+In-Reply-To: <188872@nixpkgs.nixlore.dev>
+References: <188872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188575#issuecomment-1255216403
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188872#issuecomment-1256181638
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @SuperSandro2000 I figured out the issue with the relative path and implemented the changes. Could you have another look and possibly merge? Thanks :-)
+This fixes the build which comes up in nixpkgs-review every so often, because this package uses a huge number of dependencies. I think we should merge this now and I hope @onny will find some time to do the broad strokes mentioned in https://github.com/NixOS/nixpkgs/pull/188872#issuecomment-1234797980.
