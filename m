@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.shapely test fails with segmentation fault on aarch64-darwin
-Date: Thu, 22 Sep 2022 01:08:01 +0000
-Message-ID: <185996.closed.1663808881@nixpkgs.nixlore.dev>
-In-Reply-To: <185996@nixpkgs.nixlore.dev>
-References: <185996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moonraker: update forcedConfig
+Date: Fri, 23 Sep 2022 07:35:07 +0000
+Message-ID: <185599.closed.1663918507@nixpkgs.nixlore.dev>
+In-Reply-To: <185599@nixpkgs.nixlore.dev>
+References: <185599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185996
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185599
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
