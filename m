@@ -1,44 +1,108 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/please: init module
-Date: Fri, 23 Sep 2022 21:45:21 +0000
-Message-ID: <192671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] please: init at 0.5.3
+Date: Fri, 23 Sep 2022 21:45:22 +0000
+Message-ID: <192671.patch.e86b206496cc@nixpkgs.nixlore.dev>
+In-Reply-To: <192671@nixpkgs.nixlore.dev>
+References: <192671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671/commits/e86b206496cc251d726cfef80db8ff32e6ff3a7e
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- please: init at 0.5.3
-- nixos/please: init module
-
-Fixes: #192475
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192671
-base-commit: 1a615dc4ac20953d9f98e5e7101fe00bc71e9dae
+ pkgs/tools/security/please/default.nix        | 48 +++++++++++++++++++
+ .../security/please/nixos-specific.patch      | 13 +++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/tools/security/please/default.nix
+ create mode 100644 pkgs/tools/security/please/nixos-specific.patch
+
+diff --git a/pkgs/tools/security/please/default.nix b/pkgs/tools/security/please/default.nix
+new file mode 100644
+index 000000000000..b3317dc2a823
+--- /dev/null
++++ b/pkgs/tools/security/please/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, rustPlatform
++, fetchFromGitLab
++, installShellFiles
++, pam
++, nixosTests
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "please";
++  version = "0.5.3";
++
++  src = fetchFromGitLab {
++    owner = "edneville";
++    repo = "please";
++    rev = "v${version}";
++    hash = "sha256-YL0yKIDoFD6Q5gVXOjHiqH2ub7jlhlE/uDKLK1FlE74=";
++  };
++
++  cargoHash = "sha256-noZsnFL6G1KcxGY0sn0PvY5nIdx5aOAMErMViIY/7bE=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = [ pam ];
++
++  patches = [ ./nixos-specific.patch ];
++
++  postInstall = ''
++    installManPage man/*
++  '';
++
++  meta = with lib; {
++    description = "A polite regex-first sudo alternative";
++    longDescription = ''
++      Delegate accurate least privilege access with ease. Express easily with a
++      regex and expose only what is needed and nothing more. Or validate file
++      edits with pleaseedit.
++
++      Please is written with memory safe rust. Traditional C memory unsafety is
++      avoided, logic problems may exist but this codebase is relatively small.
++    '';
++    homepage = "https://www.usenix.org.uk/content/please.html";
++    changelog = "https://github.com/edneville/please/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/security/please/nixos-specific.patch b/pkgs/tools/security/please/nixos-specific.patch
+new file mode 100644
+index 000000000000..926f815cbfb4
+--- /dev/null
++++ b/pkgs/tools/security/please/nixos-specific.patch
+@@ -0,0 +1,13 @@
++diff --git i/src/lib.rs w/src/lib.rs
++index fdd69f2..07c794e 100644
++--- i/src/lib.rs
+++++ w/src/lib.rs
++@@ -1667,7 +1667,7 @@ pub fn search_path(binary: &str) -> Option<String> {
++         }
++     }
++ 
++-    for dir in "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin".split(':') {
+++    for dir in "/run/wrappers/bin:/run/current-system/sw/bin:/run/current-system/sw/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin".split(':') {
++         let path_name = format!("{}/{}", &dir, &binary);
++         let p = Path::new(&path_name);
++ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 500c3e959d24..38cc4af97aa8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10079,6 +10079,8 @@ with pkgs;
+ 
+   playbar2 = libsForQt5.callPackage ../applications/audio/playbar2 { };
+ 
++  please = callPackage ../tools/security/please { };
++
+   plecost = callPackage ../tools/security/plecost { };
+ 
+   plujain-ramp = callPackage ../applications/audio/plujain-ramp { };
