@@ -1,17 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: remove duplicate C{C,XX}${role_post}
-Date: Thu, 22 Sep 2022 22:54:09 +0000
-Message-ID: <191134.r1117764098@nixpkgs.nixlore.dev>
-In-Reply-To: <191134@nixpkgs.nixlore.dev>
-References: <191134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writePSQLFile: init
+Date: Fri, 23 Sep 2022 00:07:13 +0000
+Message-ID: <191090.c1255673922@nixpkgs.nixlore.dev>
+In-Reply-To: <191090@nixpkgs.nixlore.dev>
+References: <191090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191134#pullrequestreview-1117764098
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191090#issuecomment-1255673922
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Are there plans to use that helper function in nixpkgs itself?
+> 
+> Without actual usage, these types of functions tend to rot, so it's best to keep them out of nixpkgs. Otherwise, let's also add some usage of it to this PR.
+> 
+> Technically it looks valid
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+There cannot be actual usage until it is merged into nixpkgs, but I do understand that a lot of the writers are underutilized.
