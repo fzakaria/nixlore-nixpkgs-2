@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Fri, 23 Sep 2022 13:18:16 +0000
-Message-ID: <191532.rc978650626@nixpkgs.nixlore.dev>
-In-Reply-To: <191532.rc978591348@nixpkgs.nixlore.dev>
-References: <191532@nixpkgs.nixlore.dev> <191532.rc978591348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonDocs: 3.7 -> 3.10
+Date: Fri, 23 Sep 2022 13:19:00 +0000
+Message-ID: <191073.merged.1663939140@nixpkgs.nixlore.dev>
+In-Reply-To: <191073@nixpkgs.nixlore.dev>
+References: <191073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r978650626
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191073
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/microdata/default.nix b/pkgs/development/python-modules/microdata/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-BAygCLBLxZ033ZWRFSR52dSM2nPY8jXplDXQ8WW3KPo=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    html5lib
-> +  ];
-> +
-
-No, calling `python setup.py test` is what is deprecated. The codebase looks like you could use `unittestCheckHook` instead.
+Merged into master as 52117cce92412a2b921449e11cd3d4716e56f382.
