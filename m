@@ -1,47 +1,61 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
-Date: Fri, 23 Sep 2022 02:19:58 +0000
-Message-ID: <192540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
+Date: Fri, 23 Sep 2022 02:19:59 +0000
+Message-ID: <192540.patch.52962fa0a8cc@nixpkgs.nixlore.dev>
+In-Reply-To: <192540@nixpkgs.nixlore.dev>
+References: <192540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540/commits/52962fa0a8cc7b8d34b8870047444d9459c7ce05
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This checks that ghc and its boot libraries have the same ABI at runtime as at compile time.
 
-This introduces a ghc + boot libraries ABI Hash comparison between compile and runtime to increase the probability that hls works with this setup.
-
-As explained in https://github.com/NixOS/nixpkgs/issues/175565 I needed a few modifications to the wrapper script, so I don‘t see an alternative to copying it into nixpkgs. (It’s currently not contained in the sdist on hackage anyways.)
-
-The change is that instead of checking that the list of packages is exactly the same we only check that the packages present at compile time are present with the same abi hash at runtime.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/175565
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192540
-base-commit: f72f245d359f2f222c1bdcb40588aa9f91cf20e0
+ .../haskell-modules/configuration-nix.nix     | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 6e341278b6e8..74470efecb59 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -731,12 +731,33 @@ self: super: builtins.intersectAttrs super {
+     testToolDepends = [ pkgs.git pkgs.mercurial ] ++ drv.testToolDepends or [];
+   }) super.retrie_1_2_0_0;
+ 
+-  haskell-language-server = overrideCabal (drv: {
++  haskell-language-server = let
++    # This wrapper will be included in the sdist in the next release, then we can remove this custom fetch.
++    abi-compat-check-wrapper = assert super.haskell-language-server.version == "1.8.0.0"; pkgs.fetchurl {
++      url = "https://raw.githubusercontent.com/haskell/haskell-language-server/c12379c57ab8f0abd606e9f397de54e508d024a0/bindist/wrapper.in";
++      sha256 = "sha256-vHi6+s8/V4WJSCxIqjP+thumEpttokpCc+a823WEPPk=";
++    }; in
++      overrideCabal (drv: {
+     # starting with 1.6.1.1 haskell-language-server wants to be linked dynamically
+     # by default. Unless we reflect this in the generic builder, GHC is going to
+     # produce some illegal references to /build/.
+     enableSharedExecutables = true;
+-    postInstall = "ln -s $out/bin/haskell-language-server $out/bin/haskell-language-server-${self.ghc.version}";
++    # The shell script wrapper checks that the runtime ghc and its boot packages match the ghc hls was compiled with.
++    # This prevents linking issues when running TH splices.
++    postInstall = ''
++      mv "$out/bin/haskell-language-server" "$out/bin/.haskell-language-server-${self.ghc.version}-unwrapped"
++      BOOT_PKGS=`ghc-pkg-${self.ghc.version} --global list --simple-output`
++      ${pkgs.buildPackages.gnused}/bin/sed \
++        -e "s!@@EXE_DIR@@!$out/bin!" \
++        -e "s/@@EXE_NAME@@/.haskell-language-server-${self.ghc.version}-unwrapped/" \
++        -e "s/@@GHC_VERSION@@/${self.ghc.version}/" \
++        -e "s/@@BOOT_PKGS@@/$BOOT_PKGS/" \
++        -e "s/@@ABI_HASHES@@/$(for dep in $BOOT_PKGS; do printf "%s:" "$dep" && ghc-pkg-${self.ghc.version} field $dep abi --simple-output ; done | tr '\n' ' ' | xargs)/" \
++        -e "s!Consider installing ghc.* via ghcup or build HLS from source.!Visit https://haskell4nix.readthedocs.io/nixpkgs-users-guide.html#how-to-install-haskell-language-server to learn how to correctly install a matching hls for your ghc with nix.!" \
++        ${abi-compat-check-wrapper} > "$out/bin/haskell-language-server"
++      ln -s "$out/bin/haskell-language-server" "$out/bin/haskell-language-server-${self.ghc.version}"
++      chmod +x "$out/bin/haskell-language-server"
++      '';
+     testToolDepends = [ self.cabal-install pkgs.git ];
+     testTarget = "func-test"; # wrapper test accesses internet
+     preCheck = ''
