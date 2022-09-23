@@ -1,27 +1,57 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.etils: 0.7.1 -> 0.8.0
-Date: Fri, 23 Sep 2022 17:21:49 +0000
-Message-ID: <192652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.etils: 0.7.1 -> 0.8.0
+Date: Fri, 23 Sep 2022 17:21:50 +0000
+Message-ID: <192652.patch.8efed0770f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <192652@nixpkgs.nixlore.dev>
+References: <192652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192652/commits/8efed0770f7a33c11b1ac4bb863c0f829c1aba18
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.etils: 0.7.1 -> 0.8.0
-
-Downstream packages:
-* `python310Packages.dm-sonnet` => broken in master
-* `python310Packages.distrax` => broken in master
-  ![image](https://user-images.githubusercontent.com/5861043/192040570-d1b13aa9-155b-4e0b-80ea-84b855a222d9.png)
-  * log of python310Packages.distrax at master: https://termbin.com/czlr
-* `python310Packages.rlax` => depends on python310Packages.distrax
-* `python310Packages.elegy` => ERROR: Package 'elegy' requires a different Python: 3.10.6<3.10,>=3.7'
-
-Fixes #186690
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192652
-base-commit: ad0d2e3453c3b96f2209f637c16c8a1ffe6554e5
+ pkgs/development/python-modules/etils/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/etils/default.nix b/pkgs/development/python-modules/etils/default.nix
+index a428edc9e887..d40bf842fdb5 100644
+--- a/pkgs/development/python-modules/etils/default.nix
++++ b/pkgs/development/python-modules/etils/default.nix
+@@ -28,14 +28,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "etils";
+-  version = "0.7.1";
++  version = "0.8.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-IHwJfdQYDV5asce37ni3v5Rx4SU03qziOx05LevSkvM=";
++    hash = "sha256-0dWve9nHhKJzxOHsz6qP6speBIGghxe1MT+iMdoiqQM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,8 +58,6 @@ buildPythonPackage rec {
+       ++ etree ++ etree-dm ++ etree-jax ++ etree-tf;
+   };
+ 
+-  doCheck = false; # disable tests until https://github.com/NixOS/nixpkgs/issues/185273 is resolved
+-
+   pythonImportsCheck = [
+     "etils"
+   ];
+@@ -80,6 +78,8 @@ buildPythonPackage rec {
+     "test_resource_path" # known to fail on Python 3.10, see https://github.com/google/etils/issues/143
+   ];
+ 
++  doCheck = false; # error: infinite recursion encountered
++
+   meta = with lib; {
+     description = "Collection of eclectic utils for python";
+     homepage = "https://github.com/google/etils";
