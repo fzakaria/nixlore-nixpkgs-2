@@ -1,17 +1,27 @@
-From: "spavlovich001" <spavlovich001@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swapspace: init at 1.17
-Date: Fri, 23 Sep 2022 14:50:55 +0000
-Message-ID: <191225.c1256316141@nixpkgs.nixlore.dev>
-In-Reply-To: <191225@nixpkgs.nixlore.dev>
-References: <191225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
+Date: Fri, 23 Sep 2022 15:12:31 +0000
+Message-ID: <191369.rc978789100@nixpkgs.nixlore.dev>
+In-Reply-To: <191369.rc978715746@nixpkgs.nixlore.dev>
+References: <191369@nixpkgs.nixlore.dev> <191369.rc978715746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191225#issuecomment-1256316141
-X-GitHub-Login: spavlovich001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r978789100
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You'll have to configure it yourself for now.
+> diff --git a/pkgs/common-updater/http-updater.nix b/pkgs/common-updater/http-updater.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +, odd-unstable ? false
+> +, patchlevel-unstable ? false
+> +, url ? null
+> +}:
+> +
+> +genericUpdater {
+> +  inherit pname version attrPath ignoredVersions rev-prefix odd-unstable patchlevel-unstable;
+> +  versionLister = "${common-updater-scripts}/bin/list-archive-versions ${lib.optionalString (url != null) "--url=${url}"}";
 
-Твоя писанина неправильная. Ты бы переписал это всё по-человечески. Чтобы юнит системд был там, где нужно. И чтобы директория /etc/swapspace была. Зачем писать такие "эбилды"?
+Is there any tool in nix or nixpkgs that helps with this?
