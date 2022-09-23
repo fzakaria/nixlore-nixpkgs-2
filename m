@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 105.0b9 -> 106.0b3
-Date: Fri, 23 Sep 2022 15:30:45 +0000
-Message-ID: <192586.closed.1663947045@nixpkgs.nixlore.dev>
-In-Reply-To: <192586@nixpkgs.nixlore.dev>
-References: <192586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: mark broken for linux-x86_64
+Date: Fri, 23 Sep 2022 15:42:13 +0000
+Message-ID: <192610.r1118686733@nixpkgs.nixlore.dev>
+In-Reply-To: <192610@nixpkgs.nixlore.dev>
+References: <192610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192586
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192610#pullrequestreview-1118686733
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
