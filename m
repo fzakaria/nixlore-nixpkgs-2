@@ -1,29 +1,21 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncnn: mark broken
-Date: Fri, 23 Sep 2022 13:28:07 +0000
-Message-ID: <192617.patch.9dfe1fe09d15@nixpkgs.nixlore.dev>
-In-Reply-To: <192617@nixpkgs.nixlore.dev>
-References: <192617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nasc: mark broken
+Date: Fri, 23 Sep 2022 13:37:30 +0000
+Message-ID: <192618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192617/commits/9dfe1fe09d153fa2ee402fcaff26312315dc7c2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192618
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ncnn/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+nasc: mark broken
 
-diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
-index 0b07fab8668c..d8ed1c8a1943 100644
---- a/pkgs/development/libraries/ncnn/default.nix
-+++ b/pkgs/development/libraries/ncnn/default.nix
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Tencent/ncnn";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ tilcreator ];
-+    broken = true; # at 2022-11-23
-   };
- }
+![image](https://user-images.githubusercontent.com/5861043/191972851-c6625637-ab52-4595-ab1b-fc72b4603f4b.png)
+
+logs: https://termbin.com/mn35
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192618
+base-commit: 51f30c2cf47a2c89fea2e33d87d72f45e602fc2d
