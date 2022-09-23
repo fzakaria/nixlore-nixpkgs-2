@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-c4: init at unstable-2022-08-21
-Date: Fri, 23 Sep 2022 07:11:36 +0000
-Message-ID: <192483.rc978326000@nixpkgs.nixlore.dev>
-In-Reply-To: <192483.rc978294504@nixpkgs.nixlore.dev>
-References: <192483@nixpkgs.nixlore.dev> <192483.rc978294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.black: Move optional deps to passthru
+Date: Fri, 23 Sep 2022 07:20:00 +0000
+Message-ID: <192462.c1255874278@nixpkgs.nixlore.dev>
+In-Reply-To: <192462@nixpkgs.nixlore.dev>
+References: <192462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192483#discussion_r978326000
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192462#issuecomment-1255874278
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +let
-> +
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "plantuml-c4";
-> +  version = "2022.08.21";
-
-ok, done.
+Could you build the reverse dependencies to check they're not broken now due to missing deps?
