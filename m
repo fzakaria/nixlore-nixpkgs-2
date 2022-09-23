@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petitengineer" <petitengineer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munin: 2.0.69 -> 2.0.70
-Date: Fri, 23 Sep 2022 00:02:25 +0000
-Message-ID: <192513.patch.e36eb5550d36@nixpkgs.nixlore.dev>
-In-Reply-To: <192513@nixpkgs.nixlore.dev>
-References: <192513@nixpkgs.nixlore.dev>
+Subject: Re: Can't find dual-function-keys package
+Date: Fri, 23 Sep 2022 00:04:08 +0000
+Message-ID: <192487.c1255672412@nixpkgs.nixlore.dev>
+In-Reply-To: <192487@nixpkgs.nixlore.dev>
+References: <192487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192513/commits/e36eb5550d367786c7b80fc1928b27a6a7ac2bcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192487#issuecomment-1255672412
+X-GitHub-Login: petitengineer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/munin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
-index e8fa4feb6af4..b42ca01774a2 100644
---- a/pkgs/servers/monitoring/munin/default.nix
-+++ b/pkgs/servers/monitoring/munin/default.nix
-@@ -3,14 +3,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.69";
-+  version = "2.0.70";
-   pname = "munin";
- 
-   src = fetchFromGitHub {
-     owner = "munin-monitoring";
-     repo = "munin";
-     rev = version;
--    sha256 = "sha256-p273O5JLFX1dA2caV3lVVL9YNTcGMSrC7DWieUfUmqI=";
-+    sha256 = "sha256-fczrCulKs7c9e0vKQ12bEJODr74/uBj77llqCqcPMps=";
-   };
- 
-   nativeBuildInputs = [
+Okay, weird. I thought that all packages would show up on https://search.nixos.org/, but a search for "dual-function-keys" yields "no packages found". Moreover, nix-env won't resolve "nix-env -iA nixpkgs.dual-function-keys", but it _will_ resolve "nix-env -iA nixpkgs.interception-tools-plugins.dual-function-keys". The only way I was able to figure out how to install the package was by looking at https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/top-level/all-packages.nix . So I guess I should open an issue at https://github.com/NixOS/nixos-search/issues ?
