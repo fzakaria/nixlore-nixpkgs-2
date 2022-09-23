@@ -1,63 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.crossplane: disable on older Python releases
-Date: Fri, 23 Sep 2022 02:17:19 +0000
-Message-ID: <192539.patch.b81573950ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <192539@nixpkgs.nixlore.dev>
-References: <192539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
+Date: Fri, 23 Sep 2022 02:19:58 +0000
+Message-ID: <192540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192539/commits/b81573950ea92eef4ee8ac2e55af4dffd9b5dcbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/crossplane/default.nix     | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/crossplane/default.nix b/pkgs/development/python-modules/crossplane/default.nix
-index c9da1c27cb56..195e733ee874 100644
---- a/pkgs/development/python-modules/crossplane/default.nix
-+++ b/pkgs/development/python-modules/crossplane/default.nix
-@@ -1,23 +1,35 @@
--{ lib, buildPythonPackage, pytestCheckHook, fetchFromGitHub }:
-+{ lib
-+, buildPythonPackage
-+, pytestCheckHook
-+, fetchFromGitHub
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "crossplane";
-   version = "0.5.8";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "nginxinc";
-     repo = "crossplane";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-DfIF+JvjIREi7zd5ZQ7Co/CIKC5iUeOgR/VLDPmrtTQ=";
-+    hash = "sha256-DfIF+JvjIREi7zd5ZQ7Co/CIKC5iUeOgR/VLDPmrtTQ=";
-   };
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  pythonImportsCheck = [ "crossplane" ];
-+  pythonImportsCheck = [
-+    "crossplane"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/nginxinc/crossplane";
-     description = "NGINX configuration file parser and builder";
-+    homepage = "https://github.com/nginxinc/crossplane";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ kaction ];
-   };
+This introduces a ghc + boot libraries ABI Hash comparison between compile and runtime to increase the probability that hls works with this setup.
+
+As explained in https://github.com/NixOS/nixpkgs/issues/175565 I needed a few modifications to the wrapper script, so I don‘t see an alternative to copying it into nixpkgs. (It’s currently not contained in the sdist on hackage anyways.)
+
+The change is that instead of checking that the list of packages is exactly the same we only check that the packages present at compile time are present with the same abi hash at runtime.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/175565
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192540
+base-commit: f72f245d359f2f222c1bdcb40588aa9f91cf20e0
