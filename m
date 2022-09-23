@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sphinx-jupyterbook-latex: 0.4.6 -> 0.5.0
-Date: Fri, 23 Sep 2022 06:33:53 +0000
-Message-ID: <192568.patch.7b06771c47f7@nixpkgs.nixlore.dev>
-In-Reply-To: <192568@nixpkgs.nixlore.dev>
-References: <192568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pykeyatome: 2.0.0 -> 2.1.0
+Date: Fri, 23 Sep 2022 06:38:10 +0000
+Message-ID: <192563.r1117973913@nixpkgs.nixlore.dev>
+In-Reply-To: <192563@nixpkgs.nixlore.dev>
+References: <192563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192568/commits/7b06771c47f70308fb467cd828b74317c4dc5337
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192563#pullrequestreview-1117973913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-jupyterbook-latex/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix b/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
-index b087ed2bd39e..6c80d6715dcc 100644
---- a/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
-+++ b/pkgs/development/python-modules/sphinx-jupyterbook-latex/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-jupyterbook-latex";
--  version = "0.4.6";
-+  version = "0.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "sphinx_jupyterbook_latex";
--    sha256 = "8ff3775b11ab4798e6e8ec983601d7aea4c3b8e8b5d28ca758578ede3a791334";
-+    sha256 = "sha256-XEYsrMcg85loIYvD3ikfgGXGeox0q03H/0wRgTaz+SI=";
-   };
- 
-   postPatch = ''
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
