@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-autoconfig: init module
-Date: Wed, 14 Sep 2022 06:21:39 +0000
-Message-ID: <184973.merged.1663136499@nixpkgs.nixlore.dev>
-In-Reply-To: <184973@nixpkgs.nixlore.dev>
-References: <184973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Split coqPackages.mathcomp-analysis
+Date: Fri, 23 Sep 2022 07:25:57 +0000
+Message-ID: <184961.c1255879009@nixpkgs.nixlore.dev>
+In-Reply-To: <184961@nixpkgs.nixlore.dev>
+References: <184961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184973
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184961#issuecomment-1255879009
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d990f88f9fb69cadbcb878bc29fb3b86a5465b2a.
+@CohenCyril rebased, CI green again on https://github.com/coq-community/coq-nix-toolbox/pull/117
