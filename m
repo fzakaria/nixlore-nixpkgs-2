@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: make timeout configurable
-Date: Fri, 23 Sep 2022 09:43:30 +0000
-Message-ID: <192593.rc978455524@nixpkgs.nixlore.dev>
-In-Reply-To: <192593.patch.c25c10e91940@nixpkgs.nixlore.dev>
-References: <192593@nixpkgs.nixlore.dev> <192593.patch.c25c10e91940@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 09:56:50 +0000
+Message-ID: <192593.rc978468139@nixpkgs.nixlore.dev>
+In-Reply-To: <192593.rc978455524@nixpkgs.nixlore.dev>
+References: <192593@nixpkgs.nixlore.dev> <192593.rc978455524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192593#discussion_r978455524
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192593#discussion_r978468139
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -            retry(check_failure)
 > +            retry(check_failure, timeout)
 
-is this `timeout` here really needed? the `self.execute` call already has one, and now it looks like we have two timeouts on the same thing.
+The `retry` function definition: https://github.com/NixOS/nixpkgs/blob/c55b08ac54dc9d50695c6f864282ef3ae39da1ae/nixos/lib/test-driver/test_driver/machine.py#L120
+has `timeout` as an optional argument. If we don't set one, takes the default value. Or am I missing something? I was not that sure about that case.
