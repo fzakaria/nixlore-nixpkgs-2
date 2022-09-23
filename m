@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dash: 2.6.1 -> 2.6.2
-Date: Fri, 23 Sep 2022 17:14:13 +0000
-Message-ID: <192651.patch.7c0b93f9d430@nixpkgs.nixlore.dev>
-In-Reply-To: <192651@nixpkgs.nixlore.dev>
-References: <192651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.etils: 0.7.1 -> 0.8.0
+Date: Fri, 23 Sep 2022 17:21:49 +0000
+Message-ID: <192652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192651/commits/7c0b93f9d4303de2d370674f4b26452b9d2a38cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192652
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+python310Packages.etils: 0.7.1 -> 0.8.0
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 98ce06b89453..232cfb0b7f7d 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.6.1";
-+  version = "2.6.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7RFRaGtgNULcPr9YYZsiVV3jSjyAamo8B2fwyqFKpis=";
-+    hash = "sha256-d2p3ahOqBA4n8XhMR6juluEGNM5EyT+GQFlDcuHZMqs=";
-   };
- 
-   propagatedBuildInputs = [
+Downstream packages:
+* `python310Packages.dm-sonnet` => broken in master
+* `python310Packages.distrax` => broken in master
+  ![image](https://user-images.githubusercontent.com/5861043/192040570-d1b13aa9-155b-4e0b-80ea-84b855a222d9.png)
+  * log of python310Packages.distrax at master: https://termbin.com/czlr
+* `python310Packages.rlax` => depends on python310Packages.distrax
+* `python310Packages.elegy` => ERROR: Package 'elegy' requires a different Python: 3.10.6<3.10,>=3.7'
+
+Fixes #186690
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192652
+base-commit: ad0d2e3453c3b96f2209f637c16c8a1ffe6554e5
