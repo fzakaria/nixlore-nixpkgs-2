@@ -1,43 +1,39 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] librevisa: remove because its source is gone
-Date: Fri, 23 Sep 2022 16:42:30 +0000
-Message-ID: <192647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libsigrok: remove librevisa dependency
+Date: Fri, 23 Sep 2022 16:42:31 +0000
+Message-ID: <192647.patch.f7c695ba3723@nixpkgs.nixlore.dev>
+In-Reply-To: <192647@nixpkgs.nixlore.dev>
+References: <192647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647/commits/f7c695ba3723f56f9ef185f0198123c53021db18
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a proposal to remove `librevisa`. Its website and source have disappeared. The latest version of the site I could find on the Wayback Machine is https://web.archive.org/web/20210508121637/http://www.librevisa.org/.
-
-It is used as a dependency in `libsigrok` and `pulseview`, but both continue to build without it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192647
-base-commit: 913b37909b74a7d71e461c7201189516f2edf146
+ pkgs/development/tools/libsigrok/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
+index 6df1a043b6ad..e2eb40471db3 100644
+--- a/pkgs/development/tools/libsigrok/default.nix
++++ b/pkgs/development/tools/libsigrok/default.nix
+@@ -8,7 +8,6 @@
+ , libftdi1
+ , check
+ , libserialport
+-, librevisa
+ , doxygen
+ , glibmm
+ , python
+@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ doxygen pkg-config python ];
+   buildInputs = [
+-    libzip glib libusb1 libftdi1 check libserialport librevisa glibmm hidapi
++    libzip glib libusb1 libftdi1 check libserialport glibmm hidapi
+   ] ++ lib.optionals stdenv.isLinux [ libieee1284 bluez ];
+ 
+   strictDeps = true;
