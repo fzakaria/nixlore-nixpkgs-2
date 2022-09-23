@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fire: init at 1.0.0.3
-Date: Fri, 23 Sep 2022 15:17:14 +0000
-Message-ID: <188515.c1256349809@nixpkgs.nixlore.dev>
-In-Reply-To: <188515@nixpkgs.nixlore.dev>
-References: <188515@nixpkgs.nixlore.dev>
+Date: Fri, 23 Sep 2022 16:55:39 +0000
+Message-ID: <188515.rc978878083@nixpkgs.nixlore.dev>
+In-Reply-To: <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
+References: <188515@nixpkgs.nixlore.dev> <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188515#issuecomment-1256349809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188515#discussion_r978878083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/fire/default.nix b/pkgs/applications/audio/fire/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  # JUCE handles installation during buildPhase
+> +  dontInstall = true;
+> +
+> +  meta = with lib; {
+> +    description = "Multi-band distortion plugin by Wings";
+> +    homepage = "https://github.com/jerryuhoo/Fire";
+> +    license = licenses.agpl3Only; # Not clarified if Only or Plus
+> +    platforms = platforms.all;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1206
+```suggestion
+    platforms = platforms.unix;
+```
