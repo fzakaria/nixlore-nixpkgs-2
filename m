@@ -1,19 +1,24 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flake8-bugbear: 22.9.11 -> 22.9.23
-Date: Fri, 23 Sep 2022 19:35:01 +0000
-Message-ID: <192658.r1118964041@nixpkgs.nixlore.dev>
-In-Reply-To: <192658@nixpkgs.nixlore.dev>
-References: <192658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bash: fix android cross-compile
+Date: Fri, 23 Sep 2022 19:35:36 +0000
+Message-ID: <192630.rc979009769@nixpkgs.nixlore.dev>
+In-Reply-To: <192630.patch.db31db7e84a0@nixpkgs.nixlore.dev>
+References: <192630@nixpkgs.nixlore.dev> <192630.patch.db31db7e84a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192658#pullrequestreview-1118964041
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192630#discussion_r979009769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/bash/5.1.nix b/pkgs/shells/bash/5.1.nix
+> @@ -33,7 +33,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "1alv68wplnfdm6mh39hm57060xgssb9vqca4yr1cyva0c342n0fc";
+>    };
+>  
+> -  hardeningDisable = [ "format" ];
+> +  hardeningDisable = [ "format" ]
+> +  # https://android.googlesource.com/platform/bionic/+/1342527b5791a53bf441322ab9adf41c8e060a1e%5E2..1342527b5791a53bf441322ab9adf41c8e060a1e/
 
-Builds & runs on aarch64-darwin.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+What is this link trying to tell me?
