@@ -1,44 +1,45 @@
-From: "TANGUY Antoine" <tanguyantoine@users.noreply.github.com>
+From: "ylecornec" <ylecornec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.XMLFeed: init at 0.63
-Date: Fri, 23 Sep 2022 15:48:54 +0000
-Message-ID: <192638.patch.a499e4c6ce3f@nixpkgs.nixlore.dev>
-In-Reply-To: <192638@nixpkgs.nixlore.dev>
-References: <192638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildBazelPackage: optionally run bazel tests in checkPhase
+Date: Fri, 23 Sep 2022 15:55:08 +0000
+Message-ID: <192639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192638/commits/a499e4c6ce3fd49566ef84a18efe53fd16b917eb
-X-GitHub-Login: tanguyantoine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192639
+X-GitHub-Login: ylecornec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+As suggested in issue #190095, this PR introduces a way to optionally run bazel tests in the `checkPhase` of `buildBazelPackage`.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6a5806736e91..7ae20fc57855 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -27094,6 +27094,21 @@ let
-     };
-   };
- 
-+  XMLFeed = buildPerlPackage {
-+    pname = "XML-Feed";
-+    version = "0.63";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DA/DAVECROSS/XML-Feed-0.63.tar.gz";
-+      sha256 = "9c8a996c82c2915b2fce820ef49f79184a7fef5e3aaadc688a00fb3a23c4d911";
-+    };
-+    buildInputs = [ URI XMLXPath ];
-+    propagatedBuildInputs = [ ClassErrorHandler DateTime DateTimeFormatFlexible DateTimeFormatISO8601 DateTimeFormatMail DateTimeFormatNatural DateTimeFormatW3CDTF FeedFind HTMLParser LWP URIFetch XMLAtom XMLLibXML XMLRSS ];
-+    meta = {
-+      description = "XML Syndication Feed Support";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   XMLFeedPP = buildPerlPackage {
-     pname = "XML-FeedPP";
-     version = "0.95";
+- The `checkPhase` is disabled by default and activated using `doCheck` argument.
+- If activated, targets from the `bazelTestTargets` list will be tested (`["//..."]` by default).
+- The `bazelTestFlags` argument can be used to provide test-specific flags.
+
+In order to test this, the PR also enables the `checkPhase` in the `vertible` package which is mentioned on the issue.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192639
+base-commit: e1e3b48edfcd375c1b98b4db3c4d0f49c1d99332
