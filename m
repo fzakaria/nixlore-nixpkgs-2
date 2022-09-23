@@ -1,17 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cronsim: 2.1 -> 2.2
-Date: Fri, 23 Sep 2022 06:50:15 +0000
-Message-ID: <192538.r1117983412@nixpkgs.nixlore.dev>
-In-Reply-To: <192538@nixpkgs.nixlore.dev>
-References: <192538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plantuml-c4: init at unstable-2022-08-21
+Date: Fri, 23 Sep 2022 07:11:36 +0000
+Message-ID: <192483.rc978326000@nixpkgs.nixlore.dev>
+In-Reply-To: <192483.rc978294504@nixpkgs.nixlore.dev>
+References: <192483@nixpkgs.nixlore.dev> <192483.rc978294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192538#pullrequestreview-1117983412
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192483#discussion_r978326000
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +let
+> +
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "plantuml-c4";
+> +  version = "2022.08.21";
 
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+ok, done.
