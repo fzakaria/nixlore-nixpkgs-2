@@ -1,84 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] librevisa: remove because its source is gone
-Date: Fri, 23 Sep 2022 16:42:33 +0000
-Message-ID: <192647.patch.84e40c98f54b@nixpkgs.nixlore.dev>
-In-Reply-To: <192647@nixpkgs.nixlore.dev>
-References: <192647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pythonDocs:_bring_back_pname+version,_allow_script_?= =?utf-8?q?to_be_executed_fro=E2=80=A6?=
+Date: Fri, 23 Sep 2022 16:44:28 +0000
+Message-ID: <192648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647/commits/84e40c98f54b05770ffe56d3706a75cb253cc3b1
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The librevisa site and source code have disappeared upstream.
----
- .../libraries/librevisa/default.nix           | 31 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/libraries/librevisa/default.nix
+…m anywhere
 
-diff --git a/pkgs/development/libraries/librevisa/default.nix b/pkgs/development/libraries/librevisa/default.nix
-deleted file mode 100644
-index 12d1da460fb9..000000000000
---- a/pkgs/development/libraries/librevisa/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, libusb1 }:
--
--# TODO: add VXI development files, for VXI-11 (TCPIP) support
--
--stdenv.mkDerivation rec {
--  pname = "librevisa";
--  version = "0.0.20130412";
--
--  src = fetchurl {
--    url = "http://www.librevisa.org/download/${pname}-${version}.tar.gz";
--    sha256 = "0bjzq23s3xzw0l9qx4l8achrx5id8xdd6r52lvdl4a28dxzbcfhq";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libusb1 ];
--
--  meta = with lib; {
--    description = "Implementation of the VISA standard (for instrument control)";
--    longDescription = ''
--      LibreVISA aims to be a compliant implementation of the VISA standard in a
--      free software library.
--
--      We currently support targets connected via USB, exposing the USBTMC
--      interface, and VXI-11 devices.
--    '';
--    homepage = "http://www.librevisa.org/";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux ++ platforms.darwin;
--    maintainers = [ maintainers.bjornfor ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8ae2284377c0..0e63de316bd5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -745,6 +745,7 @@ mapAliases ({
-   librdf = lrdf; # Added 2020-03-22
-   librecad2 = throw "'librecad2' has been renamed to/replaced by 'librecad'"; # Converted to throw 2022-02-22
-   libressl_3_2 = throw "'libressl_3_2' has reached end-of-life "; # Added 2022-03-19
-+  librevisa = throw "librevisa has been removed because its website and source have disappeared upstream"; # Added 2022-09-23
-   librsync_0_9 = throw "librsync_0_9 has been removed"; # Added 2021-07-24
-   libseat = seatd; # Added 2021-06-24
-   libspotify = throw "libspotify has been removed because Spotify stopped supporting it"; # added 2022-05-29
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12998682665a..7a2de98e3861 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19939,8 +19939,6 @@ with pkgs;
- 
-   librevenge = callPackage ../development/libraries/librevenge {};
- 
--  librevisa = callPackage ../development/libraries/librevisa { };
--
-   librime = callPackage ../development/libraries/librime {
-     boost = boost174;
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192648
+base-commit: 913b37909b74a7d71e461c7201189516f2edf146
