@@ -1,32 +1,17 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask-compress: 1.12 -> 1.13
-Date: Fri, 23 Sep 2022 13:53:33 +0000
-Message-ID: <192348.c1256247025@nixpkgs.nixlore.dev>
-In-Reply-To: <192348@nixpkgs.nixlore.dev>
-References: <192348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: 0.21.0 -> 0.22.1
+Date: Fri, 23 Sep 2022 14:02:30 +0000
+Message-ID: <192421.r1118525370@nixpkgs.nixlore.dev>
+In-Reply-To: <192421@nixpkgs.nixlore.dev>
+References: <192421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192348#issuecomment-1256247025
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192421#pullrequestreview-1118525370
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- pgadmin4
-
-  10 packages built:
-
-- alerta-server
-- archivy
-- flexget
-- gdbgui
-- python310Packages.dash
-- python310Packages.flask-compress
-- python310Packages.runway-python
-- python39Packages.dash
-- python39Packages.flask-compress
-- python39Packages.runway-python
+Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
