@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] Merge pull request #191193 from NixOS/backport-175871-to-staging-22.05
-Date: Fri, 23 Sep 2022 05:45:38 +0000
-Message-ID: <192564.patch.b13abb742702@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] Merge staging-next-22.05 into staging-22.05
+Date: Fri, 23 Sep 2022 05:45:39 +0000
+Message-ID: <192564.patch.2e504c4d182b@nixpkgs.nixlore.dev>
 In-Reply-To: <192564@nixpkgs.nixlore.dev>
 References: <192564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192564/commits/b13abb742702c95449df9854387bb863fd12182f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192564/commits/2e504c4d182bb73faca51e97e3fa2fd0a8e72f5b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b13abb742702c95449df9854387bb863fd12182f is a merge and has no patch of its own.]
+[nixlore: commit 2e504c4d182bb73faca51e97e3fa2fd0a8e72f5b is a merge and has no patch of its own.]
