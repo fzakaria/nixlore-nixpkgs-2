@@ -1,17 +1,27 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.idasen: 0.9.2 -> 0.9.3
-Date: Fri, 23 Sep 2022 20:48:46 +0000
-Message-ID: <192666.r1119028384@nixpkgs.nixlore.dev>
-In-Reply-To: <192666@nixpkgs.nixlore.dev>
-References: <192666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: optionally run bazel tests in checkPhase
+Date: Fri, 23 Sep 2022 20:52:19 +0000
+Message-ID: <192639.rc979056483@nixpkgs.nixlore.dev>
+In-Reply-To: <192639.patch.b739da06931e@nixpkgs.nixlore.dev>
+References: <192639@nixpkgs.nixlore.dev> <192639.patch.b739da06931e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192666#pullrequestreview-1119028384
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192639#discussion_r979056483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+> @@ -50,13 +53,59 @@ let
+> [...]
+> +            for flag in $NIX_LDFLAGS; do
+> +              linkopts+=( "--linkopt=-Wl,$flag" )
+> +              host_linkopts+=( "--host_linkopt=-Wl,$flag" )
+> +            done
+> +          fi
+> +
+> +          BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+> +          USER=homeless-shelter \
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+homeless-shelter is not really a user but just a none existing directory where HOME points to by default and it should stay none existing. Why do we need to set this? If we need a HOME this should be done like ``export HOME=$(mktemp -d)
