@@ -1,45 +1,45 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtualisation.docker: require docker.service for docker-prune.service
-Date: Fri, 23 Sep 2022 13:16:43 +0000
-Message-ID: <192614.patch.024842f413ec@nixpkgs.nixlore.dev>
-In-Reply-To: <192614@nixpkgs.nixlore.dev>
-References: <192614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin4: 6.13 -> 6.14
+Date: Fri, 23 Sep 2022 13:20:30 +0000
+Message-ID: <192615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192614/commits/024842f413ec008093cfa30540947c0984d69c32
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192615
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-else docker-prune fails when docker is not launched. Adjusted the test as well
----
- nixos/modules/virtualisation/docker.nix | 2 ++
- nixos/tests/docker.nix                  | 1 +
- 2 files changed, 3 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index 66c94f30088f..d9bd10ba1fc8 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -221,6 +221,8 @@ in
-         '';
- 
-         startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
-+        after = [ "docker.service" ];
-+        requires = [ "docker.service" ];
-       };
- 
-       assertions = [
-diff --git a/nixos/tests/docker.nix b/nixos/tests/docker.nix
-index dee7480eb4a9..93baa198088b 100644
---- a/nixos/tests/docker.nix
-+++ b/nixos/tests/docker.nix
-@@ -11,6 +11,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       { pkgs, ... }:
-         {
-           virtualisation.docker.enable = true;
-+          virtualisation.docker.autoPrune.enable = true;
-           virtualisation.docker.package = pkgs.docker;
- 
-           users.users = {
+In the meantime of the update to 6.13 (#188575), pgadmin4 released a [new update](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_6_14.html).
+
+Also, on #191339 the new update to `flask-security-too` will break `pgadmin4`. This PR not only updates to the new version, but also fixes the build issue.
+
+@SuperSandro2000 since you reviewed the original PR, could you have a look here, and merge?
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192615
+base-commit: a161ab1d167d83b77debaafdf463aac432a434cc
