@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcat: init at 1.0.0
-Date: Fri, 23 Sep 2022 01:37:06 +0000
-Message-ID: <182900.c1255713990@nixpkgs.nixlore.dev>
-In-Reply-To: <182900@nixpkgs.nixlore.dev>
-References: <182900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Fri, 23 Sep 2022 01:42:04 +0000
+Message-ID: <182618.rc978206119@nixpkgs.nixlore.dev>
+In-Reply-To: <182618@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182900#issuecomment-1255713990
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r978206119
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+> @@ -187,8 +183,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    };
+> +
+>      tests = {
+>        installedTests = nixosTests.installed-tests.flatpak;
+> +
+> +      validate-icon = runCommand "test-icon-validation" { } ''
+> +        ${finalAttrs.finalPackage}/libexec/flatpak-validate-icon --sandbox 512 512 ${../../../applications/audio/zynaddsubfx/ZynLogo.svg} > "$out"
+> +        grep format=svg "$out"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1203
+This line requires [flatpak 1.14](https://github.com/NixOS/nixpkgs/pull/192174) to succeed.
