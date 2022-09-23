@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws: 0.3.2 -> 0.4.1
-Date: Fri, 23 Sep 2022 03:51:47 +0000
-Message-ID: <192037.c1255772122@nixpkgs.nixlore.dev>
-In-Reply-To: <192037@nixpkgs.nixlore.dev>
-References: <192037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad-unstable: 2022-06-21 -> 2022-09-18
+Date: Fri, 23 Sep 2022 08:51:00 +0000
+Message-ID: <191887.r1118119236@nixpkgs.nixlore.dev>
+In-Reply-To: <191887@nixpkgs.nixlore.dev>
+References: <191887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192037#issuecomment-1255772122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191887#pullrequestreview-1118119236
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Build failed for `kicad-unstable-small`
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1204
+Result of `nixpkgs-review pr 191887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- kicad-unstable-small
+
+  3 packages built:
+
+- kicad-small
+- python310Packages.kicad
+- python39Packages.kicad
+```
+In file included from /build/source/qa/schematic_utils/schematic_file_util.cpp:32:
+/build/source/eeschema/sch_plugins/kicad/sch_sexpr_parser.h:36:10: fatal error: schematic_lexer.h: No such file or directory
+   36 | #include <schematic_lexer.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
