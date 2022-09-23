@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.coinmetrics-api-client: 2022.8.29.6 -> 2022.9.22.15
-Date: Fri, 23 Sep 2022 06:42:04 +0000
-Message-ID: <192541.merged.1663915324@nixpkgs.nixlore.dev>
-In-Reply-To: <192541@nixpkgs.nixlore.dev>
-References: <192541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.crossplane: 0.5.7 -> 0.5.8
+Date: Fri, 23 Sep 2022 06:45:54 +0000
+Message-ID: <192539.r1117979864@nixpkgs.nixlore.dev>
+In-Reply-To: <192539@nixpkgs.nixlore.dev>
+References: <192539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192539#pullrequestreview-1117979864
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5c5f583903f03618772e020a3bd0b4f232b6fcb.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
