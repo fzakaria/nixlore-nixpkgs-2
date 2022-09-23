@@ -1,39 +1,39 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libsigrok: remove librevisa dependency
-Date: Fri, 23 Sep 2022 16:42:31 +0000
-Message-ID: <192647.patch.f7c695ba3723@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pulseview: remove librevisa dependency
+Date: Fri, 23 Sep 2022 16:42:32 +0000
+Message-ID: <192647.patch.e459d328cba4@nixpkgs.nixlore.dev>
 In-Reply-To: <192647@nixpkgs.nixlore.dev>
 References: <192647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647/commits/f7c695ba3723f56f9ef185f0198123c53021db18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647/commits/e459d328cba4a37f2bcd35fa615eb39270582e48
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/libsigrok/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/science/electronics/pulseview/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/libsigrok/default.nix b/pkgs/development/tools/libsigrok/default.nix
-index 6df1a043b6ad..e2eb40471db3 100644
---- a/pkgs/development/tools/libsigrok/default.nix
-+++ b/pkgs/development/tools/libsigrok/default.nix
-@@ -8,7 +8,6 @@
- , libftdi1
- , check
- , libserialport
--, librevisa
- , doxygen
- , glibmm
- , python
-@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index af8daf71309a..68d4f8034837 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -1,6 +1,6 @@
+ { mkDerivation, lib, fetchurl, fetchpatch, pkg-config, cmake, glib, boost, libsigrok
+ , libsigrokdecode, libserialport, libzip, udev, libusb1, libftdi1, glibmm
+-, pcre, librevisa, python3, qtbase, qtsvg, qttools
++, pcre, python3, qtbase, qtsvg, qttools
+ }:
  
-   nativeBuildInputs = [ doxygen pkg-config python ];
+ mkDerivation rec {
+@@ -16,7 +16,7 @@ mkDerivation rec {
+ 
    buildInputs = [
--    libzip glib libusb1 libftdi1 check libserialport librevisa glibmm hidapi
-+    libzip glib libusb1 libftdi1 check libserialport glibmm hidapi
-   ] ++ lib.optionals stdenv.isLinux [ libieee1284 bluez ];
+     glib boost libsigrok libsigrokdecode libserialport libzip udev libusb1 libftdi1 glibmm
+-    pcre librevisa python3
++    pcre python3
+     qtbase qtsvg qttools
+   ];
  
-   strictDeps = true;
