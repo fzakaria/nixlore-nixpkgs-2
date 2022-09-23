@@ -1,57 +1,54 @@
-From: "Ewout Van Troostenberghe" <evantroostenberghe@hubspot.com>
+From: "mabequinho" <mabequinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: fix cross-compilation
-Date: Fri, 23 Sep 2022 19:41:51 +0000
-Message-ID: <192661.patch.694230a192a4@nixpkgs.nixlore.dev>
-In-Reply-To: <192661@nixpkgs.nixlore.dev>
-References: <192661@nixpkgs.nixlore.dev>
+Subject: Pipewire missing filter.graph property
+Date: Fri, 23 Sep 2022 19:44:28 +0000
+Message-ID: <192662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192661/commits/694230a192a418eb60812b7032b679fa7e9eb5ba
-X-GitHub-Login: devwout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192662
+X-GitHub-Login: mabequinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following previously failed and now succeeds.
+### Describe the bug
 
-    nix-build -A pkgsCross.aarch64-multiplatform.libphonenumber .
+Unable to run pipewire filter-chain-module while trying to make rnnoise ladspa plugin to work.
 
-When compiling natively, the result is the same as before.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set a ibpipewire-module-filter-chain using the filter.graph module option.
+
+### Expected behavior
+Enable an extra audio output, filtered microphone.
+
+### Metadata
+``` 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.18.11-xanmod1, NixOS, 22.05 (Quokka), 22.05.3180.9bdbbaa634a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(lucio): `""`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ 
+   pipewire --version
+   pipewire
+   Compiled with libpipewire 0.3.51
+   Linked with libpipewire 0.3.51
+
+
+```
+```
+[E][00759.045912] mod.filter-chain | [module-filter-ch: 1901 load_graph()] missing filter.graph property
+[E][00759.046056] mod.filter-chain | [module-filter-ch: 2152 pipewire__module_init()] can't load graph: Invalid argument
+[E][00759.046261] pw.conf      | [          conf.c:  560 load_module()] 0x564aa938c600: could not load mandatory module "libpipewire-module-filter-chain": Invalid argument
+[E][00759.046332] default      | [      pipewire.c:  125 main()] failed to create context: Invalid argument
+
+```
+### Related .nix file
+
+[pipewire_conf.nix.txt](https://github.com/NixOS/nixpkgs/files/9636714/pipewire_conf.nix.txt)
+
 ---
- pkgs/development/libraries/libphonenumber/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libphonenumber/default.nix b/pkgs/development/libraries/libphonenumber/default.nix
-index b19eee6ccf88..1c6d355da429 100644
---- a/pkgs/development/libraries/libphonenumber/default.nix
-+++ b/pkgs/development/libraries/libphonenumber/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, gtest, boost, pkg-config, protobuf, icu, Foundation }:
-+{ lib, stdenv, fetchFromGitHub, cmake, gtest, boost, pkg-config, protobuf, icu, Foundation, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "phonenumber";
-@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
--    gtest
-     pkg-config
-   ];
- 
-@@ -21,9 +20,15 @@ stdenv.mkDerivation rec {
-     boost
-     protobuf
-     icu
-+    gtest
-   ] ++ lib.optional stdenv.isDarwin Foundation;
- 
-   cmakeDir = "../cpp";
-+  cmakeFlags =
-+    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      "-DBUILD_GEOCODER=OFF"
-+      "-DPROTOC_BIN=${buildPackages.protobuf}/bin/protoc"
-+    ];
- 
-   checkPhase = "./libphonenumber_test";
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/192662
