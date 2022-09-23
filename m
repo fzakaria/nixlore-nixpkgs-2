@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
-Date: Fri, 23 Sep 2022 18:41:10 +0000
-Message-ID: <188389.c1256548091@nixpkgs.nixlore.dev>
-In-Reply-To: <188389@nixpkgs.nixlore.dev>
-References: <188389@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.gbulb,_pythonPackages.pygtkspell?= =?utf-8?q?check:_fix_SkyTemple=E2=80=99s_dependencies?=
+Date: Fri, 23 Sep 2022 22:40:43 +0000
+Message-ID: <188479.c1256757728@nixpkgs.nixlore.dev>
+In-Reply-To: <188479@nixpkgs.nixlore.dev>
+References: <188479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#issuecomment-1256548091
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188479#issuecomment-1256757728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #180436
+I think the normal propagation should be fine here.
