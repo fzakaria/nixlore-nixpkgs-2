@@ -1,19 +1,22 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: enable on aarch64-linux and disable on older x86s and non-linux
-Date: Fri, 23 Sep 2022 12:49:43 +0000
-Message-ID: <191808.c1256169501@nixpkgs.nixlore.dev>
-In-Reply-To: <191808@nixpkgs.nixlore.dev>
-References: <191808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad-unstable: 2022-06-21 -> 2022-09-18
+Date: Fri, 23 Sep 2022 12:50:41 +0000
+Message-ID: <191887.c1256170428@nixpkgs.nixlore.dev>
+In-Reply-To: <191887@nixpkgs.nixlore.dev>
+References: <191887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191808#issuecomment-1256169501
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191887#issuecomment-1256170428
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rr only works on Linux, works on aarch64 as of 5.6 and requires a Nehalem or later for x86. Nehalem is x86-64.
+Result of `nixpkgs-review pr 191887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Well … then I do not see any reasons to remove the x86 target.
+  4 packages built:
 
-This is not because the CPU can run x86-64 that people will only execute x86-64 on it. I in fact did natively compiled rr to x86 multiple times in the past in order to reproduce bugs which were specific to x86 and never reproduced on x86-64.
+- kicad-small
+- kicad-unstable-small
+- python310Packages.kicad
+- python39Packages.kicad
