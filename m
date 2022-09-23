@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Occhioverde" <Occhioverde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfripper: 1.13.0 -> 1.13.1
-Date: Fri, 23 Sep 2022 12:52:58 +0000
-Message-ID: <192579.merged.1663937578@nixpkgs.nixlore.dev>
-In-Reply-To: <192579@nixpkgs.nixlore.dev>
-References: <192579@nixpkgs.nixlore.dev>
+Subject: Re: Can't execute standalone KDE Connect
+Date: Fri, 23 Sep 2022 13:01:44 +0000
+Message-ID: <192608.c1256182911@nixpkgs.nixlore.dev>
+In-Reply-To: <192608@nixpkgs.nixlore.dev>
+References: <192608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192608#issuecomment-1256182911
+X-GitHub-Login: Occhioverde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be978f253244673c3ebe52c3afc69e67f329402d.
+Nevermind, I just noticed that I missed the Home Manager `services.kdeconnect` module.
+
+I enabled it and opened the 1714-1764 port range for both TCP and UDP and KDE Connect works just fine even if Plasma is not installed.
+
+Sorry for the noise.
