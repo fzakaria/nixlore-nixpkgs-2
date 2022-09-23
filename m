@@ -1,15 +1,27 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotierone fails to build
-Date: Fri, 23 Sep 2022 02:37:27 +0000
-Message-ID: <192056.c1255742293@nixpkgs.nixlore.dev>
-In-Reply-To: <192056@nixpkgs.nixlore.dev>
-References: <192056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lapce: 0.1.2 -> unstable-2022-09-21
+Date: Fri, 23 Sep 2022 02:58:29 +0000
+Message-ID: <192163.rc978232057@nixpkgs.nixlore.dev>
+In-Reply-To: <192163.rc977792552@nixpkgs.nixlore.dev>
+References: <192163@nixpkgs.nixlore.dev> <192163.rc977792552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192056#issuecomment-1255742293
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163#discussion_r978232057
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blocking rebuilds for me
+> diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+> @@ -17,28 +17,33 @@
+> [...]
+>      pkg-config
+>      perl
+>      copyDesktopItems
+> +    wrapGAppsHook # FIX: No GSettings schemas are installed on the system
+> +    gobject-introspection
+>    ];
+>  
+> +  cargoPatches = [ ./treesitterfix.patch ];
+
+Done with rebase
