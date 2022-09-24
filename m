@@ -1,56 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.12.1 -> 1.12.5
-Date: Sat, 24 Sep 2022 07:24:32 +0000
-Message-ID: <192717.patch.400ca85b206e@nixpkgs.nixlore.dev>
-In-Reply-To: <192717@nixpkgs.nixlore.dev>
-References: <192717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonDocs: fix eval
+Date: Sat, 24 Sep 2022 07:24:48 +0000
+Message-ID: <192716.merged.1664004288@nixpkgs.nixlore.dev>
+In-Reply-To: <192716@nixpkgs.nixlore.dev>
+References: <192716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192717/commits/400ca85b206e51a9a29e350b63dea3bd0ae6fb59
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192716
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-41803.
-
-Changelogs:
-https://github.com/hashicorp/consul/releases/tag/v1.12.5
-https://github.com/hashicorp/consul/releases/tag/v1.12.4
-https://github.com/hashicorp/consul/releases/tag/v1.12.3
-https://github.com/hashicorp/consul/releases/tag/v1.12.2
----
- pkgs/servers/consul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 9f385b4bf252..5e572df4d4aa 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.12.1";
-+  version = "1.12.5";
-   rev = "v${version}";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "sha256-VSxgtsCPi3EdRWon3VBE9sC0lr5k5uDn/iMqrKAJeM0=";
-+    sha256 = "sha256-mAkYaxxXLQevBsmPHMSrVYE4wEew26q292zokR+SINo=";
-   };
- 
-   passthru.tests.consul = nixosTests.consul;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-   # has a split module structure in one repo
-   subPackages = ["." "connect/certgen"];
- 
--  vendorSha256 = "sha256-Qcm+uPlvzg0r+a/rYVCUaQ7iIgCpW7MyL7KrHkNm4XQ=";
-+  vendorSha256 = "sha256-8+6zGvKbnGtcZ1ageSenBUnqAdZiw9+5E9JzHGnyqOY=";
- 
-   doCheck = false;
- 
+Merged into master as 6495c251c1fcd3ebb8a910ef940677b6f7c41b38.
