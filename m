@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk*: Make bootstrap headless
-Date: Sat, 24 Sep 2022 11:44:50 +0000
-Message-ID: <192632.merged.1664019890@nixpkgs.nixlore.dev>
-In-Reply-To: <192632@nixpkgs.nixlore.dev>
-References: <192632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.9.0-1 -> 8.9.6-30 (Beta)
+Date: Sat, 24 Sep 2022 11:47:50 +0000
+Message-ID: <192751.c1256950563@nixpkgs.nixlore.dev>
+In-Reply-To: <192751@nixpkgs.nixlore.dev>
+References: <192751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192632
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192751#issuecomment-1256950563
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as edbe7341e22e13e19c184574a2427372eb5d4937.
+The commit message says `9.9.6-30` instead of `8.9.6-30`
