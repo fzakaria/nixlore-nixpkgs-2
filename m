@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] onlyoffice-documentserver: 7.1.1-23 -> 7.2.0
-Date: Sat, 24 Sep 2022 18:35:01 +0000
-Message-ID: <192806.patch.96de24efbad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/onlyoffice: fix database upgrades
+Date: Sat, 24 Sep 2022 18:35:02 +0000
+Message-ID: <192806.patch.0a564318e84a@nixpkgs.nixlore.dev>
 In-Reply-To: <192806@nixpkgs.nixlore.dev>
 References: <192806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192806/commits/96de24efbad1e3f766251341db332133971913fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192806/commits/0a564318e84a720f2139a3927e622e85583102e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/onlyoffice.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index 703eaecf6016..8584a924f188 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -15,11 +15,11 @@ let
-   # var/www/onlyoffice/documentserver/server/DocService/docservice
-   onlyoffice-documentserver = stdenv.mkDerivation rec {
-     pname = "onlyoffice-documentserver";
--    version = "7.1.1-23";
-+    version = "7.2.0";
+diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+index ad0a527759ca..db4a9582794e 100644
+--- a/nixos/modules/services/web-apps/onlyoffice.nix
++++ b/nixos/modules/services/web-apps/onlyoffice.nix
+@@ -252,7 +252,10 @@ in
+               .rabbitmq.url = "${cfg.rabbitmqUrl}"
+               ' /run/onlyoffice/config/default.json | sponge /run/onlyoffice/config/default.json
  
-     src = fetchurl {
-       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-hmQx8htSjFszdSAzJgiU7Lo6ebF7TVRfK8rJbJDhX5Q=";
-+      sha256 = "sha256-BaKLOOZUrTzmBlXqo6wWRAoxrTIjUqhTzgFPNVpbueM=";
-     };
- 
-     preferLocalBuild = true;
+-            if ! psql -d onlyoffice -c "SELECT 'task_result'::regclass;" >/dev/null; then
++            if psql -d onlyoffice -c "SELECT 'task_result'::regclass;" >/dev/null; then
++              psql -f ${cfg.package}/var/www/onlyoffice/documentserver/server/schema/postgresql/removetbl.sql
++              psql -f ${cfg.package}/var/www/onlyoffice/documentserver/server/schema/postgresql/createdb.sql
++            else
+               psql -f ${cfg.package}/var/www/onlyoffice/documentserver/server/schema/postgresql/createdb.sql
+             fi
+           '';
