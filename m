@@ -1,19 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tmate-ssh-server: init module
-Date: Sat, 24 Sep 2022 16:21:00 +0000
-Message-ID: <192270.r1119298333@nixpkgs.nixlore.dev>
-In-Reply-To: <192270@nixpkgs.nixlore.dev>
-References: <192270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: 2022-07-15 -> 2022-09-15
+Date: Sat, 24 Sep 2022 16:21:01 +0000
+Message-ID: <192498.c1257005672@nixpkgs.nixlore.dev>
+In-Reply-To: <192498@nixpkgs.nixlore.dev>
+References: <192498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270#pullrequestreview-1119298333
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192498#issuecomment-1257005672
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Closing since this is already in staging.
