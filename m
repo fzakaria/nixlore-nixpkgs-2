@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-rounded-corners: unstable-2022-06-17 -> unstable-2022-09-17
-Date: Sat, 24 Sep 2022 12:46:13 +0000
-Message-ID: <192763.c1256960884@nixpkgs.nixlore.dev>
-In-Reply-To: <192763@nixpkgs.nixlore.dev>
-References: <192763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gstreamermm: mark broken
+Date: Sat, 24 Sep 2022 13:08:19 +0000
+Message-ID: <192767.c1256964959@nixpkgs.nixlore.dev>
+In-Reply-To: <192767@nixpkgs.nixlore.dev>
+References: <192767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192763#issuecomment-1256960884
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192767#issuecomment-1256964959
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also ping @flexagoon and you probably want to accept your org invite :)
+From the [homepage](https://gstreamer.freedesktop.org/bindings/cplusplus.html):
+
+> The GStreamer API C++ bindings are based on gtkmm. They are currently not actively developed and won't compile with the latest GStreamer and glibmm versions.
