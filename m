@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-c4: init at unstable-2022-08-21
-Date: Sat, 24 Sep 2022 00:27:13 +0000
-Message-ID: <192483.rc979128502@nixpkgs.nixlore.dev>
-In-Reply-To: <192483.rc978294504@nixpkgs.nixlore.dev>
-References: <192483@nixpkgs.nixlore.dev> <192483.rc978294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.0.4 -> 1.0.5
+Date: Sat, 24 Sep 2022 00:36:17 +0000
+Message-ID: <192519.merged.1663979777@nixpkgs.nixlore.dev>
+In-Reply-To: <192519@nixpkgs.nixlore.dev>
+References: <192519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192483#discussion_r979128502
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192519
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +let
-> +
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "plantuml-c4";
-> +  version = "2022.08.21";
-
-fixed
+Merged into master as 6d19bbbd0104993f86d53ca164d393fb9be1a2f4.
