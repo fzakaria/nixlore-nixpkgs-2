@@ -1,33 +1,40 @@
-From: "Joel" <joel@joel.tokyo>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove my gpg key
-Date: Sat, 24 Sep 2022 07:02:15 +0000
-Message-ID: <192715.patch.77f115c44b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <192715@nixpkgs.nixlore.dev>
-References: <192715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batik: 1.14 -> 1.15
+Date: Sat, 24 Sep 2022 07:06:28 +0000
+Message-ID: <192697.r1119186402@nixpkgs.nixlore.dev>
+In-Reply-To: <192697@nixpkgs.nixlore.dev>
+References: <192697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192715/commits/77f115c44b6c58735478a747187c916b333abb5a
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192697#pullrequestreview-1119186402
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now use my SSH key to sign my commits.
----
- maintainers/maintainer-list.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 272d236578cd..93f7bc7244aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6825,9 +6825,6 @@
-     github = "jyooru";
-     githubId = 63786778;
-     name = "Joel";
--    keys = [{
--      fingerprint = "9148 DC9E F4D5 3EB6 A30E  8EF0 1855 0BD2 05E9 EF64";
--    }];
-   };
-   jyp = {
-     email = "jeanphilippe.bernardy@gmail.com";
+Everything seems fine in the outputs.
+
+Changelog extracted from https://svn.apache.org/repos/asf/xmlgraphics/batik/trunk/CHANGES
+```
+1.14 -> 1.15
+------------
+
+BATIK-1260: Java 11 module error
+BATIK-1321: Remove Xerces
+BATIK-1299: Batik-all jar has all classes so should not pull other jars also
+BATIK-1329: Remove xalan
+BATIK-1331: Jar url should be blocked by DefaultExternalResourceSecurity
+BATIK-1333: Block external resource before calling fop
+BATIK-1335: Jar url should be blocked by DefaultScriptSecurity
+```
+Includes fixes for CVE-2022-38398, CVE-2022-38648 and CVE-2022-40146.
+
+Result of `nixpkgs-review pr 192697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- batik
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
