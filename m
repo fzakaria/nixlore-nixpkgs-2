@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python310Packages.pysigma: 0.7.3 -> 0.8.1
-Date: Sat, 24 Sep 2022 18:56:15 +0000
-Message-ID: <186144.c1257044317@nixpkgs.nixlore.dev>
+Date: Sat, 24 Sep 2022 20:33:21 +0000
+Message-ID: <186144.r1119339489@nixpkgs.nixlore.dev>
 In-Reply-To: <186144@nixpkgs.nixlore.dev>
 References: <186144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144#issuecomment-1257044317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144#pullrequestreview-1119339489
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 186144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  19 packages built:
+LGTM
+
+Result of nixpkgs-review pr 186144 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  19 packages built:
 
 - python310Packages.pysigma
 - python310Packages.pysigma-backend-elasticsearch
@@ -35,3 +37,5 @@ Result of `nixpkgs-review pr 186144` run on x86_64-linux [1](https://github.com/
 - python39Packages.pysigma-pipeline-sysmon
 - python39Packages.pysigma-pipeline-windows
 - sigma-cli
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
