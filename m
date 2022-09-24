@@ -1,19 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage.nix: revert deletion of gcc.abi="elfv2" from 82ff1f5
-Date: Sat, 24 Sep 2022 11:27:22 +0000
-Message-ID: <191436.r1119251399@nixpkgs.nixlore.dev>
-In-Reply-To: <191436@nixpkgs.nixlore.dev>
-References: <191436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: Add parentheses where description is ambiguous
+Date: Sat, 24 Sep 2022 11:33:26 +0000
+Message-ID: <191353.rc979229588@nixpkgs.nixlore.dev>
+In-Reply-To: <191353.rc978983401@nixpkgs.nixlore.dev>
+References: <191353@nixpkgs.nixlore.dev> <191353.rc978983401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191436#pullrequestreview-1119251399
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191353#discussion_r979229588
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -216,19 +250,22 @@ rec {
+>      };
+>  
+>      unspecified = mkOptionType {
+> -      name = "unspecified";
+> +      name = "unspecified value";
+> +      descriptionClass = "noun";
 
-Sorry for the late reply. Cherry-picked this on my ppc64 machine and tested `pkgsStatic.hello` and `busybox-sandbox-shell` (a static busybox that `nix` depends on) as well as `nixStatic`, LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Doesn't seem to lead to a problem, but here's the cleanup #192755
