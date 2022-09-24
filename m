@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinxcontrib-mscgen: init at 0.6
-Date: Sat, 24 Sep 2022 08:37:42 +0000
-Message-ID: <192650.rc979201520@nixpkgs.nixlore.dev>
-In-Reply-To: <192650.rc979058718@nixpkgs.nixlore.dev>
-References: <192650@nixpkgs.nixlore.dev> <192650.rc979058718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libelf: fix android cross-compile
+Date: Sat, 24 Sep 2022 08:40:06 +0000
+Message-ID: <192629.c1256911862@nixpkgs.nixlore.dev>
+In-Reply-To: <192629@nixpkgs.nixlore.dev>
+References: <192629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192650#discussion_r979201520
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192629#issuecomment-1256911862
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "sphinxcontrib.mscgen"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Sphinx extension using mscgen to render diagrams";
-> +    homepage = "https://github.com/sphinx-contrib/mscgen";
-> +    license = licenses.publicDomain;
-
-Just added !
+Should target staging branch due to the amount of rebuilds.
