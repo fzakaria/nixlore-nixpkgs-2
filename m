@@ -1,17 +1,20 @@
-From: "xorwyrm" <xorwyrm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: bulk update
-Date: Sat, 24 Sep 2022 00:39:07 +0000
-Message-ID: <192677.r1119127572@nixpkgs.nixlore.dev>
-In-Reply-To: <192677@nixpkgs.nixlore.dev>
-References: <192677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] obs-studio-plugins.obs-pipewire-audio-capture: 1.0.4 -> 1.0.5
+Date: Sat, 24 Sep 2022 00:41:48 +0000
+Message-ID: <192678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192677#pullrequestreview-1119127572
-X-GitHub-Login: xorwyrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192678
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #192519.
 
-Reviewed-by: xorwyrm <xorwyrm@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192678
+base-commit: 7e27b838cd7ac90fed03d0d5a8487848c4b0b6d2
