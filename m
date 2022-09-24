@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyedropper: 0.2.0 -> 0.3.1
-Date: Sat, 24 Sep 2022 15:51:55 +0000
-Message-ID: <192387.merged.1664034715@nixpkgs.nixlore.dev>
-In-Reply-To: <192387@nixpkgs.nixlore.dev>
-References: <192387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vifm-full: 0.12 -> 0.12.1
+Date: Sat, 24 Sep 2022 15:58:20 +0000
+Message-ID: <192384.merged.1664035100@nixpkgs.nixlore.dev>
+In-Reply-To: <192384@nixpkgs.nixlore.dev>
+References: <192384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192387
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192384
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d6b46bbb26ac0b435e41a7f6e9e60bf1b43cbc2.
+Merged into master as c682af9d545a40c461d980ca9445fe42e4fed345.
