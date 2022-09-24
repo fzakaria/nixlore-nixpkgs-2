@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcdnum: 17-01-15 -> 18-00-00
-Date: Sat, 24 Sep 2022 01:32:56 +0000
-Message-ID: <192581.c1256828613@nixpkgs.nixlore.dev>
-In-Reply-To: <192581@nixpkgs.nixlore.dev>
-References: <192581@nixpkgs.nixlore.dev>
+Subject: Re: Chrome does not use hardware acceleration
+Date: Sat, 24 Sep 2022 01:46:37 +0000
+Message-ID: <192599.c1256830804@nixpkgs.nixlore.dev>
+In-Reply-To: <192599@nixpkgs.nixlore.dev>
+References: <192599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192581#issuecomment-1256828613
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192599#issuecomment-1256830804
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfitter
+Try this:
+```
+(google-chrome.override {
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--enable-features=VaapiVideoDecoder"
+        "--use-gl=egl"
+      ];
+    })
+```
