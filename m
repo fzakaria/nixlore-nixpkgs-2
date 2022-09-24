@@ -1,15 +1,15 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.energyflow: init at 1.3.2
-Date: Sat, 24 Sep 2022 20:29:32 +0000
-Message-ID: <192781.c1257060458@nixpkgs.nixlore.dev>
-In-Reply-To: <192781@nixpkgs.nixlore.dev>
-References: <192781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldapnomnom: 1.0.5 -> 1.0.6
+Date: Sat, 24 Sep 2022 20:30:10 +0000
+Message-ID: <192785.merged.1664051410@nixpkgs.nixlore.dev>
+In-Reply-To: <192785@nixpkgs.nixlore.dev>
+References: <192785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781#issuecomment-1257060458
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192785
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to verify that it didn't have anything to do with my garbage internet connection. It looks like setuptools builds now require the pytest-runner package as a native build input.
+Merged into master as 9f394aa97a609473b9342eee0ea2c6e0e0c3b064.
