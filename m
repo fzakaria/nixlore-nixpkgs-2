@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: add pipewire as a build dependency
-Date: Sat, 24 Sep 2022 11:58:10 +0000
-Message-ID: <191970.merged.1664020690@nixpkgs.nixlore.dev>
-In-Reply-To: <191970@nixpkgs.nixlore.dev>
-References: <191970@nixpkgs.nixlore.dev>
+Subject: Re: Cataclysm: DDA build failure (`cataclysm-dda-0.F-3`) - `error: invalid conversion from 'const char*' to 'char*'`
+Date: Sat, 24 Sep 2022 13:27:49 +0000
+Message-ID: <192002.c1256968867@nixpkgs.nixlore.dev>
+In-Reply-To: <192002@nixpkgs.nixlore.dev>
+References: <192002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191970
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192002#issuecomment-1256968867
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9569998606020f3dd3120fdac2149b5cafca1687.
+Closing this, since it's now working in both current nixpkgs-unstable and current nixos-unstable.
