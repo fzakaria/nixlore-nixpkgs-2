@@ -1,10 +1,10 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.bootstrapped-pip: unreproducible vendored pyc
-Date: Sat, 24 Sep 2022 07:58:54 +0000
-Message-ID: <192728@nixpkgs.nixlore.dev>
+Subject: ruby: file ordering nondeterminism in gemspec
+Date: Sat, 24 Sep 2022 08:02:59 +0000
+Message-ID: <192729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192729
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,25 @@ Building this package twice does not produce the bit-by-bit identical result eac
 
 ### Steps To Reproduce
 
-    nix-build '<nixpkgs>' -A python3Packages.bootstrapped-pip --check --keep-failed
+    nix-build '<nixpkgs>' -A ... --check --keep-failed
 
 You can use `diffoscope` to analyze the differences in the output of the two builds.
 
 To view the build log of the build that produced the artifact in the binary cache:
 
-    nix-store --read-log $(nix-instantiate '<nixpkgs>' -A python3Packages.bootstrapped-pip)
+    nix-store --read-log $(nix-instantiate '<nixpkgs>' -A ...)
 
 ### Additional context
 
-Tested on e8a0af93710b18a99c9450301ea47403c3ebb238
-
-https://arnout.engelen.eu/nixos-iso-minimal-r13y-bak2/diff/4a36df4e811067c93892ce2a9180e0d03fbf8fce0dee5cbf673c572c46fb945c-e92d419c5d63d62173b44c10301dcfc7dce60e1d5c63eee57231ee92c20e62e9.html
-
-All single-character differences, swapping `d` and `f`.
-
-I cannot reproduce the problem with `python311Packages.bootstrapped-pip`, so perhaps (like with #188978) we should simply wait until Python 3.11 is released and use that instead.
+Seems to be a file ordering issue while generating `lib/ruby/gems/2.7.0/specifications/default/openssl-2.1.3.gemspec`:
+```
+s.extra_rdoc_files·=·["CONTRIBUTING.md".freeze,·"README.md".freeze,·"README.ja.md".freeze]
+```
+vs
+```
+s.extra_rdoc_files·=·["CONTRIBUTING.md".freeze,·"README.ja.md".freeze,·"README.md".freeze]
+```
+https://arnout.engelen.eu/nixos-iso-minimal-r13y/diff/1205e66f115e1c11280b63e88a3f1a2c594be8e0bacebd3104e040c72486e979-ea4b8789da5bc010ad933dd96da343859194155194ff89c7594413b8214d714e.html
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/192728
+GitHub: https://github.com/NixOS/nixpkgs/issues/192729
