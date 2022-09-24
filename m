@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.3165 -> 1.7.3331
-Date: Fri, 23 Sep 2022 23:19:20 +0000
-Message-ID: <191793.c1256790453@nixpkgs.nixlore.dev>
-In-Reply-To: <191793@nixpkgs.nixlore.dev>
-References: <191793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spatialite_gui: init at 2.1.0-beta1
+Date: Sat, 24 Sep 2022 00:04:33 +0000
+Message-ID: <191953.c1256807371@nixpkgs.nixlore.dev>
+In-Reply-To: <191953@nixpkgs.nixlore.dev>
+References: <191953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191793#issuecomment-1256790453
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191953#issuecomment-1256807371
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 191953` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1208
+  3 packages built:
+
+- librasterlite2
+- spatialite_gui
+- virtualpg
