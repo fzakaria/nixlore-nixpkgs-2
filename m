@@ -1,69 +1,77 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] edlib: init at unstable-2021-08-20
-Date: Sat, 24 Sep 2022 04:35:02 +0000
-Message-ID: <192695.patch.9317002b858f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.edlib: init at 1.3.9
+Date: Sat, 24 Sep 2022 04:35:03 +0000
+Message-ID: <192695.patch.cbb3c5763675@nixpkgs.nixlore.dev>
 In-Reply-To: <192695@nixpkgs.nixlore.dev>
 References: <192695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695/commits/9317002b858f335325a05a191fdad64d252a8658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695/commits/cbb3c576367560d94e466b54a4264c62603dd398
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/edlib/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/science/biology/edlib/default.nix
+ .../python-modules/edlib/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/edlib/default.nix
 
-diff --git a/pkgs/development/libraries/science/biology/edlib/default.nix b/pkgs/development/libraries/science/biology/edlib/default.nix
+diff --git a/pkgs/development/python-modules/edlib/default.nix b/pkgs/development/python-modules/edlib/default.nix
 new file mode 100644
-index 000000000000..b8ea4a55291a
+index 000000000000..30c3f8fb3b42
 --- /dev/null
-+++ b/pkgs/development/libraries/science/biology/edlib/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchFromGitHub, cmake }:
++++ b/pkgs/development/python-modules/edlib/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, edlib
++, cython
++, python
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "edlib";
-+  version = "unstable-2021-08-20";
++buildPythonPackage {
++  inherit (edlib) pname src meta;
++  version = "1.3.9";
 +
-+  src = fetchFromGitHub {
-+    owner = "Martinsos";
-+    repo = pname;
-+    rev = "f8afceb49ab0095c852e0b8b488ae2c88e566afd";
-+    hash = "sha256-P/tFbvPBtA0MYCNDabW+Ypo3ltwP4S+6lRDxwAZ1JFo=";
-+  };
++  disabled = pythonOlder "3.6";
 +
-+  nativeBuildInputs = [ cmake ];
++  sourceRoot = "source/bindings/python";
 +
-+  doCheck = true;
++  preBuild = ''
++    ln -s ${edlib.src}/edlib .
++  '';
++
++  EDLIB_OMIT_README_RST = 1;
++  EDLIB_USE_CYTHON = 1;
++
++  nativeBuildInputs = [ cython ];
++  buildInputs = [ edlib ];
++
 +  checkPhase = ''
 +    runHook preCheck
-+    bin/runTests
++    ${python.interpreter} test.py
 +    runHook postCheck
 +  '';
 +
-+  meta = with lib; {
-+    homepage = "https://martinsos.github.io/edlib";
-+    description = "Lightweight, fast C/C++ library for sequence alignment using edit distance";
-+    maintainers = with maintainers; [ bcdarwin ];
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4cc4638bbc55..6a00fc13c6f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6671,6 +6671,8 @@ with pkgs;
- 
-   edk2-uefi-shell = callPackage ../tools/misc/edk2-uefi-shell { };
- 
-+  edlib = callPackage ../development/libraries/science/biology/edlib { };
++  pythonImportsCheck = [ "edlib" ];
 +
-   eff = callPackage ../development/interpreters/eff { };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8ce5080662a8..ad0ee5fa1907 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2935,6 +2935,10 @@ self: super: with self; {
  
-   eflite = callPackage ../applications/audio/eflite {};
+   editorconfig = callPackage ../development/python-modules/editorconfig { };
+ 
++  edlib = callPackage ../development/python-modules/edlib {
++    inherit (pkgs) edlib;
++  };
++
+   edward = callPackage ../development/python-modules/edward { };
+ 
+   effect = callPackage ../development/python-modules/effect { };
