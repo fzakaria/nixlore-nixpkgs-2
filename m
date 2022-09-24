@@ -1,23 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: pass `SOURCE_DATE_EPOCH` to xsltproc
-Date: Sat, 24 Sep 2022 14:03:14 +0000
-Message-ID: <192743.rc979250369@nixpkgs.nixlore.dev>
-In-Reply-To: <192743.rc979226927@nixpkgs.nixlore.dev>
-References: <192743@nixpkgs.nixlore.dev> <192743.rc979226927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gstreamermm: fix build against glib 2.68
+Date: Sat, 24 Sep 2022 14:04:19 +0000
+Message-ID: <192769.rc979250464@nixpkgs.nixlore.dev>
+In-Reply-To: <192769.rc979247833@nixpkgs.nixlore.dev>
+References: <192769@nixpkgs.nixlore.dev> <192769.rc979247833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192743#discussion_r979250369
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192769#discussion_r979250464
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-> @@ -218,7 +218,7 @@ in python3.pkgs.buildPythonApplication rec {
->      # cannot find their neighbours (e.g. pdflatex doesn't find mktextfm).
->      # We can remove PATH= when those impurities are fixed.
->      # TODO: Is this still necessary when using texlive?
-> -    sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${lib.makeBinPath [ texlive coreutils gnused ]}')|" \
-> +    sed \#-e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${lib.makeBinPath [ texlive coreutils gnused ]}', **(dict(filter(lambda v: v[0] == 'SOURCE_DATE_EPOCH', os.environ.items()))))|" \
+> diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
+> @@ -10,9 +20,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    glibmm
+> +    gst_all_1.gst-plugins-base
+> +  ];
+> +
+> +  patches = [
 
-Ah, thanks for explaining :-)
+Done.
