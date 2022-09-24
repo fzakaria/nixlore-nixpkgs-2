@@ -1,19 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Sat, 24 Sep 2022 14:11:38 +0000
-Message-ID: <192285.c1256977864@nixpkgs.nixlore.dev>
-In-Reply-To: <192285@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: 3.74 -> 3.77
+Date: Sat, 24 Sep 2022 14:28:47 +0000
+Message-ID: <192520.r1119281338@nixpkgs.nixlore.dev>
+In-Reply-To: <192520@nixpkgs.nixlore.dev>
+References: <192520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1256977864
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192520#pullrequestreview-1119281338
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of relying on the pleroma module, this PR now introduces a dedicated akkoma module that uses `elixirConf` to generate the configuration file from an attribute set, supporting secrets through `replace-secret`. I copy‐edited the pleroma test to make use of it.
+Approved.
 
-Since Akkoma does not bundle a frontend, the module takes care of that and includes a few options to override its default settings, styles and themes.
-
-I wasn’t sure about the proper way to integrate the (primary) frontend with the rest of nixpkgs. It is currently available at `akkoma-frontends.pleroma-fe`.
+Reviewed-by: marsam <marsam@users.noreply.github.com>
