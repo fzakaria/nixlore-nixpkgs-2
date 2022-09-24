@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackbox-terminal: init at 0.12.0
-Date: Fri, 23 Sep 2022 10:59:36 +0000
-Message-ID: <189425.c1256070797@nixpkgs.nixlore.dev>
-In-Reply-To: <189425@nixpkgs.nixlore.dev>
-References: <189425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradience: init at 0.4.1
+Date: Sat, 24 Sep 2022 03:32:10 +0000
+Message-ID: <189542.c1256845784@nixpkgs.nixlore.dev>
+In-Reply-To: <189542@nixpkgs.nixlore.dev>
+References: <189542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189425#issuecomment-1256070797
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#issuecomment-1256845784
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vte 0.70 and libadwaita 1.2 can be found in https://github.com/NixOS/nixpkgs/pull/182618
+Updated to 1.3.0, not yet built for nixpkgs but it built successfully and tested from my NixOS config. Still waiting for libadwaita update.
