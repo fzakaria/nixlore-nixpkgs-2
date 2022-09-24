@@ -1,21 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst_all_1.gstreamermm: fix build against glib 2.68
-Date: Sat, 24 Sep 2022 13:38:28 +0000
-Message-ID: <192769.c1256971490@nixpkgs.nixlore.dev>
-In-Reply-To: <192769@nixpkgs.nixlore.dev>
-References: <192769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.6
+Date: Sat, 24 Sep 2022 13:38:29 +0000
+Message-ID: <192766.rc979246885@nixpkgs.nixlore.dev>
+In-Reply-To: <192766.patch.c157920cf366@nixpkgs.nixlore.dev>
+References: <192766@nixpkgs.nixlore.dev> <192766.patch.c157920cf366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192769#issuecomment-1256971490
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192766#discussion_r979246885
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -58,6 +58,7 @@ let
+>    python = python3.withPackages (p: with p; [
+>      pygobject3
+>      setuptools
+> +    markdown
 
-  3 packages built:
-
-- gst_all_1.gstreamermm
-- mapmap
-- subtitleeditor
+We should probably patch out the markdown check like we did previously.
