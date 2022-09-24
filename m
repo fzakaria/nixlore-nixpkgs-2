@@ -1,70 +1,66 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitlab-clippy: init at 1.0.3
-Date: Sat, 24 Sep 2022 19:37:54 +0000
-Message-ID: <192813.patch.944a9701dbdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lcov_cobertura: init at 2.0.2
+Date: Sat, 24 Sep 2022 19:37:55 +0000
+Message-ID: <192813.patch.97791f270db9@nixpkgs.nixlore.dev>
 In-Reply-To: <192813@nixpkgs.nixlore.dev>
 References: <192813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192813/commits/944a9701dbdcb54bcae5e65158efa6b9ae5492b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192813/commits/97791f270db9aa8c2b4543cb9787c62ed242a7af
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/gitlab-clippy/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/rust/gitlab-clippy/default.nix
+ .../python-modules/lcov_cobertura/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lcov_cobertura/default.nix
 
-diff --git a/pkgs/development/tools/rust/gitlab-clippy/default.nix b/pkgs/development/tools/rust/gitlab-clippy/default.nix
+diff --git a/pkgs/development/python-modules/lcov_cobertura/default.nix b/pkgs/development/python-modules/lcov_cobertura/default.nix
 new file mode 100644
-index 000000000000..2269f812f424
+index 000000000000..ecbeb35b906f
 --- /dev/null
-+++ b/pkgs/development/tools/rust/gitlab-clippy/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, rustPlatform
++++ b/pkgs/development/python-modules/lcov_cobertura/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitlab-clippy";
-+  version = "1.0.3";
++buildPythonPackage rec {
++  pname = "lcov_cobertura";
++  version = "2.0.2";
++  disabled = pythonOlder "3.6";
 +
-+  src = fetchFromGitLab {
-+    owner = "dlalic";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-d7SmlAWIV4SngJhIvlud90ZUSF55FWIrzFpkfSXIy2Y=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-xs40e/PuZ/jV0CDNZiYmo1lM8r5yfMY0qg0R+j9/E3Q=";
 +  };
-+  cargoSha256 = "sha256-ztPbI+ncMNMKnIxUksxgz8GHQpLZ7SVWdC4QJWh18Wk=";
 +
-+  # TODO re-add theses tests once they get fixed in upstream
-+  checkFlags = [
-+    "--skip cli::converts_error_from_pipe"
-+    "--skip cli::converts_warnings_from_pipe"
++  doCheck = true;
++  pythonImportsCheck = [
++    "lcov_cobertura"
 +  ];
 +
 +  meta = {
-+    homepage = "https://gitlab.com/dlalic/gitlab-clippy";
-+    description = "Convert clippy warnings into GitLab Code Quality report";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ wucke13 ];
++    description = "Converts code coverage from lcov format to Cobertura's XML format";
++    homepage = "https://eriwen.github.io/lcov-to-cobertura-xml/";
++    license = lib.licenses.asl20;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d08b09c37e3d..6bc3c633c79d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7181,6 +7181,8 @@ with pkgs;
-     gitlabEnterprise = true;
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 112bd45d1b6d..a6ae134a23e3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5049,6 +5049,8 @@ self: super: with self; {
  
-+  gitlab-clippy = callPackage ../development/tools/rust/gitlab-clippy { };
+   lc7001 = callPackage ../development/python-modules/lc7001 { };
+ 
++  lcov_cobertura = callPackage ../development/python-modules/lcov_cobertura { };
 +
-   gitlab-runner = callPackage ../development/tools/continuous-integration/gitlab-runner { };
+   ldap3 = callPackage ../development/python-modules/ldap3 { };
  
-   gitlab-shell = callPackage ../applications/version-management/gitlab/gitlab-shell { };
+   ldapdomaindump = callPackage ../development/python-modules/ldapdomaindump { };
