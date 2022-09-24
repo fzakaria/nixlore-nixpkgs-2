@@ -1,34 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nodejs-14_x: 14.20.0 -> 14.20.1
-Date: Sat, 24 Sep 2022 05:12:02 +0000
-Message-ID: <192699.patch.e2a62687e97b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nodejs-16_x: 16.16.0 -> 16.17.0
+Date: Sat, 24 Sep 2022 05:12:03 +0000
+Message-ID: <192699.patch.ecfa14a4de9d@nixpkgs.nixlore.dev>
 In-Reply-To: <192699@nixpkgs.nixlore.dev>
 References: <192699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192699/commits/e2a62687e97ba5e46bdb3ce2f7cb010be6b199fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192699/commits/ecfa14a4de9dd9c7eca1c8aa2355564d5466296a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.20.1
-(cherry picked from commit 8b89d8d5bdac93026a13b3ea2469f22c561974d3)
+https://github.com/nodejs/node/releases/tag/v16.17.0
+(cherry picked from commit 6e2536f1b09863e984f0479ea4b162e4fe86493d)
 ---
- pkgs/development/web/nodejs/v14.nix | 4 ++--
+ pkgs/development/web/nodejs/v16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index ab2d2c01bc18..86d0595201d3 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -7,7 +7,7 @@ let
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 89b6c3e43631..ce1d41698373 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -8,8 +8,8 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "14.20.0";
--    sha256 = "0slrcgiwwn8isp2ih5i2v1d6lsafz7bg6qwxf2lydlc9i14rhl1b";
-+    version = "14.20.1";
-+    sha256 = "sha256-NlBX6mYZI8v6cb3XqNCs6d3/jSLUMa2SNV+EM87P8U0=";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+-    version = "16.16.0";
+-    sha256 = "sha256-FFFR7/Oyql6+czhACcUicag3QK5oepPJjGKM19UnNus=";
++    version = "16.17.0";
++    sha256 = "sha256-HSjChWheRGmFkhvJY1ZcqcDF9P2pdV5InAaAjql5VkU=";
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
+       # Fix npm silently fail without a HOME directory https://github.com/npm/cli/issues/4996
