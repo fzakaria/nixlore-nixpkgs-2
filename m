@@ -1,50 +1,32 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `evscript` is not installed with setuid
-Date: Sat, 24 Sep 2022 11:33:15 +0000
-Message-ID: <192756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-ninja: init at 0.2.0.1
+Date: Sat, 24 Sep 2022 11:44:20 +0000
+Message-ID: <192643.rc979231269@nixpkgs.nixlore.dev>
+In-Reply-To: <192643.rc979059873@nixpkgs.nixlore.dev>
+References: <192643@nixpkgs.nixlore.dev> <192643.rc979059873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192756
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192643#discussion_r979231269
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-evscript is not installed with setuid, so one is forced to either launch it with sudo or su, or to allow the user to access `/dev/input/event*`.
+> diff --git a/pkgs/tools/misc/xdg-ninja/default.nix b/pkgs/tools/misc/xdg-ninja/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    wrapProgram "$out/bin/xdg-ninja" \
+> +      --prefix PATH : "${lib.makeBinPath [ glow jq ]}"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "A shell script which checks your $HOME for unwanted files and directories.";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `evscript` with `nixos-rebuild switch` or alike.
-2. Launch `evscript -d /dev/input/event1`. This will crash with `evdev open(): Sys(EACCES)`.
-3. Launch `sudo evscript -d /dev/input/event1`. It works (and hangs).
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+> Don’t include a period at the end.
 
-### Expected behavior
-`evscript -d /dev/input/event1` should work as the `sudo` version. According to the [README](https://github.com/unrelentingtech/evscript), you need to install the binary with the appropriate rights.
-
-Indeed, the following works
-```console
-$ sudo install -Ss -o root -m 4755 `which evscript` here
-$ ./here -d /dev/input/event1
+```suggestion
+    description = "A shell script which checks your $HOME for unwanted files and directories";
 ```
-
-
-### Notify maintainers
-@MilesBreslin 
-
-### Metadata
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.68, NixOS, 22.11 (Raccoon), 22.11.20220918.f677051`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.05pre338578.a2e281f5770"`
- - channels(user): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-$
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/192756
