@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.3.3 -> 15.4.0
-Date: Sat, 24 Sep 2022 17:07:17 +0000
-Message-ID: <192423.c1257018482@nixpkgs.nixlore.dev>
-In-Reply-To: <192423@nixpkgs.nixlore.dev>
-References: <192423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.1.2 -> 0.1.3
+Date: Sat, 24 Sep 2022 17:14:21 +0000
+Message-ID: <192405.merged.1664039661@nixpkgs.nixlore.dev>
+In-Reply-To: <192405@nixpkgs.nixlore.dev>
+References: <192405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192423#issuecomment-1257018482
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192405
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #192794 for `release-22.05`.
+Merged into master as 3571abf73d80dc6de1d489ed0566dd129f62b1bd.
