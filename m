@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-rounded-corners: unstable-2022-06-17 -> unstable-2022-09-17
-Date: Sat, 24 Sep 2022 14:40:55 +0000
-Message-ID: <192763.merged.1664030455@nixpkgs.nixlore.dev>
-In-Reply-To: <192763@nixpkgs.nixlore.dev>
-References: <192763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gstreamermm: fix build against glib 2.68
+Date: Sat, 24 Sep 2022 14:41:47 +0000
+Message-ID: <192769.r1119284135@nixpkgs.nixlore.dev>
+In-Reply-To: <192769@nixpkgs.nixlore.dev>
+References: <192769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192763
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192769#pullrequestreview-1119284135
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 591c36e3042d40caaa5a67c3f6552bd18b2187b4.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
