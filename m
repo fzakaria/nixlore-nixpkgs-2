@@ -1,18 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell: resolve locale-setting error
-Date: Sat, 24 Sep 2022 02:20:17 +0000
-Message-ID: <185123.c1256836426@nixpkgs.nixlore.dev>
-In-Reply-To: <185123@nixpkgs.nixlore.dev>
-References: <185123@nixpkgs.nixlore.dev>
+Subject: Re: obs-glcapture not multiarch
+Date: Sat, 24 Sep 2022 04:53:10 +0000
+Message-ID: <185274.c1256859446@nixpkgs.nixlore.dev>
+In-Reply-To: <185274@nixpkgs.nixlore.dev>
+References: <185274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185123#issuecomment-1256836426
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185274#issuecomment-1256859446
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using nix on Ubuntu. Runing mysql-shell without `LOCALE_ARCHIVE` set, I get the following warning:
-```
-Cannot set LC_ALL to locale en_US.UTF-8: No such file or directory
-```
+I had a solution to this, but I didn't like it. The problem is, unlike other OS's we don't have a lib32 directory, so we have to rename the files or something to get it to work correctly.
