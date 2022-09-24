@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.56.2 -> 1.56.3
-Date: Sat, 24 Sep 2022 22:16:09 +0000
-Message-ID: <192836.patch.5afdc766977a@nixpkgs.nixlore.dev>
-In-Reply-To: <192836@nixpkgs.nixlore.dev>
-References: <192836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: 0.0.25b -> 0.0.26
+Date: Sat, 24 Sep 2022 22:16:34 +0000
+Message-ID: <192812.rc979323005@nixpkgs.nixlore.dev>
+In-Reply-To: <192812.patch.80bd40cd9d3b@nixpkgs.nixlore.dev>
+References: <192812@nixpkgs.nixlore.dev> <192812.patch.80bd40cd9d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192836/commits/5afdc766977a2f44fd9f58c45cce04ef848b722c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192812#discussion_r979323005
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tbls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
+> @@ -48,16 +48,10 @@ stdenv.mkDerivation rec {
+>      "-I${libXcursor.dev}/include/X11"
+>      "-I${SDL2}/include/SDL2"
+>      "-I${fmt.dev}/include"
+> +    "-I${freetype.dev}/include"
 
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 83e689a416f6..c55c187b5efa 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.56.2";
-+  version = "1.56.3";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     rev = "v${version}";
--    sha256 = "sha256-fJbdZlgegC54OIAbygKO5GzNh6UAuT4OZp7KK+XJhvI=";
-+    sha256 = "sha256-FCxqbsDuaZKKs/vQgeUA7S8D52X7SFTOC3Y3f1Impr4=";
-   };
- 
-   vendorSha256 = "sha256-pmnSeQHZEtsshldfq6D/r5pMYA5ivMWkzjOq2/WseYU=";
+It still builds without this additional line.
