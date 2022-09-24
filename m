@@ -1,41 +1,43 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] listmonk: fix frontend build using Webpack due to OpenSSL 3.0 deprecations
-Date: Sat, 24 Sep 2022 15:38:45 +0000
-Message-ID: <192782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] listmonk: fix frontend build using Webpack due to OpenSSL 3.0 deprecations
+Date: Sat, 24 Sep 2022 15:38:46 +0000
+Message-ID: <192782.patch.4392d9953b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <192782@nixpkgs.nixlore.dev>
+References: <192782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192782/commits/4392d9953b7b4a6a1415383673f70b94aafea898
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 See the OpenSSL 3.0 section here https://medium.com/the-node-js-collection/node-js-17-is-here-8dba1e14e382 for explanations.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adds the missing hooks (pre/postinstall).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192782
-base-commit: 7db9b6bcad4c68bea3b10414648c68d569655a9f
+ pkgs/servers/mail/listmonk/frontend.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
+index f1b8bf5c07e1..fd2632f4ce6d 100644
+--- a/pkgs/servers/mail/listmonk/frontend.nix
++++ b/pkgs/servers/mail/listmonk/frontend.nix
+@@ -18,11 +18,18 @@ yarn2nix-moretea.mkYarnPackage rec {
+   yarnLock = ./yarn.lock;
+   yarnNix = ./yarn.nix;
+ 
++  # For Node.js v17+, this is necessary.
++  NODE_OPTIONS = "--openssl-legacy-provider";
++
+   installPhase = ''
++    run preInstall
++
+     cd deps/listmonk-frontend/frontend
+     npm run build
+ 
+     mv dist $out
++
++    run postInstall
+   '';
+ 
+   doDist = false;
