@@ -1,36 +1,49 @@
 From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] luaPackages.gitsigns-nvim: remove noop override
-Date: Sat, 24 Sep 2022 08:18:47 +0000
-Message-ID: <192733.patch.9f1566d96553@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimUtils.buildVimPlugin: prevent building twice
+Date: Sat, 24 Sep 2022 08:18:48 +0000
+Message-ID: <192733.patch.a330e27a8b18@nixpkgs.nixlore.dev>
 In-Reply-To: <192733@nixpkgs.nixlore.dev>
 References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733/commits/9f1566d96553fe2f45eb0413a2463971c5d71f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733/commits/a330e27a8b1827059e3b0151cf34b0e9566597fa
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`toVimPlugin` function mentioned is added with #178180.
+Don't set the `rtp` attribute using `overrideAttrs`. `overrideAttrs`
+passes the attribute to the builder hence creates a different
+derivation. This made vim plugins being built twice.
 ---
- pkgs/development/lua-modules/overrides.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ .../editors/vim/plugins/build-vim-plugin.nix           | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 1ff2101b1462..74ffea964395 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -514,12 +514,6 @@ with prev;
-     '';
-   });
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index 9e7bb1be2d5c..bf54e8a5e0ac 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -8,6 +8,12 @@
+ }:
  
--  # TODO just while testing, remove afterwards
--  # toVimPlugin should do it instead
--  gitsigns-nvim = prev.gitsigns-nvim.overrideAttrs (oa: {
--    nativeBuildInputs = oa.nativeBuildInputs or [ ] ++ [ vimUtils.vimGenDocHook ];
--  });
--
-   # aliases
-   cjson = prev.lua-cjson;
- }
+ rec {
++  addRtp = drv:
++    drv // {
++      rtp = "${drv}";
++      overrideAttrs = f: addRtp (drv.overrideAttrs f);
++    };
++
+   buildVimPlugin = attrs@{
+     name ? "${attrs.pname}-${attrs.version}",
+     namePrefix ? "vimplugin-",
+@@ -36,9 +42,7 @@ rec {
+         runHook postInstall
+       '';
+     });
+-    in toVimPlugin(drv.overrideAttrs(oa: {
+-      rtp = "${drv}";
+-    }));
++    in addRtp drv;
+ 
+   buildVimPluginFrom2Nix = attrs: buildVimPlugin ({
+     # vim plugins may override this
