@@ -1,15 +1,27 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: CEMU
-Date: Sat, 24 Sep 2022 21:23:09 +0000
-Message-ID: <188187.c1257067409@nixpkgs.nixlore.dev>
-In-Reply-To: <188187@nixpkgs.nixlore.dev>
-References: <188187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fire: init at 1.0.0.3
+Date: Sat, 24 Sep 2022 23:31:17 +0000
+Message-ID: <188515.rc979330216@nixpkgs.nixlore.dev>
+In-Reply-To: <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
+References: <188515@nixpkgs.nixlore.dev> <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187#issuecomment-1257067409
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188515#discussion_r979330216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu  I don't think you need all the audio backends, alsa and pulse (both) work with a pipewire server or a pulse server, so you just need pulse or alsa, in the case of alsa you will probably need also `alsa-plugins`
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27532,6 +27532,10 @@ with pkgs;
+>  
+>    filezilla = callPackage ../applications/networking/ftp/filezilla { };
+>  
+> +  fire = callPackage ../applications/audio/fire {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa WebKit CoreServices DiscRecording CoreAudioKit;
+
+```suggestion
+  fire = darwin.apple_sdk_11_0.callPackage ../applications/audio/fire {
+    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa WebKit CoreServices DiscRecording CoreAudioKit;
+```
+maybe that fixes the darwin build failure already
