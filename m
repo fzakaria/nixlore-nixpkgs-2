@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: bulk update
-Date: Sat, 24 Sep 2022 00:18:14 +0000
-Message-ID: <192677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: bulk update
+Date: Sat, 24 Sep 2022 00:18:15 +0000
+Message-ID: <192677.patch.6d459fd53f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <192677@nixpkgs.nixlore.dev>
+References: <192677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192677/commits/6d459fd53f9b1f72814c2e48dd0e4d9f72df14ab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Result of fix-maintainers.pl:
-```
+
 Alkeryn is now known on github as alkeryn. Editing maintainer-list.nix…
 jayesh-bhoot is now known on github as jayeshbhoot. Editing maintainer-list.nix…
 jonaenz is now known on github as JonaEnz. Editing maintainer-list.nix…
@@ -26,31 +28,137 @@ sowelisuwi is now known on github as yanalunaterra. Editing maintainer-list.nix�
 arcticlimer is now known on github as viniciusmuller. Editing maintainer-list.nix…
 WRMilling is now known on github as wrmilling. Editing maintainer-list.nix…
 thetallestjj is now known on github as TheTallestJJ. Editing maintainer-list.nix…
-```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192677
-base-commit: fdecf8e9eee8cc5bca94f8deff7df73e1776e87e
+ maintainers/maintainer-list.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 33e9787a2ab5..1486245a3d90 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -641,7 +641,7 @@
+   };
+   alkeryn = {
+     email = "plbraundev@gmail.com";
+-    github = "Alkeryn";
++    github = "alkeryn";
+     githubId = 11599075;
+     name = "Pierre-Louis Braun";
+   };
+@@ -1071,7 +1071,7 @@
+   };
+   arcticlimer = {
+     email = "vinigm.nho@gmail.com";
+-    github = "arcticlimer";
++    github = "viniciusmuller";
+     githubId = 59743220;
+     name = "Vinícius Müller";
+   };
+@@ -4107,7 +4107,7 @@
+   };
+   ersin = {
+     email = "me@ersinakinci.com";
+-    github = "DesertDevErsin";
++    github = "ersinakinci";
+     githubId = 5427394;
+     name = "Ersin Akinci";
+   };
+@@ -6042,7 +6042,7 @@
+   jayesh-bhoot = {
+     name = "Jayesh Bhoot";
+     email = "jayesh@bhoot.sh";
+-    github = "jayesh-bhoot";
++    github = "jayeshbhoot";
+     githubId = 1915507;
+   };
+   jb55 = {
+@@ -6533,7 +6533,7 @@
+     name = "Jona Enzinger";
+     email = "5xt3zyy5l@mozmail.com";
+     matrix = "@jona:matrix.jonaenz.de";
+-    github = "jonaenz";
++    github = "JonaEnz";
+     githubId = 57130301;
+     keys = [{
+       fingerprint = "1CC5 B67C EB9A 13A5 EDF6 F10E 0B4A 3662 FC58 9202";
+@@ -6590,7 +6590,7 @@
+   };
+   joshvanl = {
+     email = " me@joshvanl.dev ";
+-    github = "joshvanl";
++    github = "JoshVanL";
+     githubId = 15893072;
+     name = "Josh van Leeuwen";
+   };
+@@ -8277,7 +8277,7 @@
+   };
+   marsupialgutz = {
+     email = "mars@possums.xyz";
+-    github = "marsupialgutz";
++    github = "pupbrained";
+     githubId = 33522919;
+     name = "Marshall Arruda";
+   };
+@@ -9604,7 +9604,7 @@
+   };
+   NieDzejkob = {
+     email = "kuba@kadziolka.net";
+-    github = "NieDzejkob";
++    github = "meithecatte";
+     githubId = 23580910;
+     name = "Jakub Kądziołka";
+     keys = [{
+@@ -11073,7 +11073,7 @@
+   };
+   ratsclub = {
+     email = "victor@freire.dev.br";
+-    github = "ratsclub";
++    github = "vtrf";
+     githubId = 25647735;
+     name = "Victor Freire";
+   };
+@@ -13278,7 +13278,7 @@
+   };
+   thetallestjj = {
+     email = "me+nixpkgs@jeroen-jetten.com";
+-    github = "thetallestjj";
++    github = "TheTallestJJ";
+     githubId = 6579555;
+     name = "Jeroen Jetten";
+   };
+@@ -13808,7 +13808,7 @@
+   };
+   urandom = {
+     email = "colin@urandom.co.uk";
+-    github = "arnottcr";
++    github = "urandom2";
+     githubId = 2526260;
+     keys = [{
+       fingerprint = "04A3 A2C6 0042 784A AEA7  D051 0447 A663 F7F3 E236";
+@@ -14412,7 +14412,7 @@
+   wrmilling = {
+     name = "Winston R. Milling";
+     email = "Winston@Milli.ng";
+-    github = "WRMilling";
++    github = "wrmilling";
+     githubId = 6162814;
+     keys = [{
+       fingerprint = "21E1 6B8D 2EE8 7530 6A6C  9968 D830 77B9 9F8C 6643";
+@@ -14579,7 +14579,7 @@
+   };
+   yana = {
+     email = "yana@riseup.net";
+-    github = "sowelisuwi";
++    github = "yanalunaterra";
+     githubId = 1643293;
+     name = "Yana Timoshenko";
+   };
+@@ -15346,7 +15346,7 @@
+   yisuidenghua = {
+     email = "bileiner@gmail.com";
+     name = "Milena Yisui";
+-    github = "yisuidenghua";
++    github = "YisuiDenghua";
+     githubId = 102890144;
+   };
+   macalinao = {
