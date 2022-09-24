@@ -1,60 +1,46 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add issue template for unreproducible packages
-Date: Sat, 24 Sep 2022 07:45:34 +0000
-Message-ID: <192724.patch.2018f92ef25a@nixpkgs.nixlore.dev>
-In-Reply-To: <192724@nixpkgs.nixlore.dev>
-References: <192724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gst_all_1.gst-plugins-bad: add missing lcms2 depend
+Date: Sat, 24 Sep 2022 07:48:04 +0000
+Message-ID: <192725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192724/commits/2018f92ef25a57c07b4c924476375948cf60164e
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192725
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's nice to be able to easily create an issue for an unreproducibility,
-but my additional motivation for creating this issue template is that it
-makes it easier for non-maintainers to create issues that are correctly
-tagged '8.topic: reproducible builds'.
----
- .../ISSUE_TEMPLATE/unreproducible_package.md  | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 .github/ISSUE_TEMPLATE/unreproducible_package.md
+Without the change build fails as:
 
-diff --git a/.github/ISSUE_TEMPLATE/unreproducible_package.md b/.github/ISSUE_TEMPLATE/unreproducible_package.md
-new file mode 100644
-index 000000000000..749976dfbecd
---- /dev/null
-+++ b/.github/ISSUE_TEMPLATE/unreproducible_package.md
-@@ -0,0 +1,31 @@
-+---
-+name: Unreproducible package
-+about: A package that does not produce a bit-by-bit reproducible result each time it is built
-+title: ''
-+labels: '0.kind: enhancement', '6.topic: reproducible builds'
-+assignees: ''
-+
-+---
-+
-+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
-+
-+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
-+
-+### Steps To Reproduce
-+
-+```
-+nix-build '<nixpkgs>' -A ... --check --keep-failed
-+```
-+
-+You can use `diffoscope` to analyze the differences in the output of the two builds.
-+
-+To view the build log of the build that produced the artifact in the binary cache:
-+
-+```
-+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A ...)
-+```
-+
-+### Additional context
-+
-+(please share the relevant fragment of the diffoscope output here,
-+and any additional analysis you may have done)
+       > Run-time dependency pangocairo found: YES 1.50.8
+       > Run-time dependency lcms2 found: NO (tried pkgconfig)
+       >
+       > ext/colormanagement/meson.build:1:0: ERROR: Dependency "lcms2" not found, tried pkgconfig
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192725
+base-commit: f0d63c6400aad54d070f0421953a80b6c9848b9d
