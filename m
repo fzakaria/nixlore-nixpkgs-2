@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pkgsMusl.firefox: fix build
-Date: Sat, 24 Sep 2022 08:59:53 +0000
-Message-ID: <191060.c1256915861@nixpkgs.nixlore.dev>
-In-Reply-To: <191060@nixpkgs.nixlore.dev>
-References: <191060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage.nix: revert deletion of gcc.abi="elfv2" from 82ff1f5
+Date: Sat, 24 Sep 2022 11:27:22 +0000
+Message-ID: <191436.r1119251399@nixpkgs.nixlore.dev>
+In-Reply-To: <191436@nixpkgs.nixlore.dev>
+References: <191436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060#issuecomment-1256915861
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191436#pullrequestreview-1119251399
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now went the rpath route as this is what alpine does too. Thanks a lot for the help @S-NA!
+Approved.
+
+Sorry for the late reply. Cherry-picked this on my ppc64 machine and tested `pkgsStatic.hello` and `busybox-sandbox-shell` (a static busybox that `nix` depends on) as well as `nixStatic`, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
