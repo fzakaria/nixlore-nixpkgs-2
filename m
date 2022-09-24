@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapProgram: preserve the original program filename
-Date: Fri, 23 Sep 2022 20:03:33 +0000
-Message-ID: <192086.c1256623503@nixpkgs.nixlore.dev>
-In-Reply-To: <192086@nixpkgs.nixlore.dev>
-References: <192086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lapce: 0.1.2 -> unstable-2022-09-21
+Date: Sat, 24 Sep 2022 01:09:32 +0000
+Message-ID: <192163.rc979134047@nixpkgs.nixlore.dev>
+In-Reply-To: <192163.rc977792552@nixpkgs.nixlore.dev>
+References: <192163@nixpkgs.nixlore.dev> <192163.rc977792552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192086#issuecomment-1256623503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163#discussion_r979134047
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any alternatives to that? Could we replace the executable in place and move the unwrapped one somewhere else in the store? Or can we modify the binary wrapper to act more disguised so that applications behave and work like they would normally do? Maybe we should add a special environment variable to the wrappers to skip all wrapping if not desired and just exec immediately ?
+> diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+> @@ -17,28 +17,33 @@
+> [...]
+>      pkg-config
+>      perl
+>      copyDesktopItems
+> +    wrapGAppsHook # FIX: No GSettings schemas are installed on the system
+> +    gobject-introspection
+>    ];
+>  
+> +  cargoPatches = [ ./treesitterfix.patch ];
+
+done again! @SuperSandro2000 I'm using unstable now without any patches.
