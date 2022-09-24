@@ -1,23 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "abi-dumper: fix cross compilation"
-Date: Sat, 24 Sep 2022 10:57:56 +0000
-Message-ID: <192753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "abi-dumper: fix cross compilation"
+Date: Sat, 24 Sep 2022 10:57:57 +0000
+Message-ID: <192753.patch.e0ef43b879a9@nixpkgs.nixlore.dev>
+In-Reply-To: <192753@nixpkgs.nixlore.dev>
+References: <192753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192753/commits/e0ef43b879a9c2e3d80ec92d60bfad34cceb9ab3
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry.
-
-On further tests, I'm not sure everything is alright.
-
-![image](https://user-images.githubusercontent.com/5861043/192094126-5abf79bf-a232-4f89-b38b-4c0be9dd9088.png)
-
-Reverts NixOS/nixpkgs#192708
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192753
-base-commit: 31b071c539902bc9ad3a7902b35963ad23a819cd
+ pkgs/development/tools/misc/abi-dumper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/abi-dumper/default.nix b/pkgs/development/tools/misc/abi-dumper/default.nix
+index a5ab94ca9367..6dd2bf41ba6f 100644
+--- a/pkgs/development/tools/misc/abi-dumper/default.nix
++++ b/pkgs/development/tools/misc/abi-dumper/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+       --replace '"ctags"' '"${ctags}/bin/ctags"'
+   '';
+ 
+-  nativeBuildInputs = [ perl ];
++  buildInputs = [ elfutils ctags perl vtable-dumper ];
+ 
+   preBuild = "mkdir -p $out";
+   makeFlags = [ "prefix=$(out)" ];
