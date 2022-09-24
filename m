@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud fails code integrity check
-Date: Sat, 24 Sep 2022 10:46:54 +0000
-Message-ID: <192400.c1256937051@nixpkgs.nixlore.dev>
-In-Reply-To: <192400@nixpkgs.nixlore.dev>
-References: <192400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 1password-gui: fix crash opening file selector
+Date: Sat, 24 Sep 2022 10:47:48 +0000
+Message-ID: <192370.c1256937169@nixpkgs.nixlore.dev>
+In-Reply-To: <192370@nixpkgs.nixlore.dev>
+References: <192370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192400#issuecomment-1256937051
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192370#issuecomment-1256937169
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a valid distro-level patch in my opinion. I think the best way to approach this is to get our patch merged upstream.
+Hmm, I tried it just now (but I'm on [8.9.6-30 Beta](https://github.com/NixOS/nixpkgs/pull/192751)) "New Item -> Document -> Uploaded large document and saved" and no crash occurred.
+
+I've also updated the latest stable [here](https://github.com/NixOS/nixpkgs/pull/192750), so maybe you want to try to update to (depending on your channel) latest release and test it there again? I can't downgrade/switch channel without resetup of 1Password :/
