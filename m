@@ -1,75 +1,15 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] media-player-info: rename name to pname&version
-Date: Sat, 24 Sep 2022 08:25:41 +0000
-Message-ID: <192735.patch.b46221d76478@nixpkgs.nixlore.dev>
-In-Reply-To: <192735@nixpkgs.nixlore.dev>
-References: <192735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csview: 1.1.0 -> 1.2.1
+Date: Sat, 24 Sep 2022 08:27:59 +0000
+Message-ID: <192619.merged.1664008079@nixpkgs.nixlore.dev>
+In-Reply-To: <192619@nixpkgs.nixlore.dev>
+References: <192619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192735/commits/b46221d76478c492547fbee3ec2e1a3a47655834
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192619
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/media-player-info/default.nix | 45 +++++++++-----------
- 1 file changed, 21 insertions(+), 24 deletions(-)
-
-diff --git a/pkgs/data/misc/media-player-info/default.nix b/pkgs/data/misc/media-player-info/default.nix
-index 56e4ace41f4d..652298d1656d 100644
---- a/pkgs/data/misc/media-player-info/default.nix
-+++ b/pkgs/data/misc/media-player-info/default.nix
-@@ -1,31 +1,28 @@
- { lib, stdenv, fetchurl, pkg-config, python3, udev, systemd }:
- 
--let
--  name = "media-player-info-24";
--in
-+stdenv.mkDerivation rec {
-+  pname = "media-player-info";
-+  version = "24";
- 
--  stdenv.mkDerivation {
--    inherit name;
-+  src = fetchurl {
-+    url = "https://www.freedesktop.org/software/media-player-info/${pname}-${version}.tar.gz";
-+    sha256 = "0d0i7av8v369hzvlynwlrbickv1brlzsmiky80lrjgjh1gdldkz6";
-+  };
- 
--    src = fetchurl {
--      url = "https://www.freedesktop.org/software/media-player-info/${name}.tar.gz";
--      sha256 = "0d0i7av8v369hzvlynwlrbickv1brlzsmiky80lrjgjh1gdldkz6";
--    };
-+  buildInputs = [ udev systemd ];
-+  nativeBuildInputs = [ pkg-config python3 ];
- 
--    buildInputs = [ udev systemd ];
--    nativeBuildInputs = [ pkg-config python3 ];
-+  postPatch = ''
-+    patchShebangs ./tools
-+  '';
- 
--    postPatch = ''
--      patchShebangs ./tools
--    '';
-+  configureFlags = [ "--with-udevdir=${placeholder "out"}/lib/udev" ];
- 
--    configureFlags = [ "--with-udevdir=${placeholder "out"}/lib/udev" ];
--
--    meta = with lib; {
--      description = "A repository of data files describing media player capabilities";
--      homepage = "https://www.freedesktop.org/wiki/Software/media-player-info/";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ ttuegel ];
--      platforms = with platforms; linux;
--    };
--  }
-+  meta = with lib; {
-+    description = "A repository of data files describing media player capabilities";
-+    homepage = "https://www.freedesktop.org/wiki/Software/media-player-info/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ttuegel ];
-+    platforms = with platforms; linux;
-+  };
-+}
+Merged into master as 2a69d6f09174d2ae60a9848504c8b1e1aaa32969.
