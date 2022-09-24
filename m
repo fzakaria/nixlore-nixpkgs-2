@@ -1,24 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chrome does not use hardware acceleration
-Date: Sat, 24 Sep 2022 01:46:37 +0000
-Message-ID: <192599.c1256830804@nixpkgs.nixlore.dev>
-In-Reply-To: <192599@nixpkgs.nixlore.dev>
-References: <192599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.44 -> 0.8.45
+Date: Sat, 24 Sep 2022 02:20:45 +0000
+Message-ID: <192591.merged.1663986045@nixpkgs.nixlore.dev>
+In-Reply-To: <192591@nixpkgs.nixlore.dev>
+References: <192591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192599#issuecomment-1256830804
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192591
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try this:
-```
-(google-chrome.override {
-      commandLineArgs = [
-        "--ozone-platform=wayland"
-        "--enable-features=VaapiVideoDecoder"
-        "--use-gl=egl"
-      ];
-    })
-```
+Merged into master as fdcde7c8ecba0d1f100cd3be3bf350466d65f434.
