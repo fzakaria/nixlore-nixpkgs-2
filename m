@@ -1,89 +1,93 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wasserstein: init at 1.1.0
-Date: Sat, 24 Sep 2022 15:33:00 +0000
-Message-ID: <192781.patch.ab6dd73dc6ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.energyflow: init at 1.3.2
+Date: Sat, 24 Sep 2022 15:33:01 +0000
+Message-ID: <192781.patch.4d213f68566c@nixpkgs.nixlore.dev>
 In-Reply-To: <192781@nixpkgs.nixlore.dev>
 References: <192781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781/commits/ab6dd73dc6ad500137d4907e01d4a93551be728e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781/commits/4d213f68566c87bafa01fbb2ec60b10c158b46aa
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wasserstein/default.nix    | 50 +++++++++++++++++++
+ .../python-modules/energyflow/default.nix     | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/wasserstein/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/energyflow/default.nix
 
-diff --git a/pkgs/development/python-modules/wasserstein/default.nix b/pkgs/development/python-modules/wasserstein/default.nix
+diff --git a/pkgs/development/python-modules/energyflow/default.nix b/pkgs/development/python-modules/energyflow/default.nix
 new file mode 100644
-index 000000000000..79994a616951
+index 000000000000..44342d732eca
 --- /dev/null
-+++ b/pkgs/development/python-modules/wasserstein/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/energyflow/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, h5py
 +, numpy
-+, llvmPackages
-+, wurlitzer
++, six
++, wasserstein
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Wasserstein";
-+  version = "1.1.0";
++  pname = "EnergyFlow";
++  version = "1.3.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "pkomiske";
 +    repo = pname;
-+    rev = "89c2d6279a7e0aa3b56bcc8fb7b6009420f2563e"; # https://github.com/pkomiske/Wasserstein/issues/1
-+    hash = "sha256-s9en6XwvO/WPsF7/+SEmGePHZQgl7zLgu5sEn4nD9YE=";
++    rev = "v${version}";
++    hash = "sha256-fjT8c0ZTjdufP334upPzRVdTJDIBs84I7PkFu4CMcQw=";
 +  };
 +
-+  buildInputs = [
-+    llvmPackages.openmp
-+  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "setup_requires=" "" \
++      --replace "pytest-runner" ""
++  '';
++
 +  propagatedBuildInputs = [
++    h5py
 +    numpy
-+    wurlitzer
++    six
++    wasserstein
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +  pytestFlagsArray = [
-+    "wasserstein/tests"
++    "energyflow/tests"
 +  ];
 +  disabledTestPaths = [
-+    "wasserstein/tests/test_emd.py" # requires "ot"
-+    # cyclic dependency on energyflow
-+    "wasserstein/tests/test_externalemdhandler.py"
-+    "wasserstein/tests/test_pairwiseemd.py"
++    "energyflow/tests/test_archs.py" # requires tensorflow
++    "energyflow/tests/test_emd.py" # requires "ot"
 +  ];
 +
-+  pythonImportsCheck = [ "wasserstein" ];
++  pythonImportsCheck = [ "energyflow" ];
 +
 +  meta = with lib; {
-+    description = "Python/C++ library for computing Wasserstein distances efficiently";
-+    homepage = "https://github.com/pkomiske/Wasserstein";
++    description = "Python package for the EnergyFlow suite of tools";
++    homepage = "https://energyflow.network/";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aa8e9c9cfc35..36826bff573f 100644
+index 36826bff573f..b25cd878852e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11647,6 +11647,8 @@ in {
+@@ -2948,6 +2948,8 @@ in {
  
-   wasabi = callPackage ../development/python-modules/wasabi { };
+   enamlx = callPackage ../development/python-modules/enamlx { };
  
-+  wasserstein = callPackage ../development/python-modules/wasserstein { };
++  energyflow = callPackage ../development/python-modules/energyflow { };
 +
-   wasm = callPackage ../development/python-modules/wasm { };
+   enhancements = callPackage ../development/python-modules/enhancements { };
  
-   wasmerPackages = pkgs.recurseIntoAttrs (callPackage ../development/python-modules/wasmer { });
+   enlighten = callPackage ../development/python-modules/enlighten { };
