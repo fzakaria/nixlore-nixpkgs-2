@@ -1,38 +1,47 @@
 From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] envypn-font: rename name to pname&version
-Date: Sat, 24 Sep 2022 07:42:06 +0000
-Message-ID: <192723.patch.2905d2a32083@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] envypn-font: add pre and post hooks
+Date: Sat, 24 Sep 2022 07:42:07 +0000
+Message-ID: <192723.patch.6321bdbbab83@nixpkgs.nixlore.dev>
 In-Reply-To: <192723@nixpkgs.nixlore.dev>
 References: <192723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192723/commits/2905d2a32083c1028996b3db9bd8297906b390c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192723/commits/6321bdbbab834599d4f0c6b997cc3fd795d6c938
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/envypn-font/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/envypn-font/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/data/fonts/envypn-font/default.nix b/pkgs/data/fonts/envypn-font/default.nix
-index dbfb85f881fc..4cc001f2e70a 100644
+index 4cc001f2e70a..f64c56f11e80 100644
 --- a/pkgs/data/fonts/envypn-font/default.nix
 +++ b/pkgs/data/fonts/envypn-font/default.nix
-@@ -2,11 +2,12 @@
- , fonttosfnt, mkfontscale
- }:
+@@ -18,16 +18,24 @@ stdenv.mkDerivation rec {
+   '';
  
--stdenv.mkDerivation {
--  name = "envypn-font-1.7.1";
-+stdenv.mkDerivation rec {
-+  pname = "envypn-font";
-+  version = "1.7.1";
+   buildPhase = ''
++    runHook preBuild
++
+     # convert pcf fonts to otb
+     for i in *e.pcf.gz; do
+       faketime -f "1970-01-01 00:00:01" \
+       fonttosfnt -v -o "$(basename "$i" .pcf.gz)".otb "$i"
+     done
++
++    runHook postBuild
+   '';
  
-   src = fetchurl {
--    url = "https://ywstd.fr/files/p/envypn-font/envypn-font-1.7.1.tar.gz";
-+    url = "https://ywstd.fr/files/p/envypn-font/envypn-font-${version}.tar.gz";
-     sha256 = "bda67b6bc6d5d871a4d46565d4126729dfb8a0de9611dae6c68132a7b7db1270";
-   };
+   installPhase = ''
++    runHook preInstall
++
+     install -D -m 644 -t "$out/share/fonts/misc" *.otb *.pcf.gz
+     mkfontdir "$out/share/fonts/misc"
++
++    runHook postInstall
+   '';
  
+   meta = with lib; {
