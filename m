@@ -1,32 +1,36 @@
 From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vimPlugins.plenary-nvim: remove stale comment
-Date: Sat, 24 Sep 2022 08:18:46 +0000
-Message-ID: <192733.patch.3b735a12fab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] luaPackages.gitsigns-nvim: remove noop override
+Date: Sat, 24 Sep 2022 08:18:47 +0000
+Message-ID: <192733.patch.9f1566d96553@nixpkgs.nixlore.dev>
 In-Reply-To: <192733@nixpkgs.nixlore.dev>
 References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733/commits/3b735a12fab1f4fd0807fc5848dd8de003a4fe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733/commits/9f1566d96553fe2f45eb0413a2463971c5d71f45
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The plugin is being built using `luaPackages` since #178180.
+`toVimPlugin` function mentioned is added with #178180.
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 743c0b99f8a3..589fa520ecde 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -654,8 +654,6 @@ self: super: {
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 1ff2101b1462..74ffea964395 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -514,12 +514,6 @@ with prev;
+     '';
+   });
  
-   inherit parinfer-rust;
- 
--  # plenary-nvim = super.toVimPlugin(luaPackages.plenary-nvim);
+-  # TODO just while testing, remove afterwards
+-  # toVimPlugin should do it instead
+-  gitsigns-nvim = prev.gitsigns-nvim.overrideAttrs (oa: {
+-    nativeBuildInputs = oa.nativeBuildInputs or [ ] ++ [ vimUtils.vimGenDocHook ];
+-  });
 -
-   plenary-nvim = super.plenary-nvim.overrideAttrs (old: {
-     postPatch = ''
-       sed -Ei lua/plenary/curl.lua \
+   # aliases
+   cjson = prev.lua-cjson;
+ }
