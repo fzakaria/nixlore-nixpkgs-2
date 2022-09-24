@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grv: remove
-Date: Sat, 24 Sep 2022 00:52:17 +0000
-Message-ID: <175725.rc979131994@nixpkgs.nixlore.dev>
-In-Reply-To: <175725.patch.11dd9db95575@nixpkgs.nixlore.dev>
-References: <175725@nixpkgs.nixlore.dev> <175725.patch.11dd9db95575@nixpkgs.nixlore.dev>
+Date: Sat, 24 Sep 2022 02:29:10 +0000
+Message-ID: <175725.rc979141749@nixpkgs.nixlore.dev>
+In-Reply-To: <175725.rc979131994@nixpkgs.nixlore.dev>
+References: <175725@nixpkgs.nixlore.dev> <175725.rc979131994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175725#discussion_r979131994
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175725#discussion_r979141749
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    gr-rds = gnuradio3_7.pkgs.rds; # Added 2019-05-27, changed 2020-10-16
 > +  grv = "grv has been dropped due to the lack of maintanence from upstream since 2019"; # Added 2022-06-01
 
-Missing throw!
+Thanks! Fixed in https://github.com/NixOS/nixpkgs/pull/192682.
