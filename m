@@ -1,26 +1,37 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Thu, 22 Sep 2022 19:08:52 +0000
-Message-ID: <186316.c1255438813@nixpkgs.nixlore.dev>
-In-Reply-To: <186316@nixpkgs.nixlore.dev>
-References: <186316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python310Packages.pysigma: 0.7.3 -> 0.8.1
+Date: Sat, 24 Sep 2022 18:56:15 +0000
+Message-ID: <186144.c1257044317@nixpkgs.nixlore.dev>
+In-Reply-To: <186144@nixpkgs.nixlore.dev>
+References: <186144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1255438813
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186144#issuecomment-1257044317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Sandro (2022-09-22 15:17:40)
-> @SuperSandro2000 commented on this pull request.
-> -  yarnNix = ./yarn-dependencies.nix;
-> +  offlineCache = fetchYarnDeps {
-> +    yarnLock = "${src}/yarn.lock";
-> +    sha256 = "sha256-UPhibxSqadu69OfY0FheXxRWK7H2SU+6awzUp8kGo4I=";
-> 
-> This isn't automatically updated at the moment, right?
+Result of `nixpkgs-review pr 186144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think it's automatically updated.
-Running `./generate.sh` is also still necessary to update the
-package.json.
+  19 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-elasticsearch
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-opensearch
+- python310Packages.pysigma-backend-qradar
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-sysmon
+- python310Packages.pysigma-pipeline-windows
+- python39Packages.pysigma
+- python39Packages.pysigma-backend-elasticsearch
+- python39Packages.pysigma-backend-insightidr
+- python39Packages.pysigma-backend-opensearch
+- python39Packages.pysigma-backend-qradar
+- python39Packages.pysigma-backend-splunk
+- python39Packages.pysigma-pipeline-crowdstrike
+- python39Packages.pysigma-pipeline-sysmon
+- python39Packages.pysigma-pipeline-windows
+- sigma-cli
