@@ -1,45 +1,15 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.twisted: fix test_openFileDescriptors
-Date: Sat, 24 Sep 2022 20:39:07 +0000
-Message-ID: <192825.patch.bcd24a1c1e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <192825@nixpkgs.nixlore.dev>
-References: <192825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gitlab tools
+Date: Sat, 24 Sep 2022 20:42:35 +0000
+Message-ID: <192813.c1257062175@nixpkgs.nixlore.dev>
+In-Reply-To: <192813@nixpkgs.nixlore.dev>
+References: <192813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192825/commits/bcd24a1c1e8f03d33fcf08fc09c775bc73869989
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192813#issuecomment-1257062175
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twisted/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 572a3d67949b..fa6c4726222c 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, fetchpatch
- , python
- , appdirs
- , attrs
-@@ -56,6 +57,14 @@ buildPythonPackage rec {
-     hash = "sha256-5bYN458tHaFT++GHTYhf4/y9sh/MRG+nWaU+j8NRO+0=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-test_openFileDescriptors.patch";
-+      url = "https://github.com/twisted/twisted/commit/47f47634940141466177261b20bb43c300531e38.patch";
-+      hash = "sha256-wacnF166PnZHXJEqTlPZUdDILJIVHOcnC2a34SQumvs=";
-+    })
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   propagatedBuildInputs = [
+@DieracDelta you mentioned `cargo-llvm-cov` over in https://github.com/taiki-e/cargo-llvm-cov/pull/152 . Maybe I can interest you in reviewing this PR which also includes `cargo-llvm-cov`?
