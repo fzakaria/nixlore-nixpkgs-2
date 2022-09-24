@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.63.0 -> 1.64.0
-Date: Fri, 23 Sep 2022 23:26:17 +0000
-Message-ID: <192485.c1256793446@nixpkgs.nixlore.dev>
-In-Reply-To: <192485@nixpkgs.nixlore.dev>
-References: <192485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plantuml-c4: init at unstable-2022-08-21
+Date: Sat, 24 Sep 2022 00:27:13 +0000
+Message-ID: <192483.rc979128502@nixpkgs.nixlore.dev>
+In-Reply-To: <192483.rc978294504@nixpkgs.nixlore.dev>
+References: <192483@nixpkgs.nixlore.dev> <192483.rc978294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192485#issuecomment-1256793446
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192483#discussion_r979128502
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, my original firefox build failed and I forgot to restart it.
+> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +let
+> +
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "plantuml-c4";
+> +  version = "2022.08.21";
+
+fixed
