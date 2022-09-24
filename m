@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2022-09-17T00-09-45Z -> 2022-09-22T18-57-27Z
-Date: Sat, 24 Sep 2022 16:58:09 +0000
-Message-ID: <192791.patch.9f1fc5186fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <192791@nixpkgs.nixlore.dev>
-References: <192791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glasstty-ttf: init at 2018-08-07
+Date: Sat, 24 Sep 2022 16:58:46 +0000
+Message-ID: <192787.rc979274620@nixpkgs.nixlore.dev>
+In-Reply-To: <192787.patch.07030cd3c586@nixpkgs.nixlore.dev>
+References: <192787@nixpkgs.nixlore.dev> <192787.patch.07030cd3c586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192791/commits/9f1fc5186fb5a7829ea9c3a14e34b870095d8213
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192787#discussion_r979274620
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/fonts/glasstty-ttf/default.nix b/pkgs/data/fonts/glasstty-ttf/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    homepage = "https://github.com/svofski/glasstty";
+> +    license = licenses.unlicense;
+> +    platforms = platforms.all;
+> +    description = "TrueType VT220 font";
+> +  };
+> +  src = fetchurl {
+> +    url =
+> +      "https://github.com/svofski/glasstty/raw/2c47ac1a0065f8b12d9732257993833d8227e3e5/Glass_TTY_VT220.ttf";
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 22035e104581..fb3be9d56a42 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2022-09-17T00-09-45Z";
-+  version = "2022-09-22T18-57-27Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-lkb3mxUICToDQrhVltpxB1c/UB8LV2MRKR1Q+xQtlII=";
-+    sha256 = "sha256-y8FgfUQG5vuBCqLmTtiIdpduJhfLZ7oSvOgPBYV+sQY=";
-   };
- 
--  vendorSha256 = "sha256-V6YP9DvtFd44gLESuASoDOLMesnTZLsWfuMHyQ6w6Bc=";
-+  vendorSha256 = "sha256-zXEGukIHfb9CX+GJFcpVwo2UFZSJoc8Iq6olDKqh/gM=";
- 
-   doCheck = false;
- 
+There's no readability advantage from breaking this into two lines.
