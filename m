@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sphinx-book-theme: Mark as broken
-Date: Sat, 24 Sep 2022 10:04:35 +0000
-Message-ID: <187401.c1256929695@nixpkgs.nixlore.dev>
-In-Reply-To: <187401@nixpkgs.nixlore.dev>
-References: <187401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
+Date: Sat, 24 Sep 2022 11:02:52 +0000
+Message-ID: <187507.c1256940858@nixpkgs.nixlore.dev>
+In-Reply-To: <187507@nixpkgs.nixlore.dev>
+References: <187507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187401#issuecomment-1256929695
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#issuecomment-1256940858
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this package is not compatible with Sphinx 5.
+@nrdxp are you still interested in this? I'd love to see it get merged. If you're not I can pick up where you left off, while retaining your authorship on the commits of course.
