@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: remove name override
-Date: Sat, 24 Sep 2022 10:49:46 +0000
-Message-ID: <192739.merged.1664016586@nixpkgs.nixlore.dev>
-In-Reply-To: <192739@nixpkgs.nixlore.dev>
-References: <192739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.46.0 -> 2.47.0
+Date: Sat, 24 Sep 2022 10:52:50 +0000
+Message-ID: <192747.r1119244156@nixpkgs.nixlore.dev>
+In-Reply-To: <192747@nixpkgs.nixlore.dev>
+References: <192747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192739
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192747#pullrequestreview-1119244156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed97463bd27e80e02ec9aa6b3f9395507d38a64.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
