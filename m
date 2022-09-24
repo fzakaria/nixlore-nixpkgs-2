@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: pass `SOURCE_DATE_EPOCH` to xsltproc
-Date: Sat, 24 Sep 2022 11:15:03 +0000
-Message-ID: <192743.c1256944081@nixpkgs.nixlore.dev>
-In-Reply-To: <192743@nixpkgs.nixlore.dev>
-References: <192743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.9.0-1 -> 8.9.6-30 (Beta)
+Date: Sat, 24 Sep 2022 11:16:25 +0000
+Message-ID: <192751.c1256944312@nixpkgs.nixlore.dev>
+In-Reply-To: <192751@nixpkgs.nixlore.dev>
+References: <192751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192743#issuecomment-1256944081
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192751#issuecomment-1256944312
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too many rebuilds, must target staging branch.
+Please change the PR name and commit message to match the package name, i.e. `_1password-gui-beta`.
