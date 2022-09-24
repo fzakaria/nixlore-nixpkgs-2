@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldapnomnom: 1.0.5 -> 1.0.6
-Date: Sat, 24 Sep 2022 16:40:15 +0000
-Message-ID: <192785.c1257010140@nixpkgs.nixlore.dev>
-In-Reply-To: <192785@nixpkgs.nixlore.dev>
-References: <192785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cc-wrapper: generating compile_commands.json using cc-wrapper
+Date: Sat, 24 Sep 2022 16:40:36 +0000
+Message-ID: <192694.c1257010225@nixpkgs.nixlore.dev>
+In-Reply-To: <192694@nixpkgs.nixlore.dev>
+References: <192694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192785#issuecomment-1257010140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192694#issuecomment-1257010225
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- ldapnomnom
+https://discourse.nixos.org/t/using-nix-infrastructure-to-reliably-generate-compile-commands-json/21961/1
