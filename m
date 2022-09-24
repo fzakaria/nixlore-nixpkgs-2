@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonDocs: 3.7 -> 3.10
-Date: Sat, 24 Sep 2022 07:26:46 +0000
-Message-ID: <191073.c1256893048@nixpkgs.nixlore.dev>
-In-Reply-To: <191073@nixpkgs.nixlore.dev>
-References: <191073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pkgsMusl.firefox: fix build
+Date: Sat, 24 Sep 2022 08:59:53 +0000
+Message-ID: <191060.c1256915861@nixpkgs.nixlore.dev>
+In-Reply-To: <191060@nixpkgs.nixlore.dev>
+References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191073#issuecomment-1256893048
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060#issuecomment-1256915861
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged as https://github.com/NixOS/nixpkgs/pull/192716
+I now went the rpath route as this is what alpine does too. Thanks a lot for the help @S-NA!
