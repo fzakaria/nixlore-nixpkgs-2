@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 9.3.0 -> 9.3.1
-Date: Sat, 24 Sep 2022 08:14:56 +0000
-Message-ID: <192732.patch.4ca2f7b56a7c@nixpkgs.nixlore.dev>
-In-Reply-To: <192732@nixpkgs.nixlore.dev>
-References: <192732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove my gpg key
+Date: Sat, 24 Sep 2022 08:18:24 +0000
+Message-ID: <192715.merged.1664007504@nixpkgs.nixlore.dev>
+In-Reply-To: <192715@nixpkgs.nixlore.dev>
+References: <192715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192732/commits/4ca2f7b56a7c870b7025f1697e3d160b9b8839b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192715
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index fa4d9c94489d..3f92f8ec6a5b 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "9.3.0";
-+  version = "9.3.1";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-OnJu6gMznpzArm6KRf9ggnY+287tvrdddf9OvE5R9a8=";
-+    sha256 = "sha256-DDcUMuV72xo5jnHupNCTz8l1P+TgxOm82iFrdy1kwJo=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Merged into master as 414f0ddc1de50d741779110def19d0f81f45725a.
