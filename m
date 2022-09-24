@@ -1,39 +1,96 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ntfy: fix on Darwin
-Date: Sat, 24 Sep 2022 18:29:44 +0000
-Message-ID: <192804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ntfy: add options to turn off optional features
+Date: Sat, 24 Sep 2022 18:29:45 +0000
+Message-ID: <192804.patch.d1d41e4fa5cf@nixpkgs.nixlore.dev>
+In-Reply-To: <192804@nixpkgs.nixlore.dev>
+References: <192804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192804/commits/d1d41e4fa5cf92e5d35d9aea685929f7cf617b07
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This splits out the things which are ntfy optional dependencies so
+that they can be disabled - in particular, sleekxmpp is broken on Darwin
+and because of the way the package is designed at the moment it isn't
+possible to turn it off.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also allows you to use newer or older python interpreters without
+overriding e.g. "python39" to actually mean python310.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192804
-base-commit: e07ca14d3dbd0616c80888916f8f685ca323267d
+ pkgs/tools/misc/ntfy/default.nix | 31 ++++++++++++++++++++-----------
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 21 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
+index 8bee0c304f7f..02f32adbbbf5 100644
+--- a/pkgs/tools/misc/ntfy/default.nix
++++ b/pkgs/tools/misc/ntfy/default.nix
+@@ -1,15 +1,18 @@
+ { lib
+-, python39
++, stdenv
++, python
+ , fetchFromGitHub
+ , fetchpatch
++, withXmpp ? !stdenv.isDarwin
++, withMatrix ? true
++, withSlack ? true
++, withEmoji ? true
++, withPid ? true
++, withDbus ? stdenv.isLinux
+ }:
+ 
+ let
+-  python = python39.override {
+-    packageOverrides = self: super: {
+-      ntfy-webpush = self.callPackage ./webpush.nix { };
+-    };
+-  };
++  ntfy-webpush = python.pkgs.callPackage ./webpush.nix { };
+ in python.pkgs.buildPythonApplication rec {
+   pname = "ntfy";
+   version = "2.7.0";
+@@ -27,16 +30,22 @@ in python.pkgs.buildPythonApplication rec {
+     mock
+   ];
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  propagatedBuildInputs = with python.pkgs; ([
+     requests ruamel-yaml appdirs
++    ntfy-webpush
++  ] ++ (lib.optionals withXmpp [
+     sleekxmpp dnspython
++  ]) ++ (lib.optionals withMatrix [
++    matrix-client
++  ]) ++ (lib.optionals withSlack [
++    slack-sdk
++  ]) ++ (lib.optionals withEmoji [
+     emoji
++  ]) ++ (lib.optionals withPid [
+     psutil
+-    matrix-client
++  ]) ++ (lib.optionals withDbus [
+     dbus-python
+-    ntfy-webpush
+-    slack-sdk
+-  ];
++  ]));
+ 
+   patches = [
+     # Fix Slack integration no longer working.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff3535c7c78d..ae42a7371c04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9447,7 +9447,7 @@ with pkgs;
+   # ntfsprogs are merged into ntfs-3g
+   ntfsprogs = pkgs.ntfs3g;
+ 
+-  ntfy = callPackage ../tools/misc/ntfy {};
++  ntfy = callPackage ../tools/misc/ntfy { python = python39; };
+ 
+   ntfy-sh = callPackage ../tools/misc/ntfy-sh { };
+ 
