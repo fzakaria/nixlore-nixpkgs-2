@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_keeweb:_1.18.6_=E2=86=92_1.18.7?=
-Date: Sat, 24 Sep 2022 18:49:55 +0000
-Message-ID: <191083.c1257042614@nixpkgs.nixlore.dev>
-In-Reply-To: <191083@nixpkgs.nixlore.dev>
-References: <191083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-espmonitor: init at 0.10.0
+Date: Sat, 24 Sep 2022 19:07:59 +0000
+Message-ID: <191487.merged.1664046479@nixpkgs.nixlore.dev>
+In-Reply-To: <191487@nixpkgs.nixlore.dev>
+References: <191487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191083#issuecomment-1257042614
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191487
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 17ff1e6ca119b8a7f09ce95f06b2debce7c17d8b.
