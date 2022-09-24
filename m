@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-headers: 2021.06.30 -> 2022.09.23
-Date: Sat, 24 Sep 2022 18:37:02 +0000
-Message-ID: <192807.patch.02aa07986e37@nixpkgs.nixlore.dev>
-In-Reply-To: <192807@nixpkgs.nixlore.dev>
-References: <192807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hclfmt: 2.14.0 -> 2.14.1
+Date: Sat, 24 Sep 2022 18:40:00 +0000
+Message-ID: <192773.c1257040573@nixpkgs.nixlore.dev>
+In-Reply-To: <192773@nixpkgs.nixlore.dev>
+References: <192773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192807/commits/02aa07986e377c0472a9e3bbdc8e3e806352c41a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192773#issuecomment-1257040573
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencl-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 192773` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-index 879a916d3ea6..273cdea6f8c9 100644
---- a/pkgs/development/libraries/opencl-headers/default.nix
-+++ b/pkgs/development/libraries/opencl-headers/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opencl-headers";
--  version = "2021.06.30";
-+  version = "2022.09.23";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-Headers";
-     rev = "v${version}";
--    sha256 = "sha256-MdKC48f1zhVAcHrqzrgT9iaYrHXurV8vDt+GnDroO9s=";
-+    sha256 = "sha256-kBXkevcapVfpFmI5C77DwULrC8zjcoto+veb49Ksixk=";
-   };
- 
-   installPhase = ''
+  1 package built:
+
+- hclfmt
