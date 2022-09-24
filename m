@@ -1,39 +1,48 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alpine-make-vm-image: add rsync to path
+Subject: [PATCH 1/7] nodejs-18_x: fix cross compilation to aarch64-linux
 Date: Sat, 24 Sep 2022 05:12:00 +0000
-Message-ID: <192698.patch.5146b26105b8@nixpkgs.nixlore.dev>
-In-Reply-To: <192698@nixpkgs.nixlore.dev>
-References: <192698@nixpkgs.nixlore.dev>
+Message-ID: <192699.patch.c33ffee5e64f@nixpkgs.nixlore.dev>
+In-Reply-To: <192699@nixpkgs.nixlore.dev>
+References: <192699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192698/commits/5146b26105b8f07c32e1b26882b09cc0f5687f5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192699/commits/c33ffee5e64f640a02431a2e83aed9dc2bcaf8ae
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/alpine-make-vm-image/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds a patch reverting https://github.com/nodejs/node/pull/43200 because it breaks
+cross compilation to aarch64-linux. Gcc would not recognize the
+`-msign-return-address=all` flag causing compilation to fail.
 
-diff --git a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-index 554cffcc40ab..7194375d151b 100644
---- a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-+++ b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper
- , apk-tools, coreutils, e2fsprogs, findutils, gnugrep, gnused, kmod, qemu-utils
--, util-linux
-+, rsync, util-linux
- }:
+(cherry picked from commit 71b85973dd334b983b9ec7b7489953e48316a67c)
+---
+ pkgs/development/web/nodejs/v18.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 27d9022f31dd..84dd3a91ceba 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, python3, enableNpm ? true }:
++{ callPackage, fetchpatch, python3, enableNpm ? true }:
  
- stdenv.mkDerivation rec {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram $out/bin/alpine-make-vm-image --set PATH ${lib.makeBinPath [
-       apk-tools coreutils e2fsprogs findutils gnugrep gnused kmod qemu-utils
--      util-linux
-+      rsync util-linux
-     ]}
-   '';
- 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -10,6 +10,14 @@ buildNodejs {
+   version = "18.8.0";
+   sha256 = "sha256-K12YJdBe3mYU8WaKjZfXdP6S68gQiOxf31gYTc48hrk=";
+   patches = [
++    (fetchpatch {
++      # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
++      name = "revert-arm64-pointer-auth.patch";
++      url = "https://github.com/nodejs/node/pull/43200/commits/d42c42cc8ac652ab387aa93205aed6ece8a5040a.patch";
++      sha256 = "sha256-ipGzg4lEoftTJbt6sW+0QJO/AZqHvUkFKe0qlum+iLY=";
++      revert = true;
++    })
++
+     ./disable-darwin-v8-system-instrumentation.patch
+   ];
+ }
