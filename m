@@ -1,19 +1,19 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spatialite_gui: init at 2.1.0-beta1
-Date: Sat, 24 Sep 2022 00:08:25 +0000
-Message-ID: <191953.r1119122117@nixpkgs.nixlore.dev>
-In-Reply-To: <191953@nixpkgs.nixlore.dev>
-References: <191953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 0.5.0 -> 0.5.1
+Date: Sat, 24 Sep 2022 00:34:27 +0000
+Message-ID: <192054.r1119126814@nixpkgs.nixlore.dev>
+In-Reply-To: <192054@nixpkgs.nixlore.dev>
+References: <192054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191953#pullrequestreview-1119122117
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192054#pullrequestreview-1119126814
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64.`pkgsMusl` and `pkgsCross.aarch64-multiplatform` build.
 
-Reviewed-by: trepetti <trepetti@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
