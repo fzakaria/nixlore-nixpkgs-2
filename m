@@ -1,35 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vikunja-frontend: 0.19.0 -> 0.19.1
-Date: Sat, 24 Sep 2022 23:17:56 +0000
-Message-ID: <192839.patch.dca09e9ad56e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja-api: 0.19.0 -> 0.19.2
+Date: Sat, 24 Sep 2022 23:17:57 +0000
+Message-ID: <192839.patch.2601ae56fbbf@nixpkgs.nixlore.dev>
 In-Reply-To: <192839@nixpkgs.nixlore.dev>
 References: <192839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192839/commits/dca09e9ad56ef8197949088701348928dfa672a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192839/commits/2601ae56fbbfd80dce8dcbf4fc341a33c752fb8e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/vikunja/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/web-apps/vikunja/api.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
-index b46241931c60..96a948a301c0 100644
---- a/pkgs/servers/web-apps/vikunja/frontend.nix
-+++ b/pkgs/servers/web-apps/vikunja/frontend.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
+index c78459936c00..fddfa33ca601 100644
+--- a/pkgs/servers/web-apps/vikunja/api.nix
++++ b/pkgs/servers/web-apps/vikunja/api.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "vikunja-frontend";
+ buildGoModule rec {
+   pname = "vikunja-api";
 -  version = "0.19.0";
-+  version = "0.19.1";
-   src = fetchurl {
-     url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
--    sha256 = "sha256-pdUNPfGgbSMyXcS2HKMekIiIzJ3GutHCs0gFVkHN9yc=";
-+    sha256 = "sha256-Kf55M1m/NBQhgaul/4seDMdPFU8jhgOwTNAzdgVg2OQ=";
++  version = "0.19.2";
+ 
+   src = fetchFromGitea {
+     domain = "kolaente.dev";
+     owner = "vikunja";
+     repo = "api";
+     rev = "v${version}";
+-    sha256 = "sha256-1BxkQFiAqH+n8yzQn0+5cd/Z6oEBbGuK1pu1qt8CUbk=";
++    sha256 = "sha256-KI/RgtyjO+LdsoZ0JMo7xHeINpUAd5nDvd/WiWYEA6c=";
    };
  
-   nativeBuildInputs = [ unzip ];
+   nativeBuildInputs =
+@@ -24,7 +24,7 @@ buildGoModule rec {
+         '';
+       in [ fakeGit mage ];
+ 
+-  vendorSha256 = "fzk22B7KpXfGS+8GF6J3ydmFyvP7oelRuiF+IveYdg4=";
++  vendorSha256 = "sha256-ZEmZeIB+uL1/JWEfBd7gZuGNF95pdiJfu5+FY2+sL64=";
+ 
+   # checks need to be disabled because of needed internet for some checks
+   doCheck = false;
