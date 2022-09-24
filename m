@@ -1,10 +1,12 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] intel-ocl: add web archive link since other links 404
-Date: Sat, 24 Sep 2022 16:53:22 +0000
-Message-ID: <192789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-ocl: add web archive link since other links 404
+Date: Sat, 24 Sep 2022 16:53:23 +0000
+Message-ID: <192789.patch.4a5d9dab513a@nixpkgs.nixlore.dev>
+In-Reply-To: <192789@nixpkgs.nixlore.dev>
+References: <192789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192789/commits/4a5d9dab513a353ec71c3cf5aaed2773703abe34
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sumner Evans <me@sumnerevans.com>
 (cherry picked from commit 00fe47bc0eda6aab90758e0808a6ea2fb1562763)
-
-Closes #191619
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192789
-base-commit: 893b6b9f6c4ed0c7efdb84bd300a499a2da9fa51
+ pkgs/os-specific/linux/intel-ocl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/intel-ocl/default.nix b/pkgs/os-specific/linux/intel-ocl/default.nix
+index 026ce80c645a..b1451421d69b 100644
+--- a/pkgs/os-specific/linux/intel-ocl/default.nix
++++ b/pkgs/os-specific/linux/intel-ocl/default.nix
+@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
+     urls = [
+       "https://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
+       "http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
++      "https://web.archive.org/web/20190526190814/http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
+     ];
+     sha256 = "0qbp63l74s0i80ysh9ya8x7r79xkddbbz4378nms9i7a0kprg9p2";
+     stripRoot = false;
+@@ -69,9 +70,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Official OpenCL runtime for Intel CPUs";
+-    homepage    = "https://software.intel.com/en-us/articles/opencl-drivers";
+-    license     = lib.licenses.unfree;
+-    platforms   = [ "x86_64-linux" ];
++    homepage = "https://software.intel.com/en-us/articles/opencl-drivers";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ lib.maintainers.kierdavis ];
+   };
+ }
