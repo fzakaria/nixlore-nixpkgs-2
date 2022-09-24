@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pybravia: init at 0.2.2
-Date: Sat, 24 Sep 2022 22:01:42 +0000
-Message-ID: <192833.c1257072328@nixpkgs.nixlore.dev>
-In-Reply-To: <192833@nixpkgs.nixlore.dev>
-References: <192833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bcrypt: add libiconv on darwin
+Date: Sat, 24 Sep 2022 22:02:58 +0000
+Message-ID: <192687.r1119346250@nixpkgs.nixlore.dev>
+In-Reply-To: <192687@nixpkgs.nixlore.dev>
+References: <192687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192833#issuecomment-1257072328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192687#pullrequestreview-1119346250
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+WFM (and needed) macos 10.15.
 
-- home-assistant-component-tests.braviatv
-- python310Packages.pybravia
-- python39Packages.pybravia
+Reviewed-by: risicle <risicle@users.noreply.github.com>
