@@ -1,40 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.boschshcpy: 0.2.34 -> 0.2.35
-Date: Sat, 24 Sep 2022 22:06:41 +0000
-Message-ID: <192835.patch.fb0385eb6bde@nixpkgs.nixlore.dev>
-In-Reply-To: <192835@nixpkgs.nixlore.dev>
-References: <192835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dm-sonnet: mark broken
+Date: Sat, 24 Sep 2022 22:07:36 +0000
+Message-ID: <192655.rc979322207@nixpkgs.nixlore.dev>
+In-Reply-To: <192655.patch.87e92f312182@nixpkgs.nixlore.dev>
+References: <192655@nixpkgs.nixlore.dev> <192655.patch.87e92f312182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192835/commits/fb0385eb6bde2d83c31fb24737287cc140ebe683
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192655#discussion_r979322207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dm-sonnet/default.nix b/pkgs/development/python-modules/dm-sonnet/default.nix
+> @@ -50,5 +50,11 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/deepmind/sonnet";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ onny ];
+> +    broken = true; # at 2022-09-23
+> +      #  > WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by
+> +      #      'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5950cd0>:
+> +      #        Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/etils/
+> +      #  > ERROR: Could not find a version that satisfies the requirement etils[epath] (from versions: none)
 
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index e42df94cbe1a..9b824c33e7b2 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "boschshcpy";
--  version = "0.2.34";
-+  version = "0.2.35";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tschamm";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-GVJw0ugvzP7gGOhaV03JxWGUlStnedbRVV1+S7BDU/w=";
-+    sha256 = "sha256-MzVv0HN87eDsz0mP/rqH6FZVRgq95iTuu8mikkofT30=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+```
+
+This boilds down to etils missing and the comment goes above the line it belongs to.
