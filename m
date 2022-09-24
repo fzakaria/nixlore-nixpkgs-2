@@ -1,43 +1,69 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.edlib: init at 1.3.9
-Date: Sat, 24 Sep 2022 04:35:01 +0000
-Message-ID: <192695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] edlib: init at unstable-2021-08-20
+Date: Sat, 24 Sep 2022 04:35:02 +0000
+Message-ID: <192695.patch.9317002b858f@nixpkgs.nixlore.dev>
+In-Reply-To: <192695@nixpkgs.nixlore.dev>
+References: <192695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695/commits/9317002b858f335325a05a191fdad64d252a8658
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edlib: init at unstable-2021-08-20
-
-(Note that the C++ code and Python bindings are maintained in the same repo but with separate version numbers; hence the C++ code getting an `unstable-` version here corresponding to the commit introducing version `1.3.9` in the Python bindings even though the same `src` is used for both.)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [NA] (Module updates) Added a release notes entry if the change is significant
-  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [NA] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192695
-base-commit: b5917942aa6d714dab7ab38aaab86f98e52f87d6
+ .../science/biology/edlib/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/biology/edlib/default.nix
+
+diff --git a/pkgs/development/libraries/science/biology/edlib/default.nix b/pkgs/development/libraries/science/biology/edlib/default.nix
+new file mode 100644
+index 000000000000..b8ea4a55291a
+--- /dev/null
++++ b/pkgs/development/libraries/science/biology/edlib/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "edlib";
++  version = "unstable-2021-08-20";
++
++  src = fetchFromGitHub {
++    owner = "Martinsos";
++    repo = pname;
++    rev = "f8afceb49ab0095c852e0b8b488ae2c88e566afd";
++    hash = "sha256-P/tFbvPBtA0MYCNDabW+Ypo3ltwP4S+6lRDxwAZ1JFo=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    bin/runTests
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://martinsos.github.io/edlib";
++    description = "Lightweight, fast C/C++ library for sequence alignment using edit distance";
++    maintainers = with maintainers; [ bcdarwin ];
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4cc4638bbc55..6a00fc13c6f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6671,6 +6671,8 @@ with pkgs;
+ 
+   edk2-uefi-shell = callPackage ../tools/misc/edk2-uefi-shell { };
+ 
++  edlib = callPackage ../development/libraries/science/biology/edlib { };
++
+   eff = callPackage ../development/interpreters/eff { };
+ 
+   eflite = callPackage ../applications/audio/eflite {};
