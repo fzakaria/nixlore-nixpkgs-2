@@ -1,41 +1,56 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weston: 10.0.1 -> 11.0.0
-Date: Sat, 24 Sep 2022 10:09:07 +0000
-Message-ID: <192744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] weston: sort build inputs
+Date: Sat, 24 Sep 2022 10:09:08 +0000
+Message-ID: <192744.patch.22571965d8a6@nixpkgs.nixlore.dev>
+In-Reply-To: <192744@nixpkgs.nixlore.dev>
+References: <192744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192744/commits/22571965d8a6ecf640924c251713794bfa10e663
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Release notes](https://lists.freedesktop.org/archives/wayland-devel/2022-September/042410.html)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192744
-base-commit: 7f013504b706e9b7bbaf60dca5a886fcc579b882
+ .../window-managers/weston/default.nix        | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index 799c58283d93..58e627250483 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -1,9 +1,10 @@
+-{ lib, stdenv, fetchurl, fetchpatch, meson, ninja, pkg-config, wayland-scanner, python3
+-, wayland, libGL, mesa, libxkbcommon, cairo, libxcb
+-, libXcursor, xlibsWrapper, udev, libdrm, mtdev, libjpeg, pam, dbus, libinput, libevdev
+-, colord, lcms2, pipewire ? null
+-, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null, libva ? null
+-, libwebp ? null, xwayland ? null, wayland-protocols
++{ lib, stdenv, fetchurl, fetchpatch
++, meson, ninja, pkg-config, python3, wayland-scanner
++, cairo, colord, dbus, lcms2, libGL, libXcursor, libdrm, libevdev, libinput
++, libjpeg, libxcb, libxkbcommon, mesa, mtdev, pam, udev, wayland
++, wayland-protocols, xlibsWrapper
++, pipewire ? null, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null
++, libva ? null, libwebp ? null, xwayland ? null
+ # beware of null defaults, as the parameters *are* supplied by callPackage by default
+ }:
+ 
+@@ -24,12 +25,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner python3 ];
++  nativeBuildInputs = [ meson ninja pkg-config python3 wayland-scanner ];
+   buildInputs = [
+-    wayland libGL mesa libxkbcommon cairo libxcb libXcursor xlibsWrapper udev libdrm
+-    mtdev libjpeg pam dbus libinput libevdev pango libunwind freerdp vaapi libva
+-    libwebp wayland-protocols
+-    colord lcms2 pipewire
++    cairo colord dbus freerdp lcms2 libGL libXcursor libdrm libevdev libinput
++    libjpeg libunwind libva libwebp libxcb libxkbcommon mesa mtdev pam pango
++    pipewire udev vaapi wayland wayland-protocols xlibsWrapper
+   ];
+ 
+   mesonFlags= [
