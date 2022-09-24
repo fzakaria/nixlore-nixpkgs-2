@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-compat: 2.2.0 -> 2.2.1
-Date: Sat, 24 Sep 2022 18:04:58 +0000
-Message-ID: <192803.patch.ec4d38fe538a@nixpkgs.nixlore.dev>
-In-Reply-To: <192803@nixpkgs.nixlore.dev>
-References: <192803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: reintroduce limiting by system load
+Date: Sat, 24 Sep 2022 18:20:56 +0000
+Message-ID: <192799.c1257036356@nixpkgs.nixlore.dev>
+In-Reply-To: <192799@nixpkgs.nixlore.dev>
+References: <192799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192803/commits/ec4d38fe538a387a5dae0f74ca7a4821a018bece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192799#issuecomment-1257036356
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 8ecac450b1ea..fdbec256dd21 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-compat";
--  version = "2.2.0";
-+  version = "2.2.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Z2247ARJ0fBwOGJbjruM7vX4rToa8+6C1O1mubBMtvo=";
-+    sha256 = "sha256-egEnU6CgLasvIrDldOPnsAOZ9mBgYVRHT/4lYh+oDTs=";
-   };
- 
-   nativeBuildInputs = [
+Yes, adding a similar config to `nix` to populate NIX_LOAD_LIMIT [could be done](https://github.com/NixOS/nix/pull/6855) later, if this route gets consensus (in nixpkgs first).  Now it doesn't take so much time for `nix` changes to get into the default version in nixpkgs.
