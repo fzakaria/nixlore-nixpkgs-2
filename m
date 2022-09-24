@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: 0.10.1 -> 0.11.0-rc2
-Date: Sat, 24 Sep 2022 15:27:29 +0000
-Message-ID: <192780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: 0.10.1 -> 0.11.0-rc2
+Date: Sat, 24 Sep 2022 15:27:30 +0000
+Message-ID: <192780.patch.92b370bd6b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <192780@nixpkgs.nixlore.dev>
+References: <192780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192780/commits/92b370bd6b8b25a0199358799f945a3f5f05d522
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,31 +17,40 @@ Among other things fixes build failus against rust-1.64.0.
 Changes:
 - https://github.com/alacritty/alacritty/releases/tag/v0.11.0-rc1
 - https://github.com/alacritty/alacritty/releases/tag/v0.11.0-rc2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192780
-base-commit: 79152c59d176961b2606ab5ee33d9b75a0f692e4
+ .../applications/terminal-emulators/alacritty/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+index 32d1286ab1b3..2b145717fb38 100644
+--- a/pkgs/applications/terminal-emulators/alacritty/default.nix
++++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
+@@ -54,16 +54,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "alacritty";
+-  version = "0.10.1";
++  version = "0.11.0-rc2";
+ 
+   src = fetchFromGitHub {
+     owner = "alacritty";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-Q/ulRgU6zNLRZUjL83O/Krx85voPWZPZDo65CLp/aOg=";
++    hash = "sha256-svo7DIPgNQy+MkIrRtRQjKQ2ND0CRfofSCiXJqoWby0=";
+   };
+ 
+-  cargoSha256 = "sha256-S1V8hDuzp4sf6945gqs8QNVdu8jwPGVYjVbV6EY28Hk=";
++  cargoSha256 = "sha256-ClAW7WjnDs4Peu+UqcOwtuDDkWYWACMQU5p39CiIFm0=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -101,7 +101,7 @@ rustPlatform.buildRustPackage rec {
+       ln -s $out/bin $out/Applications/Alacritty.app/Contents/MacOS
+     '' else ''
+       install -D extra/linux/Alacritty.desktop -t $out/share/applications/
+-      install -D extra/linux/io.alacritty.Alacritty.appdata.xml -t $out/share/appdata/
++      install -D extra/linux/org.alacritty.Alacritty.appdata.xml -t $out/share/appdata/
+       install -D extra/logo/compat/alacritty-term.svg $out/share/icons/hicolor/scalable/apps/Alacritty.svg
+ 
+       # patchelf generates an ELF that binutils' "strip" doesn't like:
