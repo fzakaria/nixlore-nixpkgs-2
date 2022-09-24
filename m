@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcat: init at 1.0.0
-Date: Fri, 23 Sep 2022 16:54:44 +0000
-Message-ID: <182900.merged.1663952084@nixpkgs.nixlore.dev>
-In-Reply-To: <182900@nixpkgs.nixlore.dev>
-References: <182900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Sat, 24 Sep 2022 01:48:18 +0000
+Message-ID: <182618.rc979138165@nixpkgs.nixlore.dev>
+In-Reply-To: <182618@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#discussion_r979138165
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b075b0d05ee9b1ce9c77613639c715a707db48e3.
+> diff --git a/pkgs/applications/networking/instant-messengers/chatty/default.nix b/pkgs/applications/networking/instant-messengers/chatty/default.nix
+> @@ -87,5 +87,7 @@ stdenv.mkDerivation rec {
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ dotlambda tomfitzhenry ];
+>      platforms = platforms.linux;
+> +    # Requires upgrade to libsoup3
+
+I see that `master` (`247c53fd990f7472ddd1a92c2f9e1299ae3ef4e4`) on https://source.puri.sm/Librem5/chatty/ builds against this PR. So it looks like the port to libsoup3 has been done, but not yet released.
+
+Perhaps mention in this comment that the next Chatty release is expected to fix this.
