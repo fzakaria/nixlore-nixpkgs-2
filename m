@@ -1,86 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.instant-nvim: init at 2022-06-25
-Date: Sat, 24 Sep 2022 16:46:00 +0000
-Message-ID: <192210.r1119301130@nixpkgs.nixlore.dev>
-In-Reply-To: <192210@nixpkgs.nixlore.dev>
-References: <192210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Pantheon: libsoup_3 build fixes
+Date: Sat, 24 Sep 2022 16:46:04 +0000
+Message-ID: <192174.c1257011432@nixpkgs.nixlore.dev>
+In-Reply-To: <192174@nixpkgs.nixlore.dev>
+References: <192174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192210#pullrequestreview-1119301130
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192174#issuecomment-1257011432
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah no, not that briefly tested, some more issues came up to me:
 
-LGTM
-
-Result of nixpkgs-review pr 192210 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  64 packages built:
-
-- gnvim
-- neovim-qt
-- neovim-remote
-- nvimpager
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.YouCompleteMe
-- vimPlugins.ale
-- vimPlugins.asyncrun-vim
-- vimPlugins.bufexplorer
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chad
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-snippy
-- vimPlugins.coc-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.crates-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.fastfold
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.glow-nvim
-- vimPlugins.instant-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.lspkind-nvim
-- vimPlugins.lua-dev-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neovim-ayu
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-colorizer-lua
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-jqx
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.refactoring-nvim
-- vimPlugins.swayconfig-vim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-airline
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-matchup
-- vimPlugins.vim-rails
-- vimPlugins.vim-test
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] ~~The terminal freezes when trying to close the terminal with the close button (you can still close the terminal with Ctrl+D)~~ Patched it ourselves https://github.com/NixOS/nixpkgs/pull/192910
+- [x] ~~The dock only shows pinned apps and does not shows other running apps~~ https://bugs.launchpad.net/ubuntu/+source/libwnck3/+bug/1990263 fixed in `gnome` branch
