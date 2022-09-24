@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: reintroduce limiting by system load
-Date: Sat, 24 Sep 2022 18:51:27 +0000
-Message-ID: <192799.c1257042897@nixpkgs.nixlore.dev>
+Date: Sat, 24 Sep 2022 18:53:16 +0000
+Message-ID: <192799.c1257043671@nixpkgs.nixlore.dev>
 In-Reply-To: <192799@nixpkgs.nixlore.dev>
 References: <192799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192799#issuecomment-1257042897
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192799#issuecomment-1257043671
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For my setup a load limit twice the cores is too high. It is more likely that my machines run out of memory or starting to swap.
-
-Yea, there's a big difference between a 2-core CI machine, and something like my 128 vCPU server :/
+A good default for everyone seems impossible with the mechanisms at hand.  Generally I believe it helps to set `zramSwap.enable = true;`.  (stalls due to zram-swapping will increase load, too)
