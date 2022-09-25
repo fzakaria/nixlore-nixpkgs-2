@@ -1,20 +1,15 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procmail: 3.22 -> 3.24
-Date: Sun, 25 Sep 2022 21:29:20 +0000
-Message-ID: <189522.rc979463452@nixpkgs.nixlore.dev>
-In-Reply-To: <189522.patch.cbf720c53c16@nixpkgs.nixlore.dev>
-References: <189522@nixpkgs.nixlore.dev> <189522.patch.cbf720c53c16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached: 1.6.16 -> 1.6.17
+Date: Sun, 25 Sep 2022 21:53:52 +0000
+Message-ID: <189350.merged.1664142832@nixpkgs.nixlore.dev>
+In-Reply-To: <189350@nixpkgs.nixlore.dev>
+References: <189350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189522#discussion_r979463452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189350
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
-> @@ -1,22 +1,20 @@
-> -{ lib, stdenv, fetchurl }:
-> +{ lib, stdenv, fetchurl, fetchFromGitHub, writeText, bash, msmtp }:
-
-`bash, ` seems unused
+Merged into master as 84c9ed9db49d8ebba632b7a40f5dd078be4b8263.
