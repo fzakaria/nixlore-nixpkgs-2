@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-ocl: cannot download source from any mirror
-Date: Sat, 24 Sep 2022 21:41:43 +0000
-Message-ID: <191619.closed.1664055703@nixpkgs.nixlore.dev>
-In-Reply-To: <191619@nixpkgs.nixlore.dev>
-References: <191619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.pnpm: 7.12.0 -> 7.12.2
+Date: Sun, 25 Sep 2022 01:42:27 +0000
+Message-ID: <191996.r1119360780@nixpkgs.nixlore.dev>
+In-Reply-To: <191996@nixpkgs.nixlore.dev>
+References: <191996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191619
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191996#pullrequestreview-1119360780
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+I tested this PR on x86_64 NixOS master by making sure this updated nixpkgs `pnpm` could build pnpm from the pnpm repo. I did not see any issues.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
