@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
-Date: Sun, 25 Sep 2022 10:45:06 +0000
-Message-ID: <176691.rc979389374@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 10:50:01 +0000
+Message-ID: <176691.rc979389923@nixpkgs.nixlore.dev>
 In-Reply-To: <176691.rc979388566@nixpkgs.nixlore.dev>
 References: <176691@nixpkgs.nixlore.dev> <176691.rc979388566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#discussion_r979389374
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#discussion_r979389923
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  } // (
 > +    if cfg.user == null then { DynamicUser = true; } else { User = cfg.user; }
 
-Well, the original behavior when no `cfg.user` is specified includes `DynamicUser = true`. Why would you want to remove that?
+Yes, I'd suggest to keep `DynamicUser=true` as a default. The manpage (systemd.exec(5)) says for the `DynamicUser=` option:
 
-Unless you're suggesting (reading your earlier comment) that we keep `DynamicUser = true` up above? In which case we could end up with both `DynamicUser` and `User` set. I looked it up and the interaction between the two [made my head hurt](https://unix.stackexchange.com/questions/635027/systemd-dynamicuser-vs-user). So I'd rather just have one or the other.
+> The user and group name to use may be configured via User= and Group= (see above). If these options are not used and dynamic user/group allocation is enabled for a unit, the name of the dynamic user/group is implicitly derived from the unit name.
+
+I think that's fine.
