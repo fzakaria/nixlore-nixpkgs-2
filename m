@@ -1,32 +1,39 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.nose: fix cross-compiling
-Date: Sun, 25 Sep 2022 19:37:10 +0000
-Message-ID: <192934.patch.5d5223aee991@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] github-runner: 2.296.1 -> 2.296.2
+Date: Sun, 25 Sep 2022 19:37:11 +0000
+Message-ID: <192934.patch.839a96b54716@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/5d5223aee9914da32cf75e9e8cc3f4447b7ac6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/839a96b54716665f2e2f0377b5b7d57553c672f4
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27ff1af1cbf21eb4e24f6d4ac3598bb3c986ba45)
+(cherry picked from commit 482b0ce810dfb69cd0baf8c8d64a956e990d605f)
 ---
- pkgs/development/python-modules/nose/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
-index 31fd824ee3da..961de55f5dad 100644
---- a/pkgs/development/python-modules/nose/default.nix
-+++ b/pkgs/development/python-modules/nose/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   preBuild = lib.optionalString
-       ((python.isPy3k or false) && (python.pname != "pypy3"))
-   ''
--    2to3 -wn nose functional_tests unit_tests
-+    ${python.pythonForBuild}/bin/2to3 -wn nose functional_tests unit_tests
-   '';
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index 9eeb8a84299a..12f59c286cc5 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -46,13 +46,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "github-runner";
+-  version = "2.296.1";
++  version = "2.296.2";
  
-   propagatedBuildInputs = [ coverage ];
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-vE1x/wRzjcRR56jUgW8PVM2SzsG87IKXOZghloZBgYM=";
++    hash = "sha256-Cpg17N4LXjMpKx9SB6Bq/1eKJH5B8yVDUwjxak7xykY=";
+   };
+ 
+   nativeBuildInputs = [
