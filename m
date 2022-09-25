@@ -1,69 +1,56 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "Sheldon Neuberger" <sneuberger@snapchat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] xmind: 8-update8 -> 8-update9
-Date: Sun, 25 Sep 2022 19:38:08 +0000
-Message-ID: <192934.patch.dedd71b12157@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] liblqr: fix compilation on x86_64_darwin
+Date: Sun, 25 Sep 2022 19:38:09 +0000
+Message-ID: <192934.patch.c6664eda2f98@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/dedd71b12157d73b3e3ab5463f9299740fce776c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/c6664eda2f98a0d45484e736f11d31101b10b37a
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous URL was no longer available.
-GTK and JRE dependencies required fixing.
+Add AppKit dependency, fixes error: "ld: file not found:
+/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit for
+architecture x86_64".
 
-Closes #122916
-
-(cherry picked from commit 51f9cbc44ee42b10cd918148d325a37cedccd684)
+(cherry picked from commit 62020a5be1a4adde90f4599178d39ef41e652134)
 ---
- pkgs/applications/misc/xmind/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/liblqr-1/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmind/default.nix b/pkgs/applications/misc/xmind/default.nix
-index bcc4fca33b13..48c49a6409ee 100644
---- a/pkgs/applications/misc/xmind/default.nix
-+++ b/pkgs/applications/misc/xmind/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, lib, fetchzip, fetchurl, gtk2, jre, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
-+{ stdenv, lib, fetchzip, fetchurl, gtk3, jre8, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
+diff --git a/pkgs/development/libraries/liblqr-1/default.nix b/pkgs/development/libraries/liblqr-1/default.nix
+index 914cc0c2ab69..8986a03f5a6f 100644
+--- a/pkgs/development/libraries/liblqr-1/default.nix
++++ b/pkgs/development/libraries/liblqr-1/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, glib, Carbon, AppKit }:
  
  stdenv.mkDerivation rec {
-   pname = "xmind";
--  version = "8-update8";
-+  version = "8-update9";
- 
-   src = fetchzip {
--    url = "https://xmind.net/xmind/downloads/${pname}-${version}-linux.zip";
-+    url = "https://www.xmind.app/xmind/downloads/${pname}-${version}-linux.zip";
-     stripRoot = false;
--    sha256 = "1p68z0b4brgiyybz190alqv716ncql49vsksm41y90mcjd8s4jhn";
-+    sha256 = "9769c4a9d42d3370ed2c2d1bed5a5d78f1fc3dc5bd604b064b56101fc7f90bb4";
+   pname = "liblqr-1";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    };
  
-   srcIcon = fetchurl {
--    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind";
-+    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind&id=41936c866b244b34d7dfbee373cbb835eed7860b";
-     sha256 = "0jxq2fiq69q9ly0m6hx2qfybqad22sl42ciw636071khpqgc885f";
-   };
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   dontPatchELF = true;
-   dontStrip = true;
- 
--  libPath = lib.makeLibraryPath [ gtk2 libXtst ];
-+  libPath = lib.makeLibraryPath [ gtk3 libXtst ];
- 
-   desktopItem = makeDesktopItem {
-     name = "XMind";
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-     EOF
-     chmod +x $out/bin/XMind
- 
--    ln -s ${jre} $out/libexec/jre
-+    ln -s ${jre8} $out/libexec/jre
-   '';
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ Carbon ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Carbon AppKit ];
+   propagatedBuildInputs = [ glib ];
  
    meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24e0730bf80e..bae0a64d7456 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18805,7 +18805,7 @@ with pkgs;
+   libliftoff = callPackage ../development/libraries/libliftoff { };
+ 
+   liblqr1 = callPackage ../development/libraries/liblqr-1 {
+-    inherit (darwin.apple_sdk.frameworks) Carbon;
++    inherit (darwin.apple_sdk.frameworks) Carbon AppKit;
+   };
+ 
+   liblockfile = callPackage ../development/libraries/liblockfile { };
