@@ -1,19 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.6 -> 9.18.7
-Date: Sun, 25 Sep 2022 17:28:08 +0000
-Message-ID: <192701.c1257240173@nixpkgs.nixlore.dev>
-In-Reply-To: <192701@nixpkgs.nixlore.dev>
-References: <192701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] konf: 0.3.0 -> 0.4.0
+Date: Sun, 25 Sep 2022 17:32:50 +0000
+Message-ID: <192918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192701#issuecomment-1257240173
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192918
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure enough this was a security release.
+konf: 0.3.0 -> 0.4.0
 
-https://www.openwall.com/lists/oss-security/2022/09/21/3
+* Fix version
+* Add version test
+* Add shell completion for bash, zsh
+  - On changes to `shell completion` code consider testing it first for an empty file.
 
-@globin where are you on the patch/bump spectrum of opinions for bringing this to stable? Noting that upstream explicitly supply separated patches for patching..
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192918
+base-commit: 8b6972e60980f9d46d6acce9ec0961965b4ad435
