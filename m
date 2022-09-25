@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultbrowser: init at unstable-2020-07-23
-Date: Sun, 25 Sep 2022 20:42:48 +0000
-Message-ID: <192674.merged.1664138568@nixpkgs.nixlore.dev>
-In-Reply-To: <192674@nixpkgs.nixlore.dev>
-References: <192674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: 2.0.4 -> 2.0.6
+Date: Sun, 25 Sep 2022 20:43:20 +0000
+Message-ID: <192872.c1257275916@nixpkgs.nixlore.dev>
+In-Reply-To: <192872@nixpkgs.nixlore.dev>
+References: <192872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192674
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192872#issuecomment-1257275916
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31562f5b39917721b0973d69e577f69145ebee1f.
+Result of `nixpkgs-review pr 192872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- streamdeck-ui
