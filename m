@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SFTP deployment is boken in JetBrains IDEs on unstable (since 2022.2 versions)
-Date: Sun, 25 Sep 2022 02:39:24 +0000
-Message-ID: <189298.c1257105800@nixpkgs.nixlore.dev>
-In-Reply-To: <189298@nixpkgs.nixlore.dev>
-References: <189298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gnome shell extension pano
+Date: Sun, 25 Sep 2022 09:50:03 +0000
+Message-ID: <189091.rc979383285@nixpkgs.nixlore.dev>
+In-Reply-To: <189091.rc979317747@nixpkgs.nixlore.dev>
+References: <189091@nixpkgs.nixlore.dev> <189091.rc979317747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189298#issuecomment-1257105800
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#discussion_r979383285
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NetaliDev, the mentioned PR has been merged. Could you check if the issue was fixed?
+> diff --git a/pkgs/desktops/gnome/extensions/pano/default.nix b/pkgs/desktops/gnome/extensions/pano/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  '';
+> +
+> +  buildPhase =
+> +    let
+> +      dataDirPaths = lib.concatStringsSep ":" [
+> +        "${gnome.gnome-shell}/share/gnome-shell"
+> +        "${gnome.mutter}/lib/mutter-10"
+> +        "${libgda}/share/gir-1.0"
+
+You are right. Removed.
