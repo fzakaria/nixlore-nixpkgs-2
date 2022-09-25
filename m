@@ -1,41 +1,41 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzip: build and install zless which went missing in gzip-1.12
-Date: Sun, 25 Sep 2022 08:20:48 +0000
-Message-ID: <192862.patch.0b8395c247a2@nixpkgs.nixlore.dev>
-In-Reply-To: <192862@nixpkgs.nixlore.dev>
-References: <192862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfstudio/pdfstudioviewer: improve package naming schemes and add/uprade to 2022.0.2
+Date: Sun, 25 Sep 2022 08:28:52 +0000
+Message-ID: <192863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192862/commits/0b8395c247a2accb75fcbb5b10b668cba1443721
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192863
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/187697
+###### Description of changes
+- Replaces package `pdfstudio` with `pdfstudio2021` and adds `pdfstudio2022`. Reason: licenses for PDF Studio are specific to the major release indicated by the year in the version number, so we should keep packages for past major releases. This fixes https://github.com/NixOS/nixpkgs/issues/189626.
+- Updates `pdfstudioviewer` to the latest version, 2022.0.2. (PDF Studio Viewer is free, so we can always use the latest version.)
 
-(cherry picked from commit 23e5407bd45f0364263d53b534bf2823abd9e24d)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/compression/gzip/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index bd28ca63e80a..771188a98cd9 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -24,7 +24,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ xz.bin ];
- 
--  makeFlags = [ "SHELL=/bin/sh" "GREP=grep" ];
-+  makeFlags = [
-+    "SHELL=/bin/sh"
-+    "GREP=grep"
-+    # gzip 1.12 doesn't build `zless` unless it can find `less`, but we
-+    # can avoid having `less` as a build input if we just override these.
-+    "ZLESS_MAN=zless.1"
-+    "ZLESS_PROG=zless"
-+  ];
- 
-   # Many gzip executables are shell scripts that depend upon other gzip
-   # executables being in $PATH.  Rather than try to re-write all the
+GitHub: https://github.com/NixOS/nixpkgs/pull/192863
+base-commit: 7c4fbed3b3f2334f8946b667c82f2a5202199a27
