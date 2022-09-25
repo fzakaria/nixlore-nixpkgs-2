@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tauon: 7.3.1 -> 7.4.1
-Date: Sun, 25 Sep 2022 20:48:07 +0000
-Message-ID: <189759.rc979458710@nixpkgs.nixlore.dev>
-In-Reply-To: <189759.patch.95b219472566@nixpkgs.nixlore.dev>
-References: <189759@nixpkgs.nixlore.dev> <189759.patch.95b219472566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seqtk: init at 1.3
+Date: Sun, 25 Sep 2022 21:15:15 +0000
+Message-ID: <189674.c1257281314@nixpkgs.nixlore.dev>
+In-Reply-To: <189674@nixpkgs.nixlore.dev>
+References: <189674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759#discussion_r979458710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189674#issuecomment-1257281314
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "miniaudio";
-> +    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
-> +    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    touch $out/SRC_ONLY_DERIVATION
+The upstream Makefile allows overriding CC, I believe:
 
-What is this? We should copy the source to include in out.
+https://github.com/lh3/seqtk/blob/b98236dde9d46ebad574652cc4e1bf8270b330be/Makefile#L1
 
-I think when I was checking this I looked at the python package with the same name. Re-using kissfft is the right thing to do but maybe we should drop this again.
+Maybe `makeFlags = [ "CC=cc" ];` should work.
