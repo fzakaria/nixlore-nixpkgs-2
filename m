@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] haskellPackages: update stackage and hackage
-Date: Sun, 25 Sep 2022 05:16:43 +0000
-Message-ID: <192273.merged.1664083003@nixpkgs.nixlore.dev>
-In-Reply-To: <192273@nixpkgs.nixlore.dev>
-References: <192273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Sun, 25 Sep 2022 07:50:33 +0000
+Message-ID: <192285.c1257141295@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192273
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1257141295
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84e79cfbfcefbf90e71ed8921fb424d5cfc5211b.
+as for admin-fe, i applied the following patch to get it to build:
+
+https://git.chir.rs/darkkirb/nix-packages/src/branch/main/akkoma/akkoma-admin.patch
