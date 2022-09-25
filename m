@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fire: init at 1.0.0.3
-Date: Sat, 24 Sep 2022 23:31:17 +0000
-Message-ID: <188515.rc979330216@nixpkgs.nixlore.dev>
-In-Reply-To: <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
-References: <188515@nixpkgs.nixlore.dev> <188515.patch.15f87877f129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deheader: init at 1.8
+Date: Sun, 25 Sep 2022 00:17:50 +0000
+Message-ID: <188442.rc979333852@nixpkgs.nixlore.dev>
+In-Reply-To: <188442.patch.c5e6503128c1@nixpkgs.nixlore.dev>
+References: <188442@nixpkgs.nixlore.dev> <188442.patch.c5e6503128c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188515#discussion_r979330216
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188442#discussion_r979333852
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27532,6 +27532,10 @@ with pkgs;
->  
->    filezilla = callPackage ../applications/networking/ftp/filezilla { };
->  
-> +  fire = callPackage ../applications/audio/fire {
-> +    inherit (darwin.apple_sdk.frameworks) Cocoa WebKit CoreServices DiscRecording CoreAudioKit;
+> diff --git a/pkgs/development/tools/misc/deheader/default.nix b/pkgs/development/tools/misc/deheader/default.nix
+> @@ -0,0 +1,64 @@
+> +{ lib, stdenv, python3, xmlto, docbook-xsl-nons, fetchFromGitLab }:
 
 ```suggestion
-  fire = darwin.apple_sdk_11_0.callPackage ../applications/audio/fire {
-    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa WebKit CoreServices DiscRecording CoreAudioKit;
+{ lib
+, stdenv
+, python3
+, xmlto
+, docbook-xsl-nons
+, fetchFromGitLab
+}:
 ```
-maybe that fixes the darwin build failure already
+
+For cleaner diffs in case inputs change.
