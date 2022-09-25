@@ -1,28 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: makeWrapper, pkg-config, autoreconfHook, intltool to nativeBuildInputs
-Date: Sun, 25 Sep 2022 07:26:01 +0000
-Message-ID: <192851.rc979367610@nixpkgs.nixlore.dev>
-In-Reply-To: <192851.patch.0734f54ef262@nixpkgs.nixlore.dev>
-References: <192851@nixpkgs.nixlore.dev> <192851.patch.0734f54ef262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vector: init at 0.10.0
+Date: Sun, 25 Sep 2022 07:36:54 +0000
+Message-ID: <192843.c1257139552@nixpkgs.nixlore.dev>
+In-Reply-To: <192843@nixpkgs.nixlore.dev>
+References: <192843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192851#discussion_r979367610
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192843#issuecomment-1257139552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/onioncircuits/default.nix b/pkgs/tools/security/onioncircuits/default.nix
-> @@ -10,8 +10,8 @@ python3.pkgs.buildPythonApplication rec {
->      sha256 = "13mqif9b9iajpkrl9ijspdnvy82kxhprxd5mw3njk68rcn4z2pcm";
->    };
->  
-> -  nativeBuildInputs = [ intltool ];
-> -  buildInputs = [ intltool gtk3 gobject-introspection ];
-> +  nativeBuildInputs = [ pkg-config intltool ];
+Result of `nixpkgs-review pr 192843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  nativeBuildInputs = [ intltool ];
-```
+  2 packages built:
 
-Pasted the wrong thing
+- python310Packages.vector
+- python39Packages.vector
