@@ -1,17 +1,23 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.energyflow: init at 1.3.2
-Date: Sun, 25 Sep 2022 00:32:38 +0000
-Message-ID: <192781.c1257090685@nixpkgs.nixlore.dev>
-In-Reply-To: <192781@nixpkgs.nixlore.dev>
-References: <192781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] sage: update test expectations (sympy and ipywidgets upgrades)
+Date: Sun, 25 Sep 2022 00:38:35 +0000
+Message-ID: <192832.r1119357476@nixpkgs.nixlore.dev>
+In-Reply-To: <192832@nixpkgs.nixlore.dev>
+References: <192832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781#issuecomment-1257090685
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192832#pullrequestreview-1119357476
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For non-Linux: Is sandbox = true set in nix.conf? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+Approved.
 
-Could you give that a try to see if it still builds for you in that case?
+I reviewed the patches and upstream (mainly SageMath and SymPy) discussions.
+
+The changes to SymPy test cases are not obvious, but they happened due to degrees of freedom in symbolic computation and the differences are expected according to upstream conclusion. All changes are adjustment of expected outputs in test cases and no impacts to the packages' functionalities.
+
+Thank you for your effort, @collares!
+
+Reviewed-by: omasanori <omasanori@users.noreply.github.com>
