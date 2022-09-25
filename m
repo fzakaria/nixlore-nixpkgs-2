@@ -1,50 +1,46 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gp2c: 0.0.12 -> 0.0.13
-Date: Sun, 25 Sep 2022 01:54:46 +0000
-Message-ID: <192847.patch.4419927a5cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pari: remove myself from maintainers
+Date: Sun, 25 Sep 2022 01:54:47 +0000
+Message-ID: <192847.patch.c897c59a4a4a@nixpkgs.nixlore.dev>
 In-Reply-To: <192847@nixpkgs.nixlore.dev>
 References: <192847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192847/commits/4419927a5cdc178e35ba81d458b1ee8a7ed9f952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192847/commits/c897c59a4a4a9e04f3283296c214ae9982fa718b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, inheriting meta attributes from pari.
+Because it is now mostly managed by the Sage team, and I don't want to be in a
+team for now.
 ---
- pkgs/applications/science/math/pari/gp2c.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/pari/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/pari/gp2c.nix b/pkgs/applications/science/math/pari/gp2c.nix
-index 7f31543a925f..512aaba78d54 100644
---- a/pkgs/applications/science/math/pari/gp2c.nix
-+++ b/pkgs/applications/science/math/pari/gp2c.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+index 9f13914474c1..933ad45fd519 100644
+--- a/pkgs/applications/science/math/pari/default.nix
++++ b/pkgs/applications/science/math/pari/default.nix
+@@ -3,10 +3,11 @@
+ , fetchurl
+ , gmp
+ , libX11
++, libpthreadstubs
+ , perl
+ , readline
+ , tex
+-, withThread ? true, libpthreadstubs
++, withThread ? true
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gp2c";
--  version = "0.0.12";
-+  version = "0.0.13";
- 
-   src = fetchurl {
-     url = "https://pari.math.u-bordeaux.fr/pub/pari/GP2C/${pname}-${version}.tar.gz";
--    sha256 = "039ip7qkwwv46wrcdrz7y12m30kazzkjr44kqbc0h137g4wzd7zf";
-+    hash = "sha256-JhN07Kc+vXbBEqlZPcootkgSqnYlYf2lpLLCzXmmnTY=";
-   };
- 
-   buildInputs = [
-@@ -25,10 +25,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    description =  "A compiler to translate GP scripts to PARI programs";
-     homepage = "http://pari.math.u-bordeaux.fr/";
-+    description =  "A compiler to translate GP scripts to PARI programs";
+ assert withThread -> libpthreadstubs != null;
+@@ -80,7 +81,7 @@ stdenv.mkDerivation rec {
+     '';
      downloadPage = "http://pari.math.u-bordeaux.fr/download.html";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
-+    inherit (pari.meta) license maintainers platforms broken;
-   };
- }
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ertes AndersonTorres ] ++ teams.sage.members;
++    maintainers = with maintainers; [ ertes ] ++ teams.sage.members;
+     platforms = platforms.linux ++ platforms.darwin;
+     broken = stdenv.isDarwin && stdenv.isAarch64;
+     mainProgram = "gp";
