@@ -1,38 +1,69 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] icinga2: 2.13.3 -> 2.13.5
-Date: Sun, 25 Sep 2022 19:38:07 +0000
-Message-ID: <192934.patch.5c7f84b7837b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] xmind: 8-update8 -> 8-update9
+Date: Sun, 25 Sep 2022 19:38:08 +0000
+Message-ID: <192934.patch.dedd71b12157@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/5c7f84b7837b9ad758599834838ae1ec8cd6a670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/dedd71b12157d73b3e3ab5463f9299740fce776c
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/icinga2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Previous URL was no longer available.
+GTK and JRE dependencies required fixing.
 
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
-index 643e505d794b..55b57e90cbe1 100644
---- a/pkgs/servers/monitoring/icinga2/default.nix
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -9,13 +9,13 @@
+Closes #122916
+
+(cherry picked from commit 51f9cbc44ee42b10cd918148d325a37cedccd684)
+---
+ pkgs/applications/misc/xmind/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmind/default.nix b/pkgs/applications/misc/xmind/default.nix
+index bcc4fca33b13..48c49a6409ee 100644
+--- a/pkgs/applications/misc/xmind/default.nix
++++ b/pkgs/applications/misc/xmind/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, lib, fetchzip, fetchurl, gtk2, jre, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
++{ stdenv, lib, fetchzip, fetchurl, gtk3, jre8, libXtst, makeWrapper, makeDesktopItem, runtimeShell }:
  
  stdenv.mkDerivation rec {
-   pname = "icinga2${nameSuffix}";
--  version = "2.13.3";
-+  version = "2.13.5";
+   pname = "xmind";
+-  version = "8-update8";
++  version = "8-update9";
  
-   src = fetchFromGitHub {
-     owner = "icinga";
-     repo = "icinga2";
-     rev = "v${version}";
--    sha256 = "sha256:1z8wzhlhl8vb7m8axvayfyqgf86lz67gaa02n3r17049vwswdgmb";
-+    sha256 = "sha256-XVA3VIGmj3mXfx2eIJ5X4hfjRrnZaAHYMPRyy9+9QGc=";
+   src = fetchzip {
+-    url = "https://xmind.net/xmind/downloads/${pname}-${version}-linux.zip";
++    url = "https://www.xmind.app/xmind/downloads/${pname}-${version}-linux.zip";
+     stripRoot = false;
+-    sha256 = "1p68z0b4brgiyybz190alqv716ncql49vsksm41y90mcjd8s4jhn";
++    sha256 = "9769c4a9d42d3370ed2c2d1bed5a5d78f1fc3dc5bd604b064b56101fc7f90bb4";
    };
  
-   patches = [
+   srcIcon = fetchurl {
+-    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind";
++    url = "https://aur.archlinux.org/cgit/aur.git/plain/xmind.png?h=xmind&id=41936c866b244b34d7dfbee373cbb835eed7860b";
+     sha256 = "0jxq2fiq69q9ly0m6hx2qfybqad22sl42ciw636071khpqgc885f";
+   };
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   dontPatchELF = true;
+   dontStrip = true;
+ 
+-  libPath = lib.makeLibraryPath [ gtk2 libXtst ];
++  libPath = lib.makeLibraryPath [ gtk3 libXtst ];
+ 
+   desktopItem = makeDesktopItem {
+     name = "XMind";
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+     EOF
+     chmod +x $out/bin/XMind
+ 
+-    ln -s ${jre} $out/libexec/jre
++    ln -s ${jre8} $out/libexec/jre
+   '';
+ 
+   meta = with lib; {
