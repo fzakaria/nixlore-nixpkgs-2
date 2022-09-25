@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.uamqp: 1.5.3 -> 1.6.0
-Date: Sun, 25 Sep 2022 18:40:32 +0000
-Message-ID: <192923.patch.743833b5a3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.urllib3: 1.26.11 -> 1.26.12
+Date: Sun, 25 Sep 2022 18:40:33 +0000
+Message-ID: <192923.patch.b0186bd37f87@nixpkgs.nixlore.dev>
 In-Reply-To: <192923@nixpkgs.nixlore.dev>
 References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/743833b5a3f54e613cad95e282d8edde38fbcd2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/b0186bd37f87914321eeec4c77de61c7774d1327
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uamqp/default.nix | 4 ++--
+ pkgs/development/python-modules/urllib3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index 1a087c10d8f1..6fb474aefc2b 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
+index 3cdbdd3a111b..ec63f5f21ed9 100644
+--- a/pkgs/development/python-modules/urllib3/default.nix
++++ b/pkgs/development/python-modules/urllib3/default.nix
+@@ -20,12 +20,12 @@
  
  buildPythonPackage rec {
-   pname = "uamqp";
--  version = "1.5.3";
-+  version = "1.6.0";
+   pname = "urllib3";
+-  version = "1.26.11";
++  version = "1.26.12";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-guhfOMvddC4E+oOmvpeG8GsXEfqLcSHVdtj3w8fF2Vs=";
-+    sha256 = "sha256-LDG3ShCFbszyWNc8TQjlysTWBgo0uYNIkL/UK8sTg1A=";
+-    hash = "sha256-6m6PshCxnZUPq5O2DJAJImxjoogIvIOG4FMB4liDrAo=";
++    hash = "sha256-P6ls9CPmmHmX/DJq6N85bbKot8ZndH1H3djsupH0p04=";
    };
  
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+   # FIXME: remove backwards compatbility hack
