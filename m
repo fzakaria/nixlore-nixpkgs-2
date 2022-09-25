@@ -1,56 +1,26 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-server: add vscode-with-extensions compatibility
-Date: Sun, 25 Sep 2022 13:38:01 +0000
-Message-ID: <192889.patch.53077eb1be9d@nixpkgs.nixlore.dev>
-In-Reply-To: <192889@nixpkgs.nixlore.dev>
-References: <192889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow-bin: drop
+Date: Sun, 25 Sep 2022 13:58:59 +0000
+Message-ID: <192879.rc979410836@nixpkgs.nixlore.dev>
+In-Reply-To: <192879.rc979393919@nixpkgs.nixlore.dev>
+References: <192879@nixpkgs.nixlore.dev> <192879.rc979393919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192889/commits/53077eb1be9da77cb117718b93594f2f3541fa2d
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192879#discussion_r979410836
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/code-server.nix | 12 +++++++++++-
- pkgs/servers/code-server/default.nix            |  3 +++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+> @@ -23,10 +23,7 @@ in
+>  {
+>    tensorflow-proto = doJailbreak (setTensorflowSourceRoot "tensorflow-proto" super.tensorflow-proto);
+>  
+> -  tensorflow = (setTensorflowSourceRoot "tensorflow" super.tensorflow).override {
+> -    # the "regular" Python package does not seem to include the binary library
+> -    libtensorflow = pkgs.libtensorflow-bin;
+> -  };
+> +  tensorflow = setTensorflowSourceRoot "tensorflow" super.tensorflow;
 
-diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
-index fa7d4a348c23..11601f6c3044 100644
---- a/nixos/modules/services/web-apps/code-server.nix
-+++ b/nixos/modules/services/web-apps/code-server.nix
-@@ -9,7 +9,17 @@ in {
-     services.code-server = {
-       enable = lib.mkEnableOption (lib.mdDoc "code-server");
- 
--      package = lib.mkPackageOptionMD pkgs "code-server" { };
-+      package = lib.mkPackageOptionMD pkgs "code-server" {
-+        example = ''
-+          pkgs.vscode-with-extensions.override {
-+            vscode = pkgs.code-server;
-+            vscodeExtensions = with pkgs.vscode-extensions; [
-+              bbenoist.nix
-+              dracula-theme.theme-dracula
-+            ];
-+          }
-+        '';
-+      };
- 
-       extraPackages = lib.mkOption {
-         default = [ ];
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index ac93ada2f2e5..1dca87d86439 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -287,6 +287,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tests = {
-       inherit (nixosTests) code-server;
-     };
-+    # vscode-with-extensions compatibility
-+    executableName = "code-server";
-+    longName = "Visual Studio Code Server";
-   };
- 
-   meta = {
+Your change + explanation in this file seems sane. imo you can go ahead and ignore the error. If someone needs the package they are welcome to fix it/check if it works.
