@@ -1,51 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: 4.2.2 -> 4.3.0
-Date: Sun, 25 Sep 2022 18:41:37 +0000
-Message-ID: <192924.patch.84bcdf9b771c@nixpkgs.nixlore.dev>
-In-Reply-To: <192924@nixpkgs.nixlore.dev>
-References: <192924@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] headphones: use other format
+Date: Sun, 25 Sep 2022 18:41:38 +0000
+Message-ID: <192923.patch.99e2cf4e9486@nixpkgs.nixlore.dev>
+In-Reply-To: <192923@nixpkgs.nixlore.dev>
+References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192924/commits/84bcdf9b771c67d80bb25499fc6b00de9a28b98d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/99e2cf4e9486607c9f392c0fd9b3e9110cf713dc
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/headphones/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 8d41b7488e4d..cd57796b0bc3 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -14,16 +14,16 @@ let
-   isCross = stdenv.hostPlatform != stdenv.buildPlatform;
- in rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "4.2.2";
-+  version = "4.3.0";
+diff --git a/pkgs/servers/headphones/default.nix b/pkgs/servers/headphones/default.nix
+index f39390f5ea92..9ebf04b80bdd 100644
+--- a/pkgs/servers/headphones/default.nix
++++ b/pkgs/servers/headphones/default.nix
+@@ -3,6 +3,7 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "headphones";
+   version = "0.6.0-beta.5";
++  format = "other";
  
    src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-vGKDngFYh24wwR5nAYEz1GXm+K4sqEBvOp9jsioE0wU=";
-+    sha256 = "sha256-PhzxWLkqsHU32vIZwHzdy86bwIzDDmnxp12PS774P3k=";
-   };
- 
--  cargoSha256 = "sha256-s2gQuLkPxKQceGl3II9D6vWisYgL+YCI/YhX+mSyPoo=";
-+  cargoSha256 = "sha256-tH566L0oHnI9mNp1KtJYaBaWCkiAOrtBYkfVSCA2N6w=";
- 
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
-@@ -48,7 +48,7 @@ in rustPlatform.buildRustPackage rec {
-   # generate the man page
-   + lib.optionalString (!isCross) ''
-     # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v4.2.2/.github/workflows/publish.yml#L131-L135
-+    # https://github.com/latex-lsp/texlab/blob/v4.3.0/.github/workflows/publish.yml#L131-L135
-     help2man --no-info "$out/bin/texlab" > texlab.1
-     installManPage texlab.1
-   '';
+     owner = "rembo10";
