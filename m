@@ -1,15 +1,40 @@
-From: "Weathercold" <Weathercold@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge staging-next-22.05 into staging-22.05
-Date: Sun, 25 Sep 2022 19:37:19 +0000
-Message-ID: <192934.patch.b22216e0db2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] linux: 4.14.291 -> 4.14.292
+Date: Sun, 25 Sep 2022 19:37:20 +0000
+Message-ID: <192934.patch.a43f29caf99d@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/b22216e0db2d5ba834400e8fa58cbca029e028b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/a43f29caf99d937a7fb1e3e5dd1850b10478aa9f
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b22216e0db2d5ba834400e8fa58cbca029e028b5 is a merge and has no patch of its own.]
+(cherry picked from commit 787baf24596a1538e453c94d1eee90aaf6536021)
+---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index cbcb2d04def4..71eaa0b5c23e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.291";
++  version = "4.14.292";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "15h76l81zn733g8dc6gsymf52nz325plhminv3m4x3klwhav34zc";
++    sha256 = "0zc97qy62dhc5xkjnvsfn4lpl4dgrj23hlxvxcr4cr8sj0hxzx3h";
+   };
+ } // (args.argsOverride or {}))
