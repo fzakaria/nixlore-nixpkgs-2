@@ -1,34 +1,17 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] linux_latest-libre: 18885 -> 18904
-Date: Sun, 25 Sep 2022 19:37:28 +0000
-Message-ID: <192934.patch.9a7a82b89999@nixpkgs.nixlore.dev>
-In-Reply-To: <192934@nixpkgs.nixlore.dev>
-References: <192934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbls: 1.56.2 -> 1.56.3
+Date: Sun, 25 Sep 2022 19:37:29 +0000
+Message-ID: <192836.c1257264159@nixpkgs.nixlore.dev>
+In-Reply-To: <192836@nixpkgs.nixlore.dev>
+References: <192836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/9a7a82b89999e5307fa62780d05df7e04919dad4
-X-GitHub-Login: Weathercold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192836#issuecomment-1257264159
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit afcc2dafdf7284c49081651780509a034b2498a0)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 1 package failed to build:
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 437366d1f6ec..6de38abd07f7 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "18885";
--    sha256 = "1ywd4bhjh6pqxvv20jgadmyvrcrdwf8333z8rzbjy6r0b4fggpra";
-+    rev = "18904";
-+    sha256 = "1l200abijg5y15h4vza86sirlcplm7iyhm3igdyxqj3s0169nck9";
-   }
- , ...
- }:
+Strange. The ofborg [build](https://logs.nix.ci/?key=nixos/nixpkgs.192836&attempt_id=30e16b3d-dfbc-40f8-850a-081bd844b395) on darwin succeeded. I can't test this out myself unfortunately.
