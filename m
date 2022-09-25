@@ -1,15 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-headers: 2021.06.30 -> 2022.05.18
-Date: Sun, 25 Sep 2022 01:45:50 +0000
-Message-ID: <182909.c1257098405@nixpkgs.nixlore.dev>
-In-Reply-To: <182909@nixpkgs.nixlore.dev>
-References: <182909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdlv: init at 1.8.0
+Date: Sun, 25 Sep 2022 16:53:14 +0000
+Message-ID: <182899.rc979431327@nixpkgs.nixlore.dev>
+In-Reply-To: <182899.rc978876974@nixpkgs.nixlore.dev>
+References: <182899@nixpkgs.nixlore.dev> <182899.rc978876974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182909#issuecomment-1257098405
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182899#discussion_r979431327
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like #192807 just updated opencl-headers to 2022.09.23 in staging, but it was a version bump that did not include the other changes here.
+> diff --git a/pkgs/development/tools/gdlv/default.nix b/pkgs/development/tools/gdlv/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "gdlv";
+> +  version = "1.8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "aarzilli";
+> +    repo = "${pname}";
+
+going with the latter, thanks for the review!
