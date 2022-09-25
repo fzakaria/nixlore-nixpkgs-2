@@ -1,17 +1,17 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Move user-defined -idirafter to the end of args
-Date: Sun, 25 Sep 2022 21:40:45 +0000
-Message-ID: <191903.c1257285263@nixpkgs.nixlore.dev>
-In-Reply-To: <191903@nixpkgs.nixlore.dev>
-References: <191903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_18: init at 1.8.1
+Date: Sun, 25 Sep 2022 21:45:50 +0000
+Message-ID: <191926.c1257286073@nixpkgs.nixlore.dev>
+In-Reply-To: <191926@nixpkgs.nixlore.dev>
+References: <191926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903#issuecomment-1257285263
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191926#issuecomment-1257286073
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is supposed to allow a user to break our "soft compiler sandbox" using -idirafter, right?
+Testset «channels» seems to fail on aarch64-linux
 
-No, it just copy behaviour of default clang/gcc. Details here: https://github.com/NixOS/nixpkgs/issues/190005, TLDR: user-defined `-idirafter` should go _after_ libc's include paths.
+This does break the build, though. Do we keep this as is or do we mark it as broken there?
