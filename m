@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: support machine protocol
-Date: Sun, 25 Sep 2022 21:25:39 +0000
-Message-ID: <191713.rc979463108@nixpkgs.nixlore.dev>
-In-Reply-To: <191713.rc978876818@nixpkgs.nixlore.dev>
-References: <191713@nixpkgs.nixlore.dev> <191713.rc978876818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move user-defined -idirafter to the end of args
+Date: Sun, 25 Sep 2022 21:40:45 +0000
+Message-ID: <191903.c1257285263@nixpkgs.nixlore.dev>
+In-Reply-To: <191903@nixpkgs.nixlore.dev>
+References: <191903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191713#discussion_r979463108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903#issuecomment-1257285263
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -670,7 +680,7 @@ in
->          concatMapStrings
->            (machine:
->              (concatStringsSep " " ([
-> -              "${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
-> +              "${machine.protocol}://${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
+> This is supposed to allow a user to break our "soft compiler sandbox" using -idirafter, right?
 
-If you set this via binfmt and nix.settings this shouldn't be required to configure extra.
+No, it just copy behaviour of default clang/gcc. Details here: https://github.com/NixOS/nixpkgs/issues/190005, TLDR: user-defined `-idirafter` should go _after_ libc's include paths.
