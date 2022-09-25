@@ -1,17 +1,20 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "jdheyburn" <jdheyburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] caddy: Omit `--adapter` from invocations if `null` supplied
-Date: Sat, 24 Sep 2022 16:58:39 +0000
-Message-ID: <153147.c1257015961@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 10:05:55 +0000
+Message-ID: <153147.c1257160209@nixpkgs.nixlore.dev>
 In-Reply-To: <153147@nixpkgs.nixlore.dev>
 References: <153147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1257015961
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153147#issuecomment-1257160209
+X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? The changes as implemented by @aanderse in https://github.com/NixOS/nixpkgs/commit/7556fd748a0ecfa311710aa2a0f07b9ad94a76dc lgtm.
-Would be nice to get this merged to get JSON working at all.
-Afterwards we can think about migrating the current nixos options to use JSON to allow for https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md
+@Sohalt It's still pending review from the reviewers.
+
+I managed to do config via Nix attributes to then convert to JSON via the below. The source is below too.
+
+- https://github.com/jdheyburn/nixos-configs/blob/main/modules/caddy/default.nix#L118-L150
+- https://github.com/NixOS/nixpkgs/issues/153142#issuecomment-1144021283
