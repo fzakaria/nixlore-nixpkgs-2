@@ -1,23 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: pass `SOURCE_DATE_EPOCH` to xsltproc
-Date: Sun, 25 Sep 2022 19:56:40 +0000
-Message-ID: <192743.rc979450618@nixpkgs.nixlore.dev>
-In-Reply-To: <192743.patch.1e589865f7bb@nixpkgs.nixlore.dev>
-References: <192743@nixpkgs.nixlore.dev> <192743.patch.1e589865f7bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.canonicaljson: 1.6.2 -> 1.6.3
+Date: Sun, 25 Sep 2022 19:57:41 +0000
+Message-ID: <192933.c1257267649@nixpkgs.nixlore.dev>
+In-Reply-To: <192933@nixpkgs.nixlore.dev>
+References: <192933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192743#discussion_r979450618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192933#issuecomment-1257267649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-> @@ -218,7 +218,7 @@ in python3.pkgs.buildPythonApplication rec {
->      # cannot find their neighbours (e.g. pdflatex doesn't find mktextfm).
->      # We can remove PATH= when those impurities are fixed.
->      # TODO: Is this still necessary when using texlive?
-> -    sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${lib.makeBinPath [ texlive coreutils gnused ]}')|" \
-> +    sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${lib.makeBinPath [ texlive coreutils gnused ]}', **(dict(filter(lambda v: v[0] == 'SOURCE_DATE_EPOCH', os.environ.items()))))|" \
+Result of `nixpkgs-review pr 192933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This line is very long and should have been split somewhere convenient.
+  8 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrixcli
+- python310Packages.canonicaljson
+- python310Packages.signedjson
+- python39Packages.canonicaljson
+- python39Packages.signedjson
