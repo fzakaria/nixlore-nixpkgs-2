@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rustc.x86_64-darwin` presumably failing on M1 machines
-Date: Fri, 23 Sep 2022 15:57:15 +0000
-Message-ID: <162137.c1256389460@nixpkgs.nixlore.dev>
-In-Reply-To: <162137@nixpkgs.nixlore.dev>
-References: <162137@nixpkgs.nixlore.dev>
+Subject: Re: OvenMediaEngine: 0.14.10
+Date: Sun, 25 Sep 2022 17:49:53 +0000
+Message-ID: <162446.closed.1664128193@nixpkgs.nixlore.dev>
+In-Reply-To: <162446@nixpkgs.nixlore.dev>
+References: <162446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162137#issuecomment-1256389460
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162446
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was expected, though keep in mind that we shouldn't ship this if we don't have to -- as it will probably sporadically crash.
+Closed.
