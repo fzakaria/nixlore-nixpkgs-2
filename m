@@ -1,43 +1,33 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "Robert Gerus" <ar@is-a.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: Fix compatibility for openssl 3
-Date: Sun, 25 Sep 2022 18:56:16 +0000
-Message-ID: <192930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: Fix compatibility for openssl 3
+Date: Sun, 25 Sep 2022 18:56:17 +0000
+Message-ID: <192930.patch.50d9d1bfeaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <192930@nixpkgs.nixlore.dev>
+References: <192930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192930/commits/50d9d1bfeaa9d8f62b1afe69f5a6838b8f527ab1
 X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This small change fixes compatibility with openssl-3, similar to https://github.com/NixOS/nixpkgs/pull/191494/files#diff-ef5b87e22a161b521260cae97b5d9433c7cf240f1e02cb9826f125a235c39b5fR56
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested by deploying it on my mastodon instance, and everything seems to be working fine.
-
+https://github.com/mastodon/mastodon/issues/17924
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192930
-base-commit: 503c6e967c029e30aaed94d7666c5546bdb7b21d
+ pkgs/servers/mastodon/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 17ecdc60ef93..a312ecb76da7 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -52,6 +52,9 @@ stdenv.mkDerivation rec {
+ 
+     buildPhase = ''
+       export HOME=$PWD
++      # This option is needed for openssl-3 compatibility
++      # Otherwise we encounter this upstream issue: https://github.com/mastodon/mastodon/issues/17924
++      export NODE_OPTIONS=--openssl-legacy-provider
+       fixup_yarn_lock ~/yarn.lock
+       yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
+       yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
