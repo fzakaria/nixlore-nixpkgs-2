@@ -1,125 +1,45 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nongnu-packages: updated 2022-09-25 (from overlay)
-Date: Sun, 25 Sep 2022 05:34:39 +0000
-Message-ID: <192853.patch.ecb60bd71d11@nixpkgs.nixlore.dev>
-In-Reply-To: <192853@nixpkgs.nixlore.dev>
-References: <192853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: fix deprecated gnome3 reference
+Date: Sun, 25 Sep 2022 05:41:21 +0000
+Message-ID: <192854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192853/commits/ecb60bd71d11b3bc897bdd1a9e33e24d48b58cb5
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192854
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/nongnu-generated.nix | 48 ++++++++++++-------
- 1 file changed, 31 insertions(+), 17 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-index 05b70b5728e3..591774ad714b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-@@ -49,10 +49,10 @@
-       elpaBuild {
-         pname = "annotate";
-         ename = "annotate";
--        version = "1.7.1";
-+        version = "1.7.2";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/annotate-1.7.1.tar";
--          sha256 = "0jyzx5z10mv9b134jz4hkp1mbc9f1ki794cr5na9zwvpd9q3j9iy";
-+          url = "https://elpa.nongnu.org/nongnu/annotate-1.7.2.tar";
-+          sha256 = "0vdpv8k1cvkn3cvsnxqv299gvp470ga2pgmfvdqi7k1vzypgpp57";
-         };
-         packageRequires = [];
-         meta = {
-@@ -199,10 +199,10 @@
-       elpaBuild {
-         pname = "boxquote";
-         ename = "boxquote";
--        version = "2.2";
-+        version = "2.3";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/boxquote-2.2.tar";
--          sha256 = "0vcqm78b5fsizkn2xalnzmdci5m02yxxypcr9q2sai04j7lhmwd9";
-+          url = "https://elpa.nongnu.org/nongnu/boxquote-2.3.tar";
-+          sha256 = "1d072qls4ywl71wi29khlq4w6yw9idp55vf811nvbmiihn6lwmiv";
-         };
-         packageRequires = [ cl-lib ];
-         meta = {
-@@ -1577,7 +1577,6 @@
-         };
-       }) {};
-     mentor = callPackage ({ async
--                          , cl-lib ? null
-                           , elpaBuild
-                           , emacs
-                           , fetchurl
-@@ -1587,12 +1586,12 @@
-       elpaBuild {
-         pname = "mentor";
-         ename = "mentor";
--        version = "0.3.5";
-+        version = "0.4";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/mentor-0.3.5.tar";
--          sha256 = "01zrvfk2njzyzjzkvp5hv5cjl1k1qjrila1ab4bv26gf6bkq5xh3";
-+          url = "https://elpa.nongnu.org/nongnu/mentor-0.4.tar";
-+          sha256 = "1n51yabm4npx62fpfn8rhky09x4y779ismdxa026fycy7va7ynzz";
-         };
--        packageRequires = [ async cl-lib emacs seq xml-rpc ];
-+        packageRequires = [ async emacs seq xml-rpc ];
-         meta = {
-           homepage = "https://elpa.gnu.org/packages/mentor.html";
-           license = lib.licenses.free;
-@@ -2348,10 +2347,10 @@
-       elpaBuild {
-         pname = "subed";
-         ename = "subed";
--        version = "1.0.8";
-+        version = "1.0.10";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/subed-1.0.8.tar";
--          sha256 = "05dx4ywma7n73d0cihf4v8ayihm7gmfqpzvdycq4yk0zkxb958z1";
-+          url = "https://elpa.nongnu.org/nongnu/subed-1.0.10.tar";
-+          sha256 = "08vw9sv2g76yj8sfnx53dd28zkj4s0842i7qi92jam993v9s8h0z";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -2500,6 +2499,21 @@
-           license = lib.licenses.free;
-         };
-       }) {};
-+    treeview = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
-+      elpaBuild {
-+        pname = "treeview";
-+        ename = "treeview";
-+        version = "1.1.1";
-+        src = fetchurl {
-+          url = "https://elpa.nongnu.org/nongnu/treeview-1.1.1.tar";
-+          sha256 = "0ryycz2n1kam3ji0ibpy99ll5l6xnx1mx9i9bgfvma61f0ppcppd";
-+        };
-+        packageRequires = [ emacs ];
-+        meta = {
-+          homepage = "https://elpa.gnu.org/packages/treeview.html";
-+          license = lib.licenses.free;
-+        };
-+      }) {};
-     tuareg = callPackage ({ caml, elpaBuild, emacs, fetchurl, lib }:
-       elpaBuild {
-         pname = "tuareg";
-@@ -2722,10 +2736,10 @@
-       elpaBuild {
-         pname = "xah-fly-keys";
-         ename = "xah-fly-keys";
--        version = "17.22.20220909110152";
-+        version = "18.1.20220921110635";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-17.22.20220909110152.tar";
--          sha256 = "1d8xkwcyd6dcxp926mwb8kgcpdqrcpmdv62ybdhx7izx0abia95y";
-+          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-18.1.20220921110635.tar";
-+          sha256 = "0nnd7jq1k62cgjb5y45jg6b76gvzyqh11kha7has4zipd52psvnj";
-         };
-         packageRequires = [ emacs ];
-         meta = {
+`gnome3` alias was changed from aliasing `gnome` to throwing which causes a nixos-rebuild issue.
+
+Related: #192681
+
+Diff: https://github.com/NixOS/nixpkgs/pull/192681/files#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3L518
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192854
+base-commit: 84e79cfbfcefbf90e71ed8921fb424d5cfc5211b
