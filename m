@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Sun, 25 Sep 2022 21:16:19 +0000
-Message-ID: <191532.rc979462272@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 21:20:21 +0000
+Message-ID: <191532.rc979462652@nixpkgs.nixlore.dev>
 In-Reply-To: <191532.rc978847362@nixpkgs.nixlore.dev>
 References: <191532@nixpkgs.nixlore.dev> <191532.rc978847362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r979462272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r979462652
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        # Auto-migrate on first run or if the package has changed
 
-I didn't look at paperless but could be that it has the same problem.
+There is no direct harm in running django migrations more often than necessary.
