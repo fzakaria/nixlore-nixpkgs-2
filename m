@@ -1,41 +1,74 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruff: init at 0.0.46
-Date: Sun, 25 Sep 2022 16:47:12 +0000
-Message-ID: <192913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruff: init at 0.0.46
+Date: Sun, 25 Sep 2022 16:47:13 +0000
+Message-ID: <192913.patch.c0fe1c0eaeb2@nixpkgs.nixlore.dev>
+In-Reply-To: <192913@nixpkgs.nixlore.dev>
+References: <192913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192913/commits/c0fe1c0eaeb21e4e5112d2754ff0cd2b0a21df0f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/charliermarsh/ruff
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192913
-base-commit: 5fa1488e2b0effad849125784310f17b16f59004
+ pkgs/development/tools/ruff/default.nix | 33 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/tools/ruff/default.nix
+
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+new file mode 100644
+index 000000000000..0da37f099cea
+--- /dev/null
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, CoreServices
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "ruff";
++  version = "0.0.46";
++
++  src = fetchFromGitHub {
++    owner = "charliermarsh";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "10khkcv2bjsxkwn18vkm025v2qxdiymy8gmky09xz37s51bysvlh";
++  };
++
++  cargoSha256 = "sha256-i0fQ8oEbZen9LD1dccXc4pczBMadP1/fk1cwaNKvVYQ=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    CoreServices
++    Security
++  ];
++
++  meta = with lib; {
++    description = "An extremely fast Python linter";
++    homepage = "https://github.com/charliermarsh/ruff";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a47449477019..11b2334506d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36273,6 +36273,10 @@ with pkgs;
+ 
+   rucksack = callPackage ../development/tools/rucksack { };
+ 
++  ruff = callPackage ../development/tools/ruff {
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
++  };
++
+   sam-ba = callPackage ../tools/misc/sam-ba { };
+ 
+   sndio = callPackage ../misc/sndio { };
