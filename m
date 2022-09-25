@@ -1,53 +1,15 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataexplorer: 3.6.2 -> 3.7.1
-Date: Sun, 25 Sep 2022 18:44:38 +0000
-Message-ID: <192926.patch.cdc6f4f1a517@nixpkgs.nixlore.dev>
-In-Reply-To: <192926@nixpkgs.nixlore.dev>
-References: <192926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python310Packages.docker: don't use a alias
+Date: Sun, 25 Sep 2022 18:48:05 +0000
+Message-ID: <192923.closed.1664131685@nixpkgs.nixlore.dev>
+In-Reply-To: <192923@nixpkgs.nixlore.dev>
+References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192926/commits/cdc6f4f1a51786f5b6a04490a34ea9a13708dba0
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `file.encoding=UTF-8` setting has been moved into the application
-itself. It is not needed any more to pass it via the `java` command
-line.
----
- .../science/electronics/dataexplorer/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-index 5745a43df26c..f8cecd5f73b5 100644
---- a/pkgs/applications/science/electronics/dataexplorer/default.nix
-+++ b/pkgs/applications/science/electronics/dataexplorer/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dataexplorer";
--  version = "3.6.2";
-+  version = "3.7.1";
- 
-   src = fetchurl {
-     url = "mirror://savannah/dataexplorer/dataexplorer-${version}-src.tar.gz";
--    sha256 = "sha256-2e8qeoJh7z/RIowMtAd8PGcMPck5H8iHqel6bW7EQ0E=";
-+    sha256 = "sha256-K1cxPWdVIC3Ae61H+iWzlaNWk3IBV6u9kypPTEeDeyU=";
-   };
- 
-   nativeBuildInputs = [ ant makeWrapper ];
-@@ -38,11 +38,11 @@ stdenv.mkDerivation rec {
-     # So we create our own wrapper, using similar cmdline args as upstream.
-     mkdir -p $out/bin
-     makeWrapper ${jre}/bin/java $out/bin/DataExplorer \
--      --add-flags "-Dfile.encoding=UTF-8 -Xms64m -Xmx3092m -jar $out/share/DataExplorer/DataExplorer.jar" \
-+      --add-flags "-Xms64m -Xmx3092m -jar $out/share/DataExplorer/DataExplorer.jar" \
-       --set SWT_GTK3 0
- 
-     makeWrapper ${jre}/bin/java $out/bin/DevicePropertiesEditor \
--      --add-flags "-Dfile.encoding=UTF-8 -Xms32m -Xmx512m -classpath $out/share/DataExplorer/DataExplorer.jar gde.ui.dialog.edit.DevicePropertiesEditor" \
-+      --add-flags "-Xms32m -Xmx512m -classpath $out/share/DataExplorer/DataExplorer.jar gde.ui.dialog.edit.DevicePropertiesEditor" \
-       --set SWT_GTK3 0 \
-       --set LIBOVERLAY_SCROLLBAR 0
- 
+Closed without merging.
