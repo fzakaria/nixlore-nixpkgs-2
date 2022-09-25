@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] authelia: init at 4.37.5
-Date: Sun, 25 Sep 2022 10:43:32 +0000
-Message-ID: <180469.c1257166302@nixpkgs.nixlore.dev>
-In-Reply-To: <180469@nixpkgs.nixlore.dev>
-References: <180469@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 13:49:36 +0000
+Message-ID: <180469.rc979409906@nixpkgs.nixlore.dev>
+In-Reply-To: <180469.rc974274386@nixpkgs.nixlore.dev>
+References: <180469@nixpkgs.nixlore.dev> <180469.rc974274386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#issuecomment-1257166302
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180469#discussion_r979409906
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat disappointing it doesn't support multiple webauthn devices at the same time.
+> diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
+> @@ -0,0 +1,89 @@
+> +{ lib, fetchFromGitHub, buildGoModule, installShellFiles, fetchurl }:
+> +
+> +buildGoModule rec {
+
+It has no support for the new format, indeed!
