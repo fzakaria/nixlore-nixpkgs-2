@@ -1,13 +1,13 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "subterfugue" <subterfugue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lapce: 0.1.2 -> unstable-2022-09-21
-Date: Sun, 25 Sep 2022 01:20:52 +0000
-Message-ID: <192163.rc979338635@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 02:47:50 +0000
+Message-ID: <192163.rc979345048@nixpkgs.nixlore.dev>
 In-Reply-To: <192163.rc977792552@nixpkgs.nixlore.dev>
 References: <192163@nixpkgs.nixlore.dev> <192163.rc977792552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163#discussion_r979338635
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192163#discussion_r979345048
+X-GitHub-Login: subterfugue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  cargoPatches = [ ./treesitterfix.patch ];
 
-Bumping again @SuperSandro2000 (if it's good please tell me how to merge it :pray:)
+If it's good, then he'll merge it. Usually only people who have write access to Nixpkgs can merge it, but anyone (?) can review.
