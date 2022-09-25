@@ -1,29 +1,39 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2022-09-22 -> 2022-09-24
-Date: Sun, 25 Sep 2022 17:37:45 +0000
-Message-ID: <192911.c1257241795@nixpkgs.nixlore.dev>
-In-Reply-To: <192911@nixpkgs.nixlore.dev>
-References: <192911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible-lint: 6.5.2 -> 6.7.0
+Date: Sun, 25 Sep 2022 17:41:19 +0000
+Message-ID: <192919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192911#issuecomment-1257241795
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192919
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-192911]$ ./results/exploitdb/bin/searchsploit Teleport v10.1.1
-[i] Found (#1): /nix/store/iprcxds75x0a6d3xd4846vqkglgz1x52-exploitdb-2022-09-24/share/exploitdb/files_exploits.csv
-[i] To remove this message, please edit "/nix/store/iprcxds75x0a6d3xd4846vqkglgz1x52-exploitdb-2022-09-24/share/exploitdb/.searchsploit_rc" for "files_exploits.csv" (package_array: exploitdb)
+###### Description of changes
 
-[i] Found (#1): /nix/store/iprcxds75x0a6d3xd4846vqkglgz1x52-exploitdb-2022-09-24/share/exploitdb/files_shellcodes.csv
-[i] To remove this message, please edit "/nix/store/iprcxds75x0a6d3xd4846vqkglgz1x52-exploitdb-2022-09-24/share/exploitdb/.searchsploit_rc" for "files_shellcodes.csv" (package_array: exploitdb)
+###### Things done
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
- Exploit Title                                                                                                                                                                                                                                                                                                                                               |  Path
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
-Teleport v10.1.1 - Remote Code Execution (RCE)                                                                                                                                                                                                                                                                                                               | multiple/remote/51019.txt
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
-Shellcodes: No Results
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192919
+base-commit: f2518402378a2825ebb750337a1a7adedde1132a
