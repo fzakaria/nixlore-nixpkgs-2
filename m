@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: fix tulir-telethon override
-Date: Sun, 25 Sep 2022 14:36:31 +0000
-Message-ID: <192891.merged.1664116591@nixpkgs.nixlore.dev>
-In-Reply-To: <192891@nixpkgs.nixlore.dev>
-References: <192891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiopg: 1.3.4 -> 1.3.5
+Date: Sun, 25 Sep 2022 14:37:17 +0000
+Message-ID: <192893.c1257209767@nixpkgs.nixlore.dev>
+In-Reply-To: <192893@nixpkgs.nixlore.dev>
+References: <192893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192893#issuecomment-1257209767
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f379c4b68edfda8326b1c4d173b75975668ded3.
+@GrahamcOfBorg eval
