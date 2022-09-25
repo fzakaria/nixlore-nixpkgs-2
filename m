@@ -1,25 +1,30 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: Add GNOME 43
-Date: Sun, 25 Sep 2022 19:54:46 +0000
-Message-ID: <192929.rc979450419@nixpkgs.nixlore.dev>
-In-Reply-To: <192929.patch.73e71f2ef9ba@nixpkgs.nixlore.dev>
-References: <192929@nixpkgs.nixlore.dev> <192929.patch.73e71f2ef9ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: move towards 3.1
+Date: Sun, 25 Sep 2022 19:55:00 +0000
+Message-ID: <192860.rc979450449@nixpkgs.nixlore.dev>
+In-Reply-To: <192860.patch.c5e2f3c06603@nixpkgs.nixlore.dev>
+References: <192860@nixpkgs.nixlore.dev> <192860.patch.c5e2f3c06603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192929#discussion_r979450419
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192860#discussion_r979450449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-> @@ -59,8 +59,9 @@ in rec {
->    gnome40Extensions = mapUuidNames (produceExtensionsList "40");
->    gnome41Extensions = mapUuidNames (produceExtensionsList "41");
->    gnome42Extensions = mapUuidNames (produceExtensionsList "42");
-> +  gnome43Extensions = mapUuidNames (produceExtensionsList "43");
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4855,7 +4855,13 @@ with pkgs;
+> [...]
+>    };
 >  
-> -  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions) [
-> +  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions // gnome43Extensions) [
+> -  asciidoctor = callPackage ../tools/typesetting/asciidoctor { };
+> +  asciidoctor = callPackage ../tools/typesetting/asciidoctor {
+> +    bundlerApp = bundlerApp.override {
+> +      # there is no particular reason to pick 3.1 specifically,
+> +      # but we don't want to be stuck on the currently-default 2.7:
+> +      ruby = ruby_3_1;
 
-Do we want to throw some of the older stuff out?
+```suggestion
+      ruby = ruby_3;
+```
+How about we add an alias for 3.X to not accidentally forget this for 3.2?
