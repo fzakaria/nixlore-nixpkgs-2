@@ -1,19 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.56.2 -> 1.56.3
-Date: Sun, 25 Sep 2022 19:47:43 +0000
-Message-ID: <192836.c1257265904@nixpkgs.nixlore.dev>
-In-Reply-To: <192836@nixpkgs.nixlore.dev>
-References: <192836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Add GNOME 43
+Date: Sun, 25 Sep 2022 19:54:46 +0000
+Message-ID: <192929.rc979450419@nixpkgs.nixlore.dev>
+In-Reply-To: <192929.patch.73e71f2ef9ba@nixpkgs.nixlore.dev>
+References: <192929@nixpkgs.nixlore.dev> <192929.patch.73e71f2ef9ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192836#issuecomment-1257265904
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192929#discussion_r979450419
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 1 package failed to build:
-> 
-> Strange. The ofborg [build](https://logs.nix.ci/?key=nixos/nixpkgs.192836&attempt_id=30e16b3d-dfbc-40f8-850a-081bd844b395) on darwin succeeded. I can't test this out myself unfortunately.
+> diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
+> @@ -59,8 +59,9 @@ in rec {
+>    gnome40Extensions = mapUuidNames (produceExtensionsList "40");
+>    gnome41Extensions = mapUuidNames (produceExtensionsList "41");
+>    gnome42Extensions = mapUuidNames (produceExtensionsList "42");
+> +  gnome43Extensions = mapUuidNames (produceExtensionsList "43");
+>  
+> -  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions) [
+> +  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions // gnome43Extensions) [
 
-Yes, it's really strange for me too. What can be wrong with my environment.
+Do we want to throw some of the older stuff out?
