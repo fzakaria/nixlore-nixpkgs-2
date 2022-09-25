@@ -1,81 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.typer: add optional-dependencies
-Date: Sun, 25 Sep 2022 15:03:13 +0000
-Message-ID: <192898.patch.4bb26cf7a178@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.pyunifiprotect: 4.2.0 -> 4.3.3
+Date: Sun, 25 Sep 2022 15:03:14 +0000
+Message-ID: <192898.patch.3c009ec99894@nixpkgs.nixlore.dev>
 In-Reply-To: <192898@nixpkgs.nixlore.dev>
 References: <192898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192898/commits/4bb26cf7a17844158b1eacb156aaea012443cc6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192898/commits/3c009ec99894f6c0913fa7d91f5fdc4e65f9a371
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typer/default.nix          | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ .../python-modules/pyunifiprotect/default.nix         | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index 2019a956ce54..35a946c6079b 100644
---- a/pkgs/development/python-modules/typer/default.nix
-+++ b/pkgs/development/python-modules/typer/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
+diff --git a/pkgs/development/python-modules/pyunifiprotect/default.nix b/pkgs/development/python-modules/pyunifiprotect/default.nix
+index 03070e5a3374..60a010aa0b05 100644
+--- a/pkgs/development/python-modules/pyunifiprotect/default.nix
++++ b/pkgs/development/python-modules/pyunifiprotect/default.nix
+@@ -3,6 +3,7 @@
+ , aiohttp
+ , aioshutil
  , buildPythonPackage
-+, colorama
- , fetchpatch
- , fetchPypi
- , flit-core
-@@ -23,7 +24,7 @@ buildPythonPackage rec {
++, dateparser
+ , fetchFromGitHub
+ , ipython
+ , orjson
+@@ -27,7 +28,7 @@
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LVcgpeY/c+rzHtqhX2q4fzXwaQ+MojMBfX0j10OpHXM=";
-+    hash = "sha256-LVcgpeY/c+rzHtqhX2q4fzXwaQ+MojMBfX0j10OpHXM=";
+ buildPythonPackage rec {
+   pname = "pyunifiprotect";
+-  version = "4.2.0";
++  version = "4.3.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -36,13 +37,12 @@ buildPythonPackage rec {
+     owner = "briis";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DBOPHeSEdM6cev2BZs1AwXmzNPVsekNklu9c+KhECiI=";
++    hash = "sha256-77vBKca4S0XEa5O4ntuBW8uEwVig7IBH6BX3QEmvHWc=";
    };
  
-   nativeBuildInputs = [
-@@ -34,14 +35,20 @@ buildPythonPackage rec {
-     click
-   ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--cov=pyunifiprotect --cov-append" ""
+-    substituteInPlace setup.cfg \
++      --replace "--cov=pyunifiprotect --cov-append" "" \
+       --replace "pydantic!=1.9.1" "pydantic"
+   '';
  
-+  passthru.optional-dependencies = {
-+    all = [
-+      colorama
-+      shellingham
-+      rich
-+    ];
-+  };
-+
-   checkInputs = [
--    pytestCheckHook
--    pytest-xdist
--    pytest-sugar
--    shellingham
--    rich
-     coverage # execs coverage in tests
+@@ -50,6 +50,7 @@ buildPythonPackage rec {
+     aiofiles
+     aiohttp
+     aioshutil
++    dateparser
+     orjson
+     packaging
+     pillow
+@@ -57,7 +58,7 @@ buildPythonPackage rec {
+     pyjwt
+     pytz
+     typer
 -  ];
-+    pytest-sugar
-+    pytest-xdist
-+    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.all;
++  ] ++ typer.optional-dependencies.all;
  
-   preCheck = ''
-     export HOME=$(mktemp -d);
-@@ -54,10 +61,12 @@ buildPythonPackage rec {
-     "test_install_completion"
-   ];
- 
--  pythonImportsCheck = [ "typer" ];
-+  pythonImportsCheck = [
-+    "typer"
-+  ];
- 
-   meta = with lib; {
--    description = "Python library for building CLI applications";
-+    description = "Library for building CLI applications";
-     homepage = "https://typer.tiangolo.com/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ winpat ];
+   passthru.optional-dependencies = {
+     shell = [
