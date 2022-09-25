@@ -1,23 +1,21 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: re-allow overriding of docker components
-Date: Sun, 25 Sep 2022 20:20:35 +0000
-Message-ID: <192887.rc979453172@nixpkgs.nixlore.dev>
-In-Reply-To: <192887.rc979452876@nixpkgs.nixlore.dev>
-References: <192887@nixpkgs.nixlore.dev> <192887.rc979452876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.luftdaten: 0.7.2 -> 0.7.3
+Date: Sun, 25 Sep 2022 20:21:29 +0000
+Message-ID: <192936.c1257271846@nixpkgs.nixlore.dev>
+In-Reply-To: <192936@nixpkgs.nixlore.dev>
+References: <192936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192887#discussion_r979453172
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192936#issuecomment-1257271846
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -144,6 +144,9 @@ rec {
->      pname = "docker";
->      inherit version;
->  
-> +    # below inherits allow overriding of docker components
-> +    inherit docker-runc docker-containerd docker-proxy docker-tini moby;
+Result of `nixpkgs-review pr 192936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-you're right, seems that i missed that; i'll change it to only inherit moby.
+  3 packages built:
+
+- home-assistant-component-tests.luftdaten
+- python310Packages.luftdaten
+- python39Packages.luftdaten
