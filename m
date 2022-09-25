@@ -1,40 +1,41 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] linux/hardened/patches/5.4: 5.4.211-hardened1 -> 5.4.212-hardened1
-Date: Sun, 25 Sep 2022 19:37:34 +0000
-Message-ID: <192934.patch.74a002d89333@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] fava: 1.22.2 -> 1.22.3
+Date: Sun, 25 Sep 2022 19:37:35 +0000
+Message-ID: <192934.patch.376b55df244c@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/74a002d89333d3dd7a58f9ef0de8b087d4a2fb86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/376b55df244cec58a841eaf5a320de0c2c4d1409
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f1aca42d0166f87fd098920141f79f9dc07b9cc)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Fixes CVE-2022-2589.
+https://github.com/beancount/fava/compare/v1.22.2...v1.22.3
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 52540647c46e..f42c979417a7 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.211-hardened1.patch",
--            "sha256": "061c1c3ha88798l9q3n2dd3ankvw0hlz8f8cisxljpzfj4napk8z",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.211-hardened1/linux-hardened-5.4.211-hardened1.patch"
-+            "name": "linux-hardened-5.4.212-hardened1.patch",
-+            "sha256": "0vdx78n1aggyfia017h40k6xg7bd2spcv3s4m0kiq693skxzlh4x",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.212-hardened1/linux-hardened-5.4.212-hardened1.patch"
-         },
--        "sha256": "1v1dgsk66fi6x6v9k6hg9ik3f3b3pv7a3gk8mybmgm9cnx0k5d5z",
--        "version": "5.4.211"
-+        "sha256": "1hngr4hsrcd6hmlyvc3msy5racniav2jagp5abmp7xsxv0yjxiq9",
-+        "version": "5.4.212"
-     }
- }
+(cherry picked from commit 06e4f6fd65963d96bd8078026a793173d4bd615d)
+---
+ pkgs/applications/office/fava/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index 27281b5d5264..10cd1e998504 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -2,12 +2,12 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.22.2";
++  version = "1.22.3";
+   format = "pyproject";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Oarh0a0q+PYFojsYmdX763vFRSQhtm09z4ruSxXDpSA=";
++    sha256 = "sha256-e8/VOn0WmrUO69x/4hKGtgKuj11U1Qv7OUhfOL/p5Ds=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
