@@ -1,51 +1,41 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamdeck-ui: 2.0.4 -> 2.0.6
-Date: Sun, 25 Sep 2022 10:33:33 +0000
-Message-ID: <192872.patch.d1f775497841@nixpkgs.nixlore.dev>
-In-Reply-To: <192872@nixpkgs.nixlore.dev>
-References: <192872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notepad-next: 0.5.4 -> 0.5.5
+Date: Sun, 25 Sep 2022 10:34:10 +0000
+Message-ID: <192873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192872/commits/d1f77549784162e455d06535611610727ca908f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192873
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/streamdeck-ui/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-index 141652e63d69..be98b3713867 100644
---- a/pkgs/applications/misc/streamdeck-ui/default.nix
-+++ b/pkgs/applications/misc/streamdeck-ui/default.nix
-@@ -11,13 +11,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamdeck-ui";
--  version = "2.0.4";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "timothycrosley";
-     rev = "v${version}";
--    hash = "sha256-NV4BkHEgfxIOuLfmn0vcPNqivmHLD6v7jLdLZgnrb0Q=";
-+    sha256 = "sha256-5dk+5oefg5R68kv038gsZ2p5ixmpj/vBLBp/V7Sdos8=";
-   };
- 
-   desktopItems = [ (makeDesktopItem {
-@@ -33,11 +33,7 @@ python3Packages.buildPythonApplication rec {
-   postInstall =
-     let
-       udevRules = ''
--        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0060", TAG+="uaccess"
--        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0063", TAG+="uaccess"
--        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006c", TAG+="uaccess"
--        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="006d", TAG+="uaccess"
--        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", ATTRS{idProduct}=="0080", TAG+="uaccess"
-+        SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
-       '';
-     in
-       ''
+Updated to latest
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192873
+base-commit: 6618c0066020ab6d980eaa37d03be0f89df16fc1
