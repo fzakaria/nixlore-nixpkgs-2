@@ -1,21 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.4.3.1 -> 4.4.5
-Date: Sun, 25 Sep 2022 01:37:00 +0000
-Message-ID: <189406.r1119360487@nixpkgs.nixlore.dev>
-In-Reply-To: <189406@nixpkgs.nixlore.dev>
-References: <189406@nixpkgs.nixlore.dev>
+Subject: Re: SFTP deployment is boken in JetBrains IDEs on unstable (since 2022.2 versions)
+Date: Sun, 25 Sep 2022 02:39:24 +0000
+Message-ID: <189298.c1257105800@nixpkgs.nixlore.dev>
+In-Reply-To: <189298@nixpkgs.nixlore.dev>
+References: <189298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189406#pullrequestreview-1119360487
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189298#issuecomment-1257105800
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tested the GUI version on x86_64 NixOS master, with my existing data, and I did not see issues.
-
-Update: no issues with the `nox` version and webui either.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+Hi @NetaliDev, the mentioned PR has been merged. Could you check if the issue was fixed?
