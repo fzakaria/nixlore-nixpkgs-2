@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: cleanup
-Date: Thu, 22 Sep 2022 09:24:53 +0000
-Message-ID: <169566.merged.1663838693@nixpkgs.nixlore.dev>
-In-Reply-To: <169566@nixpkgs.nixlore.dev>
-References: <169566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muon: init at unstable-2022-09-24
+Date: Sun, 25 Sep 2022 00:47:34 +0000
+Message-ID: <169961.c1257092384@nixpkgs.nixlore.dev>
+In-Reply-To: <169961@nixpkgs.nixlore.dev>
+References: <169961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169961#issuecomment-1257092384
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16bb7a838f85e21516acca9da7f2b0b3221fe0c6.
+I believe this is good enough for now.
