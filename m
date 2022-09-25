@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb_lite: 7.5.3 -> 7.6.0
-Date: Sat, 24 Sep 2022 00:45:18 +0000
-Message-ID: <188725.merged.1663980318@nixpkgs.nixlore.dev>
-In-Reply-To: <188725@nixpkgs.nixlore.dev>
-References: <188725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installation-cd: Build Graphical ISOs for aarch64
+Date: Sun, 25 Sep 2022 07:58:38 +0000
+Message-ID: <188619.r1119383038@nixpkgs.nixlore.dev>
+In-Reply-To: <188619@nixpkgs.nixlore.dev>
+References: <188619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188725
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188619#pullrequestreview-1119383038
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e90cd16d2cfeba7cbf474f6f21e63149bbf307.
+Approved.
+
+changes LGTM
+
+anything else we need to do before merging?
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
