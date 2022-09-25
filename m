@@ -1,33 +1,21 @@
 From: "Baitinq" <Baitinq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: users.user."user".openssh.authorizedKeys.keys doesnt have expected behaviour
-Date: Sun, 25 Sep 2022 10:42:11 +0000
-Message-ID: <192598.c1257166099@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 11:28:09 +0000
+Message-ID: <192598.c1257173691@nixpkgs.nixlore.dev>
 In-Reply-To: <192598@nixpkgs.nixlore.dev>
 References: <192598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192598#issuecomment-1257166099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192598#issuecomment-1257173691
 X-GitHub-Login: Baitinq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you look at sshd.service logs to see if there is an error when you try to login with a key?
+SOLUTION:
 
-> This option works for everyone AFAIK.
-
-Hi @rapenne-s , thank you for your help, it seems like the problem was:
+Turns out I had to add this to the hardware configuration as to fix tmpfs / permissions:
 
 ```
-Authentication refused: bad ownership or modes for directory /
+fileSystems."/".options = [ "defaults" "mode=755" ];
 ```
-
-Ive checked for how to fix this error and run the following commands:
-```
-chmod go-w /home/user
-chmod 700 /home/user/.ssh
-```
-
-But it seems like that hasnt resolved the issue. Does this have anything to do with nix's store permissions?
-
-EDIT: Im running with / as tmpfs, could that be part of the problem?
