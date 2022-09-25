@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.zope-cachedescriptors: 4.3.1 -> 4.4
-Date: Sun, 25 Sep 2022 18:40:47 +0000
-Message-ID: <192923.patch.c5e5fe9754a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.zope-hookable: 5.1.0 -> 5.2
+Date: Sun, 25 Sep 2022 18:40:48 +0000
+Message-ID: <192923.patch.cef001745909@nixpkgs.nixlore.dev>
 In-Reply-To: <192923@nixpkgs.nixlore.dev>
 References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/c5e5fe9754a3a67bd07eff5845437e8bd0dfd14f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/cef001745909ce1ca314e4c72d63a2ecf6fd8fc6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope-cachedescriptors/default.nix          | 4 ++--
+ pkgs/development/python-modules/zope-hookable/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-cachedescriptors/default.nix b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-index 4cbf9386b6cb..7696e078343e 100644
---- a/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-+++ b/pkgs/development/python-modules/zope-cachedescriptors/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/zope-hookable/default.nix b/pkgs/development/python-modules/zope-hookable/default.nix
+index 993568f6ffd9..f1bc3bf72f74 100644
+--- a/pkgs/development/python-modules/zope-hookable/default.nix
++++ b/pkgs/development/python-modules/zope-hookable/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "zope-cachedescriptors";
--  version = "4.3.1";
-+  version = "4.4";
- 
-   format = "setuptools";
+   pname = "zope-hookable";
+-  version = "5.1.0";
++  version = "5.2";
  
    src = fetchPypi {
-     pname = "zope.cachedescriptors";
+     pname = "zope.hookable";
      inherit version;
--    sha256 = "1f4d1a702f2ea3d177a1ffb404235551bb85560100ec88e6c98691734b1d194a";
-+    sha256 = "sha256-1FxIdIb334HymS8aAJEmJL93JZ2DxdmKp2tnhxbj0Ro=";
+-    sha256 = "8fc3e6cd0486c6af48e3317c299def719b57538332a194e0b3bc6a772f4faa0e";
++    sha256 = "sha256-TDAYvPKznPXMz0CCb3mbS4wUAFbbeA+WywyjMqJDvSk=";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ zope_testing ];
