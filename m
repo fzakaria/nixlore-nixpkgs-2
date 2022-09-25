@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Sun, 25 Sep 2022 11:48:58 +0000
-Message-ID: <169447.rc979396459@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 11:53:02 +0000
+Message-ID: <169447.rc979397051@nixpkgs.nixlore.dev>
 In-Reply-To: <169447.rc960326581@nixpkgs.nixlore.dev>
 References: <169447@nixpkgs.nixlore.dev> <169447.rc960326581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r979396459
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r979397051
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  sourceRoot = "source/peazip-sources";
 
-"source" is just default value for `src.name`, but someone can override `src` with some custom `name`, in such case `sourceRoot` will be broken.
+We are not overriding it here tho.
