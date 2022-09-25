@@ -1,27 +1,17 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] streamdeck-ui: 2.0.4 -> 2.0.6
-Date: Sun, 25 Sep 2022 15:50:33 +0000
-Message-ID: <192872.rc979424176@nixpkgs.nixlore.dev>
-In-Reply-To: <192872.rc979422552@nixpkgs.nixlore.dev>
-References: <192872@nixpkgs.nixlore.dev> <192872.rc979422552@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 15:50:59 +0000
+Message-ID: <192872.c1257222090@nixpkgs.nixlore.dev>
+In-Reply-To: <192872@nixpkgs.nixlore.dev>
+References: <192872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192872#discussion_r979424176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192872#issuecomment-1257222090
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-> @@ -11,13 +11,13 @@
-> [...]
-> +  version = "2.0.6";
->  
->    src = fetchFromGitHub {
->      repo = pname;
->      owner = "timothycrosley";
->      rev = "v${version}";
-> -    hash = "sha256-NV4BkHEgfxIOuLfmn0vcPNqivmHLD6v7jLdLZgnrb0Q=";
-> +    sha256 = "sha256-5dk+5oefg5R68kv038gsZ2p5ixmpj/vBLBp/V7Sdos8=";
+> Sorry, hit the button too soon. You'll want to update the package udev rules to the new recommendation as of 2.0.5: [timothycrosley/streamdeck-ui@0ed0742](https://github.com/timothycrosley/streamdeck-ui/commit/0ed07427dd1faa5933a5e9764adaf9b1ff6dfce8)
 
-I use lib.fakeShaXXX for getting the new hashes which wasn't working with hash why I changed it.
+Thanks for pointing out, not seen the change. Fixed it :)
