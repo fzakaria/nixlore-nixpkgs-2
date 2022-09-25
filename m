@@ -1,46 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python310Packages.ujson: 5.4.0 -> 5.5.0
-Date: Sun, 25 Sep 2022 18:41:19 +0000
-Message-ID: <192923.patch.3bc2615c681d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.pytest-logdog: propagate setuptools
+Date: Sun, 25 Sep 2022 18:41:20 +0000
+Message-ID: <192923.patch.606d511ef6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <192923@nixpkgs.nixlore.dev>
 References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/3bc2615c681d9c25b5eba75cbd2b050133813ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/606d511ef6e4081ab5baaa4d7d98eaa19b9e26b2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Uses pkg_resources, but does not declare a dependency on it.
 ---
- pkgs/development/python-modules/ujson/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pytest-logdog/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
-index ee2fede8e9f8..15e71e9544d9 100644
---- a/pkgs/development/python-modules/ujson/default.nix
-+++ b/pkgs/development/python-modules/ujson/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPyPy
+diff --git a/pkgs/development/python-modules/pytest-logdog/default.nix b/pkgs/development/python-modules/pytest-logdog/default.nix
+index c626a1cfac9e..bba0f092fd3f 100644
+--- a/pkgs/development/python-modules/pytest-logdog/default.nix
++++ b/pkgs/development/python-modules/pytest-logdog/default.nix
+@@ -4,6 +4,7 @@
+ , pytest
  , pytestCheckHook
  , pythonOlder
++, setuptools
  , setuptools-scm
-@@ -9,12 +8,12 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "ujson";
--  version = "5.4.0";
--  disabled = isPyPy || pythonOlder "3.7";
-+  version = "5.5.0";
-+  disabled = pythonOlder "3.7";
+@@ -31,6 +32,9 @@ buildPythonPackage rec {
+     pytest
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-a5U+CUQeMHUEEwdV5b1rFYUBeNWR9mKSu6RgjE9/mwA=";
-+    sha256 = "sha256-slB3qXHH2ke9aEapEqdH9pY3dtkHIMiGA7G1XYF5B4A=";
-   };
++  propagatedBuildInputs = [
++    setuptools
++  ];
  
-   nativeBuildInputs = [
+   checkInputs = [
+     pytestCheckHook
