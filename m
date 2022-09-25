@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-22.05] gzip: build and install zless which went missing in gzip-1.12
-Date: Sun, 25 Sep 2022 08:20:47 +0000
-Message-ID: <192862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzip: build and install zless which went missing in gzip-1.12
+Date: Sun, 25 Sep 2022 08:20:48 +0000
+Message-ID: <192862.patch.0b8395c247a2@nixpkgs.nixlore.dev>
+In-Reply-To: <192862@nixpkgs.nixlore.dev>
+References: <192862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192862/commits/0b8395c247a2accb75fcbb5b10b668cba1443721
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-22.05`, triggered by a label in #187701.
+Fixes https://github.com/NixOS/nixpkgs/issues/187697
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 23e5407bd45f0364263d53b534bf2823abd9e24d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192862
-base-commit: c61d6c467156ded8a079b7c45aee12b41ab4d6a9
+ pkgs/tools/compression/gzip/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index bd28ca63e80a..771188a98cd9 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -24,7 +24,14 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ xz.bin ];
+ 
+-  makeFlags = [ "SHELL=/bin/sh" "GREP=grep" ];
++  makeFlags = [
++    "SHELL=/bin/sh"
++    "GREP=grep"
++    # gzip 1.12 doesn't build `zless` unless it can find `less`, but we
++    # can avoid having `less` as a build input if we just override these.
++    "ZLESS_MAN=zless.1"
++    "ZLESS_PROG=zless"
++  ];
+ 
+   # Many gzip executables are shell scripts that depend upon other gzip
+   # executables being in $PATH.  Rather than try to re-write all the
