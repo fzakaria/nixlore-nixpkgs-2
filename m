@@ -1,15 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gallia: init at 1.0.3
-Date: Sun, 25 Sep 2022 20:52:54 +0000
-Message-ID: <191802.merged.1664139174@nixpkgs.nixlore.dev>
-In-Reply-To: <191802@nixpkgs.nixlore.dev>
-References: <191802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-icon-theme: 2022-02-28 -> 2022-09-20
+Date: Sun, 25 Sep 2022 21:03:51 +0000
+Message-ID: <192006.rc979461009@nixpkgs.nixlore.dev>
+In-Reply-To: <192006.patch.f1b8468556ee@nixpkgs.nixlore.dev>
+References: <192006@nixpkgs.nixlore.dev> <192006.patch.f1b8468556ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192006#discussion_r979461009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a891d3648215f79e6272f70495c89647f2cb2c9.
+> diff --git a/pkgs/data/icons/fluent-icon-theme/default.nix b/pkgs/data/icons/fluent-icon-theme/default.nix
+> @@ -1,73 +1,60 @@
+> [...]
+> +  fetchFromGitHub,
+> +  gtk3,
+> +  hicolor-icon-theme,
+> +  jdupes,
+> +  roundedIcons ? false,
+> +  blackPanelIcons ? false,
+> +  colorVariants ? [],
+> +}: let
+
+```suggestion
+{ lib
+, stdenvNoCC
+, fetchFromGitHub
+, gtk3
+, hicolor-icon-theme
+, jdupes
+, roundedIcons ? false
+, blackPanelIcons ? false
+, colorVariants ? []
+}:
+
+let
+```
+nixpkgs is not using alejandra and it is incompatible with nixpkgs-fmt and nix-fmt.
