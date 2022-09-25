@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cadical: 1.5.0 -> 1.5.3
-Date: Sun, 25 Sep 2022 15:38:35 +0000
-Message-ID: <192885.r1119424258@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 15:38:40 +0000
+Message-ID: <192885.merged.1664120320@nixpkgs.nixlore.dev>
 In-Reply-To: <192885@nixpkgs.nixlore.dev>
 References: <192885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192885#pullrequestreview-1119424258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192885
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as b5d72e179c95c11feeeab271d086da8f44c64684.
