@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.virtualenv: 20.15.1 -> 20.16.5
-Date: Sun, 25 Sep 2022 18:40:35 +0000
-Message-ID: <192923.patch.94b9a0dff184@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.w3lib: 1.22.0 -> 2.0.1
+Date: Sun, 25 Sep 2022 18:40:36 +0000
+Message-ID: <192923.patch.d4f6da468b88@nixpkgs.nixlore.dev>
 In-Reply-To: <192923@nixpkgs.nixlore.dev>
 References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/94b9a0dff184b2d7e8468b6e9a2e25c7ff8c000d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/d4f6da468b881e0b1ee6efb26b04661452804d02
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
+ pkgs/development/python-modules/w3lib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index 3fba7cdb50c5..f0b365761f6c 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/python-modules/w3lib/default.nix b/pkgs/development/python-modules/w3lib/default.nix
+index d7074269e6a9..9c98f4d0926c 100644
+--- a/pkgs/development/python-modules/w3lib/default.nix
++++ b/pkgs/development/python-modules/w3lib/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "virtualenv";
--  version = "20.15.1";
-+  version = "20.16.5";
+   pname = "w3lib";
+-  version = "1.22.0";
++  version = "2.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-KIFxE0ov87+xovVPEZ53zRuBwp/BJlojVvPo0Ux9WMQ=";
-+    sha256 = "sha256-In6huZlP3F6jGXe6M4PvKW10cuqFvp1nMuQqkcBOgNo=";
+-    sha256 = "1pv02lvvmgz2qb61vz1jkjc04fgm4hpfvaj5zm4i3mjp64hd1mha";
++    sha256 = "sha256-E98V+MF7Fj3g/V+qiSwa0UPhkN/L25hTS7l16zfGx9Y=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [ six ];
