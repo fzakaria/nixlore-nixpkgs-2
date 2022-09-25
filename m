@@ -1,22 +1,43 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appflowy: 0.0.4 -> 0.0.6.2
-Date: Sun, 25 Sep 2022 18:55:54 +0000
-Message-ID: <192921.r1119440417@nixpkgs.nixlore.dev>
-In-Reply-To: <192921@nixpkgs.nixlore.dev>
-References: <192921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: Fix compatibility for openssl 3
+Date: Sun, 25 Sep 2022 18:56:16 +0000
+Message-ID: <192930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192921#pullrequestreview-1119440417
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192930
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to find a way to alias a lib to a new name, appflowy require the `libkeybinder-3.0.so.0` lib, but the nix dependency provided by the [`keybinder`](https://search.nixos.org/packages?channel=22.05&from=0&size=50&sort=relevance&type=packages&query=libkeybinder) package is called `libkeybinder.so.0`
+###### Description of changes
 
-Error message from `nix-build -A appflowy`
-```
-error: auto-patchelf could not satisfy dependency libkeybinder-3.0.so.0 wanted by /nix/store/nlp3bqba3cq7a8j0nszff62qnbqqnxyj-appflowy-0.0.5.2/opt/lib/libhotkey_manager_plugin.so
-```
+This small change fixes compatibility with openssl-3, similar to https://github.com/NixOS/nixpkgs/pull/191494/files#diff-ef5b87e22a161b521260cae97b5d9433c7cf240f1e02cb9826f125a235c39b5fR56
 
-**EDIT:** I find the issue, i just replace the `keybinder` package by `keybinder3`
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Tested by deploying it on my mastodon instance, and everything seems to be working fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192930
+base-commit: 503c6e967c029e30aaed94d7666c5546bdb7b21d
