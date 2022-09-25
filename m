@@ -1,52 +1,49 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtool: improve cross-compilation support
-Date: Sun, 25 Sep 2022 11:22:40 +0000
-Message-ID: <192878.patch.9e9596dc3c7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ttmkfdir: fix cross-compilation
+Date: Sun, 25 Sep 2022 11:22:41 +0000
+Message-ID: <192878.patch.968cde23a669@nixpkgs.nixlore.dev>
 In-Reply-To: <192878@nixpkgs.nixlore.dev>
 References: <192878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192878/commits/9e9596dc3c7d828c9f155ee3e7a214d35db7fe86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192878/commits/968cde23a669b858073c2cc392e64737c18caacf
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/libtool/libtool2.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/ttmkfdir/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index 8625a421af64..9b0e39a31087 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, fetchpatch, autoconf, automake, m4, perl, help2man
- , runtimeShell
-+, pkgsHostTarget
- , file
- }:
+diff --git a/pkgs/tools/misc/ttmkfdir/default.nix b/pkgs/tools/misc/ttmkfdir/default.nix
+index 77bc9f172c6f..e5c5ae7d41f2 100644
+--- a/pkgs/tools/misc/ttmkfdir/default.nix
++++ b/pkgs/tools/misc/ttmkfdir/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, freetype, fontconfig, libunwind, libtool, flex, bison }:
++{ lib, stdenv, fetchurl, freetype, libtool, flex, bison, pkg-config }:
  
-@@ -8,7 +9,13 @@
- # cgit) that are needed here should be included directly in Nixpkgs as
- # files.
+ stdenv.mkDerivation {
+   pname = "ttf-mkfontdir";
+@@ -20,11 +20,19 @@ stdenv.mkDerivation {
+       ./cstring.patch # also fixes some other compilation issues (freetype includes)
+     ];
  
--stdenv.mkDerivation rec {
-+# Using pkgsHostTarget.targetPackages.stdenv.mkDerivation here, because
-+# libtool does not support build/host/target as we know it. We have to
-+# configure libtool with --host=$target and make sure only the target C
-+# compiler is available during the configure, because otherwise libtool will
-+# attempt to call the x86 compiler when it is used to cross-compile something.
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "libtool " "libtool --tag=CXX " \
++      --replace "CXX=" "#CXX=" \
++      --replace "freetype-config" "${stdenv.cc.targetPrefix}pkg-config freetype2"
++  '';
 +
-+pkgsHostTarget.targetPackages.stdenv.mkDerivation rec {
-   pname = "libtool";
-   version = "2.4.7";
+   preInstall = ''
+     mkdir -p $out; makeFlags="DESTDIR=$out BINDIR=/bin"
+   '';
  
-@@ -74,5 +81,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = platforms.unix;
-+    # Actually cross-compiling libtool is broken
-+    broken = stdenv.buildPlatform != stdenv.hostPlatform;
-   };
- }
+-  buildInputs = [freetype fontconfig libunwind libtool flex bison];
++  nativeBuildInputs = [ libtool flex bison pkg-config ];
++  buildInputs = [ freetype ];
+ 
+   meta = {
+     description = "Create fonts.dir for TTF font directory";
