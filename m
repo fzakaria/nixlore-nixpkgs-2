@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bind: 9.18.6 -> 9.18.7
-Date: Sun, 25 Sep 2022 22:30:23 +0000
-Message-ID: <192965.patch.be25f2977634@nixpkgs.nixlore.dev>
-In-Reply-To: <192965@nixpkgs.nixlore.dev>
-References: <192965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtracefs: 1.4.2 -> 1.5.0
+Date: Sun, 25 Sep 2022 22:33:53 +0000
+Message-ID: <192963.r1119461737@nixpkgs.nixlore.dev>
+In-Reply-To: <192963@nixpkgs.nixlore.dev>
+References: <192963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192965/commits/be25f297763459945740e784576528d1e6fb9076
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192963#pullrequestreview-1119461737
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6fe6e968b1384e14c3d00db0e0eb257bc9fb1fd)
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 26f17451e0d9..697796590c7d 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.6";
-+  version = "9.18.7";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-1DoP7QPHdNFoXSA1mCGMC3d0qI/MOQoBcHENX+t/v/E=";
-+    sha256 = "sha256-nirPFpj0nXCtEv+6057GcWp9pSTp69mEKcfHC6EmKYE=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+- [Changelog](https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/tag/?h=libtracefs-1.5.0)
+- Tested by running `trace-cmd record/report` and opening a trace in `kernelshark`.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
