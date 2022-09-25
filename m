@@ -1,15 +1,21 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sbcl=5F2=5F1=5F10,_sbcl=5F2=5F1=5F11:_fix_build?= =?utf-8?q?_on_arm64-darwin_(-fno-common_fall=E2=80=A6?=
-Date: Sun, 25 Sep 2022 20:31:52 +0000
-Message-ID: <182377.c1257273553@nixpkgs.nixlore.dev>
-In-Reply-To: <182377@nixpkgs.nixlore.dev>
-References: <182377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pomodoro: init at 0.1.0
+Date: Sun, 25 Sep 2022 20:40:23 +0000
+Message-ID: <182212.rc979457817@nixpkgs.nixlore.dev>
+In-Reply-To: <182212.patch.37b39a41a58b@nixpkgs.nixlore.dev>
+References: <182212@nixpkgs.nixlore.dev> <182212.patch.37b39a41a58b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182377#issuecomment-1257273553
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182212#discussion_r979457817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you 👍
+> diff --git a/pkgs/applications/misc/pomodoro/default.nix b/pkgs/applications/misc/pomodoro/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, fetchFromGitHub, rustPlatform }:
+
+```suggestion
+{ lib, fetchFromGitHub, rustPlatform, Foundation }:
+```
