@@ -1,41 +1,54 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python310Packages.docker: don't use a alias
-Date: Sun, 25 Sep 2022 18:39:58 +0000
-Message-ID: <192923@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.seaborn: 0.11.2 -> 0.12.0
+Date: Sun, 25 Sep 2022 18:39:59 +0000
+Message-ID: <192923.patch.ff383555f59c@nixpkgs.nixlore.dev>
+In-Reply-To: <192923@nixpkgs.nixlore.dev>
+References: <192923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192923/commits/ff383555f59c07c3d0962a28524aa447c77b6745
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-accidentally added in https://github.com/nixos/nixpkgs/commit/20d4ce6981af1ad90d4ea4aa4ff84d8aab12c814
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192923
-base-commit: 5fa1488e2b0effad849125784310f17b16f59004
+ pkgs/development/python-modules/seaborn/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+index 8d94264721b7..2fc7a6a7a87f 100644
+--- a/pkgs/development/python-modules/seaborn/default.nix
++++ b/pkgs/development/python-modules/seaborn/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, flit-core
+ , matplotlib
+ , pytestCheckHook
+ , numpy
+@@ -12,16 +13,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "seaborn";
+-  version = "0.11.2";
+-  format = "setuptools";
++  version = "0.12.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "cf45e9286d40826864be0e3c066f98536982baf701a7caa386511792d61ff4f6";
++    sha256 = "sha256-iT8XKS2LrKYWwVeN21jrJcctYi9U/F7jKcggfcm1eyM=";
+   };
+ 
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     matplotlib
+     numpy
