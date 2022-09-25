@@ -1,83 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.rstcheck: 6.0.0.post1 -> 6.1.0
-Date: Sun, 25 Sep 2022 15:03:15 +0000
-Message-ID: <192898.patch.58c774d72754@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] markdown-anki-decks: 1.0.0 -> 1.1.1
+Date: Sun, 25 Sep 2022 15:03:16 +0000
+Message-ID: <192898.patch.05d2c86f06bc@nixpkgs.nixlore.dev>
 In-Reply-To: <192898@nixpkgs.nixlore.dev>
 References: <192898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192898/commits/58c774d72754472cc981b637664d40490bb5e641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192898/commits/05d2c86f06bca6fb25f41a38e134a28c5ab66ebe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rstcheck/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../misc/markdown-anki-decks/default.nix      | 26 +++++++++----------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
-index b5a3ccefc08c..a3789b97088a 100644
---- a/pkgs/development/python-modules/rstcheck/default.nix
-+++ b/pkgs/development/python-modules/rstcheck/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , buildPythonPackage
--, colorama
- , docutils
- , fetchFromGitHub
- , importlib-metadata
-@@ -9,7 +8,6 @@
- , pytestCheckHook
- , pythonOlder
- , rstcheck-core
--, shellingham
- , typer
- , types-docutils
- , typing-extensions
-@@ -17,7 +15,7 @@
+diff --git a/pkgs/tools/misc/markdown-anki-decks/default.nix b/pkgs/tools/misc/markdown-anki-decks/default.nix
+index 62c8ca86e6f0..d035c9db7317 100644
+--- a/pkgs/tools/misc/markdown-anki-decks/default.nix
++++ b/pkgs/tools/misc/markdown-anki-decks/default.nix
+@@ -4,13 +4,12 @@
  
- buildPythonPackage rec {
-   pname = "rstcheck";
--  version = "6.0.0.post1";
-+  version = "6.1.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "markdown-anki-decks";
+-  version = "1.0.0";
+-
++  version = "1.1.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +24,7 @@ buildPythonPackage rec {
-     owner = "rstcheck";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Ljg1cciT9qKL9xtBxQ8OLygDpV/1yR5XiJOzHrLr6xw=";
-+    hash = "sha256-dw/KggiZpKaFZMcTIaSBUhR4oQsZI3iSmEj9Sy80wTs=";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "R6T8KOHMb1Neg/RG5JQl9+7LxOkAoZL0L5wvVaqm9O0=";
++    hash = "sha256-SvKjjE629OwxWsPo2egGf2K6GzlWAYYStarHhA4Ex0w=";
    };
  
-   nativeBuildInputs = [
-@@ -34,10 +32,8 @@ buildPythonPackage rec {
+   nativeBuildInputs = with python3.pkgs; [
+@@ -18,31 +17,30 @@ python3.pkgs.buildPythonApplication rec {
    ];
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with python3.pkgs; [
+-    genanki
+-    typer
 -    colorama
-     docutils
-     rstcheck-core
 -    shellingham
-     types-docutils
-     typing-extensions
-     pydantic
-@@ -45,7 +41,7 @@ buildPythonPackage rec {
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     typing-extensions
-     importlib-metadata
+     beautifulsoup4
++    genanki
+     markdown
+     python-frontmatter
 -  ];
++    typer
 +  ] ++ typer.optional-dependencies.all;
  
-   checkInputs = [
-     pytestCheckHook
-@@ -53,6 +49,7 @@ buildPythonPackage rec {
- 
    postPatch = ''
+-    # No API changes.
      substituteInPlace pyproject.toml \
-+      --replace 'docutils = ">=0.7, <0.19"' 'docutils = ">=0.7"' \
-       --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"'
+-      --replace 'python-frontmatter = "^0.5.0"' 'python-frontmatter = "^1.0.0"' \
+-      --replace 'genanki = "^0.10.1"' 'genanki = "*"' \
+-      --replace 'typer = "^0.3.2"' 'typer = "^0.4.0"'
++      --replace 'typer = "^0.4.0"' 'typer = "*"'
    '';
  
+   # No tests available on Pypi and there is only a failing version assertion test in the repo.
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "markdown_anki_decks"
++  ];
++
+   meta = with lib; {
+-    description = "Simple program to convert markdown files into anki decks";
+-    maintainers = with maintainers; [ jtojnar ];
++    description = "Tool to convert Markdown files into Anki Decks";
+     homepage = "https://github.com/lukesmurray/markdown-anki-decks";
+     license = licenses.mit;
++    maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.unix;
+   };
+ }
