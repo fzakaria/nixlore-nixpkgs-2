@@ -1,17 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "lapp0" <lapp0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-broker: 29 -> 32
-Date: Sat, 24 Sep 2022 15:43:36 +0000
-Message-ID: <185562.c1256997243@nixpkgs.nixlore.dev>
-In-Reply-To: <185562@nixpkgs.nixlore.dev>
-References: <185562@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation Fault in webkitgtk-2.36.5 build for 22.05
+Date: Sun, 25 Sep 2022 08:57:56 +0000
+Message-ID: <185695.c1257150287@nixpkgs.nixlore.dev>
+In-Reply-To: <185695@nixpkgs.nixlore.dev>
+References: <185695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185562#issuecomment-1256997243
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185695#issuecomment-1257150287
+X-GitHub-Login: lapp0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's been on the back-burner unfortunately.
-
-There is https://github.com/NixOS/nixpkgs/pull/122547 (originally by worldofpeace) by the way
+Cannot reproduce in `nixos-unstable` branch, closing.
