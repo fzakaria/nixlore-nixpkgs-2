@@ -1,37 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] go_1_18: 1.18.5 -> 1.18.6
-Date: Sun, 25 Sep 2022 19:37:01 +0000
-Message-ID: <192934.patch.2aec372cdcd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] klibc: fix KLIBCARCH=riscv64
+Date: Sun, 25 Sep 2022 19:37:02 +0000
+Message-ID: <192934.patch.b35dbc389a11@nixpkgs.nixlore.dev>
 In-Reply-To: <192934@nixpkgs.nixlore.dev>
 References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/2aec372cdcd4d73b94863611fea70e0884270fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/b35dbc389a11ff9a55317e73c684de2df7775c39
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08837acea8e5d655b5720d7c882d9172b2b28f14)
+(cherry picked from commit 694fc2fffee8a96b473c530d76e06369d6dded1e)
 ---
- pkgs/development/compilers/go/1.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/klibc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index d36cbc5e3c29..36b7791a2bc9 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -60,11 +60,11 @@ in
+diff --git a/pkgs/os-specific/linux/klibc/default.nix b/pkgs/os-specific/linux/klibc/default.nix
+index 6efcb01cc531..47cf03a3a87f 100644
+--- a/pkgs/os-specific/linux/klibc/default.nix
++++ b/pkgs/os-specific/linux/klibc/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "format" "stackprotector" ];
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.18.5";
-+  version = "1.18.6";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    sha256 = "sha256-mSDTMGoaxTbN0seW1ss8VLxVnCJvw8w5wy8eC9f1DSo=";
-+    sha256 = "sha256-p/HVBCQ1XavOZtERKxyuQ5tu5eTxXtum8QTApLFz6JU=";
-   };
- 
-   strictDeps = true;
+   makeFlags = commonMakeFlags ++ [
+-    "KLIBCARCH=${stdenv.hostPlatform.linuxArch}"
++    "KLIBCARCH=${if stdenv.hostPlatform.isRiscV64 then "riscv64" else stdenv.hostPlatform.linuxArch}"
+     "KLIBCKERNELSRC=${linuxHeaders}"
+   ] # TODO(@Ericson2314): We now can get the ABI from
+     # `stdenv.hostPlatform.parsed.abi`, is this still a good idea?
