@@ -1,17 +1,41 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.56.2 -> 1.56.3
+Subject: [PATCH 052/100] linux/hardened/patches/4.14: 4.14.291-hardened1 -> 4.14.292-hardened1
 Date: Sun, 25 Sep 2022 19:37:29 +0000
-Message-ID: <192836.c1257264159@nixpkgs.nixlore.dev>
-In-Reply-To: <192836@nixpkgs.nixlore.dev>
-References: <192836@nixpkgs.nixlore.dev>
+Message-ID: <192934.patch.42812b1a275d@nixpkgs.nixlore.dev>
+In-Reply-To: <192934@nixpkgs.nixlore.dev>
+References: <192934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192836#issuecomment-1257264159
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192934/commits/42812b1a275da721772fe7612ab4b1c4b9fd38e0
+X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 package failed to build:
+(cherry picked from commit ec9ecabc95351417a11e6265a734fc5403fa99c2)
+---
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Strange. The ofborg [build](https://logs.nix.ci/?key=nixos/nixpkgs.192836&attempt_id=30e16b3d-dfbc-40f8-850a-081bd844b395) on darwin succeeded. I can't test this out myself unfortunately.
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 82fea2f9b5d6..a2c75859fbfe 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -2,12 +2,12 @@
+     "4.14": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-4.14.291-hardened1.patch",
+-            "sha256": "04fkfk5kdbqavdg5syyv35xbc8dl5pz8vf1xsvfcv30z5rslsr2c",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.291-hardened1/linux-hardened-4.14.291-hardened1.patch"
++            "name": "linux-hardened-4.14.292-hardened1.patch",
++            "sha256": "0l20yxg50azpxm2x4gr37yhkvjw3wlishjm2x8pqwil3g1pxykdi",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.292-hardened1/linux-hardened-4.14.292-hardened1.patch"
+         },
+-        "sha256": "15h76l81zn733g8dc6gsymf52nz325plhminv3m4x3klwhav34zc",
+-        "version": "4.14.291"
++        "sha256": "0zc97qy62dhc5xkjnvsfn4lpl4dgrj23hlxvxcr4cr8sj0hxzx3h",
++        "version": "4.14.292"
+     },
+     "4.19": {
+         "patch": {
