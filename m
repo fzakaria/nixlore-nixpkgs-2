@@ -1,18 +1,15 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iotop: CONFIG_TASK_DELAY_ACCT not enabled in kernel
-Date: Wed, 14 Sep 2022 08:38:39 +0000
-Message-ID: <160361.c1246433671@nixpkgs.nixlore.dev>
-In-Reply-To: <160361@nixpkgs.nixlore.dev>
-References: <160361@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: webkitgtk_5_0
+Date: Sun, 25 Sep 2022 10:28:22 +0000
+Message-ID: <160219.c1257164056@nixpkgs.nixlore.dev>
+In-Reply-To: <160219@nixpkgs.nixlore.dev>
+References: <160219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160361#issuecomment-1246433671
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160219#issuecomment-1257164056
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the fix I put in my configuration. Now I'm no longer getting the error.
-```boot.kernel.sysctl = { "kernel.task_delayacct" = 1; }```
-
-Credit to @jian-lin
+thanks. is fixed by #191931
