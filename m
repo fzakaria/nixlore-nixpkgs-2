@@ -1,32 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbox-cli: mark broken
-Date: Sun, 25 Sep 2022 21:13:18 +0000
-Message-ID: <192947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbox-cli: mark broken
+Date: Sun, 25 Sep 2022 21:13:19 +0000
+Message-ID: <192947.patch.d2e0a661bb36@nixpkgs.nixlore.dev>
+In-Reply-To: <192947@nixpkgs.nixlore.dev>
+References: <192947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192947/commits/d2e0a661bb36ce0bd31255ba0a5a8ae4fec81032
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropbox-cli: mark broken
-
-![image](https://user-images.githubusercontent.com/5861043/192165754-64e70113-d981-41b1-996c-9df42287849c.png)
-logs: https://termbin.com/ptay
-
-I've tried release from GitHub:
-![image](https://user-images.githubusercontent.com/5861043/192165800-d7821d41-414d-4d53-9b51-30c1ceca0942.png)
-
-But errors as:
-![image](https://user-images.githubusercontent.com/5861043/192165809-9a26977e-1025-48e1-b177-ccab318336fe.png)
-
-I have no interest in digging further into this package.
-
 ---
+ pkgs/applications/networking/dropbox/cli.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-All of a sudden this package is downloading again!!! And working!!! Flaky connection???
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/192947
-base-commit: 81231a82dea880804977160cddfc2b8ee33110b5
+diff --git a/pkgs/applications/networking/dropbox/cli.nix b/pkgs/applications/networking/dropbox/cli.nix
+index ffbf42715f53..2dfb8bf89cf1 100644
+--- a/pkgs/applications/networking/dropbox/cli.nix
++++ b/pkgs/applications/networking/dropbox/cli.nix
+@@ -66,5 +66,7 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl3Plus;
+     # NOTE: Dropbox itself only works on linux, so this is ok.
+     platforms = lib.platforms.linux;
++    # Download 404 error + make: No targets specified and no makefile found.
++    broken = true; # at 2022-09-25
+   };
+ }
