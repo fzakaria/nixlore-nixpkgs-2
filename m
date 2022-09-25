@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-documentserver: 7.1.1-23 -> 7.2.0
-Date: Sun, 25 Sep 2022 15:40:08 +0000
-Message-ID: <192806.merged.1664120408@nixpkgs.nixlore.dev>
-In-Reply-To: <192806@nixpkgs.nixlore.dev>
-References: <192806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: 2.0.4 -> 2.0.6
+Date: Sun, 25 Sep 2022 15:44:02 +0000
+Message-ID: <192872.r1119424803@nixpkgs.nixlore.dev>
+In-Reply-To: <192872@nixpkgs.nixlore.dev>
+References: <192872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192872#pullrequestreview-1119424803
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e85617ef8411ba1705b2991759dd4a0d0167c1d9.
+Changes requested.
+
+Sorry, hit the button too soon. You'll want to update the package udev rules to the new recommendation as of 2.0.5: https://github.com/timothycrosley/streamdeck-ui/commit/0ed07427dd1faa5933a5e9764adaf9b1ff6dfce8
