@@ -1,12 +1,12 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Sun, 25 Sep 2022 11:32:02 +0000
-Message-ID: <169447.rc979394574@nixpkgs.nixlore.dev>
+Date: Sun, 25 Sep 2022 11:32:31 +0000
+Message-ID: <169447.rc979394650@nixpkgs.nixlore.dev>
 In-Reply-To: <169447.rc960326581@nixpkgs.nixlore.dev>
 References: <169447@nixpkgs.nixlore.dev> <169447.rc960326581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r979394574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#discussion_r979394650
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  sourceRoot = "source/peazip-sources";
 
-I thought it doesn't exist because it's not defined in the peazip's nix file.
+But why should we use that? The source is still in `source` not in `name`. Or is it there too?
