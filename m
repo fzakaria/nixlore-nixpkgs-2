@@ -1,23 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix rabbitmq config decryption
-Date: Mon, 26 Sep 2022 12:26:13 +0000
-Message-ID: <192620.rc979964473@nixpkgs.nixlore.dev>
-In-Reply-To: <192620.rc979960617@nixpkgs.nixlore.dev>
-References: <192620@nixpkgs.nixlore.dev> <192620.rc979960617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-options-doc: Prefer building locally
+Date: Mon, 26 Sep 2022 12:26:28 +0000
+Message-ID: <192979.r1120133468@nixpkgs.nixlore.dev>
+In-Reply-To: <192979@nixpkgs.nixlore.dev>
+References: <192979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192620#discussion_r979964473
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192979#pullrequestreview-1120133468
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
-> @@ -23,5 +50,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->          'su -s ${pkgs.runtimeShell} rabbitmq -c "rabbitmqctl status"'
->      )
->      machine.wait_for_open_port(15672)
-> +    machine.wait_until_succeeds(
-> +        '${pkgs.rabbitmq-java-client}/bin/PerfTest --time 10 --uri amqp://alice:dJT8isYu6t0Xb6u56rPglSj1vK51SlNVlXfwsRxw@localhost'
+Approved.
 
-I guess it's the password? Can you move it to the let block and give it a name?
+Reviewed-by: pennae <pennae@users.noreply.github.com>
