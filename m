@@ -1,41 +1,84 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.hatch-nodejs-version: init at 0.3.0
-Date: Mon, 26 Sep 2022 13:34:50 +0000
-Message-ID: <193032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.hatch-nodejs-version: init at 0.3.0
+Date: Mon, 26 Sep 2022 13:34:51 +0000
+Message-ID: <193032.patch.fd67e5f1ab5f@nixpkgs.nixlore.dev>
+In-Reply-To: <193032@nixpkgs.nixlore.dev>
+References: <193032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193032/commits/fd67e5f1ab5f1a25b90fd149d970b5953bafd435
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init `hatch-nodejs-version` at 0.3.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193032
-base-commit: 8afd44bd1a4ea9fe8a8c52a32156cb45d9cf7eed
+ .../hatch-nodejs-version/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatch-nodejs-version/default.nix
+
+diff --git a/pkgs/development/python-modules/hatch-nodejs-version/default.nix b/pkgs/development/python-modules/hatch-nodejs-version/default.nix
+new file mode 100644
+index 000000000000..6ea42ce65fb7
+--- /dev/null
++++ b/pkgs/development/python-modules/hatch-nodejs-version/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, hatchling
++}:
++
++buildPythonPackage rec {
++  pname = "hatch-nodejs-version";
++  version = "0.3.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "agoose77";
++    repo = "hatch-nodejs-version";
++    rev = "v${version}";
++    sha256 = "sha256-TBvqXjka8poQ8xxQ/H1hFYRLqnP1024uan1d9b95ags=";
++  };
++
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    hatchling
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "hatch_nodejs_version"
++  ];
++
++  meta = with lib; {
++    description = "Plugins for dealing with NodeJS versions.";
++    homepage = "https://github.com/agoose77/hatch-nodejs-version";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa8e9c9cfc35..386b7f7fedbb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4137,6 +4137,8 @@ in {
+ 
+   hatch-vcs = callPackage ../development/python-modules/hatch-vcs { };
+ 
++  hatch-nodejs-version = callPackage ../development/python-modules/hatch-nodejs-version { };
++
+   haversine = callPackage ../development/python-modules/haversine { };
+ 
+   hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
