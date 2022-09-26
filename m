@@ -1,43 +1,82 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/make-options-doc: Prefer building locally
-Date: Mon, 26 Sep 2022 01:15:56 +0000
-Message-ID: <192979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/make-options-doc: Prefer building locally
+Date: Mon, 26 Sep 2022 01:15:57 +0000
+Message-ID: <192979.patch.df67b7738617@nixpkgs.nixlore.dev>
+In-Reply-To: <192979@nixpkgs.nixlore.dev>
+References: <192979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192979/commits/df67b7738617ed1ddcfbae879b77d222ee531d89
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The builds are single threaded and sequential so they will not benefit much from being built on big machine. Let’s avoid copying to a remote server and then downloading back.
-
-cc @pennae
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The builds are single threaded and sequential so they will not benefit much
+from being built on big machine. Let’s avoid copying to a remote server
+and then downloading back.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/192979
-base-commit: 70168c4fde028ec5f7876da7c662cd9a7854c267
+ nixos/lib/make-options-doc/default.nix | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 43dbff0e68dd..e44a58f0b8ca 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -106,20 +106,27 @@ let
+ in rec {
+   inherit optionsNix;
+ 
+-  optionsAsciiDoc = pkgs.runCommand "options.adoc" {} ''
++  optionsAsciiDoc = pkgs.runCommand "options.adoc" {
++    preferLocalBuild = true;
++  } ''
+     ${pkgs.python3Minimal}/bin/python ${./generateAsciiDoc.py} \
+       < ${optionsJSON}/share/doc/nixos/options.json \
+       > $out
+   '';
+ 
+-  optionsCommonMark = pkgs.runCommand "options.md" {} ''
++  optionsCommonMark = pkgs.runCommand "options.md" {
++    preferLocalBuild = true;
++  } ''
+     ${pkgs.python3Minimal}/bin/python ${./generateCommonMark.py} \
+       < ${optionsJSON}/share/doc/nixos/options.json \
+       > $out
+   '';
+ 
+   optionsJSON = pkgs.runCommand "options.json"
+-    { meta.description = "List of NixOS options in JSON format";
++    {
++      preferLocalBuild = true;
++
++      meta.description = "List of NixOS options in JSON format";
+       buildInputs = [
+         pkgs.brotli
+         (let
+@@ -159,7 +166,11 @@ in rec {
+   # Convert options.json into an XML file.
+   # The actual generation of the xml file is done in nix purely for the convenience
+   # of not having to generate the xml some other way
+-  optionsXML = pkgs.runCommand "options.xml" {} ''
++  optionsXML = pkgs.runCommand "options.xml"
++    {
++      preferLocalBuild = true;
++    }
++    ''
+     export NIX_STORE_DIR=$TMPDIR/store
+     export NIX_STATE_DIR=$TMPDIR/state
+     ${pkgs.nix}/bin/nix-instantiate \
+@@ -168,7 +179,11 @@ in rec {
+       > "$out"
+   '';
+ 
+-  optionsDocBook = pkgs.runCommand "options-docbook.xml" {} ''
++  optionsDocBook = pkgs.runCommand "options-docbook.xml"
++    {
++      preferLocalBuild = true;
++    }
++    ''
+     optionsXML=${optionsXML}
+     if grep /nixpkgs/nixos/modules $optionsXML; then
+       echo "The manual appears to depend on the location of Nixpkgs, which is bad"
