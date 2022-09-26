@@ -1,45 +1,66 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchYarnDeps: support passing src attribute
-Date: Mon, 26 Sep 2022 15:02:28 +0000
-Message-ID: <193047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchYarnDeps: support passing src attribute
+Date: Mon, 26 Sep 2022 15:02:29 +0000
+Message-ID: <193047.patch.6ca897bc4ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <193047@nixpkgs.nixlore.dev>
+References: <193047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193047/commits/6ca897bc4ce00dc2f19787556a72daecada01d28
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is useful when src is a tarball.
-
-Since this is a change to an FOD builder, it requires `--rebuild` when testing to make sure the FOD hash still matches.
-
-I have (re-)built gitlab and schildichat offline caches.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193047
-base-commit: 2a48d5921115733b840e651b843a3c7c515db582
+ .../node/fetch-yarn-deps/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index 6d67b87915ac..4cf2507706ae 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -42,31 +42,36 @@ in {
+   fetchYarnDeps = let
+     f = {
+       name ? "offline",
+-      yarnLock,
++      src ? null,
+       hash ? "",
+       sha256 ? "",
+-    }: let
++      ...
++    }@args: let
+       hash_ =
+         if hash != "" then { outputHashAlgo = null; outputHash = hash; }
+         else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
+         else { outputHashAlgo = "sha256"; outputHash = lib.fakeSha256; };
+-    in stdenv.mkDerivation {
++    in stdenv.mkDerivation ({
+       inherit name;
+ 
+-      dontUnpack = true;
++      dontUnpack = src == null;
+       dontInstall = true;
+ 
+       nativeBuildInputs = [ prefetch-yarn-deps ];
+       GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+       buildPhase = ''
++        runHook preBuild
++
++        yarnLock=''${yarnLock:=$PWD/yarn.lock}
+         mkdir -p $out
+-        (cd $out; prefetch-yarn-deps --verbose --builder ${yarnLock})
++        (cd $out; prefetch-yarn-deps --verbose --builder $yarnLock)
++
++        runHook postBuild
+       '';
+ 
+       outputHashMode = "recursive";
+-      inherit (hash_) outputHashAlgo outputHash;
+-    };
++    } // hash_ // (removeAttrs args ["src" "name" "hash" "sha256"]));
+ 
+   in lib.setFunctionArgs f (lib.functionArgs f) // {
+     tests = callPackage ./tests {};
