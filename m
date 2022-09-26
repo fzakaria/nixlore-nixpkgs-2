@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-terminal: Fix terminal freeze when closing in GLib 2.73.2+
-Date: Mon, 26 Sep 2022 02:34:12 +0000
-Message-ID: <192910.rc979516342@nixpkgs.nixlore.dev>
-In-Reply-To: <192910.rc979479963@nixpkgs.nixlore.dev>
-References: <192910@nixpkgs.nixlore.dev> <192910.rc979479963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: enable unit tests
+Date: Mon, 26 Sep 2022 02:38:46 +0000
+Message-ID: <192962.c1257400152@nixpkgs.nixlore.dev>
+In-Reply-To: <192962@nixpkgs.nixlore.dev>
+References: <192962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192910#discussion_r979516342
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192962#issuecomment-1257400152
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch b/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch
-> @@ -0,0 +1,22 @@
-> [...]
-> +                 Posix.kill (this.child_pid, Posix.Signal.HUP);
-> +                 Posix.kill (this.child_pid, Posix.Signal.TERM);
-> +                 Thread.usleep (100);
-> ++                if (++tries >= 5)
-> ++                    break;
-> +             }
-> ++            if (Posix.kill (this.child_pid, 0) != -1)
-> ++                Posix.kill (this.child_pid, Posix.Signal.KILL);
+Can you try disabling the `netmgr` test on Darwin (as that's the only one that's failing)?
 
-I am not really sure, my POSIX knowledge is pretty superficial. Though I would expect that if a process would be harmed by `SIGKILL`, it would already affected by `SIGTERM`, unless `nohup` masks one but not the other. But reading the info page, it looks like it only masks `SIGHUP`.
+Not really sure if BIND is supported on Darwin, tbf.
