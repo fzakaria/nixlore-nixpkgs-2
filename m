@@ -1,38 +1,52 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] baget: fix package restore errors
-Date: Mon, 26 Sep 2022 13:35:39 +0000
-Message-ID: <193033.patch.b9f528897f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] build-dotnet-module: limit package platforms by sdk support
+Date: Mon, 26 Sep 2022 13:35:40 +0000
+Message-ID: <193033.patch.f716d092e257@nixpkgs.nixlore.dev>
 In-Reply-To: <193033@nixpkgs.nixlore.dev>
 References: <193033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033/commits/b9f528897f930fd28d93a75bde512d172a876f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033/commits/f716d092e257cdbc3811c1b3afa9cade01f6aa5d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/baget/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../dotnet/build-dotnet-module/default.nix            | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/baget/default.nix b/pkgs/servers/web-apps/baget/default.nix
-index 18176c89bba7..3488794ad6f4 100644
---- a/pkgs/servers/web-apps/baget/default.nix
-+++ b/pkgs/servers/web-apps/baget/default.nix
-@@ -11,6 +11,15 @@ buildDotnetModule rec {
-     sha256 = "S/3CjXB/fBDzxLuQBQB3CKgEkmzUA8ZzzvzXLN8hfBU=";
-   };
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 54d03bc242b5..286c0e87efcf 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -83,6 +83,11 @@
+ } @ args:
  
-+  postPatch = ''
-+    # this fixes NU1605 errors
-+    substituteInPlace \
-+      src/BaGet.Azure/BaGet.Azure.csproj \
-+      --replace \
-+      'Include="Microsoft.Azure.Cosmos.Table" Version="1.0.0"' \
-+      'Include="Microsoft.Azure.Cosmos.Table" Version="2.0.0-preview"'
-+  '';
+ let
++  platforms =
++    if args ? meta.platforms
++    then lib.intersectLists args.meta.platforms dotnet-sdk.meta.platforms
++    else dotnet-sdk.meta.platforms;
 +
-   projectFile = "src/BaGet/BaGet.csproj";
-   nugetDeps = ./deps.nix;
+   inherit (callPackage ./hooks {
+     inherit dotnet-sdk dotnet-test-sdk disabledTests nuget-source dotnet-runtime runtimeDeps buildType;
+   }) dotnetConfigureHook dotnetBuildHook dotnetCheckHook dotnetInstallHook dotnetFixupHook;
+@@ -165,7 +170,7 @@ stdenvNoCC.mkDerivation (args // {
+           in
+           builtins.filter (flag: !(hasRid flag)) (dotnetFlags ++ dotnetRestoreFlags);
  
+-        runtimeIds = map (system: dotnet-sdk.systemToDotnetRid system) (args.meta.platforms or dotnet-sdk.meta.platforms);
++        runtimeIds = map (system: dotnet-sdk.systemToDotnetRid system) platforms;
+       in
+       writeShellScript "fetch-${pname}-deps" ''
+         set -euo pipefail
+@@ -254,7 +259,5 @@ stdenvNoCC.mkDerivation (args // {
+       '';
+   } // args.passthru or { };
+ 
+-  meta = {
+-    platforms = dotnet-sdk.meta.platforms;
+-  } // args.meta or { };
++  meta = (args.meta or { }) // { inherit platforms; };
+ })
