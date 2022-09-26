@@ -1,88 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.readme_renderer: 37.0 -> 37.2
-Date: Mon, 26 Sep 2022 08:14:35 +0000
-Message-ID: <192821.c1257662844@nixpkgs.nixlore.dev>
-In-Reply-To: <192821@nixpkgs.nixlore.dev>
-References: <192821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konf: 0.3.0 -> 0.4.0
+Date: Mon, 26 Sep 2022 08:19:47 +0000
+Message-ID: <192918.rc979706352@nixpkgs.nixlore.dev>
+In-Reply-To: <192918.patch.ec9354d03a86@nixpkgs.nixlore.dev>
+References: <192918@nixpkgs.nixlore.dev> <192918.patch.ec9354d03a86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192821#issuecomment-1257662844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192918#discussion_r979706352
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/konf/default.nix b/pkgs/development/tools/konf/default.nix
+> @@ -1,22 +1,45 @@
+> [...]
+> +    "-X github.com/simontheleg/konf-go/cmd.gitversion=${version}"
+> +  ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    export HOME=$(mktemp -d)
+> +    ln -s $out/bin/konf-go $out/bin/konf
 
-  8 packages failed to build:
+As stated in the project's [README](https://github.com/SimonTheLeg/konf-go#13-building-from-source), `konf` should be handled by a shellwrapper.
 
-- pypiserver (python310Packages.pypiserver)
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.textacy
-- python39Packages.pypiserver
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
+> Please do not rename or alias this binary, it is not be called by the user directly. Instead alias the konf shellwrapper described in the next step!
 
-  59 packages built:
+The inclusion of the shellwrapper was a follow-up issue for my initial Nix package.
+Unfortunately, I do not know how to package a shellwrapper yet.
 
-- apache-airflow (python310Packages.apache-airflow)
-- check_systemd
-- dialect
-- dtrx
-- evdevremapkeys
-- home-assistant-component-tests.google_translate
-- keepkey_agent (python310Packages.keepkey_agent)
-- ledger_agent (python310Packages.ledger_agent)
-- luigi
-- mailman-web
-- mnemosyne
-- onlykey-agent
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.gtts
-- python310Packages.invocations
-- python310Packages.langcodes
-- python310Packages.language-data
-- python310Packages.libagent
-- python310Packages.marisa-trie
-- python310Packages.nagiosplugin
-- python310Packages.ndjson
-- python310Packages.python-daemon
-- python310Packages.readme
-- python310Packages.readme_renderer
-- python310Packages.restview
-- python310Packages.salmon-mail
-- python310Packages.textx
-- python310Packages.toggl-cli
-- trezor_agent (python310Packages.trezor_agent)
-- twine (python310Packages.twine)
-- python310Packages.wheel-inspect
-- python310Packages.wordfreq
-- python39Packages.ansible-kernel
-- python39Packages.ansible-runner
-- python39Packages.apache-airflow
-- python39Packages.gtts
-- python39Packages.invocations
-- python39Packages.keepkey_agent
-- python39Packages.langcodes
-- python39Packages.language-data
-- python39Packages.ledger_agent
-- python39Packages.libagent
-- python39Packages.marisa-trie
-- python39Packages.nagiosplugin
-- python39Packages.ndjson
-- python39Packages.python-daemon
-- python39Packages.readme
-- python39Packages.readme_renderer
-- python39Packages.restview
-- python39Packages.salmon-mail
-- python39Packages.textx
-- python39Packages.toggl-cli
-- python39Packages.trezor_agent
-- python39Packages.twine
-- python39Packages.wheel-inspect
-- python39Packages.wordfreq
-- strictdoc
-- wlc
+The installation of the shell completion looks good to me though.
+I guess that the shellwrapper can be installed in a similar way.
