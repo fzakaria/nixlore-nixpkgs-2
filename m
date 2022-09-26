@@ -1,15 +1,15 @@
-From: "johnalotoski" <johnalotoski@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: OpenZiti Tunneler
-Date: Mon, 26 Sep 2022 18:35:13 +0000
-Message-ID: <189696.c1258449264@nixpkgs.nixlore.dev>
-In-Reply-To: <189696@nixpkgs.nixlore.dev>
-References: <189696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ffmpeg: cleanup, remove old options, expose options from let in
+Date: Mon, 26 Sep 2022 20:45:52 +0000
+Message-ID: <189646.c1258613748@nixpkgs.nixlore.dev>
+In-Reply-To: <189646@nixpkgs.nixlore.dev>
+References: <189646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189696#issuecomment-1258449264
-X-GitHub-Login: johnalotoski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189646#issuecomment-1258613748
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also have an interest in this and might be able to contribute a package in the near future.
+did you also take a look if the same conditionals can be dropped from ffmpeg-full?
