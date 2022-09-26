@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2 doesn't start from shortcut in GNOME system
-Date: Sun, 25 Sep 2022 22:34:43 +0000
-Message-ID: <191337.closed.1664145283@nixpkgs.nixlore.dev>
-In-Reply-To: <191337@nixpkgs.nixlore.dev>
-References: <191337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] antlr4_11: init
+Date: Mon, 26 Sep 2022 02:14:37 +0000
+Message-ID: <191299.c1257384987@nixpkgs.nixlore.dev>
+In-Reply-To: <191299@nixpkgs.nixlore.dev>
+References: <191299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191337
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191299#issuecomment-1257384987
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1209
