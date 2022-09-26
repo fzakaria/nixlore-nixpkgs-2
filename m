@@ -1,25 +1,41 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] junit-report-merger: init at 4.0.0
-Date: Mon, 26 Sep 2022 13:22:22 +0000
-Message-ID: <193031.patch.1752a750aaf3@nixpkgs.nixlore.dev>
-In-Reply-To: <193031@nixpkgs.nixlore.dev>
-References: <193031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.hatch-nodejs-version: init at 0.3.0
+Date: Mon, 26 Sep 2022 13:34:50 +0000
+Message-ID: <193032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193031/commits/1752a750aaf365d5d31371ecd0a9a384aac26e75
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193032
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
+
+Init `hatch-nodejs-version` at 0.3.0.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 4025 +++++++++--------
- 2 files changed, 2042 insertions(+), 1984 deletions(-)
-
-[nixlore: this patch is 381879 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1752a750aaf365d5d31371ecd0a9a384aac26e75.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/193032
+base-commit: 8afd44bd1a4ea9fe8a8c52a32156cb45d9cf7eed
