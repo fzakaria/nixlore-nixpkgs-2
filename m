@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wordpress: Add language support
-Date: Mon, 26 Sep 2022 19:10:04 +0000
-Message-ID: <191079.rc980405067@nixpkgs.nixlore.dev>
+Date: Mon, 26 Sep 2022 20:29:29 +0000
+Message-ID: <191079.rc980472654@nixpkgs.nixlore.dev>
 In-Reply-To: <191079.rc980386954@nixpkgs.nixlore.dev>
 References: <191079@nixpkgs.nixlore.dev> <191079.rc980386954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r980405067
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r980472654
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        enable = mkEnableOption (lib.mdDoc "Wordpress web application.");
 
-Yep I want to use this for the most simple setup `services.wordpress.sites."localhost".enabled = true;`
+> Yep I want to use this for the most simple setup `services.wordpress.sites."localhost".enabled = true;`
+
+Isn't `services.wordpress.sites."localhost" = {}` also possible (can't check)?
