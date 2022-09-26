@@ -1,15 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.10.1 -> 0.10.2
-Date: Mon, 26 Sep 2022 14:55:45 +0000
-Message-ID: <193034.merged.1664204145@nixpkgs.nixlore.dev>
-In-Reply-To: <193034@nixpkgs.nixlore.dev>
-References: <193034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.energyflow: init at 1.3.2
+Date: Mon, 26 Sep 2022 14:55:46 +0000
+Message-ID: <192781.rc980139338@nixpkgs.nixlore.dev>
+In-Reply-To: <192781.patch.4d213f68566c@nixpkgs.nixlore.dev>
+References: <192781@nixpkgs.nixlore.dev> <192781.patch.4d213f68566c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193034
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781#discussion_r980139338
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 36e8641bb6a3d59a047b0b1e93c6556a8f13a665.
+> diff --git a/pkgs/development/python-modules/energyflow/default.nix b/pkgs/development/python-modules/energyflow/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  ];
+> +  pytestFlagsArray = [
+> +    "energyflow/tests"
+> +  ];
+> +  preCheck = ''
+> +    rm energyflow/tests/test_archs.py # requires tensorflow
+> +    rm energyflow/tests/test_emd.py # requires "ot"
+> +  '';
+
+We do have tensorflow, but I assume you don't want to create a dependency onto that?
+
+```suggestion
+  disabledTestPaths = ['
+    "energyflow/tests/test_archs.py" # requires tensorflow
+    "energyflow/tests/test_emd.py" # requires "ot
+  ];
+```
