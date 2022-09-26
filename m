@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gstreamermm` fails to build
-Date: Sat, 24 Sep 2022 14:55:51 +0000
-Message-ID: <170186.closed.1664031351@nixpkgs.nixlore.dev>
-In-Reply-To: <170186@nixpkgs.nixlore.dev>
-References: <170186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-export-templates: strip export template file
+Date: Mon, 26 Sep 2022 01:47:27 +0000
+Message-ID: <170472.r1119501063@nixpkgs.nixlore.dev>
+In-Reply-To: <170472@nixpkgs.nixlore.dev>
+References: <170472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170186
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170472#pullrequestreview-1119501063
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
