@@ -1,17 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Move user-defined -idirafter to the end of args
-Date: Mon, 26 Sep 2022 02:06:59 +0000
-Message-ID: <191903.c1257380034@nixpkgs.nixlore.dev>
-In-Reply-To: <191903@nixpkgs.nixlore.dev>
-References: <191903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_18: init at 1.8.1
+Date: Mon, 26 Sep 2022 02:26:34 +0000
+Message-ID: <191926.c1257393449@nixpkgs.nixlore.dev>
+In-Reply-To: <191926@nixpkgs.nixlore.dev>
+References: <191926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903#issuecomment-1257380034
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191926#issuecomment-1257393449
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can the same be achieved by reversing order of concatenated items in
-https://github.com/NixOS/nixpkgs/blob/0446732359536566de33d8893bd4c682174e31e2/pkgs/build-support/cc-wrapper/add-flags.sh#L51
-?
+The tests are passing for me on aarch64:
+```
+julia> Test Summary: |     Pass  Broken     Total      Time
+julia>   Overall     | 40348763  352659  40701422  14m09.2s
+julia>     SUCCESS
+```
+I'm on `c3.large.arm64` from equinix metal if that matters.
