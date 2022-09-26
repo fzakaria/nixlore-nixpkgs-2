@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.6.16 -> 1.6.17
-Date: Sun, 25 Sep 2022 21:53:52 +0000
-Message-ID: <189350.merged.1664142832@nixpkgs.nixlore.dev>
-In-Reply-To: <189350@nixpkgs.nixlore.dev>
-References: <189350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackbox-terminal: init at 0.12.0
+Date: Mon, 26 Sep 2022 09:25:55 +0000
+Message-ID: <189425.c1257750316@nixpkgs.nixlore.dev>
+In-Reply-To: <189425@nixpkgs.nixlore.dev>
+References: <189425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189350
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189425#issuecomment-1257750316
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84c9ed9db49d8ebba632b7a40f5dd078be4b8263.
+Rebased to #182618. No patch and overrideAttrs is needed anymore. The app works perfectly.
