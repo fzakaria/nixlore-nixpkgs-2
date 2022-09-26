@@ -1,160 +1,39 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang: specify meta.mainProgram
-Date: Mon, 26 Sep 2022 08:20:49 +0000
-Message-ID: <193004.patch.8afdfd9e643b@nixpkgs.nixlore.dev>
-In-Reply-To: <193004@nixpkgs.nixlore.dev>
-References: <193004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.ccc-nvim: init at 2022-09-25
+Date: Mon, 26 Sep 2022 08:23:31 +0000
+Message-ID: <193005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193004/commits/8afdfd9e643b81d7a1ec8eb7f8ae259e61ca6782
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193005
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/10/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/11/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/12/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/13/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/14/clang/default.nix  | 1 +
- pkgs/development/compilers/llvm/5/clang/default.nix   | 1 +
- pkgs/development/compilers/llvm/6/clang/default.nix   | 1 +
- pkgs/development/compilers/llvm/7/clang/default.nix   | 1 +
- pkgs/development/compilers/llvm/8/clang/default.nix   | 1 +
- pkgs/development/compilers/llvm/9/clang/default.nix   | 1 +
- pkgs/development/compilers/llvm/git/clang/default.nix | 1 +
- 11 files changed, 11 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
-index 5336e4ea35a3..083ab65238b4 100644
---- a/pkgs/development/compilers/llvm/10/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/10/clang/default.nix
-@@ -108,6 +108,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
-index 4bcdb3ca78b4..2e7465698c18 100644
---- a/pkgs/development/compilers/llvm/11/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/11/clang/default.nix
-@@ -113,6 +113,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
-index 0f1e160bbce8..5329f0d4b659 100644
---- a/pkgs/development/compilers/llvm/12/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/12/clang/default.nix
-@@ -107,6 +107,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
-index 62b9e0470a61..ec38f6d8873b 100644
---- a/pkgs/development/compilers/llvm/13/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/13/clang/default.nix
-@@ -101,6 +101,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
-index 5ff02d68de42..18da0687a394 100644
---- a/pkgs/development/compilers/llvm/14/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/14/clang/default.nix
-@@ -107,6 +107,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index df3d26139866..f1b872c190f4 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -101,6 +101,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-index ee8859c159a1..788fa1fa6e50 100644
---- a/pkgs/development/compilers/llvm/6/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/6/clang/default.nix
-@@ -101,6 +101,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
-index afa1669ace61..13563c43662a 100644
---- a/pkgs/development/compilers/llvm/7/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/7/clang/default.nix
-@@ -113,6 +113,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
-index 1d6a5b7d74df..8ecb7fef80da 100644
---- a/pkgs/development/compilers/llvm/8/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/8/clang/default.nix
-@@ -119,6 +119,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index ee124b43bfce..42103aee15bd 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -114,6 +114,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
-diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
-index 3110bef09e96..124cd4b90dfa 100644
---- a/pkgs/development/compilers/llvm/git/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/git/clang/default.nix
-@@ -108,6 +108,7 @@ let
-         of tools that can be built using the Clang frontend as a library to
-         parse C/C++ code.
-       '';
-+      mainProgram = "clang";
-     };
-   } // lib.optionalAttrs enableManpages {
-     pname = "clang-manpages";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193005
+base-commit: a34c70c2a2ab6bf4bd9cf8d20af6c10ffff98f97
