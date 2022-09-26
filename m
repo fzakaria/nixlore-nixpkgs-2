@@ -1,29 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-terminal: Fix terminal freeze when closing in GLib 2.73.2+
-Date: Mon, 26 Sep 2022 04:09:42 +0000
-Message-ID: <192910.rc979544927@nixpkgs.nixlore.dev>
-In-Reply-To: <192910.rc979479963@nixpkgs.nixlore.dev>
-References: <192910@nixpkgs.nixlore.dev> <192910.rc979479963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22-05] octoprint: 1.8.1 -> 1.8.3
+Date: Mon, 26 Sep 2022 04:15:41 +0000
+Message-ID: <192858.c1257452507@nixpkgs.nixlore.dev>
+In-Reply-To: <192858@nixpkgs.nixlore.dev>
+References: <192858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192910#discussion_r979544927
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192858#issuecomment-1257452507
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch b/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch
-> @@ -0,0 +1,22 @@
-> [...]
-> +                 Posix.kill (this.child_pid, Posix.Signal.HUP);
-> +                 Posix.kill (this.child_pid, Posix.Signal.TERM);
-> +                 Thread.usleep (100);
-> ++                if (++tries >= 5)
-> ++                    break;
-> +             }
-> ++            if (Posix.kill (this.child_pid, 0) != -1)
-> ++                Posix.kill (this.child_pid, Posix.Signal.KILL);
+Digging in to the file mentioned in the error, I do see that there's a typo here.
 
-> the ping process moved under systemd --user
+![image](https://user-images.githubusercontent.com/7005773/192192407-94fb0a77-c4d4-45a4-aefa-cf466baea60a.png)
 
-Weird, on a 26217a89ed9478c12667ff16ce879da48120a9fd GNOME VM I can only reproduce this on gnome-console but not on elementary-terminal :thinking: I actually think this is https://github.com/elementary/terminal/issues/21
+However, cloning the repository and checking out this commit has no such error.
+
+![image](https://user-images.githubusercontent.com/7005773/192192582-f11f2dcd-1684-4552-be3a-1386b07400f2.png)
+
+I've no idea how or why this has happened, though I really don't think it's this PR. Apologies for cluttering things up! I suppose I'm just plagued with my own random bugs for now :upside_down_face: 
+
+---
+
+Edit: It seems this may have just been an errant bit flip!
