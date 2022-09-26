@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.25.42 -> 1.25.81
-Date: Mon, 26 Sep 2022 12:27:14 +0000
-Message-ID: <192949.c1257958587@nixpkgs.nixlore.dev>
-In-Reply-To: <192949@nixpkgs.nixlore.dev>
-References: <192949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dum: init at 0.1.19
+Date: Mon, 26 Sep 2022 12:28:21 +0000
+Message-ID: <192970.merged.1664195301@nixpkgs.nixlore.dev>
+In-Reply-To: <192970@nixpkgs.nixlore.dev>
+References: <192970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192949#issuecomment-1257958587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192970
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg is not processing the PR template in any way and it is not a hard requirement to fill in the template. More important is that this PR must target staging.
-
-----
-
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+Merged into master as e6f75275e4150f8f4cbf680e09249ee9ee398cf3.
