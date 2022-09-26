@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fclones: 0.28.0 -> 0.29.0
-Date: Mon, 26 Sep 2022 22:03:56 +0000
-Message-ID: <193045.merged.1664229836@nixpkgs.nixlore.dev>
-In-Reply-To: <193045@nixpkgs.nixlore.dev>
-References: <193045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: reintroduce limiting by system load
+Date: Mon, 26 Sep 2022 22:16:07 +0000
+Message-ID: <192799.c1258700225@nixpkgs.nixlore.dev>
+In-Reply-To: <192799@nixpkgs.nixlore.dev>
+References: <192799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193045
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192799#issuecomment-1258700225
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd850c62d76ec8ea13b89514bcd327eb47dc11e1.
+People who have RAM issues still have the option of reducing `cores`, and I'd argue that that's more appropriate. Load doesn't rise immediately, so it's likely that there's a burst with lots of processes at the beginning of a build (observed on hydra before the removal of the load limit). This can easily exhaust RAM too.
