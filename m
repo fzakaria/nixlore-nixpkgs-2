@@ -1,23 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
-Date: Sun, 25 Sep 2022 21:41:27 +0000
-Message-ID: <186894.rc979464656@nixpkgs.nixlore.dev>
-In-Reply-To: <186894.patch.397ad93dd379@nixpkgs.nixlore.dev>
-References: <186894@nixpkgs.nixlore.dev> <186894.patch.397ad93dd379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't set phases
+Date: Mon, 26 Sep 2022 01:36:20 +0000
+Message-ID: <186899.rc979499538@nixpkgs.nixlore.dev>
+In-Reply-To: <186899.patch.0f337f82a97d@nixpkgs.nixlore.dev>
+References: <186899@nixpkgs.nixlore.dev> <186899.patch.0f337f82a97d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#discussion_r979464656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186899#discussion_r979499538
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
-> @@ -0,0 +1,44 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +, runCommand
+> diff --git a/pkgs/applications/science/math/mathematica/10.nix b/pkgs/applications/science/math/mathematica/10.nix
+> @@ -74,23 +74,29 @@ stdenv.mkDerivation rec {
+>      + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux")
+>        (":" + lib.makeSearchPathOutput "lib" "lib64" buildInputs);
+>  
+> -  phases = "unpackPhase installPhase fixupPhase";
 
-```suggestion
-```
+I believe that in such cases the `dont<phase>=true` should be set.
