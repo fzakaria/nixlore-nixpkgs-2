@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdlv: init at 1.8.0
-Date: Sun, 25 Sep 2022 21:08:16 +0000
-Message-ID: <182899.merged.1664140096@nixpkgs.nixlore.dev>
-In-Reply-To: <182899@nixpkgs.nixlore.dev>
-References: <182899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Mon, 26 Sep 2022 12:40:56 +0000
+Message-ID: <182618.c1257981391@nixpkgs.nixlore.dev>
+In-Reply-To: <182618@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#issuecomment-1257981391
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c3bc892e87303246eb21422c1ae3b8ab4564c2b.
+Can you please rebase to fixup! and squash! ?
