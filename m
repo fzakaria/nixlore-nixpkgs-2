@@ -1,26 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.psygnal: 0.3.5 -> 0.4.2
-Date: Mon, 26 Sep 2022 11:52:14 +0000
-Message-ID: <192560.c1257915829@nixpkgs.nixlore.dev>
-In-Reply-To: <192560@nixpkgs.nixlore.dev>
-References: <192560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.38.0 -> 3.40.1
+Date: Mon, 26 Sep 2022 12:33:54 +0000
+Message-ID: <192588.r1120143908@nixpkgs.nixlore.dev>
+In-Reply-To: <192588@nixpkgs.nixlore.dev>
+References: <192588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192560#issuecomment-1257915829
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192588#pullrequestreview-1120143908
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+LGTM, but a maintainer would need to merge. Pinging people who I've worked with before @SuperSandro2000, @risicle can one of y'all help here?
 
-- napari (python310Packages.napari)
-- python310Packages.magicgui
-- python310Packages.napari-npe2
-- python310Packages.psygnal
-- python39Packages.magicgui
-- python39Packages.napari
-- python39Packages.napari-npe2
-- python39Packages.psygnal
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
