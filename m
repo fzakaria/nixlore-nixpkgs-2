@@ -1,15 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] streamlink: 3.2.0 -> 5.0.1; pythonPackages.versioningit: init at 2.0.1
-Date: Fri, 23 Sep 2022 22:33:17 +0000
-Message-ID: <180910.c1256747189@nixpkgs.nixlore.dev>
-In-Reply-To: <180910@nixpkgs.nixlore.dev>
-References: <180910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphin-emu-{beta,primehack}: cleanup
+Date: Mon, 26 Sep 2022 08:41:19 +0000
+Message-ID: <180567.closed.1664181679@nixpkgs.nixlore.dev>
+In-Reply-To: <180567@nixpkgs.nixlore.dev>
+References: <180567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180910#issuecomment-1256747189
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180567
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Streamlink to [5.0.1](https://github.com/streamlink/streamlink/releases/tag/5.0.1) with rebase on master
+Closed without merging.
