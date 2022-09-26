@@ -1,20 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-smi: fix runtime
-Date: Mon, 26 Sep 2022 14:54:30 +0000
-Message-ID: <192996.r1120383887@nixpkgs.nixlore.dev>
-In-Reply-To: <192996@nixpkgs.nixlore.dev>
-References: <192996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.energyflow: init at 1.3.2
+Date: Mon, 26 Sep 2022 14:54:45 +0000
+Message-ID: <192781.rc980138095@nixpkgs.nixlore.dev>
+In-Reply-To: <192781.patch.4d213f68566c@nixpkgs.nixlore.dev>
+References: <192781@nixpkgs.nixlore.dev> <192781.patch.4d213f68566c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192996#pullrequestreview-1120383887
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192781#discussion_r980138095
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/energyflow/default.nix b/pkgs/development/python-modules/energyflow/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    h5py
+> +    numpy
+> +    six
+> +    wasserstein
+> +  ];
+> +
+> +  doCheck = true;
 
-Thanks for the fix! I checked that rocm-smi works again with the patch.
-Sorry, I forgot to test it on the update.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+For python builds this is implicitly true.
