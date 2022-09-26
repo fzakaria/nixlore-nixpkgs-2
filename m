@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uefi-run: init at 0.5.0
-Date: Sun, 25 Sep 2022 21:42:38 +0000
-Message-ID: <184200.merged.1664142158@nixpkgs.nixlore.dev>
-In-Reply-To: <184200@nixpkgs.nixlore.dev>
-References: <184200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] calamares: fix locale errors and update
+Date: Mon, 26 Sep 2022 14:27:07 +0000
+Message-ID: <184061.closed.1664202427@nixpkgs.nixlore.dev>
+In-Reply-To: <184061@nixpkgs.nixlore.dev>
+References: <184061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184061
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf49501b2197568ae226c34ee839b8a65772a4cd.
+Closed without merging.
