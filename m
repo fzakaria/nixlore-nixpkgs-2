@@ -1,51 +1,52 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] calamares: fix errors and update modules
-Date: Mon, 26 Sep 2022 14:35:21 +0000
-Message-ID: <193041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] calamares: add locale path patch
+Date: Mon, 26 Sep 2022 14:35:22 +0000
+Message-ID: <193041.patch.0e4af0e816cd@nixpkgs.nixlore.dev>
+In-Reply-To: <193041@nixpkgs.nixlore.dev>
+References: <193041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193041/commits/0e4af0e816cd7ce0b4165616662972bcc472680a
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Same as #184061 without pinging everyone and targeting staging.
-
-Changes that fix the calamares installer on unstable, update versions, and add more stability by adding a backup network check url.
-
-###### Things done
-
-- Update calamares to 0.3.59
-- Add SUPPORTED file to glibcLocales
-- Make calamares read that SUPPORTED files to find suitable locales
-  - fixes #180935
-  - Caused as a side effect of #177318
-- Add https://cache.nixos.org connectivity check
-  - fixes https://github.com/NixOS/calamares-nixos-extensions/issues/11
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193041
-base-commit: 71d2c638821034c8453e53b75fa6267b648134a4
+ pkgs/tools/misc/calamares/default.nix           |  2 ++
+ pkgs/tools/misc/calamares/supportedlocale.patch | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/tools/misc/calamares/supportedlocale.patch
+
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index 22b5cde7f451..34d05852a7e8 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -36,6 +36,8 @@ mkDerivation rec {
+     # Fix setting the kayboard layout on GNOME wayland
+     # By default the module uses the setxkbmap, which will not change the keyboard
+     ./waylandkbd.patch
++    # Change default location where calamares searches for locales
++    ./supportedlocale.patch
+   ];
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
+diff --git a/pkgs/tools/misc/calamares/supportedlocale.patch b/pkgs/tools/misc/calamares/supportedlocale.patch
+new file mode 100644
+index 000000000000..ab161ffdee7c
+--- /dev/null
++++ b/pkgs/tools/misc/calamares/supportedlocale.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/modules/locale/Config.cpp b/src/modules/locale/Config.cpp
++index 2357019a7..75b547430 100644
++--- a/src/modules/locale/Config.cpp
+++++ b/src/modules/locale/Config.cpp
++@@ -48,7 +48,7 @@ loadLocales( const QString& localeGenPath )
++     // supported locales. We first try that one, and if it doesn't exist, we fall back
++     // to parsing the lines from locale.gen
++     localeGenLines.clear();
++-    QFile supported( "/usr/share/i18n/SUPPORTED" );
+++    QFile supported( "/run/current-system/sw/share/i18n/SUPPORTED" );
++     QByteArray ba;
++ 
++     if ( supported.exists() && supported.open( QIODevice::ReadOnly | QIODevice::Text ) )
