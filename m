@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websocat: 1.9.0 -> 1.11.0
-Date: Mon, 26 Sep 2022 02:56:05 +0000
-Message-ID: <192931.merged.1664160965@nixpkgs.nixlore.dev>
-In-Reply-To: <192931@nixpkgs.nixlore.dev>
-References: <192931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prevent eval breakage in CUDA extensions
+Date: Mon, 26 Sep 2022 03:01:48 +0000
+Message-ID: <192958.c1257410701@nixpkgs.nixlore.dev>
+In-Reply-To: <192958@nixpkgs.nixlore.dev>
+References: <192958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192931
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192958#issuecomment-1257410701
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e212b05b9c9f2525011d5be51aea4347626bea5.
+It turns out that the `?` operator does not do what I thought it does, so the expression `defaultVersions ? cudaVersion` is checking whether `defaultVersions` has `cudaVersion` as an attribute, instead of using the *value* of `cudaVersion`.  I should have been using `builtins.hasAttr`.
