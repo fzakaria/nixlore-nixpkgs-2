@@ -1,89 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.hmmlearn: disable on older Python releases
-Date: Mon, 26 Sep 2022 23:48:09 +0000
-Message-ID: <193117.patch.6bb249e65a85@nixpkgs.nixlore.dev>
-In-Reply-To: <193117@nixpkgs.nixlore.dev>
-References: <193117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.minikerberos: 0.3.1 -> 0.3.2, python310Packages.pypykatz: 0.6.1 -> 0.6.2
+Date: Mon, 26 Sep 2022 23:56:53 +0000
+Message-ID: <193116.c1258792476@nixpkgs.nixlore.dev>
+In-Reply-To: <193116@nixpkgs.nixlore.dev>
+References: <193116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193117/commits/6bb249e65a857e05378161097790cc8460cb495b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193116#issuecomment-1258792476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hmmlearn/default.nix       | 50 +++++++++++++++----
- 1 file changed, 39 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 193116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/hmmlearn/default.nix b/pkgs/development/python-modules/hmmlearn/default.nix
-index 153c582b7cf0..ea39c4324566 100644
---- a/pkgs/development/python-modules/hmmlearn/default.nix
-+++ b/pkgs/development/python-modules/hmmlearn/default.nix
-@@ -1,27 +1,55 @@
--{ lib, fetchurl, buildPythonPackage
--, numpy, scikit-learn, pybind11, setuptools-scm, cython
--, pytestCheckHook }:
-+{ lib
-+, fetchurl
-+, buildPythonPackage
-+, numpy
-+, scikit-learn
-+, pybind11
-+, setuptools-scm
-+, cython
-+, pytestCheckHook
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "hmmlearn";
-   version = "0.2.8";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchurl {
-     url = "mirror://pypi/h/hmmlearn/${pname}-${version}.tar.gz";
--    sha256 = "sha256-aWkx49zmgBzJt4xin1QwYd1+tnpxFVsD0bOeoXKipfk=";
-+    hash = "sha256-aWkx49zmgBzJt4xin1QwYd1+tnpxFVsD0bOeoXKipfk=";
-   };
- 
--  buildInputs = [ setuptools-scm cython pybind11 ];
--  propagatedBuildInputs = [ numpy scikit-learn ];
--  checkInputs = [ pytestCheckHook ];
-+  buildInputs = [
-+    setuptools-scm
-+    cython
-+    pybind11
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    scikit-learn
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "hmmlearn"
-+  ];
- 
--  pythonImportsCheck = [ "hmmlearn" ];
--  pytestFlagsArray = [ "--pyargs" "hmmlearn" ];
-+  pytestFlagsArray = [
-+    "--pyargs"
-+    "hmmlearn"
-+  ];
- 
-   meta = with lib; {
-     description = "Hidden Markov Models in Python with scikit-learn like API";
--    homepage    = "https://github.com/hmmlearn/hmmlearn";
--    license     = licenses.bsd3;
-+    homepage = "https://github.com/hmmlearn/hmmlearn";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ abbradar ];
-   };
- }
+  17 packages built:
+
+- crackmapexec
+- python310Packages.aardwolf
+- python310Packages.aiosmb
+- python310Packages.asyauth
+- python310Packages.lsassy
+- python310Packages.minikerberos
+- python310Packages.msldap
+- python310Packages.pypykatz
+- python310Packages.winsspi
+- python39Packages.aardwolf
+- python39Packages.aiosmb
+- python39Packages.asyauth
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.pypykatz
+- python39Packages.winsspi
