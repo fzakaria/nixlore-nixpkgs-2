@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overgrowth: init
-Date: Mon, 26 Sep 2022 09:03:04 +0000
-Message-ID: <170874.rc979750479@nixpkgs.nixlore.dev>
-In-Reply-To: <170874.patch.3b4ec09e78e7@nixpkgs.nixlore.dev>
-References: <170874@nixpkgs.nixlore.dev> <170874.patch.3b4ec09e78e7@nixpkgs.nixlore.dev>
+Date: Mon, 26 Sep 2022 09:41:49 +0000
+Message-ID: <170874.rc979793762@nixpkgs.nixlore.dev>
+In-Reply-To: <170874.rc979750479@nixpkgs.nixlore.dev>
+References: <170874@nixpkgs.nixlore.dev> <170874.rc979750479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170874#discussion_r979750479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170874#discussion_r979793762
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +, openal, libogg, libvorbis, libjpeg, freetype
 > +, overgrowth-data ? "" }:
 
-```suggestion
-}:
-```
-This is not a package nixpkgs has and relying like this on an overlay is not allowed.
+It is not (necessarily) a package but a path to the data.  Is there anyway to provide a build-time configuration, perhaps naming it less ambiguously?
