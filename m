@@ -1,20 +1,23 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klaus: 2.0.0 -> 2.0.1
-Date: Mon, 26 Sep 2022 12:25:18 +0000
-Message-ID: <192944.c1257956299@nixpkgs.nixlore.dev>
-In-Reply-To: <192944@nixpkgs.nixlore.dev>
-References: <192944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix rabbitmq config decryption
+Date: Mon, 26 Sep 2022 12:26:13 +0000
+Message-ID: <192620.rc979964473@nixpkgs.nixlore.dev>
+In-Reply-To: <192620.rc979960617@nixpkgs.nixlore.dev>
+References: <192620@nixpkgs.nixlore.dev> <192620.rc979960617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192944#issuecomment-1257956299
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192620#discussion_r979964473
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 192944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
+> @@ -23,5 +50,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>          'su -s ${pkgs.runtimeShell} rabbitmq -c "rabbitmqctl status"'
+>      )
+>      machine.wait_for_open_port(15672)
+> +    machine.wait_until_succeeds(
+> +        '${pkgs.rabbitmq-java-client}/bin/PerfTest --time 10 --uri amqp://alice:dJT8isYu6t0Xb6u56rPglSj1vK51SlNVlXfwsRxw@localhost'
 
-  2 packages built:
-
-- klaus (python310Packages.klaus)
-- python39Packages.klaus
+I guess it's the password? Can you move it to the let block and give it a name?
