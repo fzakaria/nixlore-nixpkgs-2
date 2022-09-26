@@ -1,19 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix rabbitmq config decryption
-Date: Mon, 26 Sep 2022 12:26:30 +0000
-Message-ID: <192620.r1120133502@nixpkgs.nixlore.dev>
-In-Reply-To: <192620@nixpkgs.nixlore.dev>
-References: <192620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.25.42 -> 1.25.81
+Date: Mon, 26 Sep 2022 12:27:14 +0000
+Message-ID: <192949.c1257958587@nixpkgs.nixlore.dev>
+In-Reply-To: <192949@nixpkgs.nixlore.dev>
+References: <192949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192620#pullrequestreview-1120133502
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192949#issuecomment-1257958587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ofborg is not processing the PR template in any way and it is not a hard requirement to fill in the template. More important is that this PR must target staging.
 
-Just a minor doc nitpick, but I think this is great!
+----
 
-Reviewed-by: turion <turion@users.noreply.github.com>
+This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
