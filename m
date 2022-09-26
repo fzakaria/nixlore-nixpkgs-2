@@ -1,15 +1,19 @@
-From: "dnswd" <dnswd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Lorien
-Date: Mon, 26 Sep 2022 06:12:23 +0000
-Message-ID: <192983.closed.1664172743@nixpkgs.nixlore.dev>
-In-Reply-To: <192983@nixpkgs.nixlore.dev>
-References: <192983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.siosocks: 0.2.0 -> 0.3.0
+Date: Mon, 26 Sep 2022 06:15:29 +0000
+Message-ID: <192988.r1119629680@nixpkgs.nixlore.dev>
+In-Reply-To: <192988@nixpkgs.nixlore.dev>
+References: <192988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192983
-X-GitHub-Login: dnswd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192988#pullrequestreview-1119629680
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
