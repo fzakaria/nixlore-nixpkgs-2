@@ -1,15 +1,15 @@
-From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.38.0 -> 3.40.1
-Date: Mon, 26 Sep 2022 09:13:28 +0000
-Message-ID: <192588.c1257734366@nixpkgs.nixlore.dev>
-In-Reply-To: <192588@nixpkgs.nixlore.dev>
-References: <192588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.8.0 -> 1.8.2
+Date: Mon, 26 Sep 2022 10:14:57 +0000
+Message-ID: <192592.merged.1664187297@nixpkgs.nixlore.dev>
+In-Reply-To: <192592@nixpkgs.nixlore.dev>
+References: <192592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192588#issuecomment-1257734366
-X-GitHub-Login: ck3mp3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192592
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, any way to expedite this please?
+Merged into master as 78c4c13ee555c302ea5a6a3c7a71277c00eaa46c.
