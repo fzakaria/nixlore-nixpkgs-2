@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dnswd" <dnswd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.27.6.7 -> 3.27.6.11
-Date: Mon, 26 Sep 2022 05:52:24 +0000
-Message-ID: <192993.patch.21480d64d110@nixpkgs.nixlore.dev>
-In-Reply-To: <192993@nixpkgs.nixlore.dev>
-References: <192993@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Lorien
+Date: Mon, 26 Sep 2022 06:12:23 +0000
+Message-ID: <192983.c1257528303@nixpkgs.nixlore.dev>
+In-Reply-To: <192983@nixpkgs.nixlore.dev>
+References: <192983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192993/commits/21480d64d11078c749ee5a7786f5be11bf58cc41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192983#issuecomment-1257528303
+X-GitHub-Login: dnswd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah my bad.
 
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 66c159471d24..0fc2697848d0 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -18,14 +18,14 @@
- 
- mkDerivation rec {
-   pname = "qcad";
--  version = "3.27.6.7";
-+  version = "3.27.6.11";
- 
-   src = fetchFromGitHub {
-     name = "qcad-${version}-src";
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "sha256-PGGm7XhjGngj2oD8NNh8aQOKRgcdx9qiQu/4ZYBceG8=";
-+    sha256 = "sha256-FfbHedJgzZdUpamLL2Wz2P8glaC/IVYCGZQk9EEc83k=";
-   };
- 
-   patches = [
+I searched this package in channel [`22.05`](https://search.nixos.org/packages) and didn't find any, so I made this issue. Turns out it's available in [`unstable`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=lorien) channel.
+
+Closing this issue.
