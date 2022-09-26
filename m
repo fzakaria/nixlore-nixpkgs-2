@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 0.9.1 -> 0.9.2
-Date: Mon, 26 Sep 2022 17:19:10 +0000
-Message-ID: <193055.merged.1664212750@nixpkgs.nixlore.dev>
-In-Reply-To: <193055@nixpkgs.nixlore.dev>
-References: <193055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [22.05] pipewire backports
+Date: Mon, 26 Sep 2022 17:25:01 +0000
+Message-ID: <192742.r1120642348@nixpkgs.nixlore.dev>
+In-Reply-To: <192742@nixpkgs.nixlore.dev>
+References: <192742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193055
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192742#pullrequestreview-1120642348
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14467fed7f44d6ec06e4fb303e3713cd1b609d69.
+Approved.
+
+Diff LGTM. Derivations match what I have on my nixos-unstable system, which has been working without a hitch.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
