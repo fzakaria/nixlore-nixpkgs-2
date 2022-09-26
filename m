@@ -1,41 +1,55 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tree-wide: pass yarn caches as environment variables
-Date: Mon, 26 Sep 2022 15:15:38 +0000
-Message-ID: <193049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] mastodon: pass yarnOfflineCache as environment variable
+Date: Mon, 26 Sep 2022 15:15:39 +0000
+Message-ID: <193049.patch.91a81e044f09@nixpkgs.nixlore.dev>
+In-Reply-To: <193049@nixpkgs.nixlore.dev>
+References: <193049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193049/commits/91a81e044f096defd5eed91cb50ed42b929f0472
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The advantage of this is that the offline cache is now always exposed, for example in `gitlab.assets.yarnOfflineCache`, and can be overridden. let..in bindings make it harder to override and test things.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193049
-base-commit: aa3dc6440efbf5ad99b77ccb170f74c3784c17fd
+ pkgs/servers/mastodon/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index a312ecb76da7..7468b612cb47 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -16,11 +16,6 @@ stdenv.mkDerivation rec {
+   # Putting the callPackage up in the arguments list also does not work.
+   src = if srcOverride != null then srcOverride else callPackage ./source.nix {};
+ 
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${src}/yarn.lock";
+-    sha256 = "sha256-2NSibx026ENAqphGGhNoLwUldWTEPbDBrYu3hgeRlnM=";
+-  };
+-
+   mastodon-gems = bundlerEnv {
+     name = "${pname}-gems-${version}";
+     inherit version;
+@@ -45,6 +40,11 @@ stdenv.mkDerivation rec {
+     pname = "${pname}-modules";
+     inherit src version;
+ 
++    yarnOfflineCache = fetchYarnDeps {
++      yarnLock = "${src}/yarn.lock";
++      sha256 = "sha256-2NSibx026ENAqphGGhNoLwUldWTEPbDBrYu3hgeRlnM=";
++    };
++
+     nativeBuildInputs = [ fixup_yarn_lock nodejs-slim yarn mastodon-gems mastodon-gems.wrappedRuby ];
+ 
+     RAILS_ENV = "production";
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+       # Otherwise we encounter this upstream issue: https://github.com/mastodon/mastodon/issues/17924
+       export NODE_OPTIONS=--openssl-legacy-provider
+       fixup_yarn_lock ~/yarn.lock
+-      yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
++      yarn config --offline set yarn-offline-mirror $yarnOfflineCache
+       yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+ 
+       patchShebangs ~/bin
