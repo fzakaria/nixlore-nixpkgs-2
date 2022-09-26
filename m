@@ -1,22 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport-action: 0.0.5 -> 0.0.8
-Date: Mon, 26 Sep 2022 02:03:38 +0000
-Message-ID: <192981.rc979507504@nixpkgs.nixlore.dev>
-In-Reply-To: <192981.patch.6f3ce7a6209a@nixpkgs.nixlore.dev>
-References: <192981@nixpkgs.nixlore.dev> <192981.patch.6f3ce7a6209a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] godot-export-templates: strip export template file
+Date: Mon, 26 Sep 2022 02:14:46 +0000
+Message-ID: <192980.merged.1664158486@nixpkgs.nixlore.dev>
+In-Reply-To: <192980@nixpkgs.nixlore.dev>
+References: <192980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192981#discussion_r979507504
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192980
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -27,13 +27,11 @@ jobs:
->            ref: ${{ github.event.pull_request.head.sha }}
->        - name: Create backport PRs
->          # should be kept in sync with `version`
-
-```suggestion
-```
+Merged into release-22.05 as 058d97782ed561787a6b2186854d29c94fd4fc0c.
