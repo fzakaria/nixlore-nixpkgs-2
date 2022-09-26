@@ -1,39 +1,38 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python-language-server: restore for current platform only
-Date: Mon, 26 Sep 2022 13:35:38 +0000
-Message-ID: <193033.patch.9a94932f3851@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] baget: fix package restore errors
+Date: Mon, 26 Sep 2022 13:35:39 +0000
+Message-ID: <193033.patch.b9f528897f93@nixpkgs.nixlore.dev>
 In-Reply-To: <193033@nixpkgs.nixlore.dev>
 References: <193033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033/commits/9a94932f3851d6f3e79561641f12de7a7872ee1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033/commits/b9f528897f930fd28d93a75bde512d172a876f2b
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dotnet-modules/python-language-server/default.nix          | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/web-apps/baget/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/dotnet-modules/python-language-server/default.nix b/pkgs/development/dotnet-modules/python-language-server/default.nix
-index a433840b7bca..a197f158bb6b 100644
---- a/pkgs/development/dotnet-modules/python-language-server/default.nix
-+++ b/pkgs/development/dotnet-modules/python-language-server/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , buildDotnetModule
- , dotnetCorePackages
-+, stdenvNoCC
- , autoPatchelfHook
- , openssl
- , icu
-@@ -25,6 +26,8 @@ buildDotnetModule rec {
-   dotnet-sdk = dotnetCorePackages.sdk_3_1;
-   dotnet-runtime = dotnetCorePackages.runtime_3_1;
+diff --git a/pkgs/servers/web-apps/baget/default.nix b/pkgs/servers/web-apps/baget/default.nix
+index 18176c89bba7..3488794ad6f4 100644
+--- a/pkgs/servers/web-apps/baget/default.nix
++++ b/pkgs/servers/web-apps/baget/default.nix
+@@ -11,6 +11,15 @@ buildDotnetModule rec {
+     sha256 = "S/3CjXB/fBDzxLuQBQB3CKgEkmzUA8ZzzvzXLN8hfBU=";
+   };
  
-+  dotnetRestoreFlags = [ "--runtime ${dotnet-sdk.systemToDotnetRid stdenvNoCC.targetPlatform.system}" ];
++  postPatch = ''
++    # this fixes NU1605 errors
++    substituteInPlace \
++      src/BaGet.Azure/BaGet.Azure.csproj \
++      --replace \
++      'Include="Microsoft.Azure.Cosmos.Table" Version="1.0.0"' \
++      'Include="Microsoft.Azure.Cosmos.Table" Version="2.0.0-preview"'
++  '';
 +
-   nativeBuildInputs = [ autoPatchelfHook ];
-   buildInputs = [ stdenv.cc.cc.lib ];
-   runtimeDeps = [ openssl icu ];
+   projectFile = "src/BaGet/BaGet.csproj";
+   nugetDeps = ./deps.nix;
+ 
