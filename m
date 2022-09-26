@@ -1,15 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The titles of the manuals start with `Nix - `
-Date: Mon, 26 Sep 2022 08:46:41 +0000
-Message-ID: <192582.closed.1664182001@nixpkgs.nixlore.dev>
-In-Reply-To: <192582@nixpkgs.nixlore.dev>
-References: <192582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.38.0 -> 3.40.1
+Date: Mon, 26 Sep 2022 09:13:28 +0000
+Message-ID: <192588.c1257734366@nixpkgs.nixlore.dev>
+In-Reply-To: <192588@nixpkgs.nixlore.dev>
+References: <192588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192582
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192588#issuecomment-1257734366
+X-GitHub-Login: ck3mp3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi, any way to expedite this please?
