@@ -1,17 +1,18 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.10.1 -> 0.10.2
-Date: Mon, 26 Sep 2022 13:41:13 +0000
-Message-ID: <193034.r1120254559@nixpkgs.nixlore.dev>
-In-Reply-To: <193034@nixpkgs.nixlore.dev>
-References: <193034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-smi: fix runtime
+Date: Mon, 26 Sep 2022 13:41:28 +0000
+Message-ID: <192996.c1258062228@nixpkgs.nixlore.dev>
+In-Reply-To: <192996@nixpkgs.nixlore.dev>
+References: <192996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193034#pullrequestreview-1120254559
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192996#issuecomment-1258062228
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> is the checkbox 'Package updates' applicable?
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+it is a package update, and i added a release note for all major or breaking changes
+(for me, as it should for everyone submitting a package update, that statement evaluated to true so i checked the box accordingly)
