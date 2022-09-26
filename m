@@ -1,41 +1,56 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "TNE" <tne@garudalinux.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerotierone: Use pre-vendored cargo dependencies
-Date: Mon, 26 Sep 2022 21:12:39 +0000
-Message-ID: <193093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerotierone: Use pre-vendored cargo dependencies
+Date: Mon, 26 Sep 2022 21:12:40 +0000
+Message-ID: <193093.patch.93c49cb57095@nixpkgs.nixlore.dev>
+In-Reply-To: <193093@nixpkgs.nixlore.dev>
+References: <193093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193093/commits/93c49cb57095ec9687c58dca29be038a2f3fd427
 X-GitHub-Login: JustTNE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZeroTierOne already vendors the dependencies for us, so there is no point in doing it twice. Unfortunately, the ZeroTierOne developers forgot to specify rust-jwt in the cargo configuration file, so we have to manually do that to allow it to work as intended. Fixes #192056
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ZeroTierOne already vendors the dependencies for us, so there is no point in doing it twice. Unfortunately, the ZeroTierOne developers forgot to specify rust-jwt in the cargo configuration file, so we have to manually do that to allow it to work as intended.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193093
-base-commit: cc89e76d76e3fdcdc2378af3306b85a7b443acff
+ pkgs/tools/networking/zerotierone/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+index 5faebe9bdadd..05e9651bcb3c 100644
+--- a/pkgs/tools/networking/zerotierone/default.nix
++++ b/pkgs/tools/networking/zerotierone/default.nix
+@@ -26,13 +26,6 @@ let
+ in stdenv.mkDerivation {
+   inherit pname version src;
+ 
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    src = "${src}/zeroidc";
+-    name = "${pname}-${version}";
+-    sha256 = "sha256-8K4zAXo85MT4pfIsg7DZAO+snfwzdo2TozVw17KhX4Q=";
+-  };
+-  postPatch = "cp ${src}/zeroidc/Cargo.lock Cargo.lock";
+-
+   preConfigure = ''
+     patchShebangs ./doc/build.sh
+     substituteInPlace ./doc/build.sh \
+@@ -41,12 +34,17 @@ in stdenv.mkDerivation {
+     substituteInPlace ./make-linux.mk \
+       --replace '-march=armv6zk' "" \
+       --replace '-mcpu=arm1176jzf-s' ""
++
++    # Upstream does not define the cargo settings necessary to use the vendorized rust-jwt version, so it has to be added manually.
++    # Can be removed once ZeroTierOne's zeroidc no longer uses a git url in Cargo.toml for jwt
++    echo '[source."https://github.com/glimberg/rust-jwt"]
++git = "https://github.com/glimberg/rust-jwt"
++replace-with = "vendored-sources"' >> ./zeroidc/.cargo/config.toml
+   '';
+ 
+   nativeBuildInputs = [
+     pkg-config
+     ronn
+-    rustPlatform.cargoSetupHook
+     rustPlatform.rust.cargo
+     rustPlatform.rust.rustc
+   ];
