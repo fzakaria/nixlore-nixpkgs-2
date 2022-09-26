@@ -1,19 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: init at 0.1.4
-Date: Mon, 26 Sep 2022 12:51:30 +0000
-Message-ID: <193025.c1257994172@nixpkgs.nixlore.dev>
-In-Reply-To: <193025@nixpkgs.nixlore.dev>
-References: <193025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.25.42 -> 1.25.81
+Date: Mon, 26 Sep 2022 13:06:18 +0000
+Message-ID: <192949.c1258012588@nixpkgs.nixlore.dev>
+In-Reply-To: <192949@nixpkgs.nixlore.dev>
+References: <192949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193025#issuecomment-1257994172
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192949#issuecomment-1258012588
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> ofborg is not processing the PR template in any way and it is not a hard requirement to fill in the template. More important is that this PR must target staging.
+> 
+> This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
 
-  1 package built:
-
-- dioxus-cli
+Thanks for correcting my wrong assumption.
