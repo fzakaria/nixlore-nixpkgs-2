@@ -1,19 +1,23 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: unstable-2022-05-10 -> unstable-2022-09-23
-Date: Mon, 26 Sep 2022 11:00:55 +0000
-Message-ID: <192741.r1120008284@nixpkgs.nixlore.dev>
-In-Reply-To: <192741@nixpkgs.nixlore.dev>
-References: <192741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pygtkspellcheck: 5.0.0 -> 5.0.1
+Date: Mon, 26 Sep 2022 11:02:26 +0000
+Message-ID: <192989.c1257859130@nixpkgs.nixlore.dev>
+In-Reply-To: <192989@nixpkgs.nixlore.dev>
+References: <192989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192741#pullrequestreview-1120008284
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192989#issuecomment-1257859130
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 192989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I didn't test it, but upstream commits are small and harmless
+  5 packages built:
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+- python310Packages.pygtkspellcheck
+- python310Packages.skytemple-ssb-debugger
+- python39Packages.pygtkspellcheck
+- python39Packages.skytemple-ssb-debugger
+- skytemple
