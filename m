@@ -1,67 +1,47 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argc: init at 0.11.0
-Date: Mon, 26 Sep 2022 18:31:35 +0000
-Message-ID: <193074.patch.ea17cda54cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <193074@nixpkgs.nixlore.dev>
-References: <193074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchNextcloudApp: rewrite with fetchzip & applyPatches
+Date: Mon, 26 Sep 2022 18:42:15 +0000
+Message-ID: <193075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193074/commits/ea17cda54cc214d7e20e1a3b944a80ebe9cbbfcf
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193075
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/argc/default.nix | 28 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/argc/default.nix
 
-diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
-new file mode 100644
-index 000000000000..e6b83c575a13
---- /dev/null
-+++ b/pkgs/development/tools/argc/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, rustPlatform, fetchFromGitHub, installShellFiles }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "argc";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sigoden";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1gzsp08x54bsvzjm09cr1lgdr5mq1gzs36x2fjd710ixwcf9fcb6";
-+  };
-+
-+  cargoSha256 = "sha256-LIQ/j4NMYwrwBQkEYlrqRobrfkPERwtWZqT8pwSoICA=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion completions/argc.{bash,zsh}
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tool to handle sh/bash cli parameters";
-+    homepage = "https://github.com/sigoden/argc";
-+    license = with licenses; [ mit /* or */ asl20 ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b7297191de4..85987d2f95e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2865,6 +2865,8 @@ with pkgs;
- 
-   aptdec = callPackage ../development/libraries/aptdec {};
- 
-+  argc = callPackage ../development/tools/argc { };
-+
-   aria2 = callPackage ../tools/networking/aria2 {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+###### Description of changes
+There are the following issues with the current implementation:
+
+* `fetchurl` with a tarball from GitHub appears to break occasionally because the tarballs are not necessarily reproducible. Because of that, `fetchFromGitHub` unpacks the tarball already because the contents are actually reproducible in contrast to the tarball. To have the same behavior here, we use `fetchzip` now (and `applyPatches` on top to apply additional patches if needed).
+
+* Fixes the way how patches are applied. Previously, when having patches for a git checkout of the app, these wouldn't apply because the `appname-version` prefix is missing.
+
+* Because all old hashes are broken with this, I added an evaluation check that breaks evaluation when using the old API (i.e. with `name`/`version` which are not needed anymore).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193075
+base-commit: 4e063746fb1e4da7dd4d751be2d11f388937218b
