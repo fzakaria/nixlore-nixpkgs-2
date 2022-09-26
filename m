@@ -1,43 +1,84 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] process-viewer: init at 0.5.5
-Date: Mon, 26 Sep 2022 20:11:24 +0000
-Message-ID: <193088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] process-viewer: init at 0.5.5
+Date: Mon, 26 Sep 2022 20:11:25 +0000
+Message-ID: <193088.patch.3f02932d7db4@nixpkgs.nixlore.dev>
+In-Reply-To: <193088@nixpkgs.nixlore.dev>
+References: <193088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193088/commits/3f02932d7db4b446d096697cfd663f6b1d8f1200
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> process-viewer is a process viewer GUI in rust
-
-https://github.com/guillaumegomez/process-viewer
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193088
-base-commit: 453efce55eb305182ec708ce5d58b90e9b19510a
+ .../misc/process-viewer/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/misc/process-viewer/default.nix
+
+diff --git a/pkgs/applications/misc/process-viewer/default.nix b/pkgs/applications/misc/process-viewer/default.nix
+new file mode 100644
+index 000000000000..80563a931292
+--- /dev/null
++++ b/pkgs/applications/misc/process-viewer/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, pkg-config
++, gtk4
++, stdenv
++, DiskArbitration
++, Foundation
++, IOKit
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "process-viewer";
++  version = "0.5.5";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-MHVKjbD1/h7G94x6dpyRT/BPWQVUFurW7EvAUJ2xZeU=";
++  };
++
++  cargoSha256 = "sha256-NkJjwB4rBV4hFRwYHILMET8o4x1+95sVsFqNaVN8tMg=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gtk4 ] ++ lib.optionals stdenv.isDarwin [
++    DiskArbitration
++    Foundation
++    IOKit
++  ];
++
++  postInstall = ''
++    install -Dm644 assets/fr.guillaume_gomez.ProcessViewer.desktop -t $out/share/applications
++    install -Dm644 assets/fr.guillaume_gomez.ProcessViewer.svg -t $out/share/icons/hicolor/scalable/apps
++    install -Dm644 assets/fr.guillaume_gomez.ProcessViewer.metainfo.xml -t $out/share/metainfo
++  '';
++
++  meta = with lib; {
++    description = "A process viewer GUI in rust";
++    homepage = "https://github.com/guillaumegomez/process-viewer";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b7297191de4..73f006ea7ada 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17104,6 +17104,10 @@ with pkgs;
+ 
+   privacyidea = callPackage ../applications/misc/privacyidea { };
+ 
++  process-viewer = callPackage ../applications/misc/process-viewer {
++    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation IOKit;
++  };
++
+   procodile = callPackage ../tools/system/procodile { };
+ 
+   pry = callPackage ../development/tools/pry { };
