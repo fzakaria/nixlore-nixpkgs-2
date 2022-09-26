@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dunamai: 1.13.0 -> 1.13.1
-Date: Mon, 26 Sep 2022 02:26:33 +0000
-Message-ID: <192984.patch.d6fab5422168@nixpkgs.nixlore.dev>
-In-Reply-To: <192984@nixpkgs.nixlore.dev>
-References: <192984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-terminal: Fix terminal freeze when closing in GLib 2.73.2+
+Date: Mon, 26 Sep 2022 02:34:12 +0000
+Message-ID: <192910.rc979516342@nixpkgs.nixlore.dev>
+In-Reply-To: <192910.rc979479963@nixpkgs.nixlore.dev>
+References: <192910@nixpkgs.nixlore.dev> <192910.rc979479963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192984/commits/d6fab5422168c5b3d4e5a11d3e81df74cd92b359
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192910#discussion_r979516342
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dunamai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch b/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch
+> @@ -0,0 +1,22 @@
+> [...]
+> +                 Posix.kill (this.child_pid, Posix.Signal.HUP);
+> +                 Posix.kill (this.child_pid, Posix.Signal.TERM);
+> +                 Thread.usleep (100);
+> ++                if (++tries >= 5)
+> ++                    break;
+> +             }
+> ++            if (Posix.kill (this.child_pid, 0) != -1)
+> ++                Posix.kill (this.child_pid, Posix.Signal.KILL);
 
-diff --git a/pkgs/development/python-modules/dunamai/default.nix b/pkgs/development/python-modules/dunamai/default.nix
-index 118c2544314a..ca23b81eba11 100644
---- a/pkgs/development/python-modules/dunamai/default.nix
-+++ b/pkgs/development/python-modules/dunamai/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "dunamai";
--  version = "1.13.0";
-+  version = "1.13.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "mtkennerly";
-     repo = "dunamai";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-0x1bwu5X1P8f51NeupEQc0eghaqQIp3jb2uwZ0JDbgQ=";
-+    sha256 = "sha256-UoqVfRdwOgxNLY17+dPgYO1GIPw3ZUwE/tiVzHjBxcY=";
-   };
- 
-   nativeBuildInputs = [
+I am not really sure, my POSIX knowledge is pretty superficial. Though I would expect that if a process would be harmed by `SIGKILL`, it would already affected by `SIGTERM`, unless `nohup` masks one but not the other. But reading the info page, it looks like it only masks `SIGHUP`.
