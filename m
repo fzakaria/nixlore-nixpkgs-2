@@ -1,39 +1,69 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfebin: 5.4 -> 5.6
-Date: Mon, 26 Sep 2022 11:55:21 +0000
-Message-ID: <193021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfebin: 5.4 -> 5.6
+Date: Mon, 26 Sep 2022 11:55:22 +0000
+Message-ID: <193021.patch.f98ce6c06def@nixpkgs.nixlore.dev>
+In-Reply-To: <193021@nixpkgs.nixlore.dev>
+References: <193021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193021/commits/f98ce6c06def9576772af5a9a7161e00d0d12a3e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193021
-base-commit: ef395e396b97462839e3f964fc8795f1c93ec904
+ pkgs/tools/networking/wolfebin/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/wolfebin/default.nix b/pkgs/tools/networking/wolfebin/default.nix
+index 2a07ada114d7..47babc4ceb9a 100644
+--- a/pkgs/tools/networking/wolfebin/default.nix
++++ b/pkgs/tools/networking/wolfebin/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, python }:
++{ lib, stdenv, fetchFromGitHub, python3 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.4";
+   pname = "wolfebin";
++  version = "5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "thejoshwolfe";
+     repo = "wolfebin";
+     rev = version;
+-    sha256 = "16xj6zz30sn9q05p211bmmsl0i6fknfxf8dssn6knm6nkiym8088";
++    sha256 = "sha256-tsI71/UdLaGZ3O2lNTd1c8S5OS2imquLovh0n0ez8Ts=";
+   };
+ 
+-  buildInputs = [ python ];
++  buildInputs = [ python3 ];
+ 
+   installPhase = ''
+     install -m 755 -d $out/bin
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/thejoshwolfe/wolfebin";
+     description = "Quick and easy file sharing";
+     license = licenses.mit;
+-    maintainers = [ maintainers.andrewrk ];
++    maintainers = with maintainers; [ andrewrk ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 769d249e006b..726f7a19e824 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12240,9 +12240,7 @@ with pkgs;
+ 
+   wstunnel = haskell.lib.compose.justStaticExecutables haskellPackages.wstunnel;
+ 
+-  wolfebin = callPackage ../tools/networking/wolfebin {
+-    python = python2;
+-  };
++  wolfebin = callPackage ../tools/networking/wolfebin { };
+ 
+   xautoclick = callPackage ../applications/misc/xautoclick {};
+ 
