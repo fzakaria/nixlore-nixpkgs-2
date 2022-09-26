@@ -1,17 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ImageMagick: Enable Pango when enabling librsvg
-Date: Mon, 26 Sep 2022 20:10:02 +0000
-Message-ID: <192344.c1258560926@nixpkgs.nixlore.dev>
-In-Reply-To: <192344@nixpkgs.nixlore.dev>
-References: <192344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add readstat and pyreadstat
+Date: Mon, 26 Sep 2022 20:39:01 +0000
+Message-ID: <192277.c1258607409@nixpkgs.nixlore.dev>
+In-Reply-To: <192277@nixpkgs.nixlore.dev>
+References: <192277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192344#issuecomment-1258560926
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192277#issuecomment-1258607409
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much! This is very helpful.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Am I right in that you'd just need to remove the second commit? Besides that it looks mergeable to me.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1213
