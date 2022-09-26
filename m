@@ -1,23 +1,19 @@
-From: "bbenne10" <bbenne10@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/direnv: init
-Date: Mon, 26 Sep 2022 11:57:10 +0000
-Message-ID: <192667.rc979917333@nixpkgs.nixlore.dev>
-In-Reply-To: <192667.rc979811832@nixpkgs.nixlore.dev>
-References: <192667@nixpkgs.nixlore.dev> <192667.rc979811832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxtools: init at 1.1.3
+Date: Mon, 26 Sep 2022 11:57:55 +0000
+Message-ID: <192972.c1257922087@nixpkgs.nixlore.dev>
+In-Reply-To: <192972@nixpkgs.nixlore.dev>
+References: <192972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192667#discussion_r979917333
-X-GitHub-Login: bbenne10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192972#issuecomment-1257922087
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-> @@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->      runHook preInstall
->      install -m500 -D direnvrc $out/share/nix-direnv/direnvrc
-> +
-> +    # Allows NixOS to set DIRENV_CONFIG to /run/current-system/sw/share/direnv and have direnv load this
+Result of `nixpkgs-review pr 192972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think that, given that direnv already reads `${XDG_CONFIG_HOME:-$HOME/.config}/direnv/lib/*.sh` it makes perfect sense for it to read the equivalent system directory, does it not?
+  1 package built:
+
+- oxtools
