@@ -1,24 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/direnv: init
-Date: Mon, 26 Sep 2022 14:52:37 +0000
-Message-ID: <192667.rc980135486@nixpkgs.nixlore.dev>
-In-Reply-To: <192667.patch.7b4b779ead7e@nixpkgs.nixlore.dev>
-References: <192667@nixpkgs.nixlore.dev> <192667.patch.7b4b779ead7e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-smi: fix runtime
+Date: Mon, 26 Sep 2022 14:54:30 +0000
+Message-ID: <192996.r1120383887@nixpkgs.nixlore.dev>
+In-Reply-To: <192996@nixpkgs.nixlore.dev>
+References: <192996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192667#discussion_r980135486
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192996#pullrequestreview-1120383887
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
-> @@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->      runHook preInstall
->      install -m500 -D direnvrc $out/share/nix-direnv/direnvrc
-> +
-> +    # Allows NixOS to set DIRENV_CONFIG to /run/current-system/sw/share/direnv and have direnv load this
-> +    install -m500 -D direnvrc $out/share/direnv/lib/nix-direnv.sh
+Approved.
 
-Could this not be a symlink?
+Thanks for the fix! I checked that rocm-smi works again with the patch.
+Sorry, I forgot to test it on the update.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
