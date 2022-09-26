@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] antlr4_11: init
-Date: Mon, 26 Sep 2022 02:14:37 +0000
-Message-ID: <191299.c1257384987@nixpkgs.nixlore.dev>
-In-Reply-To: <191299@nixpkgs.nixlore.dev>
-References: <191299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Mon, 26 Sep 2022 07:18:37 +0000
+Message-ID: <191532.c1257585408@nixpkgs.nixlore.dev>
+In-Reply-To: <191532@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191299#issuecomment-1257384987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#issuecomment-1257585408
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Seems like `recipe-scrapers`' tests timed out during your `nixpkgs-review` run @SuperSandro2000, not sure if that would be an issue in hydra.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1209
+I removed all unused arguments from derivations.
