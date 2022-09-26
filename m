@@ -1,135 +1,42 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Prevent eval breakage in CUDA extensions
-Date: Mon, 26 Sep 2022 00:57:22 +0000
-Message-ID: <192958.c1257335811@nixpkgs.nixlore.dev>
-In-Reply-To: <192958@nixpkgs.nixlore.dev>
-References: <192958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scraper: init at 0.13.0
+Date: Mon, 26 Sep 2022 01:00:07 +0000
+Message-ID: <192977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192958#issuecomment-1257335811
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the following evaluation error when attempting to run nixpkgs-review:
-```
-skainswo in doodoo in nixpkgs on  master [$] took 23s
-❯ nixpkgs-review pr --post-result --build-args "--max-jobs 192" 192958
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/192958/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 18, done.
-remote: Counting objects: 100% (18/18), done.
-remote: Compressing objects: 100% (13/13), done.
-remote: Total 18 (delta 6), reused 14 (delta 5), pack-reused 0
-Unpacking objects: 100% (18/18), 56.35 KiB | 801.00 KiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   252244a9fd7..70168c4fde0  master                -> refs/nixpkgs-review/0
-   54fd3e5b7f3..356a60d23d9  refs/pull/192958/head -> refs/nixpkgs-review/1
-$ git worktree add /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs 70168c4fde028ec5f7876da7c662cd9a7854c267
-Preparing worktree (detached HEAD 70168c4fde0)
-Updating files: 100% (31952/31952), done.
-HEAD is now at 70168c4fde0 crun: drop criu workaround
-$ nix-env --option system x86_64-linux -f /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit --no-ff 356a60d23d97bc678efdbf24ddbe681c80191126
-Automatic merge went well; stopped before committing as requested
-$ nix-env --option system x86_64-linux -f /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs -qaP --xml --out-path --show-trace --meta
-error: attribute 'cudnn_8_3_2' missing
+###### Description of changes
 
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/development/libraries/science/math/cudnn/extension.nix:30:32:
+scraper is a tool to query HTML files with CSS selectors
+https://github.com/causal-agent/scraper
 
-           29|     # Set the default attributes, e.g. cudnn = cudnn_8_3_1;
-           30|     defaultBuild = { "cudnn" = allBuilds.${computeName cuDnnDefaultVersion}; };
-             |                                ^
-           31|   in allBuilds // defaultBuild;
+###### Things done
 
-       … while evaluating the attribute 'cudnn'
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/development/libraries/science/math/cudnn/extension.nix:30:22:
-
-           29|     # Set the default attributes, e.g. cudnn = cudnn_8_3_1;
-           30|     defaultBuild = { "cudnn" = allBuilds.${computeName cuDnnDefaultVersion}; };
-             |                      ^
-           31|   in allBuilds // defaultBuild;
-
-       … while evaluating 'isDerivation'
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/lib/attrsets.nix:427:18:
-
-          426|   */
-          427|   isDerivation = x: x.type or null == "derivation";
-             |                  ^
-          428|
-
-       … from call site
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:193:8:
-
-          192|   checkDependencyList' = positions: name: deps: lib.flip lib.imap1 deps (index: dep:
-          193|     if lib.isDerivation dep || isNull dep || builtins.typeOf dep == "string" || builtins.typeOf dep == "path" then dep
-             |        ^
-          194|     else if lib.isList dep then checkDependencyList' ([index] ++ positions) name dep
-
-       … while evaluating anonymous lambda
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:192:81:
-
-          191|   checkDependencyList = checkDependencyList' [];
-          192|   checkDependencyList' = positions: name: deps: lib.flip lib.imap1 deps (index: dep:
-             |                                                                                 ^
-          193|     if lib.isDerivation dep || isNull dep || builtins.typeOf dep == "string" || builtins.typeOf dep == "path" then dep
-
-       … from call site
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/lib/lists.nix:117:32:
-
-          116|   */
-          117|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
-             |                                ^
-          118|
-
-       … while evaluating anonymous lambda
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/lib/lists.nix:117:29:
-
-          116|   */
-          117|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
-             |                             ^
-          118|
-
-       … from call site
-
-       … while evaluating anonymous lambda
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:221:13:
-
-          220|       (map (drv: drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
-          221|       (map (drv: drv.crossDrv or drv) (checkDependencyList "buildInputs" buildInputs))
-             |             ^
-          222|     ]
-
-       … from call site
-
-       … while evaluating 'getOutput'
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/lib/attrsets.nix:598:23:
-
-          597|   */
-          598|   getOutput = output: pkg:
-             |                       ^
-          599|     if ! pkg ? outputSpecified || ! pkg.outputSpecified
-
-       … from call site
-
-       … while evaluating the attribute 'buildInputs' of the derivation 'caffe-1.0'
-
-       at /home/skainswo/.cache/nixpkgs-review/pr-192958/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:270:7:
-
-          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
-          270|       name =
-             |       ^
-          271|         let
-
-       … while querying the derivation named 'caffe-1.0'
-https://github.com/NixOS/nixpkgs/pull/192958 failed to build
-$ git worktree prune
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/192977
+base-commit: 70168c4fde028ec5f7876da7c662cd9a7854c267
