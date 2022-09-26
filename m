@@ -1,23 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix rabbitmq config decryption
-Date: Mon, 26 Sep 2022 12:23:36 +0000
-Message-ID: <192620.rc979960617@nixpkgs.nixlore.dev>
-In-Reply-To: <192620.patch.98a38209f1db@nixpkgs.nixlore.dev>
-References: <192620@nixpkgs.nixlore.dev> <192620.patch.98a38209f1db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konf: 0.3.0 -> 0.4.0
+Date: Mon, 26 Sep 2022 12:24:39 +0000
+Message-ID: <192918.rc979962117@nixpkgs.nixlore.dev>
+In-Reply-To: <192918.rc979706352@nixpkgs.nixlore.dev>
+References: <192918@nixpkgs.nixlore.dev> <192918.rc979706352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192620#discussion_r979960617
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192918#discussion_r979962117
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rabbitmq.nix b/nixos/tests/rabbitmq.nix
-> @@ -23,5 +50,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->          'su -s ${pkgs.runtimeShell} rabbitmq -c "rabbitmqctl status"'
->      )
->      machine.wait_for_open_port(15672)
-> +    machine.wait_until_succeeds(
-> +        '${pkgs.rabbitmq-java-client}/bin/PerfTest --time 10 --uri amqp://alice:dJT8isYu6t0Xb6u56rPglSj1vK51SlNVlXfwsRxw@localhost'
+> diff --git a/pkgs/development/tools/konf/default.nix b/pkgs/development/tools/konf/default.nix
+> @@ -1,22 +1,45 @@
+> [...]
+> +    "-X github.com/simontheleg/konf-go/cmd.gitversion=${version}"
+> +  ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    export HOME=$(mktemp -d)
+> +    ln -s $out/bin/konf-go $out/bin/konf
 
-How did you generate `dJT8isYu6t0Xb6u56rPglSj1vK51SlNVlXfwsRxw`? How does it relate to password and config key and password?
+Thanks for your comment. I was lacking context on this `shellwrapper` issue. As I'm not an user of application. I guess it is better for me to close issue and leave it to someone with more context of issue.
