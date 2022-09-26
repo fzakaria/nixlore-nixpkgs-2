@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: 10.3.3 -> 10.3.4
-Date: Mon, 26 Sep 2022 17:47:43 +0000
-Message-ID: <193019.merged.1664214463@nixpkgs.nixlore.dev>
-In-Reply-To: <193019@nixpkgs.nixlore.dev>
-References: <193019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
+Date: Mon, 26 Sep 2022 17:49:31 +0000
+Message-ID: <193033.c1258400469@nixpkgs.nixlore.dev>
+In-Reply-To: <193033@nixpkgs.nixlore.dev>
+References: <193033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193019
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#issuecomment-1258400469
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ceccf80be2dae00bf6588928cba516b9f11cf36.
+@ofborg build ArchiSteamFarm baget depotdownloader eventstore github-runner jellyfin nuget-to-nix omnisharp-roslyn opentabletdriver osu-lazer pinta python-language-server ryujinx xivlauncher
