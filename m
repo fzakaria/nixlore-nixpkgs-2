@@ -1,39 +1,106 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrentRasterbar-1_1_x: remove
-Date: Mon, 26 Sep 2022 12:22:33 +0000
-Message-ID: <193024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrentRasterbar-1_1_x: remove
+Date: Mon, 26 Sep 2022 12:22:34 +0000
+Message-ID: <193024.patch.ae361224cd17@nixpkgs.nixlore.dev>
+In-Reply-To: <193024@nixpkgs.nixlore.dev>
+References: <193024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193024/commits/ae361224cd17ea961840362fb5e98afc7da4c88d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193024
-base-commit: e6f75275e4150f8f4cbf680e09249ee9ee398cf3
+ .../libraries/libtorrent-rasterbar/1.1.nix    | 52 -------------------
+ pkgs/top-level/aliases.nix                    |  1 -
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 57 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libtorrent-rasterbar/1.1.nix
+
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.1.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.1.nix
+deleted file mode 100644
+index 6f63ebce165d..000000000000
+--- a/pkgs/development/libraries/libtorrent-rasterbar/1.1.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, pkg-config, automake, autoconf
+-, zlib, boost, openssl, libtool, python, libiconv, ncurses
+-}:
+-
+-let
+-  version = "1.1.11";
+-  formattedVersion = lib.replaceChars ["."] ["_"] version;
+-
+-  # Make sure we override python, so the correct version is chosen
+-  # for the bindings, if overridden
+-  boostPython = boost.override { enablePython = true; inherit python; };
+-
+-in stdenv.mkDerivation {
+-  pname = "libtorrent-rasterbar";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "arvidn";
+-    repo = "libtorrent";
+-    rev = "libtorrent_${formattedVersion}";
+-    sha256 = "0nwdsv6d2gkdsh7l5a46g6cqx27xwh3msify5paf02l1qzjy4s5l";
+-  };
+-
+-  enableParallelBuilding = true;
+-  nativeBuildInputs = [ automake autoconf libtool pkg-config ];
+-  buildInputs = [ boostPython openssl zlib python libiconv ncurses ];
+-  preConfigure = "./autotool.sh";
+-
+-  postInstall = ''
+-    moveToOutput "include" "$dev"
+-    moveToOutput "lib/${python.libPrefix}" "$python"
+-  '';
+-
+-  outputs = [ "out" "dev" "python" ];
+-
+-  configureFlags = [
+-    "--enable-python-binding"
+-    "--with-libiconv=yes"
+-    "--with-boost=${boostPython.dev}"
+-    "--with-boost-libdir=${boostPython.out}/lib"
+-  ];
+-
+-  meta = with lib; {
+-    # darwin: never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/libtorrent-rasterbar-1_1_x.x86_64-darwin
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+-    homepage = "https://libtorrent.org/";
+-    description = "A C++ BitTorrent implementation focusing on efficiency and scalability";
+-    license = licenses.bsd3;
+-    maintainers = [ ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2b9d3fd202d1..b4f1034387db 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -615,7 +615,6 @@ mapAliases ({
+   libtensorflow-bin = libtensorflow; # Added 2022-09-25
+   libtidy = throw "'libtidy' has been renamed to/replaced by 'html-tidy'"; # Converted to throw 2022-02-22
+   libtorrentRasterbar = throw "'libtorrentRasterbar' has been renamed to/replaced by 'libtorrent-rasterbar'"; # Converted to throw 2022-09-24
+-  libtorrentRasterbar-1_1_x = throw "'libtorrentRasterbar-1_1_x' has been renamed to/replaced by 'libtorrent-rasterbar-1_1_x'"; # Converted to throw 2022-09-24
+   libtorrentRasterbar-1_2_x = throw "'libtorrentRasterbar-1_2_x' has been renamed to/replaced by 'libtorrent-rasterbar-1_2_x'"; # Converted to throw 2022-09-24
+   libtorrentRasterbar-2_0_x = throw "'libtorrentRasterbar-2_0_x' has been renamed to/replaced by 'libtorrent-rasterbar-2_0_x'"; # Converted to throw 2022-09-24
+   libudev = throw "'libudev' has been renamed to/replaced by 'udev'"; # Converted to throw 2022-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cfba9daf290..09ca7a99ddca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20402,10 +20402,6 @@ with pkgs;
+     python = python2;
+   };
+ 
+-  libtorrent-rasterbar-1_1_x = callPackage ../development/libraries/libtorrent-rasterbar/1.1.nix {
+-    python = python2;
+-  };
+-
+   libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
+ 
+   # this is still the new version of the old API
