@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
-Date: Mon, 26 Sep 2022 12:30:02 +0000
-Message-ID: <185557.rc979970425@nixpkgs.nixlore.dev>
-In-Reply-To: <185557.rc939719733@nixpkgs.nixlore.dev>
-References: <185557@nixpkgs.nixlore.dev> <185557.rc939719733@nixpkgs.nixlore.dev>
+Date: Mon, 26 Sep 2022 12:30:25 +0000
+Message-ID: <185557.rc979970972@nixpkgs.nixlore.dev>
+In-Reply-To: <185557.rc939719650@nixpkgs.nixlore.dev>
+References: <185557@nixpkgs.nixlore.dev> <185557.rc939719650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#discussion_r979970425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#discussion_r979970972
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
-> @@ -11,6 +11,9 @@ final: prev: let
->      "11.4" = "082dkk5y34wyvjgj2p5j1d00rk8xaxb9z0mhvz16bd469r1bw2qk";
->      "11.5" = "sha256-AKRZbke0K59lakhTi8dX2cR2aBuWPZkiQxyKaZTvHrI=";
->      "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
-> +    # the tag 11.7 does not exists: see https://github.com/NVIDIA/cuda-samples/issues/128
-> +    # maybe fixed by https://github.com/NVIDIA/cuda-samples/pull/133
-> +    "11.7" = prev.lib.fakeSha256;
+> diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
+> @@ -37,8 +37,12 @@ in (lib.filterAttrs (attr: _: (prev ? "${attr}")) {
+> [...]
+> -    nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.qt5.wrapQtAppsHook ];
+> -    buildInputs = oldAttrs.buildInputs ++ [ pkgs.libsForQt5.qt5.qtwebview ];
+> +    nativeBuildInputs = oldAttrs.nativeBuildInputs
+> +      ++ lib.optionals (lib.versionOlder   prev.nsight_compute.version "2022.2.0") [ pkgs.qt5.wrapQtAppsHook ]
+> +      ++ lib.optionals (lib.versionAtLeast prev.nsight_compute.version "2022.2.0") [ pkgs.qt6.wrapQtAppsHook ];
+> +      buildInputs = oldAttrs.buildInputs
+> +      ++ lib.optionals (lib.versionOlder   prev.nsight_compute.version "2022.2.0") [ pkgs.qt5.qtwebview ]
+> +      ++ lib.optionals (lib.versionAtLeast prev.nsight_compute.version "2022.2.0") [ pkgs.qt6.qtwebview ];
 
-Use a commit hash or replace it with a throw.
+Why not to it in this PR? Maybe reduces the amount of rebuilds people need to do.
