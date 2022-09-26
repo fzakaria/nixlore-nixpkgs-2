@@ -1,16 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: mark broken
-Date: Mon, 26 Sep 2022 21:40:13 +0000
-Message-ID: <192642.r1120942628@nixpkgs.nixlore.dev>
-In-Reply-To: <192642@nixpkgs.nixlore.dev>
-References: <192642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fclones: 0.28.0 -> 0.29.0
+Date: Mon, 26 Sep 2022 21:40:32 +0000
+Message-ID: <193045.r1120942891@nixpkgs.nixlore.dev>
+In-Reply-To: <193045@nixpkgs.nixlore.dev>
+References: <193045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192642#pullrequestreview-1120942628
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193045#pullrequestreview-1120942891
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we need this anymore.
-Already fixed around the same time with https://github.com/NixOS/nixpkgs/pull/192664
+Approved.
+
+Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
