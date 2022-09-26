@@ -1,29 +1,95 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
-Date: Mon, 26 Sep 2022 16:22:41 +0000
-Message-ID: <192540.rc980261365@nixpkgs.nixlore.dev>
-In-Reply-To: <192540.patch.52962fa0a8cc@nixpkgs.nixlore.dev>
-References: <192540@nixpkgs.nixlore.dev> <192540.patch.52962fa0a8cc@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: katrain
+Date: Mon, 26 Sep 2022 17:31:51 +0000
+Message-ID: <192546.c1258382815@nixpkgs.nixlore.dev>
+In-Reply-To: <192546@nixpkgs.nixlore.dev>
+References: <192546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540#discussion_r980261365
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192546#issuecomment-1258382815
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -731,12 +731,32 @@ self: super: builtins.intersectAttrs super {
-> [...]
->      enableSharedExecutables = true;
-> -    postInstall = "ln -s $out/bin/haskell-language-server $out/bin/haskell-language-server-${self.ghc.version}";
-> +    # The shell script wrapper checks that the runtime ghc and its boot packages match the ghc hls was compiled with.
-> +    # This prevents linking issues when running TH splices.
-> +    postInstall = ''
-> +      mv "$out/bin/haskell-language-server" "$out/bin/.haskell-language-server-${self.ghc.version}-unwrapped"
-> +      BOOT_PKGS=`ghc-pkg-${self.ghc.version} --global list --simple-output`
-> +      ${pkgs.gnused}/bin/sed \
+Nice to see someone else using KaTrain. Here's a nix file I used for KaTrain, in case it helps with anybody trying to package it or something:
+```nix
+{ python39Packages }:
+with python39Packages;
 
-```suggestion
-      ${pkgs.buildPackages.gnused}/bin/sed \
+let
+  ffpyplayer = buildPythonPackage rec {
+    pname = "ffpyplayer";
+    version = "4.3.5";
+
+    src = fetchPypi {
+      inherit pname;
+      inherit version;
+      hash = "sha256-vmsJLjFEaDD7EHOVXQQgplEJUtBo2nDmFjrXRCDw5DQ=";
+    };
+
+    nativeBuildInputs = with pkgs; [
+      pkg-config
+      cython
+    ];
+
+    buildInputs = with pkgs; [
+      SDL2
+      ffmpeg
+    ];
+
+    doCheck = false;
+  };
+
+  kivy2_1_0 = kivy.overrideAttrs (old: rec {
+    version = "2.1.0";
+
+    src = fetchPypi {
+      pname = "Kivy";
+      inherit version;
+      hash = "sha256-Ohbzujtw1eeUPX7lxMu9UrxGdfONpL8rMAXBY51sBLM=";
+    };
+
+    patches = [ ];
+  });
+
+  kivymd = buildPythonPackage rec {
+    pname = "kivymd";
+    version = "0.104.1";
+
+    src = fetchPypi {
+      inherit pname;
+      inherit version;
+      hash = "sha256-ncvCy4r/3pyCVyGY/dsyyBTN1XJUoOSwDFOILbLI1qY=";
+    };
+
+    propagatedBuildInputs = [
+      kivy2_1_0
+      pillow
+    ];
+
+    doCheck = false;
+  };
+in
+buildPythonPackage rec {
+  pname = "KaTrain";
+  version = "1.11.2";
+
+  src = fetchPypi {
+    inherit pname;
+    inherit version;
+    hash = "sha256-8gEkjvYVZUF3w3uVsrpp87PNIr/W+/ue0DCNKxQ1Wcw=";
+  };
+
+  propagatedBuildInputs = [
+    chardet
+    ffpyplayer
+    kivymd
+    numpy
+    screeninfo
+    urllib3
+  ];
+
+  doCheck = false;
+}
 ```
