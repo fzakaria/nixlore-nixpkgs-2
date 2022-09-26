@@ -1,43 +1,44 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpress: Add passthru.updateScript
-Date: Mon, 26 Sep 2022 16:37:52 +0000
-Message-ID: <193061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress: Add passthru.updateScript
+Date: Mon, 26 Sep 2022 16:37:53 +0000
+Message-ID: <193061.patch.30ccd36bc511@nixpkgs.nixlore.dev>
+In-Reply-To: <193061@nixpkgs.nixlore.dev>
+References: <193061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193061/commits/30ccd36bc511c005b83dcd3e2a8b3d63cdc3de71
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Took the script from a PR of @mohe2015 https://github.com/NixOS/nixpkgs/pull/188863
-
-Would like to see this merged soon to keep Wordpress updated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Moritz Hedtke <moritz.hedtke@t-online.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193061
-base-commit: dae204faa0243b4d0c0234a5f5f83a2549ecb5b7
+ pkgs/servers/web-apps/wordpress/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index cc13317b0be6..f9ae8bda8906 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, nixosTests }:
++{ lib, stdenv, fetchurl, nixosTests, writeScript }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wordpress";
+@@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
+     inherit (nixosTests) wordpress;
+   };
+ 
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p common-updater-scripts jq
++    set -eu -o pipefail
++    version=$(curl --globoff "https://api.wordpress.org/core/version-check/1.7/" | jq -r '.offers[0].version')
++    update-source-version wordpress $version
++  '';
++
+   meta = with lib; {
+     homepage = "https://wordpress.org";
+     description = "WordPress is open source software you can use to create a beautiful website, blog, or app";
