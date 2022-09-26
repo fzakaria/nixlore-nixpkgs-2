@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Kernel updates 2022-09-26
-Date: Mon, 26 Sep 2022 15:04:51 +0000
-Message-ID: <193014.merged.1664204691@nixpkgs.nixlore.dev>
-In-Reply-To: <193014@nixpkgs.nixlore.dev>
-References: <193014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fclones: 0.28.0 -> 0.29.0
+Date: Mon, 26 Sep 2022 15:06:56 +0000
+Message-ID: <193045.c1258180302@nixpkgs.nixlore.dev>
+In-Reply-To: <193045@nixpkgs.nixlore.dev>
+References: <193045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193014
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193045#issuecomment-1258180302
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac6711c5d7dfe943a17d31ef5aad7f0175b4c64.
+Result of `nixpkgs-review pr 193045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fclones
