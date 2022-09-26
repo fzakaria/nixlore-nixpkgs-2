@@ -1,21 +1,27 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop muxless nvidia card don't work with 2 displays on PRIME Offload
-Date: Mon, 26 Sep 2022 11:54:16 +0000
-Message-ID: <189378.c1257918060@nixpkgs.nixlore.dev>
-In-Reply-To: <189378@nixpkgs.nixlore.dev>
-References: <189378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackbox-terminal: init at 0.12.0
+Date: Mon, 26 Sep 2022 12:41:35 +0000
+Message-ID: <189425.rc979984342@nixpkgs.nixlore.dev>
+In-Reply-To: <189425.patch.c504f32dcab9@nixpkgs.nixlore.dev>
+References: <189425@nixpkgs.nixlore.dev> <189425.patch.c504f32dcab9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189378#issuecomment-1257918060
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189425#discussion_r979984342
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AdsonCicilioti also took me a loong while to figure out the necessity for the xrandr call. I use `xrandr --setprovideroutputsource 1 0`, but your call works as well.
+> diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/marble.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    vala
+> +    gtk3
+> +    desktop-file-utils
+> +  ];
+> +  buildInputs = [
+> +    gobject-introspection
+> +    gtk4
+> +  ];
 
-Unfortunately, I experience X crashes when I change the display configuration. When I first switch on a screen (`xrandr --output DP-1-2.3 --auto --left-of eDP-1`), everything works fine, but when I modify the configuration, including when I switch off the screen (`xrandr --output DP-1-2.3 --off`), my X Server crashes. I have so far not been able to find any debug logs that help pinpoiting the source of the crash.
-
-This crashing behaviour is replicable in both KDE and EXWM.
-
-Did you (@AdsonCicilioti) experience crashes at any point experimenting with xrandr and your muxless nvidia card? I'm running on a Thinkpad X1 Extreme G4
+Despite this only being used internally for blackbox-terminal it should still get basic meta.
