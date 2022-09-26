@@ -1,17 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
-Date: Mon, 26 Sep 2022 07:18:37 +0000
-Message-ID: <191532.c1257585408@nixpkgs.nixlore.dev>
-In-Reply-To: <191532@nixpkgs.nixlore.dev>
-References: <191532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] antlr4_11: init
+Date: Mon, 26 Sep 2022 09:19:55 +0000
+Message-ID: <191299.c1257742546@nixpkgs.nixlore.dev>
+In-Reply-To: <191299@nixpkgs.nixlore.dev>
+References: <191299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#issuecomment-1257585408
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191299#issuecomment-1257742546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like `recipe-scrapers`' tests timed out during your `nixpkgs-review` run @SuperSandro2000, not sure if that would be an issue in hydra.
+> This adds ANTLR 4.11, which was released recently. The package was largely copied from `antlr4_9`, with a few modifications to account for the dependency changes from 4.9 to 4.11.
 
-I removed all unused arguments from derivations.
+What hinders us from upgrading the antlr version instead of adding a new one?
