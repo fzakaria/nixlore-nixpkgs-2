@@ -1,47 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.joblib: 1.1.0 -> 1.2.0
-Date: Mon, 26 Sep 2022 21:17:02 +0000
-Message-ID: <193095.patch.c3f4eed9b3f8@nixpkgs.nixlore.dev>
-In-Reply-To: <193095@nixpkgs.nixlore.dev>
-References: <193095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] imlib2: support webp by default, use full package in image viewers
+Date: Mon, 26 Sep 2022 21:27:49 +0000
+Message-ID: <193096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193095/commits/c3f4eed9b3f895d7e90d64cda90607abc5c6c899
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193096
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/joblib/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/186492 made some formats opt-in but didn't actually opt them in anywhere, so e.g. feh just lost webp support for no reason.
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index ad7db290d67e..caa306be7dc5 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -9,20 +9,21 @@
- , lz4
- , setuptools
- , sphinx
-+, psutil
- }:
- 
- 
- buildPythonPackage rec {
-   pname = "joblib";
--  version = "1.1.0";
-+  version = "1.2.0";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4158fcecd13733f8be669be0683b96ebdbbd38d23559f54dca7205aea1bf1e35";
-+    sha256 = "sha256-4c7kp55K8iiBFk8hjUMR9gB0GX+3B+CC6AO2H20TcBg=";
-   };
- 
--  checkInputs = [ sphinx numpydoc pytestCheckHook ];
-+  checkInputs = [ sphinx numpydoc pytestCheckHook psutil ];
-   propagatedBuildInputs = [ lz4 setuptools ];
- 
-   pytestFlagsArray = [ "joblib/test" ];
+I completely agree with @jtojnar in https://github.com/NixOS/nixpkgs/pull/186492/files#r950566813 that an image library should support as many formats as possible by default. I am not sure where the 200 MB they talk about come from though, since even the full package only weighs 1.5 MB (vs 1.2 MB for the minimal one).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193096
+base-commit: bfff65312a6aa29310f1fc0d495b8eb52fbe6d0d
