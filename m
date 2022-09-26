@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk: 6.0.400 -> 6.0.401
-Date: Mon, 26 Sep 2022 12:58:08 +0000
-Message-ID: <191962.merged.1664197088@nixpkgs.nixlore.dev>
-In-Reply-To: <191962@nixpkgs.nixlore.dev>
-References: <191962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.10.1 -> 0.10.2
+Date: Mon, 26 Sep 2022 13:40:33 +0000
+Message-ID: <191846.c1258060980@nixpkgs.nixlore.dev>
+In-Reply-To: <191846@nixpkgs.nixlore.dev>
+References: <191846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191962
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191846#issuecomment-1258060980
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a53100d1ceb43a28ae4f1f356bf9f84504a54a46.
+Successfully created backport PR #193034 for `release-22.05`.
