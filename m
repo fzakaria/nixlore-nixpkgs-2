@@ -1,49 +1,26 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: allow removing protocol for hydra
-Date: Mon, 26 Sep 2022 09:51:03 +0000
-Message-ID: <193009.patch.2970778928ea@nixpkgs.nixlore.dev>
-In-Reply-To: <193009@nixpkgs.nixlore.dev>
-References: <193009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/direnv: init
+Date: Mon, 26 Sep 2022 09:59:51 +0000
+Message-ID: <192667.rc979811832@nixpkgs.nixlore.dev>
+In-Reply-To: <192667.patch.7b4b779ead7e@nixpkgs.nixlore.dev>
+References: <192667@nixpkgs.nixlore.dev> <192667.patch.7b4b779ead7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193009/commits/2970778928eafb70e5ee15c3a4e55f133c964803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192667#discussion_r979811832
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nix-daemon.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+> @@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
+>      install -m500 -D direnvrc $out/share/nix-direnv/direnvrc
+> +
+> +    # Allows NixOS to set DIRENV_CONFIG to /run/current-system/sw/share/direnv and have direnv load this
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index bd5991448957..d380bfc4c4ff 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -228,13 +228,16 @@ in
-               '';
-             };
-             protocol = mkOption {
--              type = types.enum [ "ssh" "ssh-ng" ];
-+              type = types.enum [ null "ssh" "ssh-ng" ];
-               default = "ssh";
-               example = "ssh-ng";
-               description = lib.mdDoc ''
-                 The protocol used for communicating with the build machine.
-                 Use `ssh-ng` if your remote builder and your
-                 local Nix version support that improved protocol.
-+
-+                Use `null` when trying to change the special localhost builder
-+                without a protocol which is for example used by hydra.
-               '';
-             };
-             system = mkOption {
-@@ -680,7 +683,7 @@ in
-         concatMapStrings
-           (machine:
-             (concatStringsSep " " ([
--              "${machine.protocol}://${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
-+              "${optionalString (machine.protocol != null) "${machine.protocol}://"}${optionalString (machine.sshUser != null) "${machine.sshUser}@"}${machine.hostName}"
-               (if machine.system != null then machine.system else if machine.systems != [ ] then concatStringsSep "," machine.systems else "-")
-               (if machine.sshKey != null then machine.sshKey else "-")
-               (toString machine.maxJobs)
+In that case, the module will also have to handle user settings since DIRENV_CONFIG is also used to locate the `direnv.toml`.
+
+Alternatively, it could make sense to change direnv so it also loads all the libraries in 
+`share/direnv/lib/*.sh`, following the XDG spec?
