@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-terminal: Fix terminal freeze when closing in GLib 2.73.2+
-Date: Sun, 25 Sep 2022 23:59:22 +0000
-Message-ID: <192910.rc979479963@nixpkgs.nixlore.dev>
-In-Reply-To: <192910@nixpkgs.nixlore.dev>
-References: <192910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_5: 5.1.1 -> 5.1.2
+Date: Mon, 26 Sep 2022 00:29:11 +0000
+Message-ID: <192940.merged.1664152151@nixpkgs.nixlore.dev>
+In-Reply-To: <192940@nixpkgs.nixlore.dev>
+References: <192940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192910#discussion_r979479963
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192940
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch b/pkgs/desktops/pantheon/apps/elementary-terminal/partly-revert-ad127db.patch
-> @@ -0,0 +1,22 @@
-> [...]
-> +                 Posix.kill (this.child_pid, Posix.Signal.HUP);
-> +                 Posix.kill (this.child_pid, Posix.Signal.TERM);
-> +                 Thread.usleep (100);
-> ++                if (++tries >= 5)
-> ++                    break;
-> +             }
-> ++            if (Posix.kill (this.child_pid, 0) != -1)
-> ++                Posix.kill (this.child_pid, Posix.Signal.KILL);
-
-Not sure how this would help against zombies – killing those cannot really do anything as they are already dead, only not reaped by their parent process.
-
-I also would not this break stuff like [`nohup`](https://en.wikipedia.org/wiki/Nohup)? Though it was probably already the case.
+Merged into master as 4177a5d748f85f7c903115fcf2c4a4ac43b1c7c0.
