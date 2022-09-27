@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.google-cloud-spanner: disable on older Python releases
-Date: Tue, 27 Sep 2022 23:16:57 +0000
-Message-ID: <193252.patch.ce9732848278@nixpkgs.nixlore.dev>
-In-Reply-To: <193252@nixpkgs.nixlore.dev>
-References: <193252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add documentation for the pkgs.portableService tool
+Date: Tue, 27 Sep 2022 23:17:14 +0000
+Message-ID: <193081.rc981803651@nixpkgs.nixlore.dev>
+In-Reply-To: <193081.patch.ee3721e16d1f@nixpkgs.nixlore.dev>
+References: <193081@nixpkgs.nixlore.dev> <193081.patch.ee3721e16d1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193252/commits/ce97328482780f7eecc4de8f8f7d85a8554b32b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193081#discussion_r981803651
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-spanner/default.nix         | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/doc/builders/images/portableservice.section.md b/doc/builders/images/portableservice.section.md
+> @@ -0,0 +1,64 @@
+> [...]
+> +  pname = "demo";
+> +  version = "1.0";
+> +  units = [ demo-service demo-socket ];
+> +}
+> +```
+> +
+> +The above example will build an squashfs archive image in `result/$pname_$version.raw`. The image will contain the
+> +file-system structure as required by the portable service specification, and a sub-set of the nix store with all the
 
-diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 66b15082d80c..eddd412a4c67 100644
---- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -10,15 +10,19 @@
- , pytestCheckHook
- , pytest-asyncio
- , sqlparse
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-spanner";
-   version = "3.22.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-3EZMUyF9Se+DD3EK0/srYODRJo8OQkAr5RilTbMTHIo=";
-+    hash = "sha256-3EZMUyF9Se+DD3EK0/srYODRJo8OQkAr5RilTbMTHIo=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+file system structure as required by the portable service specification, and a subset of the Nix store with all the
+```
