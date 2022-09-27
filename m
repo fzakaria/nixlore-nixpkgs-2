@@ -1,83 +1,53 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentelemetry-cpp: Init at 1.6.1
-Date: Tue, 27 Sep 2022 09:55:34 +0000
-Message-ID: <193160.patch.3250c010deb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginxModules.opentelemetry: Init at 1.0.1
+Date: Tue, 27 Sep 2022 09:55:35 +0000
+Message-ID: <193160.patch.af83e5f17283@nixpkgs.nixlore.dev>
 In-Reply-To: <193160@nixpkgs.nixlore.dev>
 References: <193160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193160/commits/3250c010deb505514e176f61f1eac03faed2caa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193160/commits/af83e5f17283f145bd1a660bd8a7b8d30474361c
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/opentelemetry-cpp/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/opentelemetry-cpp/default.nix
+ pkgs/servers/http/nginx/modules.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/development/libraries/opentelemetry-cpp/default.nix b/pkgs/development/libraries/opentelemetry-cpp/default.nix
-new file mode 100644
-index 000000000000..ef56db4da244
---- /dev/null
-+++ b/pkgs/development/libraries/opentelemetry-cpp/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, protobuf, grpc, pkg-config, openssl }: let
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 555615a83f54..7a8edb12955a 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -303,6 +303,30 @@ in
+     inputs = [ pkgs.opentracing-cpp ];
+   };
+ 
++  opentelemetry = {
++    src = fetchFromGitHub {
++      owner = "open-telemetry";
++      repo = "opentelemetry-cpp-contrib";
++      rev = "webserver/v1.0.1";
++      hash = "sha256-mf823DYhGLqP7lBtF6vH0JyGiykCi10pEzRvVj+qBLA=";
++      # Adds a missing header and moves the module to the root of the store path
++      postFetch = ''
++        mv $out/instrumentation/nginx .
++        sed -i '1s/^/#include <grpcpp\/grpcpp.h>\n/' nginx/src/otel_ngx_module.cpp
 +
-+  proto = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-proto";
-+    rev = "v0.19.0";
-+    sha256 = "sha256-QWjGY0yW1XcrnvwWJ3QPr/8NJgoyQV5gFIn/ZI1dTaQ=";
-+    # needed for detection by cmake
-+    postFetch = ''
-+      touch $out/.git
-+    '';
++        rm -rf $out
++        mv nginx $out
++      '';
++    };
++
++    inputs = with pkgs; [ opentelemetry-cpp protobuf grpc curl ];
++
++    meta = {
++      description = "Adds OpenTelemetry distributed tracing support to nginx";
++      license = lib.licenses.asl20;
++    };
 +  };
 +
-+in stdenv.mkDerivation rec {
-+  pname = "opentelemetry-cpp";
-+  version = "1.6.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "open-telemetry";
-+    repo = "opentelemetry-cpp";
-+    rev = "v${version}";
-+    hash = "sha256-Jc3dZxr570exw5gvUX98PQzrxoTes1F0OCaQ9JCzx4c=";
-+  };
-+
-+  prePatch = ''
-+    rmdir third_party/opentelemetry-proto
-+    ln -s ${proto} third_party/opentelemetry-proto
-+  '';
-+
-+  nativeBuildInputs = [ cmake protobuf pkg-config ];
-+  buildInputs = [ protobuf grpc openssl ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
-+    "-DWITH_OTLP=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ];
-+
-+  meta = {
-+    description = "The OpenTelemetry C++ Client";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ das_j ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d1d7a0cabe6..459edf92de79 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21176,6 +21176,8 @@ with pkgs;
- 
-   openstackclient = with python3Packages; toPythonApplication python-openstackclient;
- 
-+  opentelemetry-cpp = callPackage ../development/libraries/opentelemetry-cpp { };
-+
-   openvdb = callPackage ../development/libraries/openvdb {};
- 
-   inherit (callPackages ../development/libraries/libressl { })
+   pagespeed =
+     let
+       version = pkgs.psol.version;
