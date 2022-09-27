@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calls: 42.0 -> 43.0
-Date: Tue, 27 Sep 2022 16:48:35 +0000
-Message-ID: <192611.c1259781369@nixpkgs.nixlore.dev>
-In-Reply-To: <192611@nixpkgs.nixlore.dev>
-References: <192611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] innernet: 1.5.4 -> 1.5.5
+Date: Tue, 27 Sep 2022 17:52:17 +0000
+Message-ID: <192776.r1122438931@nixpkgs.nixlore.dev>
+In-Reply-To: <192776@nixpkgs.nixlore.dev>
+References: <192776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192611#issuecomment-1259781369
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192776#pullrequestreview-1122438931
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to update the `meta.homepage`. Meson changes in https://github.com/GNOME/calls/compare/42.0...v43.0 look okay.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
