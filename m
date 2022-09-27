@@ -1,43 +1,80 @@
-From: "unbel13ver" <unbel13ver@users.noreply.github.com>
+From: "Ivan Nikolaenko" <ivan.nikolaenko@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems/default.nix: add efiArch suffixes
-Date: Tue, 27 Sep 2022 13:00:36 +0000
-Message-ID: <193175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems/default.nix: add efiArch suffixes
+Date: Tue, 27 Sep 2022 13:00:37 +0000
+Message-ID: <193175.patch.f7a8a365bf22@nixpkgs.nixlore.dev>
+In-Reply-To: <193175@nixpkgs.nixlore.dev>
+References: <193175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193175/commits/f7a8a365bf221ea569987c4cacf7f2051d0e32e4
 X-GitHub-Login: unbel13ver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move already implemented functionality to the upper level so it could be used in a more generic way.
+Move already implemented functionality to the upper level so
+it could be used in a more generic way.
 
 Signed-off-by: Ivan Nikolaenko <ivan.nikolaenko@unikie.com>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193175
-base-commit: f201ee917db8607ce1168900bc1bd5165618c31b
+ lib/systems/default.nix                      |  8 ++++++++
+ nixos/modules/installer/cd-dvd/iso-image.nix | 20 +++++++-------------
+ 2 files changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 6e494fce69b2..233174d40831 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -141,6 +141,14 @@ rec {
+           powerpc64le = "ppc64le";
+         }.${final.parsed.cpu.name} or final.parsed.cpu.name;
+ 
++      # Name used by UEFI for architectures.
++      efiArch =
++        if final.isx86_32 then "ia32"
++        else if final.isx86_64 then "x64"
++        else if final.isAarch32 then "arm"
++        else if final.isAarch64 then "aa64"
++        else final.parsed.cpu.name;
++
+       darwinArch = {
+         armv7a  = "armv7";
+         aarch64 = "arm64";
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 6d0a11b7491f..8b8786cd3728 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -53,6 +53,13 @@ let
+       image = "/boot/${config.system.boot.loader.kernelFile}";
+       initrd = "/boot/initrd";
+     };
++
++  targetArch =
++    if config.boot.loader.grub.forcei686 then
++      "ia32"
++    else
++      stdenv.hostPlatform.efiArch;
++
+   in
+     menuBuilderGrub2
+     finalCfg
+@@ -431,19 +438,6 @@ let
+       fsck.vfat -vn "$out"
+     ''; # */
+ 
+-  # Name used by UEFI for architectures.
+-  targetArch =
+-    if pkgs.stdenv.isi686 || config.boot.loader.grub.forcei686 then
+-      "ia32"
+-    else if pkgs.stdenv.isx86_64 then
+-      "x64"
+-    else if pkgs.stdenv.isAarch32 then
+-      "arm"
+-    else if pkgs.stdenv.isAarch64 then
+-      "aa64"
+-    else
+-      throw "Unsupported architecture";
+-
+   # Syslinux (and isolinux) only supports x86-based architectures.
+   canx86BiosBoot = pkgs.stdenv.hostPlatform.isx86;
+ 
