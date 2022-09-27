@@ -1,122 +1,140 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] toxprpl: mark broken, unmantained and doesn't build
-Date: Tue, 27 Sep 2022 23:09:31 +0000
-Message-ID: <193251.patch.2b13d4b13425@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libtoxcore_0_1: remove
+Date: Tue, 27 Sep 2022 23:09:32 +0000
+Message-ID: <193251.patch.bb7a76619462@nixpkgs.nixlore.dev>
 In-Reply-To: <193251@nixpkgs.nixlore.dev>
 References: <193251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193251/commits/2b13d4b134254e77bbc4de9e85c347beeeed0c7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193251/commits/bb7a76619462ef7b8a75738e528b21ec520d1f41
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This version has a known vulnerability
+https://github.com/advisories/GHSA-62pr-4hg6-fwph
 ---
- .../pidgin-plugins/tox-prpl/default.nix       |  1 +
- .../libraries/libtoxcore/new-api.nix          | 58 -------------------
- pkgs/top-level/all-packages.nix               |  7 ---
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/development/libraries/libtoxcore/new-api.nix
+ .../libraries/libtoxcore/default.nix          | 92 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 40 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/tox-prpl/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/tox-prpl/default.nix
-index 41c6a75310a6..eb606f796cfb 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/tox-prpl/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/tox-prpl/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook ];
+diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
+index 47bc9456d2f7..9d99821426a0 100644
+--- a/pkgs/development/libraries/libtoxcore/default.nix
++++ b/pkgs/development/libraries/libtoxcore/default.nix
+@@ -1,60 +1,46 @@
+ { lib, stdenv, fetchFromGitHub, cmake, libsodium, ncurses, libopus, msgpack
+ , libvpx, check, libconfig, pkg-config }:
  
-   meta = with lib; {
-+    broken = true; # unmaintained and not compatible with current Tox API.
-     homepage = "https://github.com/jin-eld/tox-prpl";
-     description = "Tox plugin for Pidgin / libpurple";
-     license = licenses.gpl3;
-diff --git a/pkgs/development/libraries/libtoxcore/new-api.nix b/pkgs/development/libraries/libtoxcore/new-api.nix
-deleted file mode 100644
-index 831ff2447a21..000000000000
---- a/pkgs/development/libraries/libtoxcore/new-api.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, libsodium, ncurses, libopus
--, libvpx, check, libconfig, pkg-config }:
+-let
+-  generic = { version, sha256 }:
+-  stdenv.mkDerivation {
+-    pname = "libtoxcore";
+-    inherit version;
 -
--stdenv.mkDerivation {
--  pname = "tox-core-new";
--  version = "unstable-2016-07-27";
+-    src = fetchFromGitHub {
+-      owner  = "TokTok";
+-      repo   = "c-toxcore";
+-      rev    = "v${version}";
+-      inherit sha256;
+-    };
 -
--  src = fetchFromGitHub {
--    owner  = "irungentoo";
--    repo   = "toxcore";
--    rev    = "755f084e8720b349026c85afbad58954cb7ff1d4";
--    sha256 = "0ap1gvlyihnfivv235dbrgsxsiiz70bhlmlr5gn1027w3h5kqz8w";
+-    cmakeFlags = [
+-      "-DBUILD_NTOX=ON"
+-      "-DDHT_BOOTSTRAP=ON"
+-      "-DBOOTSTRAP_DAEMON=ON"
+-    ];
+-
+-    buildInputs = [
+-      libsodium msgpack ncurses libconfig
+-    ] ++ lib.optionals (!stdenv.isAarch32) [
+-      libopus libvpx
+-    ];
+-
+-    nativeBuildInputs = [ cmake pkg-config ];
+-
+-    doCheck = false; # hangs, tries to access the net?
+-    checkInputs = [ check ];
+-
+-    postFixup =''
+-      sed -i $out/lib/pkgconfig/*.pc \
+-        -e "s|^libdir=.*|libdir=$out/lib|" \
+-        -e "s|^includedir=.*|includedir=$out/include|"
+-    '';
+-
+-    meta = with lib; {
+-      broken = stdenv.isDarwin;
+-      description = "P2P FOSS instant messaging application aimed to replace Skype";
+-      homepage = "https://tox.chat";
+-      license = licenses.gpl3Plus;
+-      maintainers = with maintainers; [ peterhoeg ];
+-      platforms = platforms.all;
+-    };
 -  };
 -
--  NIX_LDFLAGS = "-lgcc_s";
--
--  postPatch = ''
--    # within Nix chroot builds, localhost is unresolvable
--    sed -i -e '/DEFTESTCASE(addr_resolv_localhost)/d' \
--      auto_tests/network_test.c
--    # takes WAAAY too long (~10 minutes) and would timeout
--    sed -i -e '/DEFTESTCASE[^(]*(many_clients\>/d' \
--      auto_tests/tox_test.c
--  '';
--
--  configureFlags = [
--    "--with-libsodium-headers=${libsodium.dev}/include"
--    "--with-libsodium-libs=${libsodium.out}/lib"
--    "--enable-ntox"
--    "--enable-daemon"
--  ];
--
--
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [
--    autoreconfHook libsodium ncurses check libconfig
--  ] ++ lib.optionals (!stdenv.isAarch32) [
--    libopus
--  ];
--
--  propagatedBuildInputs = lib.optionals (!stdenv.isAarch32) [ libvpx ];
--
--  # Some tests fail randomly due to timeout. This kind of problem is well known
--  # by upstream: https://github.com/irungentoo/toxcore/issues/{950,1054}
--  # They don't recommend running tests on 50core machines with other cpu-bound
--  # tests running in parallel.
--  #
--  # NOTE: run the tests locally on your machine before upgrading this package!
--  doCheck = false;
--
--  meta = with lib; {
--    broken = stdenv.isDarwin;
--    description = "P2P FOSS instant messaging application aimed to replace Skype with crypto";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ];
--    platforms = platforms.all;
--  };
--}
+-in {
+-  libtoxcore_0_1 = generic {
+-    version = "0.1.11";
+-    sha256 = "1fya5gfiwlpk6fxhalv95n945ymvp2iidiyksrjw1xw95fzsp1ij";
++stdenv.mkDerivation rec {
++  pname = "libtoxcore";
++  version = "0.2.17";
++
++  src = fetchFromGitHub {
++    owner  = "TokTok";
++    repo   = "c-toxcore";
++    rev    = "v${version}";
++    sha256 = "sha256-SOI6QKOSt/EK9JDrSaV6CrD5sx8aYb5ZL3StYq8u/Dg=";
+   };
+ 
+-  libtoxcore_0_2 = generic {
+-    version = "0.2.17";
+-    sha256 = "sha256-SOI6QKOSt/EK9JDrSaV6CrD5sx8aYb5ZL3StYq8u/Dg=";
++  cmakeFlags = [
++    "-DBUILD_NTOX=ON"
++    "-DDHT_BOOTSTRAP=ON"
++    "-DBOOTSTRAP_DAEMON=ON"
++  ];
++
++  buildInputs = [
++    libsodium msgpack ncurses libconfig
++  ] ++ lib.optionals (!stdenv.isAarch32) [
++    libopus libvpx
++  ];
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  doCheck = false; # hangs, tries to access the net?
++  checkInputs = [ check ];
++
++  postFixup =''
++    sed -i $out/lib/pkgconfig/*.pc \
++      -e "s|^libdir=.*|libdir=$out/lib|" \
++      -e "s|^includedir=.*|includedir=$out/include|"
++  '';
++
++  meta = with lib; {
++    broken = stdenv.isDarwin;
++    description = "P2P FOSS instant messaging application aimed to replace Skype";
++    homepage = "https://tox.chat";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ peterhoeg ehmry ];
++    platforms = platforms.all;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a06ecf7dac6..13dda90f71b5 100644
+index 13dda90f71b5..c2f4e6b15ef6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20506,9 +20506,6 @@ with pkgs;
+@@ -20506,9 +20506,7 @@ with pkgs;
  
    libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
  
--  # this is still the new version of the old API
--  libtoxcore-new = callPackage ../development/libraries/libtoxcore/new-api.nix { };
--
-   inherit (callPackages ../development/libraries/libtoxcore {})
-     libtoxcore_0_1 libtoxcore_0_2;
-   libtoxcore = libtoxcore_0_2;
-@@ -30811,10 +30808,6 @@ with pkgs;
+-  inherit (callPackages ../development/libraries/libtoxcore {})
+-    libtoxcore_0_1 libtoxcore_0_2;
+-  libtoxcore = libtoxcore_0_2;
++  libtoxcore = callPackage ../development/libraries/libtoxcore {};
  
-   tdlib-purple = callPackage ../applications/networking/instant-messengers/pidgin-plugins/tdlib-purple { };
+   libtpms = callPackage ../tools/security/libtpms { };
  
--  toxprpl = callPackage ../applications/networking/instant-messengers/pidgin-plugins/tox-prpl {
--    libtoxcore = libtoxcore-new;
--  };
--
-   pidgin-opensteamworks = callPackage ../applications/networking/instant-messengers/pidgin-plugins/pidgin-opensteamworks { };
- 
-   purple-facebook = callPackage ../applications/networking/instant-messengers/pidgin-plugins/purple-facebook { };
