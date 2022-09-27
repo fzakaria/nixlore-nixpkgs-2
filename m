@@ -1,12 +1,12 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
-Date: Tue, 27 Sep 2022 06:05:44 +0000
-Message-ID: <189724.rc980786783@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 06:06:23 +0000
+Message-ID: <189724.rc980787141@nixpkgs.nixlore.dev>
 In-Reply-To: <189724.patch.f7e0090a77d2@nixpkgs.nixlore.dev>
 References: <189724@nixpkgs.nixlore.dev> <189724.patch.f7e0090a77d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980786783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980787141
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          wrapProgram $out/bin/minetest \
 > +            --set MINETEST_MOD_PATH ${modPaths}
 
-Does this work for games and textures too?
+Should --prefix be used instead, to allow the user to extend the path?
