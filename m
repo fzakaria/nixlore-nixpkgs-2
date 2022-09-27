@@ -1,24 +1,17 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimPlugins.project-nvim
-Date: Tue, 27 Sep 2022 18:38:13 +0000
-Message-ID: <193225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.67.0 -> 1.68.0
+Date: Tue, 27 Sep 2022 18:38:59 +0000
+Message-ID: <193200.r1122505852@nixpkgs.nixlore.dev>
+In-Reply-To: <193200@nixpkgs.nixlore.dev>
+References: <193200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193225
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193200#pullrequestreview-1122505852
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The superior project management solution for neovim. 
+Approved.
 
-**Metadata**
-
-* homepage URL: https://github.com/ahmedkhalf/project.nvim
-* source URL: https://github.com/ahmedkhalf/project.nvim
-* license: apache 2.0
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/193225
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
