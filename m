@@ -1,44 +1,49 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "Harry Ying" <lexugeyky@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tasks/encrypted-devices: fix resume from encrypted swap
-Date: Tue, 27 Sep 2022 03:25:23 +0000
-Message-ID: <193134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tasks/encrypted-devices: fix resume from encrypted swap
+Date: Tue, 27 Sep 2022 03:25:24 +0000
+Message-ID: <193134.patch.1440e0ff9ad6@nixpkgs.nixlore.dev>
+In-Reply-To: <193134@nixpkgs.nixlore.dev>
+References: <193134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193134/commits/1440e0ff9ad635cd076d808c9843305d77891681
 X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Before the change, encrypted-devices mount keyed partitions at `postMountCommands` after the resuming process in stage-1. This commit fixes that issue by not manually mounting keyed partitions.
-
-I have tested locally on resuming and hibernation with my LUKS encrypted swap. Since this module is quite critical, please kindly test out on your setup as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Before the change, encrypted-devices mount keyed partitions at postMountCommands after the resuming process in stage-1. This commit fixes that issue by not manually mounting keyed partitions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193134
-base-commit: fe2504c61b1098c263891e775cc57543e039e0ce
+ nixos/modules/tasks/encrypted-devices.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/tasks/encrypted-devices.nix b/nixos/modules/tasks/encrypted-devices.nix
+index 7837a34b4984..8aac22cdbec6 100644
+--- a/nixos/modules/tasks/encrypted-devices.nix
++++ b/nixos/modules/tasks/encrypted-devices.nix
+@@ -5,8 +5,6 @@ with lib;
+ let
+   fileSystems = config.system.build.fileSystems ++ config.swapDevices;
+   encDevs = filter (dev: dev.encrypted.enable) fileSystems;
+-  keyedEncDevs = filter (dev: dev.encrypted.keyFile != null) encDevs;
+-  keylessEncDevs = filter (dev: dev.encrypted.keyFile == null) encDevs;
+   anyEncrypted =
+     foldr (j: v: v || j.encrypted.enable) false encDevs;
+ 
+@@ -74,14 +72,10 @@ in
+         devices =
+           builtins.listToAttrs (map (dev: {
+             name = dev.encrypted.label;
+-            value = { device = dev.encrypted.blkDev; };
+-          }) keylessEncDevs);
++            value = { inherit (dev.encrypted) keyFile; device = dev.encrypted.blkDev; };
++          }) encDevs);
+         forceLuksSupportInInitrd = true;
+       };
+-      postMountCommands =
+-        concatMapStrings (dev:
+-          "cryptsetup luksOpen --key-file ${dev.encrypted.keyFile} ${dev.encrypted.blkDev} ${dev.encrypted.label};\n"
+-        ) keyedEncDevs;
+     };
+   };
+ }
