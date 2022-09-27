@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: reintroduce limiting by system load
-Date: Tue, 27 Sep 2022 06:07:53 +0000
-Message-ID: <192799.c1259022583@nixpkgs.nixlore.dev>
-In-Reply-To: <192799@nixpkgs.nixlore.dev>
-References: <192799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: 4.0.1 -> 4.0.4
+Date: Tue, 27 Sep 2022 06:24:56 +0000
+Message-ID: <193043.merged.1664259896@nixpkgs.nixlore.dev>
+In-Reply-To: <193043@nixpkgs.nixlore.dev>
+References: <193043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192799#issuecomment-1259022583
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193043
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But by reducing `--cores` you slow down big builds, and many other builds are single-core.  It's hard to find a good fixed split, unless you can be patient like Hydra (`--cores 2` for almost all jobs).
+Merged into master as f27822dc425f13cb6390dce652763d39a0cbce21.
