@@ -1,27 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
-Date: Tue, 27 Sep 2022 14:26:13 +0000
-Message-ID: <189724.rc981319739@nixpkgs.nixlore.dev>
-In-Reply-To: <189724.patch.056c80888ecc@nixpkgs.nixlore.dev>
-References: <189724@nixpkgs.nixlore.dev> <189724.patch.056c80888ecc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tauon: 7.3.1 -> 7.4.1
+Date: Tue, 27 Sep 2022 14:28:39 +0000
+Message-ID: <189759.rc981322743@nixpkgs.nixlore.dev>
+In-Reply-To: <189759.rc979458710@nixpkgs.nixlore.dev>
+References: <189759@nixpkgs.nixlore.dev> <189759.rc979458710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r981319739
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189759#discussion_r981322743
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/mods/build-minetest-mod.nix b/pkgs/games/minetest/mods/build-minetest-mod.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +      namePrefix ? "",
-> +      src,
-> +      unpackPhase ? "",
-> +      configurePhase ? "",
-> +      buildPhase ? "",
-> +      preInstall ? "",
-> +      postInstall ? "",
-> +      path ? ".",
+> +    repo = "miniaudio";
+> +    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
+> +    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out
+> +    touch $out/SRC_ONLY_DERIVATION
 
-what is this for?
+Changed the miniaudio derivation to simply copy src to out now.
