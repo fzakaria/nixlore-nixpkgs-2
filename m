@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma-engines: 4.2.1 -> 4.4.0
-Date: Tue, 27 Sep 2022 20:23:29 +0000
-Message-ID: <193230.r1122633750@nixpkgs.nixlore.dev>
-In-Reply-To: <193230@nixpkgs.nixlore.dev>
-References: <193230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nats: loosen systemd syscall filter
+Date: Tue, 27 Sep 2022 20:28:11 +0000
+Message-ID: <193211.c1260011421@nixpkgs.nixlore.dev>
+In-Reply-To: <193211@nixpkgs.nixlore.dev>
+References: <193211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193230#pullrequestreview-1122633750
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193211#issuecomment-1260011421
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+@c0deaddict Running `nixos/tests/nats.nix` works with the current module. Could you maybe extend the test with a case that crashes without this fix?
