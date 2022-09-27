@@ -1,99 +1,41 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gns3-{server-gui}: Fix build
-Date: Tue, 27 Sep 2022 00:35:14 +0000
-Message-ID: <193124.patch.50a3d218183b@nixpkgs.nixlore.dev>
-In-Reply-To: <193124@nixpkgs.nixlore.dev>
-References: <193124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] libadw, gtk4, gtkmm4: update; libpanel init at 1.0.1
+Date: Tue, 27 Sep 2022 00:39:57 +0000
+Message-ID: <193125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193124/commits/50a3d218183bc2aecfd5aaee95d5b835a41f70db
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed duplicate overrides and made the override interface consistent.
-The previous method of pinning caused frequent breakages.
----
- pkgs/applications/networking/gns3/default.nix |  4 +++-
- pkgs/applications/networking/gns3/gui.nix     | 17 ++---------------
- pkgs/applications/networking/gns3/server.nix  | 16 ----------------
- 3 files changed, 5 insertions(+), 32 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
-index 7f6ff3be034f..27ec34e15961 100644
---- a/pkgs/applications/networking/gns3/default.nix
-+++ b/pkgs/applications/networking/gns3/default.nix
-@@ -20,7 +20,9 @@ let
-         });
-       };
-     commonOverrides = [
--      (mkOverride "jsonschema" "3.2.0" "0ykr61yiiizgvm3bzipa3l73rvj49wmrybbfwhvpgk3pscl5pa68")
-+      (self: super: {
-+        jsonschema = super.jsonschema_3;
-+      })
-     ];
-   };
-   mkGui = args: libsForQt5.callPackage (import ./gui.nix (addVersion args // extraArgs)) { };
-diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
-index 8d1ab4e590c5..9d0b947e3f18 100644
---- a/pkgs/applications/networking/gns3/gui.nix
-+++ b/pkgs/applications/networking/gns3/gui.nix
-@@ -10,6 +10,7 @@
- , python3
- , fetchFromGitHub
- , wrapQtAppsHook
-+, packageOverrides ? self: super: {}
- }:
- 
- let
-@@ -17,21 +18,7 @@ let
-   ];
- 
-   python = python3.override {
--    packageOverrides = lib.foldr lib.composeExtensions (self: super: {
--      jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
--        version = "3.2.0";
--
--        src = super.fetchPypi {
--          inherit (oldAttrs) pname;
--          inherit version;
--          sha256 = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
--        };
--
--        SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
--        doCheck = false;
--      });
--    }) defaultOverrides;
-+    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([ packageOverrides ] ++ defaultOverrides);
-   };
- in python.pkgs.buildPythonPackage rec {
-   pname = "gns3-gui";
-diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-index 50a2453b0408..814beec74773 100644
---- a/pkgs/applications/networking/gns3/server.nix
-+++ b/pkgs/applications/networking/gns3/server.nix
-@@ -14,22 +14,6 @@
- 
- let
-   defaultOverrides = commonOverrides ++ [
--    (self: super: {
--      jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
--        version = "3.2.0";
--
--        src = super.fetchPypi {
--          inherit (oldAttrs) pname;
--          inherit version;
--          sha256 = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
--        };
--
--        SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
--        doCheck = false;
--      });
--
--    })
-   ];
- 
-   python = python3.override {
+Cherry-picked from https://github.com/NixOS/nixpkgs/pull/182618 since it will probably take some time still.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of `gtk4-demo`, `adwaita-1-demo` and `libpanel-example`
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193125
+base-commit: 8e5cc4933113c9e84903799a80f203e0d268ea0d
