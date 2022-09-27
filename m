@@ -1,27 +1,46 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
-Date: Tue, 27 Sep 2022 06:06:23 +0000
-Message-ID: <189724.rc980787141@nixpkgs.nixlore.dev>
-In-Reply-To: <189724.patch.f7e0090a77d2@nixpkgs.nixlore.dev>
-References: <189724@nixpkgs.nixlore.dev> <189724.patch.f7e0090a77d2@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 06:14:48 +0000
+Message-ID: <189724.rc980793836@nixpkgs.nixlore.dev>
+In-Reply-To: <189724.patch.a5271bec01b6@nixpkgs.nixlore.dev>
+References: <189724@nixpkgs.nixlore.dev> <189724.patch.a5271bec01b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980787141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980793836
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/minetest-with-mods.nix b/pkgs/games/minetest/minetest-with-mods.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31876,6 +31876,15 @@ with pkgs;
 > [...]
-> +        name = "minetest-with-mods";
-> +        buildInputs = [ pkgs.makeWrapper ];
-> +        paths = [
-> +          minetest
-> +        ] ++ mods;
-> +        postBuild = ''
-> +          wrapProgram $out/bin/minetest \
-> +            --set MINETEST_MOD_PATH ${modPaths}
+> +  minetest-mods = callPackage ../games/minetest/mods { };
+> +
+> +  minetestWithMods = import ../games/minetest/minetest-with-mods.nix
+> +                                pkgs
+> +                                {
+> +                                    inherit minetest-mods;
+> +                                    inherit minetest;
+> +                                  };
 
-Should --prefix be used instead, to allow the user to extend the path?
+Do we want this to work with games and textures too? If yes, should we `s/mods/content/`?
+
+Also you mention generating the package set from ContentDB. This is another think I also want to do, but we should plan ahead the attrset hierarchy. Technical names in ContentDB are unique **except for forks** so we probably want to namespace content by user. I propose:
+
+```nix
+minetestContent = {
+  user1 = {
+    game1 = ...;
+    mod1 = ...;
+    texture1 = ...;
+  };
+  user2 = {
+    game2 = ...;
+    mod1 = ...; # fork
+  };
+  extraContent = {
+    # Stuff not from ContentDB goes here.
+  };
+};
+```
