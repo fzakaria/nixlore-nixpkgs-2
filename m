@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
-Date: Tue, 27 Sep 2022 08:43:57 +0000
-Message-ID: <191207.rc980950082@nixpkgs.nixlore.dev>
-In-Reply-To: <191207.rc971048632@nixpkgs.nixlore.dev>
-References: <191207@nixpkgs.nixlore.dev> <191207.rc971048632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-09-15
+Date: Tue, 27 Sep 2022 08:46:40 +0000
+Message-ID: <191339.c1259185761@nixpkgs.nixlore.dev>
+In-Reply-To: <191339@nixpkgs.nixlore.dev>
+References: <191339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207#discussion_r980950082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191339#issuecomment-1259185761
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21191,7 +21191,10 @@ with pkgs;
->  
->    protobuf = protobuf3_19;
->  
-> -  protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
-> +  # Versioning for protobuf changed scheme during 3.21.x releases
-> +  # See: https://developers.google.com/protocol-buffers/docs/news/2022-05-06
-> +  protobuf_21 = callPackage ../development/libraries/protobuf/21.nix { };
-> +  protobuf3_21 = protobuf_21;
-
-> having a hard eval failiure is a pretty awful experience.
-
-Normally we do not really care about versioned aliases though.
+Bigger regression(s):
+- [x] [`python3Packages.celery`](https://hydra.nixos.org/build/192192547): /cc maintainer @fabaff
+- [x] [`python3Packages.prance`](https://hydra.nixos.org/build/192190723): /cc maintainer @costrouc
+- [x] [`python3Packages.grpcio-tools`](https://hydra.nixos.org/build/191713583): no maintainers, most likely triggered by protobuf update
+- [ ] `protobufc` on `*-darwin`, most likely due to update in 5b1dd9111713
