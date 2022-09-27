@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaiteki: init at 2022-09-03
-Date: Tue, 27 Sep 2022 12:23:16 +0000
-Message-ID: <193169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaiteki: init at 2022-09-03
+Date: Tue, 27 Sep 2022 12:23:17 +0000
+Message-ID: <193169.patch.e2c7f5f4870f@nixpkgs.nixlore.dev>
+In-Reply-To: <193169@nixpkgs.nixlore.dev>
+References: <193169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193169/commits/e2c7f5f4870fcb0e5405e9001b39a64c516852d4
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +14,137 @@ Content-Transfer-Encoding: 8bit
 
 kaiteki is a Mastodon/Pleroma/Misskey ActivityPub client.
 
-Pleroma support is known to be broken:
-- see <https://github.com/Kaiteki-Fedi/Kaiteki/issues/187>
-
-Mastodon support was verified to work. tested:
+Pleroma and Mastodon support are verified working. tested:
 - logging in
 - browsing the timeline
 
-for file uploading, Kaiteki tests for a few different file-choosers that may be installed on the system, at runtime. for a gnome system, the user will want to place `pkgs.gnome.zenity` into the environment for that feature to work.
+for file uploading, Kaiteki tests for a few different file-choosers that
+may be installed on the system, at runtime. for a gnome system, the user
+will want to place `pkgs.gnome.zenity` into the environment for that
+feature to work.
 
-upstream doesn't use a versioning scheme yet, hence the date-based version chosen in this package.
+upstream doesn't use a versioning scheme yet, hence the date-based
+version chosen in this package.
 
-i referenced <pkgs/applications/networking/instant-messengers/fluffychat/default.nix> for the bulk of the `mkFlutterApp` invocation.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+there doesn't appear to be a `.packages` file, which the nixpkgs
+`mkFlutterApp` expects (for flutter 3). i don't know much about this: i
+just made the code that touches it conditional and it seems to work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193169
-base-commit: 4dc548743d2f6b463298f46090c92d1ce6ec49b7
+ pkgs/applications/misc/kaiteki/default.nix | 64 ++++++++++++++++++++++
+ pkgs/build-support/flutter/default.nix     | 11 +++-
+ pkgs/top-level/all-packages.nix            |  2 +
+ 3 files changed, 75 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/kaiteki/default.nix
+
+diff --git a/pkgs/applications/misc/kaiteki/default.nix b/pkgs/applications/misc/kaiteki/default.nix
+new file mode 100644
+index 000000000000..c9e68dea3b28
+--- /dev/null
++++ b/pkgs/applications/misc/kaiteki/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, fetchFromGitHub
++, flutter
++, makeDesktopItem
++, imagemagick
++, xdg-user-dirs
++}:
++
++flutter.mkFlutterApp rec {
++  pname = "kaiteki";
++  version = "unstable-2022-09-03";
++
++  vendorHash = "sha256-IlsMoJjgB/fWI5QxSnnFSChVWFMnMGUD4QJdDUuTE+Q=";
++
++  src = fetchFromGitHub {
++    owner = "Kaiteki-Fedi";
++    repo = "Kaiteki";
++    rev = "fd1e26c98f37ad6a98ed549da879c91721f997d0";
++    hash = "sha256-N7n6o/B9s0DCYf9HFMZSCPShpE65wKl9FaQ5dbFnr1E=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ imagemagick ];
++
++  desktopItem = makeDesktopItem {
++    name = "Kaiteki";
++    exec = "@out@/bin/kaiteki";
++    icon = "kaiteki";
++    desktopName = "Kaiteki";
++    genericName = "Micro-blogging client";
++    comment = meta.description;
++    categories = [ "Network" "InstantMessaging" "GTK" ];
++  };
++
++  sourceRoot = "source/src/kaiteki";
++
++  postInstall = ''
++    wrapProgram $out/bin/kaiteki \
++      --prefix PATH : "${xdg-user-dirs}/bin"
++
++    FAV=$out/app/data/flutter_assets/assets/icon.png
++    ICO=$out/share/icons
++
++    install -D $FAV $ICO/kaiteki.png
++    for s in 24 32 42 64 128 256 512; do
++      D=$ICO/hicolor/''${s}x''${s}/apps
++      mkdir -p $D
++      convert $FAV -resize ''${s}x''${s} $D/kaiteki.png
++    done
++
++    mkdir $out/share/applications
++    cp $desktopItem/share/applications/*.desktop $out/share/applications
++    substituteInPlace $out/share/applications/*.desktop \
++      --subst-var out
++  '';
++
++  meta = with lib; {
++    description = "The comfy Fediverse client";
++    homepage = "https://craftplacer.moe/projects/kaiteki/";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ colinsane ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 691b2c5c6e60..8717b9d0a492 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -88,7 +88,11 @@ let
+       # so we can use lock, diff yaml
+       cp "pubspec.yaml" "$RES"
+       cp "pubspec.lock" "$RES"
+-      mv .dart_tool .flutter-plugins .flutter-plugins-dependencies .packages "$RES/f"
++      mv .dart_tool .flutter-plugins .flutter-plugins-dependencies "$RES/f"
++      if [ -e .packages ]
++      then
++        mv .packages "$RES/f"
++      fi
+ 
+       # replace paths with placeholders
+       find "$RES" -type f -exec sed -i \
+@@ -119,7 +123,10 @@ let
+       find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
+       replace_line_matching "$RES/f/.dart_tool/package_config.json" '"generated"' '"generated": "'"$DART_DATE"'",'
+       replace_line_matching "$RES/f/.flutter-plugins-dependencies" '"date_created"' '"date_created": "'"$DART_DATE"'",'
+-      remove_line_matching "$RES/f/.packages" "Generated by pub"
++      if [ -e .packages ]
++      then
++        remove_line_matching "$RES/f/.packages" "Generated by pub"
++      fi
+ 
+       # nuke refs
+       find "$RES" -type f -exec nuke-refs {} +
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99082731d3db..c0eccf087ce1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29414,6 +29414,8 @@ with pkgs;
+   linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
+   linkerd_stable = linkerd;
+ 
++  kaiteki = callPackage ../applications/misc/kaiteki { };
++
+   kuma = callPackage ../applications/networking/cluster/kuma { isFull = true; };
+   kuma-experimental = callPackage ../applications/networking/cluster/kuma {
+     isFull = true;
