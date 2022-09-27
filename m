@@ -1,39 +1,55 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tidal-hifi: generate hicolor icon set and use it in .desktop file
-Date: Tue, 27 Sep 2022 13:49:20 +0000
-Message-ID: <193186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tidal-hifi: generate hicolor icon set and use it in .desktop file
+Date: Tue, 27 Sep 2022 13:49:21 +0000
+Message-ID: <193186.patch.d5d2ba2ad781@nixpkgs.nixlore.dev>
+In-Reply-To: <193186@nixpkgs.nixlore.dev>
+References: <193186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193186/commits/d5d2ba2ad781430158f2a30b9e07d41134243a43
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193186
-base-commit: ee64f05fd429b644cba7f6597c6de307f95e4bb4
+ pkgs/applications/audio/tidal-hifi/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+index 048367703f02..faaf49be250c 100644
+--- a/pkgs/applications/audio/tidal-hifi/default.nix
++++ b/pkgs/applications/audio/tidal-hifi/default.nix
+@@ -18,6 +18,7 @@
+ , gdk-pixbuf
+ , glib
+ , gtk3
++, imagemagick
+ , libappindicator-gtk3
+ , libdbusmenu
+ , libdrm
+@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
+     gdk-pixbuf
+     glib
+     gtk3
++    imagemagick
+     pango
+     systemd
+     mesa # for libgbm
+@@ -107,7 +109,15 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
+       "''${gappsWrapperArgs[@]}"
+     substituteInPlace $out/share/applications/tidal-hifi.desktop --replace \
+-      "/opt/tidal-hifi/tidal-hifi" "tidal-hifi"
++      "/opt/tidal-hifi/tidal-hifi" "tidal-hifi" \
++      --replace "/usr/share/icons/hicolor/0x0/apps/tidal-hifi.png" "tidal-hifi.png"
++
++    for size in 48 64 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps/
++      convert $out/share/icons/hicolor/0x0/apps/tidal-hifi.png \
++        -resize ''${size}x''${size} \
++          $out/share/icons/hicolor/''${size}x''${size}/apps/tidal-hifi.png
++    done
+   '';
+ 
+   meta = with lib; {
