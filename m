@@ -1,15 +1,15 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: re-allow overriding of docker components
-Date: Tue, 27 Sep 2022 15:39:40 +0000
-Message-ID: <192887.c1259689502@nixpkgs.nixlore.dev>
-In-Reply-To: <192887@nixpkgs.nixlore.dev>
-References: <192887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thokr: init at 0.4.1
+Date: Tue, 27 Sep 2022 16:10:07 +0000
+Message-ID: <193052.merged.1664295007@nixpkgs.nixlore.dev>
+In-Reply-To: <193052@nixpkgs.nixlore.dev>
+References: <193052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192887#issuecomment-1259689502
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193052
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the requested change, could you re-review the PR?
+Merged into master as 58368100f358c6ea21a1e5a2e049cd5d66625960.
