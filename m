@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irrlichtmt: 1.9.0mt7 -> 1.9.0mt8
-Date: Tue, 27 Sep 2022 09:43:07 +0000
-Message-ID: <191673.closed.1664271787@nixpkgs.nixlore.dev>
-In-Reply-To: <191673@nixpkgs.nixlore.dev>
-References: <191673@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch
+Date: Tue, 27 Sep 2022 18:48:59 +0000
+Message-ID: <191847.c1259915761@nixpkgs.nixlore.dev>
+In-Reply-To: <191847@nixpkgs.nixlore.dev>
+References: <191847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191673
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191847#issuecomment-1259915761
+X-GitHub-Login: rumpelsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[log.txt](https://github.com/NixOS/nixpkgs/files/9658820/log.txt)
