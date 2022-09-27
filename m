@@ -1,25 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: Add GNOME 43
-Date: Tue, 27 Sep 2022 11:38:08 +0000
-Message-ID: <192929.rc981126742@nixpkgs.nixlore.dev>
-In-Reply-To: <192929.rc979450419@nixpkgs.nixlore.dev>
-References: <192929@nixpkgs.nixlore.dev> <192929.rc979450419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ballerina: 2201.1.0 -> 2201.2.0
+Date: Tue, 27 Sep 2022 12:26:21 +0000
+Message-ID: <192704.c1259432587@nixpkgs.nixlore.dev>
+In-Reply-To: <192704@nixpkgs.nixlore.dev>
+References: <192704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192929#discussion_r981126742
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192704#issuecomment-1259432587
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-> @@ -59,8 +59,9 @@ in rec {
->    gnome40Extensions = mapUuidNames (produceExtensionsList "40");
->    gnome41Extensions = mapUuidNames (produceExtensionsList "41");
->    gnome42Extensions = mapUuidNames (produceExtensionsList "42");
-> +  gnome43Extensions = mapUuidNames (produceExtensionsList "43");
->  
-> -  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions) [
-> +  gnomeExtensions = lib.trivial.pipe (gnome40Extensions // gnome41Extensions // gnome42Extensions // gnome43Extensions) [
-
-Three sounds reasonable, especially since this roughly coincides with GNOME's support frame.
+The new version seems to have some issues when run on top of Java 17. Cherry-picked the update into #193170 and forced Java 11.
