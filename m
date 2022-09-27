@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "intelfx" <intelfx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] make-system-tarball: use `pixz -t`
-Date: Mon, 26 Sep 2022 21:02:22 +0000
-Message-ID: <187817.rc980500852@nixpkgs.nixlore.dev>
-In-Reply-To: <187817.patch.ac18c55b5698@nixpkgs.nixlore.dev>
-References: <187817@nixpkgs.nixlore.dev> <187817.patch.ac18c55b5698@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 10:51:35 +0000
+Message-ID: <187817.rc981083163@nixpkgs.nixlore.dev>
+In-Reply-To: <187817.rc980500852@nixpkgs.nixlore.dev>
+References: <187817@nixpkgs.nixlore.dev> <187817.rc980500852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187817#discussion_r980500852
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187817#discussion_r981083163
+X-GitHub-Login: intelfx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -, compressCommand ? "pixz"
 > +, compressCommand ? "pixz -t"
 
-why aren't we just using `xz -T0`?
+Interesting, I was not aware of multiprocessor support in xz (`xz -T`), but from cursory testing it would seem that pixz is slightly wall-clock faster (i. e. uses cores more efficiently), especially on high compression settings.
+
+That said, I can change it to use `xz -T` if you suggest that.
