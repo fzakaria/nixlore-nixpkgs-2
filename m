@@ -1,19 +1,29 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "hllizi" <hllizi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Tue, 27 Sep 2022 06:39:23 +0000
-Message-ID: <189977.c1259051937@nixpkgs.nixlore.dev>
-In-Reply-To: <189977@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
+Date: Tue, 27 Sep 2022 07:08:17 +0000
+Message-ID: <189724.rc980842158@nixpkgs.nixlore.dev>
+In-Reply-To: <189724.rc980785604@nixpkgs.nixlore.dev>
+References: <189724@nixpkgs.nixlore.dev> <189724.rc980785604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#issuecomment-1259051937
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980842158
+X-GitHub-Login: hllizi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introducing Clang in the install broke the Linux build, because it was using that (unwrapped) Clang as a linker. This is now fixed.
+> diff --git a/pkgs/games/minetest/mods/build-minetest-mod.nix b/pkgs/games/minetest/mods/build-minetest-mod.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +      path ? ".",
+> +      addonInfo ? null,
+> +      ...
+> +    }:
+> +    stdenv.mkDerivation (attrs // {
+> +        name = namePrefix + name;
+> +        nativeBuildInputs = [];
+> +        inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
 
-At some point, I thought the wrapper was causing this, so I also sat down and dug into the CLI parsing code in Swift. I updated the wrapper to match that logic, and it's now in much better shape.
+That part was cargo-culted quite a while ago from the builder for vim plugin derivations. https://github.com/nix-community/home-manager/blob/master/modules/programs/vim.nix 
 
-The branch is rebased on latest staging, and verified again on `x86_64-darwin`, `aarch64-darwin`, and `aarch64-linux`. I'm running an `x86_64-linux` build on nixbuild.net now.
+ATM it seems to me that the whole `inherit` line should be dispensable since it will only cause identical overriding.
