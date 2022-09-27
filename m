@@ -1,42 +1,109 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_gtkmm4:_4.6.1_=E2=86=92_4.8.0?=
-Date: Tue, 27 Sep 2022 00:40:01 +0000
-Message-ID: <193125.patch.014189b3129f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] libpanel: init at 1.0.1
+Date: Tue, 27 Sep 2022 00:40:02 +0000
+Message-ID: <193125.patch.67b50b7dd3fd@nixpkgs.nixlore.dev>
 In-Reply-To: <193125@nixpkgs.nixlore.dev>
 References: <193125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125/commits/014189b3129f11fd1e2aad720d0dedd3e8856ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125/commits/67b50b7dd3fd76603af10e6ca3f352c633f0da1a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.6.1...4.7.1
-https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.7.1...4.8.0
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.0.alpha...1.0.alpha1
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.0.alpha1...1.0.0
+https://gitlab.gnome.org/GNOME/libpanel/-/compare/1.0.0...1.0.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gtkmm/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libpanel/default.nix            | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpanel/default.nix
 
-diff --git a/pkgs/development/libraries/gtkmm/4.x.nix b/pkgs/development/libraries/gtkmm/4.x.nix
-index 29fa404ba119..b12ff45a3a19 100644
---- a/pkgs/development/libraries/gtkmm/4.x.nix
-+++ b/pkgs/development/libraries/gtkmm/4.x.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+new file mode 100644
+index 000000000000..85f7fb23b7bf
+--- /dev/null
++++ b/pkgs/development/libraries/libpanel/default.nix
+@@ -0,0 +1,65 @@
++{ stdenv
++, lib
++, fetchurl
++, meson
++, ninja
++, pkg-config
++, gobject-introspection
++, vala
++, gi-docgen
++, glib
++, gtk4
++, libadwaita
++, gnome
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libpanel";
++  version = "1.0.1";
++
++  outputs = [ "out" "dev" "devdoc" ];
++  outputBin = "dev";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/libpanel/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "hBtqtx6wcv1lIAI+H3Gqx/8lDGbq37sXyVXaa/QeIwY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    vala
++    gi-docgen
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  mesonFlags = [
++    "-Dinstall-examples=true"
++  ];
++
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with lib; {
++    description = "Dock/panel library for GTK 4";
++    homepage = "https://gitlab.gnome.org/GNOME/libpanel";
++    license = licenses.lgpl21Plus;
++    maintainers = teams.gnome.members;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 64e74fec8ea2..00023b42a694 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20247,6 +20247,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "gtkmm";
--  version = "4.6.1";
-+  version = "4.8.0";
+   libpam-wrapper = callPackage ../development/libraries/libpam-wrapper { };
  
-   outputs = [ "out" "dev" ];
++  libpanel = callPackage ../development/libraries/libpanel { };
++
+   libpar2 = callPackage ../development/libraries/libpar2 { };
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "DV7+yp7GT91TC7gibGMQrJlUmz3ZYE1uNnY5eRrz0eA=";
-+    sha256 = "yCeG1G4rBzRrY5fKfxkp2VL0ki+lyds97ghJi5oTbPU=";
-   };
- 
-   nativeBuildInputs = [
+   libpcap = callPackage ../development/libraries/libpcap { };
