@@ -1,17 +1,27 @@
-From: "epetousis" <epetousis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yabai: 3.3.10 -> 4.0.4
-Date: Tue, 27 Sep 2022 07:46:48 +0000
-Message-ID: <188322.c1259117002@nixpkgs.nixlore.dev>
-In-Reply-To: <188322@nixpkgs.nixlore.dev>
-References: <188322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
+Date: Tue, 27 Sep 2022 09:08:30 +0000
+Message-ID: <188389.rc980979083@nixpkgs.nixlore.dev>
+In-Reply-To: <188389.rc980392506@nixpkgs.nixlore.dev>
+References: <188389@nixpkgs.nixlore.dev> <188389.rc980392506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188322#issuecomment-1259117002
-X-GitHub-Login: epetousis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r980979083
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If someone on an `aarch64-darwin` system can confirm it works I'll merge this PR.
+> diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
+> @@ -4,11 +4,11 @@ if lib.versionOlder (cstruct.version or "1") "3"
+> [...]
+>  else
+>  
+> -buildDunePackage {
+> -  pname = "cstruct-lwt";
+> -  inherit (cstruct) version src useDune2 meta;
+> +  buildDunePackage {
+> +    pname = "cstruct-lwt";
+> +    inherit (cstruct) version src meta;
 
-I'm unable to disable SIP on my M1 Air currently so I can't test the scripting add-on (something to do with my NixOS/Asahi install), but this derivation builds without any issues and yabai works fine.
+Sounds like a bad suggestion…
