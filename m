@@ -1,79 +1,44 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.jsonschema_3: init at 3.2.0
-Date: Tue, 27 Sep 2022 00:35:12 +0000
-Message-ID: <193124.patch.b84f4e94d12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] powerdns-admin: Pin jsonschema to jsonschema_3
+Date: Tue, 27 Sep 2022 00:35:13 +0000
+Message-ID: <193124.patch.f2c5fec8d3cc@nixpkgs.nixlore.dev>
 In-Reply-To: <193124@nixpkgs.nixlore.dev>
 References: <193124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193124/commits/b84f4e94d12ead9277c3374e4a3f5d26f1e56e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193124/commits/f2c5fec8d3cc2ed9a1509e8d7e9a2ceb09a0e7f5
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copied from 2043dbb6faa9e21b0fb500161542e30d6c8bc680.
+The previous method of pinning caused frequent breakages.
 ---
- .../python-modules/jsonschema/3_x.nix         | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonschema/3_x.nix
+ .../networking/powerdns-admin/default.nix          | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema/3_x.nix b/pkgs/development/python-modules/jsonschema/3_x.nix
-new file mode 100644
-index 000000000000..b78165fc4f32
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonschema/3_x.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, attrs
-+, functools32
-+, importlib-metadata
-+, mock
-+, nose
-+, pyperf
-+, pyrsistent
-+, setuptools-scm
-+, twisted
-+, vcversioner
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jsonschema";
-+  version = "3.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c8a85b28d377cc7737e46e2d9f2b4f44ee3c0e1deac6bf46ddefc7187d30797a";
-+  };
-+
-+  nativeBuildInputs = [ setuptools-scm ];
-+  propagatedBuildInputs = [ attrs importlib-metadata functools32 pyrsistent ];
-+  checkInputs = [ nose mock pyperf twisted vcversioner ];
-+
-+  # zope namespace collides on py27
-+  doCheck = !isPy27;
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Julian/jsonschema";
-+    description = "An implementation of JSON Schema validation for Python";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ domenkozar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb4600bcaaec..566a09b0af01 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4829,6 +4829,8 @@ in {
+diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+index cc31f25390a7..33f2517621c1 100644
+--- a/pkgs/applications/networking/powerdns-admin/default.nix
++++ b/pkgs/applications/networking/powerdns-admin/default.nix
+@@ -13,19 +13,7 @@ let
+     packageOverrides = self: super: {
+       # The bravado-core dependency is incompatible with jschonschema 4.0:
+       # https://github.com/Yelp/bravado-core/pull/385
+-      jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.2.0";
+-
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          hash = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
+-          sha256 = "";
+-        };
+-
+-        SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+-        doCheck = false;
+-      });
++      jsonschema = super.jsonschema_3;
+     };
+   };
  
-   jsonschema = callPackage ../development/python-modules/jsonschema { };
- 
-+  jsonschema_3 = callPackage ../development/python-modules/jsonschema/3_x.nix { };
-+
-   jsonstreams = callPackage ../development/python-modules/jsonstreams { };
- 
-   json-tricks = callPackage ../development/python-modules/json-tricks { };
