@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tools: 5.2 -> 5.3
-Date: Tue, 27 Sep 2022 22:26:04 +0000
-Message-ID: <193250.patch.9296ad0724ee@nixpkgs.nixlore.dev>
-In-Reply-To: <193250@nixpkgs.nixlore.dev>
-References: <193250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
+Date: Tue, 27 Sep 2022 22:27:44 +0000
+Message-ID: <193248.rc981779706@nixpkgs.nixlore.dev>
+In-Reply-To: <193248.patch.f15117a8740a@nixpkgs.nixlore.dev>
+References: <193248@nixpkgs.nixlore.dev> <193248.patch.f15117a8740a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193250/commits/9296ad0724eee0e4ebe3d32bfac8e0fb50092a16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#discussion_r981779706
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tpm2-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
+> @@ -104,5 +111,10 @@ let
+> [...]
+>  
+> -in
+> -[ updateScript pname version attrPath versionLister ignoredVersions rev-prefix odd-unstable patchlevel-unstable ]
+> +in {
+> +  name = "generic-update-script";
+> +  command = [ updateScript name pname version attrPath versionLister ignoredVersions rev-prefix odd-unstable patchlevel-unstable ];
+> +  supportedFeatures = [
+> +    "commit"
 
-diff --git a/pkgs/tools/security/tpm2-tools/default.nix b/pkgs/tools/security/tpm2-tools/default.nix
-index 3a2e62d4b595..63b2f911a53a 100644
---- a/pkgs/tools/security/tpm2-tools/default.nix
-+++ b/pkgs/tools/security/tpm2-tools/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tools";
--  version = "5.2";
-+  version = "5.3";
- 
-   src = fetchurl {
-     url = "https://github.com/tpm2-software/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-wLQC9qezRW6OskRSEeLUHEbH52ngX+TYkJ/2QRn3pjA=";
-+    sha256 = "sha256-584v0271zb14ctgjpELodUpPDKfFS2DvzbdcEqH5j48=";
-   };
- 
-   nativeBuildInputs = [ pandoc pkg-config makeWrapper ];
+Committing is always supported, the commit feature just means that the update script will provide the commit message on stdout, see [the docs](https://github.com/NixOS/nixpkgs/commit/c1b05442ffd6cf3cf529cad469bebe8169b156e9).
