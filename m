@@ -1,20 +1,50 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] docker: 20.10.17 -> 20.10.18
-Date: Tue, 27 Sep 2022 15:11:52 +0000
-Message-ID: <193197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 20.10.17 -> 20.10.18
+Date: Tue, 27 Sep 2022 15:11:53 +0000
+Message-ID: <193197.patch.d1375ba912c2@nixpkgs.nixlore.dev>
+In-Reply-To: <193197@nixpkgs.nixlore.dev>
+References: <193197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193197/commits/d1375ba912c2c316e565886bffa28ae8d01a71a6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #190489.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7d0ad4814200b90f013b680bde2b49ec4de4b6ac)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193197
-base-commit: 131c0c31dbfebbe6127b78e284bef5502cca3f15
+ .../applications/virtualization/docker/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index b6309814429d..2059be473adb 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -243,19 +243,19 @@ rec {
+   # Get revisions from
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_20_10 = callPackage dockerGen rec {
+-    version = "20.10.17";
++    version = "20.10.18";
+     rev = "v${version}";
+-    sha256 = "sha256-YCuohqtE4rbGyboVRyxvpqs93IS1k7aUTPdtHIlkUU8=";
++    sha256 = "sha256-AyY6xfFEvUv7Kqo3M0gv9/4NoBUDqQyP4ZIcz+oGNys=";
+     moby-src = fetchFromGitHub {
+       owner = "moby";
+       repo = "moby";
+       rev = "v${version}";
+-      sha256 = "sha256-7SQubrbMvXSN3blcCW47F9OnjuKZxdXM5O/lE85zx0I=";
++      sha256 = "sha256-c0A66JVvRPFNT/xCTIsW8k3a/EMIl73d/UlCohjmGMk=";
+     };
+-    runcRev = "v1.1.2";
+-    runcSha256 = "sha256-tMneqB81w8lQp5RWWCjALyKbOY3xog+oqb6cYKasG/8=";
+-    containerdRev = "v1.6.6";
+-    containerdSha256 = "sha256-cmarbad6VzcGTCHT/NtApkYsK/oo6WZQ//q8Fvh+ez8=";
++    runcRev = "v1.1.4";
++    runcSha256 = "sha256-ougJHW1Z+qZ324P8WpZqawY1QofKnn8WezP7orzRTdA=";
++    containerdRev = "v1.6.8";
++    containerdSha256 = "sha256-0UiPhkTWV61DnAF5kWd1FctX8i0sXaJ1p/xCMznY/A8=";
+     tiniRev = "v0.19.0";
+     tiniSha256 = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+   };
