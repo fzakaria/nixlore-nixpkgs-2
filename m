@@ -1,43 +1,42 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_gtk4:_4.8.0_=E2=86=92_4.8.1?=
-Date: Tue, 27 Sep 2022 00:40:00 +0000
-Message-ID: <193125.patch.60096e952079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_gtkmm4:_4.6.1_=E2=86=92_4.8.0?=
+Date: Tue, 27 Sep 2022 00:40:01 +0000
+Message-ID: <193125.patch.014189b3129f@nixpkgs.nixlore.dev>
 In-Reply-To: <193125@nixpkgs.nixlore.dev>
 References: <193125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125/commits/60096e952079d9709f2e6a3490f932d47ad9c7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125/commits/014189b3129f11fd1e2aad720d0dedd3e8856ff1
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/4.8.0...4.8.1
+https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.6.1...4.7.1
+https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.7.1...4.8.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ pkgs/development/libraries/gtkmm/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 5c4bc0430d84..d23eef0201fc 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -62,7 +62,7 @@ in
+diff --git a/pkgs/development/libraries/gtkmm/4.x.nix b/pkgs/development/libraries/gtkmm/4.x.nix
+index 29fa404ba119..b12ff45a3a19 100644
+--- a/pkgs/development/libraries/gtkmm/4.x.nix
++++ b/pkgs/development/libraries/gtkmm/4.x.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtk4";
--  version = "4.8.0";
-+  version = "4.8.1";
+   pname = "gtkmm";
+-  version = "4.6.1";
++  version = "4.8.0";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
-   outputBin = "dev";
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
--    sha256 = "yNYgNDfR41nYMSTcWRVG1AP2fjsAVE5T3VCpuqzcvX8=";
-+    sha256 = "XOjY3piiO9DI7KGmEJThwAm18AncvWC0XpkKjbG3Qv0=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "DV7+yp7GT91TC7gibGMQrJlUmz3ZYE1uNnY5eRrz0eA=";
++    sha256 = "yCeG1G4rBzRrY5fKfxkp2VL0ki+lyds97ghJi5oTbPU=";
    };
  
    nativeBuildInputs = [
