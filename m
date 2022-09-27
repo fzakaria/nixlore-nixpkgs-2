@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix Darwin native stdenv
-Date: Sun, 11 Sep 2022 16:02:29 +0000
-Message-ID: <107995.closed.1662912149@nixpkgs.nixlore.dev>
-In-Reply-To: <107995@nixpkgs.nixlore.dev>
-References: <107995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conduktor: init at 2.15.1
+Date: Tue, 27 Sep 2022 14:43:56 +0000
+Message-ID: <107642.c1259613613@nixpkgs.nixlore.dev>
+In-Reply-To: <107642@nixpkgs.nixlore.dev>
+References: <107642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107995
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642#issuecomment-1259613613
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+not stale
