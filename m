@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wireguard: add option to set firewall mark and mtu
-Date: Tue, 27 Sep 2022 14:57:40 +0000
-Message-ID: <189176.rc981359364@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 14:58:14 +0000
+Message-ID: <189176.rc981360097@nixpkgs.nixlore.dev>
 In-Reply-To: <189176.patch.0c704db698bb@nixpkgs.nixlore.dev>
 References: <189176@nixpkgs.nixlore.dev> <189176.patch.0c704db698bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176#discussion_r981359364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176#discussion_r981360097
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The `networking.wireguard` module now can set the mtu on interfaces and have wireguard tag its packets with an fwmark.
 
-Should be in `Other Notable Changes` section.
+```suggestion
+- The `networking.wireguard` module now can set the mtu on interfaces and tag its packets with an fwmark.
+```
