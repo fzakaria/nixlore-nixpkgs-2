@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] matrix-synapse: 1.67.0 -> 1.68.0
-Date: Tue, 27 Sep 2022 23:42:08 +0000
-Message-ID: <193226.merged.1664322128@nixpkgs.nixlore.dev>
-In-Reply-To: <193226@nixpkgs.nixlore.dev>
-References: <193226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport updateScript fixes from GNOME branch
+Date: Tue, 27 Sep 2022 23:46:24 +0000
+Message-ID: <193119.rc981816701@nixpkgs.nixlore.dev>
+In-Reply-To: <193119.rc981800827@nixpkgs.nixlore.dev>
+References: <193119@nixpkgs.nixlore.dev> <193119.rc981800827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193226
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193119#discussion_r981816701
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6ba7ee6a88d1f744cb7722e6120227bc940e7c58.
+> diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
+> @@ -74,6 +74,8 @@ stdenv.mkDerivation rec {
+>      updateScript = gnome.updateScript {
+>        packageName = pname;
+>        versionPolicy = "odd-unstable";
+> +      # Version 40.alpha preceded version 4.0.
+> +      freeze = "40.alpha";
+
+> This means that only versions smaller than `40.alpha` will be considered, right?
+
+That is correct, the upper bound is open/exclusive.
+
+> And if `freeze` is `true` (instead of a string), only versions smaller than the upper bound (automatically calculated as 1 plus the minor version) will be considered, right?
+
+Correct, the boolean `freeze` was meant for the old GNOME versioning scheme, still used by some libraries, where the libraries broke API compatibility in a minor version bump. `glibmm` & co. come to mind as the worst offenders.
