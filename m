@@ -1,32 +1,29 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "hllizi" <hllizi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Tue, 27 Sep 2022 07:18:03 +0000
-Message-ID: <189977.rc980850877@nixpkgs.nixlore.dev>
-In-Reply-To: <189977.patch.7d559a3cb382@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev> <189977.patch.7d559a3cb382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
+Date: Tue, 27 Sep 2022 07:20:44 +0000
+Message-ID: <189724.rc980853386@nixpkgs.nixlore.dev>
+In-Reply-To: <189724.rc980793836@nixpkgs.nixlore.dev>
+References: <189724@nixpkgs.nixlore.dev> <189724.rc980793836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r980850877
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r980853386
+X-GitHub-Login: hllizi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/swift-driver/default.nix b/pkgs/development/compilers/swift/swift-driver/default.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31876,6 +31876,15 @@ with pkgs;
 > [...]
+> +  minetest-mods = callPackage ../games/minetest/mods { };
 > +
-> +  patches = [
-> +    ./patches/nix-resource-root.patch
-> +    ./patches/disable-catalyst.patch
-> +    ./patches/linux-fix-linking.patch
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/apple/swift-driver/pull/1197.patch";
-> +      hash = "sha256-eVBaKN6uzj48ZnHtwGV0k5ChKjak1tDCyE+wTdyGq2c=";
+> +  minetestWithMods = import ../games/minetest/minetest-with-mods.nix
+> +                                pkgs
+> +                                {
+> +                                    inherit minetest-mods;
+> +                                    inherit minetest;
+> +                                  };
 
-This patch has a different SHA now:
+Having this for all content would definitely be nice, but I'm not sure whether it would be good to integrate that into this PR. It should be no problem to deal with that separately and then just override the `minetest` argument to combine the two package modifications.
 
-> `specified: sha256-eVBaKN6uzj48ZnHtwGV0k5ChKjak1tDCyE+wTdyGq2c=`
-> `got:          sha256-NeYu7Ex2F5AgclSP5Y7z507ZxdVMC9XPUlkY64nJIG4=`
-
-Are were sure that this asset is stable?
+Regarding your solution to the name space problem, I think thats how we should do it.
