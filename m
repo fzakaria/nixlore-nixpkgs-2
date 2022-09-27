@@ -1,17 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [22.05] libbpf 0.7.0 -> 0.8.1, bpftrace: 0.14.1 -> 0.15.0
-Date: Tue, 27 Sep 2022 01:15:20 +0000
-Message-ID: <193118.r1121090582@nixpkgs.nixlore.dev>
-In-Reply-To: <193118@nixpkgs.nixlore.dev>
-References: <193118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: make package name, pname and old version available to the update script
+Date: Tue, 27 Sep 2022 01:21:40 +0000
+Message-ID: <193126.rc980640955@nixpkgs.nixlore.dev>
+In-Reply-To: <193126.rc980633954@nixpkgs.nixlore.dev>
+References: <193126@nixpkgs.nixlore.dev> <193126.rc980633954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193118#pullrequestreview-1121090582
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193126#discussion_r980640955
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+> @@ -52,7 +52,16 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+> [...]
+> +            f"UPDATE_NIX_NAME={package['name']}",
+> +            f"UPDATE_NIX_PNAME={package['pname']}",
+> +            f"UPDATE_NIX_OLD_VERSION={package['oldVersion']}",
+> +            f"UPDATE_NIX_ATTR_PATH={package['attrPath']}",
+> +            *update_script_command,
+> +            stdout=asyncio.subprocess.PIPE,
+> +            stderr=asyncio.subprocess.PIPE,
+> +            cwd=worktree)
 
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Done.
