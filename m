@@ -1,22 +1,24 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: Use pre-vendored cargo dependencies
-Date: Tue, 27 Sep 2022 19:35:56 +0000
-Message-ID: <193093.rc981640156@nixpkgs.nixlore.dev>
-In-Reply-To: <193093.rc981534049@nixpkgs.nixlore.dev>
-References: <193093@nixpkgs.nixlore.dev> <193093.rc981534049@nixpkgs.nixlore.dev>
+Subject: vimPlugins.auto-save-nvim
+Date: Tue, 27 Sep 2022 19:45:26 +0000
+Message-ID: <193228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193093#discussion_r981640156
-X-GitHub-Login: JustTNE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193228
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-> @@ -41,12 +34,15 @@ in stdenv.mkDerivation {
->      substituteInPlace ./make-linux.mk \
->        --replace '-march=armv6zk' "" \
->        --replace '-mcpu=arm1176jzf-s' ""
-> +
+**Project description**
+Automatically save your changes in NeoVim
 
-@zimbatm does that work?
+**Metadata**
+
+* homepage URL: https://github.com/Pocco81/auto-save.nvim
+* source URL: https://github.com/Pocco81/auto-save.nvim
+* license: gpl3
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193228
