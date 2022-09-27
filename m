@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thokr: init at 0.4.1
-Date: Tue, 27 Sep 2022 16:10:07 +0000
-Message-ID: <193052.merged.1664295007@nixpkgs.nixlore.dev>
-In-Reply-To: <193052@nixpkgs.nixlore.dev>
-References: <193052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calls: 42.0 -> 43.0
+Date: Tue, 27 Sep 2022 16:48:35 +0000
+Message-ID: <192611.c1259781369@nixpkgs.nixlore.dev>
+In-Reply-To: <192611@nixpkgs.nixlore.dev>
+References: <192611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193052
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192611#issuecomment-1259781369
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58368100f358c6ea21a1e5a2e049cd5d66625960.
+Would be nice to update the `meta.homepage`. Meson changes in https://github.com/GNOME/calls/compare/42.0...v43.0 look okay.
