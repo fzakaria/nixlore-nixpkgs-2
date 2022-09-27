@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.localSystem gccarch issue
-Date: Sat, 27 Aug 2022 04:55:24 +0000
-Message-ID: <110651.c1229123590@nixpkgs.nixlore.dev>
-In-Reply-To: <110651@nixpkgs.nixlore.dev>
-References: <110651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oraclejdk8: 8u271 -> 8u281
+Date: Tue, 27 Sep 2022 00:01:23 +0000
+Message-ID: <110798.c1258800065@nixpkgs.nixlore.dev>
+In-Reply-To: <110798@nixpkgs.nixlore.dev>
+References: <110798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110651#issuecomment-1229123590
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110798#issuecomment-1258800065
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, unsure how to help, I was able to narrow down the change by bisecting unsure if that is a possibility. (Hopefully there are better error messages now to avoid looking through changes)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/java-webstart-nixos-18-09/1136/11
