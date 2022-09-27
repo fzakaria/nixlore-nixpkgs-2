@@ -1,23 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
-Date: Mon, 26 Sep 2022 13:58:32 +0000
-Message-ID: <189028.c1258084830@nixpkgs.nixlore.dev>
-In-Reply-To: <189028@nixpkgs.nixlore.dev>
-References: <189028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 6.12 -> 6.13, add email module options
+Date: Tue, 27 Sep 2022 07:15:12 +0000
+Message-ID: <188575.c1259083997@nixpkgs.nixlore.dev>
+In-Reply-To: <188575@nixpkgs.nixlore.dev>
+References: <188575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#issuecomment-1258084830
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188575#issuecomment-1259083997
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Not quite.~
-```
-nvmlLib = CDLL("libnvidia-ml.so.1")
-```
-~needs to hardcode the absolute path to the library.~
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
----
-
-Nevermind, this is provided by the NVIDIA driver. Still, probably best to hardcode a path to the stub in the cuda toolkit. cc @SomeoneSerge
+https://discourse.nixos.org/t/prs-already-reviewed/2617/615
