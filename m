@@ -1,17 +1,29 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.ccc-nvim: init at 2022-09-25
-Date: Tue, 27 Sep 2022 08:35:17 +0000
-Message-ID: <193005.c1259172753@nixpkgs.nixlore.dev>
-In-Reply-To: <193005@nixpkgs.nixlore.dev>
-References: <193005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxtools: init at 1.1.3
+Date: Tue, 27 Sep 2022 08:51:52 +0000
+Message-ID: <192972.rc980960242@nixpkgs.nixlore.dev>
+In-Reply-To: <192972.patch.9cf49ea910dc@nixpkgs.nixlore.dev>
+References: <192972@nixpkgs.nixlore.dev> <192972.patch.9cf49ea910dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193005#issuecomment-1259172753
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192972#discussion_r980960242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like this is a bug that has been fixed upstream: [cohama/lexima.vim#137](https://github.com/cohama/lexima.vim/pull/137) You might want to consider running the upgrade script again
+> diff --git a/pkgs/os-specific/linux/oxtools/default.nix b/pkgs/os-specific/linux/oxtools/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace lib/0xtools/proc.py \
+> +      --replace /usr/include/asm/unistd_64.h ${glibc.dev}/include/asm/unistd_64.h
+> +  '';
+> +
+> +  propagatedBuildInputs = [ python3 ];
 
-@figsoda fixed now it seems
+Why do we propagate python3? Is it required at runtime? If so I'd rather would like to wrap it since propagate should be used carefully outside of pythonPackages.
+
+Otherwise LGTM.
