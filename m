@@ -1,67 +1,51 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] {anydesk,btrbk,nncp}: simplify update script
-Date: Tue, 27 Sep 2022 22:08:44 +0000
-Message-ID: <193248.patch.1072e203b342@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] {epgstation,mirakurun}: fix the update script
+Date: Tue, 27 Sep 2022 22:08:45 +0000
+Message-ID: <193248.patch.5c9e6f01343f@nixpkgs.nixlore.dev>
 In-Reply-To: <193248@nixpkgs.nixlore.dev>
 References: <193248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248/commits/1072e203b3420d6f99fb2776b5867ca1ab0282c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248/commits/5c9e6f01343f437e111c6e769e65491f9a259917
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- There is no need to pass pname and version arguments
-
-- The version lister does not use positional arguments anymore, but
-option arguments. Removed the echo command to fix an issue regarding
-this.
+- The update scripts based on generic-updater now returns an attribute
+set instead of just the command to update the package
 ---
- pkgs/applications/networking/remote/anydesk/default.nix | 2 --
- pkgs/tools/backup/btrbk/default.nix                     | 2 --
- pkgs/tools/misc/nncp/default.nix                        | 2 --
- 3 files changed, 6 deletions(-)
+ pkgs/applications/video/epgstation/update.nix | 4 ++--
+ pkgs/applications/video/mirakurun/update.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index 69276c229b3c..7d7009e02431 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -30,9 +30,7 @@ in stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = genericUpdater {
--      inherit pname version;
-       versionLister = writeShellScript "anydesk-versionLister" ''
--        echo "# Versions for $1:" >> "$2"
-         curl -s https://anydesk.com/en/downloads/linux \
-           | grep "https://[a-z0-9._/-]*-amd64.tar.gz" -o \
-           | uniq \
-diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-index e83e3e92b701..830e505adccf 100644
---- a/pkgs/tools/backup/btrbk/default.nix
-+++ b/pkgs/tools/backup/btrbk/default.nix
-@@ -56,9 +56,7 @@ stdenv.mkDerivation rec {
-   passthru.tests.btrbk = nixosTests.btrbk;
- 
-   passthru.updateScript = genericUpdater {
--    inherit pname version;
-     versionLister = writeShellScript "btrbk-versionLister" ''
--      echo "# Versions for $1:" >> "$2"
-       ${curl}/bin/curl -s https://digint.ch/download/btrbk/releases/ | ${perl}/bin/perl -lne 'print $1 if /btrbk-([0-9.]*)\.tar/'
-     '';
+diff --git a/pkgs/applications/video/epgstation/update.nix b/pkgs/applications/video/epgstation/update.nix
+index 387fbe0db62d..f119c902fcf1 100644
+--- a/pkgs/applications/video/epgstation/update.nix
++++ b/pkgs/applications/video/epgstation/update.nix
+@@ -14,8 +14,8 @@ let
+     attrPath = lib.toLower pname;
+     rev-prefix = "v";
    };
-diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
-index 005dead66269..037abfb84ea5 100644
---- a/pkgs/tools/misc/nncp/default.nix
-+++ b/pkgs/tools/misc/nncp/default.nix
-@@ -30,9 +30,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+-  updateScript = builtins.elemAt updater 0;
+-  updateArgs = map (lib.escapeShellArg) (builtins.tail updater);
++  updateScript = builtins.elemAt updater.command 0;
++  updateArgs = map (lib.escapeShellArg) (builtins.tail updater.command);
+ in writers.writeBash "update-epgstation" ''
+   set -euxo pipefail
  
-   passthru.updateScript = genericUpdater {
--    inherit pname version;
-     versionLister = writeShellScript "nncp-versionLister" ''
--      echo "# Versions for $1:" >> "$2"
-       ${curl}/bin/curl -s ${meta.downloadPage} | ${perl}/bin/perl -lne 'print $1 if /Release.*>([0-9.]+)</'
-     '';
+diff --git a/pkgs/applications/video/mirakurun/update.nix b/pkgs/applications/video/mirakurun/update.nix
+index 6fd13f81b87a..3670bf150cc4 100644
+--- a/pkgs/applications/video/mirakurun/update.nix
++++ b/pkgs/applications/video/mirakurun/update.nix
+@@ -17,8 +17,8 @@ let
+     # exclude prerelease versions
+     ignoredVersions = "-";
    };
+-  updateScript = builtins.elemAt updater 0;
+-  updateArgs = map (lib.escapeShellArg) (builtins.tail updater);
++  updateScript = builtins.elemAt updater.command 0;
++  updateArgs = map (lib.escapeShellArg) (builtins.tail updater.command);
+ in writers.writeBash "update-mirakurun" ''
+   set -euxo pipefail
+ 
