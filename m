@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: makeWrapper, pkg-config, autoreconfHook, intltool to nativeBuildInputs
-Date: Tue, 27 Sep 2022 21:50:06 +0000
-Message-ID: <192851.merged.1664315406@nixpkgs.nixlore.dev>
-In-Reply-To: <192851@nixpkgs.nixlore.dev>
-References: <192851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.mutter:_fixup_color-device:_Don't_create_?= =?utf-8?q?profiles_from_obvious_g=E2=80=A6?=
+Date: Tue, 27 Sep 2022 22:19:13 +0000
+Message-ID: <192831.merged.1664317153@nixpkgs.nixlore.dev>
+In-Reply-To: <192831@nixpkgs.nixlore.dev>
+References: <192831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192851
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192831
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c1c182814c910af383b91356b7f9e1a851b1b22.
+Merged into gnome as c5cf9857ac80418e31f65cd648dd02800b8d1b94.
