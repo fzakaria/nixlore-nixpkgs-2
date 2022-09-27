@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mintestWithMods: add -- Minetest bundled with mods
-Date: Tue, 27 Sep 2022 11:55:01 +0000
-Message-ID: <189724.rc981143091@nixpkgs.nixlore.dev>
-In-Reply-To: <189724.rc980786783@nixpkgs.nixlore.dev>
-References: <189724@nixpkgs.nixlore.dev> <189724.rc980786783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] databricks-sql-cli: init at 0.1.4
+Date: Tue, 27 Sep 2022 12:28:39 +0000
+Message-ID: <189855.c1259435408@nixpkgs.nixlore.dev>
+In-Reply-To: <189855@nixpkgs.nixlore.dev>
+References: <189855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189724#discussion_r981143091
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189855#issuecomment-1259435408
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/minetest-with-mods.nix b/pkgs/games/minetest/minetest-with-mods.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +        name = "minetest-with-mods";
-> +        buildInputs = [ pkgs.makeWrapper ];
-> +        paths = [
-> +          minetest
-> +        ] ++ mods;
-> +        postBuild = ''
-> +          wrapProgram $out/bin/minetest \
-> +            --set MINETEST_MOD_PATH ${modPaths}
-
-Looks like there's `MINETEST_SUBGAME_PATH` for games
+This broke eval, fixed in https://github.com/NixOS/nixpkgs/pull/193171
