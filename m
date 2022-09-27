@@ -1,16 +1,15 @@
-From: "mystica555" <mystica555@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SuperMicro IPMI seems to be incompatible with NixOS installer's UEFI bootloader
-Date: Tue, 27 Sep 2022 01:23:33 +0000
-Message-ID: <191999.c1258847937@nixpkgs.nixlore.dev>
-In-Reply-To: <191999@nixpkgs.nixlore.dev>
-References: <191999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uunf:_14.0.0_=E2=86=92_15.0.0?=
+Date: Tue, 27 Sep 2022 04:52:27 +0000
+Message-ID: <192025.merged.1664254347@nixpkgs.nixlore.dev>
+In-Reply-To: <192025@nixpkgs.nixlore.dev>
+References: <192025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191999#issuecomment-1258847937
-X-GitHub-Login: mystica555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192025
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supermicro X9DRT-HF and HF+ models. 
-I'm surprised that you say the white, weirdly graphic with huge font, and not at all like the standard, green, 1024x768 textual UEFI boot after install, is actually grub2.  Maybe theres some weird videomode its doing. But it just hangs on my system.
+Merged into master as e2420ef939f2a5b83db62f837ca299ece557f60c.
