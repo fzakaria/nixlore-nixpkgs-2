@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kthxbye: init at 0.15
-Date: Sun, 25 Sep 2022 21:43:29 +0000
-Message-ID: <190496.merged.1664142209@nixpkgs.nixlore.dev>
-In-Reply-To: <190496@nixpkgs.nixlore.dev>
-References: <190496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 20.10.17 -> 20.10.18
+Date: Tue, 27 Sep 2022 15:11:54 +0000
+Message-ID: <190489.c1259652752@nixpkgs.nixlore.dev>
+In-Reply-To: <190489@nixpkgs.nixlore.dev>
+References: <190489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190489#issuecomment-1259652752
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d374d79d89eac741c5f94bc70002dc753b5e50af.
+Successfully created backport PR #193197 for `release-22.05`.
