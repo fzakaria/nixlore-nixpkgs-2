@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dnsmasq: 2.86 -> 2.87
-Date: Tue, 27 Sep 2022 06:34:49 +0000
-Message-ID: <193145.patch.2fc863403828@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnsmasq: add some nixos tests to passthru.tests
+Date: Tue, 27 Sep 2022 06:34:50 +0000
+Message-ID: <193145.patch.4a46a86bcf0b@nixpkgs.nixlore.dev>
 In-Reply-To: <193145@nixpkgs.nixlore.dev>
 References: <193145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193145/commits/2fc8634038284c069c3e84449776b78b294fb334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193145/commits/4a46a86bcf0b3abec41391ebc9e6eb5d444c0b9b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+no specific nixos test (yet) so we'll have to make do with
+ones that use dnsmasq on the periphery
 ---
- pkgs/tools/networking/dnsmasq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/dnsmasq/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index ba17f10e96c7..27cf4250c65d 100644
+index 27cf4250c65d..1eb8b85166fe 100644
 --- a/pkgs/tools/networking/dnsmasq/default.nix
 +++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -17,11 +17,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "dnsmasq";
--  version = "2.86";
-+  version = "2.87";
+@@ -2,6 +2,7 @@
+ , libidn, libnetfilter_conntrack, buildPackages
+ , dbusSupport ? stdenv.isLinux
+ , dbus
++, nixosTests
+ }:
  
-   src = fetchurl {
-     url = "https://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
--    sha256 = "sha256-KNUs/J4gBKxPhSdPUrMuFke028l2G4Ln3h5BxJkH6wg=";
-+    sha256 = "sha256-AijANkp/I1b9fn8VSZN8vzCZp407LrG6W7DDHiuJ3no=";
-   };
+ with lib;
+@@ -77,6 +78,15 @@ stdenv.mkDerivation rec {
+     ++ optionals dbusSupport [ dbus ]
+     ++ optionals stdenv.isLinux [ libnetfilter_conntrack ];
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++  passthru.tests = {
++    prometheus-exporter = nixosTests.prometheus-exporters.dnsmasq;
++
++    # these tests use dnsmasq incidentally
++    inherit (nixosTests) dnscrypt-proxy2;
++    kubernetes-dns-single = nixosTests.kubernetes.dns-single-node;
++    kubernetes-dns-multi = nixosTests.kubernetes.dns-multi-node;
++  };
++
+   meta = {
+     description = "An integrated DNS, DHCP and TFTP server for small networks";
+     homepage = "https://www.thekelleys.org.uk/dnsmasq/doc.html";
