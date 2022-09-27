@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vscodevim.vim: 1.23.2 -> 1.24.1
-Date: Tue, 27 Sep 2022 15:22:09 +0000
-Message-ID: <193196.merged.1664292129@nixpkgs.nixlore.dev>
-In-Reply-To: <193196@nixpkgs.nixlore.dev>
-References: <193196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lethe: 0.8.0 -> 0.8.2
+Date: Tue, 27 Sep 2022 15:26:00 +0000
+Message-ID: <193194.r1122216324@nixpkgs.nixlore.dev>
+In-Reply-To: <193194@nixpkgs.nixlore.dev>
+References: <193194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193194#pullrequestreview-1122216324
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0238e595b669bb9b711e020de0888a73ac8e2382.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
