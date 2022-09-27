@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.6.0 -> 1.6.1
-Date: Tue, 27 Sep 2022 18:45:06 +0000
-Message-ID: <193212.merged.1664304306@nixpkgs.nixlore.dev>
-In-Reply-To: <193212@nixpkgs.nixlore.dev>
-References: <193212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] matrix-synapse: 1.67.0 -> 1.68.0
+Date: Tue, 27 Sep 2022 18:47:29 +0000
+Message-ID: <193226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193212
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0cf6bd7eb70f6a85a5760ddde13569f288e7295.
+Bot-based backport to `release-22.05`, triggered by a label in #193200.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193226
+base-commit: 3cb9969a5d25464f9cff5c1d86982e527800c1fe
