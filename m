@@ -1,15 +1,17 @@
-From: "eigengrau" <eigengrau@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: add Krew plugins
-Date: Tue, 27 Sep 2022 08:30:20 +0000
-Message-ID: <193155.c1259166836@nixpkgs.nixlore.dev>
-In-Reply-To: <193155@nixpkgs.nixlore.dev>
-References: <193155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 1.0.0 -> 1.0.1
+Date: Tue, 27 Sep 2022 08:50:37 +0000
+Message-ID: <193138.r1121566482@nixpkgs.nixlore.dev>
+In-Reply-To: <193138@nixpkgs.nixlore.dev>
+References: <193138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193155#issuecomment-1259166836
-X-GitHub-Login: eigengrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193138#pullrequestreview-1121566482
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a silly idea I had. Not sure if we are interested in this sort of approach.
+Approved.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
