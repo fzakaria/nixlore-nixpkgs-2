@@ -1,23 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: make package name, pname and old version available to the update script
-Date: Tue, 27 Sep 2022 01:21:54 +0000
-Message-ID: <193126.rc980641032@nixpkgs.nixlore.dev>
-In-Reply-To: <193126.rc980636189@nixpkgs.nixlore.dev>
-References: <193126@nixpkgs.nixlore.dev> <193126.rc980636189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 10.1.0 -> 11.0.1
+Date: Tue, 27 Sep 2022 01:29:30 +0000
+Message-ID: <193101.r1121098514@nixpkgs.nixlore.dev>
+In-Reply-To: <193101@nixpkgs.nixlore.dev>
+References: <193101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193126#discussion_r980641032
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193101#pullrequestreview-1121098514
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -309,7 +309,7 @@ The attribute can also contain a list, a script followed by arguments to be pass
->  passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ];
->  ```
->  
-> -The script will be run with `UPDATE_NIX_ATTR_PATH` environment variable set to the attribute path it is supposed to update.
-> +The script will be run with the `UPDATE_NIX_NAME`, `UPDATE_NIX_PNAME`, `UPDATE_NIX_OLD_VERSION` and `UPDATE_NIX_ATTR_PATH` environment variables set respectively to the name, pname, old version and attribute path it is supposed to update.
+Approved.
 
-Done.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
