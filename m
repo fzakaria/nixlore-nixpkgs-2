@@ -1,38 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nixos/lib/make-single-disk-zfs-image.nix: remove unused binding
-Date: Tue, 27 Sep 2022 02:23:57 +0000
-Message-ID: <193132.patch.dc4b44a2f3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] lib.generators: simplify toYAML
+Date: Tue, 27 Sep 2022 02:23:58 +0000
+Message-ID: <193132.patch.3f0f0c74e9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <193132@nixpkgs.nixlore.dev>
 References: <193132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193132/commits/dc4b44a2f3dc8682d6e56f204a6e782d43388b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193132/commits/3f0f0c74e9ab7ae45a23c66897d434f07e1b18a2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-single-disk-zfs-image.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ lib/generators.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/lib/make-single-disk-zfs-image.nix b/nixos/lib/make-single-disk-zfs-image.nix
-index 98150584fb3e..ef3b1c0e2842 100644
---- a/nixos/lib/make-single-disk-zfs-image.nix
-+++ b/nixos/lib/make-single-disk-zfs-image.nix
-@@ -131,15 +131,6 @@ let
-       properties
-   );
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 40e88b563490..28b2e39bf646 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -240,7 +240,7 @@ rec {
+     * to implicit typing rules, so it should work with older
+     * parsers as well.
+     */
+-  toYAML = {}@args: toJSON args;
++  toYAML = toJSON;
  
--  featuresToProperties = features:
--    lib.listToAttrs
--      (builtins.map
--        (feature: {
--          name = "feature@${feature}";
--          value = "enabled";
--        })
--        features);
--
-   createDatasets =
-     let
-       datasetlist = lib.mapAttrsToList lib.nameValuePair datasets;
+   withRecursion =
+     {
