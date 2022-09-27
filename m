@@ -1,40 +1,126 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 27 Sep 2022 17:35:56 +0000
-Message-ID: <193216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nimbus: init at 22.11.0
+Date: Tue, 27 Sep 2022 17:35:57 +0000
+Message-ID: <193216.patch.7f114675cc89@nixpkgs.nixlore.dev>
+In-Reply-To: <193216@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216/commits/7f114675cc89f97f2187363fe01e5646f060ad9b
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Nimbus](https://nimbus.guide/) is a client for the [Ethereum](https://ethereum.org/) [consensus layer](https://geth.ethereum.org/docs/interface/consensus-clients) that is lightweight, secure and easy to use.
+Nimbus is a client for the Ethereum consensus layer (eth2) and
+execution layer (eth1) that is lightweight, secure and easy to use.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Jakub Sokołowski <jakub@status.im>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193216
-base-commit: 02582245d2810fb18d1b522f7954d7ed3ef3dda4
+ .../blockchains/nimbus/default.nix            | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 10 +++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/nimbus/default.nix
+
+diff --git a/pkgs/applications/blockchains/nimbus/default.nix b/pkgs/applications/blockchains/nimbus/default.nix
+new file mode 100644
+index 000000000000..e4101312b386
+--- /dev/null
++++ b/pkgs/applications/blockchains/nimbus/default.nix
+@@ -0,0 +1,75 @@
++{ stdenv
++, fetchFromGitHub
++, lib
++, nim
++, which
++, writeScriptBin
++  # Options: nimbus_light_client, nimbus_validator_client, nimbus_signing_node
++, makeTargets ? [ "nimbus_beacon_node" ]
++  # These are the only platforms tested in CI and considered stable.
++, stablePlatforms ? [
++  "x86_64-linux" "aarch64-linux" "armv7a-linux"
++  "x86_64-darwin" "aarch64-darwin"
++  "x86_64-windows"
++]
++}:
++
++# Version 1.6.10 is known to be stable and overriden in top-level.
++assert nim.version == "1.6.10";
++
++stdenv.mkDerivation rec {
++  pname = "nimbus";
++  version = "23.2.0";
++  commit = "6b9381ef";
++  name = "${pname}-${version}-${commit}";
++
++  src = fetchFromGitHub {
++    owner = "status-im";
++    repo = "nimbus-eth2";
++    rev = "v${version}";
++    sha256 = "sha256-+QIimBo2a/4OPTZMvVPm/+f8c8QNfXo+oNKGpJKh0bI=";
++    fetchSubmodules = true;
++  };
++
++  # Fix for Nim compiler calling 'git rev-parse' and 'lsb_release'.
++  nativeBuildInputs = let
++    fakeGit = writeScriptBin "git" "echo $commit";
++    fakeLsbRelease = writeScriptBin "lsb_release" "echo nix";
++  in [ fakeGit fakeLsbRelease nim which ];
++
++  enableParallelBuilding = true;
++
++  # Disable CPU optmizations that make binary not portable.
++  NIMFLAGS = "-d:disableMarchNative";
++
++  makeFlags = makeTargets ++ [ "USE_SYSTEM_NIM=1" ];
++
++  # Generate the nimbus-build-system.paths file.
++  configurePhase = ''
++    patchShebangs scripts vendor/nimbus-build-system/scripts
++    make nimbus-build-system-paths
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    rm build/generate_makefile
++    cp build/* $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://nimbus.guide/";
++    downloadPage = "https://github.com/status-im/nimbus-eth2/releases";
++    changelog = "https://github.com/status-im/nimbus-eth2/blob/stable/CHANGELOG.md";
++    description = "Nimbus is a lightweight client for the Ethereum consensus layer";
++    longDescription = ''
++      Nimbus is an extremely efficient consensus layer client implementation.
++      While it's optimised for embedded systems and resource-restricted devices --
++      including Raspberry Pis, its low resource usage also makes it an excellent choice
++      for any server or desktop (where it simply takes up fewer resources).
++    '';
++    branch = "stable";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ jakubgs ];
++    platforms = stablePlatforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d24ae3dfb64..0e281ee49579 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34896,6 +34896,16 @@ with pkgs;
+ 
+   nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
+ 
++  nimbus = callPackage ../applications/blockchains/nimbus {
++    nim = nim.overrideAttrs (_: rec {
++      version = "1.6.10";
++      src = fetchurl {
++        url = "https://nim-lang.org/download/nim-${version}.tar.xz";
++        hash = "sha256-E9dwL4tXCHur6M0FHBO8VqMXFBi6hntJxrvQmynST+o=";
++      };
++    });
++  };
++
+   pivx = libsForQt5.callPackage ../applications/blockchains/pivx { withGui = true; };
+   pivxd = callPackage ../applications/blockchains/pivx {
+     withGui = false;
