@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix metacoq builds for coq >= 8.16 in dev mode, adds 1.1 release for coq 8.16
-Date: Tue, 27 Sep 2022 11:39:10 +0000
-Message-ID: <192437.merged.1664278750@nixpkgs.nixlore.dev>
-In-Reply-To: <192437@nixpkgs.nixlore.dev>
-References: <192437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.xml2rfc: 3.14.2 -> 3.15.0
+Date: Tue, 27 Sep 2022 16:42:23 +0000
+Message-ID: <192482.merged.1664296943@nixpkgs.nixlore.dev>
+In-Reply-To: <192482@nixpkgs.nixlore.dev>
+References: <192482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192437
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192482
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff346a442d1e5ec81b24c312c06fd134bcc9c088.
+Merged into master as 4dd035239719fc7992a4214934ecaf2a943d5ec0.
