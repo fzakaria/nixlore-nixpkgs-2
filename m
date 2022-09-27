@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replace minimumOCamlVersion to minimalOCamlVersion
-Date: Mon, 19 Sep 2022 19:47:34 +0000
-Message-ID: <155506.closed.1663616854@nixpkgs.nixlore.dev>
-In-Reply-To: <155506@nixpkgs.nixlore.dev>
-References: <155506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
+Date: Tue, 27 Sep 2022 16:56:11 +0000
+Message-ID: <155426.c1259790020@nixpkgs.nixlore.dev>
+In-Reply-To: <155426@nixpkgs.nixlore.dev>
+References: <155426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155506
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1259790020
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should I add myself to the `/maintainers/maintainers-list.nix` file and add a `meta.maintainers` to the image? I know it's standard for packages, but I only see maintainers listed on some NixOS modules and virtualization images.
