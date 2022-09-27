@@ -1,17 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: super-slicer 3D rendering broken in unstable
-Date: Tue, 27 Sep 2022 07:31:02 +0000
-Message-ID: <193135.c1259100159@nixpkgs.nixlore.dev>
-In-Reply-To: <193135@nixpkgs.nixlore.dev>
-References: <193135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.174 -> 1.2.175
+Date: Tue, 27 Sep 2022 07:31:33 +0000
+Message-ID: <193139.r1121431599@nixpkgs.nixlore.dev>
+In-Reply-To: <193139@nixpkgs.nixlore.dev>
+References: <193139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193135#issuecomment-1259100159
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193139#pullrequestreview-1121431599
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-side note: wouldn't happen to know what change enabled EGL by default?
+Approved.
 
-i'm building super-slicer with wxwidgets 3.2.1 to see if that changes anything
+Reviewed-by: azahi <azahi@users.noreply.github.com>
