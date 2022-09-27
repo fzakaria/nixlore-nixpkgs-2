@@ -1,65 +1,41 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Fix versions
-Date: Tue, 27 Sep 2022 15:27:23 +0000
-Message-ID: <193199.patch.75a5564efa2f@nixpkgs.nixlore.dev>
-In-Reply-To: <193199@nixpkgs.nixlore.dev>
-References: <193199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.67.0 -> 1.68.0
+Date: Tue, 27 Sep 2022 15:27:35 +0000
+Message-ID: <193200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193199/commits/75a5564efa2f4e13729c309a4c48c057505c560d
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193200
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-ghc-9.4.x.nix                | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+https://github.com/matrix-org/synapse/releases/tag/v1.68.0
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 4c3be1dc5696..a27e525e84bc 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -103,7 +103,7 @@ in {
- 
-   # Jailbreaks & Version Updates
- 
--  aeson = self.aeson_2_1_0_0;
-+  aeson = self.aeson_2_1_1_0;
-   # This `doJailbreak` can be removed once we have doctest v0.20
-   aeson-diff = assert super.doctest.version == "0.18.2"; doJailbreak super.aeson-diff;
-   lens-aeson = self.lens-aeson_1_2_2;
-@@ -178,12 +178,12 @@ in {
- 
-   # FIXME(lf-): some of these are pointlessly dontChecked; they are kinda
-   # shotgun-dontChecked just to make them not infinite-recurse
--  hspec = dontCheck super.hspec_2_10_5;
-+  hspec = dontCheck super.hspec_2_10_6;
-   base-orphans = dontCheck super.base-orphans;
--  hspec-core = dontCheck super.hspec-core_2_10_5;
--  hspec-meta = dontCheck super.hspec-meta_2_9_3;
-+  hspec-core = dontCheck super.hspec-core_2_10_6;
-+  hspec-meta = dontCheck super.hspec-meta_2_10_5;
-   hspec-expectations = dontCheck super.hspec-expectations;
--  hspec-discover = super.hspec-discover_2_10_5;
-+  hspec-discover = super.hspec-discover_2_10_6;
-   # the dontHaddock is due to a GHC panic. might be this bug, not sure.
-   # https://gitlab.haskell.org/ghc/ghc/-/issues/21619
-   #
-@@ -250,13 +250,11 @@ in {
-   jacinda = doDistribute super.jacinda;
-   some = doJailbreak super.some;
- 
--  # 2022-06-05: this is not the latest version of fourmolu because
--  # hls-fourmolu-plugin 1.0.3.0 doesn‘t support a newer one.
--  fourmolu = super.fourmolu_0_6_0_0;
-+  fourmolu = super.fourmolu_0_8_2_0;
-   # hls-fourmolu-plugin in this version has a to strict upper bound of fourmolu <= 0.5.0.0
--  hls-fourmolu-plugin = assert super.hls-fourmolu-plugin.version == "1.0.3.0"; doJailbreak super.hls-fourmolu-plugin;
-+  # hls-fourmolu-plugin = assert super.hls-fourmolu-plugin.version == "1.0.3.0"; doJailbreak super.hls-fourmolu-plugin;
- 
--  hls-ormolu-plugin = assert super.hls-ormolu-plugin.version == "1.0.2.1"; doJailbreak super.hls-ormolu-plugin;
-+  # hls-ormolu-plugin = assert super.hls-ormolu-plugin.version == "1.0.2.1"; doJailbreak super.hls-ormolu-plugin;
-   # 1.3 introduced support for GHC 9.2.x, so when this assert fails, the jailbreak can be removed
-   hashtables = assert super.hashtables.version == "1.2.4.2"; doJailbreak super.hashtables;
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193200
+base-commit: da6bb9b31f3bd33db9f895c2fba80736e856b26e
