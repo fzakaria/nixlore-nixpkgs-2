@@ -1,28 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 6.13 -> 6.14
-Date: Tue, 27 Sep 2022 08:30:26 +0000
-Message-ID: <192615.rc980930014@nixpkgs.nixlore.dev>
-In-Reply-To: <192615.rc980917123@nixpkgs.nixlore.dev>
-References: <192615@nixpkgs.nixlore.dev> <192615.rc980917123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.ccc-nvim: init at 2022-09-25
+Date: Tue, 27 Sep 2022 08:35:17 +0000
+Message-ID: <193005.c1259172753@nixpkgs.nixlore.dev>
+In-Reply-To: <193005@nixpkgs.nixlore.dev>
+References: <193005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192615#discussion_r980930014
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193005#issuecomment-1259172753
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-> @@ -84,6 +84,18 @@ let
-> [...]
-> +      version = "4.1.5";
-> +      src = oldAttrs.src.override {
-> +        inherit version;
-> +        sha256 = "sha256-98jKcHDv/+mls7QVWeGvGcmoYOGCspxM7w5/2RjJxoM=";
-> +      };
-> +      propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [
-> +        pythonPackages.flask_mail
-> +        pythonPackages.pyqrcode
+> Looks like this is a bug that has been fixed upstream: [cohama/lexima.vim#137](https://github.com/cohama/lexima.vim/pull/137) You might want to consider running the upgrade script again
 
-I'm unclear why we shouldn't use `oldAttrs` here. A little bit above I used `prev` in `flask-security-too = prev.flask-security-too.overridePythonAttrs (oldAttrs: rec {` 
-Could you elaborate?
+@figsoda fixed now it seems
