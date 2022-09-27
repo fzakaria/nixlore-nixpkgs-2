@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nats: loosen systemd syscall filter
-Date: Tue, 27 Sep 2022 20:28:11 +0000
-Message-ID: <193211.c1260011421@nixpkgs.nixlore.dev>
-In-Reply-To: <193211@nixpkgs.nixlore.dev>
-References: <193211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libadw, gtk4, gtkmm4: update; libpanel init at 1.0.1
+Date: Tue, 27 Sep 2022 20:30:52 +0000
+Message-ID: <193125.rc981684168@nixpkgs.nixlore.dev>
+In-Reply-To: <193125.rc981662117@nixpkgs.nixlore.dev>
+References: <193125@nixpkgs.nixlore.dev> <193125.rc981662117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193211#issuecomment-1260011421
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125#discussion_r981684168
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0deaddict Running `nixos/tests/nats.nix` works with the current module. Could you maybe extend the test with a case that crashes without this fix?
+> diff --git a/pkgs/development/libraries/libpanel/default.nix b/pkgs/development/libraries/libpanel/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    gi-docgen
+> +  ];
+> +
+> +  buildInputs = [
+> +    glib
+> +    libadwaita
+> +    gtk4
+> +  ];
+
+I prefer sorting them in the order they are listed in the build definition since that makes it easier to compare side by side. Though in this case, that was also alphabetic.
