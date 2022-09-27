@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonraker: unstable-2022-04-23 -> unstable-2022-11-16
-Date: Fri, 23 Sep 2022 11:42:33 +0000
-Message-ID: <171500.c1256106709@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 10:39:26 +0000
+Message-ID: <171500.c1259314528@nixpkgs.nixlore.dev>
 In-Reply-To: <171500@nixpkgs.nixlore.dev>
 References: <171500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171500#issuecomment-1256106709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171500#issuecomment-1259314528
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +25,7 @@ meta.changelog for moonraker is: ""
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/Arksine/moonraker/compare/cd520ba91728abb5a3d959269fbd8e4f40d1eb0b...df24e3ea7764e23148fb2f90033dc6d626071a11)
+- [Compare changes on GitHub](https://github.com/Arksine/moonraker/compare/cd520ba91728abb5a3d959269fbd8e4f40d1eb0b...60b871adbe3ed363ca999d3a080cf335a71baddb)
 
 ###### Impact
 
@@ -34,8 +34,8 @@ meta.changelog for moonraker is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found unstable-2022-09-22 with grep in /nix/store/sx3zpyniqvrv9zk14gc65vplrg3frvhc-moonraker-unstable-2022-09-22
-- found unstable-2022-09-22 in filename of file in /nix/store/sx3zpyniqvrv9zk14gc65vplrg3frvhc-moonraker-unstable-2022-09-22
+- found unstable-2022-09-27 with grep in /nix/store/dxmnrm1ragkygprk2vl1kkknnkcgxlf9-moonraker-unstable-2022-09-27
+- found unstable-2022-09-27 in filename of file in /nix/store/dxmnrm1ragkygprk2vl1kkknnkcgxlf9-moonraker-unstable-2022-09-27
 
 ---
 
@@ -53,7 +53,7 @@ moonraker
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/sx3zpyniqvrv9zk14gc65vplrg3frvhc-moonraker-unstable-2022-09-22 \
+nix-store -r /nix/store/dxmnrm1ragkygprk2vl1kkknnkcgxlf9-moonraker-unstable-2022-09-27 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -65,12 +65,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A moonraker https://github.com/r-ryantm/nixpkgs/archive/0336ec86a6eb6f788b0793e7f36990a3d275db63.tar.gz
+nix-build -A moonraker https://github.com/r-ryantm/nixpkgs/archive/ba1f5a52fbb556b32920fd9d2146b77855cf462f.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sx3zpyniqvrv9zk14gc65vplrg3frvhc-moonraker-unstable-2022-09-22
-ls -la /nix/store/sx3zpyniqvrv9zk14gc65vplrg3frvhc-moonraker-unstable-2022-09-22/bin
+ls -la /nix/store/dxmnrm1ragkygprk2vl1kkknnkcgxlf9-moonraker-unstable-2022-09-27
+ls -la /nix/store/dxmnrm1ragkygprk2vl1kkknnkcgxlf9-moonraker-unstable-2022-09-27/bin
 ```
 ---
 
