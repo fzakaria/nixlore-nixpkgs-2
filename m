@@ -1,84 +1,66 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libtoxcore: 0.2.17 -> 0.2.18
-Date: Tue, 27 Sep 2022 23:09:33 +0000
-Message-ID: <193251.patch.8b933d6f4e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] toxic: 0.11.1 -> 0.11.3
+Date: Tue, 27 Sep 2022 23:09:34 +0000
+Message-ID: <193251.patch.5a59fcecfb10@nixpkgs.nixlore.dev>
 In-Reply-To: <193251@nixpkgs.nixlore.dev>
 References: <193251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193251/commits/8b933d6f4e604496194b845e56f74dfddec91b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193251/commits/5a59fcecfb1001c8bd09362c56be510e30bc0c4d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libtoxcore/default.nix          | 42 ++++++++++---------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+ .../instant-messengers/toxic/default.nix      | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
-index 9d99821426a0..65a68ffc08cd 100644
---- a/pkgs/development/libraries/libtoxcore/default.nix
-+++ b/pkgs/development/libraries/libtoxcore/default.nix
-@@ -1,39 +1,41 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libsodium, ncurses, libopus, msgpack
-+{ lib, stdenv, fetchurl, cmake, libsodium, ncurses, libopus, msgpack
- , libvpx, check, libconfig, pkg-config }:
+diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
+index a6d6cac4ac76..2f16cb78454f 100644
+--- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
++++ b/pkgs/applications/networking/instant-messengers/toxic/default.nix
+@@ -1,27 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, libsodium, ncurses, curl
++{ lib, stdenv, fetchFromGitHub, libsodium, ncurses, curl
+ , libtoxcore, openal, libvpx, freealut, libconfig, pkg-config, libopus
+ , qrencode, gdk-pixbuf, libnotify }:
  
--stdenv.mkDerivation rec {
-+let buildToxAV = !stdenv.isAarch32;
-+in stdenv.mkDerivation rec {
-   pname = "libtoxcore";
--  version = "0.2.17";
-+  version = "0.2.18";
+ stdenv.mkDerivation rec {
+   pname = "toxic";
+-  version = "0.11.1";
++  version = "0.11.3";
  
--  src = fetchFromGitHub {
--    owner  = "TokTok";
--    repo   = "c-toxcore";
--    rev    = "v${version}";
--    sha256 = "sha256-SOI6QKOSt/EK9JDrSaV6CrD5sx8aYb5ZL3StYq8u/Dg=";
--  };
-+  src =
-+    # We need the prepared sources tarball.
-+    fetchurl {
-+      url =
-+        "https://github.com/TokTok/c-toxcore/releases/download/v${version}/c-toxcore-${version}.tar.gz";
-+      sha256 = "sha256-8pQFN5mIY1k+KLxqa19W8JZ19s2KKDJre8MbSDbAiUI=";
-+    };
+   src = fetchFromGitHub {
+     owner  = "Tox";
+     repo   = "toxic";
+     rev    = "v${version}";
+-    sha256 = "sha256-5jLXXI+IMrYa7ZtdMjJrah1zB5TJ3GdHfvcMd1TYE4E=";
++    sha256 = "sha256-BabRY9iu5ccEXo5POrWkWaIWAeQU4MVlMK8I+Iju6aQ=";
+   };
  
--  cmakeFlags = [
--    "-DBUILD_NTOX=ON"
--    "-DDHT_BOOTSTRAP=ON"
--    "-DBOOTSTRAP_DAEMON=ON"
+-  patches = [
+-    # Pending for upstream inclusion fix for ncurses-6.3 compatibility.
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/JFreegman/toxic/commit/41e93adbdbd56db065166af5a6676a7996e9e451.patch";
+-      sha256 = "sha256-LYEseB5FmXFNifa1RZUxhkXeWlkEEMm3ASD55IoUPa0=";
+-    })
 -  ];
-+  cmakeFlags =
-+    [ "-DBUILD_NTOX=ON" "-DDHT_BOOTSTRAP=ON" "-DBOOTSTRAP_DAEMON=ON" ]
-+    ++ lib.optional buildToxAV "-DMUST_BUILD_TOXAV=ON";
+-
+   makeFlags = [ "PREFIX=$(out)"];
+   installFlags = [ "PREFIX=$(out)"];
  
-   buildInputs = [
-     libsodium msgpack ncurses libconfig
--  ] ++ lib.optionals (!stdenv.isAarch32) [
-+  ] ++ lib.optionals buildToxAV [
-     libopus libvpx
+@@ -32,10 +23,10 @@ stdenv.mkDerivation rec {
    ];
+   nativeBuildInputs = [ pkg-config libconfig ];
  
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  doCheck = false; # hangs, tries to access the net?
-+  doCheck = true;
-   checkInputs = [ check ];
- 
--  postFixup =''
--    sed -i $out/lib/pkgconfig/*.pc \
--      -e "s|^libdir=.*|libdir=$out/lib|" \
--      -e "s|^includedir=.*|includedir=$out/include|"
-+  postInstall = ''
-+    substituteInPlace $out/lib/pkgconfig/toxcore.pc \
-+      --replace '=''${prefix}/' '=' \
-+
-   '';
-+  # We might be getting the wrong pkg-config file anyway:
-+  # https://github.com/TokTok/c-toxcore/issues/2334
- 
-   meta = with lib; {
-     broken = stdenv.isDarwin;
+-  meta = with lib; {
++  meta = with lib; src.meta // {
+     description = "Reference CLI for Tox";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ehmry ];
+     platforms = platforms.linux;
+   };
+ }
