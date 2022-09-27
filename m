@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.26.1 -> 1.27.0
-Date: Tue, 27 Sep 2022 06:17:40 +0000
-Message-ID: <193144.patch.99b0e4bb64c7@nixpkgs.nixlore.dev>
-In-Reply-To: <193144@nixpkgs.nixlore.dev>
-References: <193144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onetun: fix build on darwin
+Date: Tue, 27 Sep 2022 06:21:56 +0000
+Message-ID: <193129.merged.1664259716@nixpkgs.nixlore.dev>
+In-Reply-To: <193129@nixpkgs.nixlore.dev>
+References: <193129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193144/commits/99b0e4bb64c7d37bba3111f736330907ad52701c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193129
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 732ec9eee1e5..d0777901b21d 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.26.1";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = "dasel";
-     rev = "v${version}";
--    sha256 = "sha256-7DQJiwszE+qGcyyOZd9Zzg9PPc79HTYk8knI7upduts=";
-+    sha256 = "sha256-bVAW8DrLqZKm9/iLleFxIMVkxaqhgdKwQUSEPpYhwt8=";
-   };
- 
-   vendorSha256 = "sha256-zli9SEBU6n0JusAquqb9+O2W4yPZS7zmC5PCebVSeIA=";
+Merged into master as ca3446fb435921507e1d245c64bcc19ecc03ef87.
