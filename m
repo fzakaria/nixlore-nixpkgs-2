@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
-Date: Tue, 27 Sep 2022 09:08:30 +0000
-Message-ID: <188389.rc980979083@nixpkgs.nixlore.dev>
+Date: Tue, 27 Sep 2022 09:11:13 +0000
+Message-ID: <188389.rc980982070@nixpkgs.nixlore.dev>
 In-Reply-To: <188389.rc980392506@nixpkgs.nixlore.dev>
 References: <188389@nixpkgs.nixlore.dev> <188389.rc980392506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r980979083
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r980982070
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    pname = "cstruct-lwt";
 > +    inherit (cstruct) version src meta;
 
-Sounds like a bad suggestion…
+Why?
+
+I appreciate the feedback.
