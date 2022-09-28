@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revive: 1.2.3 -> 1.2.4
-Date: Wed, 28 Sep 2022 17:13:23 +0000
-Message-ID: <193366.patch.f5306f78c896@nixpkgs.nixlore.dev>
-In-Reply-To: <193366@nixpkgs.nixlore.dev>
-References: <193366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-22.05] protobuf3_19: 3.19.4 -> 3.19.5
+Date: Wed, 28 Sep 2022 17:14:20 +0000
+Message-ID: <193367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193366/commits/f5306f78c8964cc2e096d8eb1b4ca49689d98d12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193367
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/revive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-8gq9-2x98-w8hf
 
-diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-index 5b11a4c9d66e..8179f117fd43 100644
---- a/pkgs/development/tools/revive/default.nix
-+++ b/pkgs/development/tools/revive/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "revive";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-g19YrO8qTWsZmDngaDfiKVXP9aCaUbEO7Ac9Ir9KE14=";
-+    sha256 = "sha256-tD6Z7W/sPwHKqvCXjXLlxkGj3FZ4+QCv9vn7KdCmSv4=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -35,7 +35,7 @@ buildGoModule rec {
- 
-   # The following tests fail when built by nix:
-   #
--  # $ nix log /nix/store/build-revive.1.2.3.drv | grep FAIL
-+  # $ nix log /nix/store/build-revive.1.2.4.drv | grep FAIL
-   #
-   # --- FAIL: TestAll (0.01s)
-   # --- FAIL: TestTimeEqual (0.00s)
+Fixes: CVE-2022-1941
+(cherry picked from commit c9b98fe8b18d90d37b2316712ae61099a6bf3707)
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193367
+base-commit: e08312fa0c661b92709cd4cac790eabc5d7bd50b
