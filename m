@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: 0.3.5 -> 0.3.6
-Date: Wed, 28 Sep 2022 04:47:42 +0000
-Message-ID: <192992.merged.1664340462@nixpkgs.nixlore.dev>
-In-Reply-To: <192992@nixpkgs.nixlore.dev>
-References: <192992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pulumi-aws: 5.14.0 -> 5.16.0
+Date: Wed, 28 Sep 2022 05:51:59 +0000
+Message-ID: <192675.r1123053715@nixpkgs.nixlore.dev>
+In-Reply-To: <192675@nixpkgs.nixlore.dev>
+References: <192675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192992
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192675#pullrequestreview-1123053715
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da879a3e4cb46a5df4f3f334857cc5789056c95f.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 192675 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.pulumi-aws
+- python39Packages.pulumi-aws
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
