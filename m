@@ -1,17 +1,27 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
-Date: Wed, 28 Sep 2022 12:20:49 +0000
-Message-ID: <163583.c1260822508@nixpkgs.nixlore.dev>
-In-Reply-To: <163583@nixpkgs.nixlore.dev>
-References: <163583@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 20:16:52 +0000
+Message-ID: <163583.rc982823706@nixpkgs.nixlore.dev>
+In-Reply-To: <163583.patch.2478ff5e2810@nixpkgs.nixlore.dev>
+References: <163583@nixpkgs.nixlore.dev> <163583.patch.2478ff5e2810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#issuecomment-1260822508
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#discussion_r982823706
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, returned working on this again. It seems the best choice is Psych Engine, which allow for runtime modification to be applied (althought it still require it to be installed relative to the executable folder). I have an old patch that allow it to instead read from ~/.local/something, but I plan to improve it to allow both and to upstream it.
+> diff --git a/pkgs/games/funkin/default.nix b/pkgs/games/funkin/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +      It's basically like DDR, press arrow when arrow over other arrow.
+> +      And uhhh don't die.
+> +    '';
+> +    homepage = "https://ninja-muffin24.itch.io/funkin";
+> +    license = licenses.asl20;
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ marius851000 ];
+> +    broken = stdenv.system != "x86_64-linux";
 
-(but it otherwise compile and work, with not-yet-commited change)
+If every platform other than x86_64-linux is not supported then platforms should be set to that instead of broken.
