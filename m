@@ -1,41 +1,61 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.skein: 0.8.1 -> 0.8.2
-Date: Wed, 28 Sep 2022 05:54:27 +0000
-Message-ID: <193280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.skein: 0.8.1 -> 0.8.2
+Date: Wed, 28 Sep 2022 05:54:28 +0000
+Message-ID: <193280.patch.45b8502af036@nixpkgs.nixlore.dev>
+In-Reply-To: <193280@nixpkgs.nixlore.dev>
+References: <193280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193280/commits/45b8502af0360f096f2519be432a4500f6540887
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`python3Packages.dask-yarn` was broken by https://github.com/NixOS/nixpkgs/pull/193091. The issue goes away with skein 0.8.2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193280
-base-commit: 18621744d6e9b3e79b6e8235f093501761e70231
+ pkgs/development/python-modules/skein/default.nix  | 6 +++---
+ pkgs/development/python-modules/skein/skeinjar.nix | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
+index 8dc3391e9e97..703cc2332a17 100644
+--- a/pkgs/development/python-modules/skein/default.nix
++++ b/pkgs/development/python-modules/skein/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "skein";
+-  version = "0.8.1";
++  version = "0.8.2";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "04208b4be9df2dc68ac5b3e3ae51fd9b589add95ea1b67222a8de754d17b1efa";
++    hash = "sha256-nXTqsJNX/LwAglPcPZkmdYPfF+vDLN+nNdZaDFTrHzE=";
+   };
+   # Update this hash if bumping versions
+-  jarHash = "sha256-UGiEoTZ17IhLG72FZ18Zb+Ej4T8z9rMIMDUxzSZGZyY=";
++  jarHash = "sha256-x2KH6tnoG7sogtjrJvUaxy0PCEA8q/zneuI969oBOKo=";
+   skeinJar = callPackage ./skeinjar.nix { inherit pname version jarHash; };
+ 
+   propagatedBuildInputs = [ cryptography grpcio pyyaml ];
+diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
+index d559f237bf71..1cec80fa9333 100644
+--- a/pkgs/development/python-modules/skein/skeinjar.nix
++++ b/pkgs/development/python-modules/skein/skeinjar.nix
+@@ -6,6 +6,8 @@ stdenv.mkDerivation rec {
+   src = fetchPypi {
+     inherit pname version;
+     format = "wheel";
++    python = "py3";
++    dist = "py3";
+     hash = jarHash;
+   };
+ 
+@@ -15,6 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     unzip ${src}
+-    mv ./skein/java/skein.jar $out
++    install -D ./skein/java/skein.jar $out
+   '';
+ }
