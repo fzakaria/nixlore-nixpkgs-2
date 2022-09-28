@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: Add isHydraChannel
-Date: Wed, 28 Sep 2022 12:12:46 +0000
-Message-ID: <193310.merged.1664367166@nixpkgs.nixlore.dev>
-In-Reply-To: <193310@nixpkgs.nixlore.dev>
-References: <193310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: 0.13.1 -> 0.14.0
+Date: Wed, 28 Sep 2022 12:17:12 +0000
+Message-ID: <193324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193310
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193324
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f98a6d39bc9bfd4bde8d9cd692ca7ef92111809.
+backport of #188312
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193324
+base-commit: 0c97cb06a5b8f1a266fea43b7335de562ea16d3b
