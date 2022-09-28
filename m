@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.19 -> 9.2.20
-Date: Wed, 28 Sep 2022 00:20:15 +0000
-Message-ID: <193262.c1260230729@nixpkgs.nixlore.dev>
-In-Reply-To: <193262@nixpkgs.nixlore.dev>
-References: <193262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanshi: 1.2.0 -> 1.3.0
+Date: Wed, 28 Sep 2022 00:21:07 +0000
+Message-ID: <193257.closed.1664324467@nixpkgs.nixlore.dev>
+In-Reply-To: <193257@nixpkgs.nixlore.dev>
+References: <193257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193262#issuecomment-1260230729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193257
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Closed without merging.
