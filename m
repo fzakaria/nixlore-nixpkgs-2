@@ -1,22 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wireguard: add option to set firewall mark and mtu
-Date: Wed, 28 Sep 2022 04:28:52 +0000
-Message-ID: <189176.rc981930763@nixpkgs.nixlore.dev>
-In-Reply-To: <189176.rc981930413@nixpkgs.nixlore.dev>
-References: <189176@nixpkgs.nixlore.dev> <189176.rc981930413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: support adding additional compatibility packages
+Date: Wed, 28 Sep 2022 11:27:35 +0000
+Message-ID: <189398.rc982282595@nixpkgs.nixlore.dev>
+In-Reply-To: <189398.patch.a48746e9cd60@nixpkgs.nixlore.dev>
+References: <189398@nixpkgs.nixlore.dev> <189398.patch.a48746e9cd60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189176#discussion_r981930763
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189398#discussion_r982282595
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -406,6 +434,7 @@ let
->            ${concatStringsSep " " (
->              [ ''${wg} set "${name}" private-key "${privKey}"'' ]
->              ++ optional (values.listenPort != null) ''listen-port "${toString values.listenPort}"''
-> +            ++ optional (values.fwMark != null) ''fwmark "${toString values.fwMark}"''
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -57,6 +72,14 @@ in {
+> [...]
+> +
+> +    # Append the extra compatibility packages to whatever else the env variable was populated with.
+> +    # For more information see https://github.com/ValveSoftware/steam-for-linux/issues/6310#issuecomment-511630263
+> +    environment.sessionVariables = mkIf (cfg.extraCompatPackages != []) {
+> +      STEAM_EXTRA_COMPAT_TOOLS_PATHS = strings.makeBinPath cfg.extraCompatPackages;
+> +    };
+> +
+> +    environment.systemPackages = [ steam steam.run ] ++ cfg.extraCompatPackages;
 
-Since its type is `str`, `toString` is not needed.
+Is this necessary?
