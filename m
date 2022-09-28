@@ -1,23 +1,32 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Mon, 19 Sep 2022 08:46:55 +0000
-Message-ID: <123466.c1250737365@nixpkgs.nixlore.dev>
-In-Reply-To: <123466@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfcj430w-cupswrapper: init at 3.0.0-1
+Date: Wed, 28 Sep 2022 22:31:06 +0000
+Message-ID: <123305.rc982912621@nixpkgs.nixlore.dev>
+In-Reply-To: <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
+References: <123305@nixpkgs.nixlore.dev> <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#issuecomment-1250737365
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305#discussion_r982912621
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/misc/cups/drivers/mfcj430wlpr/default.nix b/pkgs/misc/cups/drivers/mfcj430wlpr/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    mkdir -p $out/lib/cups/filter/
+> +    ln -s $out/opt/brother/Printers/mfcj430w/lpd/filtermfcj430w $out/lib/cups/filter/brother_lpdwrapper_mfcj430w
+> +
+> +    wrapProgram $out/opt/brother/Printers/mfcj430w/lpd/psconvertij2 \
+> +    --prefix PATH ":" ${ lib.makeBinPath [ gnused coreutils gawk ] }
+> +
+> +    wrapProgram $out/opt/brother/Printers/mfcj430w/lpd/filtermfcj430w \
+> +    --prefix PATH ":" ${ lib.makeBinPath [ ghostscript a2ps file gnused coreutils ] }
 
+```suggestion
+      --prefix PATH ":" ${lib.makeBinPath [ gnused coreutils gawk ]}
 
-Il 18 settembre 2022 19:40:33 CEST, Christian Theune ***@***.***> ha scritto:
->I just stumbled over this again on my personal server and wondered whether we should reactivate this as it was so close to being merged anyway? I'd be happy update the PR.
->
-
-I would be nice to have this closed!
--- 
-Inviato dal mio dispositivo Android con K-9 Mail. Perdonate la brevità.
+    wrapProgram $out/opt/brother/Printers/mfcj430w/lpd/filtermfcj430w \
+      --prefix PATH ":" ${lib.makeBinPath [ ghostscript a2ps file gnused coreutils ]}
+```
