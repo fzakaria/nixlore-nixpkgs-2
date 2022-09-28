@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpcio: 1.48.1 -> 1.49.1
-Date: Wed, 28 Sep 2022 21:15:02 +0000
-Message-ID: <193352.rc982868337@nixpkgs.nixlore.dev>
-In-Reply-To: <193352.rc982866460@nixpkgs.nixlore.dev>
-References: <193352@nixpkgs.nixlore.dev> <193352.rc982866460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aardvark-dns, netavark: 1.1.0 -> 1.2.0
+Date: Wed, 28 Sep 2022 21:17:25 +0000
+Message-ID: <193395.r1124369277@nixpkgs.nixlore.dev>
+In-Reply-To: <193395@nixpkgs.nixlore.dev>
+References: <193395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352#discussion_r982868337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193395#pullrequestreview-1124369277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-> @@ -2,15 +2,20 @@
-> [...]
-> 
->    outputs = [ "out" "dev" ];
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace 'protobuf>=4.21.3,<5.0dev' 'protobuf'
-> +  '';
-> +
+Approved.
 
-This bump has no urgency, I'm going to queue it for the next staging cycle and rebase after staging-next is in. I don't want to delay staging-next any further.
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
