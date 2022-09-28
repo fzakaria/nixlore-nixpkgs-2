@@ -1,68 +1,53 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "icyrockcom" <icyrockcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taro: init at 0.1.0-alpha
-Date: Wed, 28 Sep 2022 21:04:33 +0000
-Message-ID: <193397.patch.90791dc4e1c0@nixpkgs.nixlore.dev>
-In-Reply-To: <193397@nixpkgs.nixlore.dev>
-References: <193397@nixpkgs.nixlore.dev>
+Subject: Viber (16.1.0.37) cannot connect to the internet
+Date: Wed, 28 Sep 2022 21:07:30 +0000
+Message-ID: <193398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193397/commits/90791dc4e1c08347347645cdd353ab5a74bc9ea2
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193398
+X-GitHub-Login: icyrockcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/blockchains/taro/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/blockchains/taro/default.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/blockchains/taro/default.nix b/pkgs/applications/blockchains/taro/default.nix
-new file mode 100644
-index 000000000000..ef2c71ebd6fa
---- /dev/null
-+++ b/pkgs/applications/blockchains/taro/default.nix
-@@ -0,0 +1,29 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "taro";
-+  version = "0.1.0-alpha";
-+
-+  src = fetchFromGitHub {
-+    owner = "lightninglabs";
-+    repo = "taro";
-+    rev = "v${version}";
-+    sha256 = "sha256-0kEdGHi+R9Ns3cVgHSpK/GMVqi8xU/xV831ogV2ErYM=";
-+  };
-+
-+  vendorSha256 = "sha256-huQZy62lx82lmuCQ7RQ+7SLMJIBYKfXbw+2ZkswPXxw=";
-+
-+  subPackages = [ "cmd/tarocli" "cmd/tarod" ];
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    description = "Daemon for the Taro protocol specification";
-+    homepage = "https://github.com/lightninglabs/taro";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ prusnak ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3854037f194..fec476d101a5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33078,6 +33078,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  taro = callPackage ../applications/blockchains/taro { };
-+
-   terra-station = callPackage ../applications/blockchains/terra-station { };
- 
-   tessera = callPackage ../applications/blockchains/tessera { };
+Viber cannot connect to the internet. Other apps are able to connect to the internet.
+
+### Steps To Reproduce
+
+Install viber and start it.
+
+### Expected behavior
+
+Should be able to connect to the internet.
+
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/785140/192887958-faeaad78-6b88-4886-8f05-ce0b0eb83b5b.png)
+
+### Additional context
+
+Nix configuration via flakes. Viber installed through an entry in `environment.systemPackages`.
+
+Found similar issues with Ubuntu 22.04 e.g. https://askubuntu.com/questions/1403319/viber-no-connection-on-ubuntu-22-04-even-i-have-an-internet
+
+### Notify maintainers
+
+@jagajaga
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68, NixOS, 22.11 (Raccoon), 22.11.20220926.62228cc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193398
