@@ -1,29 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
-Date: Tue, 27 Sep 2022 22:31:42 +0000
-Message-ID: <188389.rc981781747@nixpkgs.nixlore.dev>
-In-Reply-To: <188389.rc980392506@nixpkgs.nixlore.dev>
-References: <188389@nixpkgs.nixlore.dev> <188389.rc980392506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: additional config options
+Date: Wed, 28 Sep 2022 00:12:05 +0000
+Message-ID: <188273.merged.1664323925@nixpkgs.nixlore.dev>
+In-Reply-To: <188273@nixpkgs.nixlore.dev>
+References: <188273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r981781747
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188273
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
-> @@ -4,11 +4,11 @@ if lib.versionOlder (cstruct.version or "1") "3"
-> [...]
->  else
->  
-> -buildDunePackage {
-> -  pname = "cstruct-lwt";
-> -  inherit (cstruct) version src useDune2 meta;
-> +  buildDunePackage {
-> +    pname = "cstruct-lwt";
-> +    inherit (cstruct) version src meta;
-
-> Moreover, by design, this information is implicitly inherited. It’s not needed to repeat the information that’s already there.
-
-So, just remove it then?
+Merged into master as 381427180068a0a0c6c991440054a1a4d4d0808e.
