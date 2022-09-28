@@ -1,29 +1,19 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cross compiling with clang and GNU C++ standard library is broken
-Date: Wed, 28 Sep 2022 23:41:02 +0000
-Message-ID: <193430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imageio: 2.19.3 -> 2.22.0
+Date: Wed, 28 Sep 2022 23:43:13 +0000
+Message-ID: <193231.r1124470076@nixpkgs.nixlore.dev>
+In-Reply-To: <193231@nixpkgs.nixlore.dev>
+References: <193231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193430
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193231#pullrequestreview-1124470076
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-```
-${pkgs.pkgsCross.aarch64-multiplatform.llvmPackages_latest.stdenv.cc}/nix_support/libcxx-cxxflags
-```
-is empty. It should contain flags which tell clang where the corresponding headers in the `gcc` package are. I think this is an issue with `gccForLibs` not being passed into the `cc-wrapper` derivation, but I don't know enough about how `pkgsCross` works to diagnose further.
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `pkgs.pkgsCross.aarch64-multiplatform.llvmPackages_latest.stdenv.cc` and look in `nix-support`.
-
-### Expected behavior
-
-`nix-support/libcxx-cxxflags` should contain arguments which tell clang where the headers are
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/193430
+Reviewed-by: risicle <risicle@users.noreply.github.com>
