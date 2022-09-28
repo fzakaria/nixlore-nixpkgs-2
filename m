@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: patch nvcodec to check opengl path
-Date: Wed, 28 Sep 2022 07:59:33 +0000
-Message-ID: <190023.merged.1664351973@nixpkgs.nixlore.dev>
-In-Reply-To: <190023@nixpkgs.nixlore.dev>
-References: <190023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
+Date: Wed, 28 Sep 2022 09:48:54 +0000
+Message-ID: <189807.c1260662500@nixpkgs.nixlore.dev>
+In-Reply-To: <189807@nixpkgs.nixlore.dev>
+References: <189807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190023
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#issuecomment-1260662500
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bfff65312a6aa29310f1fc0d495b8eb52fbe6d0d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/617
