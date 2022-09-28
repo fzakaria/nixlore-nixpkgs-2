@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vietnamese input method ibus-bamboo
-Date: Wed, 14 Sep 2022 11:22:29 +0000
-Message-ID: <93828.c1246621905@nixpkgs.nixlore.dev>
-In-Reply-To: <93828@nixpkgs.nixlore.dev>
-References: <93828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: init at 1.8.15
+Date: Wed, 28 Sep 2022 12:20:12 +0000
+Message-ID: <93583.c1260821882@nixpkgs.nixlore.dev>
+In-Reply-To: <93583@nixpkgs.nixlore.dev>
+References: <93583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93828#issuecomment-1246621905
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93583#issuecomment-1260821882
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we close this thread?
+I think we can close this PR now.
