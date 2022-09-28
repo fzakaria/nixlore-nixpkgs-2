@@ -1,54 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] grpc: 1.48.1 -> 1.49.1
-Date: Wed, 28 Sep 2022 16:02:09 +0000
-Message-ID: <193352.patch.d86e0e4f6c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.grpcio: remove armv6l build fix
+Date: Wed, 28 Sep 2022 16:02:10 +0000
+Message-ID: <193352.patch.d8a53aa20c71@nixpkgs.nixlore.dev>
 In-Reply-To: <193352@nixpkgs.nixlore.dev>
 References: <193352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352/commits/d86e0e4f6c1375280a36252e61eeb3f8052e770b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352/commits/d8a53aa20c71ca91581b55d9a0012440dc8c9e02
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Does not apply any more and looks to be fixed upstream.
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/grpcio/default.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 4cba9c1b511b..2c63e71f48ab 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 0ad6cabd9515..486742ccb605 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , buildPythonPackage
+-, fetchpatch
+ , grpc
+ , six
+ , protobuf
+@@ -17,15 +16,7 @@
+ buildPythonPackage rec {
+   inherit (grpc) src version;
+   pname = "grpcio";
+-
+-  patches = [
+-    # Fix build on armv6l
+-    # https://github.com/grpc/grpc/pull/30401
+-    (fetchpatch {
+-      url = "https://github.com/grpc/grpc/commit/65dc9f3edeee4c2d0e9b30d5a3ee63175437bea3.patch";
+-      hash = "sha256-pS4FsCcSjmjSs3J5Y96UonkxqPwfpkyhrEM0t6HaMd0=";
+-    })
+-  ];
++  format = "setuptools";
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.48.1"; # N.B: if you change this, please update:
-+  version = "1.49.1"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
+   outputs = [ "out" "dev" ];
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-It9oFenKoPDCOVxiKCGJc8i18zdDZCceR22HR5Tu1sw=";
-+    hash = "sha256-xyhPyBtbY54qidjZSrPO8oRPA6EEVok/l42cY8DpER8=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2de6c0facb9c..0fb2eac2c0f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18725,7 +18725,7 @@ with pkgs;
- 
-   grpc = callPackage ../development/libraries/grpc {
-     # grpc builds with c++14 so abseil must also be built that way
--    abseil-cpp = abseil-cpp_202111.override {
-+    abseil-cpp = abseil-cpp_202206.override {
-       cxxStandard = "14";
-     };
-   };
