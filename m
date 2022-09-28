@@ -1,19 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes/kubelet: remove domain concatenation if domain is defined
-Date: Wed, 28 Sep 2022 00:49:15 +0000
-Message-ID: <193258.r1122875070@nixpkgs.nixlore.dev>
-In-Reply-To: <193258@nixpkgs.nixlore.dev>
-References: <193258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport updateScript fixes from GNOME branch
+Date: Wed, 28 Sep 2022 00:49:20 +0000
+Message-ID: <193119.r1122875107@nixpkgs.nixlore.dev>
+In-Reply-To: <193119@nixpkgs.nixlore.dev>
+References: <193119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193258#pullrequestreview-1122875070
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193119#pullrequestreview-1122875107
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-https://logs.nix.ci/?key=nixos/nixpkgs.193258&attempt_id=8dfd6c33-fb22-456d-8441-3987d7fe6dd8
+Looks good to me.
 
-Breaks the nixos tests.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
