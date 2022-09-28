@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinxcontrib-mscgen: init at 0.6
-Date: Wed, 28 Sep 2022 19:55:27 +0000
-Message-ID: <192650.merged.1664394927@nixpkgs.nixlore.dev>
-In-Reply-To: <192650@nixpkgs.nixlore.dev>
-References: <192650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2022-02-02 -> nightly-2022-09-26
+Date: Wed, 28 Sep 2022 20:09:30 +0000
+Message-ID: <192999.rc982818119@nixpkgs.nixlore.dev>
+In-Reply-To: <192999.patch.219773d80c93@nixpkgs.nixlore.dev>
+References: <192999@nixpkgs.nixlore.dev> <192999.patch.219773d80c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192650
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192999#discussion_r982818119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8218d0f6b5648b7ad3c7bb8921954868c5767892.
+> diff --git a/pkgs/applications/emulators/ruffle/default.nix b/pkgs/applications/emulators/ruffle/default.nix
+> @@ -9,27 +9,39 @@
+> [...]
+> +  version = "nightly-2022-09-26";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ruffle-rs";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-AV3zGfWacYdkyxHED1nGwTqRHhXpybaCVnudmHqWvqw=";
+> +    sha256 = "o0geKXODFRPKN4JgW+Sg16uPhBS5rrlMCmFSc9AcNPQ=";
+
+```suggestion
+    hash = "sha256-o0geKXODFRPKN4JgW+Sg16uPhBS5rrlMCmFSc9AcNPQ=";
+```
