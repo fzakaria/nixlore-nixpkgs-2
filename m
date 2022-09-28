@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Wed, 28 Sep 2022 19:56:59 +0000
-Message-ID: <192285.rc982808561@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.patch.628b61f33fcb@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.patch.628b61f33fcb@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 19:58:15 +0000
+Message-ID: <192285.rc982809568@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.r1124277029@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.r1124277029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r982808561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r982809568
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/akkoma/admin-fe/default.nix b/pkgs/servers/akkoma/admin-fe/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/nixos/modules/services/networking/akkoma.nix b/nixos/modules/services/networking/akkoma.nix
+> @@ -0,0 +1,608 @@
 > [...]
-> +, fetchFromGitea, fetchYarnDeps
-> +, fixup_yarn_lock, yarn, nodejs
-> +, python3, pkg-config, libsass
-> +}:
+> +      -u ${lib.escapeShellArg cfg.user } \
+> +      -g ${lib.escapeShellArg cfg.group} \
+> +      ${lib.escapeShellArg cfg.dist.cookie._secret} \
+> +      >"$RUNTIME_DIRECTORY/COOKIE"
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "admin-fe";
-> +  version = "2022-09-10";
+> +  reloadScript = pkgs.writers.writeBashBin "akkomaReload" ''
+> +    set -e -u -o pipefail
 
 ```suggestion
-  version = "unstable-2022-09-10";
+    set -euo pipefail
 ```
