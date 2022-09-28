@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: fix crash opening file selector
-Date: Wed, 28 Sep 2022 22:03:03 +0000
-Message-ID: <192370.r1124407668@nixpkgs.nixlore.dev>
-In-Reply-To: <192370@nixpkgs.nixlore.dev>
-References: <192370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.elastic-transport: init at 8.4.0; python3Packages.elasticsearch: 7.16.3 -> 8.4.2
+Date: Wed, 28 Sep 2022 22:08:33 +0000
+Message-ID: <192340.rc982901238@nixpkgs.nixlore.dev>
+In-Reply-To: <192340.rc982766325@nixpkgs.nixlore.dev>
+References: <192340@nixpkgs.nixlore.dev> <192340.rc982766325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192370#pullrequestreview-1124407668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192340#discussion_r982901238
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
+> @@ -1,29 +1,78 @@
+> [...]
+> +  checkInputs = [
+> +    numpy
+> +    pandas
+> +    pytest-asyncio
+> +    pytestCheckHook
+> +    python-dateutil
+> +    pyyaml
+> +  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thanks.
