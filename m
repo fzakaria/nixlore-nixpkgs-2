@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: Use explicit setup subcommand
-Date: Wed, 28 Sep 2022 16:08:15 +0000
-Message-ID: <193152.merged.1664381295@nixpkgs.nixlore.dev>
-In-Reply-To: <193152@nixpkgs.nixlore.dev>
-References: <193152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libadw, gtk4, gtkmm4: update; libpanel init at 1.0.1
+Date: Wed, 28 Sep 2022 16:08:42 +0000
+Message-ID: <193125.merged.1664381322@nixpkgs.nixlore.dev>
+In-Reply-To: <193125@nixpkgs.nixlore.dev>
+References: <193125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8aa2f637e6daa164f9a803427b4d474027a67cbf.
+Merged into master as 298e0a1b76fdaea4e874b8b54d0751b0461559e2.
