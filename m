@@ -1,8 +1,8 @@
 From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanshi: 1.2.0 -> 1.3.0
-Date: Wed, 28 Sep 2022 00:18:10 +0000
-Message-ID: <193257.closed.1664324290@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 00:18:54 +0000
+Message-ID: <193257.reopened.1664324334@nixpkgs.nixlore.dev>
 In-Reply-To: <193257@nixpkgs.nixlore.dev>
 References: <193257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
