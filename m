@@ -1,30 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagsuite: init at 1.80
-Date: Wed, 28 Sep 2022 14:06:03 +0000
-Message-ID: <188718.rc982453516@nixpkgs.nixlore.dev>
-In-Reply-To: <188718.patch.428cdfb60904@nixpkgs.nixlore.dev>
-References: <188718@nixpkgs.nixlore.dev> <188718.patch.428cdfb60904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
+Date: Wed, 28 Sep 2022 17:02:51 +0000
+Message-ID: <189028.rc982660773@nixpkgs.nixlore.dev>
+In-Reply-To: <189028.patch.134802862ffa@nixpkgs.nixlore.dev>
+References: <189028@nixpkgs.nixlore.dev> <189028.patch.134802862ffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188718#discussion_r982453516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#discussion_r982660773
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/pagsuite/default.nix b/pkgs/applications/science/math/pagsuite/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
 > +}:
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "pagsuite";
-> +  version = "1.80";
+> +buildPythonPackage rec {
+> +  pname = "nvidia-ml-py";
 > +
-> +  src = fetchzip {
-> +    url = "https://gitlab.com/kumm/${pname}/-/raw/master/releases/${pname}_${builtins.replaceStrings ["."] ["_"] version}.zip";
+> +  version = "11.515.48";
+> +
+> +  format = "setuptools";
 
 ```suggestion
-    url = "https://gitlab.com/kumm/pagsuite/-/raw/master/releases/pagsuite_${lib.replaceStrings ["."] ["_"] version}.zip";
+  pname = "nvidia-ml-py";
+  version = "11.515.48";
+  format = "setuptools";
 ```
-otherwise the link is not as nicely copyable
