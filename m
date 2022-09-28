@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] master_me: init at unstable-2022-09-28
-Date: Wed, 28 Sep 2022 17:55:47 +0000
-Message-ID: <193364.rc982707379@nixpkgs.nixlore.dev>
-In-Reply-To: <193364.patch.1c11077b5c4c@nixpkgs.nixlore.dev>
-References: <193364@nixpkgs.nixlore.dev> <193364.patch.1c11077b5c4c@nixpkgs.nixlore.dev>
+Subject: Re: Remove outdated protobuf versions
+Date: Wed, 28 Sep 2022 17:56:34 +0000
+Message-ID: <193370.c1261273783@nixpkgs.nixlore.dev>
+In-Reply-To: <193370@nixpkgs.nixlore.dev>
+References: <193370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193364#discussion_r982707379
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193370#issuecomment-1261273783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/master_me/default.nix b/pkgs/applications/audio/master_me/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib, stdenv, fetchFromGitHub, libGL, libX11, libXext, libXrandr, libXinerama, libXcursor, freetype, alsa-lib, cmake, pkg-config, gcc-unwrapped, python3 }:
-
-```suggestion
-{ lib, stdenv, fetchFromGitHub, libGL, libX11, libXext, libXrandr, libXinerama, libXcursor, freetype, alsa-lib, cmake, pkg-config, python3 }:
-```
-Please double check for other unused inputs
+Feel free to give this a try and ideally remove protobuf3_17 at the same time, since ghidra is its last consumer.
