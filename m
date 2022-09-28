@@ -1,41 +1,49 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd/oomd: mdDoc fix
-Date: Wed, 28 Sep 2022 14:05:16 +0000
-Message-ID: <193338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd/oomd: mdDoc fix
+Date: Wed, 28 Sep 2022 14:05:17 +0000
+Message-ID: <193338.patch.d1f0a6d97265@nixpkgs.nixlore.dev>
+In-Reply-To: <193338@nixpkgs.nixlore.dev>
+References: <193338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193338/commits/d1f0a6d97265c72dd5148af08894f776a357957c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Make the CI happy.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193338
-base-commit: 854fdc68881791812eddd33b2fed94b954979a8e
+ nixos/modules/system/boot/systemd/oomd.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
+index a2afc4d7ce25..fad755e278c7 100644
+--- a/nixos/modules/system/boot/systemd/oomd.nix
++++ b/nixos/modules/system/boot/systemd/oomd.nix
+@@ -4,20 +4,20 @@
+ 
+ in {
+   options.systemd.oomd = {
+-    enable = lib.mkEnableOption "the systemd-oomd OOM killer" // { default = true; };
++    enable = lib.mkEnableOption (lib.mdDoc "the `systemd-oomd` OOM killer") // { default = true; };
+ 
+     # Fedora enables the first and third option by default. See the 10-oomd-* files here:
+     # https://src.fedoraproject.org/rpms/systemd/tree/acb90c49c42276b06375a66c73673ac351025597
+-    enableRootSlice = lib.mkEnableOption "oomd on the root slice (-.slice)";
+-    enableSystemSlice = lib.mkEnableOption "oomd on the system slice (system.slice)";
+-    enableUserServices = lib.mkEnableOption "oomd on all user services (user@.service)";
++    enableRootSlice = lib.mkEnableOption (lib.mdDoc "oomd on the root slice (`-.slice`)");
++    enableSystemSlice = lib.mkEnableOption (lib.mdDoc "oomd on the system slice (`system.slice`)");
++    enableUserServices = lib.mkEnableOption (lib.mdDoc "oomd on all user services (`user@.service`)");
+ 
+     extraConfig = lib.mkOption {
+       type = with lib.types; attrsOf (oneOf [ str int bool ]);
+       default = {};
+       example = lib.literalExpression ''{ DefaultMemoryPressureDurationSec = "20s"; }'';
+-      description = ''
+-        Extra config options for systemd-oomd. See man oomd.conf
++      description = lib.mdDoc ''
++        Extra config options for `systemd-oomd`. See {command}`man oomd.conf`
+         for available options.
+       '';
+     };
