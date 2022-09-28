@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.18.1 -> 5.19.0
-Date: Wed, 28 Sep 2022 00:10:29 +0000
-Message-ID: <193246.merged.1664323829@nixpkgs.nixlore.dev>
-In-Reply-To: <193246@nixpkgs.nixlore.dev>
-References: <193246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20220812 -> 20220927
+Date: Wed, 28 Sep 2022 00:11:25 +0000
+Message-ID: <193261.c1260206731@nixpkgs.nixlore.dev>
+In-Reply-To: <193261@nixpkgs.nixlore.dev>
+References: <193261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193261#issuecomment-1260206731
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfea28d24fd61442e089d98387f4af1ae66efd35.
+Result of `nixpkgs-review pr 193261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- cpuid
+- hw-probe
