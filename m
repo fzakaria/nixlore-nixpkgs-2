@@ -1,23 +1,25 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: usability improvements and cleanup
-Date: Wed, 28 Sep 2022 13:09:05 +0000
-Message-ID: <191718.rc982385008@nixpkgs.nixlore.dev>
-In-Reply-To: <191718.patch.625b947cb5ff@nixpkgs.nixlore.dev>
-References: <191718@nixpkgs.nixlore.dev> <191718.patch.625b947cb5ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipfs-cluster: 1.0.2 -> 1.0.4
+Date: Wed, 28 Sep 2022 13:24:51 +0000
+Message-ID: <191671.c1260911872@nixpkgs.nixlore.dev>
+In-Reply-To: <191671@nixpkgs.nixlore.dev>
+References: <191671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191718#discussion_r982385008
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191671#issuecomment-1260911872
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/appimagetools.section.md b/doc/builders/images/appimagetools.section.md
-> @@ -28,21 +28,29 @@ Note how the type 1 AppImage is described as an `ISO 9660 CD-ROM filesystem`, an
->  
->  ## Wrapping {#ssec-pkgs-appimageTools-wrapping}
->  
-> -Depending on the type of AppImage you're wrapping, you'll have to use `wrapType1` or `wrapType2`.
-> +To create a derivation for a appimage you can use the `wrapType2` builder, which is a wrapper around `buildFHSUserEnv` that extracts the appimage for you and generates a FHS environment to run it in. Any attribute `buildFHSUserEnv` accepts will also be valid in `wrapType2` derivations.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-What's the reason it's called type1 and type2? Does it originate in appimage and its users will know what it means? Especially if type1 gets deprecated and that name was made up in Nixpkgs, it may be entirely meaningless to everyone.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-191671-to-release-22.05 origin/release-22.05
+cd .worktree/backport-191671-to-release-22.05
+git checkout -b backport-191671-to-release-22.05
+ancref=$(git merge-base 2b8f8ede46327f40a0e2c88eab40d56faed90285 13e9aaff5ff6edbe3164ddcb2ad9cf83d7a584ed)
+git cherry-pick -x $ancref..13e9aaff5ff6edbe3164ddcb2ad9cf83d7a584ed
+```
