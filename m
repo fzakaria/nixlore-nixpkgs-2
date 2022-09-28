@@ -1,36 +1,21 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustc: fix building emulated x86_64-darwin with jemalloc on aarch64-darwin
-Date: Wed, 28 Sep 2022 21:34:41 +0000
-Message-ID: <193403.patch.3552d5bda0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <193403@nixpkgs.nixlore.dev>
-References: <193403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98r-SASxport-1.7.0=E2=80=99_marked_as_broken?=
+Date: Wed, 28 Sep 2022 21:38:05 +0000
+Message-ID: <193198.c1261491728@nixpkgs.nixlore.dev>
+In-Reply-To: <193198@nixpkgs.nixlore.dev>
+References: <193198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193403/commits/3552d5bda0f4e8cb82704413cd6f99f1b97fb6a6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193198#issuecomment-1261491728
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Randy Eckenrode <randy@largeandhighquality.com>
-Co-authored-by: Uri Baghin <uri@canva.com>
-Co-authored-by: Winter <winter@winter.cafe>
----
- pkgs/development/compilers/rust/rustc.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+thanks for the details, I've checked out the CRAN website and understand what you mean (I could find SASxport in the archives folder).
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 5fd374160746..0d19289fd2d1 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -136,6 +136,10 @@ in stdenv.mkDerivation rec {
- 
-     # Useful debugging parameter
-     # export VERBOSE=1
-+  '' + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-+    # See https://github.com/jemalloc/jemalloc/issues/1997
-+    # Using a value of 48 should work on both emulated and native x86_64-darwin.
-+    export JEMALLOC_SYS_WITH_LG_VADDR=48
-   '';
- 
-   # rustc unfortunately needs cmake to compile llvm-rt but doesn't
+> The CRAN and BioC repositories are curated in the sense that packages failing their internal checks are removed
+
+I dont really use R, just help some colleagues getting R packages via nix. Is there a way to run these internal checks in nixpkgs ? 
+Does CRAN keep logs about why the package got removed ? 
+If I remove the `broken = true` from rPackages.SASxport and it builds fine so I wonder if I could run these checks myself to see if it's fine or how I can help.
