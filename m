@@ -1,24 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyquil: 3.3.0 -> 3.3.1
-Date: Wed, 28 Sep 2022 22:22:52 +0000
-Message-ID: <193413.c1261523383@nixpkgs.nixlore.dev>
-In-Reply-To: <193413@nixpkgs.nixlore.dev>
-References: <193413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dirstalk: init at 1.3.3
+Date: Wed, 28 Sep 2022 22:23:00 +0000
+Message-ID: <193308.rc982908816@nixpkgs.nixlore.dev>
+In-Reply-To: <193308.patch.8c0453705721@nixpkgs.nixlore.dev>
+References: <193308@nixpkgs.nixlore.dev> <193308.patch.8c0453705721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193413#issuecomment-1261523383
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193308#discussion_r982908816
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/dirstalk/default.nix b/pkgs/tools/security/dirstalk/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "stefanoj3";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-gSMkTGzMDI+scG3FQ0u0liUDL4qOPPW2UWLlAQcmmaA=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-nesKIaMMuN71LpvX8nOm7hDecgGjnx3tmsinrJg4GpQ=";
 
-  6 packages built:
-
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.pyquil
-- python39Packages.cirq
-- python39Packages.cirq-rigetti
-- python39Packages.pyquil
+```suggestion
+  vendorHash = "sha256-nesKIaMMuN71LpvX8nOm7hDecgGjnx3tmsinrJg4GpQ=";
+```
