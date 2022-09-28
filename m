@@ -1,50 +1,96 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nodePackages: patch node2nix for npm v7+ and switch to building package set with current nodejs
-Date: Wed, 28 Sep 2022 14:04:18 +0000
-Message-ID: <193337@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] vimPlugins.markdown-preview-nvim: 0.0.1 -> 0.0.10
+Date: Wed, 28 Sep 2022 14:04:19 +0000
+Message-ID: <193337.patch.fe27c56eb5fc@nixpkgs.nixlore.dev>
+In-Reply-To: <193337@nixpkgs.nixlore.dev>
+References: <193337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193337/commits/fe27c56eb5fca25ff702bd8a7231adbccfc40858
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates the `nodePackages` set to the latest Node.js LTS of the `nodejs` package, which is now `nodejs-18_x`. It does this by importing the fix from svanderburg/node2nix#302 that implements compatbility with NPM v7+ / Node.js 16+
-
-Some notes:
-* I tried to make sure any packages that were currently building in `nodePackages` did not regress after this update. Only one package does not build in this PR that built before, `nodePackages.mdctl-cli`, since it does not support Node.js >14 yet, so I have marked it broken (but it still can be used via `nodejs-14_x.pkgs.mdctl-cli` as needed)
-* Some packages did not seem to be fully building during the `npm rebuild` step before, and while I'm not sure if they were still somehow working properly (I didn't test), I updated their build inputs to allow them to build with newer Node.js
-* I spot checked a number of CLI packages to make sure they all work as intended, but I could have missed some so feel free to check any packages you personally use
-
-**Note:** I did not target this towards staging since the rebuild count is not too big, but if it should be targeted towards staging to help breakages get caught there first, I'm happy to retarget this branch
-
-Closes #132456, closes #145432, closes #146440, closes #170722, closes #187337
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193337
-base-commit: a81954b818177fc140ebf703572a486944e3187b
+ .../markdown-preview-nvim/package.json        | 50 +++++++++++++++----
+ .../editors/vim/plugins/overrides.nix         |  3 +-
+ 2 files changed, 41 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json b/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
+index 39d649be5de7..4dba5c951f6f 100644
+--- a/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
++++ b/pkgs/applications/editors/vim/plugins/markdown-preview-nvim/package.json
+@@ -1,18 +1,48 @@
+ {
+-  "name": "markdown-preview-vim",
+-  "version": "0.0.1",
++  "name": "markdown-preview",
++  "version": "0.0.10",
+   "description": "markdown preview plugin for (neo)vim",
+-  "bin": "./index.js",
+-  "repository": "https://github.com/iamcco/markdown-preview.vim.git",
++  "bin": "./app/server.js",
++  "repository": "https://github.com/iamcco/markdown-preview.nvim.git",
+   "author": "年糕小豆汤 <ooiss@qq.com>",
+   "license": "MIT",
+   "private": true,
++  "scripts": {
++    "watch": "tsc -w -p ./",
++    "build-app": "cd app && rm -rf ./.next && next build && next export",
++    "build-lib": "tsc -p ./",
++    "build": "tsc -p ./ && cd app && rm -rf ./.next && next build && next export && yarn && pkg --targets node16-linux-x64,node16-macos-x64,node16-win-x64 --out-path ./bin . && rm -rf ./node_modules ./.next"
++  },
+   "dependencies": {
+-    "@chemzqm/neovim": "5.7.9",
+-    "log4js": "3.0.6",
+-    "neovim": "4.2.1",
+-    "socket.io": "2.1.1",
+-    "tslib": "1.9.3",
+-    "vim-node-rpc": "0.1.24"
++    "@chemzqm/neovim": "^5.7.9",
++    "chart.js": "^2.7.3",
++    "highlight.js": "^10.4.1",
++    "log4js": "^6.4.0",
++    "markdown-it": "^12.3.2",
++    "markdown-it-anchor": "^5.2.4",
++    "markdown-it-deflist": "^2.0.3",
++    "markdown-it-emoji": "^1.4.0",
++    "markdown-it-footnote": "^3.0.1",
++    "markdown-it-task-lists": "^2.1.1",
++    "markdown-it-toc-done-right": "^4.0.1",
++    "md-it-meta": "^0.0.2",
++    "msgpack-lite": "^0.1.26",
++    "next": "^7.0.2",
++    "next-routes": "^1.4.2",
++    "plantuml-encoder": "^1.4.0",
++    "react": "^16.5.2",
++    "react-dom": "^16.5.2",
++    "socket.io": "^2.1.1",
++    "socket.io-client": "^2.1.1"
++  },
++  "devDependencies": {
++    "@types/node": "16",
++    "pkg": "^5.6.0",
++    "prettier": "^2.6.2",
++    "tslint": "^6.1.3",
++    "tslint-config-prettier": "^1.18.0",
++    "tslint-plugin-prettier": "^2.3.0",
++    "typescript": "^4.6.4",
++    "yuuko-tsconfig": "^1.0.0"
+   }
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index fcbf7ebbbd09..743c0b99f8a3 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -553,8 +553,7 @@ self: super: {
+       })
+     ];
+     postInstall = ''
+-      # The node package name is `*-vim` not `*-nvim`.
+-      ln -s ${nodeDep}/lib/node_modules/markdown-preview-vim/node_modules $out/app
++      ln -s ${nodeDep}/lib/node_modules/markdown-preview/node_modules $out/app
+     '';
+ 
+     nativeBuildInputs = [ nodejs ];
