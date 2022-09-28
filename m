@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lklWithFirewall: init
-Date: Wed, 28 Sep 2022 10:08:44 +0000
-Message-ID: <192190.rc982211742@nixpkgs.nixlore.dev>
-In-Reply-To: <192190.patch.502c8c158781@nixpkgs.nixlore.dev>
-References: <192190@nixpkgs.nixlore.dev> <192190.patch.502c8c158781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 22.1.7 -> 22.2.0
+Date: Wed, 28 Sep 2022 17:38:35 +0000
+Message-ID: <192243.c1261242034@nixpkgs.nixlore.dev>
+In-Reply-To: <192243@nixpkgs.nixlore.dev>
+References: <192243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192190#discussion_r982211742
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192243#issuecomment-1261242034
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24530,6 +24530,7 @@ with pkgs;
->    tgt = callPackage ../tools/networking/tgt { };
->  
->    lkl = callPackage ../applications/virtualization/lkl { };
-> +  lklWithFirewall = callPackage ../applications/virtualization/lkl { firewallSupport = true; };
-
-I think this is a useful addition. Can you also link in this PR to an example on how to use this feature to check nftable rules?
+Also the release disables some codecs https://gitlab.freedesktop.org/mesa/mesa/-/commit/7d969fe9e91e39e03041cdfac69bf33337bc2c96. Since we are not Fedora, we should probably enable them https://lists.fedoraproject.org/archives/list/legal@lists.fedoraproject.org/thread/M4LTGLHY5JX42IHC45WNWB5FH2JIFMAS/.
