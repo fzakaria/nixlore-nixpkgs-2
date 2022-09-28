@@ -1,12 +1,12 @@
 From: "Morgan Wolfe" <m@m0rg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pycotap: init at 1.2.2
-Date: Wed, 28 Sep 2022 07:00:32 +0000
-Message-ID: <193284.patch.a385c00ee27f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pysol-cards: init at 0.14.2
+Date: Wed, 28 Sep 2022 07:00:33 +0000
+Message-ID: <193284.patch.05242b2ccca0@nixpkgs.nixlore.dev>
 In-Reply-To: <193284@nixpkgs.nixlore.dev>
 References: <193284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193284/commits/a385c00ee27ff4b1dbe7e143009cf2f73c9d440e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193284/commits/05242b2ccca00e7b1fd02a3f37a5b2c0ac63f8d8
 X-GitHub-Login: m0rg-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Required by pysolfc 2.16.0.
 ---
- .../python-modules/pycotap/default.nix         | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycotap/default.nix
+ .../python-modules/pysol-cards/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysol-cards/default.nix
 
-diff --git a/pkgs/development/python-modules/pycotap/default.nix b/pkgs/development/python-modules/pycotap/default.nix
+diff --git a/pkgs/development/python-modules/pysol-cards/default.nix b/pkgs/development/python-modules/pysol-cards/default.nix
 new file mode 100644
-index 000000000000..df7591459e2d
+index 000000000000..7be154a315c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycotap/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pysol-cards/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, six, random2 }:
 +
 +buildPythonPackage rec {
-+  pname = "pycotap";
-+  version = "1.2.2";
++  pname = "pysol-cards";
++  version = "0.14.2";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-+Tjs1JMczRnZWY+2M9Xqu3k48IuEcXMV5SUmqmJ3yew=";
++    inherit version;
++    pname = "pysol_cards";
++    sha256 = "sha256-wI3oV1d7w+7JcMOt08RbNlMWzChErNYIO7Vuox1A6vA=";
 +  };
 +
++  propagatedBuildInputs = [ six random2 ];
++
 +  meta = with lib; {
-+    description = "Test runner for unittest that outputs TAP results to stdout";
-+    homepage = "https://el-tramo.be/pycotap";
++    description = "Generates Solitaire deals";
++    homepage = "https://github.com/shlomif/pysol_cards";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ mwolfe ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a57da598363..c7fd2eb89751 100644
+index c7fd2eb89751..efb033066bb6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7565,6 +7565,8 @@ in {
+@@ -8544,6 +8544,8 @@ in {
  
-   pycosat = callPackage ../development/python-modules/pycosat { };
+   pysocks = callPackage ../development/python-modules/pysocks { };
  
-+  pycotap = callPackage ../development/python-modules/pycotap { };
++  pysol-cards = callPackage ../development/python-modules/pysol-cards { };
 +
-   pycountry = callPackage ../development/python-modules/pycountry { };
+   pysolr = callPackage ../development/python-modules/pysolr { };
  
-   pycparser = callPackage ../development/python-modules/pycparser { };
+   pysoma = callPackage ../development/python-modules/pysoma { };
