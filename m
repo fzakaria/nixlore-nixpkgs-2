@@ -1,15 +1,27 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Disable tests that fail on ZFS with formD normalization
-Date: Wed, 28 Sep 2022 19:25:06 +0000
-Message-ID: <191423.c1261369595@nixpkgs.nixlore.dev>
-In-Reply-To: <191423@nixpkgs.nixlore.dev>
-References: <191423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
+Date: Wed, 28 Sep 2022 19:42:52 +0000
+Message-ID: <191231.rc982797359@nixpkgs.nixlore.dev>
+In-Reply-To: <191231.patch.f2196307d635@nixpkgs.nixlore.dev>
+References: <191231@nixpkgs.nixlore.dev> <191231.patch.f2196307d635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191423#issuecomment-1261369595
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r982797359
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fwiw I tried setting up a fresh instance using ZFS following the [guide recommended in the wiki](https://openzfs.github.io/openzfs-docs/Getting%20Started/NixOS/Root%20on%20ZFS/1-preparation.html) (which sets normalization=formD), but immediately ran into issue https://github.com/NixOS/nixpkgs/issues/185882. This PR fixed it for me.
+> diff --git a/nixos/tests/birdsitelive.nix b/nixos/tests/birdsitelive.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  testScript = { nodes, ... }: ''
+> +    start_all()
+> +    birdsitelive.succeed(('echo F2SkZ6NNhuNjgbRVPHbYsOsJXpxKlCJxzS5xhkkw9RXuKq4hLL'
+> +      ' | tr g5cd3Y1GroT9k42iPnK6sqHBfwSjuIVv0XAxtFNCQDUpLWzElORyZMaehJ8mb7'
+> +      ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+
+Are those dummy or real credentials?
