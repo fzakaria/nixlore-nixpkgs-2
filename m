@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
-Date: Wed, 28 Sep 2022 18:04:31 +0000
-Message-ID: <191724.c1261285702@nixpkgs.nixlore.dev>
-In-Reply-To: <191724@nixpkgs.nixlore.dev>
-References: <191724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
+Date: Wed, 28 Sep 2022 19:13:36 +0000
+Message-ID: <191729.rc982774974@nixpkgs.nixlore.dev>
+In-Reply-To: <191729.rc979776478@nixpkgs.nixlore.dev>
+References: <191729@nixpkgs.nixlore.dev> <191729.rc979776478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#issuecomment-1261285702
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#discussion_r982774974
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do you grep for `"$1"` and not the full path that's being added?  For example, I wonder if both `include` and `Library/Frameworks` could be there at once.  If so, this change would drop the latter.
+> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +, libXinerama
+> +, libXtst
+> +, libXxf86vm
+> +, pkg-config
+> +, xorgproto
+> +, compat28 ? false
+> +, compat30 ? true
+> +, unicode ? true
+
+We might need `compat30 = false` in the future when [building wxQt](https://docs.wxwidgets.org/trunk/plat_qt_install.html) (which is not in nixpkgs yet, though).
