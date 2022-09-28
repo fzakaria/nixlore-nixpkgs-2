@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dufs: init at 0.30.0
-Date: Wed, 28 Sep 2022 07:56:03 +0000
-Message-ID: <191347.r1123196394@nixpkgs.nixlore.dev>
-In-Reply-To: <191347@nixpkgs.nixlore.dev>
-References: <191347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flac: 1.3.4 -> 1.4.1
+Date: Wed, 28 Sep 2022 08:06:30 +0000
+Message-ID: <191362.c1260538900@nixpkgs.nixlore.dev>
+In-Reply-To: <191362@nixpkgs.nixlore.dev>
+References: <191362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191347#pullrequestreview-1123196394
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191362#issuecomment-1260538900
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+I changed base branch just **temporarily** to get OfBorg builds for all platforms without unnecessary rebuilds.
