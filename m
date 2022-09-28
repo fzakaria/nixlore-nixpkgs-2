@@ -1,27 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpcio: 1.48.1 -> 1.49.1
-Date: Wed, 28 Sep 2022 22:09:20 +0000
-Message-ID: <193352.rc982901682@nixpkgs.nixlore.dev>
-In-Reply-To: <193352.rc982898503@nixpkgs.nixlore.dev>
-References: <193352@nixpkgs.nixlore.dev> <193352.rc982898503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taro: init at 0.1.0-alpha
+Date: Wed, 28 Sep 2022 22:09:39 +0000
+Message-ID: <193397.rc982901869@nixpkgs.nixlore.dev>
+In-Reply-To: <193397.patch.90791dc4e1c0@nixpkgs.nixlore.dev>
+References: <193397@nixpkgs.nixlore.dev> <193397.patch.90791dc4e1c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352#discussion_r982901682
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193397#discussion_r982901869
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/abseil-cpp/202206.nix b/pkgs/development/libraries/abseil-cpp/202206.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/applications/blockchains/taro/default.nix b/pkgs/applications/blockchains/taro/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    hash = "sha256-Od1FZOOWEXVQsnZBwGjDIExi6LdYtomyL0STR44SsG8=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-0kEdGHi+R9Ns3cVgHSpK/GMVqi8xU/xV831ogV2ErYM=";
 > +  };
 > +
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-> +  ] ++ lib.optionals (cxxStandard != null) [
-> +    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
-> +  ];
+> +  vendorSha256 = "sha256-huQZy62lx82lmuCQ7RQ+7SLMJIBYKfXbw+2ZkswPXxw=";
+> +
+> +  subPackages = [ "cmd/tarocli" "cmd/tarod" ];
+> +
 
-This relates to f9180933cae3dea5546b6954c66da7b77e04ff4c by @fabianhjr
+[As explained here](https://github.com/NixOS/nixpkgs/issues/177698).
+```suggestion
+
+ldflags = [ "-s" "-w" ];
+
+```
