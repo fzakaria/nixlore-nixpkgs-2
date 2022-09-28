@@ -1,15 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Autosuspend
-Date: Sun, 07 Aug 2022 14:52:29 +0000
-Message-ID: <132392.closed.1659883949@nixpkgs.nixlore.dev>
-In-Reply-To: <132392@nixpkgs.nixlore.dev>
-References: <132392@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build any nodePackages_latest package: ENOTCACHED
+Date: Wed, 28 Sep 2022 14:19:18 +0000
+Message-ID: <132456.c1260987182@nixpkgs.nixlore.dev>
+In-Reply-To: <132456@nixpkgs.nixlore.dev>
+References: <132456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132392
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132456#issuecomment-1260987182
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be fixed by #193337 and `nodePackages.svgo` seems to work with `nodejs-18_x` on my system now
