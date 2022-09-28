@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvo: 1.3 -> 1.4
-Date: Wed, 28 Sep 2022 06:22:23 +0000
-Message-ID: <193282.patch.4db5d1b68cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <193282@nixpkgs.nixlore.dev>
-References: <193282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: Use explicit setup subcommand
+Date: Wed, 28 Sep 2022 06:29:40 +0000
+Message-ID: <193152.c1260448240@nixpkgs.nixlore.dev>
+In-Reply-To: <193152@nixpkgs.nixlore.dev>
+References: <193152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193282/commits/4db5d1b68cd42094e023e1594b371a2515cdc87e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193152#issuecomment-1260448240
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am not too fond of Hungarian notation but we have had issues in the past
+where the project contained a build directory so changing it is a good
+idea.
 
-diff --git a/pkgs/development/python-modules/pyvo/default.nix b/pkgs/development/python-modules/pyvo/default.nix
-index c04c70ebc60a..35da20d648d0 100644
---- a/pkgs/development/python-modules/pyvo/default.nix
-+++ b/pkgs/development/python-modules/pyvo/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyvo";
--  version = "1.3";
-+  version = "1.4";
- 
-   disabled = pythonOlder "3.8"; # according to setup.cfg
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "846a54a05a8ddb47a8c2cc3077434779b0e4ccc1b74a7a5408593cb673307d67";
-+    sha256 = "sha256-R2ttLoFd6Ic0KZl49dzN5NtWAqPpXRaeki6X8CRGsCw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+On Wed, 28 Sep 2022, 08:06 Eli Schwartz, ***@***.***> wrote:
+
+> ***@***.**** commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/tools/build-managers/meson/setup-hook.sh
+> <https://github.com/NixOS/nixpkgs/pull/193152#discussion_r981979588>:
+>
+> > @@ -20,7 +20,7 @@ mesonConfigurePhase() {
+>
+>      echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
+>
+> -    meson build $mesonFlags "${mesonFlagsArray[@]}"
+> +    meson setup build $mesonFlags "${mesonFlagsArray[@]}"
+>
+> I'm also a personal fan of meson setup builddir/, truth be told.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/193152#discussion_r981979588>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAFMEY42XVQB4YQPTGMEWKTWAPN7PANCNFSM6AAAAAAQWQR3E4>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
