@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] conduktor: init at 2.15.1
-Date: Tue, 27 Sep 2022 21:23:43 +0000
-Message-ID: <107642.r1122714422@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 22:11:15 +0000
+Message-ID: <107642.merged.1664403075@nixpkgs.nixlore.dev>
 In-Reply-To: <107642@nixpkgs.nixlore.dev>
 References: <107642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642#pullrequestreview-1122714422
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Merged into master as 88a2353643ab4374d5b9ea238a7c658878abace8.
