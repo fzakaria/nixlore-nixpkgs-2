@@ -1,29 +1,21 @@
 From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
-Date: Wed, 28 Sep 2022 02:42:02 +0000
-Message-ID: <191829.rc981888520@nixpkgs.nixlore.dev>
-In-Reply-To: <191829.patch.d33d55c2b2c0@nixpkgs.nixlore.dev>
-References: <191829@nixpkgs.nixlore.dev> <191829.patch.d33d55c2b2c0@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 02:42:58 +0000
+Message-ID: <191829.r1122938129@nixpkgs.nixlore.dev>
+In-Reply-To: <191829@nixpkgs.nixlore.dev>
+References: <191829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#discussion_r981888520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#pullrequestreview-1122938129
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix b/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
->    };
->  
->    patchPhase = ''
->      sed -i -e '/qmltermwidget/d' cool-retro-term.pro
->    '';
->  
-> -  buildInputs = [ qtbase qtquick1 qmltermwidget qtquickcontrols qtgraphicaleffects ];
-> +  buildInputs = [ qtbase qtquick1 qmltermwidget qtquickcontrols2 qtgraphicaleffects ];
+Changes requested.
 
-This still needs `qtquickcontrols` on Darwin (in addition to `qtquickcontrols2`) or I get the error `qrc:/SettingsWindow.qml:25:1: module "QtQuick.Dialogs" is not installed`.
+This looks good on your part. I tested on aarch64-darwin and ran into an issue.
 
-Not sure if this is a defect in Nixpkgs or Qt.
+There are also issues with ugly rendering on the official Nvidia drivers and Linux. There doesn't appear to be a fix available from upstream yet. Maybe this should wait until then.
+
+Especially considering the Nvidia driver and that there is no brokenness in the current version, I would veto backporting this.
