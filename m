@@ -1,19 +1,84 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: propagate libiconv on darwin
-Date: Wed, 28 Sep 2022 21:34:17 +0000
-Message-ID: <190093.c1261488765@nixpkgs.nixlore.dev>
-In-Reply-To: <190093@nixpkgs.nixlore.dev>
-References: <190093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hydrus: 497 -> 500
+Date: Wed, 28 Sep 2022 22:13:17 +0000
+Message-ID: <190204.c1261517033@nixpkgs.nixlore.dev>
+In-Reply-To: <190204@nixpkgs.nixlore.dev>
+References: <190204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190093#issuecomment-1261488765
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190204#issuecomment-1261517033
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW any of the instances that can be removed (if any) could have been removed over a year ago.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-While something like https://github.com/NixOS/nixpkgs/pull/122231 was a possibility I hadn't been to worried about doing any removals but now that it isn't going to happen may as well do a clean up.
+Result of `nixpkgs-review pr 190204` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If I have some free time I may do it myself, if I'm going to start working on it I'll leave a comment here so we aren't duplicating work.
+6 packages built:
+
+- hydrus
+- jellyfin-mpv-shim
+- plex-mpv-shim
+- python310Packages.mpv
+- python39Packages.mpv
+- sublime-music
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+hydrus:
+
+got build log for '/nix/store/z12r9d1fl8p7crv1ic6irgf2gx61kc0z-python3.10-hydrus-500' from 'daemon'
+When evaluating attribute ‘hydrus’:
+warning: duplicate-check-inputs
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- python3.10-nose-1.3.7
+
+Near pkgs/applications/graphics/hydrus/default.nix:55:3:
+```
+   |
+55 |   checkInputs = with python3Packages; [ nose mock httmock ];
+   |   ^
+```
+Near pkgs/applications/graphics/hydrus/default.nix:28:3:
+```
+   |
+28 |   propagatedBuildInputs = with python3Packages; [
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md
+
+python310Packages.mpv:
+
+got build log for '/nix/store/44gcl0pghvxihwx1pynzghvvzgy580f3-python3.10-mpv-1.0.1' from 'daemon'
+When evaluating attribute ‘python310Packages.mpv’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/mpv/default.nix:28:3:
+```
+   |
+28 |   meta = with lib; {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python39Packages.mpv:
+
+got build log for '/nix/store/1wnfjr4igw38cys90125lab3xhmfc6v3-python3.9-mpv-1.0.1' from 'daemon'
+When evaluating attribute ‘python39Packages.mpv’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/mpv/default.nix:28:3:
+```
+   |
+28 |   meta = with lib; {
+   |   ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
