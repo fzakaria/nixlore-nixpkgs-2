@@ -1,52 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gllvm: 1.3.0 -> 1.3.1
-Date: Wed, 28 Sep 2022 12:00:37 +0000
-Message-ID: <193320.patch.a1e07d8eda78@nixpkgs.nixlore.dev>
-In-Reply-To: <193320@nixpkgs.nixlore.dev>
-References: <193320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makefile2graph: unstable-2018-01-03 -> 2021.11.06
+Date: Wed, 28 Sep 2022 12:00:46 +0000
+Message-ID: <193321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193320/commits/a1e07d8eda7818c8b5b8fd5c1dc59d1f37771960
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193321
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gllvm/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/gllvm/default.nix b/pkgs/development/tools/gllvm/default.nix
-index 460f59dc3d0e..d2d7e523a94f 100644
---- a/pkgs/development/tools/gllvm/default.nix
-+++ b/pkgs/development/tools/gllvm/default.nix
-@@ -1,18 +1,23 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, llvmPackages, getconf }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "gllvm";
--  version = "1.3.0";
--
--  goPackagePath = "github.com/SRI-CSL/gllvm";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "SRI-CSL";
-     repo = "gllvm";
-     rev = "v${version}";
--    sha256 = "sha256-nu6PRFk+GoN1gT1RTbX6mTPZByAGf0bSsj2C5YriGp8=";
-+    sha256 = "sha256-CoreqnMRuPuv+Ci1uyF3HJCJFwK2jwB79okynv6AHTA=";
-   };
- 
-+  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+
-+  checkInputs = with llvmPackages; [
-+    clang
-+    llvm
-+  ] ++ lib.optionals stdenv.isDarwin [ getconf ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/SRI-CSL/gllvm";
-     description = "Whole Program LLVM: wllvm ported to go";
+this updates https://github.com/lindenb/makefile2graph to latest version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193321
+base-commit: b6fe86fd453702d76a8a14d0c1f94ecee28d9cbb
