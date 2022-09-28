@@ -1,21 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98r-SASxport-1.7.0=E2=80=99_marked_as_broken?=
-Date: Wed, 28 Sep 2022 21:38:05 +0000
-Message-ID: <193198.c1261491728@nixpkgs.nixlore.dev>
-In-Reply-To: <193198@nixpkgs.nixlore.dev>
-References: <193198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-daemon module: fix mandatoryFeatures in nix.buildMachines
+Date: Wed, 28 Sep 2022 21:38:20 +0000
+Message-ID: <193404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193198#issuecomment-1261491728
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193404
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the details, I've checked out the CRAN website and understand what you mean (I could find SASxport in the archives folder).
+###### Description of changes
 
-> The CRAN and BioC repositories are curated in the sense that packages failing their internal checks are removed
+Fixes a bug in nix-daemon service module that generates a bogus /etc/nix/machines files. 
+This bug also breaks hydra when remote builders are employed.
 
-I dont really use R, just help some colleagues getting R packages via nix. Is there a way to run these internal checks in nixpkgs ? 
-Does CRAN keep logs about why the package got removed ? 
-If I remove the `broken = true` from rPackages.SASxport and it builds fine so I wonder if I could run these checks myself to see if it's fine or how I can help.
+@grahamc better late than never, sry for the late delivery, been swamped.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193404
+base-commit: b247187fed4c1627afd42841447495e36d89802b
