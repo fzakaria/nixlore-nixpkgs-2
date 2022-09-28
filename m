@@ -1,43 +1,62 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsass: init at 0.26.0
-Date: Wed, 28 Sep 2022 13:36:47 +0000
-Message-ID: <193335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsass: init at 0.26.0
+Date: Wed, 28 Sep 2022 13:36:48 +0000
+Message-ID: <193335.patch.6f50d5032527@nixpkgs.nixlore.dev>
+In-Reply-To: <193335@nixpkgs.nixlore.dev>
+References: <193335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193335/commits/6f50d5032527e2c24400b2ac7e9500e956c1e709
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> rsass is sass reimplemented in rust with nom
-
-https://github.com/kaj/rsass
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193335
-base-commit: 854fdc68881791812eddd33b2fed94b954979a8e
+ pkgs/development/tools/misc/rsass/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/rsass/default.nix
+
+diff --git a/pkgs/development/tools/misc/rsass/default.nix b/pkgs/development/tools/misc/rsass/default.nix
+new file mode 100644
+index 000000000000..8ce2e3c58137
+--- /dev/null
++++ b/pkgs/development/tools/misc/rsass/default.nix
+@@ -0,0 +1,23 @@
++{ lib, rustPlatform, fetchCrate }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rsass";
++  version = "0.26.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-Ksub+VYTbaWbFpHJFrMr6Dnx6LOnEOUlI2qHhCfbS40=";
++  };
++
++  cargoSha256 = "sha256-ugG4ivQ2NzLJeZss7h9TME2Aipurl1LZBgxt1cYaK2E=";
++
++  buildFeatures = [ "commandline" ];
++
++  meta = with lib; {
++    description = "Sass reimplemented in rust with nom";
++    homepage = "https://github.com/kaj/rsass";
++    changelog = "https://github.com/kaj/rsass/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 670af1827a5b..5b4f10d2a2a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17247,6 +17247,8 @@ with pkgs;
+ 
+   rr = callPackage ../development/tools/analysis/rr { };
+ 
++  rsass = callPackage ../development/tools/misc/rsass { };
++
+   rufo = callPackage ../development/tools/rufo { };
+ 
+   samurai = callPackage ../development/tools/build-managers/samurai { };
