@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.11.3 -> 0.12.0
-Date: Wed, 28 Sep 2022 19:27:06 +0000
-Message-ID: <193307.merged.1664393226@nixpkgs.nixlore.dev>
-In-Reply-To: <193307@nixpkgs.nixlore.dev>
-References: <193307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corrscope: 0.8.0 -> 0.8.1
+Date: Wed, 28 Sep 2022 19:27:32 +0000
+Message-ID: <193339.rc982785574@nixpkgs.nixlore.dev>
+In-Reply-To: <193339.rc982767874@nixpkgs.nixlore.dev>
+References: <193339@nixpkgs.nixlore.dev> <193339.rc982767874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193339#discussion_r982785574
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edfb2f80ee2769bc51c0cdacf649829dcd49f314.
+> diff --git a/pkgs/development/python-modules/appnope/default.nix b/pkgs/development/python-modules/appnope/default.nix
+> @@ -1,21 +1,27 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+>      description = "Disable App Nap on macOS";
+> -    homepage    = "https://pypi.python.org/pypi/appnope";
+> -    platforms   = lib.platforms.darwin;
+> -    license     = lib.licenses.bsd3;
+> +    homepage = "https://pypi.python.org/pypi/appnope";
+
+Maybe https://github.com/minrk/appnope while we're at it? pypi is just a package distributor, the homepage button on their page also points to that repo.
