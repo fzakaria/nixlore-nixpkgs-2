@@ -1,18 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whalebird: 4.6.0 -> 4.6.5
-Date: Wed, 28 Sep 2022 06:16:44 +0000
-Message-ID: <193281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whalebird: 4.6.0 -> 4.6.5
+Date: Wed, 28 Sep 2022 06:16:45 +0000
+Message-ID: <193281.patch.b1571315968a@nixpkgs.nixlore.dev>
+In-Reply-To: <193281@nixpkgs.nixlore.dev>
+References: <193281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193281/commits/b1571315968abf863ca7de7bd7b6500805f69d6c
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-also pin the electron version to that specified upstream, otherwise certain basic features like the login prompt do not show.
+also pin the electron version to that specified upstream, otherwise
+certain basic features like the login prompt do not show.
 
 changelog: <https://github.com/h3poteto/whalebird-desktop/releases>
 
@@ -34,29 +35,60 @@ bugfixes:
 - fix visibility of boosted status
 
 and about a hundred dependency updates :^)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193281
-base-commit: a4cad9ebf4c17a9d944cfbcf0b66932f623c9419
+ pkgs/applications/misc/whalebird/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix              | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+index 3972d7a17230..b42fbe12ffeb 100644
+--- a/pkgs/applications/misc/whalebird/default.nix
++++ b/pkgs/applications/misc/whalebird/default.nix
+@@ -3,7 +3,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "whalebird";
+-  version = "4.6.0";
++  version = "4.6.5";
+ 
+   src = let
+     downloads = "https://github.com/h3poteto/whalebird-desktop/releases/download/${version}";
+@@ -11,12 +11,12 @@ stdenv.mkDerivation rec {
+     if stdenv.system == "x86_64-linux" then
+       fetchurl {
+         url = downloads + "/Whalebird-${version}-linux-x64.tar.bz2";
+-        sha256 = "02f2f4b7184494926ef58523174acfa23738d5f27b4956d094836a485047c2f8";
++        sha256 = "sha256-WeZnWEwRbZEnYkLwWf6EC3ZbwI+Cr59czdKxxG/Lhn0=";
+       }
+     else if stdenv.system == "aarch64-linux" then
+       fetchurl {
+         url = downloads + "/Whalebird-${version}-linux-arm64.tar.bz2";
+-        sha256 = "de0cdf7cbd6f0305100a2440e2559ddce0a5e4ad73a341874d6774e23dc76974";
++        sha256 = "sha256-5iKVP7zOci5X+EhnfJx5cZ5RiqZKz1pFLDUwZncynUc=";
+       }
+     else
+       throw "Whalebird is not supported for ${stdenv.system}";
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     # Necessary steps to find the tray icon
+     asar extract opt/Whalebird/resources/app.asar "$TMP/work"
+     substituteInPlace $TMP/work/dist/electron/main.js \
+-      --replace "Do,\"tray_icon.png\"" "\"$out/opt/Whalebird/resources/build/icons/tray_icon.png\""
++      --replace "Ao,\"tray_icon.png\"" "\"$out/opt/Whalebird/resources/build/icons/tray_icon.png\""
+     asar pack --unpack='{*.node,*.ftz,rect-overlay}' "$TMP/work" opt/Whalebird/resources/app.asar
+ 
+     runHook postBuild
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce48c83e2198..1b706acc51cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32339,7 +32339,9 @@ with pkgs;
+ 
+   weston = callPackage ../applications/window-managers/weston { };
+ 
+-  whalebird = callPackage ../applications/misc/whalebird { };
++  whalebird = callPackage ../applications/misc/whalebird {
++    electron = electron_19;
++  };
+ 
+   wio = callPackage ../applications/window-managers/wio {
+     wlroots = wlroots_0_14;
