@@ -1,41 +1,118 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-decoder: init at 0.3.1
-Date: Wed, 28 Sep 2022 17:34:42 +0000
-Message-ID: <193369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-decoder: init at 0.3.1
+Date: Wed, 28 Sep 2022 17:34:43 +0000
+Message-ID: <193369.patch.4b19b9590877@nixpkgs.nixlore.dev>
+In-Reply-To: <193369@nixpkgs.nixlore.dev>
+References: <193369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193369/commits/4b19b95908778fd2a382fe808d381e6c9a0cc8cc
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/181560
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193369
-base-commit: 52392d42c156db5b889db7f3cc3e9909e4259b2a
+ .../graphics/gnome-decoder/default.nix        | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/applications/graphics/gnome-decoder/default.nix
+
+diff --git a/pkgs/applications/graphics/gnome-decoder/default.nix b/pkgs/applications/graphics/gnome-decoder/default.nix
+new file mode 100644
+index 000000000000..7ae618736ca1
+--- /dev/null
++++ b/pkgs/applications/graphics/gnome-decoder/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, clangStdenv
++, fetchFromGitLab
++, libclang
++, rustPlatform
++, meson
++, ninja
++, pkg-config
++, glib
++, gtk4
++, libadwaita
++, zbar
++, sqlite
++, pipewire
++, gstreamer
++, gst-plugins-base
++, gst-plugins-bad
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++}:
++
++clangStdenv.mkDerivation rec {
++  pname = "gnome-decoder";
++  version = "0.3.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "decoder";
++    rev = version;
++    hash = "sha256-WJIOaYSesvLmOzF1Q6o6aLr4KJanXVaNa+r+2LlpKHQ=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-RMHVrv/0q42qFUXyd5BSymzx+BxiyqTX0Jzmxnlhyr4=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++  ] ++ (with rustPlatform; [
++    rust.cargo
++    rust.rustc
++    cargoSetupHook
++  ]);
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    zbar
++    sqlite
++    pipewire
++    gstreamer
++    gst-plugins-base
++    gst-plugins-bad
++  ];
++
++  LIBCLANG_PATH = "${libclang.lib}/lib";
++
++  meta = with lib; {
++    description = "Scan and Generate QR Codes";
++    homepage = "https://gitlab.gnome.org/World/decoder";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    mainProgram = "decoder";
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b9c2055deea..960593a17290 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6696,6 +6696,11 @@ with pkgs;
+ 
+   gnome-desktop = callPackage ../development/libraries/gnome-desktop { };
+ 
++  gnome-decoder = callPackage ../applications/graphics/gnome-decoder {
++     inherit (gst_all_1) gstreamer gst-plugins-base;
++     gst-plugins-bad = gst_all_1.gst-plugins-bad.override { enableZbar = true; };
++  };
++
+   gnome-feeds = callPackage ../applications/networking/feedreaders/gnome-feeds {};
+ 
+   gnome-keysign = callPackage ../tools/security/gnome-keysign { };
