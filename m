@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesserocr: enable tests, cleanup
-Date: Wed, 28 Sep 2022 00:30:19 +0000
-Message-ID: <192259.merged.1664325019@nixpkgs.nixlore.dev>
-In-Reply-To: <192259@nixpkgs.nixlore.dev>
-References: <192259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 2.5.13 -> 2.5.16
+Date: Wed, 28 Sep 2022 04:38:43 +0000
+Message-ID: <192515.c1260378272@nixpkgs.nixlore.dev>
+In-Reply-To: <192515@nixpkgs.nixlore.dev>
+References: <192515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192515#issuecomment-1260378272
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb44dae1f41c3e0c92b8582d9cc75dc782866c1d.
+:thinking: Weird, the app failed to launch for me with:
+
+```
+Error launching app
+Unable to parse /nix/store/dvdz8kb69rc67pd1b0hx40fxp8c2akc0-morgen-2.5.16/opt/Morgen/resources/app.asar/package.json
+
+/nix/store/dvdz8kb69rc67pd1b0hx40fxp8c2akc0-morgen-2.5.16/opt/Morgen/resources/app.asar/package.json: Unexpected token
+```
