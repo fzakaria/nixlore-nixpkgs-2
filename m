@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bladebit: init at 1.2.4
-Date: Wed, 28 Sep 2022 22:43:27 +0000
-Message-ID: <193203.rc982919423@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 22:43:49 +0000
+Message-ID: <193203.rc982919560@nixpkgs.nixlore.dev>
 In-Reply-To: <193203.patch.5a04dae93435@nixpkgs.nixlore.dev>
 References: <193203@nixpkgs.nixlore.dev> <193203.patch.5a04dae93435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193203#discussion_r982919423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193203#discussion_r982919560
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/blockchains/bladebit/default.nix b/pkgs/applications/blockchains/bladebit/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +  pname = "bladebit";
-> +  version = "1.2.4";
+> +    install -D -m 755 bladebit $out/bin/bladebit
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Chia-Network";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-K1VlGI6xW+68jlO7rJmguRzivdDtj04/INr6KbopNKI=";
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/Chia-Network/bladebit";
+> +    description = "Fast Chia (XCH) RAM-only k32-only Plotter ";
 
 ```suggestion
-    hash = "sha256-K1VlGI6xW+68jlO7rJmguRzivdDtj04/INr6KbopNKI=";
+    description = "Fast Chia (XCH) RAM-only k32-only Plotter";
 ```
