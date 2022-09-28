@@ -1,43 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pods: remove no longer required overwrite
-Date: Wed, 28 Sep 2022 21:53:33 +0000
-Message-ID: <193406.patch.b2417a30441b@nixpkgs.nixlore.dev>
-In-Reply-To: <193406@nixpkgs.nixlore.dev>
-References: <193406@nixpkgs.nixlore.dev>
+Subject: provide sshd hardening profile/settings
+Date: Wed, 28 Sep 2022 21:57:31 +0000
+Message-ID: <193407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193406/commits/b2417a30441bfb96e02db07b80cf634deb719eb8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193407
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+**Project description**
+I migrated a server from ansible to nixos recently. One thing I lost in the transition is the sshd hardening setup by this collection https://github.com/dev-sec/ansible-ssh-hardening .
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f9f65d9ead0..797bfba8d010 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10194,19 +10194,7 @@ with pkgs;
- 
-   podman-tui = callPackage ../applications/virtualization/podman-tui { };
- 
--  pods = callPackage ../applications/virtualization/pods {
--    # taken from #182618, remove when merged
--    libadwaita = libadwaita.overrideAttrs (_: rec {
--      version = "1.2.0";
--      src = fetchFromGitLab {
--        domain = "gitlab.gnome.org";
--        owner = "GNOME";
--        repo = "libadwaita";
--        rev = version;
--        hash = "sha256-3lH7Vi9M8k+GSrCpvruRpLrIpMoOakKbcJlaAc/FK+U=";
--      };
--    });
--  };
-+  pods = callPackage ../applications/virtualization/pods { };
- 
-   pod2mdoc = callPackage ../tools/misc/pod2mdoc { };
- 
+I wonder if we could generate a profile or option to enable similar settings in nixpkgs ? would that be accepted ? 
+
+pinging @das_j as openssh maintainer . 
+
+
+NB: While I dont really care for module maintainers in general, it would be nice to have some for the sshd  nixos/modules/services/networking/ssh/sshd.nix module considering how critical that is.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193407
