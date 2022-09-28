@@ -1,45 +1,19 @@
-From: "kilimnik" <mail@kilimnik.de>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.foxundermoon.shell-format: add missing dependency
-Date: Wed, 28 Sep 2022 09:06:47 +0000
-Message-ID: <193301.patch.ddc312247bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <193301@nixpkgs.nixlore.dev>
-References: <193301@nixpkgs.nixlore.dev>
+Subject: Re: nixos: "infinite recursion encountered" if config.checkMetaRecursively
+Date: Wed, 28 Sep 2022 09:10:36 +0000
+Message-ID: <193296.c1260615592@nixpkgs.nixlore.dev>
+In-Reply-To: <193296@nixpkgs.nixlore.dev>
+References: <193296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193301/commits/ddc312247bbf31ac9a2d7a9200b8182632842eb8
-X-GitHub-Login: kilimnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193296#issuecomment-1260615592
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+That's a weird one. Because I did not know about `config.checkMetaRecursively` until now, it is undocumented and used exactly once in the entire nixpkgs. Have you explicitly set that option to true in your configuration?
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8463d7066f6c..fb23a791ab5c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -18,6 +18,7 @@
- , clojure-lsp
- , alejandra
- , millet
-+, shfmt
- }:
- 
- let
-@@ -1088,6 +1089,14 @@ let
-           version = "7.1.0";
-           sha256 = "09z72mdr5bfdcb67xyzlv7lb9vyjlc3k9ackj4jgixfk40c68cnj";
-         };
-+
-+        nativeBuildInputs = [ jq moreutils ];
-+
-+        postInstall = ''
-+          cd "$out/$installPrefix"
-+          jq '.contributes.configuration.properties."shellformat.path".default = "${shfmt}/bin/shfmt"' package.json | sponge package.json
-+        '';
-+
-         meta = with lib; {
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format";
-           homepage = "https://github.com/foxundermoon/vs-shell-format";
+The pull request I did enabled `config.checkMeta` by default, so it might be the cause nevertheless. Could you please confirm that the commit before works fine?
+
+Also, can you please try to minimize the package set which causes this? I think this is an issue with the check-meta evaluation, and it only surfaces through transitive dependencies.
