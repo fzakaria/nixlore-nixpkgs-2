@@ -1,42 +1,119 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inlyne: init at 0.2.0
-Date: Wed, 28 Sep 2022 23:21:07 +0000
-Message-ID: <193427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inlyne: init at 0.2.0
+Date: Wed, 28 Sep 2022 23:21:08 +0000
+Message-ID: <193427.patch.c0b69f571968@nixpkgs.nixlore.dev>
+In-Reply-To: <193427@nixpkgs.nixlore.dev>
+References: <193427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193427/commits/c0b69f571968269f35561cc09c17c710d938389d
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-inlyne is a GPU powered browserless markdown viewer
-https://github.com/trimental/inlyne
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193427
-base-commit: a4cad9ebf4c17a9d944cfbcf0b66932f623c9419
+ pkgs/applications/misc/inlyne/default.nix | 76 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  6 ++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/applications/misc/inlyne/default.nix
+
+diff --git a/pkgs/applications/misc/inlyne/default.nix b/pkgs/applications/misc/inlyne/default.nix
+new file mode 100644
+index 000000000000..6d78dd559c26
+--- /dev/null
++++ b/pkgs/applications/misc/inlyne/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, pkg-config
++, fontconfig
++, libXcursor
++, libXi
++, libXrandr
++, libxcb
++, libGL
++, libX11
++, openssl
++, AppKit
++, ApplicationServices
++, CoreFoundation
++, CoreGraphics
++, CoreServices
++, CoreText
++, CoreVideo
++, Foundation
++, Metal
++, QuartzCore
++, Security
++, libobjc
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "inlyne";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "trimental";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1y8nxz20agmrdcl25wry8lnpg86zbkkkkiscljwd7g7a831hlb9z";
++  };
++
++  cargoSha256 = "sha256-NXVwydEn4hX/4NorDx6eE+sWQXj1jwZgzpDE3wg8OkU=";
++
++  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    fontconfig
++    libXcursor
++    libXi
++    libXrandr
++    libxcb
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    ApplicationServices
++    CoreFoundation
++    CoreGraphics
++    CoreServices
++    CoreText
++    CoreVideo
++    Foundation
++    Metal
++    QuartzCore
++    Security
++    libobjc
++  ];
++
++  postFixup = lib.optionalString stdenv.isLinux ''
++    patchelf $out/bin/inlyne \
++      --add-rpath ${lib.makeLibraryPath [ libGL libX11 ]}
++  '';
++
++  meta = with lib; {
++    description = "A GPU powered browserless markdown viewer";
++    homepage = "https://github.com/trimental/inlyne";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3854037f194..495daa2305b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29071,6 +29071,12 @@ with pkgs;
+ 
+   inkscape-extensions = recurseIntoAttrs (callPackages ../applications/graphics/inkscape/extensions.nix {});
+ 
++  inlyne = callPackage ../applications/misc/inlyne {
++    inherit (xorg) libX11 libXcursor libXi libXrandr libxcb;
++    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) AppKit ApplicationServices CoreFoundation CoreGraphics CoreServices CoreText CoreVideo Foundation Metal QuartzCore Security;
++  };
++
+   inspectrum = callPackage ../applications/radio/inspectrum { };
+ 
+   inputplug = callPackage ../tools/X11/inputplug { };
