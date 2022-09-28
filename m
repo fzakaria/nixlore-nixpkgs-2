@@ -1,15 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 0.10.2 -> 0.10.3
-Date: Wed, 28 Sep 2022 08:33:24 +0000
-Message-ID: <193106.merged.1664354004@nixpkgs.nixlore.dev>
-In-Reply-To: <193106@nixpkgs.nixlore.dev>
-References: <193106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hmmlearn: 0.2.7 -> 0.2.8
+Date: Wed, 28 Sep 2022 08:35:11 +0000
+Message-ID: <193117.c1260572675@nixpkgs.nixlore.dev>
+In-Reply-To: <193117@nixpkgs.nixlore.dev>
+References: <193117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193106
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193117#issuecomment-1260572675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d9d69b341a15f9156f3111807cb0fa227bf2357.
+Result of `nixpkgs-review pr 193117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.hmmlearn
+- python39Packages.hmmlearn
