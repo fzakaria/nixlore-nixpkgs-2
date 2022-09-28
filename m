@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlie: fix build on darwin
-Date: Wed, 28 Sep 2022 18:04:43 +0000
-Message-ID: <193368.rc982714995@nixpkgs.nixlore.dev>
-In-Reply-To: <193368.rc982705306@nixpkgs.nixlore.dev>
-References: <193368@nixpkgs.nixlore.dev> <193368.rc982705306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.7 -> 1.11.8
+Date: Wed, 28 Sep 2022 18:04:56 +0000
+Message-ID: <193362.merged.1664388296@nixpkgs.nixlore.dev>
+In-Reply-To: <193362@nixpkgs.nixlore.dev>
+References: <193362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193368#discussion_r982714995
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curlie/default.nix b/pkgs/tools/networking/curlie/default.nix
-> @@ -8,10 +8,14 @@ buildGoModule rec {
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    hash = "sha256-3EKxuEpFm+lp2myMfymYYY9boSXGOF2iAdjtGKnjJK0=";
-> +    hash = "sha256-9p/1tHcTBasMx8/vzQNgwZVsPrQ4f1apf3ZzMVHqGxs=";
-> +    postFetch = ''
-> +      cd $out
-> +      patch -p1 < ${./bump-golang-x-sys.patch}
-> +    '';
-
-Using patches now. Thanks!
+Merged into master as 8f267bdfbe31b01eb82ca36a27e67f159a4a2f3e.
