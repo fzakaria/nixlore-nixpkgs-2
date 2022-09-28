@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroad: 0.0.25b -> 0.0.26
-Date: Wed, 28 Sep 2022 18:12:42 +0000
-Message-ID: <192812.merged.1664388762@nixpkgs.nixlore.dev>
-In-Reply-To: <192812@nixpkgs.nixlore.dev>
-References: <192812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hatch-nodejs-version: init at 0.3.0
+Date: Wed, 28 Sep 2022 18:49:12 +0000
+Message-ID: <193032.c1261329478@nixpkgs.nixlore.dev>
+In-Reply-To: <193032@nixpkgs.nixlore.dev>
+References: <193032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192812
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193032#issuecomment-1261329478
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d949d15c140c58cceb31ccfa9224c7a83c780c.
+This should have been squashed...
