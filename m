@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dagger: 0.2.34 -> 0.2.35
-Date: Wed, 28 Sep 2022 08:56:44 +0000
-Message-ID: <193300.patch.6849f193f97d@nixpkgs.nixlore.dev>
-In-Reply-To: <193300@nixpkgs.nixlore.dev>
-References: <193300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add documentation for the pkgs.portableService tool
+Date: Wed, 28 Sep 2022 09:05:43 +0000
+Message-ID: <193081.rc982146201@nixpkgs.nixlore.dev>
+In-Reply-To: <193081.rc981806985@nixpkgs.nixlore.dev>
+References: <193081@nixpkgs.nixlore.dev> <193081.rc981806985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193300/commits/6849f193f97d080a8486c43727533ab6c530c8ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193081#discussion_r982146201
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/dagger/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/builders/images/portableservice.section.md b/doc/builders/images/portableservice.section.md
+> @@ -0,0 +1,64 @@
+> [...]
+> +    { object = "${pkgs.php}/bin/php"; symlink = "/usr/bin/php"; }
+> +  ];
+> +```
+> +to create these symlinks for legacy applications that assume them existing globally.
+> +
+> +Once the image is created, and deployed on a host in `/var/lib/portables/`, you can use it as:
+> +```sh
+> +# portablectl attach demo_1.0.raw
 
-diff --git a/pkgs/development/tools/continuous-integration/dagger/default.nix b/pkgs/development/tools/continuous-integration/dagger/default.nix
-index 7a7cafd92b72..055f361452a3 100644
---- a/pkgs/development/tools/continuous-integration/dagger/default.nix
-+++ b/pkgs/development/tools/continuous-integration/dagger/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dagger";
--  version = "0.2.34";
-+  version = "0.2.35";
- 
-   src = fetchFromGitHub {
-     owner = "dagger";
-     repo = "dagger";
-     rev = "v${version}";
--    sha256 = "sha256-gUdvndL8v+7lX/GuMxHlHxp3j8YTQWEh3c+WX+fDOQU=";
-+    sha256 = "sha256-bLeNCi9ghNuHcMjUV3JWmC7nQTUZA9lU3Rc0TO7AWto=";
-   };
- 
--  vendorSha256 = "sha256-yNb5OvsnNAk+K0gepKVuqivS+eeLMOVCqxF/rj+Rpps=";
-+  vendorSha256 = "sha256-ArdqEHECnGTMs3sJrPIAfmTT0D2V8SHyTYXmDODVtuo=";
- 
-   subPackages = [
-     "cmd/dagger"
+> Does that have to be run as root? 
+
+yes
+
+> I suggest not adding prompts and describing in the text that root is required. Then the console input can be pasted verbatim.
+
+👍
