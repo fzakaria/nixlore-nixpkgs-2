@@ -1,29 +1,27 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python27Packages.scandir: test failures on aarch64-darwin
-Date: Fri, 23 Sep 2022 17:39:36 +0000
-Message-ID: <156807.c1256493281@nixpkgs.nixlore.dev>
-In-Reply-To: <156807@nixpkgs.nixlore.dev>
-References: <156807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] testers.testGraphical: add
+Date: Wed, 28 Sep 2022 10:16:28 +0000
+Message-ID: <156613.rc982219026@nixpkgs.nixlore.dev>
+In-Reply-To: <156613.patch.6b2e76915c17@nixpkgs.nixlore.dev>
+References: <156613@nixpkgs.nixlore.dev> <156613.patch.6b2e76915c17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156807#issuecomment-1256493281
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156613#discussion_r982219026
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now that I've got your attention: 
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -15,4 +15,33 @@
+> [...]
+> +        def cage_running():
+> +          machine.require_unit_state("cage-tty1.service", "active")
+> +
+> +
+> +        machine.wait_for_unit("cage-tty1.service")
+> +        with cage_running:
+> +            machine.wait_until_succeeds("pgrep -f ${command}")
+> +            machine.wait_for_text("${expectedText}", verbose=True)
 
-Did you fail to reach me some other way? :)
-
-> Wasn't this closed by https://github.com/NixOS/nixpkgs/pull/155251
-
-I don't think so, at least. It doesn't affect a _ton_ of packages at this point, but resholve isn't the only one. At minimum, gimp, a bunch of gimp plugins, and monogodb all depend on scandir and are successfully building on x86_64-darwin but not on aarch64-darwin. I haven't tried to confirm why (I don't maintain them and don't have an aarch64-darwin system to directly test this stuff out on yet), but I imagine it's the same cause since the x86 builds work.
-
-> I don't expect any further work on this.
-
-Certainly possible. I'm not sure if anyone is trying to use gimp or mongodb on aarch64 macs; I've hoped/assumed that as the number of those out in the wild increase that someone who actually has the hardware to pick at this will be affected.
-
-> I'll leave it up to you to close the issue.
-
-That's fine. I develop a package that depends on it; I won't forget it's here.
+This needs escaping. We should to solve this "once and for all" with a new `variables` test option, that takes any json object and turns it into variables that are brought into the script's scope.
