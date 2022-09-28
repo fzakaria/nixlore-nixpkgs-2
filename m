@@ -1,15 +1,23 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: 4.11.0 -> 4.12.0
-Date: Wed, 28 Sep 2022 07:42:36 +0000
-Message-ID: <191666.merged.1664350956@nixpkgs.nixlore.dev>
-In-Reply-To: <191666@nixpkgs.nixlore.dev>
-References: <191666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
+Date: Wed, 28 Sep 2022 07:50:49 +0000
+Message-ID: <191724.r1123189023@nixpkgs.nixlore.dev>
+In-Reply-To: <191724@nixpkgs.nixlore.dev>
+References: <191724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#pullrequestreview-1123189023
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c2e78585068ad22c51983efb9414e661ae5a6581.
+Approved.
+
+Sounds OK, but I haven't tested anything.
+
+Nit suggestions:
+- `-F` for grep to get more precision of matching (and perhaps faster)
+- `-q` for grep instead of redirection, maybe?
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
