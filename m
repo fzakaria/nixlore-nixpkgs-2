@@ -1,41 +1,61 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.prance: update openapi-spec-validator
-Date: Wed, 28 Sep 2022 02:41:25 +0000
-Message-ID: <193272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.prance: update openapi-spec-validator
+Date: Wed, 28 Sep 2022 02:41:26 +0000
+Message-ID: <193272.patch.28458d398858@nixpkgs.nixlore.dev>
+In-Reply-To: <193272@nixpkgs.nixlore.dev>
+References: <193272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193272/commits/28458d3988585cbfa6af44fa0ddb67b9c13d988a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Pulls in https://github.com/RonnyPfannschmidt/prance/pull/132. I see that one of the commits changes the validator to use "auto-detection", and I don't know the implication of this, but the tests pass. Needed by https://github.com/NixOS/nixpkgs/pull/191339.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193272
-base-commit: 70776ac2181f09d5028b94dac9c971b1a7ae2347
+ .../python-modules/prance/default.nix         | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
+index cefa13610081..1065781cde18 100644
+--- a/pkgs/development/python-modules/prance/default.nix
++++ b/pkgs/development/python-modules/prance/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , chardet
+ , requests
+ , ruamel-yaml
+@@ -21,9 +22,29 @@ buildPythonPackage rec {
+     repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-kGANMHfWwhW3ZBw2ZVCJZR/bV2EPhcydMKhDeDTVwcQ=";
++    hash = "sha256-kGANMHfWwhW3ZBw2ZVCJZR/bV2EPhcydMKhDeDTVwcQ=";
+   };
+ 
++  patches = [
++    # Fix for openapi-spec-validator 0.5.0+:
++    # https://github.com/RonnyPfannschmidt/prance/pull/132
++    (fetchpatch {
++      name = "1-openapi-spec-validator-upgrade.patch";
++      url = "https://github.com/RonnyPfannschmidt/prance/commit/55503c9b12b685863c932ededac996369e7d288a.patch";
++      hash = "sha256-7SOgFsk2aaaaAYS8WJ9axqQFyEprurn6Zn12NcdQ9Bg=";
++    })
++    (fetchpatch {
++      name = "2-openapi-spec-validator-upgrade.patch";
++      url = "https://github.com/RonnyPfannschmidt/prance/commit/7e59cc69c6c62fd04875105773d9d220bb58fea6.patch";
++      hash = "sha256-j6vmY3NqDswp7v9682H+/MxMGtFObMxUeL9Wbiv9hYw=";
++    })
++    (fetchpatch {
++      name = "3-openapi-spec-validator-upgrade.patch";
++      url = "https://github.com/RonnyPfannschmidt/prance/commit/7e575781d83845d7ea0c2eff57644df9b465c7af.patch";
++      hash = "sha256-rexKoQ+TH3QmP20c3bA+7BLMLc+fkVhn7xsq+gle1Aw=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "--cov=prance --cov-report=term-missing --cov-fail-under=90" "" \
