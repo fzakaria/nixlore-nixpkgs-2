@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.frozenlist: 1.3.0 -> 1.3.1
-Date: Wed, 28 Sep 2022 22:46:06 +0000
-Message-ID: <193421.patch.df9aed9107ac@nixpkgs.nixlore.dev>
-In-Reply-To: <193421@nixpkgs.nixlore.dev>
-References: <193421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: init 0.3.0
+Date: Wed, 28 Sep 2022 22:47:02 +0000
+Message-ID: <193187.rc982921092@nixpkgs.nixlore.dev>
+In-Reply-To: <193187.patch.43d8a46d853a@nixpkgs.nixlore.dev>
+References: <193187@nixpkgs.nixlore.dev> <193187.patch.43d8a46d853a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193421/commits/df9aed9107acf1c1ca76712b629af5830af02267
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193187#discussion_r982921092
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/frozenlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/slint-lsp/default.nix b/pkgs/development/tools/misc/slint-lsp/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  dontPatchELF = true;
+> +
+> +  meta = with lib; {
+> +    description = "Language Server Protocol (LSP) for Slint UI language";
+> +    homepage = "https://slint-ui.com/";
+> +    changelog = "https://github.com/slint-ui/slint/blob/v${version}/CHANGELOG.md";
+> +    license = with licenses; [ gpl3 ];
 
-diff --git a/pkgs/development/python-modules/frozenlist/default.nix b/pkgs/development/python-modules/frozenlist/default.nix
-index 1bc295fbe332..73a5bfdb73fc 100644
---- a/pkgs/development/python-modules/frozenlist/default.nix
-+++ b/pkgs/development/python-modules/frozenlist/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "frozenlist";
--  version = "1.3.0";
-+  version = "1.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-cHKqkvsBUN7If+8swbd6aafFrSgnop3YlweBLPOHzyU=";
-+    hash = "sha256-nOzS004uduS5C8y4ig0IaYyfk+h94uTiN048X66HO+Q=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206
