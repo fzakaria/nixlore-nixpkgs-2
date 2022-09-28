@@ -1,17 +1,15 @@
-From: "xorwyrm" <xorwyrm@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] i3: 4.20.1 -> 4.21
-Date: Wed, 28 Sep 2022 16:14:30 +0000
-Message-ID: <193347.r1123988847@nixpkgs.nixlore.dev>
-In-Reply-To: <193347@nixpkgs.nixlore.dev>
-References: <193347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: 2.2.0 -> 2.2.2
+Date: Wed, 28 Sep 2022 16:16:50 +0000
+Message-ID: <193353.c1261144665@nixpkgs.nixlore.dev>
+In-Reply-To: <193353@nixpkgs.nixlore.dev>
+References: <193353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193347#pullrequestreview-1123988847
-X-GitHub-Login: xorwyrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193353#issuecomment-1261144665
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xorwyrm <xorwyrm@users.noreply.github.com>
+I already opened one at https://github.com/NixOS/nixpkgs/pull/193349
