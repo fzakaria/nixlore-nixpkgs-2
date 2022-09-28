@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: fix crash opening file selector
-Date: Wed, 28 Sep 2022 09:45:50 +0000
-Message-ID: <192370.c1260658723@nixpkgs.nixlore.dev>
-In-Reply-To: <192370@nixpkgs.nixlore.dev>
-References: <192370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Add shell-wrapper which detects ABI incompatibilities
+Date: Wed, 28 Sep 2022 11:35:29 +0000
+Message-ID: <192540.merged.1664364929@nixpkgs.nixlore.dev>
+In-Reply-To: <192540@nixpkgs.nixlore.dev>
+References: <192540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192370#issuecomment-1260658723
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192540
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just looking at the changes, haven't tested anything - isn't this double wrapped now, between `makeWrapper` and `wrapGAppsHook`? I think it would now need to use `gappsWrapperArgs` instead.
+Merged into haskell-updates as 1ed0708ba1e3b370e9b650ab6eded92e79c3b27f.
