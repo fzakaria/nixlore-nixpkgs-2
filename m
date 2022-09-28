@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use buildDotnetModule for .NET packages
-Date: Fri, 16 Sep 2022 18:51:56 +0000
-Message-ID: <146257.c1249699205@nixpkgs.nixlore.dev>
-In-Reply-To: <146257@nixpkgs.nixlore.dev>
-References: <146257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Update nodePackages with node2nix 1.10.0
+Date: Wed, 28 Sep 2022 16:41:49 +0000
+Message-ID: <146440.closed.1664383309@nixpkgs.nixlore.dev>
+In-Reply-To: <146440@nixpkgs.nixlore.dev>
+References: <146440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146257#issuecomment-1249699205
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146440
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched over `github-runner` in #191541.
+Closed without merging.
