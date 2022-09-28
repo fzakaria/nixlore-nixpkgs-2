@@ -1,27 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "bpaulin" <bpaulin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multitail: 6.5.0 -> 6.5.2
-Date: Wed, 28 Sep 2022 18:23:19 +0000
-Message-ID: <190755.rc982731602@nixpkgs.nixlore.dev>
-In-Reply-To: <190755.patch.7f35140d1c0b@nixpkgs.nixlore.dev>
-References: <190755@nixpkgs.nixlore.dev> <190755.patch.7f35140d1c0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinniped: 0.19.0 -> 0.20.0
+Date: Wed, 28 Sep 2022 18:30:25 +0000
+Message-ID: <191018.r1124180455@nixpkgs.nixlore.dev>
+In-Reply-To: <191018@nixpkgs.nixlore.dev>
+References: <191018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190755#discussion_r982731602
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191018#pullrequestreview-1124180455
+X-GitHub-Login: bpaulin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
-> @@ -1,35 +1,29 @@
-> [...]
-> -  ];
-> -
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config cmake ];
->  
->    buildInputs = [ ncurses ];
->  
->    makeFlags = lib.optionals stdenv.isDarwin [ "-f" "makefile.macosx" ];
+Approved.
 
-When you remove this line, then the package compiles and runs on darwin.
+Reviewed-by: bpaulin <bpaulin@users.noreply.github.com>
