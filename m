@@ -1,44 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dirstalk: init at 1.3.3
-Date: Wed, 28 Sep 2022 09:52:37 +0000
-Message-ID: <193308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dirstalk: init at 1.3.3
+Date: Wed, 28 Sep 2022 09:52:38 +0000
+Message-ID: <193308.patch.8c0453705721@nixpkgs.nixlore.dev>
+In-Reply-To: <193308@nixpkgs.nixlore.dev>
+References: <193308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193308/commits/8c0453705721d167247bc9934492fa09d5eb18fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to brute force paths on web servers
-
-https://github.com/stefanoj3/dirstalk
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193308
-base-commit: 7446e0b9ff66506be32c476aba8b39b90c958c1f
+ pkgs/tools/security/dirstalk/default.nix | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/security/dirstalk/default.nix
+
+diff --git a/pkgs/tools/security/dirstalk/default.nix b/pkgs/tools/security/dirstalk/default.nix
+new file mode 100644
+index 000000000000..59ad831b7a1e
+--- /dev/null
++++ b/pkgs/tools/security/dirstalk/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "dirstalk";
++  version = "1.3.3";
++
++  src = fetchFromGitHub {
++    owner = "stefanoj3";
++    repo = pname;
++    rev = version;
++    hash = "sha256-gSMkTGzMDI+scG3FQ0u0liUDL4qOPPW2UWLlAQcmmaA=";
++  };
++
++  vendorHash = "sha256-nesKIaMMuN71LpvX8nOm7hDecgGjnx3tmsinrJg4GpQ=";
++
++  subPackages = "cmd/dirstalk";
++
++  ldflags = [
++    "-w"
++    "-s"
++    "-X github.com/stefanoj3/dirstalk/pkg/cmd.Version=${version}"
++  ];
++
++  # Tests want to write to the root directory
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool to brute force paths on web servers";
++    homepage = "https://github.com/stefanoj3/dirstalk";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbcaac916526..f7122c05c9b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3674,6 +3674,8 @@ with pkgs;
+ 
+   direnv = callPackage ../tools/misc/direnv { };
+ 
++  dirstalk = callPackage ../tools/security/dirstalk { };
++
+   h = callPackage ../tools/misc/h { };
+ 
+   discount = callPackage ../tools/text/discount { };
