@@ -1,27 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aiotter" <aiotter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinxcontrib-mscgen: init at 0.6
-Date: Wed, 28 Sep 2022 13:16:04 +0000
-Message-ID: <192650.rc982392874@nixpkgs.nixlore.dev>
-In-Reply-To: <192650.patch.19b2fafffef1@nixpkgs.nixlore.dev>
-References: <192650@nixpkgs.nixlore.dev> <192650.patch.19b2fafffef1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
+Date: Wed, 28 Sep 2022 13:34:20 +0000
+Message-ID: <192733.c1260924932@nixpkgs.nixlore.dev>
+In-Reply-To: <192733@nixpkgs.nixlore.dev>
+References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192650#discussion_r982392874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1260924932
+X-GitHub-Login: aiotter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "sphinxcontrib.mscgen"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Sphinx extension using mscgen to render diagrams";
-> +    homepage = "https://github.com/sphinx-contrib/mscgen";
-> +    license = licenses.publicDomain;
+I noticed this problem while building denops.vim plugin.
+This plugin needs overriding to prevent building, but after adding `dontBuild = true;` it still builds and errors out.
+You can use this to add test for this PR.
+```nix
+{ pkgs ? import <nixpkgs> { } }:
 
-Wondering if we should introduce `BOLA` as a license, so others don't have to look it up. Though the license says it's essentially in the public domain.
+(
+  pkgs.vimUtils.buildVimPlugin {
+    name = "denops-vim";
+    src = pkgs.fetchFromGitHub {
+      owner = "vim-denops";
+      repo = "denops.vim";
+      rev = "d7db28587bb281f9fcf56d4986e313025e250295";
+      hash = "sha256-FvFjxav8BD4hzRSyw14BiskkXCBc3o3VCH25fpfSd2Y=";
+    };
+  }
+).overrideAttrs (old: {
+  dontBuild = true;
+  patchPhase = ''
+    sed -i "s%call s:define('denops#deno', 'deno')%call s:define('denops#deno', '${pkgs.deno}/bin/deno')%" autoload/denops.vim
+  '';
+  buildInputs = [ pkgs.deno ];
+})
+```
+This derivation fails to build because of `1 dependencies of derivation '/nix/store/***-vimplugin-denops-vim.drv'`, which is the original derivation from `vimUtils.buildVimPlugin` without override.
