@@ -1,27 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.git: 3.5.0 -> 3.9.1
-Date: Wed, 28 Sep 2022 06:20:58 +0000
-Message-ID: <188389.rc981989033@nixpkgs.nixlore.dev>
-In-Reply-To: <188389.rc980392506@nixpkgs.nixlore.dev>
-References: <188389@nixpkgs.nixlore.dev> <188389.rc980392506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.13.1 -> 0.14.0
+Date: Wed, 28 Sep 2022 10:56:08 +0000
+Message-ID: <188312.c1260735072@nixpkgs.nixlore.dev>
+In-Reply-To: <188312@nixpkgs.nixlore.dev>
+References: <188312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188389#discussion_r981989033
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188312#issuecomment-1260735072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
-> @@ -4,11 +4,11 @@ if lib.versionOlder (cstruct.version or "1") "3"
-> [...]
->  else
->  
-> -buildDunePackage {
-> -  pname = "cstruct-lwt";
-> -  inherit (cstruct) version src useDune2 meta;
-> +  buildDunePackage {
-> +    pname = "cstruct-lwt";
-> +    inherit (cstruct) version src meta;
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-What do you mean?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-188312-to-release-22.05 origin/release-22.05
+cd .worktree/backport-188312-to-release-22.05
+git checkout -b backport-188312-to-release-22.05
+ancref=$(git merge-base f3d0897be466aa09a37f6bf59e62c360c3f9a6cc 5c7f600e6728b64dc4b83d7712f1221cb556ff0f)
+git cherry-pick -x $ancref..5c7f600e6728b64dc4b83d7712f1221cb556ff0f
+```
