@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] uptime-kuma: init package and module
-Date: Wed, 28 Sep 2022 12:59:39 +0000
-Message-ID: <189807.rc982373966@nixpkgs.nixlore.dev>
-In-Reply-To: <189807.rc981962848@nixpkgs.nixlore.dev>
-References: <189807@nixpkgs.nixlore.dev> <189807.rc981962848@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 13:00:07 +0000
+Message-ID: <189807.r1123640619@nixpkgs.nixlore.dev>
+In-Reply-To: <189807@nixpkgs.nixlore.dev>
+References: <189807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#discussion_r982373966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189807#pullrequestreview-1123640619
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/uptime-kuma/fix-database-permissions.patch b/pkgs/servers/monitoring/uptime-kuma/fix-database-permissions.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 0c9a45e6..cec31c7c 100644
-> +--- a/server/server.js
-> ++++ b/server/server.js
-> +@@ -1583,6 +1583,7 @@ async function initDatabase(testMode = false) {
-> +     if (! fs.existsSync(Database.path)) {
-> +         log.info("server", "Copying Database");
-> +         fs.copyFileSync(Database.templatePath, Database.path);
-> ++        fs.chmodSync(Database.path, 0o755);
-
-We cannot compare Docker to NixOS. NixOS is a shared system with many other users and services while in Docker kuma is with itself.
+How about we use a vendorHash isntead of 29k lines of lock file?
