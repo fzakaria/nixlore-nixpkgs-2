@@ -1,41 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] grpc: 1.49.1 -> 1.50.0
-Date: Wed, 28 Sep 2022 16:02:13 +0000
-Message-ID: <193352.patch.7ecc06a7dcdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python310Packages.grpcio-tools: 1.49.1 -> 1.50.0
+Date: Wed, 28 Sep 2022 16:02:14 +0000
+Message-ID: <193352.patch.e5b085809ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <193352@nixpkgs.nixlore.dev>
 References: <193352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352/commits/7ecc06a7dcdc9f8df37e469a1d5016af6fe06d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352/commits/e5b085809ef9afaa80f1d8914410a7b1c4e223dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grpc/grpc/releases/tag/v1.50.0
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/grpcio-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 2c63e71f48ab..d86b2557d21f 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index 6d8b370e9032..1fbdc3973799 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.49.1"; # N.B: if you change this, please update:
-+  version = "1.50.0"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
+ buildPythonPackage rec {
+   pname = "grpcio-tools";
+-  version = "1.49.1";
++  version = "1.50.0";
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-xyhPyBtbY54qidjZSrPO8oRPA6EEVok/l42cY8DpER8=";
-+    hash = "sha256-h79Ptx17tIMFpaaid4UGzbGDztee9JctfsEcetfude0=";
-     fetchSubmodules = true;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-hMxk5bRrrUPV170v13K2VuugNmlhGHqEfpCOLLc125E=";
++    sha256 = "88b75f2afd889c7c6939f58d76b58ab84de4723c7de882a1f8448af6632e256f";
    };
  
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace 'protobuf>=4.21.3,<5.0dev' 'protobuf'
++      --replace 'protobuf>=4.21.6,<5.0dev' 'protobuf'
+   '';
+ 
+   outputs = [ "out" "dev" ];
