@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pybravia: 0.2.2 -> 0.2.3
-Date: Wed, 28 Sep 2022 22:05:12 +0000
-Message-ID: <193410.patch.3d570ff4fea3@nixpkgs.nixlore.dev>
-In-Reply-To: <193410@nixpkgs.nixlore.dev>
-References: <193410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 105.0.5195.127 -> 106.0.5249.62
+Date: Wed, 28 Sep 2022 22:06:38 +0000
+Message-ID: <193411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193410/commits/3d570ff4fea3998d67657fa763d3d6b29e3beadc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193411
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybravia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #193391.
 
-diff --git a/pkgs/development/python-modules/pybravia/default.nix b/pkgs/development/python-modules/pybravia/default.nix
-index 3273a82cd0cf..89aedb3de0bf 100644
---- a/pkgs/development/python-modules/pybravia/default.nix
-+++ b/pkgs/development/python-modules/pybravia/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pybravia";
--  version = "0.2.2";
-+  version = "0.2.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Drafteed";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jKDZ5MzWRgXYmtnYDyi232pKJX+oRGLmSsdlBiN5veQ=";
-+    hash = "sha256-ZM1XJnEYMNcbVOkpcI1ml7Cck2CXA2QXEpJMx3RwtSQ=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193411
+base-commit: dd12dff736a0d1d2cf647ffb8d7e29f7c51cf61d
