@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netpbm: 10.97.4 -> 11.0.0
-Date: Mon, 26 Sep 2022 11:11:09 +0000
-Message-ID: <163415.c1257868866@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 23:31:07 +0000
+Message-ID: <163415.c1261569724@nixpkgs.nixlore.dev>
 In-Reply-To: <163415@nixpkgs.nixlore.dev>
 References: <163415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163415#issuecomment-1257868866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163415#issuecomment-1261569724
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,16 +32,16 @@ meta.changelog for netpbm is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 10.99.3 with grep in /nix/store/4xxpsgl6maa30cl9qfl2a6ricysr6jn8-netpbm-10.99.3-bin
-- found 10.99.3 in filename of file in /nix/store/4xxpsgl6maa30cl9qfl2a6ricysr6jn8-netpbm-10.99.3-bin
+- found 11.0.0 with grep in /nix/store/r50pd6iv6ds3a1h6vfkddxb22kclv1jl-netpbm-11.0.0-bin
+- found 11.0.0 in filename of file in /nix/store/r50pd6iv6ds3a1h6vfkddxb22kclv1jl-netpbm-11.0.0-bin
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-55 total rebuild path(s)
+54 total rebuild path(s)
 
-55 package rebuild(s)
+54 package rebuild(s)
 
 First fifty rebuilds by attrpath
 asciidoc-full
@@ -100,7 +100,7 @@ springLobby
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/4xxpsgl6maa30cl9qfl2a6ricysr6jn8-netpbm-10.99.3-bin \
+nix-store -r /nix/store/r50pd6iv6ds3a1h6vfkddxb22kclv1jl-netpbm-11.0.0-bin \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -112,12 +112,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A netpbm https://github.com/r-ryantm/nixpkgs/archive/cbceb17a2f5e84cd57769276248fb296235ddcda.tar.gz
+nix-build -A netpbm https://github.com/r-ryantm/nixpkgs/archive/38a20cfcb850a2879b8e0cf3d1f137e094800d17.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4xxpsgl6maa30cl9qfl2a6ricysr6jn8-netpbm-10.99.3-bin
-ls -la /nix/store/4xxpsgl6maa30cl9qfl2a6ricysr6jn8-netpbm-10.99.3-bin/bin
+ls -la /nix/store/r50pd6iv6ds3a1h6vfkddxb22kclv1jl-netpbm-11.0.0-bin
+ls -la /nix/store/r50pd6iv6ds3a1h6vfkddxb22kclv1jl-netpbm-11.0.0-bin/bin
 ```
 ---
 
