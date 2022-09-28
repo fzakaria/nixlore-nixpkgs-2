@@ -1,255 +1,31 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Daniel Barter" <danielbarter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libadw, gtk4, gtkmm4: update; libpanel init at 1.0.1
+Subject: [PATCH 1/1] cc-wrapper:fixing library location
 Date: Wed, 28 Sep 2022 16:08:46 +0000
-Message-ID: <193125.c1261135332@nixpkgs.nixlore.dev>
-In-Reply-To: <193125@nixpkgs.nixlore.dev>
-References: <193125@nixpkgs.nixlore.dev>
+Message-ID: <193355.patch.b1663524b470@nixpkgs.nixlore.dev>
+In-Reply-To: <193355@nixpkgs.nixlore.dev>
+References: <193355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193125#issuecomment-1261135332
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193355/commits/b1663524b470433e54d26db8c1264fa0b69da20e
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  10 packages marked as broken and skipped:
-
-- gnome.gnome-books
-- gnome.gnome-desktop
-- gnome.gnome-documents
-- libsForQt512.kdeplasma-addons
-- libsForQt512.plasma-desktop
-- libsForQt514.kdeplasma-addons
-- libsForQt514.plasma-desktop
-- pantheon.evince
-- pantheon.file-roller
-- xmonad_log_applet
-
-  224 packages built:
-
-- adapta-gtk-theme
-- almanah
-- amberol
-- ashpd-demo
-- authenticator
-- bada-bib
-- banking
-- baobab (gnome.baobab)
-- blanket
-- cambalache
-- celluloid
-- chatty
-- chrome-gnome-shell
-- clapper
-- colord-gtk4
-- contrast
-- czkawka
-- d-spy
-- deja-dup
-- denemo
-- dialect
-- dippi
-- dropbox-cli
-- easyeffects
-- eiciel
-- emacsPackages.ac-mozc
-- emacsPackages.mozc
-- emacsPackages.mozc-cand-posframe
-- emacsPackages.mozc-im
-- emacsPackages.mozc-popup
-- emacsPackages.mozc-temp
-- empathy (gnome.empathy)
-- emulsion-palette
-- enlightenment.econnman
-- enlightenment.ecrire
-- enlightenment.efl
-- enlightenment.enlightenment
-- enlightenment.ephoto
-- enlightenment.evisum
-- enlightenment.rage
-- enlightenment.terminology
-- eolie
-- eos-installer
-- epiphany (gnome.epiphany)
-- evince (gnome.evince)
-- evolution
-- evolution-ews
-- evolutionWithPlugins
-- eyedropper
-- fcitx5-gtk
-- fcitx5-with-addons
-- fractal
-- fractal-next
-- fragments
-- giara
-- glom
-- gnome-console
-- gnome-desktop
-- gnome-firmware
-- gnome-frog
-- gnome-obfuscate
-- gnome-secrets
-- gnome-solanum
-- gnome-text-editor
-- gnome-tour
-- gnome.cheese
-- gnome.eog
-- gnome.file-roller
-- gnome.ghex
-- gnome.gnome-applets
-- gnome.gnome-bluetooth
-- gnome.gnome-calculator
-- gnome.gnome-calendar
-- gnome.gnome-characters
-- gnome.gnome-chess
-- gnome.gnome-clocks
-- gnome.gnome-contacts
-- gnome.gnome-control-center
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-font-viewer
-- gnome.gnome-initial-setup
-- gnome.gnome-music
-- gnome.gnome-panel
-- gnome.gnome-session
-- gnome.gnome-settings-daemon
-- gnome.gnome-settings-daemon338 (pantheon.gnome-settings-daemon)
-- gnome.gnome-shell
-- gnome.gnome-software
-- gnome.gnome-sound-recorder
-- gnome.gnome-terminal
-- gnome.gnome-todo
-- gnome.gnome-tweaks
-- gnome.gnome-user-share
-- gnome.gnome-weather
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter338 (pantheon.mutter)
-- gnome.nautilus
-- gnome.nautilus-python
-- networkmanager-fortisslvpn (gnome.networkmanager-fortisslvpn)
-- networkmanager-l2tp (gnome.networkmanager-l2tp)
-- networkmanager-openconnect (gnome.networkmanager-openconnect)
-- networkmanager-openvpn (gnome.networkmanager-openvpn)
-- networkmanager-vpnc (gnome.networkmanager-vpnc)
-- gnome.polari
-- gnome.sushi
-- gnome.totem
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.system-monitor
-- gotktrix
-- gssdp-tools
-- gtk4
-- gtkmm4
-- gtksourceview5
-- haskellPackages.gi-ibus
-- helvum
-- ibus
-- ibus-engines.anthy
-- ibus-engines.hangul
-- ibus-engines.kkc
-- ibus-engines.libpinyin
-- ibus-engines.libthai
-- ibus-engines.m17n
-- ibus-engines.mozc
-- ibus-engines.rime
-- ibus-engines.table
-- ibus-engines.table-chinese
-- ibus-engines.table-others
-- ibus-engines.typing-booster
-- ibus-engines.typing-booster-unwrapped
-- ibus-engines.uniemoji
-- ibus-qt
-- ibus-with-plugins
-- icon-library
-- image-roll
-- iwgtk
-- junction
-- khronos
-- kooha
-- libadwaita
-- libgnome-games-support_2_0
-- libhandy_0
-- libnma-gtk4
-- libpanel
-- libportal-gtk4
-- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
-- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
-- libsForQt5_openssl_1_1.kdeplasma-addons
-- libsForQt5_openssl_1_1.plasma-desktop
-- libshumate
-- lutris
-- lutris-free
-- lutris-unwrapped
-- megapixels
-- metadata-cleaner
-- mlterm
-- mojave-gtk-theme
-- monitor
-- mousai
-- nautilus-open-any-terminal
-- netease-cloud-music-gtk
-- networkmanager-sstp
-- networkmanager_strongswan
-- notejot
-- openbangla-keyboard
-- opera
-- pantheon.elementary-calculator
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-music
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- pantheon.gala
-- pantheon.granite7
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- pika-backup
-- polychromatic
-- process-viewer
-- python310Packages.pythonefl
-- python39Packages.pythonefl
-- ripdrag
-- rnote
-- shortwave
-- showmethekey
-- snippetpixie
-- spot
-- squeekboard
-- symbolic-preview
-- video-trimmer
-- vimix-gtk-themes
-- warp
-- webkitgtk_5_0
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-- wrapGAppsHook4
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- zrythm
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 14cd1d431391..2abc56c5623f 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -306,7 +306,7 @@ stdenv.mkDerivation {
+ 
+       echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
+       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
+-      echo "-L${gccForLibs.lib}/${targetPlatform.config}/lib" >> $out/nix-support/cc-ldflags
++      echo "-L${gccForLibs.lib}/lib" >> $out/nix-support/cc-ldflags
+     ''
+ 
+     # TODO We would like to connect this to `useGccForLibs`, but we cannot yet
