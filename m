@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-22.05] protobuf3_19: 3.19.4 -> 3.19.5
-Date: Wed, 28 Sep 2022 17:14:20 +0000
-Message-ID: <193367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf3_19: 3.19.4 -> 3.19.5
+Date: Wed, 28 Sep 2022 17:14:21 +0000
+Message-ID: <193367.patch.0621122787fd@nixpkgs.nixlore.dev>
+In-Reply-To: <193367@nixpkgs.nixlore.dev>
+References: <193367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193367/commits/0621122787fd1e9ceed95fb21727ae7f48781b2e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,20 @@ https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-8gq9-2x98-w
 
 Fixes: CVE-2022-1941
 (cherry picked from commit c9b98fe8b18d90d37b2316712ae61099a6bf3707)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193367
-base-commit: e08312fa0c661b92709cd4cac790eabc5d7bd50b
+ pkgs/development/libraries/protobuf/3.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/3.19.nix b/pkgs/development/libraries/protobuf/3.19.nix
+index e47bb62e736a..8e8674f15041 100644
+--- a/pkgs/development/libraries/protobuf/3.19.nix
++++ b/pkgs/development/libraries/protobuf/3.19.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }:
+ 
+ callPackage ./generic-v3.nix {
+-  version = "3.19.4";
+-  sha256 = "sha256-mxQ8XonVgctfaNAyd3vqQHMLHVnkjBa9EObk47vxH24=";
++  version = "3.19.5";
++  sha256 = "sha256-C5ZfPXHtUtNjPGS4tbswCwVH1gjd6A64KtIR16DgHzQ=";
+ }
