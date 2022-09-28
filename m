@@ -1,29 +1,25 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
-Date: Wed, 28 Sep 2022 02:26:56 +0000
-Message-ID: <193248.rc981882161@nixpkgs.nixlore.dev>
-In-Reply-To: <193248.rc981779706@nixpkgs.nixlore.dev>
-References: <193248@nixpkgs.nixlore.dev> <193248.rc981779706@nixpkgs.nixlore.dev>
+Date: Wed, 28 Sep 2022 02:34:25 +0000
+Message-ID: <193248.rc981885195@nixpkgs.nixlore.dev>
+In-Reply-To: <193248.patch.f15117a8740a@nixpkgs.nixlore.dev>
+References: <193248@nixpkgs.nixlore.dev> <193248.patch.f15117a8740a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#discussion_r981882161
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#discussion_r981885195
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
-> @@ -104,5 +111,10 @@ let
-> [...]
+> diff --git a/pkgs/common-updater/git-updater.nix b/pkgs/common-updater/git-updater.nix
+> @@ -3,9 +3,9 @@
+>  , common-updater-scripts
+>  }:
 >  
-> -in
-> -[ updateScript pname version attrPath versionLister ignoredVersions rev-prefix odd-unstable patchlevel-unstable ]
-> +in {
-> +  name = "generic-update-script";
-> +  command = [ updateScript name pname version attrPath versionLister ignoredVersions rev-prefix odd-unstable patchlevel-unstable ];
-> +  supportedFeatures = [
-> +    "commit"
+> -{ pname
+> -, version
+> -, attrPath ? pname
+> +{ pname ? ""
 
-Then the commit feature should not be enabled, because the update script does not provide the commit message on stdout.
-
-Removed the commit feature.
+There are still empty strings as nulls in other files.
