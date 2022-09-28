@@ -1,57 +1,53 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corrscope: 0.8.0 -> 0.8.1
-Date: Wed, 28 Sep 2022 14:33:39 +0000
-Message-ID: <193339.patch.406e24aa197c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] corrscope: Add meta.mainProgram & version test
+Date: Wed, 28 Sep 2022 14:33:40 +0000
+Message-ID: <193339.patch.186967409006@nixpkgs.nixlore.dev>
 In-Reply-To: <193339@nixpkgs.nixlore.dev>
 References: <193339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193339/commits/406e24aa197caad8ecb1e417615761520a8b928b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193339/commits/1869674090060486b671f8d98c144fb6b1cabe8b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/corrscope/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/video/corrscope/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
-index c254ab6957d9..d84d86436a83 100644
+index d84d86436a83..36878980b048 100644
 --- a/pkgs/applications/video/corrscope/default.nix
 +++ b/pkgs/applications/video/corrscope/default.nix
-@@ -9,23 +9,23 @@
+@@ -5,6 +5,8 @@
+ , wrapQtAppsHook
+ , ffmpeg
+ , qtbase
++, testers
++, corrscope
+ }:
  
  mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "corrscope";
--  version = "0.8.0";
-+  version = "0.8.1";
-   format = "pyproject";
+@@ -57,6 +59,14 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     )
+   '';
  
-   src = fetchFromGitHub {
-     owner = "corrscope";
-     repo = "corrscope";
-     rev = version;
--    sha256 = "1wdla4ryif1ss37aqi61lcvzddvf568wyh5s3xv1lrryh4al9vpd";
-+    sha256 = "sha256-pS7upOYZAjgR3lWxny8TNZEj3Rrbg+L90ANZWFO9UPQ=";
++  passthru.tests.version = testers.testVersion {
++    package = corrscope;
++    # Tries writing to
++    # - $HOME/.local/share/corrscope on Linux
++    # - $HOME/Library/Application Support/corrscope on Darwin
++    command = "env HOME=$TMPDIR ${lib.getExe corrscope} --version";
++  };
++
+   meta = with lib; {
+     description = "Render wave files into oscilloscope views, featuring advanced correlation-based triggering algorithm";
+     longDescription = ''
+@@ -70,5 +80,6 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ OPNA2608 ];
+     platforms = platforms.all;
++    mainProgram = "corr";
    };
- 
-   pythonRelaxDeps = [ "attrs" ];
- 
-   nativeBuildInputs = [
--    python3Packages.pythonRelaxDepsHook
-     wrapQtAppsHook
-   ] ++ (with python3Packages; [
-     poetry-core
-+    pythonRelaxDepsHook
-   ]);
- 
-   buildInputs = [
-@@ -35,6 +35,7 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3Packages; [
-     appdirs
-+    appnope
-     atomicwrites
-     attrs
-     click
+ }
