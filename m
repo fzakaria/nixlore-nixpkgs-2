@@ -1,17 +1,32 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang++ should not statically link with the standard C++ library by default
-Date: Wed, 28 Sep 2022 16:09:26 +0000
-Message-ID: <192665.c1261136190@nixpkgs.nixlore.dev>
-In-Reply-To: <192665@nixpkgs.nixlore.dev>
-References: <192665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hatch-nodejs-version: init at 0.3.0
+Date: Wed, 28 Sep 2022 17:00:53 +0000
+Message-ID: <193032.rc982659163@nixpkgs.nixlore.dev>
+In-Reply-To: <193032.patch.ea8d67487c9b@nixpkgs.nixlore.dev>
+References: <193032@nixpkgs.nixlore.dev> <193032.patch.ea8d67487c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192665#issuecomment-1261136190
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193032#discussion_r982659163
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should do the trick: https://github.com/NixOS/nixpkgs/pull/193355. I am a little worried about cross compilation, but will check that out.
+> diff --git a/pkgs/development/python-modules/hatch-nodejs-version/default.nix b/pkgs/development/python-modules/hatch-nodejs-version/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    hatchling
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    hatchling
+> +  ];
 
-I need to build it locally, so should know by the end of the day
+should only need one of these, assuming it's a python package
+```suggestion
+  propagatedBuildInputs = [
+    hatchling
+  ];
+```
