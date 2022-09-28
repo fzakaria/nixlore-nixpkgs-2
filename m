@@ -1,19 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.1.7 -> 2.1.8
-Date: Wed, 28 Sep 2022 10:41:23 +0000
-Message-ID: <193104.c1260720421@nixpkgs.nixlore.dev>
-In-Reply-To: <193104@nixpkgs.nixlore.dev>
-References: <193104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add documentation for the pkgs.portableService tool
+Date: Wed, 28 Sep 2022 10:41:35 +0000
+Message-ID: <193081.r1123449958@nixpkgs.nixlore.dev>
+In-Reply-To: <193081@nixpkgs.nixlore.dev>
+References: <193081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193104#issuecomment-1260720421
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193081#pullrequestreview-1123449958
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 test built:
+The technical information is correct and at an appropriate level of detail for the nixpkgs documentation.
 
-- nixosTests.iscsi-root
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
