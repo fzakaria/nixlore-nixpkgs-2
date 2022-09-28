@@ -1,17 +1,29 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: init
-Date: Sun, 25 Sep 2022 09:23:32 +0000
-Message-ID: <174975.c1257154611@nixpkgs.nixlore.dev>
-In-Reply-To: <174975@nixpkgs.nixlore.dev>
-References: <174975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: init at 3.1.11
+Date: Wed, 28 Sep 2022 10:06:48 +0000
+Message-ID: <174802.rc982209610@nixpkgs.nixlore.dev>
+In-Reply-To: <174802.patch.3027e0be1b75@nixpkgs.nixlore.dev>
+References: <174802@nixpkgs.nixlore.dev> <174802.patch.3027e0be1b75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174975#issuecomment-1257154611
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174802#discussion_r982209610
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this creates a policy which prevents the settings from being overridden, which could be useful to an organisation.
+> diff --git a/pkgs/applications/audio/ossia-score/default.nix b/pkgs/applications/audio/ossia-score/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +, qtdeclarative
+> +, qtquickcontrols2
+> +, qtserialport
+> +# TODO: not part of Qt5?
+> +# , qtshadertools
+> +, qtsvg
+> +, qtwebsockets
+> +, suil
 
-There is already a module like this for Chromium so I think it makes sense to add the Firefox equivalent.
+```suggestion
+, suil-qt5
+```
