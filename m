@@ -1,23 +1,24 @@
-From: "unbel13ver" <unbel13ver@users.noreply.github.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/default.nix: add efiArch suffixes
-Date: Wed, 28 Sep 2022 08:53:49 +0000
-Message-ID: <193175.rc982133256@nixpkgs.nixlore.dev>
-In-Reply-To: <193175.rc981323718@nixpkgs.nixlore.dev>
-References: <193175@nixpkgs.nixlore.dev> <193175.rc981323718@nixpkgs.nixlore.dev>
+Subject: Packaging request: Xfce4-time-out-plugin
+Date: Wed, 28 Sep 2022 08:55:42 +0000
+Message-ID: <193299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193175#discussion_r982133256
-X-GitHub-Login: unbel13ver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193299
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -53,6 +53,8 @@ let
->        image = "/boot/${config.system.boot.loader.kernelFile}";
->        initrd = "/boot/initrd";
->      };
-> +
-> +  targetArch = (config.boot.loader.grub.forcei686 ? "ia32") or stdenv.hostPlatform.efiArch;
+**Project description**
+Xfce4-time-out-plugin makes it possible to take periodical breaks from the computer at user-configurable intervals. During breaks it locks your screen for a period specified by the user. It optionally allows you to postpone breaks for a certain time.
 
-Hmm, interesting... I tested that and it has worked... But your option is more "readable", so let's use it.
+**Metadata**
+
+* homepage URL: https://docs.xfce.org/panel-plugins/xfce4-time-out-plugin
+* source URL: https://gitlab.xfce.org/panel-plugins/xfce4-time-out-plugin
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193299
