@@ -1,32 +1,44 @@
-From: "maxhille" <maxhille@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidStudioPackages.{stable,canary}: update
-Date: Tue, 27 Sep 2022 18:53:17 +0000
-Message-ID: <191940.c1259919815@nixpkgs.nixlore.dev>
-In-Reply-To: <191940@nixpkgs.nixlore.dev>
-References: <191940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cool-retro-term 1.1.1 -> 1.2.0
+Date: Wed, 28 Sep 2022 02:41:58 +0000
+Message-ID: <191829.rc981888496@nixpkgs.nixlore.dev>
+In-Reply-To: <191829.patch.d33d55c2b2c0@nixpkgs.nixlore.dev>
+References: <191829@nixpkgs.nixlore.dev> <191829.patch.d33d55c2b2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191940#issuecomment-1259919815
-X-GitHub-Login: maxhille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191829#discussion_r981888496
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been some updates in the meanwhile. Feel free to incorporate them. I would use the suggest feature but I cannot find it.
+> diff --git a/pkgs/applications/terminal-emulators/cool-retro-term/default.nix b/pkgs/applications/terminal-emulators/cool-retro-term/default.nix
+> @@ -1,22 +1,22 @@
+> [...]
+>      rev = version;
+> -    sha256 = "0mird4k88ml6y61hky2jynrjmnxl849fvhsr5jfdlnv0i7r5vwi5";
+> +    sha256 = "PewHLVmo+RTBHIQ/y2FBkgXsIvujYd7u56JdFC10B4c=";
+>    };
+>  
+>    patchPhase = ''
+>      sed -i -e '/qmltermwidget/d' cool-retro-term.pro
+>    '';
+
+I would replace this with the following as a patch file. That way the intent is clear and other patch files can be added. Replacing phases completely like this causes problems in overrides.
+
+`use-system-qmltermwidget.patch`
 
 ```
-  stableVersion = {
-    version = "2021.3.1.16"; # "Android Studio Dolphin (2021.3.1)"
-    sha256Hash = "GnJbWFeG9DuUQzbK9wM2BEbj9LXm4jQFf/Eh5Q75HZo=";
-  };
-  betaVersion = {
-    version = "2022.1.1.11"; # "Android Studio Electic Eel (2022.1.1) Beta 1"
-    sha256Hash = "YQ20VQME9bQ2vOI7RWfA00npewOL3D6y1dGgNnJXnHc=";
-  };
-  latestVersion = { # canary & dev
-    version = "2022.2.1.2"; # "Android Studio Flamingo (2022.2.1) Canary 2"
-    sha256Hash = "hlHlgyl9If2LH4aExpElx0rqmWeoFX+qx4w6RRb5e8U=";
-  };
+diff --git a/cool-retro-term.pro b/cool-retro-term.pro
+index 851f0b4..b24c473 100644
+--- a/cool-retro-term.pro
++++ b/cool-retro-term.pro
+@@ -2,7 +2,6 @@ TEMPLATE = subdirs
+ 
+ CONFIG += ordered
+ 
+-SUBDIRS += qmltermwidget
+ SUBDIRS += app
+ 
+ desktop.files += cool-retro-term.desktop
 ```
-
-~Also, maybe ping the maintainers to get this merged.~ (nevermind)
