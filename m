@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.7 -> 1.11.8
-Date: Wed, 28 Sep 2022 18:04:56 +0000
-Message-ID: <193362.merged.1664388296@nixpkgs.nixlore.dev>
-In-Reply-To: <193362@nixpkgs.nixlore.dev>
-References: <193362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] element-{web,desktop}: 1.11.5 -> 1.11.8
+Date: Wed, 28 Sep 2022 18:07:27 +0000
+Message-ID: <193358.c1261288675@nixpkgs.nixlore.dev>
+In-Reply-To: <193358@nixpkgs.nixlore.dev>
+References: <193358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193358#issuecomment-1261288675
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f267bdfbe31b01eb82ca36a27e67f159a4a2f3e.
+Picked the 1.11.8 update.
