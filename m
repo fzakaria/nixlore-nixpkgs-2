@@ -1,27 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpcio: 1.48.1 -> 1.49.1
-Date: Wed, 28 Sep 2022 22:03:40 +0000
-Message-ID: <193352.rc982898503@nixpkgs.nixlore.dev>
-In-Reply-To: <193352.patch.7399b9f0cf95@nixpkgs.nixlore.dev>
-References: <193352@nixpkgs.nixlore.dev> <193352.patch.7399b9f0cf95@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheKafka: 2.8.1 -> 2.8.2
+Date: Wed, 28 Sep 2022 22:04:25 +0000
+Message-ID: <193408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193352#discussion_r982898503
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193408
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/abseil-cpp/202206.nix b/pkgs/development/libraries/abseil-cpp/202206.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    hash = "sha256-Od1FZOOWEXVQsnZBwGjDIExi6LdYtomyL0STR44SsG8=";
-> +  };
-> +
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-> +  ] ++ lib.optionals (cxxStandard != null) [
-> +    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
-> +  ];
+###### Description of changes
 
-I understand this was carried over from the previous abseil expression. But, I'm not sure how I feel about this, it should probably be the responsibility of upstream to determine what C++ standard they require.
+https://nvd.nist.gov/vuln/detail/CVE-2022-34917
+
+2.7 (`apacheKafka_2_7`) apparently not vulnerable.
+
+Longer term we need to review #185169 which seemed to get bogged down.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193408
+base-commit: fc77dfcdebf2d996567702b7a0f318d80435a0e1
