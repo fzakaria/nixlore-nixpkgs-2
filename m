@@ -1,41 +1,66 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildVimPlugin: don't set rtp attribute
-Date: Thu, 29 Sep 2022 14:18:45 +0000
-Message-ID: <193529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildVimPlugin: don't set rtp attribute
+Date: Thu, 29 Sep 2022 14:18:46 +0000
+Message-ID: <193529.patch.20f1b2d93f4e@nixpkgs.nixlore.dev>
+In-Reply-To: <193529@nixpkgs.nixlore.dev>
+References: <193529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193529/commits/20f1b2d93f4ef2fb187f8cb70a0b17c300ca464d
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See #192733 for background information.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193529
-base-commit: d1c3b52ca9fe51cc270fa06c25056ad64402ab15
+ pkgs/applications/editors/vim/plugins/build-vim-plugin.nix | 4 +---
+ pkgs/applications/editors/vim/plugins/vim-utils.nix        | 4 ++--
+ pkgs/applications/editors/vim/vimacs.nix                   | 2 +-
+ 3 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index 9e7bb1be2d5c..b9c1fe4d06b6 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -36,9 +36,7 @@ rec {
+         runHook postInstall
+       '';
+     });
+-    in toVimPlugin(drv.overrideAttrs(oa: {
+-      rtp = "${drv}";
+-    }));
++    in toVimPlugin drv;
+ 
+   buildVimPluginFrom2Nix = attrs: buildVimPlugin ({
+     # vim plugins may override this
+diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+index c80dcb80949a..6af1af6693b3 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+@@ -251,10 +251,10 @@ let
+       */
+       plugImpl =
+       ''
+-        source ${vimPlugins.vim-plug.rtp}/plug.vim
++        source ${vimPlugins.vim-plug}/plug.vim
+         silent! call plug#begin('/dev/null')
+ 
+-        '' + (lib.concatMapStringsSep "\n" (pkg: "Plug '${pkg.rtp}'") plug.plugins) + ''
++        '' + (lib.concatMapStringsSep "\n" (pkg: "Plug '${pkg}'") plug.plugins) + ''
+ 
+         call plug#end()
+       '';
+diff --git a/pkgs/applications/editors/vim/vimacs.nix b/pkgs/applications/editors/vim/vimacs.nix
+index 6eb995f86e06..f8a087cbe6ee 100644
+--- a/pkgs/applications/editors/vim/vimacs.nix
++++ b/pkgs/applications/editors/vim/vimacs.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+       --replace '-gvim}' '-@bin@/bin/vim -g}' \
+       --replace '--cmd "let g:VM_Enabled = 1"' \
+                 '--cmd "let g:VM_Enabled = 1" --cmd "set rtp^=@rtp@" ${vimacsExtraArgs}' \
+-      --replace @rtp@ ${vimPlugins.vimacs.rtp} \
++      --replace @rtp@ ${vimPlugins.vimacs} \
+       --replace @bin@ ${vimPackage}
+     for prog in vm gvm gvimacs vmdiff vimacsdiff
+     do
