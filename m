@@ -1,42 +1,38 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] tbls: 1.56.2 -> 1.56.3
-Date: Thu, 29 Sep 2022 05:40:17 +0000
-Message-ID: <193458.patch.082a7b991b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] drogon: 1.8.0 -> 1.8.1
+Date: Thu, 29 Sep 2022 05:40:18 +0000
+Message-ID: <193458.patch.f7e74df256df@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/082a7b991b9b840a0567122f73caa5111c609eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/f7e74df256df8db7972baa7479cf31c11f45e291
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tbls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/drogon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 83e689a416f6..5e8bfab94dc6 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
+index 26d1692b109c..9cc3503acd6e 100644
+--- a/pkgs/development/libraries/drogon/default.nix
++++ b/pkgs/development/libraries/drogon/default.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.56.2";
-+  version = "1.56.3";
+ stdenv.mkDerivation rec {
+   pname = "drogon";
+-  version = "1.8.0";
++  version = "1.8.1";
  
    src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
+     owner = "drogonframework";
+     repo = "drogon";
      rev = "v${version}";
--    sha256 = "sha256-fJbdZlgegC54OIAbygKO5GzNh6UAuT4OZp7KK+XJhvI=";
-+    hash = "sha256-ll2S9/62MdOcYhTiNM06Ck2UAnZL82CF1YCe3qtJeRo=";
+-    sha256 = "sha256-rpn1TaEdiD/tM8F0Uc7yjF3EFGpu3/hAS0CITraLkMU=";
++    sha256 = "sha256-XzSJABYuZaYlNL12bi0ykQ1OyNsvB1AQiSTBPWiTNYU=";
+     fetchSubmodules = true;
    };
- 
--  vendorSha256 = "sha256-pmnSeQHZEtsshldfq6D/r5pMYA5ivMWkzjOq2/WseYU=";
-+  vendorHash = "sha256-pmnSeQHZEtsshldfq6D/r5pMYA5ivMWkzjOq2/WseYU=";
- 
-   CGO_CFLAGS = [ "-Wno-format-security" ];
  
