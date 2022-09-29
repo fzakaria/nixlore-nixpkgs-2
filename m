@@ -1,91 +1,35 @@
-From: "Thibaut Robert" <thibaut.robert@gmail.com>
+From: "Ivan Shapovalov" <intelfx@intelfx.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] conduktor: init at 2.15.1
-Date: Thu, 29 Sep 2022 05:40:07 +0000
-Message-ID: <193458.patch.365db22b059d@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] make-system-tarball: use `pixz -t`
+Date: Thu, 29 Sep 2022 05:40:08 +0000
+Message-ID: <193458.patch.ac18c55b5698@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/365db22b059dd2e7cf488a7aaf81c458ce6f2d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/ac18c55b5698abac81164d66d5a7eabd1ae66c90
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/conduktor/default.nix | 52 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/misc/conduktor/default.nix
+Pass `-t` to pixz to prevent it from appending an index to the end of
+the uncompressed stream, confusing tools such as `machinectl import-tar`.
 
-diff --git a/pkgs/applications/misc/conduktor/default.nix b/pkgs/applications/misc/conduktor/default.nix
-new file mode 100644
-index 000000000000..32d9e527dd49
---- /dev/null
-+++ b/pkgs/applications/misc/conduktor/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, lib, fetchurl, fetchzip, jdk11, unzip, makeWrapper, makeDesktopItem, copyDesktopItems }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "conduktor";
-+  version = "2.15.1";
-+
-+  src = fetchzip {
-+    url = "https://github.com/conduktor/builds/releases/download/v${version}/Conduktor-linux-${version}.zip";
-+    sha256 = "1kr5yh9piqbl6njsnxgh6jzf3vifw8ja5x4qm4znmzi3r49sw0gx";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
-+
-+  desktopItems = makeDesktopItem {
-+    type = "Application";
-+    name = pname;
-+    desktopName = "Conduktor";
-+    genericName = meta.description;
-+    exec = pname;
-+    icon = fetchurl {
-+      url = "https://github.com/conduktor/builds/raw/v${version}/.github/resources/Conduktor.png";
-+      sha256 = "0s7p74qclvac8xj2m22gfxx5m2c7cf0nqpk5sb049p2wvryhn2j4";
-+    };
-+    comment = "A beautiful and fully-featured desktop client for Apache Kafka";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/applications
-+    mv * $out
-+    wrapProgram "$out/bin/conduktor" --set JAVA_HOME "${jdk11.home}"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Apache Kafka Desktop Client";
-+    longDescription = ''
-+      Conduktor is a GUI over the Kafka ecosystem, to make the development
-+      and management of Apache Kafka clusters as easy as possible.
-+    '';
-+    homepage = "https://www.conduktor.io/";
-+    changelog = "https://www.conduktor.io/changelog/#${version}";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ trobert ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index edc547a7964a..30d94aa8d335 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3726,6 +3726,8 @@ in
- 
-   conda = callPackage ../tools/package-management/conda { };
- 
-+  conduktor = callPackage ../applications/misc/conduktor { };
-+
-   console-bridge = callPackage ../development/libraries/console-bridge { };
- 
-   convbin = callPackage ../tools/misc/convbin { };
+Fixes: #187816
+---
+ nixos/lib/make-system-tarball.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-system-tarball.nix b/nixos/lib/make-system-tarball.nix
+index dab168f4a481..325792f97e8f 100644
+--- a/nixos/lib/make-system-tarball.nix
++++ b/nixos/lib/make-system-tarball.nix
+@@ -22,7 +22,7 @@
+   # Extra tar arguments
+ , extraArgs ? ""
+   # Command used for compression
+-, compressCommand ? "pixz"
++, compressCommand ? "pixz -t"
+   # Extension for the compressed tarball
+ , compressionExtension ? ".xz"
+   # extra inputs, like the compressor to use
