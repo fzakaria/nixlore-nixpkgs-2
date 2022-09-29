@@ -1,27 +1,15 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.radio_beam: update to the latest upstream and fix depends
-Date: Thu, 29 Sep 2022 14:51:00 +0000
-Message-ID: <193223.rc983651698@nixpkgs.nixlore.dev>
-In-Reply-To: <193223.rc982924974@nixpkgs.nixlore.dev>
-References: <193223@nixpkgs.nixlore.dev> <193223.rc982924974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.0244 -> 9.0.0609
+Date: Thu, 29 Sep 2022 14:51:46 +0000
+Message-ID: <193210.merged.1664463106@nixpkgs.nixlore.dev>
+In-Reply-To: <193210@nixpkgs.nixlore.dev>
+References: <193210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193223#discussion_r983651698
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193210
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-astropy-header/default.nix b/pkgs/development/python-modules/pytest-astropy-header/default.nix
-> @@ -37,12 +33,7 @@ buildPythonPackage rec {
-> [...]
->    checkInputs = [
->      pytestCheckHook
-> -    pytest-cov
->      numpy
-> -    scipy
-> -    h5py
-> -    scikitimage
-> -    astropy
-
-You're right. Fixed with bf012b5.
+Merged into master as 8988b8366e8df598ad936076fbad66e2db1baaf7.
