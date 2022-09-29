@@ -1,41 +1,66 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] flashrom: 1.2 -> 1.2.1
-Date: Thu, 29 Sep 2022 18:26:35 +0000
-Message-ID: <193559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashrom: 1.2 -> 1.2.1
+Date: Thu, 29 Sep 2022 18:26:36 +0000
+Message-ID: <193559.patch.6fb9e7401f33@nixpkgs.nixlore.dev>
+In-Reply-To: <193559@nixpkgs.nixlore.dev>
+References: <193559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193559/commits/6fb9e7401f3315dfa7eeb4ad862037bd4e8c99f1
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Work in progress.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193559
-base-commit: e295c223cd6706aec0d7c498cd39272e23605e52
+ pkgs/tools/misc/flashrom/default.nix | 25 ++++++-------------------
+ 1 file changed, 6 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
+index 7f52ccb9c302..21e1c291abd6 100644
+--- a/pkgs/tools/misc/flashrom/default.nix
++++ b/pkgs/tools/misc/flashrom/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl
++{ fetchgit
+ , fetchpatch
+ , stdenv
+ , installShellFiles
+@@ -13,31 +13,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flashrom";
+-  version = "1.2";
++  version = "1.2.1";
+ 
+-  src = fetchurl {
+-    url = "https://download.flashrom.org/releases/flashrom-v${version}.tar.bz2";
+-    sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
++  src = fetchgit {
++    url = "https://review.coreboot.org/flashrom";
++    rev = "89cc73bda5fd181e9fcab2eadf5f80759379c1b3";
++    sha256 = "sha256-7+sGnLH3OUi3CTCfgtcNYZ7vDiXtMx1vE/mHp31QZiM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config installShellFiles ];
+   buildInputs = [ libftdi1 libusb1 pciutils ]
+     ++ lib.optional jlinkSupport libjaylink;
+ 
+-  patches = [
+-    # remove when updating from 1.2
+-    (fetchpatch {
+-      name = "fix-aarch64-build.patch";
+-      url = "https://github.com/flashrom/flashrom/commit/da6b3b70cb852dd8e9f9e21aef95fa83e7f7ab0d.patch";
+-      sha256 = "sha256-fXYDXgT/ik+qtxxFEyJ7/axtycbwLkEg0UD+hzsYEwg=";
+-    })
+-    # fix build with gcc 10
+-    (fetchpatch {
+-      url = "https://github.com/flashrom/flashrom/commit/3a0c1966e4c66f91e6e8551e906b6db38002acb4.patch";
+-      sha256 = "sha256-UfXLefMS20VUc7hk4IXECFbDWEbBnHMGSzOYemTfvjI=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace util/z60_flashrom.rules \
+       --replace "plugdev" "flashrom"
