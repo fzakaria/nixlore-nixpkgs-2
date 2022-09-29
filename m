@@ -1,23 +1,31 @@
-From: "leonvonrabenmond" <leonvonrabenmond@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
-Date: Thu, 29 Sep 2022 10:17:06 +0000
-Message-ID: <186697.c1262071304@nixpkgs.nixlore.dev>
-In-Reply-To: <186697@nixpkgs.nixlore.dev>
-References: <186697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doggo: init at 0.5.4
+Date: Thu, 29 Sep 2022 11:43:28 +0000
+Message-ID: <186894.rc983436616@nixpkgs.nixlore.dev>
+In-Reply-To: <186894.patch.397ad93dd379@nixpkgs.nixlore.dev>
+References: <186894@nixpkgs.nixlore.dev> <186894.patch.397ad93dd379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#issuecomment-1262071304
-X-GitHub-Login: leonvonrabenmond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186894#discussion_r983436616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The best option would be if quarto would just pickup the packages from PATH and they are not set in the wrapper.
+> diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  ldflags = [
+> +    "-w -s"
+> +    "-X main.buildVersion=v${version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    installShellCompletion --cmd doggo --fish --name doggo.fish completions/doggo.fish
+> +    installShellCompletion --cmd doggo --zsh --name _doggo completions/doggo.zsh
 
-If I recall correctly, we did manage to partially get this to work in parts atleast, but the issue was, among others, that some packages did not set their PATHs correctly. 
-
-> For example if I want to use this with Julia
-
-Julia uses the `IJulia` kernel for jupyter, but the sadly, quarto does not find jupyter unless it is installed directly as a python package. We could maybe makes this work if we fix all the PATHs. I believe python3 gets found normally, but I have no clue about R. 
-
-We could either try and fix the jupyter pathing issue or just remove all but it (assuming R is found normally) I guess...
+```suggestion
+    installShellCompletion --cmd doggo \
+      --fish --name doggo.fish completions/doggo.fish \
+      --zsh --name _doggo completions/doggo.zsh
+```
