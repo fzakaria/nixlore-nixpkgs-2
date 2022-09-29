@@ -1,22 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "primeapple" <primeapple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: rename from ipfs
-Date: Tue, 27 Sep 2022 20:30:30 +0000
-Message-ID: <183349.c1260013537@nixpkgs.nixlore.dev>
-In-Reply-To: <183349@nixpkgs.nixlore.dev>
-References: <183349@nixpkgs.nixlore.dev>
+Subject: Re: Add Snowflake automatic SQL formatter
+Date: Thu, 29 Sep 2022 11:20:41 +0000
+Message-ID: <183478.c1262137730@nixpkgs.nixlore.dev>
+In-Reply-To: <183478@nixpkgs.nixlore.dev>
+References: <183478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183349#issuecomment-1260013537
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478#issuecomment-1262137730
+X-GitHub-Login: primeapple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weird that they kept the ipfs binary name though.
-
-Yeah, I found renaming almost everything but not quite very confusing.
-
-> Could you please rebase due to the conflict and I'll gladly merge this.
-
-Done.
-I also updated the dates in `pkgs/top-level/aliases.nix`.
+The Snowflake dialect has been merged into `sql-formatter` within https://github.com/sql-formatter-org/sql-formatter/pull/454
