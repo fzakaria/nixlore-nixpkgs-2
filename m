@@ -1,27 +1,29 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
-Date: Thu, 29 Sep 2022 16:59:44 +0000
-Message-ID: <191231.rc983803335@nixpkgs.nixlore.dev>
-In-Reply-To: <191231.rc982799613@nixpkgs.nixlore.dev>
-References: <191231@nixpkgs.nixlore.dev> <191231.rc982799613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2022.11.11881005 -> 2022.15.12711056
+Date: Thu, 29 Sep 2022 17:07:06 +0000
+Message-ID: <191145.rc983813189@nixpkgs.nixlore.dev>
+In-Reply-To: <191145.rc983069841@nixpkgs.nixlore.dev>
+References: <191145@nixpkgs.nixlore.dev> <191145.rc983069841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r983803335
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191145#discussion_r983813189
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/birdsitelive.nix b/nixos/modules/services/networking/birdsitelive.nix
-> @@ -0,0 +1,442 @@
+> diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+> @@ -41,7 +48,37 @@ vscode-utils.buildVscodeMarketplaceExtension {
 > [...]
-> +    getSubOptions = prefix: prefix ++ [ "_secret" ];
-> +    nestedTypes = {
-> +      _secret = types.str;
-> +    };
-> +  };
+> +    fi
+> +  '';
 > +
-> +  toJsonSec =
-> +    let toJsonSec' = {}@args: v: with builtins;
+>    meta = with lib; {
+> +    description = "A Visual Studio Code extension with rich support for the Python language";
+> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.python";
+> +    homepage = "https://github.com/Microsoft/vscode-python";
+> +    changelog = "https://github.com/microsoft/vscode-python/releases";
 
-Just removing it breaks the code since `args` is used a few lines down. Maybe I am overlooking something, but I don’t see how I could make it work without it.
+> But we don't have a 2022.14.0 version. shrug
+
+That was just an example.
