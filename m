@@ -1,21 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: 1.25.0+k3s1 -> 1.25.2+k3s1
-Date: Thu, 29 Sep 2022 06:04:05 +0000
-Message-ID: <193376.c1261806781@nixpkgs.nixlore.dev>
-In-Reply-To: <193376@nixpkgs.nixlore.dev>
-References: <193376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ehtim: init at 1.2.4
+Date: Thu, 29 Sep 2022 06:04:39 +0000
+Message-ID: <193259.rc983098005@nixpkgs.nixlore.dev>
+In-Reply-To: <193259.rc982912565@nixpkgs.nixlore.dev>
+References: <193259@nixpkgs.nixlore.dev> <193259.rc982912565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193376#issuecomment-1261806781
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193259#discussion_r983098005
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that based on:
+> diff --git a/pkgs/development/python-modules/ehtim/default.nix b/pkgs/development/python-modules/ehtim/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +  patches = [ ./silence.patch ];
+> +
+> +  propagatedBuildInputs = [
+> +    numpy scipy astropy matplotlib ephem h5py pandas requests future
+> +  ];
+> +
+> +  doCheck = false;
 
-https://github.com/k3s-io/k3s/compare/v1.25.0+k3s1...v1.25.2+k3s1
-https://github.com/k3s-io/k3s/issues/1797
-https://github.com/k3s-io/k3s/issues/1382
-
-Tests may be borked *before* this update.
+Upstream does not have many tests and virtually all of them require additional data. I cannot even run the tests myself. Also something that needs to be discussed with upstream.
