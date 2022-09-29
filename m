@@ -1,29 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inkscape-extensions.living_hinge: init at unstable-2020-01-21
-Date: Thu, 29 Sep 2022 07:30:10 +0000
-Message-ID: <193431.rc983163536@nixpkgs.nixlore.dev>
-In-Reply-To: <193431.patch.04836fa52f85@nixpkgs.nixlore.dev>
-References: <193431@nixpkgs.nixlore.dev> <193431.patch.04836fa52f85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faketty: init at 1.0.10
+Date: Thu, 29 Sep 2022 07:33:23 +0000
+Message-ID: <193440.c1261882595@nixpkgs.nixlore.dev>
+In-Reply-To: <193440@nixpkgs.nixlore.dev>
+References: <193440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193431#discussion_r983163536
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193440#issuecomment-1261882595
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/extensions.nix b/pkgs/applications/graphics/inkscape/extensions.nix
-> @@ -8,6 +8,38 @@
-> [...]
-> +      find "$out/share/inkscape/extensions/" -name "*.py" -exec chmod +x {} \;
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    meta = with lib; {
-> +      description = "This is an extension for creating living hinges in Inkscape.";
-> +      homepage = "https://github.com/lifelike/hexmapextension";
+Result of `nixpkgs-review pr 193440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      homepage = "https://github.com/stogo/Inkscape_LivingHinge"
-```
+  1 package built:
+
+- faketty
