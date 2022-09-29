@@ -1,25 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
-Date: Thu, 29 Sep 2022 11:41:45 +0000
-Message-ID: <193248.rc983435099@nixpkgs.nixlore.dev>
-In-Reply-To: <193248.rc981885195@nixpkgs.nixlore.dev>
-References: <193248@nixpkgs.nixlore.dev> <193248.rc981885195@nixpkgs.nixlore.dev>
+Subject: Re: Github runner v2.296.2 failing
+Date: Thu, 29 Sep 2022 11:44:51 +0000
+Message-ID: <193507.c1262161340@nixpkgs.nixlore.dev>
+In-Reply-To: <193507@nixpkgs.nixlore.dev>
+References: <193507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#discussion_r983435099
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193507#issuecomment-1262161340
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/git-updater.nix b/pkgs/common-updater/git-updater.nix
-> @@ -3,9 +3,9 @@
->  , common-updater-scripts
->  }:
->  
-> -{ pname
-> -, version
-> -, attrPath ? pname
-> +{ pname ? ""
-
-Done.
+This issue happens when you `config.sh remove` the runner. Simple workaround: Add a new runner on the Github settings page of your repo as the former incantation will remove the one that you configured already.
