@@ -1,39 +1,45 @@
-From: "Solene Rapenne" <solene.rapenne@tweag.io>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] makefile2graph: unstable-2018-01-03 -> 2021.11.06
-Date: Thu, 29 Sep 2022 05:40:37 +0000
-Message-ID: <193458.patch.5dd4efaf9545@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] gopass: 1.14.7 -> 1.14.8
+Date: Thu, 29 Sep 2022 05:40:38 +0000
+Message-ID: <193458.patch.c94e8a2ee382@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/5dd4efaf95453f4201245f0888948df07040d3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/c94e8a2ee3829f60a80c9cf021bb5e68af6ba3e0
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/gopasspw/gopass/releases/tag/v1.14.8
 ---
- pkgs/development/tools/analysis/makefile2graph/default.nix | 6 +++---
+ pkgs/tools/security/gopass/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/makefile2graph/default.nix b/pkgs/development/tools/analysis/makefile2graph/default.nix
-index 5c286e629547..dea310ede42e 100644
---- a/pkgs/development/tools/analysis/makefile2graph/default.nix
-+++ b/pkgs/development/tools/analysis/makefile2graph/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index aaeb6a5e38ad..3ed4c71a5db1 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -13,7 +13,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "makefile2graph";
--  version = "unstable-2018-01-03";
-+  version = "2021.11.06";
+ buildGoModule rec {
+   pname = "gopass";
+-  version = "1.14.7";
++  version = "1.14.8";
  
-   src = fetchFromGitHub {
-     owner = "lindenb";
-     repo = "makefile2graph";
--    rev = "61fb95a5ba91c20236f5e4deb11127c34b47091f";
--    sha256 = "07hq40bl48i8ka35fcciqcafpd8k9rby1wf4vl2p53v0665xaghr";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-4jyftC0eCJ13X/L4uEWhT5FA5/UXUmSHSoba89GSySQ=";
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+@@ -21,10 +21,10 @@ buildGoModule rec {
+     owner = "gopasspw";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-MPKEz+tX07Vi59co8qUEnDmm02WoNdqIEyzkH06He2U=";
++    hash = "sha256-i8hnMRwFrJOS8eNKgNMzyh7XsbEyMLTQeJJxZAMcV+A=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  vendorHash = "sha256-qL97uRDvrDEgNsAMfdrs4EKsQPvypZqYbLrV27wXsyM=";
++  vendorHash = "sha256-IJj9md86MHPa32QHEMEsBRpv0L8xs6oDOT/tCs4ZpFk=";
+ 
+   subPackages = [ "." ];
+ 
