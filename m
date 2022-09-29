@@ -1,118 +1,76 @@
-From: "zendo" <linzway@qq.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gnome-decoder: init at 0.3.1
-Date: Thu, 29 Sep 2022 05:40:51 +0000
-Message-ID: <193458.patch.4b19b9590877@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pagsuite: init at 1.80
+Date: Thu, 29 Sep 2022 05:40:52 +0000
+Message-ID: <193458.patch.428cdfb60904@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/4b19b95908778fd2a382fe808d381e6c9a0cc8cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/428cdfb60904194b608fc5a84c53ba02ad7ca784
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/gnome-decoder/default.nix        | 76 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/applications/graphics/gnome-decoder/default.nix
+ .../science/math/pagsuite/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/science/math/pagsuite/default.nix
 
-diff --git a/pkgs/applications/graphics/gnome-decoder/default.nix b/pkgs/applications/graphics/gnome-decoder/default.nix
+diff --git a/pkgs/applications/science/math/pagsuite/default.nix b/pkgs/applications/science/math/pagsuite/default.nix
 new file mode 100644
-index 000000000000..7ae618736ca1
+index 000000000000..e8ae3318eeba
 --- /dev/null
-+++ b/pkgs/applications/graphics/gnome-decoder/default.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/applications/science/math/pagsuite/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
-+, clangStdenv
-+, fetchFromGitLab
-+, libclang
-+, rustPlatform
-+, meson
-+, ninja
-+, pkg-config
-+, glib
-+, gtk4
-+, libadwaita
-+, zbar
-+, sqlite
-+, pipewire
-+, gstreamer
-+, gst-plugins-base
-+, gst-plugins-bad
-+, wrapGAppsHook4
-+, appstream-glib
-+, desktop-file-utils
++, stdenv
++, fetchzip
++, cmake
++, gmp
++, scalp
 +}:
 +
-+clangStdenv.mkDerivation rec {
-+  pname = "gnome-decoder";
-+  version = "0.3.1";
++stdenv.mkDerivation rec {
++  pname = "pagsuite";
++  version = "1.80";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "decoder";
-+    rev = version;
-+    hash = "sha256-WJIOaYSesvLmOzF1Q6o6aLr4KJanXVaNa+r+2LlpKHQ=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-RMHVrv/0q42qFUXyd5BSymzx+BxiyqTX0Jzmxnlhyr4=";
++  src = fetchzip {
++    url = "https://gitlab.com/kumm/pagsuite/-/raw/master/releases/pagsuite_${lib.replaceStrings ["."] ["_"] version}.zip";
++    sha256 = "sha256-JuRuDPhKKBGz8jUBkZcZW5s2berOewjsPNR/n7kuofY=";
++    stripRoot = false;
++    postFetch = ''
++      mv $out/pagsuite*/* $out
++    '';
 +  };
 +
 +  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+    appstream-glib
-+    desktop-file-utils
-+  ] ++ (with rustPlatform; [
-+    rust.cargo
-+    rust.rustc
-+    cargoSetupHook
-+  ]);
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    libadwaita
-+    zbar
-+    sqlite
-+    pipewire
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-bad
++    cmake
 +  ];
 +
-+  LIBCLANG_PATH = "${libclang.lib}/lib";
++  buildInputs = [
++    gmp
++    scalp
++  ];
 +
 +  meta = with lib; {
-+    description = "Scan and Generate QR Codes";
-+    homepage = "https://gitlab.gnome.org/World/decoder";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    mainProgram = "decoder";
-+    maintainers = with maintainers; [ zendo ];
++    description = "Optimization tools for the (P)MCM problem";
++    homepage = "https://gitlab.com/kumm/pagsuite";
++    maintainers = with maintainers; [ wegank ];
++    license = licenses.unfree;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b9c2055deea..960593a17290 100644
+index ac055c3ff4c6..12584c764a5b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6696,6 +6696,11 @@ with pkgs;
+@@ -35323,6 +35323,8 @@ with pkgs;
  
-   gnome-desktop = callPackage ../development/libraries/gnome-desktop { };
+   bcal = callPackage ../applications/science/math/bcal { };
  
-+  gnome-decoder = callPackage ../applications/graphics/gnome-decoder {
-+     inherit (gst_all_1) gstreamer gst-plugins-base;
-+     gst-plugins-bad = gst_all_1.gst-plugins-bad.override { enableZbar = true; };
-+  };
++  pagsuite = callPackage ../applications/science/math/pagsuite { };
 +
-   gnome-feeds = callPackage ../applications/networking/feedreaders/gnome-feeds {};
+   pspp = callPackage ../applications/science/math/pspp { };
  
-   gnome-keysign = callPackage ../tools/security/gnome-keysign { };
+   ssw = callPackage ../applications/misc/ssw { };
