@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica: repeatedly having to add `Mathematica_13.1.0_BNDL_LINUX.sh` to nix store is annoying
-Date: Thu, 29 Sep 2022 13:25:56 +0000
-Message-ID: <192886.c1262280172@nixpkgs.nixlore.dev>
-In-Reply-To: <192886@nixpkgs.nixlore.dev>
-References: <192886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
+Date: Thu, 29 Sep 2022 14:19:56 +0000
+Message-ID: <192733.c1262354963@nixpkgs.nixlore.dev>
+In-Reply-To: <192733@nixpkgs.nixlore.dev>
+References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192886#issuecomment-1262280172
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1262354963
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 You mean the environment variable `MATHEMATICA` makes nix use the path from that variable?
+@teto I created #193529 as an alternative for this PR.
