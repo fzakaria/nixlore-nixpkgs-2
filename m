@@ -1,52 +1,41 @@
-From: "Fionera" <fionera@fionera.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapcast: Add macos support
-Date: Thu, 29 Sep 2022 22:39:14 +0000
-Message-ID: <193595.patch.11b5e0c5b740@nixpkgs.nixlore.dev>
-In-Reply-To: <193595@nixpkgs.nixlore.dev>
-References: <193595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmtc: 0.2.14 -> 0.2.15
+Date: Thu, 29 Sep 2022 22:44:50 +0000
+Message-ID: <193596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193595/commits/11b5e0c5b740dbcbff14db0eba1d29053aa3fc1e
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193596
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/snapcast/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
-index f0e5dc9cbb9a..bbaa3fe839b1 100644
---- a/pkgs/applications/audio/snapcast/default.nix
-+++ b/pkgs/applications/audio/snapcast/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, darwin
- , alsa-lib, asio, avahi, boost17x, flac, libogg, libvorbis, soxr
- , aixlog, popl
- , pulseaudioSupport ? false, libpulseaudio
-@@ -22,9 +22,13 @@ stdenv.mkDerivation rec {
-   # not needed
-   buildInputs = [
-     boost17x
--    alsa-lib asio avahi flac libogg libvorbis
-+    asio avahi flac libogg libvorbis
-     aixlog popl soxr
--  ] ++ lib.optional pulseaudioSupport libpulseaudio;
-+  ] ++ lib.optional pulseaudioSupport libpulseaudio
-+  ++ lib.optional stdenv.isLinux alsa-lib
-+  ++ lib.optional stdenv.isDarwin [darwin.apple_sdk.frameworks.IOKit darwin.apple_sdk.frameworks.AudioToolbox];
-+
-+  TARGET=lib.optionalString stdenv.isDarwin "MACOS";
- 
-   # Upstream systemd unit files are pretty awful, so we provide our own in a
-   # NixOS module. It might make sense to get that upstreamed...
-@@ -39,6 +43,7 @@ stdenv.mkDerivation rec {
-     description = "Synchronous multi-room audio player";
-     homepage = "https://github.com/badaix/snapcast";
-     maintainers = with maintainers; [ fpletz ];
-+    platforms = platforms.linux ++ platforms.darwin;
-     license = licenses.gpl3Plus;
-   };
- }
+https://github.com/figsoda/mmtc/compare/v0.2.14...v0.2.15
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193596
+base-commit: a5b65f81919de8becebb2c5797c54b80d9f0afbe
