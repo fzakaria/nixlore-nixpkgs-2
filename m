@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 105.0.5195.127 -> 106.0.5249.62
-Date: Thu, 29 Sep 2022 20:01:22 +0000
-Message-ID: <193411.merged.1664481682@nixpkgs.nixlore.dev>
-In-Reply-To: <193411@nixpkgs.nixlore.dev>
-References: <193411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: 1.25.0+k3s1 -> 1.25.2+k3s1
+Date: Thu, 29 Sep 2022 20:03:28 +0000
+Message-ID: <193376.c1262754659@nixpkgs.nixlore.dev>
+In-Reply-To: <193376@nixpkgs.nixlore.dev>
+References: <193376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193411
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193376#issuecomment-1262754659
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as ec8c0ee845c0e524c1579a18becbb957db134911.
+Maybe something changed in test environment kernel?
+
+Do you have a ARM64 access to run the `k3s check-config`?
