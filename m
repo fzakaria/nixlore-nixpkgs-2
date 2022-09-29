@@ -1,32 +1,107 @@
-From: "Baron Leonardo" <mohamedayman.fcis@zoho.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update description of pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
-Date: Thu, 29 Sep 2022 08:15:30 +0000
-Message-ID: <193477.patch.176727c2e794@nixpkgs.nixlore.dev>
-In-Reply-To: <193477@nixpkgs.nixlore.dev>
-References: <193477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 78 fonts: Fix build after #173430 changed postFetch semantics
+Date: Thu, 29 Sep 2022 08:15:50 +0000
+Message-ID: <193478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193477/commits/176727c2e794f1bdbd7f61f5333ecacb9625b72b
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193478
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: José Romildo Malaquias <malaquias@gmail.com>
----
- .../xfce/panel-plugins/xfce4-time-out-plugin/default.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
+#173430 changed the semantics of fetchzip's postFetch, making it extend rather than replace the default postFetch logic.  This broke many packages, but the automatic checks failed to alert about this because they didn't try to rebuild anything because the output hashes had not changed.
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
-index 3a45d8d82373..6939dc42b31c 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
-@@ -13,7 +13,7 @@ mkXfceDerivation {
-   ];
- 
-   meta = with lib; {
--    description = "Xfce panel plugin acts like pomodoro";
-+    description = "Panel plug-in to take periodical breaks from the computer";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ ] ++ teams.xfce.members;
-   };
+This change fixes 78 fonts -- Free fonts that use fetchzip to fetch a zip file and are not otherwise broken (eg: 404).  There are other packages that still need similar treatment.
+
+I confirmed that all of these fonts are broken before this change and fixed after this change.
+
+This change mechanically restores the previous behaviour.  No hashes are changed.
+
+Example of a build failure before this change (to reproduce more easily, choose a packge not already in your Nix store and build with `--option substituters ""`):
+```
+$ nix-build --option substituters "" . -A inter
+this derivation will be built:
+  /nix/store/a5glk1jsmpdphrsiw1kvq0jk4x5pdxds-inter-3.19.drv
+building '/nix/store/a5glk1jsmpdphrsiw1kvq0jk4x5pdxds-inter-3.19.drv'...
+
+trying https://github.com/rsms/inter/releases/download/v3.19/Inter-3.19.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 21.1M  100 21.1M    0     0  8812k      0  0:00:02  0:00:02 --:--:-- 10.1M
+unpacking source archive /build/Inter-3.19.zip
+error: zip file must contain a single file or directory.
+hint: Pass stripRoot=false; to fetchzip to assume flat list of files.
+error: builder for '/nix/store/a5glk1jsmpdphrsiw1kvq0jk4x5pdxds-inter-3.19.drv' failed with exit code 1;
+       last 9 log lines:
+       >
+       > trying https://github.com/rsms/inter/releases/download/v3.19/Inter-3.19.zip
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > 100 21.1M  100 21.1M    0     0  8812k      0  0:00:02  0:00:02 --:--:-- 10.1M
+       > unpacking source archive /build/Inter-3.19.zip
+       > error: zip file must contain a single file or directory.
+       > hint: Pass stripRoot=false; to fetchzip to assume flat list of files.
+       For full logs, run 'nix log /nix/store/a5glk1jsmpdphrsiw1kvq0jk4x5pdxds-inter-3.19.drv'.
+```
+This package building successfully after this change:
+```
+$ nix-build --option substituters "" . -A inter
+this derivation will be built:
+  /nix/store/caqs123fp3bw9pf69as09wrq4810kc16-inter-3.19.drv
+building '/nix/store/caqs123fp3bw9pf69as09wrq4810kc16-inter-3.19.drv'...
+
+trying https://github.com/rsms/inter/releases/download/v3.19/Inter-3.19.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 21.1M  100 21.1M    0     0  10.3M      0  0:00:02  0:00:02 --:--:-- 11.1M
+Archive:  /build/file
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Bold.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Regular.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-SemiBoldItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Thin.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Light.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-ExtraLightItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Medium.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-SemiBold.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-BlackItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-MediumItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Black.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-Italic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-ExtraBold.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-ThinItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-ExtraLight.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-ExtraBoldItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-BoldItalic.otf
+  inflating: /nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19/share/fonts/opentype/Inter-LightItalic.otf
+/nix/store/yl1mzbsz49pha0ngx9xgvrirjp9h56c9-inter-3.19
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193478
+base-commit: f2518402378a2825ebb750337a1a7adedde1132a
