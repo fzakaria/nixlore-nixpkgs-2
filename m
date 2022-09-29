@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] konf: 0.3.0 -> 0.4.0
-Date: Thu, 29 Sep 2022 05:40:19 +0000
-Message-ID: <193458.patch.f5ea7888776d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] miniaudio: init at unstable-2020-04-20
+Date: Thu, 29 Sep 2022 05:40:20 +0000
+Message-ID: <193458.patch.95b219472566@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/f5ea7888776d839e22930bfea2c69821fc74922c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/95b21947256640b4ac625e1650d0d7ff8be881fb
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/konf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/miniaudio/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/miniaudio/default.nix
 
-diff --git a/pkgs/development/tools/konf/default.nix b/pkgs/development/tools/konf/default.nix
-index dd7e4d2a97b0..a00e66474bd0 100644
---- a/pkgs/development/tools/konf/default.nix
-+++ b/pkgs/development/tools/konf/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
+new file mode 100644
+index 000000000000..3b8be7b149c6
+--- /dev/null
++++ b/pkgs/development/libraries/miniaudio/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++stdenv.mkDerivation rec {
++  pname = "miniaudio";
++  version = "unstable-2020-04-20";
++
++  src = fetchFromGitHub {
++    owner = "mackron";
++    repo = "miniaudio";
++    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
++    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
++  };
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r $src/* $out/
++  '';
++
++  meta = with lib; {
++    description = "Single header audio playback and capture library written in C.";
++    homepage = "https://github.com/mackron/miniaudio";
++    license = licenses.unlicense;
++    maintainers = [ maintainers.jansol ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b104897a0f1b..34f0ba954b45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20727,6 +20727,8 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "konf";
--  version = "0.3.0";
-+  version = "0.4.0";
+   mimalloc = callPackage ../development/libraries/mimalloc { };
  
-   src = fetchFromGitHub {
-     owner = "SimonTheLeg";
-     repo = "konf-go";
-     rev = "v${version}";
--    hash = "sha256-n8WJyihpbtci8Q6zUapwrpTrVZVAS53OpnwAsv6w1FY=";
-+    hash = "sha256-8TXr/jYMl3NLERtLkm7qG97IL/idz4xxP0g0LEy4/j8=";
-   };
++  miniaudio = callPackage ../development/libraries/miniaudio { };
++
+   miniz = callPackage ../development/libraries/miniz { };
  
-   vendorHash = "sha256-sB3j19HrTtaRqNcooqNy8vBvuzxxyGDa7MOtiGoVgN8=";
+   minizip = callPackage ../development/libraries/minizip { };
