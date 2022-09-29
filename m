@@ -1,62 +1,60 @@
-From: "figsoda" <figsoda@pm.me>
+From: "digital" <git-voopaipa@dinid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] rsass: init at 0.26.0
-Date: Thu, 29 Sep 2022 05:40:44 +0000
-Message-ID: <193458.patch.6f50d5032527@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] nixos/wireguard: add option to set firewall mark
+Date: Thu, 29 Sep 2022 05:40:45 +0000
+Message-ID: <193458.patch.084509af8bd8@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/6f50d5032527e2c24400b2ac7e9500e956c1e709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/084509af8bd86b24de1139c42fc0aade23a705f4
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/rsass/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/misc/rsass/default.nix
+Wireguard can tag its packets with a firewall mark. This can be used for
+firewalls or policy routing. This is very useful in some setups where
+all traffic should go through a wireguard interface. The wireguard
+packets cannot go through the wireguard interface and must be routed
+differently, which can be done via the Firewall Mark.
 
-diff --git a/pkgs/development/tools/misc/rsass/default.nix b/pkgs/development/tools/misc/rsass/default.nix
-new file mode 100644
-index 000000000000..8ce2e3c58137
---- /dev/null
-+++ b/pkgs/development/tools/misc/rsass/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, rustPlatform, fetchCrate }:
+The nixos option `config.networking.wireguard.interface.<name>.fwMark`
+is of type `types.str` and not `types.int` to allow for specifying the
+mark as a hexadecimal value.
+---
+ nixos/modules/services/networking/wireguard.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 23b3008f02d0..8cc4fa9faf36 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -137,6 +137,20 @@ let
+         See [documentation](https://www.wireguard.com/netns/).
+         '';
+       };
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "rsass";
-+  version = "0.26.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-Ksub+VYTbaWbFpHJFrMr6Dnx6LOnEOUlI2qHhCfbS40=";
-+  };
-+
-+  cargoSha256 = "sha256-ugG4ivQ2NzLJeZss7h9TME2Aipurl1LZBgxt1cYaK2E=";
-+
-+  buildFeatures = [ "commandline" ];
-+
-+  meta = with lib; {
-+    description = "Sass reimplemented in rust with nom";
-+    homepage = "https://github.com/kaj/rsass";
-+    changelog = "https://github.com/kaj/rsass/blob/v${version}/CHANGELOG.md";
-+    license = with licenses; [ mit /* or */ asl20 ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 670af1827a5b..5b4f10d2a2a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17247,6 +17247,8 @@ with pkgs;
++      fwMark = mkOption {
++        default = null;
++        type = with types; nullOr str;
++        example = "0x6e6978";
++        description = lib.mdDoc ''
++          Mark all wireguard packets originating from
++          this interface with the given firewall mark. The firewall mark can be
++          used in firewalls or policy routing to filter the wireguard packets.
++          This can be useful for setup where all traffic goes through the
++          wireguard tunnel, because the wireguard packets need to be routed
++          differently.
++        '';
++      };
+     };
  
-   rr = callPackage ../development/tools/analysis/rr { };
+   };
+@@ -406,6 +420,7 @@ let
+           ${concatStringsSep " " (
+             [ ''${wg} set "${name}" private-key "${privKey}"'' ]
+             ++ optional (values.listenPort != null) ''listen-port "${toString values.listenPort}"''
++            ++ optional (values.fwMark != null) ''fwmark "${values.fwMark}"''
+           )}
  
-+  rsass = callPackage ../development/tools/misc/rsass { };
-+
-   rufo = callPackage ../development/tools/rufo { };
- 
-   samurai = callPackage ../development/tools/build-managers/samurai { };
+           ${ipPostMove} link set up dev "${name}"
