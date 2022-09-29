@@ -1,95 +1,90 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: build with portabled by default.
-Date: Thu, 29 Sep 2022 11:05:52 +0000
-Message-ID: <193502.patch.fcd508704649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: init systemd-portabled
+Date: Thu, 29 Sep 2022 11:05:53 +0000
+Message-ID: <193502.patch.466b73d659d7@nixpkgs.nixlore.dev>
 In-Reply-To: <193502@nixpkgs.nixlore.dev>
 References: <193502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193502/commits/fcd508704649c12281ffc7fa915bf3cb09f1dcd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193502/commits/466b73d659d71b6b00f7ce50dcfc8a6fd70e8c4b
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ Please enter the commit message for your changes. Lines starting
 ---
- nixos/modules/system/boot/systemd.nix          | 3 +++
- nixos/modules/system/boot/systemd/logind.nix   | 2 ++
- nixos/modules/system/boot/systemd/tmpfiles.nix | 1 +
- pkgs/os-specific/linux/systemd/default.nix     | 4 ++--
- pkgs/top-level/all-packages.nix                | 1 +
- 5 files changed, 9 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/systemd-portabled.nix | 51 +++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/tests/systemd-portabled.nix
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index a3bff27626d8..702b1711cfc3 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -151,6 +151,9 @@ let
-     ] ++ optionals cfg.package.withHostnamed [
-       "dbus-org.freedesktop.hostname1.service"
-       "systemd-hostnamed.service"
-+    ] ++ optionals cfg.package.withPortabled [
-+      "dbus-org.freedesktop.portable1.service"
-+      "systemd-portabled.service"
-     ] ++ [
-       "systemd-exit.service"
-       "systemd-update-done.service"
-diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-index 598016032136..b0c927f19f9d 100644
---- a/nixos/modules/system/boot/systemd/logind.nix
-+++ b/nixos/modules/system/boot/systemd/logind.nix
-@@ -82,6 +82,8 @@ in
-       "dbus-org.freedesktop.import1.service"
-     ] ++ optionals config.systemd.package.withMachined [
-       "dbus-org.freedesktop.machine1.service"
-+    ] ++ optionals config.systemd.package.withPortabled [
-+      "dbus-org.freedesktop.portable1.service"
-     ] ++ [
-       "dbus-org.freedesktop.login1.service"
-       "user@.service"
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index e990e953b057..32b9b275d358 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -79,6 +79,7 @@ in
- 
-         ln -s "${systemd}/example/tmpfiles.d/home.conf"
-         ln -s "${systemd}/example/tmpfiles.d/journal-nocow.conf"
-+        ln -s "${systemd}/example/tmpfiles.d/portables.conf"
-         ln -s "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf"
-         ln -s "${systemd}/example/tmpfiles.d/systemd.conf"
-         ln -s "${systemd}/example/tmpfiles.d/systemd-nologin.conf"
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5b417369a558..7f4784358061 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -92,7 +92,7 @@
- , withOomd ? true
- , withPCRE2 ? true
- , withPolkit ? true
--, withPortabled ? false
-+, withPortabled ? true
- , withRemote ? !stdenv.hostPlatform.isMusl
- , withResolved ? true
- , withShellCompletions ? true
-@@ -677,7 +677,7 @@ stdenv.mkDerivation {
-     # runtime; otherwise we can't and we need to reboot.
-     interfaceVersion = 2;
- 
--    inherit withCryptsetup withHostnamed withImportd withLocaled withMachined withTimedated withUtmp util-linux kmod kbd;
-+    inherit withCryptsetup withHostnamed withImportd withLocaled withMachined withPortabled withTimedated withUtmp util-linux kmod kbd;
- 
-     tests = {
-       inherit (nixosTests) switchTest;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac4ea888a94a..b2abfb895dae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25239,6 +25239,7 @@ with pkgs;
-     withOomd = false;
-     withPCRE2 = false;
-     withPolkit = false;
-+    withPortabled = false;
-     withRemote = false;
-     withResolved = false;
-     withShellCompletions = false;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 403ddd4cd1c3..23b10ebb0b8a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -607,6 +607,7 @@ in {
+   systemd-networkd-vrf = handleTest ./systemd-networkd-vrf.nix {};
+   systemd-nspawn = handleTest ./systemd-nspawn.nix {};
+   systemd-oomd = handleTest ./systemd-oomd.nix {};
++  systemd-portabled = handleTest ./systemd-portabled.nix {};
+   systemd-shutdown = handleTest ./systemd-shutdown.nix {};
+   systemd-timesyncd = handleTest ./systemd-timesyncd.nix {};
+   systemd-misc = handleTest ./systemd-misc.nix {};
+diff --git a/nixos/tests/systemd-portabled.nix b/nixos/tests/systemd-portabled.nix
+new file mode 100644
+index 000000000000..ef38258b0d86
+--- /dev/null
++++ b/nixos/tests/systemd-portabled.nix
+@@ -0,0 +1,51 @@
++import ./make-test-python.nix ({pkgs, lib, ...}: let
++  demo-program = pkgs.writeShellScriptBin "demo" ''
++      while ${pkgs.coreutils}/bin/sleep 3; do
++          echo Hello World > /dev/null
++      done
++  '';
++  demo-service = pkgs.writeText "demo.service" ''
++    [Unit]
++    Description=demo service
++    Requires=demo.socket
++    After=demo.socket
++
++    [Service]
++    Type=simple
++    ExecStart=${demo-program}/bin/demo
++    Restart=always
++
++    [Install]
++    WantedBy=multi-user.target
++    Also=demo.socket
++  '';
++  demo-socket = pkgs.writeText "demo.socket" ''
++    [Unit]
++    Description=demo socket
++
++    [Socket]
++    ListenStream=/run/demo.sock
++    SocketMode=0666
++
++    [Install]
++    WantedBy=sockets.target
++  '';
++  demo-portable = pkgs.portableService {
++    pname = "demo";
++    version = "1.0";
++    description = ''A demo "Portable Service" for a shell program built with nix'';
++    units = [ demo-service demo-socket ];
++  };
++in {
++
++  name = "systemd-portabled";
++  nodes.machine = {};
++  testScript = ''
++    machine.succeed("portablectl")
++    machine.wait_for_unit("systemd-portabled.service")
++    machine.succeed("portablectl attach --now --runtime ${demo-portable}/demo_1.0.raw")
++    machine.wait_for_unit("demo.service")
++    machine.succeed("portablectl detach --now --runtime demo_1.0")
++    machine.fail("systemctl status demo.service")
++  '';
++})
