@@ -1,50 +1,40 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update liquidsoap and dependencies to 2.1.2
-Date: Thu, 29 Sep 2022 12:44:57 +0000
-Message-ID: <193518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.ffmpeg: 1.1.4 -> 1.1.6
+Date: Thu, 29 Sep 2022 12:44:58 +0000
+Message-ID: <193518.patch.3e636d9584e2@nixpkgs.nixlore.dev>
+In-Reply-To: <193518@nixpkgs.nixlore.dev>
+References: <193518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193518/commits/3e636d9584e295ec9c9f1392c501d0049b041c89
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/savonet/liquidsoap/releases/tag/v2.1.0
-https://github.com/savonet/liquidsoap/releases/tag/v2.1.1
-https://github.com/savonet/liquidsoap/releases/tag/v2.1.2
-
-https://github.com/mmottl/pcre-ocaml/releases/tag/7.5.0
-
-https://github.com/savonet/ocaml-taglib/releases/tag/v0.3.10
-
-https://github.com/savonet/ocaml-ffmpeg/releases/tag/v1.1.5
-https://github.com/savonet/ocaml-ffmpeg/releases/tag/v1.1.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193518
-base-commit: 5cac465ec618cdc6e9077b447b4a5b138e482ddb
+ pkgs/development/ocaml-modules/ffmpeg/base.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/base.nix b/pkgs/development/ocaml-modules/ffmpeg/base.nix
+index 212ad686e356..e7b6d7696724 100644
+--- a/pkgs/development/ocaml-modules/ffmpeg/base.nix
++++ b/pkgs/development/ocaml-modules/ffmpeg/base.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub }:
+ 
+ rec {
+-  version = "1.1.4";
++  version = "1.1.6";
+ 
+   useDune2 = true;
+ 
+@@ -9,7 +9,7 @@ rec {
+     owner = "savonet";
+     repo = "ocaml-ffmpeg";
+     rev = "v${version}";
+-    sha256 = "sha256-IM7bzOZAZQjLz4YjRTMU5fZgrA2QTZcSDMgclDo4sn0=";
++    sha256 = "sha256-NlWmt98QwuGFNP8FHnAR3C0DIiSfJ1ZJXeVFFZiOSXs=";
+   };
+ 
+   meta = with lib; {
