@@ -1,42 +1,48 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "Bill Ewanick" <bill@ewanick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemmy: 0.16.6 -> 0.16.7
-Date: Thu, 29 Sep 2022 20:33:28 +0000
-Message-ID: <193576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemmy: 0.16.6 -> 0.16.7
+Date: Thu, 29 Sep 2022 20:33:29 +0000
+Message-ID: <193576.patch.78b02cf0925e@nixpkgs.nixlore.dev>
+In-Reply-To: <193576@nixpkgs.nixlore.dev>
+References: <193576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193576/commits/78b02cf0925ec8f51842aa2734ad16f5c27d5b7b
 X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updating lemmy (server and ui) to latest version.
-Ran the update script to get new hashes, ran nix-build on server and ui to get updated deps
-Followed instructions I wrote down here: https://gitlab.com/billewanick/SoN2022-blog-posts/-/blob/main/2022-07-19-instructions-on-updating-lemmy.md
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193576
-base-commit: de9b0d1c04a07bbf55b70169623ac473f8f2c8d4
+ pkgs/servers/web-apps/lemmy/package.json | 2 +-
+ pkgs/servers/web-apps/lemmy/pin.json     | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/package.json b/pkgs/servers/web-apps/lemmy/package.json
+index 82b496f1bbed..36121c10595a 100644
+--- a/pkgs/servers/web-apps/lemmy/package.json
++++ b/pkgs/servers/web-apps/lemmy/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "lemmy-ui",
+   "description": "An isomorphic UI for lemmy",
+-  "version": "0.16.6",
++  "version": "0.16.7",
+   "author": "Dessalines <tyhou13@gmx.com>",
+   "license": "AGPL-3.0",
+   "scripts": {
+diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
+index dbd90ace9fbc..d27a5319309b 100644
+--- a/pkgs/servers/web-apps/lemmy/pin.json
++++ b/pkgs/servers/web-apps/lemmy/pin.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": "0.16.6",
+-  "serverSha256": "sha256-nDmwn3moDFJtYNx/FY3uSpxCwE4Ni4udqF3MX3MNyYM=",
+-  "serverCargoSha256": "sha256-f86UE7aVciHaTsK/jzABHEXBh2Pn6ErRBb52lW/f+1E=",
+-  "uiSha256": "sha256-ZfD9QaycvjlFlbZNcMEf2bcrszYn8TWuPDYEhW+gITE=",
++  "version": "0.16.7",
++  "serverSha256": "sha256-S0WomoWm3Bf3M6W6Q1+emLuwC4IPxGlM5aqY8yTPG6Q=",
++  "serverCargoSha256": "sha256-PxIFgQ6ngkpZInJX55feFg/R+nVO30z6q+apZKBXlkg=",
++  "uiSha256": "sha256-gM+L/gMNMuQQTnnlrGRqAlXKBrf27bpbZWoqufpb3LE=",
+   "uiYarnDepsSha256": "sha256-2NiDuqAyZeNn3c3XDeP2m5hHej4w4/gcabxfHgC8PV4="
+ }
