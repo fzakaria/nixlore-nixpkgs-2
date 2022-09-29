@@ -1,42 +1,53 @@
-From: "SrTobi" <SrTobi@users.noreply.github.com>
+From: "SrTobi" <code.databyte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlt: fixed compilation with opencv
-Date: Thu, 29 Sep 2022 20:12:32 +0000
-Message-ID: <193574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlt: fixed compilation with opencv
+Date: Thu, 29 Sep 2022 20:12:33 +0000
+Message-ID: <193574.patch.50a4a15e56cc@nixpkgs.nixlore.dev>
+In-Reply-To: <193574@nixpkgs.nixlore.dev>
+References: <193574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193574/commits/50a4a15e56cc304759a4e7ec4a406fa73b76ca77
 X-GitHub-Login: SrTobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`mlt` had `opencv3` as buildInput but was actually not used in the compilation because its usage was disabled by default in mlt's cmake.
-This commit activates it and supplies the appropriate opencv version, because mlt depends now on `opencv4`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mlt had opencv3 as buildInput but was
+actually not used in the compilation because
+its usage was disabled by default in mlt's cmake.
+This commit activates it and supplies the appropriate opencv version,
+because mlt depends now on opencv4.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193574
-base-commit: ac1390c20460ee85f51b74cace04c1fd253583a4
+ pkgs/development/libraries/mlt/qt-5.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index 9c2c21384612..ec70dc0fbe10 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -16,7 +16,7 @@
+ , qtsvg
+ , fftw
+ , vid-stab
+-, opencv3
++, opencv4
+ , ladspa-sdk
+ , gitUpdater
+ , ladspaPlugins
+@@ -51,7 +51,7 @@ mkDerivation rec {
+     sox
+     fftw
+     vid-stab
+-    opencv3
++    opencv4
+     ladspa-sdk
+     ladspaPlugins
+   ];
+@@ -63,6 +63,7 @@ mkDerivation rec {
+   cmakeFlags = [
+     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+     "-DCMAKE_SKIP_BUILD_RPATH=ON"
++    "-DMOD_OPENCV=ON"
+   ];
+ 
+   qtWrapperArgs = [
