@@ -1,43 +1,36 @@
-From: "sirwobin" <sirwobin@users.noreply.github.com>
+From: "robin" <robin108@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update to clj-kondo version 2022.09.08
-Date: Thu, 29 Sep 2022 16:28:57 +0000
-Message-ID: <193547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update to clj-kondo version 2022.09.08
+Date: Thu, 29 Sep 2022 16:28:58 +0000
+Message-ID: <193547.patch.ec627699f8b3@nixpkgs.nixlore.dev>
+In-Reply-To: <193547@nixpkgs.nixlore.dev>
+References: <193547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193547/commits/ec627699f8b38d5b9c672add7a49fb6ad7ca22c2
 X-GitHub-Login: sirwobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/clj-kondo/clj-kondo/blob/master/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested using `nox-review wip` then executing the binary produced.  Worked as expected.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193547
-base-commit: 26c27a7a0b6ab7e74a6235a9047d121cb3a18c88
+ pkgs/development/tools/clj-kondo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
+index 174f09e8f741..1a785b6d4147 100644
+--- a/pkgs/development/tools/clj-kondo/default.nix
++++ b/pkgs/development/tools/clj-kondo/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildGraalvmNativeImage rec {
+   pname = "clj-kondo";
+-  version = "2022.08.03";
++  version = "2022.09.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/clj-kondo/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "sha256-tqwAC8qib7XLlHj6YD4pYnV/R5q9fW4bH5fA8Gl8G64=";
++    sha256 = "sha256-HOGxSIRH6uD3ZrrEjddZtomzpfWBJa1FhTmlk8HTxSM=";
+   };
+ 
+   extraNativeImageBuildArgs = [
