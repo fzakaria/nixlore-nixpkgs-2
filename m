@@ -1,27 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frawk: init at 0.4.6
-Date: Thu, 29 Sep 2022 15:27:05 +0000
-Message-ID: <192964.rc983695332@nixpkgs.nixlore.dev>
-In-Reply-To: <192964.rc980501457@nixpkgs.nixlore.dev>
-References: <192964@nixpkgs.nixlore.dev> <192964.rc980501457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 5.42.0 -> 5.44.0
+Date: Thu, 29 Sep 2022 15:33:41 +0000
+Message-ID: <193002.c1262453750@nixpkgs.nixlore.dev>
+In-Reply-To: <193002@nixpkgs.nixlore.dev>
+References: <193002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192964#discussion_r983695332
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193002#issuecomment-1262453750
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/frawk/default.nix b/pkgs/tools/text/frawk/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  preBuild = lib.optionalString (elem "default" features || elem "llvm_backend" features) ''
-> +    export LLVM_SYS_120_PREFIX=${llvmPackages_12.llvm.dev}
-> +  '' + lib.optionalString (elem "default" features || elem "unstable" features) ''
-> +    export RUSTC_BOOTSTRAP=1
-> +  '';
-> +
-> +  # depends on cpu instructions that may not be available on builders
-> +  doCheck = false;
+> An update to version 6.*.* isn't possible at the moment because it requires PyQt6, which is not yet packaged in nixpkgs.
 
-Wouldn't the package have two different nar hashes then, if avxSupport differs on hydra and on the user's machine?
+If you have time to review #186689 - or even better, try packaging Calibre 6 using it, that'd be great!
