@@ -1,43 +1,62 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-careful: init at master
-Date: Thu, 29 Sep 2022 15:22:13 +0000
-Message-ID: <193542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-careful: init at 0.2.4
+Date: Thu, 29 Sep 2022 15:22:14 +0000
+Message-ID: <193542.patch.2bc3a0a632a2@nixpkgs.nixlore.dev>
+In-Reply-To: <193542@nixpkgs.nixlore.dev>
+References: <193542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193542/commits/2bc3a0a632a2a13fc14e799cf17e2b52b8e89e70
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add cargo-careful to nixpkgs
-
-###### Things done
-
-I've tested this on a project. Seems to work fine!
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193542
-base-commit: a5a5849f27b5053b717bbf482f2897ded1126d5a
+ .../tools/rust/cargo-careful/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-careful/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-careful/default.nix b/pkgs/development/tools/rust/cargo-careful/default.nix
+new file mode 100644
+index 000000000000..1d29fa8d22e7
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-careful/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++
++  pname = "cargo-careful";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "RalfJung";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-kKF/Fp6RCF9PUdgqeo2e4vLVhl8+5M4oa0Q18ZdXJRc=";
++  };
++
++  cargoSha256 = "sha256-rhTi4rHfU+ZgNAMXSX7r5k3NfMUPNjHIUDs6FzeqcWk=";
++
++  meta = with lib; {
++    description = "A cargo undefined behaviour checker";
++    homepage = "https://github.com/RalfJung/cargo-careful";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ DieracDelta ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eecc50b96c10..b83344014b50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14627,6 +14627,7 @@ with pkgs;
+   cargo-c = callPackage ../development/tools/rust/cargo-c {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
++  cargo-careful = callPackage ../development/tools/rust/cargo-careful { };
+   cargo-criterion = callPackage ../development/tools/rust/cargo-criterion { };
+   cargo-deadlinks = callPackage ../development/tools/rust/cargo-deadlinks {
+     inherit (darwin.apple_sdk.frameworks) Security;
