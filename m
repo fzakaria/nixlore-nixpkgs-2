@@ -1,43 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inetutils: add additional url for CVE-2022-39028 patch
-Date: Thu, 29 Sep 2022 18:25:22 +0000
-Message-ID: <193558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inetutils: add additional url for CVE-2022-39028 patch
+Date: Thu, 29 Sep 2022 18:25:23 +0000
+Message-ID: <193558.patch.9fe3e4911e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <193558@nixpkgs.nixlore.dev>
+References: <193558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193558/commits/9fe3e4911e3a08112f5dc100b3a07aa7f0d2b44d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-One would like to think sources.debian.org considered these permalinks, but as I was alerted in https://github.com/NixOS/nixpkgs/pull/189586#issuecomment-1261566973, https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/ has disappeared, fortunately it's been replaced by https://sources.debian.org/data/main/i/inetutils/2%3A2.3-6/ which contains the same patch too.
-
-I'll remember this next time I consider pulling a patch from sources.debian.org, but don't think there's a better source for this right now. Leaving the old one in place in case they decide to play funny games with us and switch it back.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+one would like to think sources.debian.org considered these
+permalinks
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193558
-base-commit: 6484acc4d0efade199eb0d20d20da41e05fd5330
+ pkgs/tools/networking/inetutils/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index c6362f544691..182d89266509 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
+     ./inetutils-1_9-PATH_PROCNET_DEV.patch
+     (fetchpatch {
+       name = "CVE-2022-39028.patch";
+-      url = "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch";
++      urls = [
++        "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch"
++        "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-6/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch"
++      ];
+       sha256 = "sha256-NYNDbEk3q3EhQdJaR12JBbnjJIRRpOcKLBF/EJJPiGU=";
+     })
+   ];
