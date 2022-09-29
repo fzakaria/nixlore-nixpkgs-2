@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not remove regexp/syntax/make_perl_groups.pl
-Date: Thu, 29 Sep 2022 10:25:35 +0000
-Message-ID: <193493.c1262080209@nixpkgs.nixlore.dev>
-In-Reply-To: <193493@nixpkgs.nixlore.dev>
-References: <193493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix PR #193175
+Date: Thu, 29 Sep 2022 10:27:08 +0000
+Message-ID: <193495.c1262081831@nixpkgs.nixlore.dev>
+In-Reply-To: <193495@nixpkgs.nixlore.dev>
+References: <193495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193493#issuecomment-1262080209
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193495#issuecomment-1262081831
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer moving patchShebangs unless it is demonstrated to be unsuitable.
+> tests.boot.biosCdrom on aarch64-linux Skipped — No attempt
+
+Expected because 
+```
+// optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+    biosCdrom = makeBootTest "bios-cdrom" {
+```
