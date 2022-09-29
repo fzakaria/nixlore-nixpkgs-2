@@ -1,41 +1,52 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cooper-hewitt: use mkDerivation
-Date: Thu, 29 Sep 2022 20:45:18 +0000
-Message-ID: <193579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cooper-hewitt: use mkDerivation
+Date: Thu, 29 Sep 2022 20:45:19 +0000
+Message-ID: <193579.patch.9debb9217892@nixpkgs.nixlore.dev>
+In-Reply-To: <193579@nixpkgs.nixlore.dev>
+References: <193579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193579/commits/9debb9217892cca73acc61232f6116fa4da6b045
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-1258186428
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193579
-base-commit: a8e913cc8dc6614a25a5fafebd5d53ba311397c8
+ pkgs/data/fonts/cooper-hewitt/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/data/fonts/cooper-hewitt/default.nix b/pkgs/data/fonts/cooper-hewitt/default.nix
+index 8783b1121738..19c68973a252 100644
+--- a/pkgs/data/fonts/cooper-hewitt/default.nix
++++ b/pkgs/data/fonts/cooper-hewitt/default.nix
+@@ -1,16 +1,20 @@
+-{ lib, fetchzip }:
++{ lib, stdenv, fetchzip }:
+ 
+-fetchzip {
+-  name = "cooper-hewitt-2014-06-09";
++stdenv.mkDerivation {
++  pname = "cooper-hewitt";
++  version = "unstable-2014-06-09";
+ 
+-  url = "https://www.cooperhewitt.org/wp-content/uploads/fonts/CooperHewitt-OTF-public.zip";
++  src = fetchzip {
++    url = "https://www.cooperhewitt.org/wp-content/uploads/fonts/CooperHewitt-OTF-public.zip";
++    hash = "sha256-bTlEXQeYNNspvnNdvQhJn6CNBrcSKYWuNWF/N6+3Vb0=";
++  };
+ 
+-  postFetch = ''
+-    mkdir -p $out/share/fonts/opentype
+-    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype/
+-  '';
++  dontConfigure = true;
++  dontBuild = true;
+ 
+-  sha256 = "01iwqmjvqkc6fmc2r0486vk06s6f51n9wxzl1pf9z48n0igj4gqd";
++  installPhase = ''
++    install -D -m 644 -t "$out/share/fonts/opentype" *.otf
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://www.cooperhewitt.org/open-source-at-cooper-hewitt/cooper-hewitt-the-typeface-by-chester-jenkins/";
