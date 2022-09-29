@@ -1,27 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
-Date: Thu, 29 Sep 2022 01:36:23 +0000
-Message-ID: <192548.rc982988067@nixpkgs.nixlore.dev>
-In-Reply-To: <192548.patch.90eca1d362df@nixpkgs.nixlore.dev>
-References: <192548@nixpkgs.nixlore.dev> <192548.patch.90eca1d362df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bimmer-connected: 0.10.3 -> 0.10.4
+Date: Thu, 29 Sep 2022 06:27:24 +0000
+Message-ID: <192509.merged.1664432844@nixpkgs.nixlore.dev>
+In-Reply-To: <192509@nixpkgs.nixlore.dev>
+References: <192509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#discussion_r982988067
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192509
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-> @@ -104,34 +118,34 @@ stdenv.mkDerivation rec {
-> [...]
-> +    rm -r "$out/share/gap/pkg"
-> +    cp -ar pkg tst "$out/share/gap"
->  
-> -    echo "Copying files to target directory"
-> -    cp -ar . "$out/share/gap/build-dir"
-> +    # install-bin creates a symlink pointing to /build/gap-X.Y.Z to support
-> +    # packages which include "src/compiled.h". we just remove the
-> +    # symlink, but if anyone complains we can copy the full build dir.
-
-We previously copied the full build directory to the output. Now that I've migrated to using the new install target, this is apparently only required for old kernel extensions, so I am not copying it any more. Tests still pass, please let me know if this is wrong.
+Merged into master as c4d0026e7346ad2006c2ba730d5a712c18195aab.
