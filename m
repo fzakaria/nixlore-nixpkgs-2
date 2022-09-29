@@ -1,35 +1,17 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.NetLDAP: Use ldapi socket location from openldap
-Date: Thu, 29 Sep 2022 17:46:42 +0000
-Message-ID: <193555.patch.edd7de1c6726@nixpkgs.nixlore.dev>
-In-Reply-To: <193555@nixpkgs.nixlore.dev>
-References: <193555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: fix builds on x86_64-darwin
+Date: Thu, 29 Sep 2022 17:46:43 +0000
+Message-ID: <193533.c1262608445@nixpkgs.nixlore.dev>
+In-Reply-To: <193533@nixpkgs.nixlore.dev>
+References: <193533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193555/commits/edd7de1c67263d9ab4ac1e25f4c0a13cdd1f5540
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193533#issuecomment-1262608445
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+FYI, we have a [patch for Node 14](https://github.com/NixOS/nixpkgs/blob/5cac465ec618cdc6e9077b447b4a5b138e482ddb/pkgs/development/web/nodejs/bypass-xcodebuild.diff) to disable the use of xcbuild (no clue why it wasn't applied to any future versions).
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6a5806736e91..e920d570ff71 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -19420,6 +19420,12 @@ let
-       url = "mirror://cpan/authors/id/M/MA/MARSCHAP/perl-ldap-0.66.tar.gz";
-       hash = "sha256-CSY85hZugMmNaJ1B0JmVuBM4n9Bpt4RgH23Ff44rQQI=";
-     };
-+    # ldapi socket location should match the one compiled into the openldap package
-+    postPatch = ''
-+      for f in lib/Net/LDAPI.pm lib/Net/LDAP/Util.pm lib/Net/LDAP.pod lib/Net/LDAP.pm; do
-+        sed -i 's:/var/run/ldapi:/run/openldap/ldapi:g' "$f"
-+      done
-+    '';
-     buildInputs = [ TextSoundex ];
-     propagatedBuildInputs = [ ConvertASN1 ];
-     meta = {
+As part of my work on buildNpmPackage, I was going to port it to newer versions, which would (hopefully) mean that it's not required for these packages. If you'd like to do it instead, let me know -- no need to duplicate work :)
