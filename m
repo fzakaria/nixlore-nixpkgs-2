@@ -1,42 +1,97 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nim: 1.6.6 -> 1.6.8
-Date: Thu, 29 Sep 2022 14:55:01 +0000
-Message-ID: <193539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nim: 1.6.6 -> 1.6.8
+Date: Thu, 29 Sep 2022 14:55:02 +0000
+Message-ID: <193539.patch.ede8992f5a68@nixpkgs.nixlore.dev>
+In-Reply-To: <193539@nixpkgs.nixlore.dev>
+References: <193539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193539/commits/ede8992f5a68968767220ee3b6ee0e87b5fd587c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nim-lang.org/blog/2022/09/27/version-168-released.html
-
-###### Things done
-
-Mosdepth, Nimm, Nitter still build. Nitter NixOS test passes.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Other changes:
+- use bootstrap sources bundled with release
+- copy tools to $out
+- build dochack.js
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193539
-base-commit: 79021e7b7b120095b3940c984fec52b02fea95a9
+ pkgs/development/compilers/nim/default.nix | 33 ++++------------------
+ 1 file changed, 6 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index df26de4b5656..4fe8db4d2977 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -71,39 +71,16 @@ let
+ 
+   nimHost = parsePlatform stdenv.hostPlatform;
+   nimTarget = parsePlatform stdenv.targetPlatform;
+-
+-  bootstrapCompiler = let
+-    revision = "561b417c65791cd8356b5f73620914ceff845d10";
+-  in stdenv.mkDerivation {
+-    pname = "nim-bootstrap";
+-    version = "g${lib.substring 0 7 revision}";
+-
+-    src = fetchFromGitHub {
+-      owner = "nim-lang";
+-      repo = "csources_v1";
+-      rev = revision;
+-      sha256 = "sha256-gwBFuR7lzO4zttR/6rgdjXMRxVhwKeLqDwpmOwMyU7A=";
+-    };
+-
+-    enableParallelBuilding = true;
+-
+-    installPhase = ''
+-      runHook preInstall
+-      install -Dt $out/bin bin/nim
+-      runHook postInstall
+-    '';
+-  };
+-
+ in {
+ 
+   nim-unwrapped = stdenv.mkDerivation rec {
+     pname = "nim-unwrapped";
+-    version = "1.6.6";
++    version = "1.6.8";
+     strictDeps = true;
+ 
+     src = fetchurl {
+       url = "https://nim-lang.org/download/nim-${version}.tar.xz";
+-      hash = "sha256-Z7ERzm84YVA7n8wcrln8NNASJWbT7P7zoGSiF0EhpFI=";
++      hash = "sha256-D1tlzbYPeK9BywdcI4mDaJoeH34lyBnxeYYsGKSEz1c=";
+     };
+ 
+     buildInputs = [ boehmgc openssl pcre readline sqlite ];
+@@ -118,7 +95,6 @@ in {
+ 
+     configurePhase = ''
+       runHook preConfigure
+-      cp ${bootstrapCompiler}/bin/nim bin/
+       echo 'define:nixbuild' >> config/nim.cfg
+       runHook postConfigure
+     '';
+@@ -133,9 +109,11 @@ in {
+     buildPhase = ''
+       runHook preBuild
+       local HOME=$TMPDIR
+-      ./bin/nim c koch
++      make -j$NIX_BUILD_CORES
++      ./bin/nim c --parallelBuild:$NIX_BUILD_CORES koch
+       ./koch boot $kochArgs --parallelBuild:$NIX_BUILD_CORES
+       ./koch toolsNoExternal $kochArgs --parallelBuild:$NIX_BUILD_CORES
++      ./bin/nim js -d:release tools/dochack/dochack.nim
+       runHook postBuild
+     '';
+ 
+@@ -145,6 +123,7 @@ in {
+       ln -sf $out/nim/bin/nim $out/bin/nim
+       ln -sf $out/nim/lib $out/lib
+       ./install.sh $out
++      cp -a tools $out/nim/
+       runHook postInstall
+     '';
+ 
