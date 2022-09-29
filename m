@@ -1,37 +1,23 @@
-From: "Marek Generowicz" <generowicz@gmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 2.47.0 -> 2.48.0
-Date: Thu, 29 Sep 2022 19:18:56 +0000
-Message-ID: <193569.patch.c0414f964573@nixpkgs.nixlore.dev>
-In-Reply-To: <193569@nixpkgs.nixlore.dev>
-References: <193569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: 1.7.10 -> 1.8.0
+Date: Thu, 29 Sep 2022 19:35:43 +0000
+Message-ID: <193564.rc983950138@nixpkgs.nixlore.dev>
+In-Reply-To: <193564.patch.607e7b782dc5@nixpkgs.nixlore.dev>
+References: <193564@nixpkgs.nixlore.dev> <193564.patch.607e7b782dc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193569/commits/c0414f9645731bf8c3797218129b2cb41b2e6a13
-X-GitHub-Login: MGenerowicz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193564#discussion_r983950138
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ledger-live-desktop: 2.47.0 -> 2.48.0
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+>      getHash = arch: {
+>        "macos-aarch64" = "sha256-wCvld/VBpcc+GvdVNABu6m4Jz2ezqIbzI9rm8EBryz4=";
+>        "macos-x86_64" = "sha256-TpRwwl4Mazt56GpZx+yk15xaKMpRXoDbk1BFNbIzKgA=";
+> -      "linux-x86_64" = "sha256-uHQ3Poc4G5TGo4UXjqlZSltM/rL7rivYnTy4TJa8O5Y=";
+> +      "linux-x86_64" = "sha256-ZawKcfv/AW1Dh5VnaKSbZo5s2jFulq2xFt5c8RafVic=";
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index e85cb9d28dab..019aefcff3ff 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "2.47.0";
-+  version = "2.48.0";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-KmNiyWF74hHLLu+uQDiFAMJJvyU/rgyrBhh6O6iMVIg=";
-+    hash = "sha256-U5QOr76OMTABVb5kteB0FP3igwpXqh9q5XL7aY92UqI=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Lacking other hash updates
