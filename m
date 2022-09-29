@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitRepo: 2.29.2 -> 2.29.3
-Date: Thu, 29 Sep 2022 08:35:02 +0000
-Message-ID: <193482.patch.8bd79f59b3f1@nixpkgs.nixlore.dev>
-In-Reply-To: <193482@nixpkgs.nixlore.dev>
-References: <193482@nixpkgs.nixlore.dev>
+Subject: Xfce: transparent tray icons
+Date: Thu, 29 Sep 2022 08:40:31 +0000
+Message-ID: <193483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193482/commits/8bd79f59b3f129c4f7a7b408210f42d8535e5b34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193483
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-repo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Xfce has transparent background for tray icons
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index d4131f64c52a..3c576f6a26ef 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.29.2";
-+  version = "2.29.3";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    sha256 = "sha256-995+6AYhSkMkOSm/ZjlInS5zb1od5nbEChvUyS/8RHM=";
-+    sha256 = "sha256-hZoiljARTEhsuaM7QEFl+XqLq4RksLfxDpht5V1aC2M=";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run nm-applet or xfce4-notes-plugin
+
+### Expected behavior
+Status Tray plugin draw transparent background for `Systray Icons` (not for Status Notifiers)
+
+### Screenshots
+[image](https://imgur.com/a/u3dv0aS)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68, NixOS, 22.05 (Quokka), 22.05.3242.72783a2d0db`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193483
