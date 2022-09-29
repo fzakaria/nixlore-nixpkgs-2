@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
-Date: Thu, 29 Sep 2022 12:11:47 +0000
-Message-ID: <192733.c1262188979@nixpkgs.nixlore.dev>
-In-Reply-To: <192733@nixpkgs.nixlore.dev>
-References: <192733@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica: repeatedly having to add `Mathematica_13.1.0_BNDL_LINUX.sh` to nix store is annoying
+Date: Thu, 29 Sep 2022 13:25:56 +0000
+Message-ID: <192886.c1262280172@nixpkgs.nixlore.dev>
+In-Reply-To: <192886@nixpkgs.nixlore.dev>
+References: <192886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1262188979
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192886#issuecomment-1262280172
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok thanks for the additionnal details. I would be of the opinion to remove the whole "rtp" thing (for vim plugins), I dont think it makes sense to artifically nest the installation of plugins (which is not the case anymore, just I dont think we will ever go back to the way it was). If someone needs to nest the installs, he can use symlinks.
+@Patryk27 You mean the environment variable `MATHEMATICA` makes nix use the path from that variable?
