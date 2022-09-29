@@ -1,17 +1,17 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcad: 3.27.6.7 -> 3.27.6.11
-Date: Thu, 29 Sep 2022 15:37:48 +0000
-Message-ID: <192993.r1125541591@nixpkgs.nixlore.dev>
-In-Reply-To: <192993@nixpkgs.nixlore.dev>
-References: <192993@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica: repeatedly having to add `Mathematica_13.1.0_BNDL_LINUX.sh` to nix store is annoying
+Date: Thu, 29 Sep 2022 15:47:55 +0000
+Message-ID: <192886.c1262472491@nixpkgs.nixlore.dev>
+In-Reply-To: <192886@nixpkgs.nixlore.dev>
+References: <192886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192993#pullrequestreview-1125541591
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192886#issuecomment-1262472491
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The environment variable can be called whatever, even `TESTO_AYY_AYY` - as long as the installer is referenced _somewhere_, that should prevent Nix from garbage-collecting it 🙂 
 
-Reviewed-by: yvesf <yvesf@users.noreply.github.com>
+(and environmental variables are just a low-hanging fruit to achieve this -- similarly to symlinks, as suggested by @tpwrules.)
