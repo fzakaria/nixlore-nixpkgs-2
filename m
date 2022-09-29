@@ -1,47 +1,47 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] qt6.qtwebengine: fix build
-Date: Thu, 29 Sep 2022 12:12:07 +0000
-Message-ID: <193511.patch.e0c3557efe0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] qt6.qthttpserver: init at 6.4.0
+Date: Thu, 29 Sep 2022 12:12:08 +0000
+Message-ID: <193511.patch.945ab9315def@nixpkgs.nixlore.dev>
 In-Reply-To: <193511@nixpkgs.nixlore.dev>
 References: <193511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193511/commits/e0c3557efe0cd05ac533703889e6c035f9f3736e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193511/commits/945ab9315defdbc418d6a61b6ee90c51dfb4dcdd
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qt-6/default.nix              | 1 +
+ pkgs/development/libraries/qt-6/modules/qthttpserver.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qthttpserver.nix
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 20cfab55d032..e4b56e7e7664 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -64,6 +64,7 @@
- , lcms2
- , re2
- , libkrb5
-+, mesa
- , xkeyboard_config
- , enableProprietaryCodecs ? true
- }:
-@@ -101,7 +102,7 @@ qtModule rec {
-       # Manually fix unsupported shebangs
-       substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
-         --replace "/usr/bin/env -S make -f" "/usr/bin/make -f" || true
--      substituteInPlace third_party/webgpu-cts/src/tools/deno \
-+      substituteInPlace third_party/webgpu-cts/src/tools/run_deno \
-         --replace "/usr/bin/env -S deno" "/usr/bin/deno" || true
-       patchShebangs .
-     )
-@@ -212,6 +213,7 @@ qtModule rec {
-     pipewire
- 
-     libkrb5
-+    mesa
-   ];
- 
-   buildInputs = [
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 8c12cc2fb671..5be5cee6027a 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -58,6 +58,7 @@ let
+       qtdatavis3d = callPackage ./modules/qtdatavis3d.nix { };
+       qtdeclarative = callPackage ./modules/qtdeclarative.nix { };
+       qtdoc = callPackage ./modules/qtdoc.nix { };
++      qthttpserver = callPackage ./modules/qthttpserver.nix { };
+       qtimageformats = callPackage ./modules/qtimageformats.nix { };
+       qtlanguageserver = callPackage ./modules/qtlanguageserver.nix { };
+       qtlottie = callPackage ./modules/qtlottie.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qthttpserver.nix b/pkgs/development/libraries/qt-6/modules/qthttpserver.nix
+new file mode 100644
+index 000000000000..cd2c9d2a803c
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qthttpserver.nix
+@@ -0,0 +1,9 @@
++{ qtModule
++, qtbase
++, qtwebsockets
++}:
++
++qtModule {
++  pname = "qthttpserver";
++  qtInputs = [ qtbase qtwebsockets ];
++}
