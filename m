@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: fix crash opening file selector
-Date: Wed, 28 Sep 2022 23:05:35 +0000
-Message-ID: <192370.merged.1664406335@nixpkgs.nixlore.dev>
-In-Reply-To: <192370@nixpkgs.nixlore.dev>
-References: <192370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
+Date: Thu, 29 Sep 2022 01:36:23 +0000
+Message-ID: <192548.rc982988067@nixpkgs.nixlore.dev>
+In-Reply-To: <192548.patch.90eca1d362df@nixpkgs.nixlore.dev>
+References: <192548@nixpkgs.nixlore.dev> <192548.patch.90eca1d362df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192370
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#discussion_r982988067
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4cad9ebf4c17a9d944cfbcf0b66932f623c9419.
+> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
+> @@ -104,34 +118,34 @@ stdenv.mkDerivation rec {
+> [...]
+> +    rm -r "$out/share/gap/pkg"
+> +    cp -ar pkg tst "$out/share/gap"
+>  
+> -    echo "Copying files to target directory"
+> -    cp -ar . "$out/share/gap/build-dir"
+> +    # install-bin creates a symlink pointing to /build/gap-X.Y.Z to support
+> +    # packages which include "src/compiled.h". we just remove the
+> +    # symlink, but if anyone complains we can copy the full build dir.
+
+We previously copied the full build directory to the output. Now that I've migrated to using the new install target, this is apparently only required for old kernel extensions, so I am not copying it any more. Tests still pass, please let me know if this is wrong.
