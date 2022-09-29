@@ -1,18 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
-Date: Thu, 29 Sep 2022 16:18:13 +0000
-Message-ID: <193248.c1262508909@nixpkgs.nixlore.dev>
-In-Reply-To: <193248@nixpkgs.nixlore.dev>
-References: <193248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: 1.3.0 -> 1.4.0
+Date: Thu, 29 Sep 2022 16:18:26 +0000
+Message-ID: <193520.c1262509171@nixpkgs.nixlore.dev>
+In-Reply-To: <193520@nixpkgs.nixlore.dev>
+References: <193520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#issuecomment-1262508909
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193520#issuecomment-1262509171
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested with the command
-```console
-$ nix-shell maintainers/scripts/update.nix --arg predicate '(path: pkg: pkg.updateScript.name or null == "generic-update-script")' --argstr keep-going true
-```
+Result of `nixpkgs-review pr 193520` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- coqPackages.graph-theory
+- coqPackages.hierarchy-builder
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-classical
