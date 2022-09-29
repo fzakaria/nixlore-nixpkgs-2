@@ -1,41 +1,38 @@
-From: "QuantMint" <quantmint@protonmail.com>
+From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] octavePackages.symbolic: unstable-2021-10-16 -> 3.0.1
-Date: Thu, 29 Sep 2022 05:40:11 +0000
-Message-ID: <193458.patch.6c7d5e25b53d@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] ddnet: 16.3.2 -> 16.4
+Date: Thu, 29 Sep 2022 05:40:12 +0000
+Message-ID: <193458.patch.eb1d06ea7086@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/6c7d5e25b53d48b9f661bbf09c97646fd093488c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/eb1d06ea7086cc78eb201b734289fc564c3668a1
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/symbolic/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/games/ddnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/octave-modules/symbolic/default.nix b/pkgs/development/octave-modules/symbolic/default.nix
-index c6ea7dcf5cfe..1d3715b3d73b 100644
---- a/pkgs/development/octave-modules/symbolic/default.nix
-+++ b/pkgs/development/octave-modules/symbolic/default.nix
-@@ -14,15 +14,13 @@ let
- in
- buildOctavePackage rec {
-   pname = "symbolic";
--  version = "unstable-2021-10-16";
-+  version = "3.0.1";
+diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+index 29cfa25b8c34..543d79e429be 100644
+--- a/pkgs/games/ddnet/default.nix
++++ b/pkgs/games/ddnet/default.nix
+@@ -30,13 +30,13 @@
  
--  # https://github.com/cbm755/octsympy/issues/1023 has been resolved, however
--  # a new release has not been made
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "16.3.2";
++  version = "16.4";
+ 
    src = fetchFromGitHub {
-     owner = "cbm755";
-     repo = "octsympy";
--    rev = "5b58530f4ada78c759829ae703a0e5d9832c32d4";
--    sha256 = "sha256-n6P1Swjl4RfgxfLY0ZuN3pcL8PcoknA6yxbnw96OZ2k=";
-+    rev = "v${version}";
-+    hash = "sha256-FJb5uazqEiyNI6TL9WVewMoQnC3CutcHENl+umNZeto=";
+     owner = "ddnet";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-VvMcb3Im071MZmOvTOu7zRNKcp5dSJGS3kMvTLD/sFQ=";
++    sha256 = "sha256-8t4UKytYmkELEMQ06jIj7C9cdOc5L22AnigwkGBzx20=";
    };
  
-   propagatedBuildInputs = [ pythonEnv ];
+   nativeBuildInputs = [ cmake ninja pkg-config ];
