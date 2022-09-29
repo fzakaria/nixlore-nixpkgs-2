@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: 2.2.0 -> 2.2.2
-Date: Thu, 29 Sep 2022 13:09:25 +0000
-Message-ID: <193501.c1262256378@nixpkgs.nixlore.dev>
-In-Reply-To: <193501@nixpkgs.nixlore.dev>
-References: <193501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.wayland: 1.0 -> 1.1; update wayland-proxy-virtwl
+Date: Thu, 29 Sep 2022 13:12:00 +0000
+Message-ID: <193514.r1125271920@nixpkgs.nixlore.dev>
+In-Reply-To: <193514@nixpkgs.nixlore.dev>
+References: <193514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193501#issuecomment-1262256378
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193514#pullrequestreview-1125271920
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cinny-desktop does not exist on release-22.05.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
