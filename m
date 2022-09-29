@@ -1,24 +1,21 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: X11/extensions/XInput2.h
-Date: Thu, 29 Sep 2022 19:59:57 +0000
-Message-ID: <193573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.34.0 -> 0.35.0
+Date: Thu, 29 Sep 2022 20:04:51 +0000
+Message-ID: <193568.r1125926545@nixpkgs.nixlore.dev>
+In-Reply-To: <193568@nixpkgs.nixlore.dev>
+References: <193568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193573
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193568#pullrequestreview-1125926545
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-It handles X user input. (I have no idea really but it's a dependency of a library I want to build)
+Approved.
 
-**Metadata**
+Diff and ofborg LGTM.
 
-* homepage URL: https://cgit.freedesktop.org/xorg/lib/libXi/tree/include/X11/extensions/XInput2.h
-* source URL: https://cgit.freedesktop.org/xorg/lib/libXi/tree/include/X11/extensions/XInput2.h
-* license: several?: https://cgit.freedesktop.org/xorg/lib/libXi/tree/COPYING
-* platforms: linux
+Thanks!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/193573
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
