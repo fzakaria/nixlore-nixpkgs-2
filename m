@@ -1,42 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] go: invoke bash directly on make.bash
-Date: Thu, 29 Sep 2022 06:04:02 +0000
-Message-ID: <193458.c1261806749@nixpkgs.nixlore.dev>
-In-Reply-To: <193458@nixpkgs.nixlore.dev>
-References: <193458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: 1.25.0+k3s1 -> 1.25.2+k3s1
+Date: Thu, 29 Sep 2022 06:04:05 +0000
+Message-ID: <193376.c1261806781@nixpkgs.nixlore.dev>
+In-Reply-To: <193376@nixpkgs.nixlore.dev>
+References: <193376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458#issuecomment-1261806749
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193376#issuecomment-1261806781
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This change invokes bash interpreter directly on make.bash script.
+Note that based on:
 
-Rather than doing this it might be easier if we move `patchShebangs` to `buildPhase`?
-```diff
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index 7b208da5988..5390d4f2b5b 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -63,10 +63,6 @@ stdenv.mkDerivation rec {
- 
-   depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross;
- 
--  postPatch = ''
--    patchShebangs .
--  '';
--
-   patches = [
-     (substituteAll {
-       src = ./iana-etc-1.17.patch;
-@@ -117,6 +113,7 @@ stdenv.mkDerivation rec {
- 
-   buildPhase = ''
-     runHook preBuild
-+    patchShebangs .
-     export GOCACHE=$TMPDIR/go-cache
-     # this is compiled into the binary
-     export GOROOT_FINAL=$out/share/go
-```
+https://github.com/k3s-io/k3s/compare/v1.25.0+k3s1...v1.25.2+k3s1
+https://github.com/k3s-io/k3s/issues/1797
+https://github.com/k3s-io/k3s/issues/1382
+
+Tests may be borked *before* this update.
