@@ -1,19 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not remove regexp/syntax/make_perl_groups.pl
-Date: Thu, 29 Sep 2022 10:08:29 +0000
-Message-ID: <193493.rc983342049@nixpkgs.nixlore.dev>
-In-Reply-To: <193493.rc983334461@nixpkgs.nixlore.dev>
-References: <193493@nixpkgs.nixlore.dev> <193493.rc983334461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: fix building emulated x86_64-darwin with jemalloc on aarch64-darwin
+Date: Thu, 29 Sep 2022 10:09:18 +0000
+Message-ID: <193403.c1262063148@nixpkgs.nixlore.dev>
+In-Reply-To: <193403@nixpkgs.nixlore.dev>
+References: <193403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193493#discussion_r983342049
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193403#issuecomment-1262063148
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-> @@ -229,7 +229,12 @@ stdenv.mkDerivation rec {
->    '';
-
-Done
+Hydra probably won't even get to build rustc for darwin for a couple days, so if you "finish" this PR roughly within the time, it sounds perfectly fine to me.
