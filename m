@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python310Packages.sphinxcontrib-autoapi: 1.9.0 -> 2.0.0
-Date: Thu, 29 Sep 2022 05:40:39 +0000
-Message-ID: <193458.patch.593790625974@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] kopia: 0.11.3 -> 0.12.0
+Date: Thu, 29 Sep 2022 05:40:40 +0000
+Message-ID: <193458.patch.9df724a7a8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/593790625974b2c2eb7b70282d2899c8c585d982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/9df724a7a8fb9035231f3d8aee05513eab800301
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/kopia/kopia/releases/tag/v0.12.0
 ---
- .../python-modules/sphinxcontrib-autoapi/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/kopia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
-index 55feba377d5e..c53a318a7fe7 100644
---- a/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
-@@ -14,12 +14,12 @@
+diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
+index d6e0e481b8dc..ba81f7f36066 100644
+--- a/pkgs/tools/backup/kopia/default.nix
++++ b/pkgs/tools/backup/kopia/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "sphinx-autoapi";
--  version = "1.9.0";
-+  version = "2.0.0";
-   disabled = pythonOlder "3.6";
+ buildGoModule rec {
+   pname = "kopia";
+-  version = "0.11.3";
++  version = "0.12.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-yJfqM33xatDN4wfL3+K+ziB3iN3hWH+k/IuFfR/F3Lo=";
-+    sha256 = "sha256-l9zxtbVM0Njv74Z1lOSk8+LTosDsHlqJHgphvHcEYAY=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-BdWxNJr5RofpblvKKQXtdA49pLD6MKlEi3XViIpt4Ww=";
++    sha256 = "sha256-HiM9rEdC9q3MxU6TugnyMOefakFY47HhbCdJG83m+C8=";
    };
  
-   propagatedBuildInputs = [ astroid jinja2 pyyaml sphinx unidecode ];
+-  vendorSha256 = "sha256-ZLVBYosPvININQsqU2hy25vtUfW1mRjipm7VykVLV7w=";
++  vendorSha256 = "sha256-7eT2HeYxyUb3MUhdjZoAFs+6GzAyTUbvE0QlXnt06uU=";
+ 
+   doCheck = false;
+ 
