@@ -1,12 +1,12 @@
 From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel: 5.2.0 -> 5.3.1
-Date: Thu, 29 Sep 2022 23:14:54 +0000
-Message-ID: <192089.rc984088966@nixpkgs.nixlore.dev>
-In-Reply-To: <192089.rc975485590@nixpkgs.nixlore.dev>
-References: <192089@nixpkgs.nixlore.dev> <192089.rc975485590@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 23:15:01 +0000
+Message-ID: <192089.rc984089030@nixpkgs.nixlore.dev>
+In-Reply-To: <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
+References: <192089@nixpkgs.nixlore.dev> <192089.patch.1b0ef127d0a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#discussion_r984088966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192089#discussion_r984089030
 X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
 > +          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr1="
 
-will revert those as can't update due to unrelated build errors
+```suggestion
+          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
+```
