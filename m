@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spglib: 1.16.5 -> 2.0.0
-Date: Thu, 29 Sep 2022 22:12:19 +0000
-Message-ID: <187212.closed.1664489539@nixpkgs.nixlore.dev>
-In-Reply-To: <187212@nixpkgs.nixlore.dev>
-References: <187212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
+Date: Thu, 29 Sep 2022 22:26:33 +0000
+Message-ID: <187507.c1262879546@nixpkgs.nixlore.dev>
+In-Reply-To: <187507@nixpkgs.nixlore.dev>
+References: <187507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187212
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#issuecomment-1262879546
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@IvarWithoutBones, I had some time to finally address some of the things in the review. Hopefully we can merge soon. Also, I added the same `args` and `env` options available on `programs.gamescope` to `steam.gamescopeSession` so that one can set vars and args for the session that they don't necessarily want for gamescope launched elsewhere.
