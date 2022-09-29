@@ -1,27 +1,25 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
-Date: Thu, 29 Sep 2022 16:35:17 +0000
-Message-ID: <193033.rc983770330@nixpkgs.nixlore.dev>
-In-Reply-To: <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
-References: <193033@nixpkgs.nixlore.dev> <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
+Date: Thu, 29 Sep 2022 16:37:18 +0000
+Message-ID: <192733.c1262529992@nixpkgs.nixlore.dev>
+In-Reply-To: <192733@nixpkgs.nixlore.dev>
+References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#discussion_r983770330
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1262529992
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-> @@ -5,42 +5,77 @@ set -euo pipefail
-> [...]
-> +      else
-> +        if sha256=$(nix-prefetch-url "$url" 2>"$tmp"/error); then
-> +          echo $package $version is available on $url, but was downloaded from ${base_addresses[$used_source]}$package/$version/$package.$version.nupkg 1>&2
-> +          # exit 1
-> +          found=true
-> +          break
-> +        else
-> +          if ! grep 'HTTP error 404' "$tmp/error" > /dev/null; then
+@teto This is the current behaviour:
+``` nix
+nix-repl> pkgs.vimPlugins.zoxide-vim.rtp
+trace: warning: `rtp` attribute is deprecated, use `outPath` instead.
+"/nix/store/r57y0vk3i8q6292mmihdfyd3cx0dp06w-vimplugin-zoxide.vim-2022-06-29"
 
-`grep -q` makes a bit more sense here i think, or perhaps we can just pipe this?
+nix-repl> pkgs.vimPlugins.zoxide-vim.outPath
+"/nix/store/r57y0vk3i8q6292mmihdfyd3cx0dp06w-vimplugin-zoxide.vim-2022-06-29"
+```
+
+I think we can abandon #193529 now.
