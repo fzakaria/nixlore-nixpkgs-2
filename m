@@ -1,84 +1,54 @@
-From: "Daniel Thwaites" <danthwaites30@btinternet.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] zeroad: 0.0.25b -> 0.0.26
-Date: Thu, 29 Sep 2022 05:40:15 +0000
-Message-ID: <193458.patch.80bd40cd9d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] jellyfin-web: 10.8.4 -> 10.8.5
+Date: Thu, 29 Sep 2022 05:40:16 +0000
+Message-ID: <193458.patch.9d0df3ead7bb@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/80bd40cd9d3ba4472d3f0efc48f3770390db0242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/9d0df3ead7bb61588b9fb754e30f706ca4c51d1a
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/0ad/data.nix |  2 +-
- pkgs/games/0ad/game.nix | 17 +++++------------
- 2 files changed, 6 insertions(+), 13 deletions(-)
+ pkgs/servers/jellyfin/node-deps.nix | 4 ++--
+ pkgs/servers/jellyfin/web.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/0ad/data.nix b/pkgs/games/0ad/data.nix
-index 57018e04904c..4437a5d26995 100644
---- a/pkgs/games/0ad/data.nix
-+++ b/pkgs/games/0ad/data.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
+index 6801dbfbdde8..f9cbb664bfda 100644
+--- a/pkgs/servers/jellyfin/node-deps.nix
++++ b/pkgs/servers/jellyfin/node-deps.nix
+@@ -11817,8 +11817,8 @@ let
+   args = {
+     name = "jellyfin-web";
+     packageName = "jellyfin-web";
+-    version = "10.8.4";
+-    src = ../../../../../../../nix/store/xhax6fynqk44hhwd647im3jd31dbaw4n-source;
++    version = "10.8.5";
++    src = ../../../../../../../../../nix/store/ab0b3ia5gcmwb7p5kz6dvw456qrdbz91-source;
+     dependencies = [
+       sources."@ampproject/remapping-2.1.2"
+       (sources."@apideck/better-ajv-errors-0.3.3" // {
+diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
+index 7b82bf35221e..a6aa8d55bf71 100644
+--- a/pkgs/servers/jellyfin/web.nix
++++ b/pkgs/servers/jellyfin/web.nix
+@@ -7,13 +7,13 @@
  
-   src = fetchurl {
-     url = "http://releases.wildfiregames.com/0ad-${version}-alpha-unix-data.tar.xz";
--    sha256 = "1c9zrddmjxvvacismld6fbwbw9vrdbq6g6d3424p8w5p6xg5wlwy";
-+    sha256 = "sgDkhVj4goB5EOPGhlZ7ajliSNnUGAROz94JCwV3LX0=";
-   };
- 
-   installPhase = ''
-diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
-index e51aab519a49..23e906703f43 100644
---- a/pkgs/games/0ad/game.nix
-+++ b/pkgs/games/0ad/game.nix
-@@ -2,7 +2,7 @@
- , pkg-config, spidermonkey_78, boost, icu, libxml2, libpng, libsodium
- , libjpeg, zlib, curl, libogg, libvorbis, enet, miniupnpc
- , openal, libGLU, libGL, xorgproto, libX11, libXcursor, nspr, SDL2
--, gloox, nvidia-texture-tools
-+, gloox, nvidia-texture-tools, freetype
- , withEditor ? true, wxGTK
- }:
- 
-@@ -26,11 +26,11 @@ let
- in
  stdenv.mkDerivation rec {
-   pname = "0ad";
--  version = "0.0.25b";
-+  version = "0.0.26";
+   pname = "jellyfin-web";
+-  version = "10.8.4";
++  version = "10.8.5";
  
-   src = fetchurl {
-     url = "http://releases.wildfiregames.com/0ad-${version}-alpha-unix-build.tar.xz";
--    sha256 = "1p9fa8f7sjb9c5wl3mawzyfqvgr614kdkhrj2k4db9vkyisws3fp";
-+    sha256 = "Lhxt9+MxLnfF+CeIZkz/w6eNO/YGBsAAOSdeHRPA7ks=";
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-web";
+     rev = "v${version}";
+-    sha256 = "3A2eBwO0Vg0Qgwm0Y04jheu42JpbxL6XtJRkrxSUkGo=";
++    sha256 = "KNIxqZSTO1330KFW8y+4nVFiCM1KEEwEM0Vdei26gVI=";
    };
  
-   nativeBuildInputs = [ python3 perl pkg-config ];
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     spidermonkey_78_6 boost icu libxml2 libpng libjpeg
-     zlib curl libogg libvorbis enet miniupnpc openal libidn
-     libGLU libGL xorgproto libX11 libXcursor nspr SDL2 gloox
--    nvidia-texture-tools libsodium fmt
-+    nvidia-texture-tools libsodium fmt freetype
-   ] ++ lib.optional withEditor wxGTK;
- 
-   NIX_CFLAGS_COMPILE = toString [
-@@ -50,14 +50,7 @@ stdenv.mkDerivation rec {
-     "-I${fmt.dev}/include"
-   ];
- 
--  patches = [
--    ./rootdir_env.patch
--    (fetchpatch {
--      # fix build with gcc11 and glibc 2.35
--      url = "https://github.com/0ad/0ad/commit/7df614338cbd41f5e254ce75f649490b2637e1d0.patch";
--      hash = "sha256-QZvcNm8Zni3aJnMPueft0OITf8zeMDXWBjOLYoirJs0=";
--    })
--  ];
-+  patches = [ ./rootdir_env.patch ];
- 
-   configurePhase = ''
-     # Delete shipped libraries which we don't need.
+   nativeBuildInputs = [
