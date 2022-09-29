@@ -1,19 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: 1.4.165 -> 1.4.243
-Date: Thu, 29 Sep 2022 00:36:52 +0000
-Message-ID: <191323.r1124496310@nixpkgs.nixlore.dev>
-In-Reply-To: <191323@nixpkgs.nixlore.dev>
-References: <191323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14141-d686b48f6 -> 0.0.24-14241-92b08a4fa
+Date: Thu, 29 Sep 2022 01:25:20 +0000
+Message-ID: <191236.r1124519877@nixpkgs.nixlore.dev>
+In-Reply-To: <191236@nixpkgs.nixlore.dev>
+References: <191236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191323#pullrequestreview-1124496310
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191236#pullrequestreview-1124519877
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
