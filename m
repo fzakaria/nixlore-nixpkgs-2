@@ -1,74 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.3.2 -> 6.4.0
-Date: Thu, 29 Sep 2022 12:24:14 +0000
-Message-ID: <193511.c1262202185@nixpkgs.nixlore.dev>
-In-Reply-To: <193511@nixpkgs.nixlore.dev>
-References: <193511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: do not remove regexp/syntax/make_perl_groups.pl
+Date: Thu, 29 Sep 2022 12:29:49 +0000
+Message-ID: <193493.c1262208223@nixpkgs.nixlore.dev>
+In-Reply-To: <193493@nixpkgs.nixlore.dev>
+References: <193493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193511#issuecomment-1262202185
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193493#issuecomment-1262208223
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- libsForQt512.fcitx5-qt
-- libsForQt514.fcitx5-qt
-
-  2 packages failed to build:
-
-- mozillavpn
-- zint
-
-  46 packages built:
-
-- beamerpresenter
-- beamerpresenter-poppler
-- cutemaze
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-unikey
-- fcitx5-with-addons
-- jami-client-qt
-- ladybird
-- libsForQt5.fcitx5-qt
-- libsForQt5_openssl_1_1.fcitx5-qt
-- qt6.qt3d
-- qt6.qt5compat
-- qt6.qtbase
-- qt6.qtcharts
-- qt6.qtconnectivity
-- qt6.qtdatavis3d
-- qt6.qtdeclarative
-- qt6.qtdoc
-- qt6.qtimageformats
-- qt6.qtlanguageserver
-- qt6.qtlottie
-- qt6.qtmultimedia
-- qt6.qtnetworkauth
-- qt6.qtpositioning
-- qt6.qtquick3d
-- qt6.qtquicktimeline
-- qt6.qtremoteobjects
-- qt6.qtscxml
-- qt6.qtsensors
-- qt6.qtserialbus
-- qt6.qtserialport
-- qt6.qtshadertools
-- qt6.qtsvg
-- qt6.qttools
-- qt6.qttranslations
-- qt6.qtvirtualkeyboard
-- qt6.qtwayland
-- qt6.qtwebchannel
-- qt6.qtwebengine
-- qt6.qtwebsockets
-- qt6.qtwebview
-- qt6Packages.kcoreaddons
-- qt6Packages.poppler
-- qt6Packages.quazip
-- tdesktop
+Honestly, I don’t see `bash make.bash` as a workaround, that’s how I’ve been building Go releases for years. That said, I’m fine with dropping that part of the PR, Nixpkgs is flexible enough so I can keep doing things how I’m used to on my machines without forcing my opinions on others.
