@@ -1,20 +1,25 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Insync: mark broken
-Date: Thu, 29 Sep 2022 11:40:29 +0000
-Message-ID: <193488.c1262157266@nixpkgs.nixlore.dev>
-In-Reply-To: <193488@nixpkgs.nixlore.dev>
-References: <193488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
+Date: Thu, 29 Sep 2022 11:41:45 +0000
+Message-ID: <193248.rc983435099@nixpkgs.nixlore.dev>
+In-Reply-To: <193248.rc981885195@nixpkgs.nixlore.dev>
+References: <193248@nixpkgs.nixlore.dev> <193248.rc981885195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193488#issuecomment-1262157266
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#discussion_r983435099
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not update the package and then use web.archive.org to preserve it in the future?
+> diff --git a/pkgs/common-updater/git-updater.nix b/pkgs/common-updater/git-updater.nix
+> @@ -3,9 +3,9 @@
+>  , common-updater-scripts
+>  }:
+>  
+> -{ pname
+> -, version
+> -, attrPath ? pname
+> +{ pname ? ""
 
-update issues:
-https://discourse.nixos.org/t/update-insync-auto-patchelf-rm-lib-issues-e-g-libglx-so-0/22064
-
-web.archive.org - sure, if that is best practice (is there already a (nixos)-process/workflow for it?)
+Done.
