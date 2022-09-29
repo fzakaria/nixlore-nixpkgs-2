@@ -1,36 +1,50 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Kerstin" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] unzip: fix 404'd patch url
-Date: Thu, 29 Sep 2022 05:40:59 +0000
-Message-ID: <193458.patch.ca6034728b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] ghostwriter: 2.1.5 -> 2.2.0 (#191168)
+Date: Thu, 29 Sep 2022 05:41:00 +0000
+Message-ID: <193458.patch.4f6387bb9ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/ca6034728b485243f0780283cf86abbfc0a7585d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/4f6387bb9ee72f5f376b6087b46cf85cc79f07da
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unzip/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/ghostwriter/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index 6577d2ee0e64..e7f22ad0ff96 100644
---- a/pkgs/tools/archivers/unzip/default.nix
-+++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -43,7 +43,12 @@ stdenv.mkDerivation rec {
-       sha256 = "1jvs7dkdqs97qnsqc6hk088alhv8j4c638k65dbib9chh40jd7pf";
-     })
-     (fetchurl {
--      url = "https://sources.debian.org/data/main/u/unzip/6.0-26/debian/patches/06-initialize-the-symlink-flag.patch";
-+      urls = [
-+        # original link (will be dead eventually):
-+        "https://sources.debian.org/data/main/u/unzip/6.0-26%2Bdeb11u1/debian/patches/06-initialize-the-symlink-flag.patch"
-+
-+        "https://gist.github.com/veprbl/41261bb781571e2246ea42d3f37795f5/raw/d8533d8c6223150f76b0f31aec03e185fcde3579/06-initialize-the-symlink-flag.patch"
-+      ];
-       sha256 = "1h00djdvgjhwfb60wl4qrxbyfsbbnn1qw6l2hkldnif4m8f8r1zj";
-     })
-   ] ++ lib.optional enableNLS
+diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
+index f4d24c018786..bcb7e066bfc6 100644
+--- a/pkgs/applications/editors/ghostwriter/default.nix
++++ b/pkgs/applications/editors/ghostwriter/default.nix
+@@ -14,13 +14,13 @@
+ 
+ mkDerivation rec {
+   pname = "ghostwriter";
+-  version = "2.1.5";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "wereturtle";
++    owner = "KDE";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-YmZrT/KZUa34A0mMDM423GL99BDLrqrio7gNEW833SI=";
++    hash = "sha256-8JtCO5jrkbZ4uEM7SALg64L4HSzdzzh7r1pldxzaXeI=";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config qttools ];
+@@ -33,8 +33,8 @@ mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A cross-platform, aesthetic, distraction-free Markdown editor";
+-    homepage = src.meta.homepage;
+-    changelog = "https://github.com/wereturtle/ghostwriter/blob/${src.rev}/CHANGELOG.md";
++    homepage = "https://kde.github.io/ghostwriter";
++    changelog = "https://github.com/KDE/ghostwriter/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ dotlambda erictapen ];
