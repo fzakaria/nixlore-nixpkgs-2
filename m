@@ -1,62 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] esphome: 2022.9.1 -> 2022.9.2
-Date: Thu, 29 Sep 2022 06:05:47 +0000
-Message-ID: <193460.patch.c57357368c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esphome: add update script that includes the dashboard
+Date: Thu, 29 Sep 2022 06:05:48 +0000
+Message-ID: <193460.patch.e66af0e1105d@nixpkgs.nixlore.dev>
 In-Reply-To: <193460@nixpkgs.nixlore.dev>
 References: <193460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193460/commits/c57357368c571c8646dec49675700b1a03758607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193460/commits/e66af0e1105d45d2e4869357110d1d3dc88206c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2022.9.2
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- pkgs/tools/misc/esphome/dashboard.nix | 5 +++--
- pkgs/tools/misc/esphome/default.nix   | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/esphome/default.nix |  1 +
+ pkgs/tools/misc/esphome/update.nix  | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/tools/misc/esphome/update.nix
 
-diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
-index a6a85808f352..6dcee4967e10 100644
---- a/pkgs/tools/misc/esphome/dashboard.nix
-+++ b/pkgs/tools/misc/esphome/dashboard.nix
-@@ -5,11 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "esphome-dashboard";
--  version = "20220920.1";
-+  version = "20220925.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-qmutcnsz3utVUmVZZEYYiemOGdQ4Ima2ueD4LyYaOdU=";
-+    hash = "sha256-jlHS+Hdu1FWV/nJiiferOdyThWyIc21uAFFlh4BD+M4=";
-   };
- 
-   # no tests
 diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index afefc18e18b3..4dc8058c83c4 100644
+index 4dc8058c83c4..3ea44a8e30c6 100644
 --- a/pkgs/tools/misc/esphome/default.nix
 +++ b/pkgs/tools/misc/esphome/default.nix
-@@ -15,14 +15,14 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "2022.9.1";
-+  version = "2022.9.2";
-   format = "setuptools";
+@@ -91,6 +91,7 @@ with python.pkgs; buildPythonApplication rec {
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-j6qzCzPiChvO1WR+ZaVILgONcdOzwlE4TBDnI9R6FjM=";
-+    hash = "sha256-PVJZ2cOguXIh96246AVofTg1ZWqWJPFcDXlPk3Rn+Cs=";
+   passthru = {
+     dashboard = esphome-dashboard;
++    updateScript = callPackage ./update.nix {};
    };
  
-   postPatch = ''
+   meta = with lib; {
+diff --git a/pkgs/tools/misc/esphome/update.nix b/pkgs/tools/misc/esphome/update.nix
+new file mode 100644
+index 000000000000..ea4137662054
+--- /dev/null
++++ b/pkgs/tools/misc/esphome/update.nix
+@@ -0,0 +1,12 @@
++{ writeShellScript
++, lib
++, git
++, nix-update
++}:
++
++writeShellScript "update-esphome" ''
++  PATH=${lib.makeBinPath [ git nix-update ]}
++
++  nix-update esphome.dashboard
++  nix-update esphome
++''
