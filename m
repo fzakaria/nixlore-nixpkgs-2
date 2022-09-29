@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenmpt: 0.6.5 -> 0.6.6
-Date: Thu, 29 Sep 2022 09:34:16 +0000
-Message-ID: <193489.patch.ff3dd66849b7@nixpkgs.nixlore.dev>
-In-Reply-To: <193489@nixpkgs.nixlore.dev>
-References: <193489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Insync: mark broken
+Date: Thu, 29 Sep 2022 09:35:36 +0000
+Message-ID: <193488.c1262024754@nixpkgs.nixlore.dev>
+In-Reply-To: <193488@nixpkgs.nixlore.dev>
+References: <193488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193489/commits/ff3dd66849b724cf51c67d58410422067e63641b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193488#issuecomment-1262024754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
-index 270e4632aef1..8e5793b0bcd1 100644
---- a/pkgs/development/libraries/audio/libopenmpt/default.nix
-+++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   outputs = [ "out" "dev" "bin" ];
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    sha256 = "8iq+l3za5AX2hbdRUOf7FVsseJa0cA/VSr5ohA9m6cA=";
-+    sha256 = "bdueJqQwYglEiReW/vsbuzi9kUj2z8VYgQwNPyaYdsc=";
-   };
- 
-   enableParallelBuilding = true;
+https://discourse.nixos.org/t/old-unusable-apps-in-nixpkgs/22083/1
