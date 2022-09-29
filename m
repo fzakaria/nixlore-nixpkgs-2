@@ -1,15 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.296.2 -> 2.297.0
-Date: Thu, 29 Sep 2022 14:43:30 +0000
-Message-ID: <193530.c1262385947@nixpkgs.nixlore.dev>
-In-Reply-To: <193530@nixpkgs.nixlore.dev>
-References: <193530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android: cpython: fix stdenv.cc.cc.libllvm
+Date: Thu, 29 Sep 2022 14:43:43 +0000
+Message-ID: <193528.rc983642068@nixpkgs.nixlore.dev>
+In-Reply-To: <193528.patch.94d990407206@nixpkgs.nixlore.dev>
+References: <193528@nixpkgs.nixlore.dev> <193528.patch.94d990407206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193530#issuecomment-1262385947
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193528#discussion_r983642068
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @winterqt because they seemed to have had some interest in this recently as well.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -115,7 +115,7 @@ let
+>    ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+>      buildPackages.stdenv.cc
+>      pythonForBuild
+> -  ] ++ optionals (stdenv.cc.isClang && (enableLTO || enableOptimizations)) [
+> +  ] ++ optionals (stdenv.cc.isClang && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
+
+`stdenv.cc.isClang` is very suspicious. Why would CPython linking LLVM have anything to do with what C compiler is used?
+
+This is a problem for another day, though. Not this PR's fault.
