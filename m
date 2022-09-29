@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: init at 1.7.0
-Date: Thu, 29 Sep 2022 21:29:51 +0000
-Message-ID: <193309.r1126021256@nixpkgs.nixlore.dev>
-In-Reply-To: <193309@nixpkgs.nixlore.dev>
-References: <193309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98r-SASxport-1.7.0=E2=80=99_marked_as_broken?=
+Date: Thu, 29 Sep 2022 21:32:16 +0000
+Message-ID: <193198.c1262839265@nixpkgs.nixlore.dev>
+In-Reply-To: <193198@nixpkgs.nixlore.dev>
+References: <193198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193309#pullrequestreview-1126021256
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193198#issuecomment-1262839265
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-All good. The only thing left is that the commit message is wrong: it should be `refurb: init at 1.1.0` (notice the absence of **v**). Please change the PR name as well.
+The tests CRAN use are quite extensive and are subject to change, I don't think we should try and reimplement them. We can't really maintain things that are deprecated upstream anyway, so I think it's reasonable to mark them as broken when they are no-longer available in the latest CRAN release (which rPackages reflects) and leave it to users to decide if they want to allow broken and try their luck with the latest availble archived version.
