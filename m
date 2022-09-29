@@ -1,15 +1,29 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topicctl: 1.5.0 -> 1.6.1
-Date: Thu, 29 Sep 2022 06:10:08 +0000
-Message-ID: <193371.merged.1664431808@nixpkgs.nixlore.dev>
-In-Reply-To: <193371@nixpkgs.nixlore.dev>
-References: <193371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asyauth: 0.0.3 -> 0.0.4
+Date: Thu, 29 Sep 2022 06:18:47 +0000
+Message-ID: <193426.c1261817676@nixpkgs.nixlore.dev>
+In-Reply-To: <193426@nixpkgs.nixlore.dev>
+References: <193426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193371
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193426#issuecomment-1261817676
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed33ed7a428335d3d5e3639057ef46faf12abf07.
+Result of `nixpkgs-review pr 193426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- crackmapexec
+- python310Packages.aiosmb
+- python310Packages.asyauth
+- python310Packages.lsassy
+- python310Packages.msldap
+- python310Packages.pypykatz
+- python39Packages.aiosmb
+- python39Packages.asyauth
+- python39Packages.lsassy
+- python39Packages.msldap
+- python39Packages.pypykatz
