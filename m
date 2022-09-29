@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix PR #193175
-Date: Thu, 29 Sep 2022 10:24:37 +0000
-Message-ID: <193495.c1262079127@nixpkgs.nixlore.dev>
-In-Reply-To: <193495@nixpkgs.nixlore.dev>
-References: <193495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: do not remove regexp/syntax/make_perl_groups.pl
+Date: Thu, 29 Sep 2022 10:25:35 +0000
+Message-ID: <193493.c1262080209@nixpkgs.nixlore.dev>
+In-Reply-To: <193493@nixpkgs.nixlore.dev>
+References: <193493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193495#issuecomment-1262079127
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193493#issuecomment-1262080209
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test boot.biosCdrom
+I'd prefer moving patchShebangs unless it is demonstrated to be unsuitable.
