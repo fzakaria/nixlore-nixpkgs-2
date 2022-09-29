@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] novnc: use installed package files as default for `--web`
-Date: Thu, 29 Sep 2022 01:36:36 +0000
-Message-ID: <188897.rc982988140@nixpkgs.nixlore.dev>
-In-Reply-To: <188897.patch.1dafc2cd56f9@nixpkgs.nixlore.dev>
-References: <188897@nixpkgs.nixlore.dev> <188897.patch.1dafc2cd56f9@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 01:36:51 +0000
+Message-ID: <188897.rc982988244@nixpkgs.nixlore.dev>
+In-Reply-To: <188897.rc982988140@nixpkgs.nixlore.dev>
+References: <188897@nixpkgs.nixlore.dev> <188897.rc982988140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188897#discussion_r982988140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188897#discussion_r982988244
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed -i 's|@out@|'"''${out}/share/webapps/novnc"'|g' utils/novnc_proxy
 
-There are better forms for doing this. Given that you introduced `@vars@`, you can use `substituteAll`, a Nixpkgs function that does exactly this.
-
-https://github.com/NixOS/nixpkgs/blob/417b476db7d319b4c981e2e1feb399b05bcd4ea7/pkgs/build-support/substitute/substitute-all.nix#L5
+Sorry, I need to sleep now...
