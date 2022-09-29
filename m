@@ -1,42 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python3Packages.zigpy-xbee: disable failing test
-Date: Thu, 29 Sep 2022 18:59:42 +0000
-Message-ID: <193565.patch.3e5cde59a1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python310Packages.zha-quirks: 0.0.79 -> 0.0.80
+Date: Thu, 29 Sep 2022 18:59:43 +0000
+Message-ID: <193565.patch.1cd4c5e33f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <193565@nixpkgs.nixlore.dev>
 References: <193565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193565/commits/3e5cde59a1eb9cef68ffd341eeb5001b0da8543a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193565/commits/1cd4c5e33f6b1fe550f73c9d271041afade3a513
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-xbee/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
-index ba7292968a8b..43cab32768c0 100644
---- a/pkgs/development/python-modules/zigpy-xbee/default.nix
-+++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
-@@ -2,6 +2,7 @@
- , asynctest
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pyserial
- , pyserial-asyncio
- , pytest-asyncio
-@@ -38,9 +39,8 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 241fe6760551..2b85a66853f1 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -10,7 +10,7 @@
  
-   disabledTests = [
--    # assertion failure
--    # E       assert ff:ff:ff:ff:ff:ff:ff:ff is None
--    "test_startup_api_mode_config_fails"
-+    # https://github.com/zigpy/zigpy-xbee/issues/126
-+    "test_form_network"
-   ];
+ buildPythonPackage rec {
+   pname = "zha-quirks";
+-  version = "0.0.79";
++  version = "0.0.80";
+   format = "setuptools";
  
-   meta = with lib; {
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7qE0HLp/ehwHdwVWb0H4eCwCCTUUySAPoZewLYE/MUw=";
++    hash = "sha256-tmXOkOUW2d3Kntx1wgzN3J4l5jrSfz2q9YT1gfHjtro=";
+   };
+ 
+   propagatedBuildInputs = [
