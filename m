@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: remove error for invalid node names
-Date: Wed, 28 Sep 2022 10:34:57 +0000
-Message-ID: <151470.c1260713562@nixpkgs.nixlore.dev>
-In-Reply-To: <151470@nixpkgs.nixlore.dev>
-References: <151470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klingon-piqad-hasta: Init at 203
+Date: Thu, 29 Sep 2022 08:16:18 +0000
+Message-ID: <151390.c1261928607@nixpkgs.nixlore.dev>
+In-Reply-To: <151390@nixpkgs.nixlore.dev>
+References: <151390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151470#issuecomment-1260713562
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151390#issuecomment-1261928607
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Nix code has moved to `nixos/lib/testing/driver.nix`, but I lean more towards the solution in #181482, requiring attr names to be sensible, while allowing hostnames to be set independently of the attribute name.
+Rebased.
+
+#173430 appears to have broken all the fonts.  Fixing a bunch of other fonts in https://github.com/NixOS/nixpkgs/pull/193478 ...
