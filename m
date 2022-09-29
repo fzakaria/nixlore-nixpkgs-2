@@ -1,27 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 29 Sep 2022 15:46:07 +0000
-Message-ID: <192285.rc983717684@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc982807543@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc982807543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.plasma-wayland-protocols: 1.7.0 -> 1.8.0
+Date: Thu, 29 Sep 2022 15:55:54 +0000
+Message-ID: <192530.r1125571532@nixpkgs.nixlore.dev>
+In-Reply-To: <192530@nixpkgs.nixlore.dev>
+References: <192530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r983717684
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192530#pullrequestreview-1125571532
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +          rev = "b647d0deecaa3acb140854fe4bda5b7e1dc6d1c8";
-> +          sha256 = "0c7vmakcxlcs3j040018i7bfd6z0yq6fjfig02g5fgakx398s0x6";
-> +        };
-> +        beamDeps = with final; [ combine plug inet_cidr ];
-> +      };
-> +      search_parser = beamPackages.buildMix rec {
-> +        name = "search_parser";
-> +        version = "0.1.0";
+Approved.
 
-See https://github.com/NixOS/nixpkgs/pull/192285#discussion_r983716231.
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
