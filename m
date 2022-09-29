@@ -1,13 +1,13 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] apache-directory-server: init at 2.0.0.AM26
-Date: Thu, 29 Sep 2022 07:43:59 +0000
-Message-ID: <192649.rc983177038@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 07:55:44 +0000
+Message-ID: <192649.rc983188393@nixpkgs.nixlore.dev>
 In-Reply-To: <192649.rc979073490@nixpkgs.nixlore.dev>
 References: <192649@nixpkgs.nixlore.dev> <192649.rc979073490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r983177038
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r983188393
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = builtins.fetchTarball {
 
-Thanks for the suggestion.
+`builtins.fetchTarball` is not allowed in restricted mode, see [here](https://discourse.nixos.org/t/why-is-fetchtarball-not-mentioned-in-chapter-11-fetchers-of-the-nixpkgs-manual/15319/2).
 
-What is the benefit of `fetchurl` over `fetchTarball`?
-
-If my understanding is correct, `fetchurl` will fetch the tarball and place it in `$src`, so then I have to unpack it manually. It also needs to be imported from pkgs, but `fetchTarball` is built in.
+While the direct equivalent is `pkgs.fetchzip`, I think using `pkgs.fetchurl` is also possible, since the tarball will still be automatically unpacked in `unpackPhase`.
