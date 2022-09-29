@@ -1,15 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: fix builds on x86_64-darwin
-Date: Thu, 29 Sep 2022 15:03:27 +0000
-Message-ID: <193533.c1262412746@nixpkgs.nixlore.dev>
-In-Reply-To: <193533@nixpkgs.nixlore.dev>
-References: <193533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] generic-updater: more flexible with name, pname, version and attr path, and cleanups
+Date: Thu, 29 Sep 2022 15:04:43 +0000
+Message-ID: <193248.r1125485107@nixpkgs.nixlore.dev>
+In-Reply-To: <193248@nixpkgs.nixlore.dev>
+References: <193248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193533#issuecomment-1262412746
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193248#pullrequestreview-1125485107
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bitwarden-cli epgstation joplin mastodon-bot theLoungePlugins.plugins.giphy
+Approved.
+
+Looks okay to me, did not test.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
