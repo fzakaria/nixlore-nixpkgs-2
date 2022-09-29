@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bitarray: 2.5.1 -> 2.6.0
-Date: Thu, 29 Sep 2022 06:36:32 +0000
-Message-ID: <187966.closed.1664433392@nixpkgs.nixlore.dev>
-In-Reply-To: <187966@nixpkgs.nixlore.dev>
-References: <187966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfeed: 1.5 -> 1.6
+Date: Thu, 29 Sep 2022 17:43:49 +0000
+Message-ID: <187680.c1262604951@nixpkgs.nixlore.dev>
+In-Reply-To: <187680@nixpkgs.nixlore.dev>
+References: <187680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187966
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187680#issuecomment-1262604951
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Have you got a commandline example that works for you? I'm testing on linux intel and get only blank screen from every formatter, whatever feed I try.
+
+@viraptor Could you please provide exact scenario that didn't work for you?
