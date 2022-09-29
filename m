@@ -1,32 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] openjpeg: fix typo
-Date: Thu, 29 Sep 2022 09:59:58 +0000
-Message-ID: <193494.patch.02c85e57b96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #192644 from SuperSandro2000/openjpeg-poppler
+Date: Thu, 29 Sep 2022 09:59:59 +0000
+Message-ID: <193494.patch.f0d63c6400aa@nixpkgs.nixlore.dev>
 In-Reply-To: <193494@nixpkgs.nixlore.dev>
 References: <193494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/02c85e57b96eae7c3fe841d16b4e2a351b2d607a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/f0d63c6400aad54d070f0421953a80b6c9848b9d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
----
- pkgs/development/libraries/openjpeg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-index 05ab1e529e2c..8dd2415433a6 100644
---- a/pkgs/development/libraries/openjpeg/default.nix
-+++ b/pkgs/development/libraries/openjpeg/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   patches = [
--    # modernise cmake files, also fixes them for mutliple outputs
-+    # modernise cmake files, also fixes them for multiple outputs
-     (fetchpatch {
-       url = "https://github.com/uclouvain/openjpeg/pull/1424.patch";
-       sha256 = "sha256-CxVRt1u4HVOMUjWiZ2plmZC29t/zshCpSY+N4Wlrlvg=";
+[nixlore: commit f0d63c6400aad54d070f0421953a80b6c9848b9d is a merge and has no patch of its own.]
