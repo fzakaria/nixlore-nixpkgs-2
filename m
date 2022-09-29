@@ -1,50 +1,41 @@
-From: "Kerstin" <kerstin@erictapen.name>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] ghostwriter: 2.1.5 -> 2.2.0 (#191168)
-Date: Thu, 29 Sep 2022 05:41:00 +0000
-Message-ID: <193458.patch.4f6387bb9ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] signal-desktop: 5.60.0 -> 5.61.0
+Date: Thu, 29 Sep 2022 05:41:01 +0000
+Message-ID: <193458.patch.5b3a96474caf@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/4f6387bb9ee72f5f376b6087b46cf85cc79f07da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/5b3a96474caf07c5996a4a0e911f7848a46e1366
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/signalapp/Signal-Desktop/releases/tag/v5.61.0
 ---
- pkgs/applications/editors/ghostwriter/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
-index f4d24c018786..bcb7e066bfc6 100644
---- a/pkgs/applications/editors/ghostwriter/default.nix
-+++ b/pkgs/applications/editors/ghostwriter/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index d340bfba92ca..5c9caf3b67d5 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -9,7 +9,7 @@
  
- mkDerivation rec {
-   pname = "ghostwriter";
--  version = "2.1.5";
-+  version = "2.2.0";
+ stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.60.0"; # Please backport all updates to the stable channel.
++  version = "5.61.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
--    owner = "wereturtle";
-+    owner = "KDE";
-     repo = pname;
-     rev = version;
--    hash = "sha256-YmZrT/KZUa34A0mMDM423GL99BDLrqrio7gNEW833SI=";
-+    hash = "sha256-8JtCO5jrkbZ4uEM7SALg64L4HSzdzzh7r1pldxzaXeI=";
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-fKbBrAohb/X7pehWfP3FVwfq0Grand2HlfOa6RE2Z6w=";
++    sha256 = "sha256-1EPOuvul/Dh/gFwgCy7Wme6GYIP1Mi3TofTrIF3kU3g=";
    };
  
-   nativeBuildInputs = [ qmake pkg-config qttools ];
-@@ -33,8 +33,8 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A cross-platform, aesthetic, distraction-free Markdown editor";
--    homepage = src.meta.homepage;
--    changelog = "https://github.com/wereturtle/ghostwriter/blob/${src.rev}/CHANGELOG.md";
-+    homepage = "https://kde.github.io/ghostwriter";
-+    changelog = "https://github.com/KDE/ghostwriter/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ dotlambda erictapen ];
+   nativeBuildInputs = [
