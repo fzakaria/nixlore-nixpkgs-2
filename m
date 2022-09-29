@@ -1,33 +1,38 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] google-drive-ocamlfuse: Use ocaml 4.12
-Date: Thu, 29 Sep 2022 12:45:00 +0000
-Message-ID: <193518.patch.2404ab03620d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.taglib: 0.3.9 -> 0.3.10
+Date: Thu, 29 Sep 2022 12:45:01 +0000
+Message-ID: <193518.patch.e70a5b503aec@nixpkgs.nixlore.dev>
 In-Reply-To: <193518@nixpkgs.nixlore.dev>
 References: <193518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193518/commits/2404ab03620d2ccc15a1243eb85eb9d7a59f075e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193518/commits/e70a5b503aecd987cda25267a99a04ae9d8d3df0
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required because of an indirect dependency on ocamlPackages.ocaml_pcre
-Which has a minimum version of ocaml 4.12
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/taglib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eecc50b96c10..8ea9f4b722f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27949,7 +27949,7 @@ with pkgs;
+diff --git a/pkgs/development/ocaml-modules/taglib/default.nix b/pkgs/development/ocaml-modules/taglib/default.nix
+index ecd33145614c..95b5ae04578f 100644
+--- a/pkgs/development/ocaml-modules/taglib/default.nix
++++ b/pkgs/development/ocaml-modules/taglib/default.nix
+@@ -2,13 +2,13 @@
  
-   gomuks = callPackage ../applications/networking/instant-messengers/gomuks { };
+ buildDunePackage rec {
+   pname = "taglib";
+-  version = "0.3.9";
++  version = "0.3.10";
  
--  inherit (ocaml-ng.ocamlPackages_4_10) google-drive-ocamlfuse;
-+  inherit (ocaml-ng.ocamlPackages_4_12) google-drive-ocamlfuse;
+   src = fetchFromGitHub {
+     owner = "savonet";
+     repo = "ocaml-taglib";
+     rev = "v${version}";
+-    sha256 = "sha256-n8Vv8Vepvhx7anZdWIdBfw+HSQShKWjNe6l0gqRRsSs=";
++    sha256 = "sha256-tAvzVr0PW1o0kKFxdi/ks4obqnyBm8YfiiFupXZkUho=";
+   };
  
-   googler = callPackage ../applications/misc/googler {
-     python = python3;
+   minimalOCamlVersion = "4.05.0"; # Documented version 4.02.0. 4.05.0 actually required.
