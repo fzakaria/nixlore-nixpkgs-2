@@ -1,50 +1,39 @@
-From: "ajs124" <git@ajs124.de>
+From: "Solene Rapenne" <solene.rapenne@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] varnish: add passthru.tests
-Date: Thu, 29 Sep 2022 05:40:36 +0000
-Message-ID: <193458.patch.4f968607f929@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] makefile2graph: unstable-2018-01-03 -> 2021.11.06
+Date: Thu, 29 Sep 2022 05:40:37 +0000
+Message-ID: <193458.patch.5dd4efaf9545@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/4f968607f929e7abd877f733fdd5eebdb2004976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/5dd4efaf95453f4201245f0888948df07040d3bb
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/varnish/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/tools/analysis/makefile2graph/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 3a3f0d95a512..26ab8ac6d8d3 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, fetchpatch, pcre, pcre2, jemalloc, libxslt, groff, ncurses, pkg-config, readline, libedit
--, coreutils, python3, makeWrapper }:
-+, coreutils, python3, makeWrapper, nixosTests }:
+diff --git a/pkgs/development/tools/analysis/makefile2graph/default.nix b/pkgs/development/tools/analysis/makefile2graph/default.nix
+index 5c286e629547..dea310ede42e 100644
+--- a/pkgs/development/tools/analysis/makefile2graph/default.nix
++++ b/pkgs/development/tools/analysis/makefile2graph/default.nix
+@@ -2,13 +2,13 @@
  
- let
-   common = { version, hash, extraNativeBuildInputs ? [] }:
-@@ -12,8 +12,6 @@ let
-         inherit hash;
-       };
+ stdenv.mkDerivation rec {
+   pname = "makefile2graph";
+-  version = "unstable-2018-01-03";
++  version = "2021.11.06";
  
--      passthru.python = python3;
--
-       nativeBuildInputs = with python3.pkgs; [ pkg-config docutils sphinx makeWrapper];
-       buildInputs = [
-         libxslt groff ncurses readline libedit python3
-@@ -37,6 +35,11 @@ let
+   src = fetchFromGitHub {
+     owner = "lindenb";
+     repo = "makefile2graph";
+-    rev = "61fb95a5ba91c20236f5e4deb11127c34b47091f";
+-    sha256 = "07hq40bl48i8ka35fcciqcafpd8k9rby1wf4vl2p53v0665xaghr";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4jyftC0eCJ13X/L4uEWhT5FA5/UXUmSHSoba89GSySQ=";
+   };
  
-       outputs = [ "out" "dev" "man" ];
- 
-+      passthru = {
-+        python = python3;
-+        tests = nixosTests."varnish${builtins.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor version)}";
-+      };
-+
-       meta = with lib; {
-         broken = stdenv.isDarwin;
-         description = "Web application accelerator also known as a caching HTTP reverse proxy";
+   nativeBuildInputs = [ makeWrapper ];
