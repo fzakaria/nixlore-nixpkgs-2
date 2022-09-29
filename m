@@ -1,25 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
-Date: Thu, 29 Sep 2022 16:37:18 +0000
-Message-ID: <192733.c1262529992@nixpkgs.nixlore.dev>
-In-Reply-To: <192733@nixpkgs.nixlore.dev>
-References: <192733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/direnv: init
+Date: Thu, 29 Sep 2022 17:36:55 +0000
+Message-ID: <192667.rc983848017@nixpkgs.nixlore.dev>
+In-Reply-To: <192667.rc979292192@nixpkgs.nixlore.dev>
+References: <192667@nixpkgs.nixlore.dev> <192667.rc979292192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1262529992
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192667#discussion_r983848017
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto This is the current behaviour:
-``` nix
-nix-repl> pkgs.vimPlugins.zoxide-vim.rtp
-trace: warning: `rtp` attribute is deprecated, use `outPath` instead.
-"/nix/store/r57y0vk3i8q6292mmihdfyd3cx0dp06w-vimplugin-zoxide.vim-2022-06-29"
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    '';
+> +
+> +    programs.fish.interactiveShellInit = ''
+> +      direnv hook fish | source
+> +    '';
+> +
+> +    # nix options for derivations to persist garbage collection
+> +    nix.settings.keep-outputs = true;
 
-nix-repl> pkgs.vimPlugins.zoxide-vim.outPath
-"/nix/store/r57y0vk3i8q6292mmihdfyd3cx0dp06w-vimplugin-zoxide.vim-2022-06-29"
-```
-
-I think we can abandon #193529 now.
+I think `mkDefault` should only be used if the option can be changed without breaking anything. In this case setting `false` would break nix-direnv though, so if the user wants to do that they should have to use `mkForce`, meaning we have to use the default priority (without `mkDefault`) here. Does that make sense?
