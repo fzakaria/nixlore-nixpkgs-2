@@ -1,40 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/release-small: Test uefi cdrom
-Date: Thu, 29 Sep 2022 23:03:59 +0000
-Message-ID: <193600.patch.08991fc87a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/tests/chromium: Enable on aarch64-linux
+Date: Thu, 29 Sep 2022 23:04:00 +0000
+Message-ID: <193600.patch.d97e915fafde@nixpkgs.nixlore.dev>
 In-Reply-To: <193600@nixpkgs.nixlore.dev>
 References: <193600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193600/commits/08991fc87a784501c48499d238e6ed816e91df40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193600/commits/d97e915fafdeab433168b7bf1309c9634fba7dc9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/release-small.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 0c4e8ec7c799..1719d6738c5c 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -53,7 +53,8 @@ in rec {
-       };
-       boot = {
-         inherit (nixos'.tests.boot)
--          biosCdrom;
-+          biosCdrom
-+          uefiCdrom;
-       };
-     };
-   };
-@@ -109,6 +110,7 @@ in rec {
-         "nixos.iso_minimal"
-         "nixos.amazonImage"
-         "nixos.manual"
-+        "nixos.tests.boot.uefiCdrom"
-         "nixos.tests.containers-imperative"
-         "nixos.tests.containers-ip"
-         "nixos.tests.firewall"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 643f1181eb5d..3b697139dc84 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -119,7 +119,7 @@ in {
+   certmgr = handleTest ./certmgr.nix {};
+   cfssl = handleTestOn ["x86_64-linux"] ./cfssl.nix {};
+   charliecloud = handleTest ./charliecloud.nix {};
+-  chromium = (handleTestOn ["x86_64-linux"] ./chromium.nix {}).stable or {};
++  chromium = (handleTestOn ["aarch64-linux" "x86_64-linux"] ./chromium.nix {}).stable or {};
+   cinnamon = handleTest ./cinnamon.nix {};
+   cjdns = handleTest ./cjdns.nix {};
+   clickhouse = handleTest ./clickhouse.nix {};
