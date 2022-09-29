@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs: fix emacs packages with new fetchers
-Date: Thu, 29 Sep 2022 01:32:37 +0000
-Message-ID: <191769.c1261635217@nixpkgs.nixlore.dev>
-In-Reply-To: <191769@nixpkgs.nixlore.dev>
-References: <191769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Move user-defined -idirafter to the end of args
+Date: Thu, 29 Sep 2022 09:18:52 +0000
+Message-ID: <191903.c1262005116@nixpkgs.nixlore.dev>
+In-Reply-To: <191903@nixpkgs.nixlore.dev>
+References: <191903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191769#issuecomment-1261635217
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191903#issuecomment-1262005116
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remember me three days and I will try this
+Yes, I agree that solution in pr is a bit ugly, will try to find another way to do it.
