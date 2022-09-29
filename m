@@ -1,47 +1,51 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nim: unescape "\ " before splitting NIX_LDFLAGS
-Date: Thu, 29 Sep 2022 14:55:03 +0000
-Message-ID: <193539.patch.2fad1ace9ef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nim_builder: enable parallel building
+Date: Thu, 29 Sep 2022 14:55:04 +0000
+Message-ID: <193539.patch.1a6f7aa63adc@nixpkgs.nixlore.dev>
 In-Reply-To: <193539@nixpkgs.nixlore.dev>
 References: <193539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193539/commits/2fad1ace9ef726e70c45c8602f5423e6e455c895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193539/commits/1a6f7aa63adcfcc7a40e6a9f4cdc4b60360b95ab
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref #190126
 ---
- pkgs/development/compilers/nim/nixbuild.patch | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/development/nim-packages/build-nim-package/default.nix | 4 ++--
+ pkgs/development/nim-packages/nim_builder/nim_builder.nim   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/nim/nixbuild.patch b/pkgs/development/compilers/nim/nixbuild.patch
-index bdfd04744e16..afadd16602bd 100644
---- a/pkgs/development/compilers/nim/nixbuild.patch
-+++ b/pkgs/development/compilers/nim/nixbuild.patch
-@@ -1,14 +1,3 @@
--commit 164ba50fc74b980f77047080b2ae1ea099ae9b27
--Author: Emery Hemingway <ehmry@posteo.net>
--Date:   Mon Sep 7 14:09:22 2020 +0200
--
--    Load libaries by absolute path on NixOS
--    
--    If "nixbuild" is defined then choose dynamic runtime libraries by
--    searching $NIX_LDFLAGS at compile-time.
--    
--    Fix #15194
--
- diff --git a/lib/pure/dynlib.nim b/lib/pure/dynlib.nim
- index f31ae94dd..debed9c07 100644
- --- a/lib/pure/dynlib.nim
-@@ -37,7 +26,7 @@ index f31ae94dd..debed9c07 100644
- +    # to enable this behavior by default.
- +    #
- +    var libDirs = split(getEnv("LD_LIBRARY_PATH"), ':')
--+    for flag in split(getEnv("NIX_LDFLAGS")):
-++    for flag in split(replace(getEnv("NIX_LDFLAGS"), "\\ ", " ")):
- +      if flag.startsWith("-L"):
- +        libDirs.add(flag[2..flag.high])
- +    for lib in dest:
+diff --git a/pkgs/development/nim-packages/build-nim-package/default.nix b/pkgs/development/nim-packages/build-nim-package/default.nix
+index 46d898cc1d22..5ad181252df4 100644
+--- a/pkgs/development/nim-packages/build-nim-package/default.nix
++++ b/pkgs/development/nim-packages/build-nim-package/default.nix
+@@ -2,10 +2,10 @@
+ 
+ { strictDeps ? true, depsBuildBuild ? [ ], nativeBuildInputs ? [ ]
+ , configurePhase ? null, buildPhase ? null, checkPhase ? null
+-, installPhase ? null, meta ? { }, ... }@attrs:
++, installPhase ? null, enableParallelBuilding ? true, meta ? { }, ... }@attrs:
+ 
+ stdenv.mkDerivation (attrs // {
+-  inherit strictDeps;
++  inherit strictDeps enableParallelBuilding;
+   depsBuildBuild = [ nim_builder ] ++ depsBuildBuild;
+   nativeBuildInputs = [ nim ] ++ nativeBuildInputs;
+ 
+diff --git a/pkgs/development/nim-packages/nim_builder/nim_builder.nim b/pkgs/development/nim-packages/nim_builder/nim_builder.nim
+index 0cb68e63f137..8bb78555c269 100644
+--- a/pkgs/development/nim-packages/nim_builder/nim_builder.nim
++++ b/pkgs/development/nim-packages/nim_builder/nim_builder.nim
+@@ -119,8 +119,8 @@ proc buildPhase*() =
+     binDir = getOutputDir("bin") / "bin"
+   if bins != @[]:
+     for bin in bins:
+-      cmds.add("nim compile $# --outdir:$# $#" %
+-          [getenv"nimFlags", binDir, normalizedPath(srcDir / bin)])
++      cmds.add("nim compile $# --parallelBuild:$# --outdir:$# $#" %
++          [getenv("nimFlags"), getenv("NIX_BUILD_CORES","1"), binDir, normalizedPath(srcDir / bin)])
+   if getEnvBool"nimDoc":
+     echo "generating documentation"
+     let docDir = getOutputDir("doc") / "doc"
