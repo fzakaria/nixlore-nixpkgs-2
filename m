@@ -1,27 +1,41 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: init at 1.7.0
-Date: Thu, 29 Sep 2022 07:41:41 +0000
-Message-ID: <193309.rc983174571@nixpkgs.nixlore.dev>
-In-Reply-To: <193309.rc982907093@nixpkgs.nixlore.dev>
-References: <193309@nixpkgs.nixlore.dev> <193309.rc982907093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colmena: 0.3.1 -> 0.3.2
+Date: Thu, 29 Sep 2022 07:43:43 +0000
+Message-ID: <193470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193309#discussion_r983174571
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193470
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/refurb/default.nix b/pkgs/development/tools/refurb/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "refurb"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A tool for refurbishing and modernizing Python codebases";
-> +    homepage = "https://github.com/dosisod/refurb";
-> +    license = with licenses; [ gpl3 ];
+###### Description of changes
 
-Thanks, I was not aware of the new naming. Fixed.
+This [release](https://github.com/zhaofengli/colmena/releases/tag/v0.3.2) fixes deployment using nixos-unstable which [removed](https://github.com/NixOS/nixpkgs/pull/192681) the `inotifyTools` alias.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193470
+base-commit: f4e8fc64ca9fa42dcfa249dd5e251b41dcf873c8
