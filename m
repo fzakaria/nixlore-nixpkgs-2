@@ -1,27 +1,27 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 29 Sep 2022 15:25:30 +0000
-Message-ID: <192285.rc983693347@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc982807947@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc982807947@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 15:26:10 +0000
+Message-ID: <192285.rc983694191@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc982808561@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc982808561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r983693347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r983694191
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-> @@ -0,0 +1,215 @@
+> diff --git a/pkgs/servers/akkoma/admin-fe/default.nix b/pkgs/servers/akkoma/admin-fe/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +          domain = "akkoma.dev";
-> +          owner = "AkkomaGang";
-> +          repo = "elasticsearch-elixir";
-> +          rev = "6cd946f75f6ab9042521a009d1d32d29a90113ca";
-> +          hash = "sha256-CtmQHVl+VTpemne+nxbkYGcErrgCo+t3ZBPbkFSpyF0=";
-> +        };
+> +, fetchFromGitea, fetchYarnDeps
+> +, fixup_yarn_lock, yarn, nodejs
+> +, python3, pkg-config, libsass
+> +}:
 > +
-> +        beamDeps = with final; [ ];
+> +stdenv.mkDerivation rec {
+> +  pname = "admin-fe";
+> +  version = "2022-09-10";
 
-Removed all instances.
+Changed as suggested. See also <https://github.com/NixOS/nixpkgs/pull/192285#discussion_r983528802>.
