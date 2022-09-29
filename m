@@ -1,151 +1,129 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mac-fdisk: init at 0.1.16
-Date: Thu, 29 Sep 2022 17:20:41 +0000
-Message-ID: <193551.patch.24c428a583ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pdisk: init at 0.9
+Date: Thu, 29 Sep 2022 17:20:42 +0000
+Message-ID: <193551.patch.28726fadc08f@nixpkgs.nixlore.dev>
 In-Reply-To: <193551@nixpkgs.nixlore.dev>
 References: <193551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193551/commits/24c428a583ed596aafbd69c3a48ce5009246433b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193551/commits/28726fadc08fe5b5174a7b8429f94706333bbaa1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/mac-fdisk/default.nix | 112 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |   2 +
- 2 files changed, 114 insertions(+)
- create mode 100644 pkgs/tools/system/mac-fdisk/default.nix
+ pkgs/tools/system/pdisk/default.nix | 88 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  4 ++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/tools/system/pdisk/default.nix
 
-diff --git a/pkgs/tools/system/mac-fdisk/default.nix b/pkgs/tools/system/mac-fdisk/default.nix
+diff --git a/pkgs/tools/system/pdisk/default.nix b/pkgs/tools/system/pdisk/default.nix
 new file mode 100644
-index 000000000000..292b77d2d2cf
+index 000000000000..87fc683063c7
 --- /dev/null
-+++ b/pkgs/tools/system/mac-fdisk/default.nix
-@@ -0,0 +1,112 @@
++++ b/pkgs/tools/system/pdisk/default.nix
+@@ -0,0 +1,88 @@
 +{ stdenv
 +, lib
 +, fetchzip
 +, fetchpatch
 +, installShellFiles
++, libbsd
++, CoreFoundation
++, IOKit
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mac-fdisk";
-+  version = "0.1.16";
++  pname = "pdisk";
++  version = "0.9";
 +
 +  src = fetchzip {
-+    url = "https://deb.debian.org/debian/pool/main/m/mac-fdisk/mac-fdisk_0.1.orig.tar.gz";
-+    sha256 = "sha256-pYNyhPvRKdIje0Rpay0OzmrkGcl+/JOhMv7r+2LZk/Q=";
++    url = "https://opensource.apple.com/tarballs/pdisk/pdisk-${lib.versions.minor version}.tar.gz";
++    sha256 = "sha256-+gBgnk/1juEHE0nXaz7laUaH7sxrX5SzsLGr0PHsdHs=";
 +  };
 +
 +  patches = [
-+    # Debian's changeset, extracted into a patch
++    # Fix makefile for Unix
 +    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1b708c8a90e3548c4954c6367a9376f76f3746bd/user/mac-fdisk/mac-fdisk-0.1-debian.patch";
-+      sha256 = "sha256-a9pGF+UsFeZiXgracmT4anqgpmcGcS/W3jGtFzHZtt4=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/makefile.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-mLFclu8IlDN/gxNTI7Kei6ARketlAhJRu8ForFUzFU0=";
 +    })
-+    # Include a lot more headers and remove a bunch of braindead __linux__ checks
++    # Fix lseek usage in file_media.c
 +    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-0.1-headers.patch";
-+      sha256 = "sha256-FIk9K+lP+3e1pgmNfymTdpdSoTpBDv29kmwYgqYwWQw=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/file_media.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-CCq5fApwx6w1GKDrgP+0nUdQy/5z5ON7/fdp4M63nko=";
 +    })
-+    # Add support for more architectures
++    # Fix open_partition_map call in cvt_pt.c
 +    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1b708c8a90e3548c4954c6367a9376f76f3746bd/user/mac-fdisk/mac-fdisk-0.1-more-arches.patch";
-+      sha256 = "sha256-HNRmzETUmKfZQFrjg6Y/HPwUnLk0vO5DokfU4umdOm0=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/cvt_pt.c.patch?h=pdisk&id=39dc371712d2f7dbd38f6e8ddc6ba661faa1a7a9";
++      sha256 = "sha256-jScPfzt9/fQHkf2MfHLvYsh/Rw2NZZXkzZiiVo8F5Mc=";
 +    })
-+    # From p16 (source?), adjusts some types & fixes PPC64 support
++    # Replace removed sys_nerr and sys_errlist with strerror
 +    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-0.1_p16-ppc64.patch";
-+      sha256 = "sha256-GK0nfga59nOXotkbKI+2ejA9TtyZUwDIxuXWFGGbeFg=";
-+    })
-+    # From p16 (source?), makes some inlines static
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-0.1_p16-proper-inline.patch";
-+      sha256 = "sha256-wr2teKpm0FyqNudKYlTD49pTFDis33Fo+0LULNYIJko=";
-+    })
-+    # Adds x86_64 support
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1b708c8a90e3548c4954c6367a9376f76f3746bd/user/mac-fdisk/mac-fdisk-amd64.patch";
-+      sha256 = "sha256-iO4/sY5sGKQyymMmAOb/TlCc9id2qgEDw7E8pFZpsHI=";
-+    })
-+    # Fix missing header in fdisk.c on musl
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-fdisk-header-musl.patch";
-+      sha256 = "sha256-mKBVjvLKtxKPADeoPqp17YdJ1QWj2enAYhKKSqTnQ44=";
-+    })
-+    # Support disks >550GB
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-large-disk-support.patch";
-+      sha256 = "sha256-IXZZdozqZKyZEz87ZzB8Jof22GgvHf4GaXBqSKn8su8=";
-+    })
-+    # Enable Large File Support (>2GiB)
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-largerthan2gb.patch";
-+      sha256 = "sha256-ATK7QYXV7BOk8iIFeXY8g+ZHLuuhww9pcrqOMDn/oLM=";
-+    })
-+    # Fix compilation on non-glibc
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/1fa4c88ee21866eeb0feae8f6b0bf609a04711cc/user/mac-fdisk/mac-fdisk-non-glibc-support.patch";
-+      sha256 = "sha256-CBZUKf7dPvvpuG5L+SI1FQ4W7/fDgeKXHUMFkJNu/MY=";
-+    })
-+    # Flush stdout after printing prompt for better UX
-+    (fetchpatch {
-+      url = "https://git.adelielinux.org/adelie/packages/-/raw/656ae6bf9f8a64aee95c4797b20bfe713627f1f4/user/mac-fdisk/flush-stdout.patch";
-+      sha256 = "sha256-k7+UPiUf/oCQdDhxDcC+FRwkxS89WSsYzFw6fUB/10I=";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/linux_strerror.patch?h=pdisk&id=&id=d0c930ea8bcac008bbd0ade1811133a625caea54";
++      sha256 = "sha256-HGJIS+vTn6456KtaETutIgTPPBm2C9OHf1anG8yaJPo=";
 +    })
 +  ];
++
++  postPatch = ''
++    substituteInPlace makefile \
++      --replace 'cc' '${stdenv.cc.targetPrefix}cc'
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace makefile \
++      --replace '-lbsd' '-framework CoreFoundation -framework IOKit'
++  '';
 +
 +  nativeBuildInputs = [
 +    installShellFiles
 +  ];
 +
-+  enableParallelBuilding = true;
++  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    libbsd
++  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++    CoreFoundation
++    IOKit
++  ];
 +
 +  NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
 +
-+  hardeningDisable = [ "format" ];
++  enableParallelBuilding = true;
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm755 pdisk $out/sbin/mac-fdisk
-+    install -Dm755 fdisk $out/sbin/pmac-fdisk
++    install -Dm755 cvt_pt $out/bin/cvt_pt
++    install -Dm755 pdisk $out/bin/pdisk
 +
-+    for manpage in {,p}mac-fdisk.8; do
-+      mv "$manpage".in $manpage
-+      installManPage $manpage
-+    done
++    installManPage pdisk.8
++    install -Dm644 pdisk.html $out/share/doc/pdisk/pdisk.html
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "68K and PowerPC Mac disk partitioning utility, Adélie Linux version";
-+    # http://ftp.mklinux.apple.com:/pub/Other_Tools/ but that one's looong dead, link goes to the patch compilation we're using
-+    homepage = "https://git.adelielinux.org/adelie/packages/-/tree/master/user/mac-fdisk";
++    description = "A low-level Apple partition table editor for Linux, OSS Apple version";
++    homepage = "https://github.com/apple-oss-distributions/pdisk";
 +    license = with licenses; [
-+      hpnd # original license statements seems to match this (in files that are shared with pdisk)
-+      gpl1Plus # fdisk.c
++      hpnd # original license statements seems to match this (in files that are shared with mac-fdisk)
++      apsl10 # new files
 +    ];
 +    maintainers = with maintainers; [ OPNA2608 ];
-+    # the toolchain that's being expected for Mac support (SCSI.h from Universal Headers 2.0, SIOUX.h from Metrowerks CoreWarrior) is ancient, unsure about BSDs
-+    platforms = platforms.linux;
-+    badPlatforms = platforms.aarch64; # missing some platform definitions
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eecc50b96c10..c4a0339bdc01 100644
+index c4a0339bdc01..d2c81817f3d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7413,6 +7413,8 @@ with pkgs;
- 
-   lucky-cli = callPackage ../development/web/lucky-cli { };
- 
-+  mac-fdisk = callPackage ../tools/system/mac-fdisk { };
-+
-   partclone = callPackage ../tools/backup/partclone { };
+@@ -7419,6 +7419,10 @@ with pkgs;
  
    partimage = callPackage ../tools/backup/partimage { };
+ 
++  pdisk = callPackage ../tools/system/pdisk {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
++  };
++
+   pgf_graphics = callPackage ../tools/graphics/pgf { };
+ 
+   pgformatter = callPackage ../development/tools/pgformatter { };
