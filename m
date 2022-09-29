@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pc-ble-driver: fix build on aarch64-darwin, little cleanups
-Date: Thu, 29 Sep 2022 16:08:57 +0000
-Message-ID: <192565.c1262498159@nixpkgs.nixlore.dev>
-In-Reply-To: <192565@nixpkgs.nixlore.dev>
-References: <192565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio_1: fix build on aarch64-darwin
+Date: Thu, 29 Sep 2022 16:08:58 +0000
+Message-ID: <192566.c1262498175@nixpkgs.nixlore.dev>
+In-Reply-To: <192566@nixpkgs.nixlore.dev>
+References: <192566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192565#issuecomment-1262498159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192566#issuecomment-1262498175
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
