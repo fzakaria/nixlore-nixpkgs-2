@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.10.1 -> 0.11.0-rc2
-Date: Thu, 29 Sep 2022 15:17:25 +0000
-Message-ID: <192780.merged.1664464645@nixpkgs.nixlore.dev>
-In-Reply-To: <192780@nixpkgs.nixlore.dev>
-References: <192780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frawk: init at 0.4.6
+Date: Thu, 29 Sep 2022 15:22:56 +0000
+Message-ID: <192964.rc983690086@nixpkgs.nixlore.dev>
+In-Reply-To: <192964.rc980500755@nixpkgs.nixlore.dev>
+References: <192964@nixpkgs.nixlore.dev> <192964.rc980500755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192780
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192964#discussion_r983690086
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbc75aace118351d5dd54aadf2d75b48fd840234.
+> diff --git a/pkgs/tools/text/frawk/default.nix b/pkgs/tools/text/frawk/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  buildInputs = [ libxml2 ncurses zlib ];
+> +
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = features;
+> +
+> +  preBuild = lib.optionalString (elem "default" features || elem "llvm_backend" features) ''
+> +    export LLVM_SYS_120_PREFIX=${llvmPackages_12.llvm.dev}
+> +  '' + lib.optionalString (elem "default" features || elem "unstable" features) ''
+
+I will take your word on this
