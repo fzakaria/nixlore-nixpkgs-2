@@ -1,45 +1,37 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gopass: 1.14.7 -> 1.14.8
-Date: Thu, 29 Sep 2022 05:40:38 +0000
-Message-ID: <193458.patch.c94e8a2ee382@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python310Packages.sphinxcontrib-autoapi: 1.9.0 -> 2.0.0
+Date: Thu, 29 Sep 2022 05:40:39 +0000
+Message-ID: <193458.patch.593790625974@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/c94e8a2ee3829f60a80c9cf021bb5e68af6ba3e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/593790625974b2c2eb7b70282d2899c8c585d982
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gopasspw/gopass/releases/tag/v1.14.8
 ---
- pkgs/tools/security/gopass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sphinxcontrib-autoapi/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
-index aaeb6a5e38ad..3ed4c71a5db1 100644
---- a/pkgs/tools/security/gopass/default.nix
-+++ b/pkgs/tools/security/gopass/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
+index 55feba377d5e..c53a318a7fe7 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
+@@ -14,12 +14,12 @@
  
- buildGoModule rec {
-   pname = "gopass";
--  version = "1.14.7";
-+  version = "1.14.8";
+ buildPythonPackage rec {
+   pname = "sphinx-autoapi";
+-  version = "1.9.0";
++  version = "2.0.0";
+   disabled = pythonOlder "3.6";
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
-@@ -21,10 +21,10 @@ buildGoModule rec {
-     owner = "gopasspw";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MPKEz+tX07Vi59co8qUEnDmm02WoNdqIEyzkH06He2U=";
-+    hash = "sha256-i8hnMRwFrJOS8eNKgNMzyh7XsbEyMLTQeJJxZAMcV+A=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-yJfqM33xatDN4wfL3+K+ziB3iN3hWH+k/IuFfR/F3Lo=";
++    sha256 = "sha256-l9zxtbVM0Njv74Z1lOSk8+LTosDsHlqJHgphvHcEYAY=";
    };
  
--  vendorHash = "sha256-qL97uRDvrDEgNsAMfdrs4EKsQPvypZqYbLrV27wXsyM=";
-+  vendorHash = "sha256-IJj9md86MHPa32QHEMEsBRpv0L8xs6oDOT/tCs4ZpFk=";
- 
-   subPackages = [ "." ];
- 
+   propagatedBuildInputs = [ astroid jinja2 pyyaml sphinx unidecode ];
