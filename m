@@ -1,19 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/please: init module
-Date: Thu, 29 Sep 2022 20:45:32 +0000
-Message-ID: <192671.c1262795356@nixpkgs.nixlore.dev>
-In-Reply-To: <192671@nixpkgs.nixlore.dev>
-References: <192671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
+Date: Thu, 29 Sep 2022 20:53:46 +0000
+Message-ID: <193033.c1262804844@nixpkgs.nixlore.dev>
+In-Reply-To: <193033@nixpkgs.nixlore.dev>
+References: <193033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671#issuecomment-1262795356
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#issuecomment-1262804844
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite. If you want to execute it as if it were in the PATH, doas restricts where that PATH can look. e.g. if you had `/nix/store/0h73sj1n8hzc6fs36cjvsvcvz3av7n47-bash-interactive-5.1-p16/bin` in doas's "safe" PATH, you'd be able to run `doas bash`. If it wasn't in there, and it wasn't in any of the other "safe" PATH directories, you'd have to run `doas /nix/store/0h73sj1n8hzc6fs36cjvsvcvz3av7n47-bash-interactive-5.1-p16/bin/bash`; in other words, `doas bash` will only work if it can look up the binary in one of the "safe" PATH directories. It just restricts the PATH lookup to the standard paths that most FHS distros use (which is why we have to patch the allowed directories ever-so-slightly).
+I think I got everything addressed.  The sort order is much closer to before, but there's still stuff like this:
 
-Essentially, it protects against a malicious script / binary setting your PATH to `/tmp/MY_MALICIOUS_PROGRAM_THAT_NEEDS_ROOT/bin:/run/wrappers/bin:.....` and having the malicious binary named `bash` -- `doas bash` is then hijacked by their binary, instead of the expected binary.
+```diff
+-  (fetchNuGet { pname = "Microsoft.Extensions.Logging"; version = "3.1.18"; sha256 = "0llw82p6crp0329n3rsyrqka21c3dqyjk8lbk25y5848vzi0bzbv"; })
+   (fetchNuGet { pname = "Microsoft.Extensions.Logging"; version = "3.1.1"; sha256 = "1y78bn463mrl8vy7iwafrmq4x0vg4pqjd3xaiznfg9lpxjgjl9j3"; })
++  (fetchNuGet { pname = "Microsoft.Extensions.Logging"; version = "3.1.18"; sha256 = "0llw82p6crp0329n3rsyrqka21c3dqyjk8lbk25y5848vzi0bzbv"; })
+   (fetchNuGet { pname = "Microsoft.Extensions.Logging.Abstractions"; version = "3.1.0"; sha256 = "1zyalrcksszmn9r5xjnirfh7847axncgzxkk3k5srbvlcch8fw8g"; })
+-  (fetchNuGet { pname = "Microsoft.Extensions.Logging.Abstractions"; version = "3.1.18"; sha256 = "0pq1kw77zz9ygcdw87wxd1rkcij084jj1cgp6p4b8zpl0a73ba6b"; })
+   (fetchNuGet { pname = "Microsoft.Extensions.Logging.Abstractions"; version = "3.1.1"; sha256 = "0pyk6g2qs1lrjhj1qz4bqbqpbmbgqlah1b6ynlvv5bdsrb7157zf"; })
++  (fetchNuGet { pname = "Microsoft.Extensions.Logging.Abstractions"; version = "3.1.18"; sha256 = "0pq1kw77zz9ygcdw87wxd1rkcij084jj1cgp6p4b8zpl0a73ba6b"; })
+```
 
-At least, that's my understanding of how it works; hopefully that helps.
+Because versions are now being sorted using globs instead of sorting the actual contents of the output file.  I think this way is saner though.
