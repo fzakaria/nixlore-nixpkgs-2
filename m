@@ -1,53 +1,31 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tsm-client: pin to openssl_1_1
-Date: Thu, 29 Sep 2022 17:58:04 +0000
-Message-ID: <193556.patch.021cff247974@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tsm-client: fix tiny typo in option description
+Date: Thu, 29 Sep 2022 17:58:05 +0000
+Message-ID: <193556.patch.67a37729c21a@nixpkgs.nixlore.dev>
 In-Reply-To: <193556@nixpkgs.nixlore.dev>
 References: <193556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193556/commits/021cff2479744a17f5141423159d8c1a973337c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193556/commits/67a37729c21a217707dbc319fab6e0ad71ec6745
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The switch to openssl 3 broke tsm-client
-as it still requires openssl 1.1 .
-In the sprit of many commits of
-
-https://github.com/NixOS/nixpkgs/pull/150093
-
-the commit at hand pins the openssl version for
-tsm-client to version 1.1 .
-
-Sadly, IBM's documentation of requirements
-
-https://www.ibm.com/support/pages/node/660813
-
-does not mention openssl in any way
-(at the time of this writing).
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ nixos/modules/programs/tsm-client.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d1d7a0cabe6..1849ef07a0ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6001,8 +6001,13 @@ with pkgs;
- 
-   timeline = callPackage ../applications/office/timeline { };
- 
--  tsm-client = callPackage ../tools/backup/tsm-client { };
--  tsm-client-withGui = callPackage ../tools/backup/tsm-client { enableGui = true; };
-+  tsm-client = callPackage ../tools/backup/tsm-client {
-+    openssl = openssl_1_1;
-+  };
-+  tsm-client-withGui = callPackage ../tools/backup/tsm-client {
-+    openssl = openssl_1_1;
-+    enableGui = true;
-+  };
- 
-   tracker = callPackage ../development/libraries/tracker { };
- 
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index 89662cecaa48..7adff7cd28cb 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -223,7 +223,7 @@ let
+       description = lib.mdDoc ''
+         The TSM client derivation to be
+         added to the system environment.
+-        It will called with `.override`
++        It will be used with `.override`
+         to add paths to the client system-options file.
+       '';
+     };
