@@ -1,40 +1,42 @@
-From: "Yves Fischer" <yvesf+git@xapek.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: fix executable path in .desktop file
-Date: Thu, 29 Sep 2022 14:53:29 +0000
-Message-ID: <193538.patch.dd480e2235f8@nixpkgs.nixlore.dev>
-In-Reply-To: <193538@nixpkgs.nixlore.dev>
-References: <193538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nim: 1.6.6 -> 1.6.8
+Date: Thu, 29 Sep 2022 14:55:01 +0000
+Message-ID: <193539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193538/commits/dd480e2235f849c4f0b8d9cbbf501be916b13d0b
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193539
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the patch did specify qcad-bin but the binary is just named qcad
----
- pkgs/applications/misc/qcad/application-dir.patch | 13 -------------
- 1 file changed, 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/qcad/application-dir.patch b/pkgs/applications/misc/qcad/application-dir.patch
-index 0b8a29319eb3..84782e1e7178 100644
---- a/pkgs/applications/misc/qcad/application-dir.patch
-+++ b/pkgs/applications/misc/qcad/application-dir.patch
-@@ -33,16 +33,3 @@ index c6c31cbf5..c51b59ce6 100644
-  }
-  
-  int RSettings::getSnapRange() {
--diff --git a/qcad.desktop b/qcad.desktop
--index 93c5e9720..2d0e6bf32 100644
----- a/qcad.desktop
--+++ b/qcad.desktop
--@@ -48,7 +48,7 @@ Comment[sv]=2D CAD-system
-- Comment[sl]=Sistem 2D CAD
-- Comment[uk]=2D САПР
-- Comment[tr]=2D CAD Sistemi
---Exec=qcad %F
--+Exec=qcad-bin %F
-- X-MultipleArgs=true
-- Icon=qcad_icon
-- Terminal=false
+https://nim-lang.org/blog/2022/09/27/version-168-released.html
+
+###### Things done
+
+Mosdepth, Nimm, Nitter still build. Nitter NixOS test passes.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193539
+base-commit: 79021e7b7b120095b3940c984fec52b02fea95a9
