@@ -1,36 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] expat: 2.4.8 -> 2.4.9
-Date: Thu, 29 Sep 2022 09:59:13 +0000
-Message-ID: <193494.patch.880fa3ec19d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge staging-next into staging
+Date: Thu, 29 Sep 2022 09:59:14 +0000
+Message-ID: <193494.patch.1b62f291263b@nixpkgs.nixlore.dev>
 In-Reply-To: <193494@nixpkgs.nixlore.dev>
 References: <193494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/880fa3ec19d74adc1098383e02cfa2de74229ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/1b62f291263bd01a7695a6540acdcddc5d4d825a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/expat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index f20abe0bfc35..71841e0cfbc2 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "expat";
--  version = "2.4.8";
-+  version = "2.4.9";
- 
-   src = fetchurl {
-     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-95uPkEt0nj4NIK/q3s+CScVbLjLU67CJrjeN9HncryU=";
-+    sha256 = "sha256-bowHKP5cfNP5OmrM5DBGxeRzbHtLaOAy6TUNqg78A1Q=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 1b62f291263bd01a7695a6540acdcddc5d4d825a is a merge and has no patch of its own.]
