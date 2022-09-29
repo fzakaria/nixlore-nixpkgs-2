@@ -1,21 +1,27 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.8.0 -> 8.9.4
-Date: Thu, 29 Sep 2022 00:42:42 +0000
-Message-ID: <192750.c1261609630@nixpkgs.nixlore.dev>
-In-Reply-To: <192750@nixpkgs.nixlore.dev>
-References: <192750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/please: init module
+Date: Thu, 29 Sep 2022 00:55:11 +0000
+Message-ID: <192671.rc982972579@nixpkgs.nixlore.dev>
+In-Reply-To: <192671.patch.159d64a73ab5@nixpkgs.nixlore.dev>
+References: <192671@nixpkgs.nixlore.dev> <192671.patch.159d64a73ab5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192750#issuecomment-1261609630
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671#discussion_r982972579
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to use the built-in ssh key signing feature for git:
-```zsh
-$ /nix/store/g2dsfb8viffa6h225y9lkg05am3bihf6-1password-8.9.4/share/1password/op-ssh-sign
-zsh: no such file or directory: /nix/store/g2dsfb8viffa6h225y9lkg05am3bihf6-1password-8.9.4/share/1password/op-ssh-sign
-```
+> diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +        jim_please = {
+> +          name = "jim";
+> +          type = "edit";
+> +          target = "root";
+> +          rule = "^/etc/please(\.d/[\w.-]+)?\.ini$";
+> +          editmode = 600;
+> +          require_pass = false;
+> +          exitcmd = "/usr/bin/please -c %{NEW}";
 
-Using `ls` the executable is indeed there.
+This should not reference `/usr/bin`.
