@@ -1,42 +1,49 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "Lyndon Sanche" <lsanche@lyndeno.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 1password-gui: Patch op-ssh-sign to work
-Date: Thu, 29 Sep 2022 03:57:04 +0000
-Message-ID: <193454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 1password-gui: Patch `op-ssh-sign`
+Date: Thu, 29 Sep 2022 03:57:05 +0000
+Message-ID: <193454.patch.eaaf02d9c43f@nixpkgs.nixlore.dev>
+In-Reply-To: <193454@nixpkgs.nixlore.dev>
+References: <193454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193454/commits/eaaf02d9c43f900c22a05d44529b14921f432a92
 X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`op-ssh-sign` did not work without being patched like the rest of the binaries. This seems to fix that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - [x] Used `nix build .#_1password-gui`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193454
-base-commit: 9e4c57c08966ebd794a15437446c4d1cf30ac213
+ pkgs/applications/misc/1password-gui/beta.nix    | 4 ++--
+ pkgs/applications/misc/1password-gui/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password-gui/beta.nix b/pkgs/applications/misc/1password-gui/beta.nix
+index d90b3e46f50c..fabbf862f3d0 100644
+--- a/pkgs/applications/misc/1password-gui/beta.nix
++++ b/pkgs/applications/misc/1password-gui/beta.nix
+@@ -120,8 +120,8 @@ in stdenv.mkDerivation rec {
+       cp -a resources/icons $out/share
+ 
+       interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
+-      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper}
+-      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper}
++      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,op-ssh-sign}
++      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,op-ssh-sign}
+       for file in $(find $out -type f -name \*.so\* ); do
+         patchelf --set-rpath ${rpath}:$out/share/1password $file
+       done
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 46480a032598..2dba8af6c9e0 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -120,8 +120,8 @@ in stdenv.mkDerivation rec {
+       cp -a resources/icons $out/share
+ 
+       interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
+-      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper}
+-      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper}
++      patchelf --set-interpreter $interp $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,op-ssh-sign}
++      patchelf --set-rpath ${rpath}:$out/share/1password $out/share/1password/{1password,1Password-BrowserSupport,1Password-KeyringHelper,op-ssh-sign}
+       for file in $(find $out -type f -name \*.so\* ); do
+         patchelf --set-rpath ${rpath}:$out/share/1password $file
+       done
