@@ -1,15 +1,15 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea: add new `using` attribute for package declared override
-Date: Thu, 22 Sep 2022 19:03:04 +0000
-Message-ID: <151772.closed.1663873384@nixpkgs.nixlore.dev>
-In-Reply-To: <151772@nixpkgs.nixlore.dev>
-References: <151772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add Gateway product
+Date: Thu, 29 Sep 2022 16:02:56 +0000
+Message-ID: <152009.closed.1664467376@nixpkgs.nixlore.dev>
+In-Reply-To: <152009@nixpkgs.nixlore.dev>
+References: <152009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151772
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152009
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
