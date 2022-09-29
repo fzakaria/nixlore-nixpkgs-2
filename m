@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] python3Packages.zigpy: 0.50.2 -> 0.50.3
-Date: Thu, 29 Sep 2022 18:59:41 +0000
-Message-ID: <193565.patch.8a95ab957fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] python3Packages.zigpy-xbee: disable failing test
+Date: Thu, 29 Sep 2022 18:59:42 +0000
+Message-ID: <193565.patch.3e5cde59a1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <193565@nixpkgs.nixlore.dev>
 References: <193565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193565/commits/8a95ab957fcc35572e42555a52d37133a9808f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193565/commits/3e5cde59a1eb9cef68ffd341eeb5001b0da8543a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy-xbee/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 395f6eeb418a..6f147990174e 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
+index ba7292968a8b..43cab32768c0 100644
+--- a/pkgs/development/python-modules/zigpy-xbee/default.nix
++++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
+@@ -2,6 +2,7 @@
+ , asynctest
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pyserial
+ , pyserial-asyncio
+ , pytest-asyncio
+@@ -38,9 +39,8 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.50.2";
-+  version = "0.50.3";
-   format = "setuptools";
+   disabledTests = [
+-    # assertion failure
+-    # E       assert ff:ff:ff:ff:ff:ff:ff:ff is None
+-    "test_startup_api_mode_config_fails"
++    # https://github.com/zigpy/zigpy-xbee/issues/126
++    "test_form_network"
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0Ha2CgJLLLZjMEEj07GL6kbKcM+x0YblVIjABiaAhXg=";
-+    hash = "sha256-Od5BEi5Cu1Gzd4ZkPc2lfmsEZoqsxqiUKqZ2vkW/8sE=";
-   };
- 
-   propagatedBuildInputs = [
+   meta = with lib; {
