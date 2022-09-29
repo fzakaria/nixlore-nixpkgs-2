@@ -1,33 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2022.11.11881005 -> 2022.15.12711056
-Date: Thu, 29 Sep 2022 15:44:10 +0000
-Message-ID: <191145.rc983715666@nixpkgs.nixlore.dev>
-In-Reply-To: <191145.rc983069841@nixpkgs.nixlore.dev>
-References: <191145@nixpkgs.nixlore.dev> <191145.rc983069841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3-credentials: 0.13 -> 0.14
+Date: Thu, 29 Sep 2022 16:51:14 +0000
+Message-ID: <191420.rc983791918@nixpkgs.nixlore.dev>
+In-Reply-To: <191420.rc983453198@nixpkgs.nixlore.dev>
+References: <191420@nixpkgs.nixlore.dev> <191420.rc983453198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191145#discussion_r983715666
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191420#discussion_r983791918
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
-> @@ -41,7 +48,37 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> diff --git a/pkgs/development/python-modules/s3-credentials/default.nix b/pkgs/development/python-modules/s3-credentials/default.nix
+> @@ -21,13 +22,14 @@ buildPythonPackage rec {
 > [...]
-> +    fi
-> +  '';
-> +
->    meta = with lib; {
-> +    description = "A Visual Studio Code extension with rich support for the Python language";
-> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.python";
-> +    homepage = "https://github.com/Microsoft/vscode-python";
-> +    changelog = "https://github.com/microsoft/vscode-python/releases";
+> +    hash = "sha256-vKOcOSt9vscj5ixrHZGL6PRun/x38JLbni75nw2YAbg=";
+>    };
+>  
+>    propagatedBuildInputs = [
+>      click
+>      click-default-group
+>      boto3
+> +    moto
 
-https://github.com/microsoft/vscode-python/blob/2022.14.0/CHANGELOG.md
-
-or
-
-https://github.com/microsoft/vscode-python/releases/tag/2022.14.0
-
-`2022.14.0` should reference to version dynamically. So it doesn't require update.
+Ah, thanks for catching that. Updated :)
