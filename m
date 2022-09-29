@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "pimzand" <pimzand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2022.11.11881005 -> 2022.15.12711056
-Date: Thu, 29 Sep 2022 14:02:26 +0000
-Message-ID: <191145.rc983589031@nixpkgs.nixlore.dev>
-In-Reply-To: <191145.rc983069841@nixpkgs.nixlore.dev>
-References: <191145@nixpkgs.nixlore.dev> <191145.rc983069841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: adhoc hack to fix the build
+Date: Thu, 29 Sep 2022 15:10:37 +0000
+Message-ID: <191467.c1262421991@nixpkgs.nixlore.dev>
+In-Reply-To: <191467@nixpkgs.nixlore.dev>
+References: <191467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191145#discussion_r983589031
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191467#issuecomment-1262421991
+X-GitHub-Login: pimzand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
-> @@ -41,7 +48,37 @@ vscode-utils.buildVscodeMarketplaceExtension {
-> [...]
-> +    fi
-> +  '';
-> +
->    meta = with lib; {
-> +    description = "A Visual Studio Code extension with rich support for the Python language";
-> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.python";
-> +    homepage = "https://github.com/Microsoft/vscode-python";
-> +    changelog = "https://github.com/microsoft/vscode-python/releases";
-
-I can't find a per-version changelog so only this url. :shrug:
+This has now been fixed upstream in https://github.com/navidrome/navidrome/commit/86ab35069dec2ad4cc4bd21a1cb1c872b76f3e34
