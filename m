@@ -1,19 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils.packdir: better merge of plugins
-Date: Thu, 29 Sep 2022 12:19:51 +0000
-Message-ID: <193323.r1125192162@nixpkgs.nixlore.dev>
-In-Reply-To: <193323@nixpkgs.nixlore.dev>
-References: <193323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 4.0.1 -> 4.0.2
+Date: Thu, 29 Sep 2022 12:22:52 +0000
+Message-ID: <193481.r1125196302@nixpkgs.nixlore.dev>
+In-Reply-To: <193481@nixpkgs.nixlore.dev>
+References: <193481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193323#pullrequestreview-1125192162
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193481#pullrequestreview-1125196302
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested python plugins. Works for me.
+I was able to use git-cola 4.0.2
 
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
