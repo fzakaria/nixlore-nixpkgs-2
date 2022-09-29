@@ -1,43 +1,67 @@
-From: "kilianar" <mail@kilianar.de>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] kopia: 0.11.3 -> 0.12.0
-Date: Thu, 29 Sep 2022 05:40:40 +0000
-Message-ID: <193458.patch.9df724a7a8fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] bartib: init at 1.0.1
+Date: Thu, 29 Sep 2022 05:40:41 +0000
+Message-ID: <193458.patch.d1d36441940b@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/9df724a7a8fb9035231f3d8aee05513eab800301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/d1d36441940b108ace35c6c27d050586de19b2af
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kopia/kopia/releases/tag/v0.12.0
 ---
- pkgs/tools/backup/kopia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/bartib/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/bartib/default.nix
 
-diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
-index d6e0e481b8dc..ba81f7f36066 100644
---- a/pkgs/tools/backup/kopia/default.nix
-+++ b/pkgs/tools/backup/kopia/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/misc/bartib/default.nix b/pkgs/tools/misc/bartib/default.nix
+new file mode 100644
+index 000000000000..feea3e21954a
+--- /dev/null
++++ b/pkgs/tools/misc/bartib/default.nix
+@@ -0,0 +1,28 @@
++{ lib, rustPlatform, fetchFromGitHub, installShellFiles }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "bartib";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "nikolassv";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ph3rsrhcyi272bv5018pw185zn7fvp5fqj24yh9rjrz8x7iawib";
++  };
++
++  cargoSha256 = "sha256-1ZFwX7NKIainer7o9dIMxwyycdGW8K9euLHad/tF95w=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd bartib --bash misc/bartibCompletion.sh
++  '';
++
++  meta = with lib; {
++    description = "A simple timetracker for the command line";
++    homepage = "https://github.com/nikolassv/bartib";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 670af1827a5b..195769b43539 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2278,6 +2278,8 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "kopia";
--  version = "0.11.3";
-+  version = "0.12.0";
+   barman = callPackage ../tools/misc/barman { };
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BdWxNJr5RofpblvKKQXtdA49pLD6MKlEi3XViIpt4Ww=";
-+    sha256 = "sha256-HiM9rEdC9q3MxU6TugnyMOefakFY47HhbCdJG83m+C8=";
-   };
++  bartib = callPackage ../tools/misc/bartib { };
++
+   base16-universal-manager = callPackage ../applications/misc/base16-universal-manager { };
  
--  vendorSha256 = "sha256-ZLVBYosPvININQsqU2hy25vtUfW1mRjipm7VykVLV7w=";
-+  vendorSha256 = "sha256-7eT2HeYxyUb3MUhdjZoAFs+6GzAyTUbvE0QlXnt06uU=";
- 
-   doCheck = false;
- 
+   bashate = python3Packages.callPackage ../development/tools/bashate { };
