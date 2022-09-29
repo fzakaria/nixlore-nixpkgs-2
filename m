@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faketty: init at 1.0.10
-Date: Thu, 29 Sep 2022 07:35:21 +0000
-Message-ID: <193440.merged.1664436921@nixpkgs.nixlore.dev>
-In-Reply-To: <193440@nixpkgs.nixlore.dev>
-References: <193440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.46 -> 0.0.47
+Date: Thu, 29 Sep 2022 07:37:31 +0000
+Message-ID: <193447.r1124775995@nixpkgs.nixlore.dev>
+In-Reply-To: <193447@nixpkgs.nixlore.dev>
+References: <193447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193447#pullrequestreview-1124775995
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c0814462bbde2081ea7b4bfa8e1f9f48b70dcf2.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
