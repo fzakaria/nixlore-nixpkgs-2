@@ -1,39 +1,49 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-collectd-exporter: use buildGoModule
-Date: Thu, 29 Sep 2022 11:48:43 +0000
-Message-ID: <193509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-collectd-exporter: use buildGoModule
+Date: Thu, 29 Sep 2022 11:48:44 +0000
+Message-ID: <193509.patch.4d394c2a73a7@nixpkgs.nixlore.dev>
+In-Reply-To: <193509@nixpkgs.nixlore.dev>
+References: <193509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193509/commits/4d394c2a73a727f6e23d42b429fab35c272b0dc3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193509
-base-commit: d07c45feb55a838c5060f424f88aefbc88c25036
+ .../monitoring/prometheus/collectd-exporter.nix     | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
+index 4f059b7e84f1..b4db3ee5679f 100644
+--- a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
+@@ -1,19 +1,20 @@
+-{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "collectd-exporter";
+   version = "0.5.0";
+-  rev = version;
+-
+-  goPackagePath = "github.com/prometheus/collectd_exporter";
+ 
+   src = fetchFromGitHub {
+-    rev = "v${version}";
+     owner = "prometheus";
+     repo = "collectd_exporter";
++    rev = "v${version}";
+     sha256 = "0vb6vnd2j87iqxdl86j30dk65vrv4scprv200xb83203aprngqgh";
+   };
+ 
++  vendorSha256 = null;
++
++  ldflags = [ "-s" "-w" ];
++
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) collectd; };
+ 
+   meta = with lib; {
