@@ -1,35 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] faketty: init at 1.0.10
-Date: Thu, 29 Sep 2022 07:35:11 +0000
-Message-ID: <193440.r1124772922@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 07:35:21 +0000
+Message-ID: <193440.merged.1664436921@nixpkgs.nixlore.dev>
 In-Reply-To: <193440@nixpkgs.nixlore.dev>
 References: <193440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193440#pullrequestreview-1124772922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193440
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/193440#issuecomment-1261882595)
-- [ ] all depending packages build
-- [x] tested on x86_64
-```bash
-...ew/pr-193440]$ ./results/faketty/bin/faketty 
-error: The following required arguments were not provided:
-  <program>...
-
-Usage: faketty <program> <args...>
-```
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3c0814462bbde2081ea7b4bfa8e1f9f48b70dcf2.
