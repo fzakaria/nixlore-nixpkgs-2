@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wordpress: Add language support
-Date: Thu, 29 Sep 2022 10:20:41 +0000
-Message-ID: <191079.rc983353257@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 11:38:42 +0000
+Message-ID: <191079.rc983432456@nixpkgs.nixlore.dev>
 In-Reply-To: <191079.rc980386954@nixpkgs.nixlore.dev>
 References: <191079@nixpkgs.nixlore.dev> <191079.rc980386954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r983353257
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191079#discussion_r983432456
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        enable = mkEnableOption (lib.mdDoc "Wordpress web application.");
 
-Can you please give an example where mkEnableOption is set default = true? Couldn't find something like this in Dokuwiki, Nextcloud or Onlyoffice module :O
+I think it doesn't exist because its a kinda weird use case. I think I would just remove that option and then you should still be able to create a website with
+`services.wordpress.sites."localhost" = {}`
