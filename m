@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hydrus: 497 -> 500
-Date: Wed, 28 Sep 2022 22:15:12 +0000
-Message-ID: <190204.rc982904785@nixpkgs.nixlore.dev>
-In-Reply-To: <190204.patch.41a6b4d1e58e@nixpkgs.nixlore.dev>
-References: <190204@nixpkgs.nixlore.dev> <190204.patch.41a6b4d1e58e@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 07:19:22 +0000
+Message-ID: <190204.rc983153546@nixpkgs.nixlore.dev>
+In-Reply-To: <190204.rc982904785@nixpkgs.nixlore.dev>
+References: <190204@nixpkgs.nixlore.dev> <190204.rc982904785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190204#discussion_r982904785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190204#discussion_r983153546
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    nativeBuildInputs = [
 
-Is nose really a runtime dependency?
+If it ever was it isn't anymore it seems
