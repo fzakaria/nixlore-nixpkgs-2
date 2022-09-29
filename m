@@ -1,53 +1,45 @@
-From: "SrTobi" <code.databyte@gmail.com>
+From: "SrTobi" <SrTobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlt: fixed compilation with opencv
-Date: Thu, 29 Sep 2022 20:12:33 +0000
-Message-ID: <193574.patch.50a4a15e56cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: fixed compilation with opencv
+Date: Thu, 29 Sep 2022 20:16:01 +0000
+Message-ID: <193574.c1262765863@nixpkgs.nixlore.dev>
 In-Reply-To: <193574@nixpkgs.nixlore.dev>
 References: <193574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193574/commits/50a4a15e56cc304759a4e7ec4a406fa73b76ca77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193574#issuecomment-1262765863
 X-GitHub-Login: SrTobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mlt had opencv3 as buildInput but was
-actually not used in the compilation because
-its usage was disabled by default in mlt's cmake.
-This commit activates it and supplies the appropriate opencv version,
-because mlt depends now on opencv4.
----
- pkgs/development/libraries/mlt/qt-5.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+I ran `nixpkgs-review` and it failed, because of missing sources for `PixInsight`. I think this is normal, right?
+```
+$ nix-env --option system x86_64-linux -f /home/tobi/.cache/nixpkgs-review/rev-607dc0d5c33f3f1fc6cb2be5d0ef9cd22467e7bd/nixpkgs -qaP --xml --out-path --show-trace --meta
+11 packages updated:
+kdenlive kdenlive kdenlive kdenlive kdenlive mlt mlt mlt mlt pixinsight shotcut
 
-diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-index 9c2c21384612..ec70dc0fbe10 100644
---- a/pkgs/development/libraries/mlt/qt-5.nix
-+++ b/pkgs/development/libraries/mlt/qt-5.nix
-@@ -16,7 +16,7 @@
- , qtsvg
- , fftw
- , vid-stab
--, opencv3
-+, opencv4
- , ladspa-sdk
- , gitUpdater
- , ladspaPlugins
-@@ -51,7 +51,7 @@ mkDerivation rec {
-     sox
-     fftw
-     vid-stab
--    opencv3
-+    opencv4
-     ladspa-sdk
-     ladspaPlugins
-   ];
-@@ -63,6 +63,7 @@ mkDerivation rec {
-   cmakeFlags = [
-     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
-     "-DCMAKE_SKIP_BUILD_RPATH=ON"
-+    "-DMOD_OPENCV=ON"
-   ];
- 
-   qtWrapperArgs = [
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/tobi/.cache/nixpkgs-review/rev-607dc0d5c33f3f1fc6cb2be5d0ef9cd22467e7bd/build.nix
+error: builder for '/nix/store/gfigal184zc7l60mj988vpwavqz88yqc-PI-linux-x64-1.8.9-1-20220518-c.tar.xz.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > ***
+       > PixInsight is available from https://pixinsight.com/ and requires a commercial (or trial) license.
+       > After a license has been obtained, PixInsight can be downloaded from the software distribution
+       > (choose Linux 64bit).
+       > The PixInsight tarball must be added to the nix-store, i.e. via
+       >   nix-prefetch-url --type sha256 file:///path/to/PI-linux-x64-1.8.9-1-20220518-c.tar.xz
+       >
+       > ***
+       >
+       For full logs, run 'nix log /nix/store/gfigal184zc7l60mj988vpwavqz88yqc-PI-linux-x64-1.8.9-1-20220518-c.tar.xz.drv'.
+error: 1 dependencies of derivation '/nix/store/7a3qx789kfpm9mvjm1106iv46yvxj20w-pixinsight-1.8.9-1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3zfsig88l4arz09v26dm7l7ncca9w9mi-review-shell.drv' failed to build
+3 packages marked as broken and skipped:
+kdenlive libsForQt512.kdenlive libsForQt514.kdenlive
+
+1 package failed to build:
+pixinsight
+
+7 packages built:
+libsForQt5.kdenlive libsForQt5.mlt libsForQt512.mlt libsForQt514.mlt libsForQt5_openssl_1_1.kdenlive libsForQt5_openssl_1_1.mlt shotcut
+```
