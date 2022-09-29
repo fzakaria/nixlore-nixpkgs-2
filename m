@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.25.42 -> 1.25.81
-Date: Thu, 29 Sep 2022 12:00:29 +0000
-Message-ID: <192949.c1262177280@nixpkgs.nixlore.dev>
-In-Reply-To: <192949@nixpkgs.nixlore.dev>
-References: <192949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
+Date: Thu, 29 Sep 2022 12:11:47 +0000
+Message-ID: <192733.c1262188979@nixpkgs.nixlore.dev>
+In-Reply-To: <192733@nixpkgs.nixlore.dev>
+References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192949#issuecomment-1262177280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1262188979
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, yeah, home-assistant-component-tests are inflating the rebuild count again.
-
-Anyway since the staging-next merge earlier today we have a merge conflict. Please rebase against master.
+ok thanks for the additionnal details. I would be of the opinion to remove the whole "rtp" thing (for vim plugins), I dont think it makes sense to artifically nest the installation of plugins (which is not the case anymore, just I dont think we will ever go back to the way it was). If someone needs to nest the installs, he can use symlinks.
