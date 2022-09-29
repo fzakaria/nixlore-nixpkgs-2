@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-08-02 -> unstable-2022-10-03
-Date: Thu, 29 Sep 2022 15:42:49 +0000
-Message-ID: <187449.r1125551204@nixpkgs.nixlore.dev>
-In-Reply-To: <187449@nixpkgs.nixlore.dev>
-References: <187449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.spglib: 1.16.5 -> 2.0.0
+Date: Thu, 29 Sep 2022 22:12:19 +0000
+Message-ID: <187212.closed.1664489539@nixpkgs.nixlore.dev>
+In-Reply-To: <187212@nixpkgs.nixlore.dev>
+References: <187212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#pullrequestreview-1125551204
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187212
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Closed without merging.
