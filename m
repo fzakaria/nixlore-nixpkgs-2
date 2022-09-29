@@ -1,39 +1,51 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-semver-checks: 0.9.2 -> 0.12.0
-Date: Thu, 29 Sep 2022 13:00:38 +0000
-Message-ID: <193521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-semver-checks: 0.9.2 -> 0.12.0
+Date: Thu, 29 Sep 2022 13:00:39 +0000
+Message-ID: <193521.patch.241ce6e43388@nixpkgs.nixlore.dev>
+In-Reply-To: <193521@nixpkgs.nixlore.dev>
+References: <193521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193521/commits/241ce6e43388cd62c68ec5ca042e569ae9cbb0bf
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193521
-base-commit: 1c4e3c9f1473f91e6992ce26734807dd16212395
+ .../development/tools/rust/cargo-semver-checks/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index 529fd9195a70..5e666c286563 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.9.2";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "obi1kenobi";
+     repo = "cargo-semver-check";
+     rev = "v${version}";
+-    sha256 = "0w5qmbjkbd7ss2a3xhx186bykb3ghk6z0dmbz5i06k3acdv52gi7";
++    sha256 = "sha256-gB8W/u/Yb/rMMB+654N3Mj4QbTMWGK6cgQKM0lld/10=";
+   };
+ 
+-  cargoSha256 = "sha256-RDFKI++5274bquh4bao10PQbdTOoCWcmueajIm8SvTw=";
++  cargoSha256 = "sha256-ML4cTNtCvaLFkt1QdA34QvAGhrFTO90xw7fsUD2weqQ=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # requires nightly version of cargo-rustdoc
+     "--skip=adapter::tests"
++    "--skip=query::tests"
+   ];
+ 
+   meta = with lib; {
