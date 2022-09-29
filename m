@@ -1,35 +1,55 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] openjdk*: Make bootstrap headless
-Date: Thu, 29 Sep 2022 09:59:54 +0000
-Message-ID: <193494.patch.19313d0fa25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] openjpeg: fix cmake files
+Date: Thu, 29 Sep 2022 09:59:55 +0000
+Message-ID: <193494.patch.59356a835155@nixpkgs.nixlore.dev>
 In-Reply-To: <193494@nixpkgs.nixlore.dev>
 References: <193494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/19313d0fa25e0180133ae9dfb936db80f68d0a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494/commits/59356a835155af8082f3e7b0db4e200f79a5ef1b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the build closure size.
-Reducing the build closure size reduces the number of rebuilds
-across time and it helps with such tasks as bisecting the staging
-branch.
 ---
- pkgs/top-level/java-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/openjpeg/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index c246040a9747..cb4f15ab861c 100644
---- a/pkgs/top-level/java-packages.nix
-+++ b/pkgs/top-level/java-packages.nix
-@@ -45,7 +45,7 @@ in {
-     mkBootstrap = adoptopenjdk: path: args:
-       /* adoptopenjdk not available for i686, so fall back to our old builds for bootstrapping */
-       if   adoptopenjdk.jdk-hotspot.meta.available
--      then adoptopenjdk.jdk-hotspot
-+      then adoptopenjdk.jdk-hotspot.override { gtkSupport = false; }
-       else callPackage path args;
+diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
+index b577bcfed458..431e758b0cc1 100644
+--- a/pkgs/development/libraries/openjpeg/default.nix
++++ b/pkgs/development/libraries/openjpeg/default.nix
+@@ -1,10 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
+ , libdeflate, libpng, libtiff, zlib, lcms2, jpylyzer
+ , jpipLibSupport ? false # JPIP library & executables
+ , jpipServerSupport ? false, curl, fcgi # JPIP Server
+ , opjViewerSupport ? false, wxGTK # OPJViewer executable
+ , openjpegJarSupport ? false # Openjpeg jar (Java)
+ , jdk
++, poppler
+ }:
  
-     mkOpenjdk = path-linux: path-darwin: args:
+ let
+@@ -24,6 +25,19 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
++  patches = [
++    # modernise cmake files, also fixes them for mutliple outputs
++    (fetchpatch {
++      url = "https://github.com/uclouvain/openjpeg/pull/1424.patch";
++      sha256 = "sha256-CxVRt1u4HVOMUjWiZ2plmZC29t/zshCpSY+N4Wlrlvg=";
++    })
++    # fix cmake files cross compilation
++    (fetchpatch {
++      url = "https://github.com/uclouvain/openjpeg/commit/c6ceb84c221b5094f1e8a4c0c247dee3fb5074e8.patch";
++      sha256 = "sha256-gBUtmO/7RwSWEl7rc8HGr8gNtvNFdhjEwm0Dd51p5O8=";
++    })
++  ];
++
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_NAME_DIR=\${CMAKE_INSTALL_PREFIX}/lib"
+     "-DBUILD_SHARED_LIBS=ON"
