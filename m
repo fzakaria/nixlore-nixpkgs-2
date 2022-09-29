@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.NetLDAP: Use ldapi socket location from openldap
-Date: Thu, 29 Sep 2022 18:00:06 +0000
-Message-ID: <193555.rc983869367@nixpkgs.nixlore.dev>
-In-Reply-To: <193555.patch.edd7de1c6726@nixpkgs.nixlore.dev>
-References: <193555@nixpkgs.nixlore.dev> <193555.patch.edd7de1c6726@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 18:01:17 +0000
+Message-ID: <193555.rc983870406@nixpkgs.nixlore.dev>
+In-Reply-To: <193555.rc983869367@nixpkgs.nixlore.dev>
+References: <193555@nixpkgs.nixlore.dev> <193555.rc983869367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193555#discussion_r983869367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193555#discussion_r983870406
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      for f in lib/Net/LDAPI.pm lib/Net/LDAP/Util.pm lib/Net/LDAP.pod lib/Net/LDAP.pm; do
 > +        sed -i 's:/var/run/ldapi:/run/openldap/ldapi:g' "$f"
 
-```suggestion
-        sed -i 's:/run/ldapi:/run/openldap/ldapi:g' "$f"
-```
+Hm? That would result in `/var/run/openldap/ldapi`. We could just not use the compat symlink anymore
