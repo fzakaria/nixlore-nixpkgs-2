@@ -1,15 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98r-SASxport-1.7.0=E2=80=99_marked_as_broken?=
-Date: Thu, 29 Sep 2022 21:32:16 +0000
-Message-ID: <193198.c1262839265@nixpkgs.nixlore.dev>
-In-Reply-To: <193198@nixpkgs.nixlore.dev>
-References: <193198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ehtim: init at 1.2.4
+Date: Thu, 29 Sep 2022 21:32:19 +0000
+Message-ID: <193259.rc984039405@nixpkgs.nixlore.dev>
+In-Reply-To: <193259.rc982912565@nixpkgs.nixlore.dev>
+References: <193259@nixpkgs.nixlore.dev> <193259.rc982912565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193198#issuecomment-1262839265
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193259#discussion_r984039405
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests CRAN use are quite extensive and are subject to change, I don't think we should try and reimplement them. We can't really maintain things that are deprecated upstream anyway, so I think it's reasonable to mark them as broken when they are no-longer available in the latest CRAN release (which rPackages reflects) and leave it to users to decide if they want to allow broken and try their luck with the latest availble archived version.
+> diff --git a/pkgs/development/python-modules/ehtim/default.nix b/pkgs/development/python-modules/ehtim/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +  patches = [ ./silence.patch ];
+> +
+> +  propagatedBuildInputs = [
+> +    numpy scipy astropy matplotlib ephem h5py pandas requests future
+> +  ];
+> +
+> +  doCheck = false;
+
+Please add a comment saying something like `# Tests require additional data.` if that's the case.
