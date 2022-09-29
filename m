@@ -1,15 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Thu, 21 Jul 2022 12:53:09 +0000
-Message-ID: <100871.c1191447967@nixpkgs.nixlore.dev>
+Date: Thu, 29 Sep 2022 19:28:43 +0000
+Message-ID: <100871.c1262720951@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-1191447967
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-1262720951
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything that's blocking the merge? I've been running servers based on this PR for more than a year now.
+@lordcirth, could you please rebase this on top of master or unstable?
