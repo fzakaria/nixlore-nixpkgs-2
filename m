@@ -1,45 +1,59 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpm: 4.17.1 -> 4.18.0
-Date: Thu, 29 Sep 2022 07:59:59 +0000
-Message-ID: <193474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpm: 4.17.1 -> 4.18.0
+Date: Thu, 29 Sep 2022 08:00:00 +0000
+Message-ID: <193474.patch.a089c12aa516@nixpkgs.nixlore.dev>
+In-Reply-To: <193474@nixpkgs.nixlore.dev>
+References: <193474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193474/commits/a089c12aa516f4e172ec060c690c6e96752225c1
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://rpm.org/wiki/Releases/4.18.0
 
 Fixes CVE-2021-35937, CVE-2021-35938 and CVE-2021-35939.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Got a bunch of failures, some packages have broken source URLs or are already broken on master.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193474
-base-commit: f55c22ef4f9254700003c65d12232a5fc350d9cf
+ pkgs/tools/package-management/rpm/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
+index d8207bb4b30e..af8032b81a50 100644
+--- a/pkgs/tools/package-management/rpm/default.nix
++++ b/pkgs/tools/package-management/rpm/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, lib
+ , pkg-config, autoreconfHook
+ , fetchurl, cpio, zlib, bzip2, file, elfutils, libbfd, libgcrypt, libarchive, nspr, nss, popt, db, xz, python, lua, llvmPackages
+-, sqlite, zstd, fetchpatch, libcap
++, sqlite, zstd, libcap
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rpm";
+-  version = "4.17.1";
++  version = "4.18.0";
+ 
+   src = fetchurl {
+     url = "https://ftp.osuosl.org/pub/rpm/releases/rpm-${lib.versions.majorMinor version}.x/rpm-${version}.tar.bz2";
+-    hash = "sha256-DBG3k0ZucliFH/gr1lyP/Ywtu8cKzIaaXTQVBUmSbl0=";
++    hash = "sha256-KhcVLXGHqzDt8sL7WGRjvfY4jee1g3SAlVZZ5ekFRVQ=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -38,13 +38,6 @@ stdenv.mkDerivation rec {
+     "--sharedstatedir=/com"
+   ] ++ lib.optional stdenv.isLinux "--with-cap";
+ 
+-  patches = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [ # Fix build for macOS aarch64
+-    (fetchpatch {
+-      url = "https://github.com/rpm-software-management/rpm/commit/ad87ced3990c7e14b6b593fa411505e99412e248.patch";
+-      hash = "sha256-WYlxPGcPB5lGQmkyJ/IpGoqVfAKtMxKzlr5flTqn638=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace Makefile.am --replace '@$(MKDIR_P) $(DESTDIR)$(localstatedir)/tmp' ""
+   '';
