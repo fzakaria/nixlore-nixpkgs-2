@@ -1,27 +1,16 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcfg: init at 0.23
-Date: Mon, 19 Sep 2022 07:54:41 +0000
-Message-ID: <164515.rc973958383@nixpkgs.nixlore.dev>
-In-Reply-To: <164515.rc962718984@nixpkgs.nixlore.dev>
-References: <164515@nixpkgs.nixlore.dev> <164515.rc962718984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logrotate: cleanup legacy options
+Date: Thu, 29 Sep 2022 22:14:57 +0000
+Message-ID: <164169.c1262871423@nixpkgs.nixlore.dev>
+In-Reply-To: <164169@nixpkgs.nixlore.dev>
+References: <164169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164515#discussion_r973958383
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164169#issuecomment-1262871423
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ifcfg/default.nix b/pkgs/development/python-modules/ifcfg/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, fetchPypi
-> +, buildPythonApplication
-> +, iproute2
-> +}:
-> +
-> +buildPythonApplication rec{
-> +  pname = "ifcfg";
-> +  version = "0.22";
-
-Please update version in PR and commit title :)
+I've rebased again to fix merge conflict -- would really appreciate if we could merge this, small conflicts keep poping up and it's taking me time for something I don't really care about.
+If option removal is early, we should at least get the config example in so I can drop the cleanup until e.g. next release again and stop worrying about rebase at this point.
