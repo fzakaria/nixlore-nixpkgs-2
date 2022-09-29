@@ -1,20 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vite
-Date: Tue, 27 Sep 2022 17:37:42 +0000
-Message-ID: <180966.c1259837980@nixpkgs.nixlore.dev>
-In-Reply-To: <180966@nixpkgs.nixlore.dev>
-References: <180966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.atomicwrites: 1.4.0 -> 1.4.1
+Date: Thu, 29 Sep 2022 06:29:55 +0000
+Message-ID: <180975.c1261826341@nixpkgs.nixlore.dev>
+In-Reply-To: <180975@nixpkgs.nixlore.dev>
+References: <180975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180966#issuecomment-1259837980
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180975#issuecomment-1261826341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes ...
-
-[Node.js](https://nixos.wiki/wiki/Node.js#Example_nix_shell_for_Node.js_development) in the nixos wiki, and [Javascript](https://ryantm.github.io/nixpkgs/languages-frameworks/javascript/) in the nixpkgs manual
-are a bit "too much" for beginners, who just want to install and run some node project
-
-feel free to add a `Getting Started` section to the wiki article
+Was done with #181620
