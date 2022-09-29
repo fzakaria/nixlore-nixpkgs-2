@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android: cpython: fix stdenv.cc.cc.libllvm
-Date: Thu, 29 Sep 2022 19:23:49 +0000
-Message-ID: <193528.c1262716617@nixpkgs.nixlore.dev>
-In-Reply-To: <193528@nixpkgs.nixlore.dev>
-References: <193528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6: 6.3.2 -> 6.4.0
+Date: Thu, 29 Sep 2022 19:29:14 +0000
+Message-ID: <193511.r1125884815@nixpkgs.nixlore.dev>
+In-Reply-To: <193511@nixpkgs.nixlore.dev>
+References: <193511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193528#issuecomment-1262716617
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193511#pullrequestreview-1125884815
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Do you know what this `stdenv.cc.cc.libllvm.out` is about?
+Approved.
+
+Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
