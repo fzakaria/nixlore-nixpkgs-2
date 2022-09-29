@@ -1,44 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asnmap: init at 0.0.1
-Date: Thu, 29 Sep 2022 14:25:31 +0000
-Message-ID: <193532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asnmap: init at 0.0.1
+Date: Thu, 29 Sep 2022 14:25:32 +0000
+Message-ID: <193532.patch.51f34ccd1c72@nixpkgs.nixlore.dev>
+In-Reply-To: <193532@nixpkgs.nixlore.dev>
+References: <193532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193532/commits/51f34ccd1c72bd3d04e33b138b95bfd39478d0da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tool to gather network ranges using ASN information
-
-https://github.com/projectdiscovery/asnmap
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193532
-base-commit: 213c5409c3808ca1e58b2f66c91e0d78c46da3a8
+ pkgs/tools/security/asnmap/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/asnmap/default.nix
+
+diff --git a/pkgs/tools/security/asnmap/default.nix b/pkgs/tools/security/asnmap/default.nix
+new file mode 100644
+index 000000000000..3e4072c8eaa6
+--- /dev/null
++++ b/pkgs/tools/security/asnmap/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "asnmap";
++  version = "0.0.1";
++
++  src = fetchFromGitHub {
++    owner = "projectdiscovery";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-NdD1b/yHB1fizAl/5UsksQ5jrj1OW46Ff4eABPPam7w=";
++  };
++
++  vendorHash = "sha256-/L3fGDa3aJit9forggszIjpekowh4LbNhxiJjHhzARs=";
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Tool to gather network ranges using ASN information";
++    homepage = "https://github.com/projectdiscovery/asnmap";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ebeef52afc8..7d3c10105701 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -244,6 +244,8 @@ with pkgs;
+ 
+   asn = callPackage ../applications/networking/asn { };
+ 
++  asnmap = callPackage ../tools/security/asnmap { };
++
+   astrolog = callPackage ../applications/science/astronomy/astrolog { };
+ 
+   atkinson-hyperlegible = callPackage ../data/fonts/atkinson-hyperlegible { };
