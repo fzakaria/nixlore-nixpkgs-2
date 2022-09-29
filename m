@@ -1,38 +1,41 @@
-From: "Heinz Deinhart" <heinz@nix.at>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ddnet: 16.3.2 -> 16.4
-Date: Thu, 29 Sep 2022 05:40:12 +0000
-Message-ID: <193458.patch.eb1d06ea7086@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] innernet: 1.5.4 -> 1.5.5
+Date: Thu, 29 Sep 2022 05:40:13 +0000
+Message-ID: <193458.patch.7034d52ef878@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/eb1d06ea7086cc78eb201b734289fc564c3668a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/7034d52ef87869ac46cc50e8973f192f1f5a6c2b
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/ddnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/innernet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index 29cfa25b8c34..543d79e429be 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
+index de6dc0fe215d..8c7660f695f6 100644
+--- a/pkgs/tools/networking/innernet/default.nix
++++ b/pkgs/tools/networking/innernet/default.nix
+@@ -13,15 +13,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "16.3.2";
-+  version = "16.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "innernet";
+-  version = "1.5.4";
++  version = "1.5.5";
  
    src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-VvMcb3Im071MZmOvTOu7zRNKcp5dSJGS3kMvTLD/sFQ=";
-+    sha256 = "sha256-8t4UKytYmkELEMQ06jIj7C9cdOc5L22AnigwkGBzx20=";
+     owner = "tonarino";
+     repo = "innernet";
+     rev = "v${version}";
+-    sha256 = "sha256-CcZ4241EU+ktPbFsuR/sF4yP6xAOFg+oW8thtAQZr/4=";
++    sha256 = "sha256-jUL7/jHjfgpLg6728JQETbBcC2Q3G8d31oiwhkS+FD0=";
    };
+-  cargoSha256 = "sha256-7APUSDxw6X4KJnFvm6xhiHL1D4NTNS2pC/4UVGyjJYY=";
++  cargoSha256 = "sha256-qQ6yRI0rNxV/TRZHCR69h6kx6L2Wp75ziw+B2P8LZmE=";
  
-   nativeBuildInputs = [ cmake ninja pkg-config ];
+   nativeBuildInputs = with llvmPackages; [
+     llvm
