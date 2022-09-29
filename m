@@ -1,27 +1,42 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ehtim: init at 1.2.4
-Date: Thu, 29 Sep 2022 06:02:38 +0000
-Message-ID: <193259.rc983096785@nixpkgs.nixlore.dev>
-In-Reply-To: <193259.rc982913199@nixpkgs.nixlore.dev>
-References: <193259@nixpkgs.nixlore.dev> <193259.rc982913199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] go: invoke bash directly on make.bash
+Date: Thu, 29 Sep 2022 06:04:02 +0000
+Message-ID: <193458.c1261806749@nixpkgs.nixlore.dev>
+In-Reply-To: <193458@nixpkgs.nixlore.dev>
+References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193259#discussion_r983096785
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458#issuecomment-1261806749
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ehtim/default.nix b/pkgs/development/python-modules/ehtim/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "ehtim" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://achael.github.io/eht-imaging";
-> +    description = "Python modules for simulating and manipulating VLBI data and producing images with regularized maximum likelihood methods.";
-> +    license = licenses.gpl3;
+> This change invokes bash interpreter directly on make.bash script.
 
-Done.
+Rather than doing this it might be easier if we move `patchShebangs` to `buildPhase`?
+```diff
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index 7b208da5988..5390d4f2b5b 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -63,10 +63,6 @@ stdenv.mkDerivation rec {
+ 
+   depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross;
+ 
+-  postPatch = ''
+-    patchShebangs .
+-  '';
+-
+   patches = [
+     (substituteAll {
+       src = ./iana-etc-1.17.patch;
+@@ -117,6 +113,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
++    patchShebangs .
+     export GOCACHE=$TMPDIR/go-cache
+     # this is compiled into the binary
+     export GOROOT_FINAL=$out/share/go
+```
