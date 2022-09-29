@@ -1,31 +1,23 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-semver-checks: Add myself as maintainer
-Date: Thu, 29 Sep 2022 13:00:40 +0000
-Message-ID: <193521.patch.eec10b54a3de@nixpkgs.nixlore.dev>
-In-Reply-To: <193521@nixpkgs.nixlore.dev>
-References: <193521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gopass: 1.14.8 -> 1.14.9
+Date: Thu, 29 Sep 2022 13:01:43 +0000
+Message-ID: <193402.c1262245914@nixpkgs.nixlore.dev>
+In-Reply-To: <193402@nixpkgs.nixlore.dev>
+References: <193402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193521/commits/eec10b54a3decacbbf8d5fce259bd6f2606595a9
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193402#issuecomment-1262245914
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-semver-checks/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 193402` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index 5e666c286563..19c487368e78 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -37,6 +37,6 @@ rustPlatform.buildRustPackage rec {
-     description = "A tool to scan your Rust crate for semver violations";
-     homepage = "https://github.com/obi1kenobi/cargo-semver-check";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ figsoda ];
-+    maintainers = with maintainers; [ figsoda matthiasbeyer ];
-   };
- }
+  5 packages built:
+
+- git-credential-gopass
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
