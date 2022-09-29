@@ -1,39 +1,39 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nheko: 0.10.1-1 -> 0.10.2
-Date: Thu, 29 Sep 2022 01:14:28 +0000
-Message-ID: <193438.patch.1b46d111e1b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mtxclient: 0.7.0 -> 0.8.0
+Date: Thu, 29 Sep 2022 01:14:29 +0000
+Message-ID: <193438.patch.5a7e3dd5c82e@nixpkgs.nixlore.dev>
 In-Reply-To: <193438@nixpkgs.nixlore.dev>
 References: <193438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193438/commits/1b46d111e1b73298b8ebacc8ba2508c9fcc87f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193438/commits/5a7e3dd5c82ed3df9deb6df82af005d3325c8094
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12d03efffd0b8351bdb5fd62d8572e1778e9472a)
+(cherry picked from commit cb608633e866c6cefaedd02eb36d0708938cf50a)
 ---
- .../networking/instant-messengers/nheko/default.nix           | 4 ++--
+ pkgs/development/libraries/mtxclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index f3714b4fee97..127e94ab3e54 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -33,13 +33,13 @@
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index 619ed721dff2..81b84e1a11fe 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -14,13 +14,13 @@
  
- mkDerivation rec {
-   pname = "nheko";
--  version = "0.10.1-1";
-+  version = "0.10.2";
+ stdenv.mkDerivation rec {
+   pname = "mtxclient";
+-  version = "0.7.0";
++  version = "0.8.0";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "nheko";
+     repo = "mtxclient";
      rev = "v${version}";
--    sha256 = "sha256-Bpf38BAGfvmVyrAptIsQ9HaRUopqvytko6unlWLooUo=";
-+    sha256 = "sha256-gid8XOZ1/hMDGNbse4GYfcAdqHiySWyy4isBgcpekIQ=";
+-    sha256 = "sha256-iGw+qdw7heL5q7G0dwtl4PX2UA0Kka0FUmH610dM/00=";
++    sha256 = "sha256-SQoPeUdDNQU4qYDd8udQnIJ6PrZFtEOmf9uqnw1+fz4=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
