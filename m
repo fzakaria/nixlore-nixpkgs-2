@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] schildichat-{web,desktop}: 1.10.12-sc.1 -> 1.11.8-sc.1
-Date: Thu, 29 Sep 2022 06:42:08 +0000
-Message-ID: <193442.c1261836313@nixpkgs.nixlore.dev>
-In-Reply-To: <193442@nixpkgs.nixlore.dev>
-References: <193442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/default.nix: add efiArch suffixes
+Date: Thu, 29 Sep 2022 06:43:41 +0000
+Message-ID: <193175.c1261837559@nixpkgs.nixlore.dev>
+In-Reply-To: <193175@nixpkgs.nixlore.dev>
+References: <193175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193442#issuecomment-1261836313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193175#issuecomment-1261837559
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @yu-re-ka.  I don't know if the electron update was required, etc.
+> And yet again, I've done that in a wrong way, sorry!
+
+No worries — it's a horrible GitHub quirk.  I heard the other day that we might have discovered an easier way of doing it, so hopefully that can end up in the documentation soon.
