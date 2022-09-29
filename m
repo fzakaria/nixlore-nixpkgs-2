@@ -1,80 +1,62 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.sphinxcontrib-mscgen: init at 0.6
-Date: Thu, 29 Sep 2022 05:40:43 +0000
-Message-ID: <193458.patch.19b2fafffef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] rsass: init at 0.26.0
+Date: Thu, 29 Sep 2022 05:40:44 +0000
+Message-ID: <193458.patch.6f50d5032527@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/19b2fafffef1bc89981129cf0a5744de4ca820b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/6f50d5032527e2c24400b2ac7e9500e956c1e709
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinxcontrib-mscgen/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+ pkgs/development/tools/misc/rsass/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/rsass/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+diff --git a/pkgs/development/tools/misc/rsass/default.nix b/pkgs/development/tools/misc/rsass/default.nix
 new file mode 100644
-index 000000000000..0a283dd81a4d
+index 000000000000..8ce2e3c58137
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, sphinx
-+, mscgen
-+}:
++++ b/pkgs/development/tools/misc/rsass/default.nix
+@@ -0,0 +1,23 @@
++{ lib, rustPlatform, fetchCrate }:
 +
-+buildPythonPackage rec {
-+  pname = "sphinxcontrib-mscgen";
-+  version = "0.6";
-+  format = "setuptools";
++rustPlatform.buildRustPackage rec {
++  pname = "rsass";
++  version = "0.26.0";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
++  src = fetchCrate {
 +    inherit pname version;
-+    hash = "sha256-AXfSWRq3CepT/jNOgHxiYT7vkdKZejPu/LeUqxZ8T5A=";
++    sha256 = "sha256-Ksub+VYTbaWbFpHJFrMr6Dnx6LOnEOUlI2qHhCfbS40=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    mscgen
-+    sphinx
-+  ];
++  cargoSha256 = "sha256-ugG4ivQ2NzLJeZss7h9TME2Aipurl1LZBgxt1cYaK2E=";
 +
-+  # There are no unit tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "sphinxcontrib.mscgen"
-+  ];
++  buildFeatures = [ "commandline" ];
 +
 +  meta = with lib; {
-+    description = "Sphinx extension using mscgen to render diagrams";
-+    homepage = "https://github.com/sphinx-contrib/mscgen";
-+    license = licenses.bola11;
-+    maintainers = with maintainers; [ drupol ];
++    description = "Sass reimplemented in rust with nom";
++    homepage = "https://github.com/kaj/rsass";
++    changelog = "https://github.com/kaj/rsass/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb4600bcaaec..c0a60d799ba8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10396,6 +10396,10 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 670af1827a5b..5b4f10d2a2a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17247,6 +17247,8 @@ with pkgs;
  
-   sphinxcontrib-katex = callPackage ../development/python-modules/sphinxcontrib-katex { };
+   rr = callPackage ../development/tools/analysis/rr { };
  
-+  sphinxcontrib-mscgen = callPackage ../development/python-modules/sphinxcontrib-mscgen {
-+    inherit (pkgs) mscgen;
-+  };
++  rsass = callPackage ../development/tools/misc/rsass { };
 +
-   sphinxcontrib-nwdiag = callPackage ../development/python-modules/sphinxcontrib-nwdiag { };
+   rufo = callPackage ../development/tools/rufo { };
  
-   sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
+   samurai = callPackage ../development/tools/build-managers/samurai { };
