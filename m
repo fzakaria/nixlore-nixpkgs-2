@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sirwobin" <sirwobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildVimPlugin: don't set rtp attribute
-Date: Thu, 29 Sep 2022 15:48:40 +0000
-Message-ID: <193529.c1262473439@nixpkgs.nixlore.dev>
-In-Reply-To: <193529@nixpkgs.nixlore.dev>
-References: <193529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update to the most recent version of clj-kondo.
+Date: Thu, 29 Sep 2022 15:55:20 +0000
+Message-ID: <193534.closed.1664466920@nixpkgs.nixlore.dev>
+In-Reply-To: <193534@nixpkgs.nixlore.dev>
+References: <193534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193529#issuecomment-1262473439
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193534
+X-GitHub-Login: sirwobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-like a fake attribute `rtp = lib.warn "planned to be removed soon etc"  "."`. I think you could target master as well. vimplugins are fast to rebuild.
+Closed without merging.
