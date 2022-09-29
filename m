@@ -1,26 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf3_21: 3.21.2 -> 21.5, update versioning scheme
-Date: Thu, 29 Sep 2022 13:06:39 +0000
-Message-ID: <191207.rc983519728@nixpkgs.nixlore.dev>
-In-Reply-To: <191207.rc971048632@nixpkgs.nixlore.dev>
-References: <191207@nixpkgs.nixlore.dev> <191207.rc971048632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tandoor-recipes: init at 1.4.1
+Date: Thu, 29 Sep 2022 13:17:11 +0000
+Message-ID: <191532.rc983531136@nixpkgs.nixlore.dev>
+In-Reply-To: <191532.rc983453908@nixpkgs.nixlore.dev>
+References: <191532@nixpkgs.nixlore.dev> <191532.rc983453908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191207#discussion_r983519728
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191532#discussion_r983531136
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21191,7 +21191,10 @@ with pkgs;
->  
->    protobuf = protobuf3_19;
->  
-> -  protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
-> +  # Versioning for protobuf changed scheme during 3.21.x releases
-> +  # See: https://developers.google.com/protocol-buffers/docs/news/2022-05-06
-> +  protobuf_21 = callPackage ../development/libraries/protobuf/21.nix { };
-> +  protobuf3_21 = protobuf_21;
+> diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +    django-webpack-loader
+> +    django_treebeard
+> +    djangorestframework
+> +    drf-writable-nested
+> +    gunicorn
+> +    icalendar
+> +    jinja2
+> +    ldap
 
-Aliases only delay a hard failure introduced by the throw migration. At some point someone will have an eval failure as it stands.
+Removed the attribute since `django-auth-ldap` already propagates that input.
