@@ -1,28 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "alternateved" <alternateved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Publii: desktop CMS for creating static websites
-Date: Thu, 29 Sep 2022 06:26:31 +0000
-Message-ID: <193461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tidal-hifi: generate hicolor icon set and use it in .desktop file
+Date: Thu, 29 Sep 2022 06:29:08 +0000
+Message-ID: <193186.r1124693463@nixpkgs.nixlore.dev>
+In-Reply-To: <193186@nixpkgs.nixlore.dev>
+References: <193186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193461
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193186#pullrequestreview-1124693463
+X-GitHub-Login: alternateved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Publii is a desktop-based CMS for Windows, Mac and Linux
-that makes creating static websites fast and hassle-free, even for beginners.
-
-fix #104376
-
-**Metadata**
-
-* homepage URL: https://getpublii.com/
-* source URL: https://github.com/GetPublii/Publii
-* license: gpl3
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/193461
+Reviewed-by: alternateved <alternateved@users.noreply.github.com>
