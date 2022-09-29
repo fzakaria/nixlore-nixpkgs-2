@@ -1,67 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] bartib: init at 1.0.1
-Date: Thu, 29 Sep 2022 05:40:41 +0000
-Message-ID: <193458.patch.d1d36441940b@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] licenses: add BOLA license
+Date: Thu, 29 Sep 2022 05:40:42 +0000
+Message-ID: <193458.patch.b89b4f83549a@nixpkgs.nixlore.dev>
 In-Reply-To: <193458@nixpkgs.nixlore.dev>
 References: <193458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/d1d36441940b108ace35c6c27d050586de19b2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193458/commits/b89b4f83549aa048cda9c3456150eca39ffa527b
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bartib/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/bartib/default.nix
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/misc/bartib/default.nix b/pkgs/tools/misc/bartib/default.nix
-new file mode 100644
-index 000000000000..feea3e21954a
---- /dev/null
-+++ b/pkgs/tools/misc/bartib/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, rustPlatform, fetchFromGitHub, installShellFiles }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "bartib";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "nikolassv";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ph3rsrhcyi272bv5018pw185zn7fvp5fqj24yh9rjrz8x7iawib";
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 6eeba6588be1..1408eda523d4 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -103,6 +103,11 @@ in mkLicense lset) ({
+     fullName = "Apache License 2.0";
+   };
+ 
++  bola11 = {
++    url = "https://blitiri.com.ar/p/bola/";
++    fullName = "Buena Onda License Agreement 1.1";
 +  };
 +
-+  cargoSha256 = "sha256-1ZFwX7NKIainer7o9dIMxwyycdGW8K9euLHad/tF95w=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd bartib --bash misc/bartibCompletion.sh
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple timetracker for the command line";
-+    homepage = "https://github.com/nikolassv/bartib";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 670af1827a5b..195769b43539 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2278,6 +2278,8 @@ with pkgs;
- 
-   barman = callPackage ../tools/misc/barman { };
- 
-+  bartib = callPackage ../tools/misc/bartib { };
-+
-   base16-universal-manager = callPackage ../applications/misc/base16-universal-manager { };
- 
-   bashate = python3Packages.callPackage ../development/tools/bashate { };
+   boost = {
+     spdxId = "BSL-1.0";
+     fullName = "Boost Software License 1.0";
