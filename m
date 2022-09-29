@@ -1,44 +1,41 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 0.34.0 -> 0.35.0
-Date: Thu, 29 Sep 2022 19:16:20 +0000
-Message-ID: <193568.patch.5823dddeb610@nixpkgs.nixlore.dev>
-In-Reply-To: <193568@nixpkgs.nixlore.dev>
-References: <193568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.47.0 -> 2.48.0
+Date: Thu, 29 Sep 2022 19:18:55 +0000
+Message-ID: <193569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193568/commits/5823dddeb61056de4cb2f625761798a552810698
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193569
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ledger-live-desktop: 2.47.0 -> 2.48.0
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 8a837399048f..71597daea2b0 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles, stdenv }:
- 
- let
--  version = "0.34.0";
--  sha256 = "1znxhjqvch0z0s98v3hvvh1pa3nlv0l6qhlm0f61z64srz3i5d1k";
--  manifestsSha256 = "1fchzr7fb894hdya9bbh59avqsa66wcz06fck60wmwpc93m64cqs";
-+  version = "0.35.0";
-+  sha256 = "11bbrxgfwvf6gnm402mcq6na75gcifx8m1b28pzspvw01p2yshf9";
-+  manifestsSha256 = "0ink2cvysgnqvid4hh2x969iqc86pmz654nd7wv37iqndfhy7rd5";
- 
-   manifests = fetchzip {
-     url =
-@@ -23,7 +23,7 @@ in buildGoModule rec {
-     inherit sha256;
-   };
- 
--  vendorSha256 = "sha256-0oHcitczG+sW9mkwxY6hCdR2ASpat2XQ+IsLAiqCUb8=";
-+  vendorSha256 = "sha256-HCBEMMFMoepr4bUYICAGMb2A42smgd3VlE7b9TR6LAc=";
- 
-   postUnpack = ''
-     cp -r ${manifests} source/cmd/flux/manifests
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193569
+base-commit: 4dbfb550f0b67a5c3fc57910d2f6ffead4462526
