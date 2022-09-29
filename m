@@ -1,17 +1,23 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica: repeatedly having to add `Mathematica_13.1.0_BNDL_LINUX.sh` to nix store is annoying
-Date: Thu, 29 Sep 2022 15:47:55 +0000
-Message-ID: <192886.c1262472491@nixpkgs.nixlore.dev>
-In-Reply-To: <192886@nixpkgs.nixlore.dev>
-References: <192886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchNuGet: add support for sri hashes
+Date: Thu, 29 Sep 2022 16:19:45 +0000
+Message-ID: <192656.rc983751977@nixpkgs.nixlore.dev>
+In-Reply-To: <192656.patch.aefcb9ca4b82@nixpkgs.nixlore.dev>
+References: <192656@nixpkgs.nixlore.dev> <192656.patch.aefcb9ca4b82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192886#issuecomment-1262472491
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192656#discussion_r983751977
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The environment variable can be called whatever, even `TESTO_AYY_AYY` - as long as the installer is referenced _somewhere_, that should prevent Nix from garbage-collecting it 🙂 
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,10 +1,10 @@
+>  { linkFarmFromDrvs, fetchurl }:
+>  { name, nugetDeps }:
+>  linkFarmFromDrvs "${name}-nuget-deps" (nugetDeps {
+> -  fetchNuGet = { pname, version, sha256
+> +  fetchNuGet = { pname, version, sha256 ? "", hash ? ""
 
-(and environmental variables are just a low-hanging fruit to achieve this -- similarly to symlinks, as suggested by @tpwrules.)
+Now that these are set by default we should probably check if both are passed since they're mutually exclusive.
