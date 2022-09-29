@@ -1,32 +1,34 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libdrm: fix build on armv6
-Date: Thu, 29 Sep 2022 09:51:59 +0000
-Message-ID: <193492.patch.c673e68cecaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] llvmPackages: set version 7 for armv6
+Date: Thu, 29 Sep 2022 09:52:00 +0000
+Message-ID: <193492.patch.348d19ad66fa@nixpkgs.nixlore.dev>
 In-Reply-To: <193492@nixpkgs.nixlore.dev>
 References: <193492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193492/commits/c673e68cecaff444e6a14b6023f83a2be232d070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193492/commits/348d19ad66fa9dfb9c6b9a63a830fc188cac864a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-valgrind is not available on armv6 and the build fails if valgrind
-support is not explicitly disabled.
+In later versions the compiler-rt seems to be producing invalid code
+and ultimately doesn't build on armv6.
+
+Note: armv6 builds have been broken since bf096238.
 ---
- pkgs/development/libraries/libdrm/default.nix | 1 +
+ pkgs/top-level/all-packages.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 72ecdc51ab13..354b73f80507 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-     "-Dinstall-test-programs=true"
-     "-Domap=enabled"
-     "-Dcairo-tests=disabled"
-+    "-Dvalgrind=${if withValgrind then "enabled" else "disabled"}"
-   ] ++ lib.optionals stdenv.hostPlatform.isAarch [
-     "-Dtegra=enabled"
-     "-Detnaviv=enabled"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7b781e2ba79..3ea0c1978ba6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14259,6 +14259,7 @@ with pkgs;
+       /**/ if platform.isDarwin then 11
+       else if platform.isFreeBSD then 7
+       else if platform.isAndroid then 12
++      else if platform.system == "armv6l-linux" then 7  # This fixes armv6 cross-compilation
+       else if platform.isLinux then 11
+       else if platform.isWasm then 12
+       else latest_version;
