@@ -1,17 +1,27 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
-Date: Fri, 30 Sep 2022 15:22:28 +0000
-Message-ID: <193033.r1126994692@nixpkgs.nixlore.dev>
-In-Reply-To: <193033@nixpkgs.nixlore.dev>
-References: <193033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prune old aliases
+Date: Fri, 30 Sep 2022 16:00:39 +0000
+Message-ID: <192681.rc984739240@nixpkgs.nixlore.dev>
+In-Reply-To: <192681.patch.d06207386df9@nixpkgs.nixlore.dev>
+References: <192681@nixpkgs.nixlore.dev> <192681.patch.d06207386df9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#pullrequestreview-1126994692
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192681#discussion_r984739240
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -815,122 +673,82 @@ mapAliases ({
+> [...]
+> -  mumble_git = pkgs.mumble; # Added 2019-08-01
+> -  murmur_git = pkgs.murmur; # Added 2019-08-01
+> +  mumble_git = throw "'mumble_git' has been renamed to/replaced by 'pkgs.mumble'"; # Converted to throw 2022-09-24
+> +  murmur_git = throw "'murmur_git' has been renamed to/replaced by 'pkgs.murmur'"; # Converted to throw 2022-09-24
+>    mutt-with-sidebar = mutt; # Added 2022-09-17
+> -  mysql-client = hiPrio mariadb.client;
+> -  mysql = mariadb; # moved from top-level 2021-03-14
+> +  mysql-client = throw "'mysql-client' has been renamed to/replaced by 'hiPrio'"; # Converted to throw 2022-09-24
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Can you please change this message to `...replaced by 'mariadb.client'`? This thoroughly confused me for a moment.
