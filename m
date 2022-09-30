@@ -1,56 +1,41 @@
-From: "Alyssa Ross" <alyssa.ross@unikie.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] crosvm.updateScript: don't vendor Cargo.lock
-Date: Fri, 30 Sep 2022 17:32:17 +0000
-Message-ID: <193746.patch.8f2fe0d29b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <193746@nixpkgs.nixlore.dev>
-References: <193746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [22.05] squid: Address security advisories 2022.1 and 2022.2
+Date: Fri, 30 Sep 2022 17:33:12 +0000
+Message-ID: <193747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193746/commits/8f2fe0d29b6c5c32162779e77535aa2d87bffee3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193747
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is no longer required as crosvm now includes a Cargo.lock in-tree
-again.
----
- .../virtualization/crosvm/generate-cargo.sh         |  7 -------
- pkgs/applications/virtualization/crosvm/update.py   | 13 -------------
- 2 files changed, 20 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/crosvm/generate-cargo.sh
+Fixes: CVE-2022-41317, CVE-2022-41318
 
-diff --git a/pkgs/applications/virtualization/crosvm/generate-cargo.sh b/pkgs/applications/virtualization/crosvm/generate-cargo.sh
-deleted file mode 100644
-index 216cafe367ca..000000000000
---- a/pkgs/applications/virtualization/crosvm/generate-cargo.sh
-+++ /dev/null
-@@ -1,7 +0,0 @@
--dir="$(mktemp -d)" &&
--    cd "$dir" &&
--    unpackPhase &&
--    cd "${sourceRoot:-}" &&
--    cargo generate-lockfile &&
--    mv Cargo.lock "$1"
--rm -rf "$dir"
-diff --git a/pkgs/applications/virtualization/crosvm/update.py b/pkgs/applications/virtualization/crosvm/update.py
-index 64adec429575..7a94aedefdb6 100755
---- a/pkgs/applications/virtualization/crosvm/update.py
-+++ b/pkgs/applications/virtualization/crosvm/update.py
-@@ -50,16 +50,3 @@ with urlopen(f'https://chromium.googlesource.com/chromiumos/platform/crosvm/+log
- 
- # Update the version, git revision, and hash in crosvm's default.nix.
- subprocess.run(['update-source-version', 'crosvm', f'--rev={rev}', version])
--
--# Find the path to crosvm's default.nix, so Cargo.lock can be written
--# into the same directory.
--argv = ['nix-instantiate', '--eval', '--json', '-A', 'crosvm.meta.position']
--position = json.loads(subprocess.check_output(argv).decode('utf-8'))
--filename = re.match(r'[^:]*', position)[0]
--
--# Generate a Cargo.lock
--run = ['.',
--       dirname(abspath(__file__)) + '/generate-cargo.sh',
--       dirname(filename) + '/Cargo.lock']
--expr = '(import ./. {}).crosvm.overrideAttrs (_: { dontCargoSetupPostUnpack = true; })'
--subprocess.run(['nix-shell', '-E', expr, '--run', shlex.join(run)])
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193747
+base-commit: 9cac45850280978a21a3eb67b15a18f34cbffa2d
