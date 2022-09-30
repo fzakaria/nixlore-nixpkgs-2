@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.45.0 -> 0.45.1
-Date: Fri, 30 Sep 2022 11:45:18 +0000
-Message-ID: <193693.patch.942d4ec75e90@nixpkgs.nixlore.dev>
-In-Reply-To: <193693@nixpkgs.nixlore.dev>
-References: <193693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: 1.3.0 -> 1.3.1
+Date: Fri, 30 Sep 2022 11:47:03 +0000
+Message-ID: <193668.r1126695554@nixpkgs.nixlore.dev>
+In-Reply-To: <193668@nixpkgs.nixlore.dev>
+References: <193668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193693/commits/942d4ec75e900fbaafc18f1086e70073b6d9bf0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193668#pullrequestreview-1126695554
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 53753e8063a7..5e868c128158 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.45.0";
-+  version = "0.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ksHG269gXb37TrRrrH9aePnqxyPs03noJCPxlhChZkQ=";
-+    sha256 = "sha256-sBLZHBbBUF2qpmgRbMahVOcoZOURZRMfW8hAebuxXRs=";
-   };
- 
-   vendorSha256 = null;
+Reviewed-by: psibi <psibi@users.noreply.github.com>
