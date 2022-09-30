@@ -1,30 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jot: init at 0.1.1
-Date: Fri, 30 Sep 2022 18:36:26 +0000
-Message-ID: <193732.rc984856649@nixpkgs.nixlore.dev>
-In-Reply-To: <193732.patch.57d7a7d809b8@nixpkgs.nixlore.dev>
-References: <193732@nixpkgs.nixlore.dev> <193732.patch.57d7a7d809b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytcast: init at version 1.3.0
+Date: Fri, 30 Sep 2022 18:46:44 +0000
+Message-ID: <193726.c1263904126@nixpkgs.nixlore.dev>
+In-Reply-To: <193726@nixpkgs.nixlore.dev>
+References: <193726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193732#discussion_r984856649
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193726#issuecomment-1263904126
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jot/default.nix b/pkgs/applications/misc/jot/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  cargoSha256 = "sha256-8nRO01/hUKT6Jt7/3Sw2+aLU6hITSNl6nn9UEAvfyJY=";
-> +
-> +  meta = with lib; {
-> +    description = "Rapid note management for the terminal";
-> +    homepage = "https://github.com/araekiel/jot";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ dit7ya ];
-> +  };
+Result of `nixpkgs-review pr 193726` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mainProgram = "jt";
-  };
-```
+  1 package built:
+
+- ytcast
