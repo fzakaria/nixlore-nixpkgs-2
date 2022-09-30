@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cloudsmith-api: 1.120.3 -> 1.142.3
-Date: Fri, 30 Sep 2022 06:36:01 +0000
-Message-ID: <193567.merged.1664519761@nixpkgs.nixlore.dev>
-In-Reply-To: <193567@nixpkgs.nixlore.dev>
-References: <193567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 5.18.4 -> 6.0.0
+Date: Fri, 30 Sep 2022 06:37:57 +0000
+Message-ID: <193643.r1126321010@nixpkgs.nixlore.dev>
+In-Reply-To: <193643@nixpkgs.nixlore.dev>
+References: <193643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193567
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193643#pullrequestreview-1126321010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3b5bf948c9ac56cd4c1bb8fe943df2be630a702.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
