@@ -1,19 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-genphrase: fix error when run without python in PATH
-Date: Fri, 30 Sep 2022 05:51:28 +0000
-Message-ID: <193586.r1126276779@nixpkgs.nixlore.dev>
-In-Reply-To: <193586@nixpkgs.nixlore.dev>
-References: <193586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 3.0.7 -> 3.0.8
+Date: Fri, 30 Sep 2022 05:54:40 +0000
+Message-ID: <193618.merged.1664517280@nixpkgs.nixlore.dev>
+In-Reply-To: <193618@nixpkgs.nixlore.dev>
+References: <193618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193586#pullrequestreview-1126276779
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193618
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I didn't see any functionality issues so far, but lgtm. Thanks.
-
-Reviewed-by: seqizz <seqizz@users.noreply.github.com>
+Merged into master as 85361fc630f6548406d41eb58a8d8252cf03d795.
