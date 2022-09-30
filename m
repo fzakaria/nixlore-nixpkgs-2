@@ -1,47 +1,35 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: multimarkdown has files at the root of its $out directory
-Date: Fri, 30 Sep 2022 07:53:14 +0000
-Message-ID: <193654@nixpkgs.nixlore.dev>
+Subject: Mesa 22.2.0
+Date: Fri, 30 Sep 2022 07:54:49 +0000
+Message-ID: <193655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193654
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193655
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Checklist
+https://docs.mesa3d.org/relnotes/22.2.0.html
 
-The package `multimarkdown` includes files at the root of its `$out` directory, increasing the chances for conflicts. (related [discourse discussion](https://discourse.nixos.org/t/collision-between-2-license-txt-from-2-different-packages/22071)).
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build github:NixOS/nixpkgs#multimarkdown`
-2. ls -l ./result
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-You will see a `LICENSE.txt` and a `README.txt`
+###### Project name
+`nix search` name: legacyPackages.x86_64-linux.mesa
 
-### Expected behavior
+current version: 22.1.7
+desired version: 22.2.0
 
-There should only be folders in `./result/`.
+###### Notify maintainers
 
-### Notify maintainers
+maintainers: @primeos @vcunat
 
-@AndersonTorres 
+###### Note for maintainers
 
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.9-200.fc36.x86_64, Fedora Linux, 36 (Workstation Edition), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `""`
- - nixpkgs: `/home/cassou/Documents/projects/nix-system/nixpkgs`
-
-```
+Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/193654
+GitHub: https://github.com/NixOS/nixpkgs/issues/193655
