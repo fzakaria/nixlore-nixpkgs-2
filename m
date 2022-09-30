@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dpk" <dpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbstripout: 0.6.0 -> 0.6.1
-Date: Fri, 30 Sep 2022 11:23:03 +0000
-Message-ID: <193689.patch.8a0afa56de71@nixpkgs.nixlore.dev>
-In-Reply-To: <193689@nixpkgs.nixlore.dev>
-References: <193689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Chibi wrapping on Darwin to set shared library path
+Date: Fri, 30 Sep 2022 11:24:25 +0000
+Message-ID: <193690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193689/commits/8a0afa56de715ed7e3ab4a96c6bd922225e49566
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193690
+X-GitHub-Login: dpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/nbstripout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
-index 77540deb909f..2d90d7370f93 100644
---- a/pkgs/applications/version-management/nbstripout/default.nix
-+++ b/pkgs/applications/version-management/nbstripout/default.nix
-@@ -2,7 +2,7 @@
- 
- with python.pkgs;
- buildPythonApplication rec {
--  version = "0.6.0";
-+  version = "0.6.1";
-   pname = "nbstripout";
- 
-   # Mercurial should be added as a build input but because it's a Python
-@@ -14,7 +14,7 @@ buildPythonApplication rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-TWxDAhVqskaMyOcgLvKPNN2RhFFOIeRDQLzShpaMgss=";
-+    sha256 = "sha256-kGW83RSIs4bk88CB/8HUj0UTovjYv00NmiggjF2v6dM=";
-   };
- 
-   # for some reason, darwin uses /bin/sh echo native instead of echo binary, so
+Fixes #190889
+
+###### Things done
+
+Add the right path to `DYLD_LIBRARY_PATH` in the fixup stage when building for Darwin
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193690
+base-commit: 42115269e7dfeedebc38be3e45d652de18414bf9
