@@ -1,43 +1,33 @@
-From: "Waelwindows" <Waelwindows@users.noreply.github.com>
+From: "waelwindows" <waelwindows9922@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytcast: init at version 1.3.0
-Date: Fri, 30 Sep 2022 15:02:43 +0000
-Message-ID: <193726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add waelwindows
+Date: Fri, 30 Sep 2022 15:02:44 +0000
+Message-ID: <193726.patch.cdfc0c290d98@nixpkgs.nixlore.dev>
+In-Reply-To: <193726@nixpkgs.nixlore.dev>
+References: <193726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193726/commits/cdfc0c290d9839e7ffe53d679528d9132aecefb7
 X-GitHub-Login: Waelwindows
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [ytcast](https://github.com/MarcoLucidi01/ytcast) at verison 1.3.0 to nixpkgs.
-
-Redo of #191220, since i nuked that PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193726
-base-commit: a5a5849f27b5053b717bbf482f2897ded1126d5a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2195778492eb..5cda566506bd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15484,4 +15484,10 @@
+     github = "quasigod-io";
+     githubId = 62124625;
+   };
++  waelwindows = {
++    email = "waelwindows9922@gmail.com";
++    github = "Waelwindows";
++    githubId = 5228243;
++    name = "waelwindows";
++  };
+ }
