@@ -1,148 +1,26 @@
-From: "Mathieu Post" <mathieupost@gmail.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 2.9.2 -> 2.14.1
-Date: Fri, 30 Sep 2022 13:51:31 +0000
-Message-ID: <193712.patch.257eb8ea5381@nixpkgs.nixlore.dev>
-In-Reply-To: <193712@nixpkgs.nixlore.dev>
-References: <193712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 13:52:02 +0000
+Message-ID: <193589.rc984619819@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.rc984523740@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.rc984523740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193712/commits/257eb8ea53817cc1399317b4fbef08b01e3daef1
-X-GitHub-Login: m9tdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r984619819
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes errors with go 1.18
----
- pkgs/development/tools/go-mockery/default.nix | 19 ++++-
- .../tools/go-mockery/fix-tests.patch          | 84 +++++++++++++++++++
- 2 files changed, 100 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/tools/go-mockery/fix-tests.patch
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      sha256 = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index b1673ecfe1e3..b8c8551df133 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,16 +2,29 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.9.2";
-+  version = "2.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-+r9he3rlANGusv0vIZPSninaouMftRsfJWnm3VngcXU=";
-+    sha256 = "sha256-FgDjuiBFzOaT8GlJYI7xNfxC9uhyZtBAIBFXZgW0BDU=";
-   };
- 
--  vendorSha256 = "sha256-//V3ia3YP1hPgC1ipScURZ5uXU4A2keoG6dGuwaPBcA=";
-+  patches = [ ./fix-tests.patch ];
-+
-+  preCheck = ''
-+    substituteInPlace ./pkg/generator_test.go --replace 0.0.0-dev ${version}
-+  '';
-+
-+  ldflags = [
-+    "-s" "-w"
-+    "-X" "github.com/vektra/mockery/v2/pkg/config.SemVer=v${version}"
-+  ];
-+
-+  CGO_ENABLED = false;
-+
-+  vendorSha256 = "sha256-+40n7OoP8TLyjj4ehBHOD6/SqzJMCHsISE0FrXUL3Q8=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/vektra/mockery";
-diff --git a/pkgs/development/tools/go-mockery/fix-tests.patch b/pkgs/development/tools/go-mockery/fix-tests.patch
-new file mode 100644
-index 000000000000..3b6bea487ff8
---- /dev/null
-+++ b/pkgs/development/tools/go-mockery/fix-tests.patch
-@@ -0,0 +1,84 @@
-+diff --git a/pkg/generator_test.go b/pkg/generator_test.go
-+index d480bef..6812a68 100644
-+--- a/pkg/generator_test.go
-++++ b/pkg/generator_test.go
-+@@ -211,7 +211,7 @@ type Requester_Get_Call struct {
-+ }
-+ 
-+ // Get is a helper method to define mock.On call
-+-//  - path string
-++//   - path string
-+ func (_e *Requester_Expecter) Get(path interface{}) *Requester_Get_Call {
-+ 	return &Requester_Get_Call{Call: _e.mock.On("Get", path)}
-+ }
-+@@ -294,8 +294,8 @@ type Expecter_ManyArgsReturns_Call struct {
-+ }
-+ 
-+ // ManyArgsReturns is a helper method to define mock.On call
-+-//  - str string
-+-//  - i int
-++//   - str string
-++//   - i int
-+ func (_e *Expecter_Expecter) ManyArgsReturns(str interface{}, i interface{}) *Expecter_ManyArgsReturns_Call {
-+ 	return &Expecter_ManyArgsReturns_Call{Call: _e.mock.On("ManyArgsReturns", str, i)}
-+ }
-+@@ -359,7 +359,7 @@ type Expecter_NoReturn_Call struct {
-+ }
-+ 
-+ // NoReturn is a helper method to define mock.On call
-+-//  - str string
-++//   - str string
-+ func (_e *Expecter_Expecter) NoReturn(str interface{}) *Expecter_NoReturn_Call {
-+ 	return &Expecter_NoReturn_Call{Call: _e.mock.On("NoReturn", str)}
-+ }
-+@@ -402,7 +402,7 @@ type Expecter_Variadic_Call struct {
-+ }
-+ 
-+ // Variadic is a helper method to define mock.On call
-+-//  - ints ...int
-++//   - ints ...int
-+ func (_e *Expecter_Expecter) Variadic(ints ...interface{}) *Expecter_Variadic_Call {
-+ 	return &Expecter_Variadic_Call{Call: _e.mock.On("Variadic",
-+ 		append([]interface{}{}, ints...)...)}
-+@@ -449,9 +449,9 @@ type Expecter_VariadicMany_Call struct {
-+ }
-+ 
-+ // VariadicMany is a helper method to define mock.On call
-+-//  - i int
-+-//  - a string
-+-//  - intfs ...interface{}
-++//   - i int
-++//   - a string
-++//   - intfs ...interface{}
-+ func (_e *Expecter_Expecter) VariadicMany(i interface{}, a interface{}, intfs ...interface{}) *Expecter_VariadicMany_Call {
-+ 	return &Expecter_VariadicMany_Call{Call: _e.mock.On("VariadicMany",
-+ 		append([]interface{}{i, a}, intfs...)...)}
-+@@ -2397,7 +2397,7 @@ type RequesterGenerics_GenericAnonymousStructs_Call[TAny interface{}, TComparabl
-+ }
-+ 
-+ // GenericAnonymousStructs is a helper method to define mock.On call
-+-//  - _a0 struct{Type1 TExternalIntf}
-++//   - _a0 struct{Type1 TExternalIntf}
-+ func (_e *RequesterGenerics_Expecter[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]) GenericAnonymousStructs(_a0 interface{}) *RequesterGenerics_GenericAnonymousStructs_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric] {
-+ 	return &RequesterGenerics_GenericAnonymousStructs_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]{Call: _e.mock.On("GenericAnonymousStructs", _a0)}
-+ }
-+@@ -2446,8 +2446,8 @@ type RequesterGenerics_GenericArguments_Call[TAny interface{}, TComparable compa
-+ }
-+ 
-+ // GenericArguments is a helper method to define mock.On call
-+-//  - _a0 TAny
-+-//  - _a1 TComparable
-++//   - _a0 TAny
-++//   - _a1 TComparable
-+ func (_e *RequesterGenerics_Expecter[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]) GenericArguments(_a0 interface{}, _a1 interface{}) *RequesterGenerics_GenericArguments_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric] {
-+ 	return &RequesterGenerics_GenericArguments_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]{Call: _e.mock.On("GenericArguments", _a0, _a1)}
-+ }
-+@@ -2487,7 +2487,7 @@ type RequesterGenerics_GenericStructs_Call[TAny interface{}, TComparable compara
-+ }
-+ 
-+ // GenericStructs is a helper method to define mock.On call
-+-//  - _a0 test.GenericType[TAny,TIntf]
-++//   - _a0 test.GenericType[TAny,TIntf]
-+ func (_e *RequesterGenerics_Expecter[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]) GenericStructs(_a0 interface{}) *RequesterGenerics_GenericStructs_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric] {
-+ 	return &RequesterGenerics_GenericStructs_Call[TAny, TComparable, TSigned, TIntf, TExternalIntf, TGenIntf, TInlineType, TInlineTypeGeneric]{Call: _e.mock.On("GenericStructs", _a0)}
-+ }
+Obtained the silly way - tried to build, then copied from the error message. Same trick for when adding files - put random hash in, update from error message, is there a simple i_dont_know_the_hash_yet placeholder though?
