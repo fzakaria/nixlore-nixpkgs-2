@@ -1,61 +1,30 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] awesome: add extraGIPackages
-Date: Fri, 30 Sep 2022 16:23:24 +0000
-Message-ID: <193739.patch.9962011c1490@nixpkgs.nixlore.dev>
-In-Reply-To: <193739@nixpkgs.nixlore.dev>
-References: <193739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 16:25:48 +0000
+Message-ID: <193589.rc984762469@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.patch.e3a7c410a77f@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.patch.e3a7c410a77f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193739/commits/9962011c14902f512da3018fe852eefd2523a85b
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r984762469
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/awesome/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      sha256 = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index ac7f366a6b6f..2e99f6c725d0 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -33,6 +33,7 @@
- , fontsConf
- , gtk3Support ? false
- , gtk3 ? null
-+, extraGIPackages ? [ ]
- }:
- 
- # needed for beautiful.gtk to work
-@@ -41,7 +42,6 @@ assert gtk3Support -> gtk3 != null;
- let
-   luaEnv = lua.withPackages (ps: [ ps.lgi ps.ldoc ]);
- in
--
- stdenv.mkDerivation rec {
-   pname = "awesome";
-   version = "4.3";
-@@ -86,6 +86,7 @@ stdenv.mkDerivation rec {
-   FONTCONFIG_FILE = toString fontsConf;
- 
-   propagatedUserEnvPkgs = [ hicolor-icon-theme ];
-+
-   buildInputs = [
-     cairo
-     librsvg
-@@ -121,7 +122,13 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional lua.pkgs.isLuaJIT "-DLUA_LIBRARY=${lua}/lib/libluajit-5.1.so"
-   ;
- 
--  GI_TYPELIB_PATH = "${pango.out}/lib/girepository-1.0";
-+  GI_TYPELIB_PATH =
-+    let
-+      mkTypeLibPath = pkg: "${pkg}/lib/girepository-1.0";
-+      extraGITypeLibPaths = lib.forEach extraGIPackages mkTypeLibPath;
-+    in
-+    lib.concatStringsSep ":" (extraGITypeLibPaths ++ [ (mkTypeLibPath pango.out) ]);
-+
-   # LUA_CPATH and LUA_PATH are used only for *building*, see the --search flags
-   # below for how awesome finds the libraries it needs at runtime.
-   LUA_CPATH = "${luaEnv}/lib/lua/${lua.luaversion}/?.so";
+If you're going to use `sha256` and base-32 hashes, we can drop the `sha256:` prefix. (Though perhaps it should be converted to SRI, which would maintain consistency with the source hash?)
+
+```suggestion
+      sha256 = "11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
+```
