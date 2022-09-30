@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.casa-formats-io: 0.1 -> 0.2.1
-Date: Fri, 30 Sep 2022 17:48:54 +0000
-Message-ID: <193748.patch.3be72d9ca19f@nixpkgs.nixlore.dev>
-In-Reply-To: <193748@nixpkgs.nixlore.dev>
-References: <193748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] librewolf: 105.0-1 -> 105.0.1-1
+Date: Fri, 30 Sep 2022 17:49:11 +0000
+Message-ID: <193749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193748/commits/3be72d9ca19fbf0abeb8099f13a8b675021c4d26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193749
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casa-formats-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #193549.
 
-diff --git a/pkgs/development/python-modules/casa-formats-io/default.nix b/pkgs/development/python-modules/casa-formats-io/default.nix
-index beb6dc351420..af4da5d219af 100644
---- a/pkgs/development/python-modules/casa-formats-io/default.nix
-+++ b/pkgs/development/python-modules/casa-formats-io/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "casa-formats-io";
--  version = "0.1";
-+  version = "0.2.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "16rypj65wdfxxrilxfhbk563lxv86if4vvs9zfq3f8bkzdr8xl9s";
-+    sha256 = "sha256-8iZ+wcSfh5ACTb3/iQAf2qQpwZ6wExWwcdJoLmCEjB0=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193749
+base-commit: 6d1bf99be13e1c981d15f28e34a262d9c0c1c51d
