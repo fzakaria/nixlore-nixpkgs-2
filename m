@@ -1,31 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] stdenv: fix succeedOnFailure
-Date: Fri, 30 Sep 2022 01:14:30 +0000
-Message-ID: <193621.patch.9f4143e964bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Merge pull request #200872 from lorenz/backport-qt5-popup-patch
+Date: Fri, 30 Sep 2022 01:14:31 +0000
+Message-ID: <193621.patch.6a01be6d8864@nixpkgs.nixlore.dev>
 In-Reply-To: <193621@nixpkgs.nixlore.dev>
 References: <193621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621/commits/9f4143e964bff2d96d2e2c370182b7973a226e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621/commits/6a01be6d88640ca13082d5c73ddded40a59070f9
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/setup.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 62f9121d73d6..c6cdb6c3df75 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -144,7 +144,7 @@ exitHandler() {
-             echo "build failed with exit code $exitCode (ignored)"
-             mkdir -p "$out/nix-support"
-             printf "%s" "$exitCode" > "$out/nix-support/failed"
--            return 0
-+            exit 0
-         fi
- 
-     else
+[nixlore: commit 6a01be6d88640ca13082d5c73ddded40a59070f9 is a merge and has no patch of its own.]
