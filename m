@@ -1,21 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gllvm: 1.3.0 -> 1.3.1
-Date: Fri, 30 Sep 2022 09:17:32 +0000
-Message-ID: <193320.c1263323848@nixpkgs.nixlore.dev>
-In-Reply-To: <193320@nixpkgs.nixlore.dev>
-References: <193320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asnmap: init at 0.0.1
+Date: Fri, 30 Sep 2022 09:25:44 +0000
+Message-ID: <193532.merged.1664529944@nixpkgs.nixlore.dev>
+In-Reply-To: <193532@nixpkgs.nixlore.dev>
+References: <193532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193320#issuecomment-1263323848
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193532
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this require clang in runtime path?
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-193320]$ ./results/gllvm/bin/gclang
-ERROR:Failed to compile using given arguments:
-clang []
-exit status: exec: "clang": executable file not found in $PATH
-```
+Merged into master as 8226c4596d431997d8033b1704a4ffb5ebd0631b.
