@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] librewolf: 105.0-1 -> 105.0.1-1
-Date: Fri, 30 Sep 2022 18:09:26 +0000
-Message-ID: <193749.merged.1664561366@nixpkgs.nixlore.dev>
-In-Reply-To: <193749@nixpkgs.nixlore.dev>
-References: <193749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mkdocs-jupyter: init at 0.22.0
+Date: Fri, 30 Sep 2022 18:10:23 +0000
+Message-ID: <193735.c1263871772@nixpkgs.nixlore.dev>
+In-Reply-To: <193735@nixpkgs.nixlore.dev>
+References: <193735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193749
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193735#issuecomment-1263871772
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 8d1918bb4be7fc393bcf7dafb3b927fdc48a0317.
+If I recall correctly, you should split the patch for `maintainers/maintainer-list.nix` into a separate commit `maintainers: add net-mist`
