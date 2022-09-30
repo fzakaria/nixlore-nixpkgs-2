@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.15.2 -> 3.16.0
-Date: Fri, 30 Sep 2022 19:58:16 +0000
-Message-ID: <193709.merged.1664567896@nixpkgs.nixlore.dev>
-In-Reply-To: <193709@nixpkgs.nixlore.dev>
-References: <193709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.9.6 -> 0.9.7
+Date: Fri, 30 Sep 2022 19:58:38 +0000
+Message-ID: <193752.r1127305213@nixpkgs.nixlore.dev>
+In-Reply-To: <193752@nixpkgs.nixlore.dev>
+References: <193752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193709
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193752#pullrequestreview-1127305213
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16014fead300b31e331e013c5dcf41516751f2c5.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
