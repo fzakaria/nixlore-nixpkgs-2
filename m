@@ -1,41 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "George Macon" <George.Macon@gtri.gatech.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: fix build on x86_64-darwin
-Date: Fri, 30 Sep 2022 14:36:04 +0000
-Message-ID: <193720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hdbscan: Patch out runtime Cython dependency
+Date: Fri, 30 Sep 2022 14:36:05 +0000
+Message-ID: <193719.patch.4a222f25250c@nixpkgs.nixlore.dev>
+In-Reply-To: <193719@nixpkgs.nixlore.dev>
+References: <193719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193720
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193719/commits/4a222f25250c2ba5f39d8a358d681ccd6ecd5e86
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #163643, following the discussion in https://github.com/NixOS/nixpkgs/pull/125051#discussion_r819962568 .
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream declares a dependency on Cython at runtime, but that's not a
+true requirements. Remove it so that derivations depending on this one
+can build without pip complaining that Cython cannot be found.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193720
-base-commit: a5a5849f27b5053b717bbf482f2897ded1126d5a
+ pkgs/development/python-modules/hdbscan/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index 9fa932c7e418..29dd585d8bec 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -9,6 +9,7 @@
+ , fetchPypi
+ , joblib
+ , six
++, pythonRelaxDepsHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,7 +29,8 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ cython ];
++  pythonRemoveDeps = [ "cython" ];
++  nativeBuildInputs = [ pythonRelaxDepsHook cython ];
+   propagatedBuildInputs = [ numpy scipy scikit-learn joblib six ];
+   preCheck = ''
+     cd hdbscan/tests
