@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Enable oomd
-Date: Wed, 28 Sep 2022 12:53:49 +0000
-Message-ID: <169613.merged.1664369629@nixpkgs.nixlore.dev>
-In-Reply-To: <169613@nixpkgs.nixlore.dev>
-References: <169613@nixpkgs.nixlore.dev>
+Subject: Re: Unable to get EGL working with Intel integrated graphics
+Date: Fri, 30 Sep 2022 17:59:48 +0000
+Message-ID: <169792.c1263862285@nixpkgs.nixlore.dev>
+In-Reply-To: <169792@nixpkgs.nixlore.dev>
+References: <169792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169613
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169792#issuecomment-1263862285
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e0cca58f041b917a4780cc018d60eb6ae5b8d7f.
+@PAI5REECHO 
+For me the issue is resolved.
+The problem was, that I pinned the looking-glass-client package to a different nixpkgs branch than the rest of the system.
