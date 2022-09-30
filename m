@@ -1,10 +1,10 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python310Packages.wandb` build failure on x86_64-linux as of `671fabc9`
-Date: Fri, 30 Sep 2022 00:26:19 +0000
-Message-ID: <193612@nixpkgs.nixlore.dev>
+Subject: `python39Packages.apache-beam` build failure on x86_64-linux as of `671fabc9`
+Date: Fri, 30 Sep 2022 00:29:09 +0000
+Message-ID: <193613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193613
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +12,32 @@ Content-Transfer-Encoding: 8bit
 
 
 ## Issue description
-Build of `python310Packages.wandb` failed on x86_64-linux as of 671fabc93b4d1a3b38499c7b20776477c91b2b15. This is currently breaking `python3Packages.wandb`.
+Build of `python39Packages.apache-beam` failed on x86_64-linux as of 671fabc93b4d1a3b38499c7b20776477c91b2b15. This is currently breaking `python39Packages.tensorflow-datasets`.
 ```
-error: builder for '/nix/store/nsz2b2a4q41izr4yk5dfj8hzv7kpl024-python3.10-wandb-0.12.21.drv' failed with exit code 1;
+error: builder for '/nix/store/wjibcjkvfrb7nncv88kndfl4yndvgrpp-python3.9-apache-beam-2.40.0.drv' failed with exit code 1;
        last 10 log lines:
-       > Requirement already satisfied: pathtools in /nix/store/wzfjczmj7a7y5x5nn5qp4v18ia510156-python3.10-pathtools-0.1.2/lib/python3.10/site-packages (from wandb==0.12.21) (0.1.2)
-       > Requirement already satisfied: Click!=8.0.0,>=7.0 in /nix/store/pl53qimr6imm2lxa69liajrwv2xpjxsd-python3.10-click-8.1.3/lib/python3.10/site-packages (from wandb==0.12.21) (8.1.3)
-       > Requirement already satisfied: setuptools in /nix/store/3jb3dgp57429y07my17hnhbd5q9f1rm8-python3.10-setuptools-65.3.0/lib/python3.10/site-packages (from wandb==0.12.21) (65.3.0.post0)
-       > Requirement already satisfied: psutil>=5.0.0 in /nix/store/bk9hj2b57nkb1kbbz4jddfrrf2dpfhby-python3.10-psutil-5.9.2/lib/python3.10/site-packages (from wandb==0.12.21) (5.9.2)
-       > Requirement already satisfied: PyYAML in /nix/store/z0d74c4jyjqq2s41yxxq4jww4pa130d7-python3.10-pyyaml-6.0/lib/python3.10/site-packages (from wandb==0.12.21) (6.0)
-       > Requirement already satisfied: setproctitle in /nix/store/ww5blazzb55wgji9hqldr2y0dhqmv6j0-python3.10-setproctitle-1.3.2/lib/python3.10/site-packages (from wandb==0.12.21) (1.3.2)
-       > Requirement already satisfied: sentry-sdk>=1.0.0 in /nix/store/crswsrax5q2mxfbpi5c40ip8hgsfv2vj-python3.10-sentry-sdk-1.9.9/lib/python3.10/site-packages (from wandb==0.12.21) (1.9.9)
-       > ERROR: Could not find a version that satisfies the requirement protobuf<4.0dev,>=3.12.0 (from wandb) (from versions: none)
-       > ERROR: No matching distribution found for protobuf<4.0dev,>=3.12.0
+       > Requirement already satisfied: requests<3.0.0,>=2.24.0 in /nix/store/8a001lmziidgvbl60ivzhxslgqd444pq-python3.9-requests-2.28.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (2.28.1)
+       > Requirement already satisfied: fastavro<2,>=0.23.6 in /nix/store/36408ii5sqkds33l1cdfkw7azfamb8i6-python3.9-fastavro-1.6.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.6.1)
+       > Requirement already satisfied: dill in /nix/store/yy4fg4i8c1whgr8fvfnm9lihlwy74r4k-python3.9-dill-0.3.5.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (0.3.5.1)
+       > Requirement already satisfied: httplib2<0.21.0,>=0.8 in /nix/store/y2zplr5yvwaplmjlidz1kayxb0lswajq-python3.9-httplib2-0.20.4/lib/python3.9/site-packages (from apache-beam==2.40.0) (0.20.4)
+       > Requirement already satisfied: crcmod<2.0,>=1.7 in /nix/store/7pwfawzqjcb9hpjy3qliz8zq8h76agsq-python3.9-crcmod-1.7/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.7)
+       > Requirement already satisfied: pydot<2,>=1.2.0 in /nix/store/8y68ialls0bbjl2w87bxwydykp9kbq3v-python3.9-pydot-1.4.2/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.4.2)
+       > Requirement already satisfied: pyarrow in /nix/store/8yx2zn6kd4658jp53sdjipdgd34dcacw-python3.9-pyarrow-9.0.0/lib/python3.9/site-packages (from apache-beam==2.40.0) (9.0.0)
+       > ERROR: Could not find a version that satisfies the requirement protobuf<4,>=3.12.2 (from apache-beam) (from versions: none)
+       > ERROR: No matching distribution found for protobuf<4,>=3.12.2
        > 
-       For full logs, run 'nix log /nix/store/nsz2b2a4q41izr4yk5dfj8hzv7kpl024-python3.10-wandb-0.12.21.drv'.
+       For full logs, run 'nix log /nix/store/wjibcjkvfrb7nncv88kndfl4yndvgrpp-python3.9-apache-beam-2.40.0.drv'.
+error: 1 dependencies of derivation '/nix/store/0xq1g0qzsnvrrj4k2627gi0nj7rgb260-python3.9-tensorflow-datasets-4.6.0.drv' failed to build
 ```
 [full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3155463991)
 
-python3Packages.wandb maintainers cc: @samuela
-python310Packages.wandb maintainers cc: @samuela
+python39Packages.tensorflow-datasets maintainers cc: @ndl
+python39Packages.apache-beam maintainers cc: @ndl
 Other cc: n/a
 
 ### Steps to reproduce
 1. Checkout nixpkgs at commit 671fabc93b4d1a3b38499c7b20776477c91b2b15
-2. Run `nix-build -A python310Packages.wandb`
+2. Run `nix-build -A python39Packages.apache-beam`
 
 ## Technical details
 ```
@@ -50,7 +51,7 @@ Other cc: n/a
 ## Misc.
 This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
 - [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3155463991) that created this issue.
-- Internal tags: -3881163355657976664 7833354437006588915
+- Internal tags: 8002252645721547080 5039096627037955699
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/193612
+GitHub: https://github.com/NixOS/nixpkgs/issues/193613
