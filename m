@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fvwm3: 1.0.4 -> 1.0.5
-Date: Fri, 30 Sep 2022 00:08:17 +0000
-Message-ID: <193527.merged.1664496497@nixpkgs.nixlore.dev>
-In-Reply-To: <193527@nixpkgs.nixlore.dev>
-References: <193527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6: 6.3.2 -> 6.4.0
+Date: Fri, 30 Sep 2022 00:27:05 +0000
+Message-ID: <193511.c1262965468@nixpkgs.nixlore.dev>
+In-Reply-To: <193511@nixpkgs.nixlore.dev>
+References: <193511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193527
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193511#issuecomment-1262965468
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 302623b4f98314c2d39f30a74c0e4112052db321.
+Sure I am.
