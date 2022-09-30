@@ -1,40 +1,138 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: add patch for pytz support
-Date: Fri, 30 Sep 2022 22:04:12 +0000
-Message-ID: <193776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: add patch for pytz support
+Date: Fri, 30 Sep 2022 22:04:13 +0000
+Message-ID: <193776.patch.5f78f8116eac@nixpkgs.nixlore.dev>
+In-Reply-To: <193776@nixpkgs.nixlore.dev>
+References: <193776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193776/commits/5f78f8116eacb46db8fc23cf4190db01344d3a61
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes #193540
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193776
-base-commit: 5d3e29ea7e426bf491639b5919e111384435ff9f
+ pkgs/applications/misc/khal/default.nix | 70 ++++++++++++++++++-------
+ 1 file changed, 52 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index f822ed8f0c2b..b4819b70a933 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -1,32 +1,71 @@
+-{ lib, stdenv, pkgs, python3, fetchpatch, glibcLocales, installShellFiles }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, glibcLocales
++, installShellFiles
++, python3
++}:
+ 
+-with python3.pkgs; buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "khal";
+   version = "0.10.5";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-Tu+3rDAqJthgbbOSgXWHpO2UwnoVvy6iEWFKRk/PDHY=";
++  src = fetchFromGitHub {
++    owner = "pimutils";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-FneJmoAOb7WjSgluCwlspf27IU3MsQZFKryL9OSSsUw=";
+   };
+ 
+-  propagatedBuildInputs = [
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    glibcLocales
++    installShellFiles
++  ] ++ (with python3.pkgs; [
++    setuptools-scm
++    sphinx
++    sphinxcontrib_newsfeed
++  ]);
++
++  propagatedBuildInputs = with python3.pkgs;[
+     atomicwrites
+     click
+     click-log
+     configobj
+-    python-dateutil
++    freezegun
+     icalendar
+     lxml
++    pkginfo
+     pkgs.vdirsyncer
++    python-dateutil
+     pytz
+     pyxdg
+     requests-toolbelt
+     tzlocal
+     urwid
+-    pkginfo
++  ];
++
++  checkInputs = with python3.pkgs;[
+     freezegun
++    hypothesis
++    packaging
++    pytestCheckHook
++    vdirsyncer
++  ];
++
++  patches = [
++    # Tests working with latest pytz version, https://github.com/pimutils/khal/pull/1183
++    (fetchpatch {
++      name = "support-later-pytz.patch";
++      url = "https://github.com/pimutils/khal/commit/53eb8a7426d5c09478c78d809c4df4391438e246.patch";
++      sha256 = "sha256-drGtvJlQ3qFUdeukRWCFycPSZGWG/FSRqnbwJzFKITc=";
++      excludes = [
++        "CHANGELOG.rst"
++      ];
++    })
+   ];
+-  nativeBuildInputs = [ setuptools-scm sphinx sphinxcontrib_newsfeed installShellFiles ];
+ 
+   postInstall = ''
+     # shell completions
+@@ -38,19 +77,14 @@ with python3.pkgs; buildPythonApplication rec {
+     # man page
+     PATH="${python3.withPackages (ps: with ps; [ sphinx sphinxcontrib_newsfeed ])}/bin:$PATH" \
+     make -C doc man
+-    install -Dm755 doc/build/man/khal.1 -t $out/share/man/man1
++    installManPage doc/build/man/khal.1
+ 
+-    # desktop
++    # .desktop file
+     install -Dm755 misc/khal.desktop -t $out/share/applications
+   '';
+ 
+   doCheck = !stdenv.isAarch64;
+ 
+-  checkInputs = [
+-    glibcLocales
+-    pytestCheckHook
+-  ];
+-
+   LC_ALL = "en_US.UTF-8";
+ 
+   disabledTests = [
+@@ -59,10 +93,10 @@ with python3.pkgs; buildPythonApplication rec {
+   ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    homepage = "http://lostpackets.de/khal/";
+     description = "CLI calendar application";
++    homepage = "http://lostpackets.de/khal/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
++    broken = stdenv.isDarwin;
+   };
+ }
