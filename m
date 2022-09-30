@@ -1,17 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper: 2022.09-23 -> 2022.09-30
-Date: Fri, 30 Sep 2022 13:55:13 +0000
-Message-ID: <193707.c1263608651@nixpkgs.nixlore.dev>
-In-Reply-To: <193707@nixpkgs.nixlore.dev>
-References: <193707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 13:59:28 +0000
+Message-ID: <193589.rc984627451@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.rc984523740@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.rc984523740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193707#issuecomment-1263608651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r984627451
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only a problem when executing whisper from the nixpkgs-review shell.
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      sha256 = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-cc @Mic92 @SuperSandro2000
+> is there a simple i_dont_know_the_hash_yet placeholder though?
+
+`lib.fakeSha256`
