@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.105 -> 2.1.106
-Date: Fri, 30 Sep 2022 06:38:31 +0000
-Message-ID: <193644.merged.1664519911@nixpkgs.nixlore.dev>
-In-Reply-To: <193644@nixpkgs.nixlore.dev>
-References: <193644@nixpkgs.nixlore.dev>
+Subject: Module Request: nhost
+Date: Fri, 30 Sep 2022 06:39:36 +0000
+Message-ID: <193647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193647
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3db67e1e248dd99e53895b9305a68691f77357cb.
+**Project description**
+The Open Source Firebase Alternative with GraphQL
+
+**Metadata**
+
+* homepage URL: https://nhost.io/ 
+* source URL: https://github.com/nhost/nhost
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193647
