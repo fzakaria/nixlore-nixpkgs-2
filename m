@@ -1,39 +1,40 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop-icon-theme: unstable-2021-11-17 -> 3.3.0
-Date: Fri, 30 Sep 2022 22:40:52 +0000
-Message-ID: <193782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop-icon-theme: unstable-2021-11-17 -> 3.3.0
+Date: Fri, 30 Sep 2022 22:40:53 +0000
+Message-ID: <193782.patch.803bc1795e52@nixpkgs.nixlore.dev>
+In-Reply-To: <193782@nixpkgs.nixlore.dev>
+References: <193782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193782/commits/803bc1795e52175244ed66c4e46ad4ebfe39a3a4
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/pop-os/icon-theme/releases/tag/v3.3.0
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193782
-base-commit: ab721f5165cfe200fd031c6ee707896c105679da
+ pkgs/data/icons/pop-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/pop-icon-theme/default.nix b/pkgs/data/icons/pop-icon-theme/default.nix
+index ddf3d1afe6d5..2a27122da5db 100644
+--- a/pkgs/data/icons/pop-icon-theme/default.nix
++++ b/pkgs/data/icons/pop-icon-theme/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "pop-icon-theme";
+-  version = "2021-11-17";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "icon-theme";
+-    rev = "9998b20b78f3ff65ecbf2253bb863d1e669abe74";
+-    sha256 = "0lwdmaxs9xj4bm21ldh64bzyb6iz5d5k1256iwvyjp725l7686cl";
++    rev = "v${version}";
++    sha256 = "sha256-7cDXEkqtPNQsyZvuYZhBSgAYshkDlP8o8umWGbNLtjw=";
+   };
+ 
+   nativeBuildInputs = [
