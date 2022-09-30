@@ -1,27 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] init labplot, cantor and supporting libraries
-Date: Tue, 20 Sep 2022 19:21:34 +0000
-Message-ID: <179752.rc975732650@nixpkgs.nixlore.dev>
-In-Reply-To: <179752.rc911444802@nixpkgs.nixlore.dev>
-References: <179752@nixpkgs.nixlore.dev> <179752.rc911444802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awesome: add `extraGIPackages`
+Date: Fri, 30 Sep 2022 16:19:28 +0000
+Message-ID: <179699.closed.1664554768@nixpkgs.nixlore.dev>
+In-Reply-To: <179699@nixpkgs.nixlore.dev>
+References: <179699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#discussion_r975732650
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179699
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +    # qtmqtt
-> +    discount
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "LabPlot is a FREE, open source and cross-platform Data Visualization and Analysis software accessible to everyone";
-> +    homepage = "https://labplot.kde.org";
-> +    license = []; # ?? is it multi licenced?
-
-Yes, we should list all the relevant licenses here.
+Closed without merging.
