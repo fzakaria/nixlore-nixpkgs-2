@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxcontrib-autoapi: 1.9.0 -> 2.0.0
-Date: Fri, 30 Sep 2022 11:51:52 +0000
-Message-ID: <193678.merged.1664538712@nixpkgs.nixlore.dev>
-In-Reply-To: <193678@nixpkgs.nixlore.dev>
-References: <193678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 11:54:41 +0000
+Message-ID: <193589.c1263477434@nixpkgs.nixlore.dev>
+In-Reply-To: <193589@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#issuecomment-1263477434
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8cac2894cc7748e36577109ae19b9a5755c2d40.
+Please squash commits into a single one
+
+also you are still missing `fetchpatch` at line 4
