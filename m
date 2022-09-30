@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hdbscan: Patch out runtime Cython dependency
-Date: Fri, 30 Sep 2022 18:21:45 +0000
-Message-ID: <193719.merged.1664562105@nixpkgs.nixlore.dev>
-In-Reply-To: <193719@nixpkgs.nixlore.dev>
-References: <193719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] erlangR23: 23.3.4.10 -> 23.3.4.17, erlangR24: 24.2 -> 24.3.4.5
+Date: Fri, 30 Sep 2022 18:24:39 +0000
+Message-ID: <193566.c1263884999@nixpkgs.nixlore.dev>
+In-Reply-To: <193566@nixpkgs.nixlore.dev>
+References: <193566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193719
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193566#issuecomment-1263884999
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49e342ba1f17b0d9d6bf1b14b703dc5eb4ec6fec.
+Ok, pushed - I'd quite like approval/acknowledgement from the erlang community before going anywhere near merging this though.
+
+cc @NixOS/beam
