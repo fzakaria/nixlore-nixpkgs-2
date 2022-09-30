@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: install-grub.pl fails when / is tmpfs
-Date: Sat, 20 Aug 2022 00:21:37 +0000
-Message-ID: <94210.c1221185642@nixpkgs.nixlore.dev>
-In-Reply-To: <94210@nixpkgs.nixlore.dev>
-References: <94210@nixpkgs.nixlore.dev>
+Subject: Re: pytorch fails to build on darwin
+Date: Fri, 30 Sep 2022 10:51:06 +0000
+Message-ID: <94241.c1263421377@nixpkgs.nixlore.dev>
+In-Reply-To: <94241@nixpkgs.nixlore.dev>
+References: <94241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94210#issuecomment-1221185642
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94241#issuecomment-1263421377
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone provide a full test case for this? My machine runs tmpfs as root with grub and it works fine.
+Fixed by #177812.
