@@ -1,51 +1,43 @@
-From: "urlordjames" <urlordjames@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: avr-gcc fails to find "-lattiny2313" when "-mmcu=attiny2313" is provided
-Date: Fri, 30 Sep 2022 21:47:01 +0000
-Message-ID: <193772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/filesystems: add automatic nilfs2 detection
+Date: Fri, 30 Sep 2022 21:49:05 +0000
+Message-ID: <193773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193772
-X-GitHub-Login: urlordjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193773
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running avr-gcc though `pkgsCross.avr.buildPackages.gcc` and compiling a simple c file with `-mmcu=attiny2313` it will complain "cannot find -lattiny2313: No such file or directory".
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p pkgsCross.avr.buildPackages.gcc`
-2. `echo "int main() {}" > main.c`
-3. `avr-gcc -mmcu=attiny2313 main.c`
+This adds a detection for nilfs2 filesystems in mountpoints, and automatically pulls in the kernel module. Without it, you need to add the `nilfs2` kernel module to have a successful stage-1, otherwise you obtain a "device not found" at boot which isn't very helpful. Successfully tested on a laptop using nilfs2 for its root filesystem, no extra configuration required to boot it :rocket: 
 
-### Expected behavior
-avr-gcc should find the correct files, which are located in `/nix/store/blah-avr-libc-avr-2.0.0/avr/lib/avr25/tiny-stack`.  This issue can be hacked around by passing `-B/nix/store/blah-avr-libc-avr-2.0.0/avr/lib/avr25/tiny-stack` as an argument to avr-gcc, but it's not very portable.  Other values for this argument work without issue, for example `-mmcu=at90s2313` works just fine without the additional `-B` hack.
+fixes #65548
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/32751441/193358877-4e5000a1-3361-434a-9d8d-a4d2e4236fb7.png)
+###### Things done
 
-### Additional context
-discovered while fixing rahix/avr-hal#343
-
-### Notify maintainers
-
-@matthewbauer
-@mguentner
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[james@ragnarok:/tmp]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.9, NixOS, 22.05 (Quokka), 22.05.3242.72783a2d0db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(james): `""`
- - channels(root): `"nixos-22.05, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/193772
+GitHub: https://github.com/NixOS/nixpkgs/pull/193773
+base-commit: bebba4206a7c3eec10928ed495b5385d15b35348
