@@ -1,112 +1,39 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apache-beam: 2.40.0 -> 2.41.0
-Date: Fri, 30 Sep 2022 22:40:01 +0000
-Message-ID: <193781.patch.f6fb3421c902@nixpkgs.nixlore.dev>
-In-Reply-To: <193781@nixpkgs.nixlore.dev>
-References: <193781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pop-icon-theme: unstable-2021-11-17 -> 3.3.0
+Date: Fri, 30 Sep 2022 22:40:52 +0000
+Message-ID: <193782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193781/commits/f6fb3421c90265489d00d97de96a6faf1daed74c
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193782
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apache-beam/default.nix    | 40 ++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+###### Description of changes
+https://github.com/pop-os/icon-theme/releases/tag/v3.3.0
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index 508d6670c6d2..2016e8b01839 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -28,44 +28,50 @@
- , pytestCheckHook
- , python
- , pythonAtLeast
-+, pythonRelaxDepsHook
- , python-dateutil
- , pytz
- , pyyaml
-+, regex
- , requests
- , requests-mock
-+, scikit-learn
- , setuptools
- , sqlalchemy
- , tenacity
- , typing-extensions
- , testcontainers
--, scikit-learn }:
-+, zstandard
-+}:
- 
- buildPythonPackage rec {
-   pname = "apache-beam";
--  version = "2.40.0";
-+  version = "2.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "beam";
-     rev = "v${version}";
--    sha256 = "sha256-0S7Dj6PMSbZkEAY6ZLUpKVfe/tFxsq60TTAFj0Qhtv0=";
-+    sha256 = "sha256-eI3ob5Ymyv0HmvaAaU/L0kfsKrX3B2a5ISHw3ovh/WI=";
-   };
- 
--  # See https://github.com/NixOS/nixpkgs/issues/156957.
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "dill>=0.3.1.1,<0.3.2" "dill" \
--      --replace "pyarrow>=0.15.1,<8.0.0" "pyarrow" \
--      --replace "numpy>=1.14.3,<1.23.0" "numpy" \
--      --replace "pymongo>=3.8.0,<4.0.0" "pymongo"
--  '';
--
-   sourceRoot = "source/sdks/python";
- 
-+  pythonRelaxDeps = [
-+    "dill"
-+    "numpy"
-+    "protobuf"
-+    "pyarrow"
-+    "pymongo"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-   nativeBuildInputs = [
-     cython
-     grpcio-tools
-     mypy-protobuf
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = [
-@@ -87,15 +93,11 @@ buildPythonPackage rec {
-     pymongo
-     python-dateutil
-     pytz
-+    regex
-     requests
-     setuptools
-     typing-extensions
--  ];
--
--  enableParallelBuilding = true;
--
--  pythonImportsCheck = [
--    "apache_beam"
-+    zstandard
-   ];
- 
-   checkInputs = [
-@@ -160,6 +162,8 @@ buildPythonPackage rec {
-     "test_row_coder_fail_early_bad_schema"
-   ];
- 
-+  pythonImportsCheck = [ "apache_beam" ];
-+
-   meta = with lib; {
-     description = "Unified model for defining both batch and streaming data-parallel processing pipelines";
-     homepage = "https://beam.apache.org/";
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193782
+base-commit: ab721f5165cfe200fd031c6ee707896c105679da
