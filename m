@@ -1,163 +1,155 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/cloud-init: fix hostname and resolvconf configuration
-Date: Fri, 30 Sep 2022 14:15:00 +0000
-Message-ID: <193715.patch.d6ba581cdbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cloud-init: 21.4 -> 22.3.3
+Date: Fri, 30 Sep 2022 14:15:01 +0000
+Message-ID: <193715.patch.c38ed12422ee@nixpkgs.nixlore.dev>
 In-Reply-To: <193715@nixpkgs.nixlore.dev>
 References: <193715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193715/commits/d6ba581cdbff11dcef0d3396a599706e0ce2d912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193715/commits/c38ed12422ee6945037894b083d9fa63eac474a3
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix hostname configuration on proxmox, which uses "hostname" in user-data
-  instead of "local-hostname" in meta-data.
-- Allow setting resolv.conf through cloud-init
-- Add tests for new changes
-- Add timeouts to make tests fail faster
 ---
- nixos/modules/services/system/cloud-init.nix |  3 +-
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/cloud-init-hostname.nix          | 46 ++++++++++++++++++++
- nixos/tests/cloud-init.nix                   | 20 +++++----
- 4 files changed, 61 insertions(+), 9 deletions(-)
- create mode 100644 nixos/tests/cloud-init-hostname.nix
+ .../cloud-init/0001-add-nixos-support.patch   | 30 ++++------------
+ .../virtualization/cloud-init/default.nix     | 35 ++++++++-----------
+ 2 files changed, 20 insertions(+), 45 deletions(-)
 
-diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
-index 95ca5fb48dba..30b2ca568e12 100644
---- a/nixos/modules/services/system/cloud-init.nix
-+++ b/nixos/modules/services/system/cloud-init.nix
-@@ -81,7 +81,8 @@ in
-            - write-files
-            - growpart
-            - resizefs
--           - update_etc_hosts
-+           - update_hostname
-+           - resolv_conf
-            - ca-certs
-            - rsyslog
-            - users-groups
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 32342510f70f..f999d742448c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -124,6 +124,7 @@ in {
-   cjdns = handleTest ./cjdns.nix {};
-   clickhouse = handleTest ./clickhouse.nix {};
-   cloud-init = handleTest ./cloud-init.nix {};
-+  cloud-init-hostname = handleTest ./cloud-init-hostname.nix {};
-   cntr = handleTestOn ["aarch64-linux" "x86_64-linux"] ./cntr.nix {};
-   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
-   collectd = handleTest ./collectd.nix {};
-diff --git a/nixos/tests/cloud-init-hostname.nix b/nixos/tests/cloud-init-hostname.nix
-new file mode 100644
-index 000000000000..7c657cc9f6f9
---- /dev/null
-+++ b/nixos/tests/cloud-init-hostname.nix
-@@ -0,0 +1,46 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../.. { inherit system config; }
-+}:
-+
-+with import ../lib/testing-python.nix { inherit system pkgs; };
-+with pkgs.lib;
-+
-+let
-+  # Hostname can also be set through "hostname" in user-data.
-+  # This is how proxmox configures hostname through cloud-init.
-+  metadataDrive = pkgs.stdenv.mkDerivation {
-+    name = "metadata";
-+    buildCommand = ''
-+      mkdir -p $out/iso
-+
-+      cat << EOF > $out/iso/user-data
-+      #cloud-config
-+      hostname: testhostname
-+      EOF
-+
-+      cat << EOF > $out/iso/meta-data
-+      instance-id: iid-local02
-+      EOF
-+
-+      ${pkgs.cdrkit}/bin/genisoimage -volid cidata -joliet -rock -o $out/metadata.iso $out/iso
-+    '';
-+  };
-+
-+in makeTest {
-+  name = "cloud-init-hostname";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ lewo illustris ];
-+  };
-+
-+  nodes.machine2 = { ... }: {
-+    virtualisation.qemu.options = [ "-cdrom" "${metadataDrive}/metadata.iso" ];
-+    services.cloud-init.enable = true;
-+    networking.hostName = "";
-+  };
-+
-+  testScript = ''
-+    unnamed.wait_for_unit("cloud-final.service")
-+    assert "testhostname" in unnamed.succeed("hostname")
-+  '';
-+}
-diff --git a/nixos/tests/cloud-init.nix b/nixos/tests/cloud-init.nix
-index a86cd569e421..786e01add7d4 100644
---- a/nixos/tests/cloud-init.nix
-+++ b/nixos/tests/cloud-init.nix
-@@ -49,19 +49,17 @@ let
-               gateway: '12.34.56.9'
-           - type: nameserver
-             address:
--            - '8.8.8.8'
-+            - '6.7.8.9'
-             search:
-             - 'example.com'
-       EOF
-       ${pkgs.cdrkit}/bin/genisoimage -volid cidata -joliet -rock -o $out/metadata.iso $out/iso
-       '';
+diff --git a/pkgs/tools/virtualization/cloud-init/0001-add-nixos-support.patch b/pkgs/tools/virtualization/cloud-init/0001-add-nixos-support.patch
+index 997d28aaecbf..81ff2ef73ce8 100644
+--- a/pkgs/tools/virtualization/cloud-init/0001-add-nixos-support.patch
++++ b/pkgs/tools/virtualization/cloud-init/0001-add-nixos-support.patch
+@@ -1,27 +1,12 @@
+-From 269cc4c9558549f340ec186d9246654564b2f633 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
+-Date: Tue, 18 Aug 2020 10:22:36 +0100
+-Subject: [PATCH] add nixos support
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
+----
+- cloudinit/distros/__init__.py |   1 +
+- cloudinit/distros/nixos.py    | 103 ++++++++++++++++++++++++++++++++++
+- 2 files changed, 104 insertions(+)
+- create mode 100644 cloudinit/distros/nixos.py
+-
+ diff --git a/cloudinit/distros/__init__.py b/cloudinit/distros/__init__.py
+-index 2537608f..c533b585 100755
++index 4a468cf8..c60c899b 100644
+ --- a/cloudinit/distros/__init__.py
+ +++ b/cloudinit/distros/__init__.py
+-@@ -47,6 +47,7 @@ OSFAMILIES = {
+-     'gentoo': ['gentoo'],
+-     'redhat': ['amazon', 'centos', 'fedora', 'rhel'],
+-     'suse': ['opensuse', 'sles'],
+-+    'nixos': ['nixos'],
++@@ -55,6 +55,7 @@ OSFAMILIES = {
++         "virtuozzo",
++     ],
++     "suse": ["opensuse", "sles"],
+++    "nixos": ["nixos"],
+  }
+  
+  LOG = logging.getLogger(__name__)
+@@ -134,6 +119,3 @@ index 00000000..d53d2a61
+ +
+ +    def update_package_sources(self):
+ +        raise NotImplementedError()
+--- 
+-2.28.0
+-
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index a2e156f2a10b..ed12f8101362 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -9,18 +9,19 @@
+ , python3
+ , shadow
+ , systemd
++, coreutils
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cloud-init";
+-  version = "21.4";
++  version = "22.3.3";
+   namePrefix = "";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "cloud-init";
+     rev = version;
+-    sha256 = "09413qz9y2csvhjb4krjnkfj97vlykx79j912p27jjcrg82f1nib";
++    hash = "sha256-9vdFPSmkkdJDlVfA9DgqczRoOBMmSMezdl3D/0OSbsQ=";
    };
-+
- in makeTest {
-   name = "cloud-init";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ lewo ];
--    broken = true; # almost always times out after spending many hours
--  };
-+  meta.maintainers = with pkgs.lib.maintainers; [ lewo illustris ];
-   nodes.machine = { ... }:
-   {
-     virtualisation.qemu.options = [ "-cdrom" "${metadataDrive}/metadata.iso" ];
-@@ -90,21 +88,27 @@ in makeTest {
  
-     # we should be able to log in as the root user, as well as the created nixos user
-     unnamed.succeed(
--        "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil root@localhost 'true'"
-+        "timeout 10 ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil root@localhost 'true'"
-     )
-     unnamed.succeed(
--        "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil nixos@localhost 'true'"
-+        "timeout 10 ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil nixos@localhost 'true'"
-     )
+   patches = [ ./0001-add-nixos-support.patch ];
+@@ -30,11 +31,14 @@ python3.pkgs.buildPythonApplication rec {
+       --replace /lib/systemd $out/lib/systemd
  
-     # test changing hostname via cloud-init worked
-     assert (
-         unnamed.succeed(
--            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil nixos@localhost 'hostname'"
-+            "timeout 10 ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=~/.ssh/id_snakeoil nixos@localhost 'hostname'"
-         ).strip()
-         == "test"
-     )
+     substituteInPlace cloudinit/net/networkd.py \
+-      --replace "['/usr/sbin', '/bin']" "['/usr/sbin', '/bin', '${iproute2}/bin', '${systemd}/bin']"
++      --replace '["/usr/sbin", "/bin"]' '["/usr/sbin", "/bin", "${iproute2}/bin", "${systemd}/bin"]'
  
-+    # check IP and route configs
-     assert "default via 12.34.56.9 dev eth0 proto static" in unnamed.succeed("ip route")
-     assert "12.34.56.0/24 dev eth0 proto kernel scope link src 12.34.56.78" in unnamed.succeed("ip route")
+     substituteInPlace tests/unittests/test_net_activators.py \
+-      --replace "['/usr/sbin', '/bin']" \
+-        "['/usr/sbin', '/bin', '${iproute2}/bin', '${systemd}/bin']"
++      --replace '["/usr/sbin", "/bin"]' \
++        '["/usr/sbin", "/bin", "${iproute2}/bin", "${systemd}/bin"]'
 +
-+    # check nameserver and search configs
-+    assert "6.7.8.9" in unnamed.succeed("resolvectl status")
-+    assert "example.com" in unnamed.succeed("resolvectl status")
-+
++    substituteInPlace tests/unittests/cmd/test_clean.py \
++      --replace "/bin/bash" "/bin/sh"
    '';
+ 
+   postInstall = ''
+@@ -62,6 +66,9 @@ python3.pkgs.buildPythonApplication rec {
+     dmidecode
+     # needed for tests; at runtime we rather want the setuid wrapper
+     shadow
++    responses
++    pytest-mock
++    coreutils
+   ];
+ 
+   makeWrapperArgs = [
+@@ -96,20 +103,6 @@ python3.pkgs.buildPythonApplication rec {
+     "test_install_with_version"
+   ];
+ 
+-  disabledTestPaths = [
+-    # Oracle tests are not passing
+-    "cloudinit/sources/tests/test_oracle.py"
+-    # Disable the integration tests. pycloudlib would be required
+-    "tests/unittests/test_datasource/test_aliyun.py"
+-    "tests/unittests/test_datasource/test_azure.py"
+-    "tests/unittests/test_datasource/test_ec2.py"
+-    "tests/unittests/test_datasource/test_exoscale.py"
+-    "tests/unittests/test_datasource/test_gce.py"
+-    "tests/unittests/test_datasource/test_openstack.py"
+-    "tests/unittests/test_datasource/test_scaleway.py"
+-    "tests/unittests/test_ec2_util.py"
+-  ];
+-
+   preCheck = ''
+     # TestTempUtils.test_mkdtemp_default_non_root does not like TMPDIR=/build
+     export TMPDIR=/tmp
+@@ -119,13 +112,13 @@ python3.pkgs.buildPythonApplication rec {
+     "cloudinit"
+   ];
+ 
+-  passthru.tests.cloud-init = nixosTests.cloud-init;
++  passthru.tests = { inherit (nixosTests) cloud-init cloud-init-hostname; };
+ 
+   meta = with lib; {
+     homepage = "https://cloudinit.readthedocs.org";
+     description = "Provides configuration and customization of cloud instance";
+     license = with licenses; [ asl20 gpl3Plus ];
+-    maintainers = with maintainers; [ madjar phile314 ];
++    maintainers = with maintainers; [ madjar phile314 illustris ];
+     platforms = platforms.all;
+   };
  }
