@@ -1,15 +1,19 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treesheets: unstable-2022-03-12 -> unstable-2022-09-26
-Date: Thu, 29 Sep 2022 19:10:15 +0000
-Message-ID: <190656.merged.1664478615@nixpkgs.nixlore.dev>
-In-Reply-To: <190656@nixpkgs.nixlore.dev>
-References: <190656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imapsync: 1.727 -> 2.200
+Date: Fri, 30 Sep 2022 00:21:45 +0000
+Message-ID: <190558.r1126122617@nixpkgs.nixlore.dev>
+In-Reply-To: <190558@nixpkgs.nixlore.dev>
+References: <190558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190656
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190558#pullrequestreview-1126122617
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 419f5ba2343e8fdfb3171ada263b0db5eb105fb1.
+Approved.
+
+Thanks for adjusting, checked out your PR and tested it locally and works fine now :)
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>
