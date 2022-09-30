@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: remove unecessary ? null from inputs
-Date: Fri, 30 Sep 2022 23:25:08 +0000
-Message-ID: <193490.merged.1664580308@nixpkgs.nixlore.dev>
-In-Reply-To: <193490@nixpkgs.nixlore.dev>
-References: <193490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armv6 fixes
+Date: Fri, 30 Sep 2022 23:45:52 +0000
+Message-ID: <193492.r1127433877@nixpkgs.nixlore.dev>
+In-Reply-To: <193492@nixpkgs.nixlore.dev>
+References: <193492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193492#pullrequestreview-1127433877
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a43ebea9e25cacfca002c9d8da7d051926a5b20.
+Approved.
+
+Haven't tested the build, but using my [cross-system](https://github.com/samueldr/cross-system) and this PR's commits on top of current `staging` built the SD image successfully.
+
+Without this PR, it does not build successfully.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
