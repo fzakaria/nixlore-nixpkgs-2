@@ -1,15 +1,17 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lapce segfaults when opening a file or folder
-Date: Fri, 30 Sep 2022 10:20:15 +0000
-Message-ID: <191563.closed.1664533215@nixpkgs.nixlore.dev>
-In-Reply-To: <191563@nixpkgs.nixlore.dev>
-References: <191563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karma: init at 0.108
+Date: Fri, 30 Sep 2022 10:24:17 +0000
+Message-ID: <191922.c1263393047@nixpkgs.nixlore.dev>
+In-Reply-To: <191922@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191563
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#issuecomment-1263393047
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/619
