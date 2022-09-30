@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.15.9 -> 0.15.10
-Date: Fri, 30 Sep 2022 12:14:04 +0000
-Message-ID: <193696.patch.b08acf986648@nixpkgs.nixlore.dev>
-In-Reply-To: <193696@nixpkgs.nixlore.dev>
-References: <193696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 12:15:20 +0000
+Message-ID: <193589.rc984528078@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.rc984523740@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.rc984523740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193696/commits/b08acf986648a3ef31da2cbaf468a4d27f68cff9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r984528078
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      sha256 = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index f949af7a1584..6a48fc76db22 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.15.9";
-+  version = "0.15.10";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "sha256-JlBtd9vGpdkdv6cDvJfbRW9fA5AP/9kvFWUtmDdhXb8=";
-+    sha256 = "sha256-DebmLtgPrla+1UcvOHMnWmxa/ZqrugeRRKXIiJ9LYDk=";
-   };
- 
-   vendorSha256 = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+Yes, it's OK if you use the commit hash - then then contents never change.
+
+About the hash - not sure, I used nix-prefetch-url to obtain the hash, but maybe fetchpatch does some extra steps. I confirm that your hash works for me.
