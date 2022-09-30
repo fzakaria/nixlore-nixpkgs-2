@@ -1,17 +1,18 @@
-From: "ctittel" <ctittel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libedgetpu: package and provide nixos module
-Date: Fri, 30 Sep 2022 16:12:41 +0000
-Message-ID: <188719.c1263763669@nixpkgs.nixlore.dev>
-In-Reply-To: <188719@nixpkgs.nixlore.dev>
-References: <188719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
+Date: Fri, 30 Sep 2022 16:59:21 +0000
+Message-ID: <189028.c1263807653@nixpkgs.nixlore.dev>
+In-Reply-To: <189028@nixpkgs.nixlore.dev>
+References: <189028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1263763669
-X-GitHub-Login: ctittel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#issuecomment-1263807653
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also the edgetpu-compiler, which is already wrapped: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/science/robotics/edgetpu-compiler/default.nix
+Ok, I have adopted the patch strategy.
+It should be ok now.
 
-Maybe wrapping libedgetpu would be pretty similar (unpacking the deb and copying the files to the correct output loaction), plus the udev stuff
+@SomeoneSerge could you please test on your system ?
