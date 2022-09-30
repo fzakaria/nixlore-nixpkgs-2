@@ -1,27 +1,27 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karma: init at 0.108
-Date: Fri, 30 Sep 2022 15:51:55 +0000
-Message-ID: <191922.rc984731962@nixpkgs.nixlore.dev>
-In-Reply-To: <191922.patch.2349e39ee489@nixpkgs.nixlore.dev>
-References: <191922@nixpkgs.nixlore.dev> <191922.patch.2349e39ee489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc942: make it work
+Date: Fri, 30 Sep 2022 18:33:34 +0000
+Message-ID: <191618.rc984854845@nixpkgs.nixlore.dev>
+In-Reply-To: <191618.rc983655175@nixpkgs.nixlore.dev>
+References: <191618@nixpkgs.nixlore.dev> <191618.rc983655175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r984731962
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191618#discussion_r984854845
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/karma/default.nix b/pkgs/servers/monitoring/karma/default.nix
-> @@ -0,0 +1,86 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+> @@ -48,4 +55,210 @@ self: super: {
 > [...]
+> +  jacinda = doDistribute super.jacinda;
+> +  some = doJailbreak super.some;
 > +
-> +    cd ./ui/node_modules/.bin
+> +  fourmolu = super.fourmolu_0_8_2_0;
+> +  # hls-fourmolu-plugin in this version has a to strict upper bound of fourmolu <= 0.5.0.0
+> +  # hls-fourmolu-plugin = assert super.hls-fourmolu-plugin.version == "1.0.3.0"; doJailbreak super.hls-fourmolu-plugin;
 > +
-> +    for x in ${uiNodeDependencies}/lib/node_modules/.bin/*; do
-> +      ln -sfv ./$(readlink "$x") ./$(basename "$x")
-> +    done
-> +
-> +    cd ../../..
+> +  # hls-ormolu-plugin = assert super.hls-ormolu-plugin.version == "1.0.2.1"; doJailbreak super.hls-ormolu-plugin;
 
-If you want to make this a little cleaner, you could use `pushd` and `popd`
+done
