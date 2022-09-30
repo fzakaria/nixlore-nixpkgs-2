@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: 1.11.3 -> 1.11.4, vault-bin: 1.11.3 -> 1.11.4
-Date: Fri, 30 Sep 2022 02:19:25 +0000
-Message-ID: <193625.merged.1664504365@nixpkgs.nixlore.dev>
-In-Reply-To: <193625@nixpkgs.nixlore.dev>
-References: <193625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-geoip: 202209220104 -> 202209290111
+Date: Fri, 30 Sep 2022 02:22:51 +0000
+Message-ID: <193629.r1126176542@nixpkgs.nixlore.dev>
+In-Reply-To: <193629@nixpkgs.nixlore.dev>
+References: <193629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193625
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193629#pullrequestreview-1126176542
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2bd444481ad37ac2059580b99281915ab7d5a9c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
