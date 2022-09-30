@@ -1,32 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pygtk: fix build on aarch64-darwin
-Date: Fri, 30 Sep 2022 10:03:49 +0000
-Message-ID: <193680.patch.7994937ed20a@nixpkgs.nixlore.dev>
-In-Reply-To: <193680@nixpkgs.nixlore.dev>
-References: <193680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.iso8601: 1.0.2 -> 1.1.0
+Date: Fri, 30 Sep 2022 10:05:26 +0000
+Message-ID: <193676.c1263371776@nixpkgs.nixlore.dev>
+In-Reply-To: <193676@nixpkgs.nixlore.dev>
+References: <193676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193680/commits/7994937ed20a50681738e1dd91619a6672e5ac19
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193676#issuecomment-1263371776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python2-modules/pygtk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Looks like that this is no longer the way to not get all people notified while changing the branch...sorry.
 
-diff --git a/pkgs/development/python2-modules/pygtk/default.nix b/pkgs/development/python2-modules/pygtk/default.nix
-index 08e1520c4c85..5aea8f46df0c 100644
---- a/pkgs/development/python2-modules/pygtk/default.nix
-+++ b/pkgs/development/python2-modules/pygtk/default.nix
-@@ -36,7 +36,8 @@ buildPythonPackage rec {
- 
-   buildPhase = "buildPhase";
- 
--  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-ObjC";
-+  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-ObjC"
-+    ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-lpython2.7";
- 
-   installPhase = "installPhase";
- 
+```bash
+git rebase --onto=$(git merge-base upstream/staging upstream/staging-next) HEAD~1
+git push -f
+```
