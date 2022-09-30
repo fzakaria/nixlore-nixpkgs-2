@@ -1,43 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 10.14.0 -> 11.0.0
-Date: Fri, 30 Sep 2022 12:47:37 +0000
-Message-ID: <193703.patch.d1d4fff9ddac@nixpkgs.nixlore.dev>
-In-Reply-To: <193703@nixpkgs.nixlore.dev>
-References: <193703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.fwupd: add remote list option
+Date: Fri, 30 Sep 2022 12:50:32 +0000
+Message-ID: <193694.rc984558913@nixpkgs.nixlore.dev>
+In-Reply-To: <193694.rc984549141@nixpkgs.nixlore.dev>
+References: <193694@nixpkgs.nixlore.dev> <193694.rc984549141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193703/commits/d1d4fff9ddacc7f8f8818eddcf51496675176e90
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193694#discussion_r984558913
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v11.0.0
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+> @@ -33,18 +33,26 @@ let
+> [...]
+> +    {}
+> +    cfg.extraRemotes
+> +  ) // (
+> +    # We cannot include the file in $out and rely on filesInstalledToEtc
+> +    # to install it because it would create a cyclic dependency between
+> +    # the outputs. We also need to enable the remote,
+> +    # which should not be done by default.
+> +    mkIf cfg.enableTestRemote (enableRemote cfg.package.installedTests "fwupd-tests")
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 23d44b798b22..525abf0cfb21 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -12,16 +12,16 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "10.14.0";
-+  version = "11.0.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-ASFErnWUNcq/30AOYM596w+j0FOYGuQ3Tj4OdczWanM=";
-+    sha256 = "sha256-HHVA/eH6Ucn1shQy6QzcxvHWRQqjv/OEgHgq0ITS23Q=";
-   };
- 
-   postPatch = ''
+well, we get that remote from a different package, so I don't see any non-painful ways of doing that.
+
+we might probably expose remotes as passthru-s on fwupd, but should we now?
