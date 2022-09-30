@@ -1,15 +1,15 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Talon voice
-Date: Fri, 30 Sep 2022 01:39:11 +0000
-Message-ID: <177883.c1263005956@nixpkgs.nixlore.dev>
-In-Reply-To: <177883@nixpkgs.nixlore.dev>
-References: <177883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amoco: init at 2.9.8
+Date: Fri, 30 Sep 2022 07:19:03 +0000
+Message-ID: <178020.merged.1664522343@nixpkgs.nixlore.dev>
+In-Reply-To: <178020@nixpkgs.nixlore.dev>
+References: <178020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177883#issuecomment-1263005956
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-someone already made a flake.nix for it (https://github.com/nix-community/talon-nix), maybe we could use this as reference?
+Merged into master as bc8539048d3c9a67017f8860efcf1a2de1c06760.
