@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Elisp updates
-Date: Fri, 30 Sep 2022 02:55:12 +0000
-Message-ID: <192853.merged.1664506512@nixpkgs.nixlore.dev>
-In-Reply-To: <192853@nixpkgs.nixlore.dev>
-References: <192853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brev-cli: 0.6.110 -> 0.6.114
+Date: Fri, 30 Sep 2022 03:50:19 +0000
+Message-ID: <193016.r1126215718@nixpkgs.nixlore.dev>
+In-Reply-To: <193016@nixpkgs.nixlore.dev>
+References: <193016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192853
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193016#pullrequestreview-1126215718
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a56d2be8990a7b029a7d03ac03348f3776a3644d.
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
