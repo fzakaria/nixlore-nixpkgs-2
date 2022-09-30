@@ -1,41 +1,40 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.nix-prefetch-github: v5.2.1 -> v5.2.2
-Date: Fri, 30 Sep 2022 12:52:35 +0000
-Message-ID: <193704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.nix-prefetch-github: v5.2.1 -> v5.2.2
+Date: Fri, 30 Sep 2022 12:52:36 +0000
+Message-ID: <193704.patch.88bfad0416ce@nixpkgs.nixlore.dev>
+In-Reply-To: <193704@nixpkgs.nixlore.dev>
+References: <193704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193704/commits/88bfad0416cefd72438181b92575a72a3745faf6
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The python package `nix-prefetch-github` got updated upstream. This change packages the newest version of that package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193704
-base-commit: c1487a18d133ff8c15b674130c618c128ba7b4fe
+ .../python-modules/nix-prefetch-github/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+index d1f493d0279e..10a2ee6125de 100644
+--- a/pkgs/development/python-modules/nix-prefetch-github/default.nix
++++ b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "nix-prefetch-github";
+-  version = "5.2.1";
++  version = "5.2.2";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "seppeljordan";
+     repo = "nix-prefetch-github";
+     rev = "v${version}";
+-    sha256 = "etmlRavPzJKLmyw3PYMgeMveFj4aVi38crHjdtDuaLg=";
++    sha256 = "+0s47YhpMojxmRHKC7kazov2ZUsOs2/Y2EmHAAcARf0=";
+   };
+ 
+   checkInputs = [ unittestCheckHook git which ];
