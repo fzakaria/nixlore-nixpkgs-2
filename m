@@ -1,15 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81: 8.1.10 -> 8.1.11, php80: 8.0.23 -> 8.0.24
-Date: Fri, 30 Sep 2022 14:41:59 +0000
-Message-ID: <193653.c1263665629@nixpkgs.nixlore.dev>
-In-Reply-To: <193653@nixpkgs.nixlore.dev>
-References: <193653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hdbscan: Patch out runtime Cython dependency
+Date: Fri, 30 Sep 2022 14:47:03 +0000
+Message-ID: <193719.rc984673873@nixpkgs.nixlore.dev>
+In-Reply-To: <193719.rc984666409@nixpkgs.nixlore.dev>
+References: <193719@nixpkgs.nixlore.dev> <193719.rc984666409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193653#issuecomment-1263665629
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193719#discussion_r984673873
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport in #193721
+> diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+> @@ -27,6 +27,9 @@ buildPythonPackage rec {
+>        sha256 = "07d7jdwk0b8kgaqkifd529sarji01j1jiih7cfccc5kxmlb5py9h";
+>      })
+>    ];
+> +  # hdbscan declares a runtime dependency on Cython, but it isn't really necessary.
+> +  # Patch it out to allow packages depending on hdbscan to build.
+> +  prePatch = "sed -i~ '/cython/d' requirements.txt";
+
+OK, done.
