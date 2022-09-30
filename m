@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add issue template for missing documentation
-Date: Fri, 30 Sep 2022 08:35:34 +0000
-Message-ID: <191351.c1263279985@nixpkgs.nixlore.dev>
-In-Reply-To: <191351@nixpkgs.nixlore.dev>
-References: <191351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add nickel grammar
+Date: Fri, 30 Sep 2022 08:35:38 +0000
+Message-ID: <191340.c1263280062@nixpkgs.nixlore.dev>
+In-Reply-To: <191340@nixpkgs.nixlore.dev>
+References: <191340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191351#issuecomment-1263279985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191340#issuecomment-1263280062
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
