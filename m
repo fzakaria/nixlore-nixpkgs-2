@@ -1,34 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php74: 7.4.30 -> 7.4.32
-Date: Fri, 30 Sep 2022 14:41:52 +0000
-Message-ID: <193721.patch.7598627dc616@nixpkgs.nixlore.dev>
-In-Reply-To: <193721@nixpkgs.nixlore.dev>
-References: <193721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php81: 8.1.10 -> 8.1.11, php80: 8.0.23 -> 8.0.24
+Date: Fri, 30 Sep 2022 14:41:59 +0000
+Message-ID: <193653.c1263665629@nixpkgs.nixlore.dev>
+In-Reply-To: <193653@nixpkgs.nixlore.dev>
+References: <193653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193721/commits/7598627dc616b1f2eb47866dce34c156f18c343e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193653#issuecomment-1263665629
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not a backport because master does not have php74 anymore
----
- pkgs/development/interpreters/php/7.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
-index e352422ed941..e47e287e5685 100644
---- a/pkgs/development/interpreters/php/7.4.nix
-+++ b/pkgs/development/interpreters/php/7.4.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "7.4.30";
--    hash = "sha256-tgG7EuU3IEabYOqBZ3bKwcBpawmIihGtI3my7ug1OG4=";
-+    version = "7.4.32";
-+    hash = "sha256-m0w8If+7TzXXuGXb+IU4u6F0IzUkiuHMKvwwPUVuOqY=";
-   });
- 
- in
+backport in #193721
