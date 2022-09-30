@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Support systemd-portabled
-Date: Fri, 30 Sep 2022 12:36:23 +0000
-Message-ID: <193502.c1263519100@nixpkgs.nixlore.dev>
-In-Reply-To: <193502@nixpkgs.nixlore.dev>
-References: <193502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firewalld: 1.2.0 -> 1.2.1
+Date: Fri, 30 Sep 2022 12:38:58 +0000
+Message-ID: <193523.c1263521956@nixpkgs.nixlore.dev>
+In-Reply-To: <193523@nixpkgs.nixlore.dev>
+References: <193523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193502#issuecomment-1263519100
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193523#issuecomment-1263521956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please note that this is a draft, as the test is able to "attach" and run a portable service, but I did not manage to detach it so far.
-
-Should we mark this PR as draft, until this is figured out, or still disable it by default?
-
-I'd like to avoid people getting their hopes high, trying it out, and then not being able to detach stuff.
+That only works in the GUI variant. The symlinks should probably be cleaned up.
