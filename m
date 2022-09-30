@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: fix builds on x86_64-darwin
-Date: Fri, 30 Sep 2022 16:27:42 +0000
-Message-ID: <193533.c1263778899@nixpkgs.nixlore.dev>
-In-Reply-To: <193533@nixpkgs.nixlore.dev>
-References: <193533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update liquidsoap and dependencies to 2.1.2
+Date: Fri, 30 Sep 2022 16:38:30 +0000
+Message-ID: <193518.rc984771810@nixpkgs.nixlore.dev>
+In-Reply-To: <193518.patch.e2f615ca884f@nixpkgs.nixlore.dev>
+References: <193518@nixpkgs.nixlore.dev> <193518.patch.e2f615ca884f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193533#issuecomment-1263778899
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193518#discussion_r984771810
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OfBorg lists all rebuilt packages if you click on "Details" on the "ofborg-eval" line.
+> diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>    pname = "pcre";
+> -  version = "7.4.6";
+> +  version = "7.5.0";
+>  
+>    useDune2 = true;
+>  
+> -  minimalOCamlVersion = "4.08";
+> +  minimalOCamlVersion = "4.12";
 
-Somehow I forgot this... thanks.
+This change removes quite a few packages (for OCaml < 4.12). How bad is this?
