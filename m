@@ -1,43 +1,33 @@
-From: "George Macon" <George.Macon@gtri.gatech.edu>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hdbscan: Patch out runtime Cython dependency
+Subject: [PATCH 1/1] slack: fix build on x86_64-darwin
 Date: Fri, 30 Sep 2022 14:36:05 +0000
-Message-ID: <193719.patch.4a222f25250c@nixpkgs.nixlore.dev>
-In-Reply-To: <193719@nixpkgs.nixlore.dev>
-References: <193719@nixpkgs.nixlore.dev>
+Message-ID: <193720.patch.1d46810fc4b3@nixpkgs.nixlore.dev>
+In-Reply-To: <193720@nixpkgs.nixlore.dev>
+References: <193720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193719/commits/4a222f25250c2ba5f39d8a358d681ccd6ecd5e86
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193720/commits/1d46810fc4b372826699a25b114673f82ad30982
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream declares a dependency on Cython at runtime, but that's not a
-true requirements. Remove it so that derivations depending on this one
-can build without pip complaining that Cython cannot be found.
 ---
- pkgs/development/python-modules/hdbscan/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/slack/default.nix           | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 9fa932c7e418..29dd585d8bec 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -9,6 +9,7 @@
- , fetchPypi
- , joblib
- , six
-+, pythonRelaxDepsHook
- }:
- 
- buildPythonPackage rec {
-@@ -28,7 +29,8 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  nativeBuildInputs = [ cython ];
-+  pythonRemoveDeps = [ "cython" ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook cython ];
-   propagatedBuildInputs = [ numpy scipy scikit-learn joblib six ];
-   preCheck = ''
-     cd hdbscan/tests
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 50693abe8ba7..8b2ced11f4ef 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -194,10 +194,6 @@ let
+       runHook preInstall
+       mkdir -p $out/Applications/Slack.app
+       cp -R . $out/Applications/Slack.app
+-    '' + lib.optionalString (!stdenv.isAarch64) ''
+-      # on aarch64-darwin we get: Could not write domain com.tinyspeck.slackmacgap; exiting
+-      /usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -Bool YES
+-    '' + ''
+       runHook postInstall
+     '';
+   };
