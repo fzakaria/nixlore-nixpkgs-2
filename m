@@ -1,17 +1,19 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tmate-ssh-server: init module
-Date: Fri, 30 Sep 2022 17:47:26 +0000
-Message-ID: <192270.c1263849898@nixpkgs.nixlore.dev>
-In-Reply-To: <192270@nixpkgs.nixlore.dev>
-References: <192270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] librewolf: 104.0-1 -> 105.0-1
+Date: Fri, 30 Sep 2022 18:03:31 +0000
+Message-ID: <192480.c1263865995@nixpkgs.nixlore.dev>
+In-Reply-To: <192480@nixpkgs.nixlore.dev>
+References: <192480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270#issuecomment-1263849898
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192480#issuecomment-1263865995
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely want to add yourself to maintainers.
+> mweinelt superherointj winterqt (Pinging some people that have merged the Librewolf backports in the past)
 
-The tests fail, but ofborg seems to consider that a "neutral outcome". Wanna try and fix them?
+@squalus Please, next time, ping only a single commiter at a time and with some time interval.
+
+I mean to avoid 2+ of us showing up at same time.
