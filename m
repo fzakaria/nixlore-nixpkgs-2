@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commitizen: 2.29.2 -> 2.35.0
-Date: Fri, 30 Sep 2022 23:13:23 +0000
-Message-ID: <193777.merged.1664579603@nixpkgs.nixlore.dev>
-In-Reply-To: <193777@nixpkgs.nixlore.dev>
-References: <193777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: add automatic nilfs2 detection
+Date: Fri, 30 Sep 2022 23:17:46 +0000
+Message-ID: <193773.c1264123363@nixpkgs.nixlore.dev>
+In-Reply-To: <193773@nixpkgs.nixlore.dev>
+References: <193773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193777
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193773#issuecomment-1264123363
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99bcca1e34404869e55bf30dddbb88530a4156c5.
+Haven't been doing much nixpkgs work lately, sorry. Maybe post on [the discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032)?
