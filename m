@@ -1,36 +1,15 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.4.0 -> 3.5.0
-Date: Thu, 29 Sep 2022 23:58:38 +0000
-Message-ID: <193609.patch.4dca7afed548@nixpkgs.nixlore.dev>
-In-Reply-To: <193609@nixpkgs.nixlore.dev>
-References: <193609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.60.0 -> 0.61.0
+Date: Fri, 30 Sep 2022 00:01:02 +0000
+Message-ID: <193594.merged.1664496062@nixpkgs.nixlore.dev>
+In-Reply-To: <193594@nixpkgs.nixlore.dev>
+References: <193594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193609/commits/4dca7afed548262b3da966d884892ae7c1a20739
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193594
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libaom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 575c2613e5b1..5ec8c75e2af7 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
--    sha256 = "sha256-NgzpVxQmsgOPzKkGpJIJrLiNQcruhpEoCi/CYJx5b3A=";
-+    sha256 = "sha256-kEU8DVgB4JoyB6Lbh/XfC3LZcsVEM2STkZV8iZBCNis=";
-     stripRoot = false;
-   };
- 
+Merged into master as d7320b08cf678714062a9da7224d4ef9f0f971f8.
