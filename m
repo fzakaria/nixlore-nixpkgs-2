@@ -1,90 +1,43 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages: remove usage of xcbuild
-Date: Fri, 30 Sep 2022 20:02:50 +0000
-Message-ID: <193759.patch.c1a4cfcb0895@nixpkgs.nixlore.dev>
-In-Reply-To: <193759@nixpkgs.nixlore.dev>
-References: <193759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: 5.5.0 -> 5.5.1
+Date: Fri, 30 Sep 2022 20:08:29 +0000
+Message-ID: <193760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193759/commits/c1a4cfcb08957f657d90274f087eb2b9d7d43a47
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193760
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/overrides.nix | 21 ++++----------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index 7c5a408706e4..a66eada91b48 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -96,13 +96,13 @@ final: prev: {
-     nativeBuildInputs = with pkgs; [
-       pkg-config
-     ] ++ lib.optionals stdenv.isDarwin [
--      xcbuild
-       darwin.apple_sdk.frameworks.CoreText
-     ];
-     buildInputs = with pkgs; [
-       pixman
-       cairo
-       pango
-+      giflib
-     ];
-   };
- 
-@@ -147,14 +147,13 @@ final: prev: {
-   # ../../applications/video/epgstation
-   epgstation = prev."epgstation-../../applications/video/epgstation".override (oldAttrs: {
-     buildInputs = [ pkgs.postgresql ];
--    nativeBuildInputs = [ final.node-pre-gyp final.node-gyp-build pkgs.which ] ++ lib.optionals stdenv.isDarwin [ pkgs.xcbuild ];
-+    nativeBuildInputs = [ final.node-pre-gyp final.node-gyp-build pkgs.which ];
-     meta = oldAttrs.meta // { platforms = lib.platforms.none; };
-   });
- 
-   # NOTE: this is a stub package to fetch npm dependencies for
-   # ../../applications/video/epgstation/client
-   epgstation-client = prev."epgstation-client-../../applications/video/epgstation/client".override (oldAttrs: {
--    nativeBuildInputs = lib.optionals stdenv.isDarwin [ pkgs.xcbuild ];
-     meta = oldAttrs.meta // { platforms = lib.platforms.none; };
-   });
- 
-@@ -222,11 +221,7 @@ final: prev: {
-   });
- 
-   joplin = prev.joplin.override {
--    nativeBuildInputs = with pkgs; [
--      pkg-config
--    ] ++ lib.optionals stdenv.isDarwin [
--      xcbuild
--    ];
-+    nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = with pkgs; [
-       # required by sharp
-       # https://sharp.pixelplumbing.com/install
-@@ -292,10 +287,6 @@ final: prev: {
-     '';
-   };
- 
--  mastodon-bot = prev.mastodon-bot.override {
--    nativeBuildInputs = lib.optionals stdenv.isDarwin [ pkgs.xcbuild ];
--  };
--
-   mermaid-cli = prev."@mermaid-js/mermaid-cli".override (
-   if stdenv.isDarwin
-   then {}
-@@ -513,11 +504,7 @@ final: prev: {
-   };
- 
-   thelounge-plugin-giphy = prev.thelounge-plugin-giphy.override {
--    nativeBuildInputs = [
--      final.node-pre-gyp
--    ] ++ lib.optionals stdenv.isDarwin [
--      pkgs.xcbuild
--    ];
-+    nativeBuildInputs = [ final.node-pre-gyp ];
-   };
- 
-   thelounge-theme-flat-blue = prev.thelounge-theme-flat-blue.override {
+https://nvd.nist.gov/vuln/detail/CVE-2022-39173
+
+Also we should backport this bump as well as everything leading from 5.3.0 - we decided in #191628 that patching for CVE-2022-38153 didn't look like a good idea.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux + `pkgsMusl`, `pkgsStatic`, `pkgsCross.aarch64-multiplatform` variants.
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193760
+base-commit: 16014fead300b31e331e013c5dcf41516751f2c5
