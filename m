@@ -1,56 +1,69 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.tensorflow` build failure on x86_64-linux as of `671fabc9`
-Date: Fri, 30 Sep 2022 00:35:20 +0000
-Message-ID: <193616@nixpkgs.nixlore.dev>
+Subject: `vimPlugins.command-t` fails to build on darwin
+Date: Fri, 30 Sep 2022 00:41:05 +0000
+Message-ID: <193617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193616
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193617
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The `command-t` vim plugin is currently undergoing a full rewrite. As part of this, it appears to have changed how it compiles. On Darwin it now compiles using `xcrun clang` ([Makefile#L37](https://github.com/wincent/command-t/blob/f6a6cf7fb17cee08ca0ca84ffce6aabccc3d8476/lua/wincent/commandt/lib/Makefile#L37)). `xcrun` is not available when building in Nix and so it fails. Most likely the reference to `xcrun` can just be patched out.
 
-## Issue description
-Build of `python39Packages.tensorflow` failed on x86_64-linux as of 671fabc93b4d1a3b38499c7b20776477c91b2b15. This is currently breaking `python39Packages.tensorflow-bin`.
+It also runs `getconf` ([Makefile#L8](https://github.com/wincent/command-t/blob/f6a6cf7fb17cee08ca0ca84ffce6aabccc3d8476/lua/wincent/commandt/lib/Makefile#L8)) which is also reporting a "command not found" line, although this appears to be non-fatal. This affects all platforms.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `vimPlugins.command-t`
+
+### Build log
 ```
-error: builder for '/nix/store/k89cix611qra1dasaxk75262d8pi7w51-python3.9-tensorflow-2.9.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > installing
-       > Executing pipInstallPhase
-       > /build/dist /build
-       > Processing ./tensorflow_cpu-2.9.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
-       > Requirement already satisfied: astunparse>=1.6.0 in /nix/store/4l5zn60fm3x1fymgxxn0pji35sf06p1g-python3.9-astunparse-1.6.3/lib/python3.9/site-packages (from tensorflow-cpu==2.9.1) (1.6.3)
-       > Requirement already satisfied: setuptools in /nix/store/fi05g7pi0haah5klvbp9qjsry31mpfd7-python3.9-setuptools-65.3.0/lib/python3.9/site-packages (from tensorflow-cpu==2.9.1) (65.3.0.post0)
-       > Requirement already satisfied: termcolor>=1.1.0 in /nix/store/wjwp9pz0jxl2dx18vsk4dpk169mzpapp-python3.9-termcolor-2.0.1/lib/python3.9/site-packages (from tensorflow-cpu==2.9.1) (2.0.1)
-       > ERROR: Could not find a version that satisfies the requirement tensorboard<2.10,>=2.9 (from tensorflow-cpu) (from versions: none)
-       > ERROR: No matching distribution found for tensorboard<2.10,>=2.9
-       > 
-       For full logs, run 'nix log /nix/store/k89cix611qra1dasaxk75262d8pi7w51-python3.9-tensorflow-2.9.1.drv'.
+Sourcing vim-command-check-hook.sh
+Using vimCommandCheckHook
+Sourcing vim-gen-doc-hook
+Sourcing neovim-require-check-hook.sh
+Using neovimRequireCheckHook
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/gmicl6db5wb0hvaf0aprhbqkg81asca7-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+make -C lua/wincent/commandt/lib
+make[1]: Entering directory '/private/tmp/nix-build-vimplugin-command-t-2022-09-18.drv-0/source/lua/wincent/commandt/lib'
+bash: line 1: getconf: command not found
+xcrun clang -Wall -Wextra -Wno-unused-parameter -DMAX_FILES_CONF=33554432 -DMMAP_SLAB_SIZE_CONF=34359738368 -DNDEBUG -O3 -DMACOS -shared -fPIC -o commandt.so commandt.c debug.c die.c find.c heap.c matcher.c scanner.c score.c str.c watchman.c xmalloc.c xmap.c xstrdup.c
+bash: line 1: xcrun: command not found
+make[1]: *** [Makefile:62: commandt.so] Error 127
+make[1]: Leaving directory '/private/tmp/nix-build-vimplugin-command-t-2022-09-18.drv-0/source/lua/wincent/commandt/lib'
+make: *** [Makefile:9: build] Error 2
 ```
-[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3155463991)
 
-python39Packages.tensorflow-bin maintainers cc: @jyp @abbradar @cdepillabout
-python39Packages.tensorflow maintainers cc: @jyp @abbradar
-Other cc: n/a
+### Notify maintainers
+I don't know if anyone in particular is responsible here but @virchau13 appears to have fixed the build of this plugin most recently
 
-### Steps to reproduce
-1. Checkout nixpkgs at commit 671fabc93b4d1a3b38499c7b20776477c91b2b15
-2. Run `nix-build -A python39Packages.tensorflow`
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1020-azure, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
+```console
+[user@system:~]$ nix run nixpkgs#nix-info -- -m
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.6`
  - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - nixpkgs: `/nix/store/sx8xlilbqymsa9341yxpivf57hi0az6r-source`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(lily): `""`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
 ```
-## Misc.
-This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
-- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3155463991) that created this issue.
-- Internal tags: -7116856311112812584 4075365868238245471
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/193616
+GitHub: https://github.com/NixOS/nixpkgs/issues/193617
