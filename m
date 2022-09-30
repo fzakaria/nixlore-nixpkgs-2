@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.timetagger: 22.6.6 -> 22.9.3
-Date: Fri, 30 Sep 2022 12:09:06 +0000
-Message-ID: <193695.patch.0d3a23d218e6@nixpkgs.nixlore.dev>
-In-Reply-To: <193695@nixpkgs.nixlore.dev>
-References: <193695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Fri, 30 Sep 2022 12:09:48 +0000
+Message-ID: <193589.rc984523740@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.patch.e3a7c410a77f@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.patch.e3a7c410a77f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193695/commits/0d3a23d218e69f830d48457ad489ebce391fa5d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r984523740
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/timetagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      sha256 = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-diff --git a/pkgs/development/python-modules/timetagger/default.nix b/pkgs/development/python-modules/timetagger/default.nix
-index b9454f9ad097..5bd7d15d1121 100644
---- a/pkgs/development/python-modules/timetagger/default.nix
-+++ b/pkgs/development/python-modules/timetagger/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "timetagger";
--  version = "22.6.6";
-+  version = "22.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "almarklein";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-2qPtC8gsRw9ZOkl+H8euTwTrPVAB0cdfFflhbLqXz/I=";
-+    sha256 = "sha256-9YmO0nD6QSFMSXsWlfbRxNWW1nwe7WXinC9pLe7rDEY=";
-   };
- 
-   propagatedBuildInputs = [
+is it ok to use `fetchpatch` with pull-request commits?
+also not sure why but sha256 on my machine was not `1kq6ji7xq65a8szb5rzavi732r1j8izlvrvkhxhbg4hb4c7hp7ra` from suggestion but rather `11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p`
