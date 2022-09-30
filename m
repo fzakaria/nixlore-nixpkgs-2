@@ -1,41 +1,110 @@
-From: "sebastieni-cs" <sebastieni-cs@users.noreply.github.com>
+From: "Sebastien Iooss" <archimist.linux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mkdocs-jupyter: init at 0.22.0
-Date: Fri, 30 Sep 2022 15:48:35 +0000
-Message-ID: <193731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mkdocs-jupyter: init at 0.22.0
+Date: Fri, 30 Sep 2022 15:48:36 +0000
+Message-ID: <193731.patch.f76aaf8689de@nixpkgs.nixlore.dev>
+In-Reply-To: <193731@nixpkgs.nixlore.dev>
+References: <193731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193731/commits/f76aaf8689de346c89c5a167c164d548aab6679b
 X-GitHub-Login: sebastieni-cs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-mkdocs-jupyter is a mkdocs extension for generating documentation pages from jupyter-notebook document.
-When working on mkdocs-jupyter tests, I discover that some tests were failing because of nbconvert, that I patched.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193731
-base-commit: dc642a941264f9a234b259d5fe87b394ec24813b
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/mkdocs-jupyter/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 3 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-jupyter/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2195778492eb..13bd6025b418 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9534,6 +9534,12 @@
+     github = "nessdoor";
+     githubId = 25993494;
+   };
++  net-mist = {
++    email = "archimist.linux@gmail.com";
++    github = "Net-Mist";
++    githubId = 13920346;
++    name = "Sébastien Iooss";
++  };
+   netali = {
+     name = "Jennifer Graul";
+     email = "me@netali.de";
+diff --git a/pkgs/development/python-modules/mkdocs-jupyter/default.nix b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
+new file mode 100644
+index 000000000000..31c82a698d8a
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
+@@ -0,0 +1,54 @@
++{ buildPythonPackage
++, fetchpatch
++, fetchPypi
++, ipykernel
++, jupytext
++, lxml
++, mkdocs 
++, mkdocs-material
++, nbconvert
++, pygments
++, pytestCheckHook
++, pytest-cov
++, pyyaml
++, requests
++, stdlib-list
++}:
++
++buildPythonPackage rec {
++  pname = "mkdocs-jupyter";
++  version = "0.22.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-WFzGm+pMufr2iYExl43JqbIlCR7UtghPWrZWUqXhIYU=";
++  };
++
++  postPatch = ''
++  substituteInPlace mkdocs_jupyter/tests/test_base_usage.py \
++        --replace "[\"mkdocs\"," "[\"${mkdocs.out}/bin/mkdocs\","
++  '';
++
++  propagatedBuildInputs = [
++    nbconvert
++    jupytext
++    mkdocs 
++    mkdocs-material
++    pygments
++    ipykernel
++  ];
++  
++  pythonImportsCheck = [ "mkdocs_jupyter" ];
++
++  checkInputs = [
++    pytest-cov
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Use Jupyter Notebook in mkdocs";
++    homepage = "https://github.com/danielfrg/mkdocs-jupyter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ net-mist ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5fc08d1d688a..cc021b710919 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5756,6 +5756,7 @@ in {
+   mkdocs-autorefs = callPackage ../development/python-modules/mkdocs-autorefs { };
+   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
+   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
++  mkdocs-jupyter = callPackage ../development/python-modules/mkdocs-jupyter { };
+   mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+   mkdocs-macros = callPackage ../development/python-modules/mkdocs-macros { };
+   mkdocs-material = callPackage ../development/python-modules/mkdocs-material { };
