@@ -1,21 +1,39 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gimp: fix build on aarch64-darwin
-Date: Fri, 30 Sep 2022 22:32:19 +0000
-Message-ID: <193680.c1264090435@nixpkgs.nixlore.dev>
-In-Reply-To: <193680@nixpkgs.nixlore.dev>
-References: <193680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.voicemacs: init at unstable-2022-02-16
+Date: Fri, 30 Sep 2022 22:32:42 +0000
+Message-ID: <193779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193680#issuecomment-1264090435
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193779
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank Did you happen to note what the dependency chain is for bringing scandir into gimp? @stephank   took a closer look at this and his [comment](https://github.com/NixOS/nixpkgs/issues/156807#issuecomment-1263981117) in the issue makes me think that this _could_ cause real misbehavior if it's used at runtime, but that disabling the tests globally is probably fine if it's only a test dependency itself.
+###### Description of changes
 
-I'm working on researching this out for mongodb (which is what I saw as the other main thing depending on scandir that isn't coming in through gimp, a gimp plugin, resholve, or a resholved package). This has been a real PITA, but it seems like it's transiting in through the dependency on `cheetah` at the line below:
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/1228cdddc651cbbb0a2c2beb1211ff2167dac42f/pkgs/servers/nosql/mongodb/mongodb.nix#L20
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'll have to keep pulling after dinner...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193779
+base-commit: ab721f5165cfe200fd031c6ee707896c105679da
