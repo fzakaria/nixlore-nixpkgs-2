@@ -1,15 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81: 8.1.10 -> 8.1.11, php80: 8.0.23 -> 8.0.24
-Date: Fri, 30 Sep 2022 07:40:36 +0000
-Message-ID: <193653.c1263221306@nixpkgs.nixlore.dev>
-In-Reply-To: <193653@nixpkgs.nixlore.dev>
-References: <193653@nixpkgs.nixlore.dev>
+Subject: multimarkdown has files at the root of its $out directory
+Date: Fri, 30 Sep 2022 07:53:14 +0000
+Message-ID: <193654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193653#issuecomment-1263221306
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193654
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php80 php81
+### Describe the bug
+
+The package `multimarkdown` includes files at the root of its `$out` directory, increasing the chances for conflicts. (related [discourse discussion](https://discourse.nixos.org/t/collision-between-2-license-txt-from-2-different-packages/22071)).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build github:NixOS/nixpkgs#multimarkdown`
+2. ls -l ./result
+
+You will see a `LICENSE.txt` and a `README.txt`
+
+### Expected behavior
+
+There should only be folders in `./result/`.
+
+### Notify maintainers
+
+@AndersonTorres 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.9-200.fc36.x86_64, Fedora Linux, 36 (Workstation Edition), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `""`
+ - nixpkgs: `/home/cassou/Documents/projects/nix-system/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193654
