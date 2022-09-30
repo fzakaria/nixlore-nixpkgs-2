@@ -1,13 +1,13 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Prune old aliases
-Date: Fri, 30 Sep 2022 16:00:39 +0000
-Message-ID: <192681.rc984739240@nixpkgs.nixlore.dev>
-In-Reply-To: <192681.patch.d06207386df9@nixpkgs.nixlore.dev>
-References: <192681@nixpkgs.nixlore.dev> <192681.patch.d06207386df9@nixpkgs.nixlore.dev>
+Date: Fri, 30 Sep 2022 16:03:00 +0000
+Message-ID: <192681.rc984741349@nixpkgs.nixlore.dev>
+In-Reply-To: <192681.rc984739240@nixpkgs.nixlore.dev>
+References: <192681@nixpkgs.nixlore.dev> <192681.rc984739240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192681#discussion_r984739240
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192681#discussion_r984741349
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  mysql = mariadb; # moved from top-level 2021-03-14
 > +  mysql-client = throw "'mysql-client' has been renamed to/replaced by 'hiPrio'"; # Converted to throw 2022-09-24
 
-Can you please change this message to `...replaced by 'mariadb.client'`? This thoroughly confused me for a moment.
+This is a bug in maintainers/scripts/remove-old-aliases.py then. Feel free to submit a PR yourself, I'm currently otherwise occupied.
