@@ -1,39 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgtkflow: split into 3 separate derivations
-Date: Fri, 30 Sep 2022 12:58:44 +0000
-Message-ID: <193697.rc984565995@nixpkgs.nixlore.dev>
-In-Reply-To: <193697.patch.d64475464c19@nixpkgs.nixlore.dev>
-References: <193697@nixpkgs.nixlore.dev> <193697.patch.d64475464c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonic-pi: 4.2.0 -> 4.3.0
+Date: Fri, 30 Sep 2022 12:59:14 +0000
+Message-ID: <193705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193697#discussion_r984565995
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193705
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgtkflow3/default.nix b/pkgs/development/libraries/libgtkflow3/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    pkg-config
-> +    gobject-introspection
-> +  ];
-> +
-> +  buildInputs = [
-> +    gtk3
-> +    glib
-> +    libgflow
+###### Description of changes
 
-It does not look to me like it supports linking gflow from a different package. That would require at least changing these two lines to `dependencencies: [dependency('libgflow')]`:
+Sonic Pi 4.3.0 'Pathfinder': https://github.com/sonic-pi-net/sonic-pi/releases/tag/v4.3.0
 
-https://notabug.org/grindhold/libgtkflow/src/11773a2fd02dc6d2d2ca6e9e7fdc349d7b0a0548/libgtkflow3/meson.build#L18-L19
+It seems to work in brief testing from my laptop
 
-But there are other references to the in-tree directory as well:
+###### Things done
 
-https://notabug.org/grindhold/libgtkflow/src/11773a2fd02dc6d2d2ca6e9e7fdc349d7b0a0548/libgtkflow3/meson.build#L27
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It is also very weird that they use `custom_target` over [`gnome.generate_gir`](https://mesonbuild.com/Gnome-module.html#gnomegenerate_gir).
+###### nixpkgs-review
 
-So until we manage to make it build with `postPatch = ''rm -r libgflow''`, we probably should not it split like this.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So we either need to patch the code to use external libgflow (similarly like we do with [gssdp here](https://github.com/NixOS/nixpkgs/blob/c1487a18d133ff8c15b674130c618c128ba7b4fe/pkgs/development/libraries/gssdp/standalone-tools.patch)), or give up on perfect split (like we do in [libportal](https://github.com/NixOS/nixpkgs/blob/c1487a18d133ff8c15b674130c618c128ba7b4fe/pkgs/development/libraries/libportal/default.nix), where both `libportal-gtk3` and `libportal-gtk4` duplicate the `libportal` library.)
+  1 package built:
+
+- sonic-pi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193705
+base-commit: c1487a18d133ff8c15b674130c618c128ba7b4fe
