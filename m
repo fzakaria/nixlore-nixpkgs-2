@@ -1,83 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyhamcrest: 2.0.3 -> 2.0.4
-Date: Fri, 30 Sep 2022 07:31:44 +0000
-Message-ID: <193652.patch.75734fa56d72@nixpkgs.nixlore.dev>
-In-Reply-To: <193652@nixpkgs.nixlore.dev>
-References: <193652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-check: 1.0.9 -> 1.0.10
+Date: Fri, 30 Sep 2022 07:33:36 +0000
+Message-ID: <193650.merged.1664523216@nixpkgs.nixlore.dev>
+In-Reply-To: <193650@nixpkgs.nixlore.dev>
+References: <193650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193652/commits/75734fa56d725f1e074eac624d7edc4d58afa943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193650
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyhamcrest/default.nix     | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyhamcrest/default.nix b/pkgs/development/python-modules/pyhamcrest/default.nix
-index ffe11cc140b3..8abf3b8ea44b 100644
---- a/pkgs/development/python-modules/pyhamcrest/default.nix
-+++ b/pkgs/development/python-modules/pyhamcrest/default.nix
-@@ -1,19 +1,20 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, hatchling
- , hatch-vcs
-+, hatchling
- , numpy
--, pythonOlder
- , pytest-xdist
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pyhamcrest";
-   version = "2.0.4";
-   format = "pyproject";
--  disabled = pythonOlder "3.6";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "hamcrest";
-@@ -22,11 +23,9 @@ buildPythonPackage rec {
-     hash = "sha256-CIkttiijbJCR0zdmwM5JvFogQKYuHUXHJhdyWonHcGk=";
-   };
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
-   nativeBuildInputs = [
--    hatchling
-     hatch-vcs
-+    hatchling
-   ];
- 
-   checkInputs = [
-@@ -35,12 +34,19 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'dynamic = ["version"]' 'version = "${version}"'
-+  '';
-+
-+  pythonImportsCheck = [
-+    "hamcrest"
-+  ];
-+
-   meta = with lib; {
--    homepage = "https://github.com/hamcrest/PyHamcrest";
-     description = "Hamcrest framework for matcher objects";
-+    homepage = "https://github.com/hamcrest/PyHamcrest";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [
--      alunduil
--    ];
-+    maintainers = with maintainers; [ alunduil ];
-   };
- }
+Merged into master as cae4cf277242a71557e762cc3b52d0a813a40044.
