@@ -1,15 +1,21 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.27.0 -> 1.27.1
-Date: Fri, 30 Sep 2022 12:31:34 +0000
-Message-ID: <193692.merged.1664541094@nixpkgs.nixlore.dev>
-In-Reply-To: <193692@nixpkgs.nixlore.dev>
-References: <193692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.fwupd: add remote list option
+Date: Fri, 30 Sep 2022 12:31:43 +0000
+Message-ID: <193694.rc984541281@nixpkgs.nixlore.dev>
+In-Reply-To: <193694.patch.e03e61f62e69@nixpkgs.nixlore.dev>
+References: <193694@nixpkgs.nixlore.dev> <193694.patch.e03e61f62e69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193692
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193694#discussion_r984541281
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a31e666e2fb66f6a71ccf974fb476a8a4e5ba3e5.
+> diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+> @@ -37,14 +37,24 @@ let
+>    # to install it because it would create a cyclic dependency between
+>    # the outputs. We also need to enable the remote,
+>    # which should not be done by default.
+
+This comment should be moved above `if cfg.enableTestRemote`.
