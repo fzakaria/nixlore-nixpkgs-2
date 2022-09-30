@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python310Packages.httplib2: 0.20.4 -> 0.21.0
-Date: Fri, 30 Sep 2022 01:14:24 +0000
-Message-ID: <193621.patch.75921c996ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python310Packages.platformdirs: 2.5.2 -> 2.5.3
+Date: Fri, 30 Sep 2022 01:14:25 +0000
+Message-ID: <193621.patch.ae0e37125b83@nixpkgs.nixlore.dev>
 In-Reply-To: <193621@nixpkgs.nixlore.dev>
 References: <193621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621/commits/75921c996ce1e7ffc1951f863f50f612f88d88e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621/commits/ae0e37125b83e241763e635e29703f075d1de2b6
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httplib2/default.nix | 4 ++--
+ pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-index 7f331c8edad4..f817d8dff2d5 100644
---- a/pkgs/development/python-modules/httplib2/default.nix
-+++ b/pkgs/development/python-modules/httplib2/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index e04b40bc1e44..e206c33d34ca 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "httplib2";
--  version = "0.20.4";
-+  version = "0.21.0";
-   format = "setuptools";
+   pname = "platformdirs";
+-  version = "2.5.2";
++  version = "2.5.3";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = pname;
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-eLvxmG9PUX+2RB3M6oG442Wmh6c5GI/aKP/Z8Z5Ixq8=";
-+    sha256 = "sha256-1Pl+l28J7crfO2UY/9/D019IzOHWOwjR+UvVEHICTqU=";
+     rev = version;
+-    sha256 = "sha256-c7gGgqOUVYA6wYU4+nQsYYw4Gn+DpMoIq2nP8nEdPcg=";
++    sha256 = "sha256-OAvhbgmwGhElszUPksXkOgB5Dp/Wcf4s8807CcT7eyM=";
    };
  
-   propagatedBuildInputs = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
