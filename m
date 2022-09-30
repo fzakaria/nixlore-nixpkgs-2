@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2022.08.03 -> 2022.09.08
-Date: Fri, 30 Sep 2022 09:14:50 +0000
-Message-ID: <190494.merged.1664529290@nixpkgs.nixlore.dev>
-In-Reply-To: <190494@nixpkgs.nixlore.dev>
-References: <190494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.18.14 -> 0.19.0
+Date: Fri, 30 Sep 2022 09:28:55 +0000
+Message-ID: <190541.c1263335742@nixpkgs.nixlore.dev>
+In-Reply-To: <190541@nixpkgs.nixlore.dev>
+References: <190541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190494
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190541#issuecomment-1263335742
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b5641451e9b552ccf791a4abae996a2ef7475d0.
+> Requires a newer bleak version, which requires a newer setuptools version, will therefore happen via python-updates.
+
+Is there a followup PR?
