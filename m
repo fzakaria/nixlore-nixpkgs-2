@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11/extensions/XInput2.h
-Date: Fri, 30 Sep 2022 21:11:43 +0000
-Message-ID: <193573.c1264028008@nixpkgs.nixlore.dev>
-In-Reply-To: <193573@nixpkgs.nixlore.dev>
-References: <193573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mkdocs-jupyter: init at 0.22.0
+Date: Fri, 30 Sep 2022 21:12:17 +0000
+Message-ID: <193735.rc984951989@nixpkgs.nixlore.dev>
+In-Reply-To: <193735.rc984831839@nixpkgs.nixlore.dev>
+References: <193735@nixpkgs.nixlore.dev> <193735.rc984831839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193573#issuecomment-1264028008
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193735#discussion_r984951989
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually use nix-index + nix-locate to find deps like this: https://github.com/bennofs/nix-index
+> diff --git a/pkgs/development/python-modules/mkdocs-jupyter/default.nix b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +, mkdocs-material
+> +, nbconvert
+> +, pygments
+> +, pytestCheckHook
+> +, pytest-cov
+> +, pyyaml
+> +, requests
+> +, stdlib-list
+
+done
