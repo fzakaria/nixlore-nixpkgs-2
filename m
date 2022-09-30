@@ -1,17 +1,27 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [UPDATE] catppuccin-gtk: unstable-2022-02-24 -> 0.2.7
-Date: Fri, 30 Sep 2022 21:12:41 +0000
-Message-ID: <193769.c1264028628@nixpkgs.nixlore.dev>
-In-Reply-To: <193769@nixpkgs.nixlore.dev>
-References: <193769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mkdocs-jupyter: init at 0.22.0
+Date: Fri, 30 Sep 2022 21:13:15 +0000
+Message-ID: <193735.rc984952455@nixpkgs.nixlore.dev>
+In-Reply-To: <193735.rc984833861@nixpkgs.nixlore.dev>
+References: <193735@nixpkgs.nixlore.dev> <193735.rc984833861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193769#issuecomment-1264028628
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193735#discussion_r984952455
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was updated https://github.com/NixOS/nixpkgs/pull/187245.
+> diff --git a/pkgs/development/python-modules/mkdocs-jupyter/default.nix b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "mkdocs-jupyter";
+> +  version = "0.22.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-WFzGm+pMufr2iYExl43JqbIlCR7UtghPWrZWUqXhIYU=";
 
-And it shows up with the correct version in [the package search](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=catppuccin).
+done
