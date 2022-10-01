@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aioswitcher: 3.0.0 -> 3.0.3
-Date: Sat, 01 Oct 2022 14:28:52 +0000
-Message-ID: <193899.c1264381973@nixpkgs.nixlore.dev>
-In-Reply-To: <193899@nixpkgs.nixlore.dev>
-References: <193899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysql-client: fix fallout from removing this alias
+Date: Sat, 01 Oct 2022 14:38:12 +0000
+Message-ID: <193914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193899#issuecomment-1264381973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193914
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Removed in commit https://github.com/NixOS/nixpkgs/commit/57b25916f3220dc7e6ee99b645c2dfb80869d1f2 from PR https://github.com/NixOS/nixpkgs/pull/192681.
 
-  3 packages built:
+(The usual checklist doesn't apply, really.)
 
-- home-assistant-component-tests.switcher_kis
-- python310Packages.aioswitcher
-- python39Packages.aioswitcher
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193914
+base-commit: e94718ba34908553c969798224d4082eb9fd258d
