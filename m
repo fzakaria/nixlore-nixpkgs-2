@@ -1,29 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
-Date: Sat, 01 Oct 2022 10:44:27 +0000
-Message-ID: <191231.rc985084069@nixpkgs.nixlore.dev>
-In-Reply-To: <191231.rc982799031@nixpkgs.nixlore.dev>
-References: <191231@nixpkgs.nixlore.dev> <191231.rc982799031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
+Date: Sat, 01 Oct 2022 13:16:03 +0000
+Message-ID: <191171.c1264363430@nixpkgs.nixlore.dev>
+In-Reply-To: <191171@nixpkgs.nixlore.dev>
+References: <191171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r985084069
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1264363430
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/birdsitelive.nix b/nixos/modules/services/networking/birdsitelive.nix
-> @@ -0,0 +1,442 @@
-> [...]
-> +                Type = mkOption {
-> +                  type = types.str;
-> +                  default = "postgres";
-> +                  visible = false;
-> +                  description = mdDoc "Database type.";
-> +                };
-> +
-> +                Host = mkOption {
+> I’d advise against setting `meta.check` to `true` by default, partially because ofborg runs the check.
+> 
+> I’m afraid it will negatively influence eval times by ~a lot, do we have benchmarks of disabled/enabled/enabled new impl?
 
-The enclosing `services.birdsitelive.settings` option uses `freeformType` even though the explicitly listed options within use more concrete types. I could make the latter freeform as well, but that would only permit users specifying an incorrect configuration.
-
-I don’t know the conventions around freeform settings, but sticking to the configuration structure of the application and defining explicit options with defaults, documentation and examples for mandatory and common items felt like the most sensible way to me.
+Quoting myself here, I suggest we turn off default meta checks again. As far as I can see, no benchmarks regarding eval time have been done, either.
