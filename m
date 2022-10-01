@@ -1,81 +1,44 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: enable `imap` extension by default
-Date: Sat, 01 Oct 2022 15:19:32 +0000
-Message-ID: <193925.patch.d81b7507f0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <193925@nixpkgs.nixlore.dev>
-References: <193925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.msrest: 0.6.21 -> 0.7.1 Fixes build issue with azure-mgmt-subscription
+Date: Sat, 01 Oct 2022 15:20:20 +0000
+Message-ID: <193926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193925/commits/d81b7507f0b40f3137f3b611b963ea5ddb4b14a3
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193926
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.0.nix | 3 ++-
- pkgs/development/interpreters/php/8.1.nix | 3 ++-
- pkgs/top-level/php-packages.nix           | 7 +++----
- 3 files changed, 7 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
-index c58c79415d40..97ef232135ec 100644
---- a/pkgs/development/interpreters/php/8.0.nix
-+++ b/pkgs/development/interpreters/php/8.0.nix
-@@ -21,6 +21,7 @@ base.withExtensions ({ all, ... }: with all; ([
-   gettext
-   gmp
-   iconv
-+  imap
-   intl
-   ldap
-   mbstring
-@@ -49,4 +50,4 @@ base.withExtensions ({ all, ... }: with all; ([
-   xmlwriter
-   zip
-   zlib
--] ++ lib.optionals (!stdenv.isDarwin) [ imap ]))
-+]))
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index aa190bc3866c..7e73787256d2 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -21,6 +21,7 @@ base.withExtensions ({ all, ... }: with all; ([
-   gettext
-   gmp
-   iconv
-+  imap
-   intl
-   ldap
-   mbstring
-@@ -49,4 +50,4 @@ base.withExtensions ({ all, ... }: with all; ([
-   xmlwriter
-   zip
-   zlib
--] ++ lib.optionals (!stdenv.isDarwin) [ imap ]))
-+]))
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 2be63015122f..e5eb38c32e44 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -22,6 +22,7 @@
- , libffi
- , libiconv
- , libjpeg
-+, libkrb5
- , libpng
- , libsodium
- , libwebp
-@@ -342,10 +343,8 @@ lib.makeScope pkgs.newScope (self: with self; {
-         }
-         {
-           name = "imap";
--          buildInputs = [ uwimap openssl pam pcre2 ];
--          configureFlags = [ "--with-imap=${uwimap}" "--with-imap-ssl" ];
--          # uwimap doesn't build on darwin.
--          enable = (!stdenv.isDarwin);
-+          buildInputs = [ uwimap openssl pam pcre2 libkrb5 ];
-+          configureFlags = [ "--with-imap=${uwimap}" "--with-imap-ssl" "--with-kerberos" ];
-         }
-         {
-           name = "intl";
+This updates `msrest` to the [newest version](https://github.com/Azure/msrest-for-python).
+Due to a change upstream, `msrest` now depends on  `azure-core`. This leads to a circular dependency, since `azure-core` depends (for the checks) on `msrest`. Therefore, `msrest` was removed from `checkInputs` in `azure-core`
+
+Also, the update is necessary for `pgadmin4` to build again.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193926
+base-commit: a2cf0add924c0b1543cd8653a3d5db8d9c480c64
