@@ -1,41 +1,105 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kooha: 2.0.1 -> 2.2.2
-Date: Sat, 01 Oct 2022 00:28:24 +0000
-Message-ID: <193793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kooha: 2.0.1 -> 2.2.2
+Date: Sat, 01 Oct 2022 00:28:25 +0000
+Message-ID: <193793.patch.90b6f0d20a6e@nixpkgs.nixlore.dev>
+In-Reply-To: <193793@nixpkgs.nixlore.dev>
+References: <193793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193793/commits/90b6f0d20a6e46de0b8a14ee52fe45326c9375ce
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/SeaDve/Kooha/releases/tag/v2.2.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193793
-base-commit: a62844b302507c7531ad68a86cb7aa54704c9cb4
+ pkgs/applications/video/kooha/default.nix | 28 +++++++----------------
+ 1 file changed, 8 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/video/kooha/default.nix b/pkgs/applications/video/kooha/default.nix
+index 66cac403727a..37644b10252b 100644
+--- a/pkgs/applications/video/kooha/default.nix
++++ b/pkgs/applications/video/kooha/default.nix
+@@ -4,8 +4,8 @@
+ , appstream-glib
+ , desktop-file-utils
+ , glib
+-, gobject-introspection
+ , gst_all_1
++, pipewire
+ , gtk4
+ , libadwaita
+ , libpulseaudio
+@@ -13,27 +13,26 @@
+ , meson
+ , ninja
+ , pkg-config
+-, python3
+ , rustPlatform
+ , wayland
+-, wrapGAppsHook
++, wrapGAppsHook4
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kooha";
+-  version = "2.0.1";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "SeaDve";
+     repo = "Kooha";
+     rev = "v${version}";
+-    sha256 = "05ynpwjdpl7zp9f17zhhvb59rbz3gd7hc0amla1g85ldgfxbgl00";
++    hash = "sha256-HgouIMbwpmR/K1hPU7QDzeEtyi5hC66huvInkJFLS2w=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256:16zf6vb001z7xdv2g4kpmb2vqsmaql2cpsx1rl9zrfhpl2z6frs9";
++    hash = "sha256-rdxD9pys11QcUtufcZ/zCrviytyc8hIXJfsXg2JoaKE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,18 +40,15 @@ stdenv.mkDerivation rec {
+     desktop-file-utils
+     meson
+     ninja
+-    python3
+     pkg-config
+     rustPlatform.cargoSetupHook
+     rustPlatform.rust.cargo
+     rustPlatform.rust.rustc
+-    wayland
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     glib
+-    gobject-introspection
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-ugly
+@@ -60,18 +56,10 @@ stdenv.mkDerivation rec {
+     libadwaita
+     libpulseaudio
+     librsvg
++    wayland
++    pipewire
+   ];
+ 
+-  propagatedBuildInputs = [ python3.pkgs.pygobject3 ];
+-
+-  strictDeps = false;
+-
+-  # Fixes https://github.com/NixOS/nixpkgs/issues/31168
+-  postPatch = ''
+-    patchShebangs build-aux/meson_post_install.py
+-    substituteInPlace meson.build --replace '>= 1.0.0-alpha.1' '>= 1.0.0'
+-  '';
+-
+   installCheckPhase = ''
+     $out/bin/kooha --help
+   '';
