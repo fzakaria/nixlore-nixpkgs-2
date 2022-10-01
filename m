@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] RFC: nixos/release: Make aarch64-linux a supported system again
-Date: Sat, 01 Oct 2022 18:21:01 +0000
-Message-ID: <193600.c1264445164@nixpkgs.nixlore.dev>
-In-Reply-To: <193600@nixpkgs.nixlore.dev>
-References: <193600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Linux kernel updates 2022-09-29
+Date: Sat, 01 Oct 2022 18:28:14 +0000
+Message-ID: <193561.merged.1664648894@nixpkgs.nixlore.dev>
+In-Reply-To: <193561@nixpkgs.nixlore.dev>
+References: <193561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193600#issuecomment-1264445164
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193561
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't be keen on creating so many jobs(ets), as the central Hydra element isn't very efficient there.  Caching a build from another jobset apparently needs nontrivial work, e.g. after `staging-next` merge it can take several hours to just do that for those roughly 240k jobs we have in the jobsets attached to the `master` branch.
+Merged into master as 197e5e5ce36a17f943c33005d6f91184c2a7b0aa.
