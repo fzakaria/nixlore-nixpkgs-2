@@ -1,25 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goimapnotify: Add darwin to platforms
-Date: Sat, 01 Oct 2022 01:40:22 +0000
-Message-ID: <193797.rc985021336@nixpkgs.nixlore.dev>
-In-Reply-To: <193797.patch.b98cbca73176@nixpkgs.nixlore.dev>
-References: <193797@nixpkgs.nixlore.dev> <193797.patch.b98cbca73176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.wxPython: mark broken
+Date: Sat, 01 Oct 2022 01:41:20 +0000
+Message-ID: <193811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193797#discussion_r985021336
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193811
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
-> @@ -24,7 +24,7 @@ buildGoModule rec {
->        "Execute scripts on IMAP mailbox changes (new/deleted/updated messages) using IDLE";
->      homepage = "https://gitlab.com/shackra/goimapnotify";
->      license = licenses.gpl3Plus;
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
+python310Packages.wxPython: mark broken
 
-I think we  can remove this line, since by default `buildGoModule` set it to `go` platforms
-```suggestion
-```
+* $ nix build .#python310Packages.wxPython_4_0
+  ![image](https://user-images.githubusercontent.com/5861043/193377991-a41faca6-a838-4d53-b8b0-1fea4ee40a56.png)
+  logs: https://termbin.com/d0xy
+
+* $ nix build .#python310Packages.wxPython_4_1
+  ![image](https://user-images.githubusercontent.com/5861043/193378011-cdbb08e7-6f37-4340-9137-c1a9e231833b.png)
+  logs: https://termbin.com/1er04
+
+**Packages should be marked broken while are broken to avoid false positives in upstream builds.**
+
+Notice:
+1. Anyone fixing it can remove the broken mark.
+2. There is no gain from delaying marking broken a **known to be broken** package.
+
+ping @tfmoraes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193811
+base-commit: 0304268c369e711d79ed34b9171e68d2bf8a93c7
