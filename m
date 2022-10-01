@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxgtk32: init at 3.2.1
-Date: Sat, 01 Oct 2022 20:58:38 +0000
-Message-ID: <191729.c1264478078@nixpkgs.nixlore.dev>
-In-Reply-To: <191729@nixpkgs.nixlore.dev>
-References: <191729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karma: init at 0.108
+Date: Sat, 01 Oct 2022 21:10:06 +0000
+Message-ID: <191922.rc985145082@nixpkgs.nixlore.dev>
+In-Reply-To: <191922.rc984501447@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev> <191922.rc984501447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191729#issuecomment-1264478078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985145082
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks 💛
+> diff --git a/pkgs/servers/monitoring/karma/generate-dependencies.sh b/pkgs/servers/monitoring/karma/generate-dependencies.sh
+> @@ -0,0 +1,27 @@
+> [...]
+> +wget -O ./package.json https://raw.githubusercontent.com/prymitive/karma/v$version/ui/package.json
+> +
+> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package.json
+> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package-lock.json
+> +
+> +node2nix --development -l ./package-lock.json -i ./package.json -o ./node-packages.nix -c ./node-composition.nix -e ./node-env.nix
+> +
+> +sed -i -e 's/nodejs-12_x/nodejs-18_x/g' ./node-composition.nix
+
+if we do it in another PR we can merge it really fast and get it out of the way while we finish this one.
