@@ -1,41 +1,82 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proggyfonts: rename name to pname&version
-Date: Sat, 01 Oct 2022 16:34:00 +0000
-Message-ID: <193937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proggyfonts: rename name to pname&version
+Date: Sat, 01 Oct 2022 16:34:01 +0000
+Message-ID: <193937.patch.a8b3c539777f@nixpkgs.nixlore.dev>
+In-Reply-To: <193937@nixpkgs.nixlore.dev>
+References: <193937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937/commits/a8b3c539777f89a777f554459cac88553928dfcc
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/103997
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193937
-base-commit: 1e0ede1175e3ce4a08bb1036590abec7a3d5f966
+ pkgs/data/fonts/proggyfonts/default.nix | 43 ++++++++++++-------------
+ 1 file changed, 21 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
+index 81ecb7354095..4bcaf31357de 100644
+--- a/pkgs/data/fonts/proggyfonts/default.nix
++++ b/pkgs/data/fonts/proggyfonts/default.nix
+@@ -1,38 +1,37 @@
+ { lib, stdenv, fetchurl, mkfontscale }:
+ 
+-stdenv.mkDerivation {
+-  name = "proggyfonts-0.1";
++stdenv.mkDerivation rec {
++  pname = "proggyfonts";
++  version = "0.1";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-0.1.tar.gz";
+-    sha256 = "1plcm1sjpa3hdqhhin48fq6zmz3ndm4md72916hd8ff0w6596q0n";
++    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-${version}.tar.gz";
++    hash = "sha256-SsLzZdR5icVJNbr5rcCPbagPPtWghbqs2Jxmrtufsa4=";
+   };
+ 
+   nativeBuildInputs = [ mkfontscale ];
+ 
+-  installPhase =
+-    ''
+-      # compress pcf fonts
+-      mkdir -p $out/share/fonts/misc
+-      rm Speedy.pcf # duplicated as Speedy11.pcf
+-      for f in *.pcf; do
+-        gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
+-      done
++  dontConfigure = true;
++  dontBuild = true;
+ 
+-      install -D -m 644 *.bdf -t "$out/share/fonts/misc"
+-      install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
+-      install -D -m 644 Licence.txt -t "$out/share/doc/$name"
++  installPhase = ''
++    # compress pcf fonts
++    mkdir -p $out/share/fonts/misc
++    rm Speedy.pcf # duplicated as Speedy11.pcf
++    for f in *.pcf; do
++      gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
++    done
+ 
+-      mkfontscale "$out/share/fonts/truetype"
+-      mkfontdir   "$out/share/fonts/misc"
+-    '';
++    install -D -m 644 *.bdf -t "$out/share/fonts/misc"
++    install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
++    install -D -m 644 Licence.txt -t "$out/share/doc/$name"
+ 
+-  outputHashAlgo = "sha256";
+-  outputHashMode = "recursive";
+-  outputHash = "1x196rp3wqjd7m57bgp5kfy5jmj97qncxi1vwibs925ji7dqzfgf";
++    mkfontscale "$out/share/fonts/truetype"
++    mkfontdir   "$out/share/fonts/misc"
++  '';
+ 
+   meta = with lib; {
+-    homepage = "http://upperbounds.net";
++    homepage = "http://www.upperbounds.net";
+     description = "A set of fixed-width screen fonts that are designed for code listings";
+     license = licenses.mit;
+     platforms = platforms.all;
