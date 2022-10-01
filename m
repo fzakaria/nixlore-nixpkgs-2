@@ -1,39 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "akinomyoga" <akinomyoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] motrix: init at 1.6.11
-Date: Fri, 30 Sep 2022 17:10:46 +0000
-Message-ID: <185804.rc984794826@nixpkgs.nixlore.dev>
-In-Reply-To: <185804.patch.7d7bb6351e7f@nixpkgs.nixlore.dev>
-References: <185804@nixpkgs.nixlore.dev> <185804.patch.7d7bb6351e7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: unstable-2022-07-24 -> unstable-2022-07-29, refactor
+Date: Sat, 01 Oct 2022 08:30:13 +0000
+Message-ID: <185866.c1264291426@nixpkgs.nixlore.dev>
+In-Reply-To: <185866@nixpkgs.nixlore.dev>
+References: <185866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185804#discussion_r984794826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185866#issuecomment-1264291426
+X-GitHub-Login: akinomyoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/motrix/default.nix b/pkgs/tools/networking/motrix/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/agalwood/Motrix/releases/download/v${version}/Motrix-${version}.AppImage";
-> +    inherit sha256;
-> +  };
-> +
-> +  appimageContents = appimageTools.extractType2 {
-> +    inherit name src;
-> +  };
-
-```suggestion
-  pname = "motrix";
-  version = "1.6.11";
-
-  src = fetchurl {
-    url = "https://github.com/agalwood/Motrix/releases/download/v${version}/Motrix-${version}.AppImage";
-    sha256 = "sha256-tE2Q7NM+cQOg+vyqyfRwg05EOMQWhhggTA6S+VT+SkM=";
-  };
-
-  appimageContents = appimageTools.extractType2 {
-    inherit pname src;
-  };
-```
+@tars0x9752 Could you consider the fix of the installation path discussed in the thread https://github.com/nix-community/home-manager/pull/3238#discussion_r985022732 within this PR? What do you think?
