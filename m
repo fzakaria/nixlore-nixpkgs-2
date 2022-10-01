@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 22.05] Merge pull request #191769 from osama-re/melpa-fetchers-v2
-Date: Sat, 01 Oct 2022 23:00:46 +0000
-Message-ID: <193992.merged.1664665246@nixpkgs.nixlore.dev>
-In-Reply-To: <193992@nixpkgs.nixlore.dev>
-References: <193992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 0.8.1 -> 1.0.1
+Date: Sat, 01 Oct 2022 23:05:21 +0000
+Message-ID: <193996.c1264502710@nixpkgs.nixlore.dev>
+In-Reply-To: <193996@nixpkgs.nixlore.dev>
+References: <193996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193992
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193996#issuecomment-1264502710
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 07ee4f771ea9d418e71c639a3bd2848058cdc6f2.
+https://github.com/NixOS/nixpkgs/pull/187978, https://github.com/NixOS/nixpkgs/pull/193591
