@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] dnsmasq: 2.86 -> 2.87
-Date: Sat, 01 Oct 2022 10:49:40 +0000
-Message-ID: <193888.c1264324310@nixpkgs.nixlore.dev>
-In-Reply-To: <193888@nixpkgs.nixlore.dev>
-References: <193888@nixpkgs.nixlore.dev>
+Subject: Re: [UPDATE] catppuccin-gtk: unstable-2022-02-24 -> 0.2.7
+Date: Sat, 01 Oct 2022 11:01:53 +0000
+Message-ID: <193769.c1264327045@nixpkgs.nixlore.dev>
+In-Reply-To: <193769@nixpkgs.nixlore.dev>
+References: <193769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193888#issuecomment-1264324310
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193769#issuecomment-1264327045
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-0934
+Oh, I'm sorry. I checked both git and used the package search and obviously missed both results. Gotta get some more sleep.
