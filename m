@@ -1,21 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aioswitcher: 3.0.0 -> 3.0.3
-Date: Sat, 01 Oct 2022 19:23:44 +0000
-Message-ID: <193899.c1264459372@nixpkgs.nixlore.dev>
-In-Reply-To: <193899@nixpkgs.nixlore.dev>
-References: <193899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.22.1 -> 0.23.0
+Date: Sat, 01 Oct 2022 19:24:44 +0000
+Message-ID: <193877.merged.1664652284@nixpkgs.nixlore.dev>
+In-Reply-To: <193877@nixpkgs.nixlore.dev>
+References: <193877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193899#issuecomment-1264459372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193877
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 193899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.switcher_kis
-- python310Packages.aioswitcher
-- python39Packages.aioswitcher
+Merged into master as a9e6d179d81a53731b2986e095819b329f041608.
