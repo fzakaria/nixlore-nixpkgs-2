@@ -1,15 +1,17 @@
-From: "primeapple" <primeapple@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Snowflake automatic SQL formatter
-Date: Thu, 29 Sep 2022 11:20:41 +0000
-Message-ID: <183478.c1262137730@nixpkgs.nixlore.dev>
-In-Reply-To: <183478@nixpkgs.nixlore.dev>
-References: <183478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: rename from ipfs
+Date: Sat, 01 Oct 2022 20:36:27 +0000
+Message-ID: <183349.r1127565466@nixpkgs.nixlore.dev>
+In-Reply-To: <183349@nixpkgs.nixlore.dev>
+References: <183349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183478#issuecomment-1262137730
-X-GitHub-Login: primeapple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183349#pullrequestreview-1127565466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Snowflake dialect has been merged into `sql-formatter` within https://github.com/sql-formatter-org/sql-formatter/pull/454
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
