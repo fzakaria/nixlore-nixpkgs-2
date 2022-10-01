@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: re-allow overriding of docker components
-Date: Sat, 01 Oct 2022 20:45:17 +0000
-Message-ID: <192887.c1264475835@nixpkgs.nixlore.dev>
-In-Reply-To: <192887@nixpkgs.nixlore.dev>
-References: <192887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frawk: init at 0.4.6
+Date: Sat, 01 Oct 2022 20:56:31 +0000
+Message-ID: <192964.rc985143886@nixpkgs.nixlore.dev>
+In-Reply-To: <192964.rc980501457@nixpkgs.nixlore.dev>
+References: <192964@nixpkgs.nixlore.dev> <192964.rc980501457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192887#issuecomment-1264475835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192964#discussion_r985143886
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/tools/text/frawk/default.nix b/pkgs/tools/text/frawk/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  preBuild = lib.optionalString (elem "default" features || elem "llvm_backend" features) ''
+> +    export LLVM_SYS_120_PREFIX=${llvmPackages_12.llvm.dev}
+> +  '' + lib.optionalString (elem "default" features || elem "unstable" features) ''
+> +    export RUSTC_BOOTSTRAP=1
+> +  '';
+> +
+> +  # depends on cpu instructions that may not be available on builders
+> +  doCheck = false;
+
+yeah, I think so. It would trigger a rebuild.
