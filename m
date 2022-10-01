@@ -1,41 +1,227 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghcHEAD: mv configuration-ghc-{head,9.8.x}.nix
-Date: Sat, 01 Oct 2022 16:19:01 +0000
-Message-ID: <193932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghcHEAD: mv configuration-ghc-{head,9.8.x}.nix
+Date: Sat, 01 Oct 2022 16:19:02 +0000
+Message-ID: <193932.patch.7f0fba24537b@nixpkgs.nixlore.dev>
+In-Reply-To: <193932@nixpkgs.nixlore.dev>
+References: <193932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193932/commits/7f0fba24537bb7aa580110c70c9a0945f9079562
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC HEAD is a pre basically pre GHC 9.6 (or rather 9.5 something). Let's name the configuration like the upcoming release, so we can use it immediately when the new release comes out. Instead of keeping the HEAD configuration like we used to, we'd create a new (empty) one.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+GHC HEAD is a pre basically pre GHC 9.8 (or rather 9.7 something).
+Let's name the configuration like the upcoming release, so we can use it
+immediately when the new release comes out. Instead of keeping the HEAD
+configuration like we used to, we'd create a new (empty) one.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193932
-base-commit: e75c36d0557a0631a91ebb0be72da20da1a4aefb
+ .../configuration-ghc-9.8.x.nix               | 88 +++++++++++++++++++
+ .../configuration-ghc-head.nix                | 88 -------------------
+ pkgs/top-level/haskell-packages.nix           |  2 +-
+ 3 files changed, 89 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+ delete mode 100644 pkgs/development/haskell-modules/configuration-ghc-head.nix
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+new file mode 100644
+index 000000000000..b96526640bb0
+--- /dev/null
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -0,0 +1,88 @@
++##
++## Caveat: a copy of configuration-ghc-8.6.x.nix with minor changes:
++##
++##  1. "8.7" strings
++##  2. llvm 6
++##  3. disabled library update: parallel
++##
++{ pkgs, haskellLib }:
++
++with haskellLib;
++
++let
++  inherit (pkgs.stdenv.hostPlatform) isDarwin;
++in
++
++self: super: {
++
++  llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
++
++  # Disable GHC core libraries.
++  array = null;
++  base = null;
++  binary = null;
++  bytestring = null;
++  Cabal = null;
++  Cabal-syntax = null;
++  containers = null;
++  deepseq = null;
++  directory = null;
++  exceptions = null;
++  filepath = null;
++  ghc-bignum = null;
++  ghc-boot = null;
++  ghc-boot-th = null;
++  ghc-compact = null;
++  ghc-heap = null;
++  ghc-prim = null;
++  ghci = null;
++  haskeline = null;
++  hpc = null;
++  integer-gmp = null;
++  libiserv = null;
++  mtl = null;
++  parsec = null;
++  pretty = null;
++  process = null;
++  rts = null;
++  stm = null;
++  template-haskell = null;
++  # GHC only builds terminfo if it is a native compiler
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
++  text = null;
++  time = null;
++  transformers = null;
++  unix = null;
++  xhtml = null;
++
++  # https://github.com/tibbe/unordered-containers/issues/214
++  unordered-containers = dontCheck super.unordered-containers;
++
++  # Test suite does not compile.
++  data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
++  dates = doJailbreak super.dates; # base >=4.9 && <4.12
++  Diff = dontCheck super.Diff;
++  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
++  hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
++  http-api-data = doJailbreak super.http-api-data;
++  persistent-sqlite = dontCheck super.persistent-sqlite;
++  system-fileio = dontCheck super.system-fileio;  # avoid dependency on broken "patience"
++  unicode-transforms = dontCheck super.unicode-transforms;
++  wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17
++  RSA = dontCheck super.RSA; # https://github.com/GaloisInc/RSA/issues/14
++  monad-par = dontCheck super.monad-par;  # https://github.com/simonmar/monad-par/issues/66
++  github = dontCheck super.github; # hspec upper bound exceeded; https://github.com/phadej/github/pull/341
++  binary-orphans = dontCheck super.binary-orphans; # tasty upper bound exceeded; https://github.com/phadej/binary-orphans/commit/8ce857226595dd520236ff4c51fa1a45d8387b33
++
++  # https://github.com/jgm/skylighting/issues/55
++  skylighting-core = dontCheck super.skylighting-core;
++
++  # Break out of "yaml >=0.10.4.0 && <0.11": https://github.com/commercialhaskell/stack/issues/4485
++  stack = doJailbreak super.stack;
++
++  # https://github.com/fpco/inline-c/pull/131
++  # and/or https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7739
++  inline-c-cpp =
++    (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
++    super.inline-c-cpp;
++}
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
+deleted file mode 100644
+index b96526640bb0..000000000000
+--- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
++++ /dev/null
+@@ -1,88 +0,0 @@
+-##
+-## Caveat: a copy of configuration-ghc-8.6.x.nix with minor changes:
+-##
+-##  1. "8.7" strings
+-##  2. llvm 6
+-##  3. disabled library update: parallel
+-##
+-{ pkgs, haskellLib }:
+-
+-with haskellLib;
+-
+-let
+-  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+-in
+-
+-self: super: {
+-
+-  llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
+-
+-  # Disable GHC core libraries.
+-  array = null;
+-  base = null;
+-  binary = null;
+-  bytestring = null;
+-  Cabal = null;
+-  Cabal-syntax = null;
+-  containers = null;
+-  deepseq = null;
+-  directory = null;
+-  exceptions = null;
+-  filepath = null;
+-  ghc-bignum = null;
+-  ghc-boot = null;
+-  ghc-boot-th = null;
+-  ghc-compact = null;
+-  ghc-heap = null;
+-  ghc-prim = null;
+-  ghci = null;
+-  haskeline = null;
+-  hpc = null;
+-  integer-gmp = null;
+-  libiserv = null;
+-  mtl = null;
+-  parsec = null;
+-  pretty = null;
+-  process = null;
+-  rts = null;
+-  stm = null;
+-  template-haskell = null;
+-  # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
+-  text = null;
+-  time = null;
+-  transformers = null;
+-  unix = null;
+-  xhtml = null;
+-
+-  # https://github.com/tibbe/unordered-containers/issues/214
+-  unordered-containers = dontCheck super.unordered-containers;
+-
+-  # Test suite does not compile.
+-  data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
+-  dates = doJailbreak super.dates; # base >=4.9 && <4.12
+-  Diff = dontCheck super.Diff;
+-  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
+-  hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
+-  http-api-data = doJailbreak super.http-api-data;
+-  persistent-sqlite = dontCheck super.persistent-sqlite;
+-  system-fileio = dontCheck super.system-fileio;  # avoid dependency on broken "patience"
+-  unicode-transforms = dontCheck super.unicode-transforms;
+-  wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17
+-  RSA = dontCheck super.RSA; # https://github.com/GaloisInc/RSA/issues/14
+-  monad-par = dontCheck super.monad-par;  # https://github.com/simonmar/monad-par/issues/66
+-  github = dontCheck super.github; # hspec upper bound exceeded; https://github.com/phadej/github/pull/341
+-  binary-orphans = dontCheck super.binary-orphans; # tasty upper bound exceeded; https://github.com/phadej/binary-orphans/commit/8ce857226595dd520236ff4c51fa1a45d8387b33
+-
+-  # https://github.com/jgm/skylighting/issues/55
+-  skylighting-core = dontCheck super.skylighting-core;
+-
+-  # Break out of "yaml >=0.10.4.0 && <0.11": https://github.com/commercialhaskell/stack/issues/4485
+-  stack = doJailbreak super.stack;
+-
+-  # https://github.com/fpco/inline-c/pull/131
+-  # and/or https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7739
+-  inline-c-cpp =
+-    (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
+-    super.inline-c-cpp;
+-}
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index b4beafcfd3c4..6a1c4bcf5db9 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -406,7 +406,7 @@ in {
+     ghcHEAD = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghcHEAD;
+       ghc = bh.compiler.ghcHEAD;
+-      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-head.nix { };
++      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
+     };
+ 
+     ghcjs = packages.ghcjs810;
