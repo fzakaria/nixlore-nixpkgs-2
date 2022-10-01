@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvterm-neovim: 0.1.3 -> 0.3
-Date: Sat, 01 Oct 2022 11:41:01 +0000
-Message-ID: <193677.closed.1664624461@nixpkgs.nixlore.dev>
-In-Reply-To: <193677@nixpkgs.nixlore.dev>
-References: <193677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.112.0 -> 0.113.0
+Date: Sat, 01 Oct 2022 11:41:20 +0000
+Message-ID: <193892.merged.1664624480@nixpkgs.nixlore.dev>
+In-Reply-To: <193892@nixpkgs.nixlore.dev>
+References: <193892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193677
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193892
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a2125cf5d0596add7f83288b94b736bb22132a09.
