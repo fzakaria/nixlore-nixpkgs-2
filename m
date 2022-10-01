@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.12.2 -> 1.13.1
-Date: Sat, 01 Oct 2022 08:08:32 +0000
-Message-ID: <192016.merged.1664611712@nixpkgs.nixlore.dev>
-In-Reply-To: <192016@nixpkgs.nixlore.dev>
-References: <192016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rust-motd: fix systemd service checks
+Date: Sat, 01 Oct 2022 08:09:59 +0000
+Message-ID: <191854.merged.1664611799@nixpkgs.nixlore.dev>
+In-Reply-To: <191854@nixpkgs.nixlore.dev>
+References: <191854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191854
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34f83931999d0b46545ded86b060f98c75c2f663.
+Merged into master as e6ffa3dfc9f6ae5683e6e4270d14306e5287223a.
