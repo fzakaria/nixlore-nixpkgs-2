@@ -1,52 +1,43 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] libretro.flycast: fix aarch64-linux build
-Date: Sat, 01 Oct 2022 16:40:02 +0000
-Message-ID: <193939.patch.650e434781a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] libretro.mame{2015,2016}: disable enableParallelBuilding again
+Date: Sat, 01 Oct 2022 16:40:03 +0000
+Message-ID: <193939.patch.5620b7ccad94@nixpkgs.nixlore.dev>
 In-Reply-To: <193939@nixpkgs.nixlore.dev>
 References: <193939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939/commits/650e434781a3b0458a610132d0cf1a6d1152f0c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939/commits/5620b7ccad9447c8335e56587bcbe7630ab1e592
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/retroarch/cores.nix      |  3 ++-
- .../emulators/retroarch/fix-flycast-makefile.patch   | 12 ++++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/emulators/retroarch/fix-flycast-makefile.patch
+ pkgs/applications/emulators/retroarch/cores.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 7d4526f59456..3d35337cccc9 100644
+index 3d35337cccc9..a26c13b870f7 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -394,7 +394,8 @@ in
-     license = lib.licenses.gpl2Only;
-     extraBuildInputs = [ libGL libGLU ];
+@@ -501,6 +501,7 @@ in
+     extraNativeBuildInputs = [ python3 ];
+     extraBuildInputs = [ alsa-lib ];
      makefile = "Makefile";
--    makeFlags = lib.optional stdenv.hostPlatform.isAarch64 [ "platform=arm64" ];
-+    makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "platform=arm64" ];
-+    patches = [ ./fix-flycast-makefile.patch ];
-     platforms = [ "aarch64-linux" "x86_64-linux" ];
++    enableParallelBuilding = false;
    };
  
-diff --git a/pkgs/applications/emulators/retroarch/fix-flycast-makefile.patch b/pkgs/applications/emulators/retroarch/fix-flycast-makefile.patch
-new file mode 100644
-index 000000000000..a067839c7c32
---- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/fix-flycast-makefile.patch
-@@ -0,0 +1,12 @@
-+diff --git a/Makefile b/Makefile
-+index 01d99c30..8c2dd248 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -440,7 +440,6 @@ else ifeq ($(platform), arm64)
-+ 	CPUFLAGS += -DTARGET_LINUX_ARMv8 -frename-registers
-+ 	CFLAGS += $(CPUFLAGS)
-+ 	CXXFLAGS += $(CPUFLAGS)
-+-	ASFLAGS += $(CFLAGS) -c -frename-registers -fno-strict-aliasing -ffast-math -ftree-vectorize
-+ 	PLATFORM_EXT := unix
-+ 	WITH_DYNAREC=arm64
-+ 	HAVE_GENERIC_JIT = 0
+   mame2016 = mkLibRetroCore {
+@@ -510,11 +511,7 @@ in
+     extraNativeBuildInputs = [ python3 ];
+     extraBuildInputs = [ alsa-lib ];
+     makeFlags = [ "PYTHON_EXECUTABLE=python3" ];
+-    preBuild = ''
+-      # Prevent the failure during the parallel building of:
+-      # make -C 3rdparty/genie/build/gmake.linux -f genie.make obj/Release/src/host/lua-5.3.0/src/lgc.o
+-      mkdir -p 3rdparty/genie/build/gmake.linux/obj/Release/src/host/lua-5.3.0/src
+-    '';
++    enableParallelBuilding = false;
+   };
+ 
+   melonds = mkLibRetroCore {
