@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc942: make it work
-Date: Fri, 30 Sep 2022 20:21:10 +0000
-Message-ID: <191618.c1263987276@nixpkgs.nixlore.dev>
-In-Reply-To: <191618@nixpkgs.nixlore.dev>
-References: <191618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.18.9 -> 6.18.10
+Date: Sat, 01 Oct 2022 01:47:28 +0000
+Message-ID: <191881.merged.1664588848@nixpkgs.nixlore.dev>
+In-Reply-To: <191881@nixpkgs.nixlore.dev>
+References: <191881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191618#issuecomment-1263987276
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191881
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-get-ghc-9-4-2-on-nixos/22130/2
+Merged into master as 5ca3ce30c59c7a59cfde15b92ebe094844d34c03.
