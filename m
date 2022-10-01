@@ -1,40 +1,109 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] linux/hardened/patches/5.4: 5.4.212-hardened1 -> 5.4.214-hardened1
-Date: Sat, 01 Oct 2022 18:34:01 +0000
-Message-ID: <193958.patch.84bb85f12d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <193958@nixpkgs.nixlore.dev>
-References: <193958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
+Date: Sat, 01 Oct 2022 18:36:16 +0000
+Message-ID: <193939.c1264448156@nixpkgs.nixlore.dev>
+In-Reply-To: <193939@nixpkgs.nixlore.dev>
+References: <193939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193958/commits/84bb85f12d5cfc8061192fed1c28063d74a26079
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#issuecomment-1264448156
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e1663a8c95bac73f28cde21bfefa53101d98fd53)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 193939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 274564a9c7a8..51dad759fb8c 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.212-hardened1.patch",
--            "sha256": "0vdx78n1aggyfia017h40k6xg7bd2spcv3s4m0kiq693skxzlh4x",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.212-hardened1/linux-hardened-5.4.212-hardened1.patch"
-+            "name": "linux-hardened-5.4.214-hardened1.patch",
-+            "sha256": "0j96knplhwvk1w1af4fs818ninvrs38ykg76mb80pjjvi3fdl402",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.214-hardened1/linux-hardened-5.4.214-hardened1.patch"
-         },
--        "sha256": "1hngr4hsrcd6hmlyvc3msy5racniav2jagp5abmp7xsxv0yjxiq9",
--        "version": "5.4.212"
-+        "sha256": "1ny57g5agk8sq6cbp2crjiay5bfkwqy32i4a5yw7x0lch2s7kg4s",
-+        "version": "5.4.214"
-     }
- }
+  91 packages built:
+
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-snes
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
+- retroarchFull
