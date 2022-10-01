@@ -1,51 +1,36 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] libdrm: 2.4.112 -> 2.4.113
-Date: Sat, 01 Oct 2022 14:50:55 +0000
-Message-ID: <193918.patch.7948566b4044@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] cmake: 3.24.1 -> 3.24.2
+Date: Sat, 01 Oct 2022 14:50:56 +0000
+Message-ID: <193918.patch.d2749ccd12a3@nixpkgs.nixlore.dev>
 In-Reply-To: <193918@nixpkgs.nixlore.dev>
 References: <193918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/7948566b404436f4a7adb96c95a9eee22977173c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/d2749ccd12a3ca62afc0b2817bafd2277c0b9680
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdrm/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index e49a903730b9..72ecdc51ab13 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.112";
-+  version = "2.4.113";
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 7badaccf8ab1..b2de09ecf125 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -37,11 +37,11 @@ stdenv.mkDerivation rec {
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.24.1";
++  version = "3.24.2";
  
    src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "1zr0hi7k5s7my4q9hyj6ryzg89zyjx24zbqfv3c5rcq9pl87gc00";
-+    sha256 = "sha256-f9frKWf2O+tGBvItUOJ32ZNIDQXvdd2Iqb2OZ3Mj5eE=";
+     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-STHid6TbGoBfE7qnATp3V6DL/lt5MogpJccGHZ0fqCs=";
++    sha256 = "sha256-DZAg8G893xf7U33CKOGlbJJ+5Qa0hvVf4twZ9pvwyNs=";
    };
  
-   outputs = [ "out" "dev" "bin" ];
-@@ -20,10 +20,11 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dinstall-test-programs=true"
--    "-Domap=true"
-+    "-Domap=enabled"
-+    "-Dcairo-tests=disabled"
-   ] ++ lib.optionals stdenv.hostPlatform.isAarch [
--    "-Dtegra=true"
--    "-Detnaviv=true"
-+    "-Dtegra=enabled"
-+    "-Detnaviv=enabled"
-   ];
- 
-   meta = with lib; {
+   patches = [
