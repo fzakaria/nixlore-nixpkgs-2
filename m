@@ -1,19 +1,27 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
-Date: Sat, 01 Oct 2022 15:06:12 +0000
-Message-ID: <191974.c1264391845@nixpkgs.nixlore.dev>
-In-Reply-To: <191974@nixpkgs.nixlore.dev>
-References: <191974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] input-remapper: 1.4.2 -> 1.5.0
+Date: Sat, 01 Oct 2022 18:32:08 +0000
+Message-ID: <191967.rc985130575@nixpkgs.nixlore.dev>
+In-Reply-To: <191967.rc984898546@nixpkgs.nixlore.dev>
+References: <191967@nixpkgs.nixlore.dev> <191967.rc984898546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#issuecomment-1264391845
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191967#discussion_r985130575
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late update. I didn't find time last weekend. 
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -34,9 +34,9 @@
+> [...]
+>    # The names are prefixed with input_remapper to avoid potential
+>    # collisions with package names
+> -, input_remapper_version ? "1.4.2"
+> -, input_remapper_src_rev ? "af20f87a1298153e765b840a2164ba63b9ef937a"
+> -, input_remapper_src_hash ? "sha256-eG4Fx1z74Bq1HrfmzOuULQLziGdWnHLax8y2dymjWsI="
+> +, input_remapper_version ? "1.5.0"
+> +, input_remapper_src_rev ? "e31a1b2bc5d23fe13130afcc242063196335399f"
+> +, input_remapper_src_hash ? "sha256-KPQLgXSonuOgphagYN2JN+CMIpmjTIPUTCqOPDk0UYU="
 
-Now that I've looked at it again, there would actually be a problem: It would actually be a major security hole, to add the ssh keys specified in the sshAccess option to the root user instead of the btrbk user. So we would actually need to have a btrbk user and sudo/doas rules and then the local systemd service might as well just use sudo.
-
-I can adjust the module to throw an error if neither sudo not doas is installed which it should've probably done so since the beginning, but I can't see this work without a btrbk user.
+Done.
