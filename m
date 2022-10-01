@@ -1,27 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
-Date: Sat, 01 Oct 2022 15:21:52 +0000
-Message-ID: <193920.rc985111856@nixpkgs.nixlore.dev>
-In-Reply-To: <193920.patch.5a982f0a8cfa@nixpkgs.nixlore.dev>
-References: <193920@nixpkgs.nixlore.dev> <193920.patch.5a982f0a8cfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimp: fix build on aarch64-darwin
+Date: Sat, 01 Oct 2022 15:24:47 +0000
+Message-ID: <193680.r1127539324@nixpkgs.nixlore.dev>
+In-Reply-To: <193680@nixpkgs.nixlore.dev>
+References: <193680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r985111856
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193680#pullrequestreview-1127539324
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hmcl-bin/default.nix b/pkgs/games/hmcl-bin/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    homepage = "https://hmcl.huangyuhui.net/";
-> +    description = "A Minecraft Launcher which is multi-functional, cross-platform and popular";
-> +    longDescription = ''
-> +      HMCL is a cross-platform Minecraft launcher which supports Mod Management, Game Customizing, Auto Installing (Forge, Fabric, Quilt, LiteLoader and OptiFine), Modpack Creating, UI Customization, and more.
-> +    '';
-> +    license = "GPL-3.0-or-later";
-> +    maintainers = with maintainers; [ yisuidenghua ];
-> +  };
+Approved.
 
-Maybe let's also set sourceProvenance here (#176278)?
+Since it seemed to conflict with what he thought initially, I asked @stephank if this approach looked fine and he said:
+
+> I think so, yes. I think you can enable 64-bit inodes on x86_64 through defines, but I guess those are the defines that Python itself was compiled with, and apparently our build doesn't set them. So I think just checking for arm64 is fine.
+
+I've confirmed that `resholve` builds and `resholve.tests` run clean on x86_64-darwin. With the caveat that I can't personally check on aarch64-darwin, this looks good from my perspective. Thanks for pulling at this.
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>
