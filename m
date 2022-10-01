@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tixati: 2.89 -> 3.16
-Date: Sat, 01 Oct 2022 02:08:29 +0000
-Message-ID: <193815.patch.82f9c9aa8422@nixpkgs.nixlore.dev>
-In-Reply-To: <193815@nixpkgs.nixlore.dev>
-References: <193815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotgun: 2.2.1 -> 2.3.1
+Date: Sat, 01 Oct 2022 02:14:33 +0000
+Message-ID: <193809.r1127456393@nixpkgs.nixlore.dev>
+In-Reply-To: <193809@nixpkgs.nixlore.dev>
+References: <193809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193815/commits/82f9c9aa84223365581c5506dd16e4a02b559c56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193809#pullrequestreview-1127456393
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/tixati/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/p2p/tixati/default.nix b/pkgs/applications/networking/p2p/tixati/default.nix
-index ed88546129fb..c19a072cf7f4 100644
---- a/pkgs/applications/networking/p2p/tixati/default.nix
-+++ b/pkgs/applications/networking/p2p/tixati/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tixati";
--  version = "2.89";
-+  version = "3.16";
- 
-   src = fetchurl {
-     url = "https://download2.tixati.com/download/tixati-${version}-1.x86_64.manualinstall.tar.gz";
--    sha256 = "sha256-fd7DMKoRxNmNjCxl2ViINjnCEXJrhJU4aaRT+NoB1vI=";
-+    sha256 = "sha256-pKrLGiZEPRNoDHvetVKG+WBZA1zaIxowWK7Srg0u9JA=";
-   };
- 
-   installPhase = ''
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
