@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 10.97.4 -> 11.0.0
-Date: Thu, 29 Sep 2022 18:02:23 +0000
-Message-ID: <163415.merged.1664474543@nixpkgs.nixlore.dev>
-In-Reply-To: <163415@nixpkgs.nixlore.dev>
-References: <163415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcl: 8.5.18 -> 8.5.19, 8.6.11 -> 8.6.12
+Date: Sat, 01 Oct 2022 07:27:55 +0000
+Message-ID: <163181.c1264276512@nixpkgs.nixlore.dev>
+In-Reply-To: <163181@nixpkgs.nixlore.dev>
+References: <163181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163415
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163181#issuecomment-1264276512
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6484acc4d0efade199eb0d20d20da41e05fd5330.
+@alyssais could you make the change mentioned by @bobby285271?
