@@ -1,40 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] openblas: 0.3.20 -> 0.3.21
-Date: Sat, 01 Oct 2022 14:50:30 +0000
-Message-ID: <193918.patch.f07a0615ea82@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] trivial-builders.nix: Add input argument `passthru` to makeSetupHook
+Date: Sat, 01 Oct 2022 14:50:31 +0000
+Message-ID: <193918.patch.ba895a7da8f8@nixpkgs.nixlore.dev>
 In-Reply-To: <193918@nixpkgs.nixlore.dev>
 References: <193918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/f07a0615ea82351bbddc0799364774cb350ff759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/ba895a7da8f86c6f924fc96026d8f1cb1ea2af1e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/openblas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+One significant use case is adding `passthru.tests` to setup-hooks,
+and help increase test coverage for mission-critical setup-hooks.
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 8e5d71801158..79387a227d13 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -129,7 +129,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openblas";
--  version = "0.3.20";
-+  version = "0.3.21";
+As `meta`, `passthru` doesn't go into the build script directly.
+However, passing an empty set to `passthru` breaks nixpkgs-review
+and OfBorg tests, so pass it only when specified.
+---
+ .../setup-hooks/postgresql-test-hook/default.nix     |  5 ++---
+ pkgs/build-support/trivial-builders.nix              | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix b/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
+index d0031c93c10c..e9e77b0bbe6f 100644
+--- a/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
++++ b/pkgs/build-support/setup-hooks/postgresql-test-hook/default.nix
+@@ -1,9 +1,8 @@
+ { callPackage, makeSetupHook }:
  
-   outputs = [ "out" "dev" ];
- 
-@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
-     owner = "xianyi";
-     repo = "OpenBLAS";
-     rev = "v${version}";
--    sha256 = "sha256-FLPVcepf7tv/es+4kur9Op7o3iVAAayuYN4hY/P4mmQ=";
-+    sha256 = "sha256-F6cXPqQai4kA5zrsa8E0Q7dD9zZHlwZ+B16EOGNXoXs=";
+-(makeSetupHook {
++makeSetupHook {
+   name = "postgresql-test-hook";
+-} ./postgresql-test-hook.sh).overrideAttrs (o: {
+   passthru.tests = {
+     simple = callPackage ./test.nix { };
    };
- 
-   inherit blas64;
+-})
++} ./postgresql-test-hook.sh
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index c889b3865f65..f74d686b6924 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -523,12 +523,22 @@ rec {
+    *                 substitutions = { bash = "${pkgs.bash}/bin/bash"; };
+    *                 meta.platforms = lib.platforms.linux;
+    *               } ./myscript.sh;
++   *
++   * # setup hook with a package test
++   * myhellohookTested = makeSetupHook {
++   *                 deps = [ hello ];
++   *                 substitutions = { bash = "${pkgs.bash}/bin/bash"; };
++   *                 meta.platforms = lib.platforms.linux;
++   *                 passthru.tests.greeting = callPackage ./test { };
++   *               } ./myscript.sh;
+    */
+-  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {} }: script:
++  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {}, passthru ? null }: script:
+     runCommand name
+       (substitutions // {
+         inherit meta;
+         strictDeps = true;
++      } // lib.optionalAttrs (passthru != null) {
++        inherit passthru;
+       })
+       (''
+         mkdir -p $out/nix-support
