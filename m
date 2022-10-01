@@ -1,40 +1,39 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proggyfonts: add pre and post install hooks
-Date: Sat, 01 Oct 2022 16:34:02 +0000
-Message-ID: <193937.patch.4d88bdcc52c1@nixpkgs.nixlore.dev>
-In-Reply-To: <193937@nixpkgs.nixlore.dev>
-References: <193937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-ch: 2.3.1 -> 2.10.1
+Date: Sat, 01 Oct 2022 16:35:55 +0000
+Message-ID: <193938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937/commits/4d88bdcc52c19333713311adaf6af81b8709fb53
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193938
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/proggyfonts/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
-index 4bcaf31357de..e8881fce3674 100644
---- a/pkgs/data/fonts/proggyfonts/default.nix
-+++ b/pkgs/data/fonts/proggyfonts/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     # compress pcf fonts
-     mkdir -p $out/share/fonts/misc
-     rm Speedy.pcf # duplicated as Speedy11.pcf
-@@ -28,6 +30,8 @@ stdenv.mkDerivation rec {
- 
-     mkfontscale "$out/share/fonts/truetype"
-     mkfontdir   "$out/share/fonts/misc"
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193938
+base-commit: 0490b307e5556a8804e710d0c744d29c80fbce48
