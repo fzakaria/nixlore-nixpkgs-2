@@ -1,43 +1,24 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] libretro.mame{2015,2016}: disable enableParallelBuilding again
-Date: Sat, 01 Oct 2022 16:40:03 +0000
-Message-ID: <193939.patch.5620b7ccad94@nixpkgs.nixlore.dev>
-In-Reply-To: <193939@nixpkgs.nixlore.dev>
-References: <193939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
+Date: Sat, 01 Oct 2022 16:40:30 +0000
+Message-ID: <193939.rc985119873@nixpkgs.nixlore.dev>
+In-Reply-To: <193939.patch.0eadc3bbf285@nixpkgs.nixlore.dev>
+References: <193939@nixpkgs.nixlore.dev> <193939.patch.0eadc3bbf285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939/commits/5620b7ccad9447c8335e56587bcbe7630ab1e592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#discussion_r985119873
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/cores.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -364,6 +364,17 @@ with lib.maintainers; {
+>      shortName = "Kodi";
+>    };
+>  
+> +  libretro = {
+> +    members = [
+> +      aanderse
 
-diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 3d35337cccc9..a26c13b870f7 100644
---- a/pkgs/applications/emulators/retroarch/cores.nix
-+++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -501,6 +501,7 @@ in
-     extraNativeBuildInputs = [ python3 ];
-     extraBuildInputs = [ alsa-lib ];
-     makefile = "Makefile";
-+    enableParallelBuilding = false;
-   };
- 
-   mame2016 = mkLibRetroCore {
-@@ -510,11 +511,7 @@ in
-     extraNativeBuildInputs = [ python3 ];
-     extraBuildInputs = [ alsa-lib ];
-     makeFlags = [ "PYTHON_EXECUTABLE=python3" ];
--    preBuild = ''
--      # Prevent the failure during the parallel building of:
--      # make -C 3rdparty/genie/build/gmake.linux -f genie.make obj/Release/src/host/lua-5.3.0/src/lgc.o
--      mkdir -p 3rdparty/genie/build/gmake.linux/obj/Release/src/host/lua-5.3.0/src
--    '';
-+    enableParallelBuilding = false;
-   };
- 
-   melonds = mkLibRetroCore {
+@aanderse I add you to this team since you're always helping with reviews. If you don't want it just ask me and I can remove your name.
