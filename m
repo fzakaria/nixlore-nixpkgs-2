@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
-Date: Sat, 01 Oct 2022 19:13:00 +0000
-Message-ID: <191369.rc985134688@nixpkgs.nixlore.dev>
-In-Reply-To: <191369.patch.19a47178461e@nixpkgs.nixlore.dev>
-References: <191369@nixpkgs.nixlore.dev> <191369.patch.19a47178461e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
+Date: Sat, 01 Oct 2022 19:18:01 +0000
+Message-ID: <191231.rc985135073@nixpkgs.nixlore.dev>
+In-Reply-To: <191231.rc982798270@nixpkgs.nixlore.dev>
+References: <191231@nixpkgs.nixlore.dev> <191231.rc982798270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r985134688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r985135073
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
-> @@ -62,7 +62,7 @@ let
->        return 1
->      }
->  
-> -    tags=$($version_lister --pname=$pname --attr-path=$attr_path --file="${fileForGitCommands}") || exit 1
-> +    tags=$(sh -c "$version_lister --pname=$pname --attr-path=$attr_path --file=\"${fileForGitCommands}\"") || exit 1
+> diff --git a/nixos/modules/services/networking/birdsitelive.nix b/nixos/modules/services/networking/birdsitelive.nix
+> @@ -0,0 +1,442 @@
+> [...]
+> +        packages = with pkgs; [
+> +          dotnetCorePackages.aspnetcore_3_1
+> +        ];
+> +      };
+> +
+> +      description = "BirdsiteLIVE Twitter to ActivityPub bridge";
+> +      bindsTo = [ "birdsitelive-config.service" ];
+> +      after = [ "birdsitelive-config.service" "network-online.target" "postgresql.service" ];
 
-Why do we need that extra shell here?
+network-online.target does not necessarily mean there is an internet connection, only the link is up and ready. Also it is good practice to list both because network-online.target might be disabled because it is prone to delaying boot.
