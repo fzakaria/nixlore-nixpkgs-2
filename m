@@ -1,37 +1,43 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] libpfm: 4.11.0 -> 4.12.0
+Subject: [PATCH 0/1] pkgsMusl.texinfoInteractive: fix build
 Date: Sat, 01 Oct 2022 14:51:17 +0000
-Message-ID: <193918.patch.0b77dd35985d@nixpkgs.nixlore.dev>
-In-Reply-To: <193918@nixpkgs.nixlore.dev>
-References: <193918@nixpkgs.nixlore.dev>
+Message-ID: <193919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/0b77dd35985d7609e2046f485c942bf43d9f33dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193919
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpfm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This test fails, but only in some environments (glibc). Skip the test outright instead of running it and expecting it to fail.
 
-diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
-index 20c4c0a1c6e2..3006efe9b293 100644
---- a/pkgs/development/libraries/libpfm/default.nix
-+++ b/pkgs/development/libraries/libpfm/default.nix
-@@ -3,12 +3,12 @@
- }:
- 
- stdenv.mkDerivation (rec {
--  version = "4.11.0";
-+  version = "4.12.0";
-   pname = "libpfm";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/perfmon2/libpfm4/${pname}-${version}.tar.gz";
--    sha256 = "1k7yp6xfsglp2b6271r622sjinlbys0dk24n9iiv656y5f3zi9ax";
-+    sha256 = "sha256-SwwfU/OaYVJbab6/UyxoBAwbmE11RKiuCESxPNkeHuQ=";
-   };
- 
-   makeFlags = [
+This fixes pkgsMusl.texinfoInteractive.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193919
+base-commit: 5a199b93eb9811d287277d6a91dc15f9d93d0ead
