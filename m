@@ -1,227 +1,50 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghcHEAD: mv configuration-ghc-{head,9.8.x}.nix
-Date: Sat, 01 Oct 2022 16:19:02 +0000
-Message-ID: <193932.patch.7f0fba24537b@nixpkgs.nixlore.dev>
-In-Reply-To: <193932@nixpkgs.nixlore.dev>
-References: <193932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: enable `imap` extension by default
+Date: Sat, 01 Oct 2022 16:20:34 +0000
+Message-ID: <193925.c1264412084@nixpkgs.nixlore.dev>
+In-Reply-To: <193925@nixpkgs.nixlore.dev>
+References: <193925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193932/commits/7f0fba24537bb7aa580110c70c9a0945f9079562
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193925#issuecomment-1264412084
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC HEAD is a pre basically pre GHC 9.8 (or rather 9.7 something).
-Let's name the configuration like the upcoming release, so we can use it
-immediately when the new release comes out. Instead of keeping the HEAD
-configuration like we used to, we'd create a new (empty) one.
----
- .../configuration-ghc-9.8.x.nix               | 88 +++++++++++++++++++
- .../configuration-ghc-head.nix                | 88 -------------------
- pkgs/top-level/haskell-packages.nix           |  2 +-
- 3 files changed, 89 insertions(+), 89 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
- delete mode 100644 pkgs/development/haskell-modules/configuration-ghc-head.nix
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-new file mode 100644
-index 000000000000..b96526640bb0
---- /dev/null
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -0,0 +1,88 @@
-+##
-+## Caveat: a copy of configuration-ghc-8.6.x.nix with minor changes:
-+##
-+##  1. "8.7" strings
-+##  2. llvm 6
-+##  3. disabled library update: parallel
-+##
-+{ pkgs, haskellLib }:
-+
-+with haskellLib;
-+
-+let
-+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
-+in
-+
-+self: super: {
-+
-+  llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
-+
-+  # Disable GHC core libraries.
-+  array = null;
-+  base = null;
-+  binary = null;
-+  bytestring = null;
-+  Cabal = null;
-+  Cabal-syntax = null;
-+  containers = null;
-+  deepseq = null;
-+  directory = null;
-+  exceptions = null;
-+  filepath = null;
-+  ghc-bignum = null;
-+  ghc-boot = null;
-+  ghc-boot-th = null;
-+  ghc-compact = null;
-+  ghc-heap = null;
-+  ghc-prim = null;
-+  ghci = null;
-+  haskeline = null;
-+  hpc = null;
-+  integer-gmp = null;
-+  libiserv = null;
-+  mtl = null;
-+  parsec = null;
-+  pretty = null;
-+  process = null;
-+  rts = null;
-+  stm = null;
-+  template-haskell = null;
-+  # GHC only builds terminfo if it is a native compiler
-+  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
-+  text = null;
-+  time = null;
-+  transformers = null;
-+  unix = null;
-+  xhtml = null;
-+
-+  # https://github.com/tibbe/unordered-containers/issues/214
-+  unordered-containers = dontCheck super.unordered-containers;
-+
-+  # Test suite does not compile.
-+  data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
-+  dates = doJailbreak super.dates; # base >=4.9 && <4.12
-+  Diff = dontCheck super.Diff;
-+  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
-+  hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
-+  http-api-data = doJailbreak super.http-api-data;
-+  persistent-sqlite = dontCheck super.persistent-sqlite;
-+  system-fileio = dontCheck super.system-fileio;  # avoid dependency on broken "patience"
-+  unicode-transforms = dontCheck super.unicode-transforms;
-+  wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17
-+  RSA = dontCheck super.RSA; # https://github.com/GaloisInc/RSA/issues/14
-+  monad-par = dontCheck super.monad-par;  # https://github.com/simonmar/monad-par/issues/66
-+  github = dontCheck super.github; # hspec upper bound exceeded; https://github.com/phadej/github/pull/341
-+  binary-orphans = dontCheck super.binary-orphans; # tasty upper bound exceeded; https://github.com/phadej/binary-orphans/commit/8ce857226595dd520236ff4c51fa1a45d8387b33
-+
-+  # https://github.com/jgm/skylighting/issues/55
-+  skylighting-core = dontCheck super.skylighting-core;
-+
-+  # Break out of "yaml >=0.10.4.0 && <0.11": https://github.com/commercialhaskell/stack/issues/4485
-+  stack = doJailbreak super.stack;
-+
-+  # https://github.com/fpco/inline-c/pull/131
-+  # and/or https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7739
-+  inline-c-cpp =
-+    (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
-+    super.inline-c-cpp;
-+}
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-head.nix b/pkgs/development/haskell-modules/configuration-ghc-head.nix
-deleted file mode 100644
-index b96526640bb0..000000000000
---- a/pkgs/development/haskell-modules/configuration-ghc-head.nix
-+++ /dev/null
-@@ -1,88 +0,0 @@
--##
--## Caveat: a copy of configuration-ghc-8.6.x.nix with minor changes:
--##
--##  1. "8.7" strings
--##  2. llvm 6
--##  3. disabled library update: parallel
--##
--{ pkgs, haskellLib }:
--
--with haskellLib;
--
--let
--  inherit (pkgs.stdenv.hostPlatform) isDarwin;
--in
--
--self: super: {
--
--  llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
--
--  # Disable GHC core libraries.
--  array = null;
--  base = null;
--  binary = null;
--  bytestring = null;
--  Cabal = null;
--  Cabal-syntax = null;
--  containers = null;
--  deepseq = null;
--  directory = null;
--  exceptions = null;
--  filepath = null;
--  ghc-bignum = null;
--  ghc-boot = null;
--  ghc-boot-th = null;
--  ghc-compact = null;
--  ghc-heap = null;
--  ghc-prim = null;
--  ghci = null;
--  haskeline = null;
--  hpc = null;
--  integer-gmp = null;
--  libiserv = null;
--  mtl = null;
--  parsec = null;
--  pretty = null;
--  process = null;
--  rts = null;
--  stm = null;
--  template-haskell = null;
--  # GHC only builds terminfo if it is a native compiler
--  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
--  text = null;
--  time = null;
--  transformers = null;
--  unix = null;
--  xhtml = null;
--
--  # https://github.com/tibbe/unordered-containers/issues/214
--  unordered-containers = dontCheck super.unordered-containers;
--
--  # Test suite does not compile.
--  data-clist = doJailbreak super.data-clist;  # won't cope with QuickCheck 2.12.x
--  dates = doJailbreak super.dates; # base >=4.9 && <4.12
--  Diff = dontCheck super.Diff;
--  HaTeX = doJailbreak super.HaTeX; # containers >=0.4 && <0.6 is too tight; https://github.com/Daniel-Diaz/HaTeX/issues/126
--  hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
--  http-api-data = doJailbreak super.http-api-data;
--  persistent-sqlite = dontCheck super.persistent-sqlite;
--  system-fileio = dontCheck super.system-fileio;  # avoid dependency on broken "patience"
--  unicode-transforms = dontCheck super.unicode-transforms;
--  wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17
--  RSA = dontCheck super.RSA; # https://github.com/GaloisInc/RSA/issues/14
--  monad-par = dontCheck super.monad-par;  # https://github.com/simonmar/monad-par/issues/66
--  github = dontCheck super.github; # hspec upper bound exceeded; https://github.com/phadej/github/pull/341
--  binary-orphans = dontCheck super.binary-orphans; # tasty upper bound exceeded; https://github.com/phadej/binary-orphans/commit/8ce857226595dd520236ff4c51fa1a45d8387b33
--
--  # https://github.com/jgm/skylighting/issues/55
--  skylighting-core = dontCheck super.skylighting-core;
--
--  # Break out of "yaml >=0.10.4.0 && <0.11": https://github.com/commercialhaskell/stack/issues/4485
--  stack = doJailbreak super.stack;
--
--  # https://github.com/fpco/inline-c/pull/131
--  # and/or https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7739
--  inline-c-cpp =
--    (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
--    super.inline-c-cpp;
--}
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b4beafcfd3c4..6a1c4bcf5db9 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -406,7 +406,7 @@ in {
-     ghcHEAD = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghcHEAD;
-       ghc = bh.compiler.ghcHEAD;
--      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-head.nix { };
-+      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
-     };
- 
-     ghcjs = packages.ghcjs810;
+Looks like the uw-imap doesn't build on `darwin`:
+```
+If you get No such file error messages for files x509.h, ssl.h,
+pem.h, buffer.h, bio.h, and crypto.h, that means that OpenSSL
+is not installed on your system. Either install OpenSSL first
+or build with command: make osx SSLTYPE=none
+`cat CCTYPE` -c `cat CFLAGS` `cat OSCFLAGS` -c osdep.c
+In file included from osdep.c:49:
+In file included from ./env_unix.c:260:
+In file included from ./auths.c:1:
+./kerb_mit.c:30:10: fatal error: 'gssapi/gssapi_generic.h' file not found
+#include <gssapi/gssapi_generic.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[3]: *** [Makefile:926: osdep.o] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f/c-client'
+make[2]: *** [Makefile:591: osx] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f/c-client'
+make[1]: *** [Makefile:688: OSTYPE] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f'
+make: *** [Makefile:427: osx] Error 2
+error: builder for '/nix/store/wkif89sa6zbz001pv78i0zph687dd5iv-uw-imap-2007f.drv' failed with exit code 2;
+       last 10 log lines:
+       > #include <gssapi/gssapi_generic.h>
+       >          ^~~~~~~~~~~~~~~~~~~~~~~~~
+       > 1 error generated.
+       > make[3]: *** [Makefile:926: osdep.o] Error 1
+       > make[3]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f/c-client'
+       > make[2]: *** [Makefile:591: osx] Error 2
+       > make[2]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f/c-client'
+       > make[1]: *** [Makefile:688: OSTYPE] Error 2
+       > make[1]: Leaving directory '/private/tmp/nix-build-uw-imap-2007f.drv-0/imap-2007f'
+       > make: *** [Makefile:427: osx] Error 2
+       For full logs, run 'nix log /nix/store/wkif89sa6zbz001pv78i0zph687dd5iv-uw-imap-2007f.drv'.
+error: 1 dependencies of derivation '/nix/store/lkp364krmw1wksmb720lxs46xhawvrgx-php-imap-8.1.11.drv' failed to build
+```
