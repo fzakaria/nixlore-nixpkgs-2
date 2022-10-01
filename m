@@ -1,35 +1,31 @@
 From: "Curtis John" <admin@curtisrayjohn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] maintainers: add crutonjohn
-Date: Sat, 01 Oct 2022 22:48:05 +0000
-Message-ID: <193995.patch.31dc9f836d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] kns: version tag to unstable
+Date: Sat, 01 Oct 2022 22:48:06 +0000
+Message-ID: <193995.patch.af41e1d01871@nixpkgs.nixlore.dev>
 In-Reply-To: <193995@nixpkgs.nixlore.dev>
 References: <193995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995/commits/31dc9f836d46037919f7b771931c241a0acaf780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995/commits/af41e1d01871ff11c396e1d74be126b508453f15
 X-GitHub-Login: crutonjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/cluster/kns/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2195778492eb..0fd940f61f1f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2832,6 +2832,12 @@
-       fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788";
-     }];
-   };
-+  crutonjohn = {
-+    email = "crutonjohn+nixos@pm.me";
-+    github = "crutonjohn";
-+    githubId = 19677342;
-+    name = "Curtis Ray John";
-+  };
-   cryptix = {
-     email = "cryptix@riseup.net";
-     github = "cryptix";
+diff --git a/pkgs/applications/networking/cluster/kns/default.nix b/pkgs/applications/networking/cluster/kns/default.nix
+index e25528134716..82171498246f 100644
+--- a/pkgs/applications/networking/cluster/kns/default.nix
++++ b/pkgs/applications/networking/cluster/kns/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "kns";
+-  version = "50b6370c88136a580599c913f0fae2cb24981dc1";
++  version = "unstable-2022-03-03";
+ 
+   src = fetchFromGitHub {
+     owner = "blendle";
