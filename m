@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ookla-speedtest: 1.1.1 -> 1.2.0
-Date: Sat, 01 Oct 2022 14:02:10 +0000
-Message-ID: <193867.r1127531599@nixpkgs.nixlore.dev>
-In-Reply-To: <193867@nixpkgs.nixlore.dev>
-References: <193867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.checkseum:_0.3.4_=E2=86=92_0.4.0?=
+Date: Sat, 01 Oct 2022 14:03:07 +0000
+Message-ID: <193737.c1264373971@nixpkgs.nixlore.dev>
+In-Reply-To: <193737@nixpkgs.nixlore.dev>
+References: <193737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193867#pullrequestreview-1127531599
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193737#issuecomment-1264373971
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+I almost believed it was a typo!
