@@ -1,182 +1,109 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] openjpeg: 2.4.0 -> 2.5.0
-Date: Sat, 01 Oct 2022 14:50:43 +0000
-Message-ID: <193918.patch.34dbaede64a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] gst-plugins-bad: patch nvidia runtime paths
+Date: Sat, 01 Oct 2022 14:50:44 +0000
+Message-ID: <193918.patch.d5436fa98677@nixpkgs.nixlore.dev>
 In-Reply-To: <193918@nixpkgs.nixlore.dev>
 References: <193918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/34dbaede64a094d59b04a8e76f366f4da4f396cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/d5436fa98677d5d63cc5597f76d556f3fe655e6d
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/openjpeg/default.nix            | 59 ++++++-------------
- .../fix-cmake-config-includedir.patch         | 44 --------------
- 2 files changed, 18 insertions(+), 85 deletions(-)
- delete mode 100644 pkgs/development/libraries/openjpeg/fix-cmake-config-includedir.patch
+ .../libraries/gstreamer/bad/default.nix       | 10 ++++
+ .../libraries/gstreamer/bad/fix-paths.patch   | 48 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/libraries/gstreamer/bad/fix-paths.patch
 
-diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-index b26738c9ea15..b577bcfed458 100644
---- a/pkgs/development/libraries/openjpeg/default.nix
-+++ b/pkgs/development/libraries/openjpeg/default.nix
-@@ -1,75 +1,50 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config
--, libpng, libtiff, lcms2, jpylyzer
--, mj2Support ? true # MJ2 executables
--, jpwlLibSupport ? true # JPWL library & executables
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
-+, libdeflate, libpng, libtiff, zlib, lcms2, jpylyzer
- , jpipLibSupport ? false # JPIP library & executables
--, jpipServerSupport ? false, curl ? null, fcgi ? null # JPIP Server
--#, opjViewerSupport ? false, wxGTK ? null # OPJViewer executable
-+, jpipServerSupport ? false, curl, fcgi # JPIP Server
-+, opjViewerSupport ? false, wxGTK # OPJViewer executable
- , openjpegJarSupport ? false # Openjpeg jar (Java)
--, jp3dSupport ? true # # JP3D comp
--, thirdPartySupport ? false # Third party libraries - OFF: only build when found, ON: always build
--, testsSupport ? true
--, jdk ? null
-+, jdk
- }:
- 
--assert jpipServerSupport -> jpipLibSupport && curl != null && fcgi != null;
--#assert opjViewerSupport -> (wxGTK != null);
--assert (openjpegJarSupport || jpipLibSupport) -> jdk != null;
--
- let
--  inherit (lib) optional optionals;
-   mkFlag = optSet: flag: "-D${flag}=${if optSet then "ON" else "OFF"}";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "openjpeg";
--  version = "2.4.0"; # don't forget to change passthru.incDir
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "uclouvain";
-     repo = "openjpeg";
-     rev = "v${version}";
--    sha256 = "143dvy5g6v6129lzvl0r8mrgva2fppkn0zl099qmi9yi9l9h7yyf";
-+    sha256 = "sha256-/0o3Fl6/jx5zu854TCqMyOz/8mnEyEC9lpZ6ij/tbHc=";
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index be7509d4cfbf..7d8c3a3ce051 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, substituteAll
+ , meson
+ , ninja
+ , gettext
+@@ -77,6 +78,7 @@
+ , mjpegtools
+ , libGLU
+ , libGL
++, addOpenGLRunpath
+ , libintl
+ , game-music-emu
+ , openssl
+@@ -107,6 +109,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ehHBO1XdHSOG3ZAiGeQcv83ajh4Ko+c4GGyVB0s12k8=";
    };
  
--  patches = [
--    ./fix-cmake-config-includedir.patch
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/uclouvain/openjpeg/pull/1321.patch";
--      sha256 = "1cjpr76nf9g65nqkfnxnjzi3bv7ifbxpc74kxxibh58pzjlp6al8";
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
- 
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_NAME_DIR=\${CMAKE_INSTALL_PREFIX}/lib"
-     "-DBUILD_SHARED_LIBS=ON"
-     "-DBUILD_CODEC=ON"
--    (mkFlag mj2Support "BUILD_MJ2")
--    (mkFlag jpwlLibSupport "BUILD_JPWL")
-+    "-DBUILD_THIRDPARTY=OFF"
-     (mkFlag jpipLibSupport "BUILD_JPIP")
-     (mkFlag jpipServerSupport "BUILD_JPIP_SERVER")
--    #(mkFlag opjViewerSupport "BUILD_VIEWER")
--    "-DBUILD_VIEWER=OFF"
-+    (mkFlag opjViewerSupport "BUILD_VIEWER")
-     (mkFlag openjpegJarSupport "BUILD_JAVA")
--    (mkFlag jp3dSupport "BUILD_JP3D")
--    (mkFlag thirdPartySupport "BUILD_THIRDPARTY")
--    (mkFlag testsSupport "BUILD_TESTING")
--    "-DOPENJPEG_INSTALL_INCLUDE_DIR=${placeholder "dev"}/include/${passthru.incDir}"
--    "-DOPENJPEG_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/${passthru.incDir}"
-+    (mkFlag doCheck "BUILD_TESTING")
-   ];
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  buildInputs = [ ]
--    ++ optionals jpipServerSupport [ curl fcgi ]
--    #++ optional opjViewerSupport wxGTK
--    ++ optional (openjpegJarSupport || jpipLibSupport) jdk;
-+  buildInputs = [ libdeflate libpng libtiff zlib lcms2 ]
-+    ++ lib.optionals jpipServerSupport [ curl fcgi ]
-+    ++ lib.optional opjViewerSupport wxGTK
-+    ++ lib.optional (openjpegJarSupport || jpipLibSupport) jdk;
- 
--  propagatedBuildInputs = [ libpng libtiff lcms2 ];
-+  doCheck = (!stdenv.isAarch64 && !stdenv.hostPlatform.isPower64); # tests fail on aarch64-linux and powerpc64
- 
--  doCheck = (testsSupport && !stdenv.isAarch64 && !stdenv.hostPlatform.isPower64); # tests fail on aarch64-linux and powerpc64
-   checkPhase = ''
-     substituteInPlace ../tools/ctest_scripts/travis-ci.cmake \
-       --replace "JPYLYZER_EXECUTABLE=" "JPYLYZER_EXECUTABLE=\"${jpylyzer}/bin/jpylyzer\" # "
-@@ -77,7 +52,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru = {
--    incDir = "openjpeg-2.4";
-+    incDir = "openjpeg-${lib.versions.majorMinor version}";
-   };
- 
-   meta = with lib; {
-@@ -86,5 +61,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ codyopel ];
-     platforms = platforms.all;
-+    # opj viewer fails to compile with lots of errors, jar requires openjpeg library already compiled and installed
-+    broken = (opjViewerSupport || openjpegJarSupport);
-   };
- }
-diff --git a/pkgs/development/libraries/openjpeg/fix-cmake-config-includedir.patch b/pkgs/development/libraries/openjpeg/fix-cmake-config-includedir.patch
-deleted file mode 100644
-index 21306400dd46..000000000000
---- a/pkgs/development/libraries/openjpeg/fix-cmake-config-includedir.patch
-+++ /dev/null
-@@ -1,44 +0,0 @@
----- a/src/lib/openjp2/libopenjp2.pc.cmake.in
--+++ b/src/lib/openjp2/libopenjp2.pc.cmake.in
--@@ -3,7 +3,7 @@
-- mandir=${prefix}/@OPENJPEG_INSTALL_MAN_DIR@
-- docdir=${prefix}/@OPENJPEG_INSTALL_DOC_DIR@
-- libdir=${prefix}/@OPENJPEG_INSTALL_LIB_DIR@
---includedir=${prefix}/@OPENJPEG_INSTALL_INCLUDE_DIR@
--+includedir=@OPENJPEG_INSTALL_INCLUDE_DIR@
-- 
-- Name: openjp2
-- Description: JPEG2000 library (Part 1 and 2)
----- a/src/lib/openjp3d/libopenjp3d.pc.cmake.in
--+++ b/src/lib/openjp3d/libopenjp3d.pc.cmake.in
--@@ -3,7 +3,7 @@
-- mandir=${prefix}/@OPENJPEG_INSTALL_MAN_DIR@
-- docdir=${prefix}/@OPENJPEG_INSTALL_DOC_DIR@
-- libdir=${prefix}/@OPENJPEG_INSTALL_LIB_DIR@
---includedir=${prefix}/@OPENJPEG_INSTALL_INCLUDE_DIR@
--+includedir=@OPENJPEG_INSTALL_INCLUDE_DIR@
-- 
-- Name: openjp3d
-- Description: JPEG2000 Extensions for three-dimensional data (Part 10)
----- a/src/lib/openjpip/libopenjpip.pc.cmake.in
--+++ b/src/lib/openjpip/libopenjpip.pc.cmake.in
--@@ -3,7 +3,7 @@
-- mandir=${prefix}/@OPENJPEG_INSTALL_MAN_DIR@
-- docdir=${prefix}/@OPENJPEG_INSTALL_DOC_DIR@
-- libdir=${prefix}/@OPENJPEG_INSTALL_LIB_DIR@
---includedir=${prefix}/@OPENJPEG_INSTALL_INCLUDE_DIR@
--+includedir=@OPENJPEG_INSTALL_INCLUDE_DIR@
-- 
-- Name: openjpip
-- Description: JPEG2000 Interactivity tools, APIs and protocols (Part 9)
----- a/src/lib/openjpwl/libopenjpwl.pc.cmake.in
--+++ b/src/lib/openjpwl/libopenjpwl.pc.cmake.in
--@@ -3,7 +3,7 @@
-- mandir=${prefix}/@OPENJPEG_INSTALL_MAN_DIR@
-- docdir=${prefix}/@OPENJPEG_INSTALL_DOC_DIR@
-- libdir=${prefix}/@OPENJPEG_INSTALL_LIB_DIR@
---includedir=${prefix}/@OPENJPEG_INSTALL_INCLUDE_DIR@
--+includedir=@OPENJPEG_INSTALL_INCLUDE_DIR@
-- 
-- Name: openjpwl
-- Description: JPEG2000 Wireless library (Part 11)
++  patches = [
++    # Add fallback paths for nvidia userspace libraries
++    (substituteAll {
++      src = ./fix-paths.patch;
++      inherit (addOpenGLRunpath) driverLink;
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+diff --git a/pkgs/development/libraries/gstreamer/bad/fix-paths.patch b/pkgs/development/libraries/gstreamer/bad/fix-paths.patch
+new file mode 100644
+index 000000000000..dfb8f5462c45
+--- /dev/null
++++ b/pkgs/development/libraries/gstreamer/bad/fix-paths.patch
+@@ -0,0 +1,48 @@
++diff --git a/sys/nvcodec/gstcudaloader.c b/sys/nvcodec/gstcudaloader.c
++index 4223ba1fbd..ca8bb5ceb1 100644
++--- a/sys/nvcodec/gstcudaloader.c
+++++ b/sys/nvcodec/gstcudaloader.c
++@@ -135,6 +135,11 @@ gst_cuda_load_library (void)
++     return TRUE;
++ 
++   module = g_module_open (filename, G_MODULE_BIND_LAZY);
+++
+++  if (module == NULL) {
+++    module = g_module_open("@driverLink@/lib/" CUDA_LIBNAME, G_MODULE_BIND_LAZY);
+++  }
+++
++   if (module == NULL) {
++     GST_WARNING ("Could not open library %s, %s", filename, g_module_error ());
++     return FALSE;
++diff --git a/sys/nvcodec/gstcuvidloader.c b/sys/nvcodec/gstcuvidloader.c
++index 3c7505ca36..eeb376fa80 100644
++--- a/sys/nvcodec/gstcuvidloader.c
+++++ b/sys/nvcodec/gstcuvidloader.c
++@@ -85,6 +85,11 @@ gst_cuvid_load_library (guint api_major_ver, guint api_minor_ver)
++     return TRUE;
++ 
++   module = g_module_open (filename, G_MODULE_BIND_LAZY);
+++
+++  if (module == NULL) {
+++    module = g_module_open ("@driverLink@/lib/" NVCUVID_LIBNAME, G_MODULE_BIND_LAZY);
+++  }
+++
++   if (module == NULL) {
++     GST_WARNING ("Could not open library %s, %s", filename, g_module_error ());
++     return FALSE;
++diff --git a/sys/nvcodec/gstnvenc.c b/sys/nvcodec/gstnvenc.c
++index 19637671ad..39858ccdee 100644
++--- a/sys/nvcodec/gstnvenc.c
+++++ b/sys/nvcodec/gstnvenc.c
++@@ -874,6 +874,11 @@ gst_nvenc_load_library (guint * api_major_ver, guint * api_minor_ver)
++   };
++ 
++   module = g_module_open (NVENC_LIBRARY_NAME, G_MODULE_BIND_LAZY);
+++
+++  if (module == NULL) {
+++    module = g_module_open ("@driverLink@/lib/" NVENC_LIBRARY_NAME, G_MODULE_BIND_LAZY);
+++  }
+++
++   if (module == NULL) {
++     GST_WARNING ("Could not open library %s, %s",
++         NVENC_LIBRARY_NAME, g_module_error ());
