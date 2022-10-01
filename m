@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
-Date: Fri, 30 Sep 2022 16:59:21 +0000
-Message-ID: <189028.c1263807653@nixpkgs.nixlore.dev>
-In-Reply-To: <189028@nixpkgs.nixlore.dev>
-References: <189028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novnc: correctly install and point to `websockify`
+Date: Sat, 01 Oct 2022 01:26:45 +0000
+Message-ID: <188901.c1264188041@nixpkgs.nixlore.dev>
+In-Reply-To: <188901@nixpkgs.nixlore.dev>
+References: <188901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#issuecomment-1263807653
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188901#issuecomment-1264188041
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I have adopted the patch strategy.
-It should be ok now.
-
-@SomeoneSerge could you please test on your system ?
+Next time you can concentrate related commits in a single PR.
