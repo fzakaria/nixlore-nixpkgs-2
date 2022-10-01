@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aesara: 2.7.9 -> 2.8.4
-Date: Thu, 29 Sep 2022 22:15:54 +0000
-Message-ID: <191000.closed.1664489754@nixpkgs.nixlore.dev>
-In-Reply-To: <191000@nixpkgs.nixlore.dev>
-References: <191000@nixpkgs.nixlore.dev>
+Subject: Re: Package wxGTK32
+Date: Sat, 01 Oct 2022 20:58:06 +0000
+Message-ID: <190946.closed.1664657886@nixpkgs.nixlore.dev>
+In-Reply-To: <190946@nixpkgs.nixlore.dev>
+References: <190946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191000
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
