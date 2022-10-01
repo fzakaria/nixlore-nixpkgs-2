@@ -1,15 +1,15 @@
 From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
-Date: Sat, 01 Oct 2022 13:29:07 +0000
-Message-ID: <193903.c1264366324@nixpkgs.nixlore.dev>
+Date: Sat, 01 Oct 2022 13:29:19 +0000
+Message-ID: <193903.c1264366362@nixpkgs.nixlore.dev>
 In-Reply-To: <193903@nixpkgs.nixlore.dev>
 References: <193903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1264366324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1264366362
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another simple fix would be to have `buildVimPlugin` take `pname ? name`
+yeah, I think that would be the most simple fix
