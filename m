@@ -1,26 +1,16 @@
-From: "xave" <xave@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing Package: DNGLab - A camera RAW to DNG file format converter
-Date: Sat, 01 Oct 2022 19:08:31 +0000
-Message-ID: <193967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules-new: bring over changes from recent nix-cl
+Date: Sat, 01 Oct 2022 19:11:09 +0000
+Message-ID: <193754.c1264457191@nixpkgs.nixlore.dev>
+In-Reply-To: <193754@nixpkgs.nixlore.dev>
+References: <193754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193967
-X-GitHub-Login: xave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193754#issuecomment-1264457191
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-DNGLab - A camera RAW to DNG file format converter
-
-Command line tool to convert camera RAW files to Digital Negative Format (DNG).
-
-**Metadata**
-
-* homepage URL: n/a
-* source URL: https://github.com/dnglab/dnglab
-* license: GNU Lesser General Public License v2.1
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/193967
+The top two "problematic dependencies" here: https://malob.github.io/nix-review-tools-reports/nixpkgs:trunk/nixpkgs_trunk_1782855.html
+might be lower-hanging fruit to fix something like a hundred per platform.
