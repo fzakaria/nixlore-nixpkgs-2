@@ -1,51 +1,39 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] libsForQt5.kweathercore: 0.5 -> 0.6
-Date: Sat, 01 Oct 2022 06:04:11 +0000
-Message-ID: <193858.patch.71ba09e60e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] kirigami-addons: 21.05 -> 0.4
+Date: Sat, 01 Oct 2022 06:04:12 +0000
+Message-ID: <193858.patch.19e66a67b0b1@nixpkgs.nixlore.dev>
 In-Reply-To: <193858@nixpkgs.nixlore.dev>
 References: <193858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193858/commits/71ba09e60e192239f9734d33812453d2e72380bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193858/commits/19e66a67b0b1090b0d9c9623a688465efe4a428f
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #150010
 ---
- pkgs/development/libraries/kweathercore/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/kirigami-addons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kweathercore/default.nix b/pkgs/development/libraries/kweathercore/default.nix
-index f3617059f1e7..e0e804c11018 100644
---- a/pkgs/development/libraries/kweathercore/default.nix
-+++ b/pkgs/development/libraries/kweathercore/default.nix
-@@ -2,23 +2,25 @@
- , lib
- , fetchFromGitLab
- , extra-cmake-modules
-+, kholidays
- , ki18n
- , qtlocation
- }:
+diff --git a/pkgs/development/libraries/kirigami-addons/default.nix b/pkgs/development/libraries/kirigami-addons/default.nix
+index 3af1c44bf885..3ccde40b751b 100644
+--- a/pkgs/development/libraries/kirigami-addons/default.nix
++++ b/pkgs/development/libraries/kirigami-addons/default.nix
+@@ -12,14 +12,14 @@
  
  mkDerivation rec {
-   pname = "kweathercore";
--  version = "0.5";
-+  version = "0.6";
+   pname = "kirigami-addons";
+-  version = "21.05";
++  version = "0.4";
  
    src = fetchFromGitLab {
      domain = "invent.kde.org";
      owner = "libraries";
      repo = pname;
      rev = "v${version}";
--    sha256 = "08ipabskhsbspkzzdlpwl89r070q8d0vc9500ma6d5i9fnpmkz6d";
-+    sha256 = "sha256-LIgUSXKHcRqcBwGTRxU5Z4eHuWmPLerorlrnI6Cf9k4=";
+-    sha256 = "0pwkpag15mvzhd3hvdwx0a8ajwq9j30r6069vsx85bagnag3zanh";
++    sha256 = "sha256-3RPOab10kLcMVBngcRILDXbhOBI/BhjkMZqWVC0IPlM=";
    };
  
-   buildInputs = [
-+    kholidays
-     ki18n
-     qtlocation
-   ];
+   nativeBuildInputs = [
