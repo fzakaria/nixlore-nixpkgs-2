@@ -1,42 +1,56 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pactorio: 0.5.2 -> 0.6.0
-Date: Sat, 01 Oct 2022 23:14:48 +0000
-Message-ID: <193998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pactorio: 0.5.2 -> 0.6.0
+Date: Sat, 01 Oct 2022 23:14:49 +0000
+Message-ID: <193998.patch.ee2d4e689f02@nixpkgs.nixlore.dev>
+In-Reply-To: <193998@nixpkgs.nixlore.dev>
+References: <193998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193998/commits/ee2d4e689f02e64591745d4620a39d6ddefa0f54
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/figsoda/pactorio/compare/v0.5.2...v0.6.0
-https://github.com/figsoda/pactorio/blob/v0.6.0/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193998
-base-commit: 7446e0b9ff66506be32c476aba8b39b90c958c1f
+ pkgs/development/tools/pactorio/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/pactorio/default.nix b/pkgs/development/tools/pactorio/default.nix
+index e9ff420eea29..5d7558669045 100644
+--- a/pkgs/development/tools/pactorio/default.nix
++++ b/pkgs/development/tools/pactorio/default.nix
+@@ -10,27 +10,27 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pactorio";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "figsoda";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tRmchXDg8flvByjg6GLwwdwQgp/5NdZIgnjYgPLcLP8=";
++    sha256 = "sha256-3+irejeDltf7x+gyJxWBgvPgpQx5uU3DewU23Z4Nr/A=";
+   };
+ 
+-  cargoSha256 = "sha256-FIn+6wflDAjshP2Vz/rXRTrrjPQFW63XtXo8hBHMdkg=";
++  cargoSha256 = "sha256-sAFsG+EPSmvPDFR9R0fZ5f+y/PXVpTJlMzL61vwf4SY=";
+ 
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+   buildInputs = [ bzip2 ] ++ lib.optional stdenv.isDarwin Security;
+ 
+   postInstall = ''
+-    completions=($releaseDir/build/pactorio-*/out/completions)
+-    installShellCompletion $completions/pactorio.{bash,fish} --zsh $completions/_pactorio
++    installManPage artifacts/pactorio.1
++    installShellCompletion artifacts/pactorio.{bash,fish} --zsh artifacts/_pactorio
+   '';
+ 
+-  GEN_COMPLETIONS = 1;
++  GEN_ARTIFACTS = "artifacts";
+ 
+   meta = with lib; {
+     description = "Mod packager for factorio";
