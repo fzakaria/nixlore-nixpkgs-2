@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Allow to (un)define _FORTIFY_SOURCE to make ASan works.
-Date: Sat, 01 Oct 2022 07:32:38 +0000
-Message-ID: <191192.c1264277298@nixpkgs.nixlore.dev>
-In-Reply-To: <191192@nixpkgs.nixlore.dev>
-References: <191192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.38.9 -> 0.39.0
+Date: Sat, 01 Oct 2022 07:52:40 +0000
+Message-ID: <191449.rc985066482@nixpkgs.nixlore.dev>
+In-Reply-To: <191449.rc985062266@nixpkgs.nixlore.dev>
+References: <191449@nixpkgs.nixlore.dev> <191449.rc985062266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191192#issuecomment-1264277298
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191449#discussion_r985066482
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed https://github.com/NixOS/nixpkgs/pull/193871 to set it in a `-Werror`-friendly mode.
+> diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>      owner = "gruntwork-io";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-rfAVgnFAxEguFuY+Gfe/T0NcsD6LmPSquxuTR0bRqXQ=";
+> +    sha256 = "sha256-Y8t5rThkPD3FzY25L2lOIvktU5+NwBZtq9Pn3VzQQf4=";
+>    };
+>  
+>    vendorSha256 = "sha256-CqImT90jFFLi6XR7jfzFKwhnCHK6B+aM+Ba/L+G3bEg=";
+
+Okay, thanks for checking.
