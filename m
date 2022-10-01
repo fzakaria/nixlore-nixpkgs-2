@@ -1,15 +1,24 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils.packdir: better merge of plugins
-Date: Sat, 01 Oct 2022 22:27:04 +0000
-Message-ID: <193323.c1264496701@nixpkgs.nixlore.dev>
-In-Reply-To: <193323@nixpkgs.nixlore.dev>
-References: <193323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dirstalk: init at 1.3.3
+Date: Sat, 01 Oct 2022 22:27:30 +0000
+Message-ID: <193308.rc985151585@nixpkgs.nixlore.dev>
+In-Reply-To: <193308.rc982908656@nixpkgs.nixlore.dev>
+References: <193308@nixpkgs.nixlore.dev> <193308.rc982908656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193323#issuecomment-1264496701
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193308#discussion_r985151585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I already fixed it by adding pname/version. Just wanted to make sure this was intended. If everything is supposed to have a pname then this change is fine :)
+> diff --git a/pkgs/tools/security/dirstalk/default.nix b/pkgs/tools/security/dirstalk/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoModule rec {
+
+I will skip the "BuildTime" entry as it doesn't really add value.
