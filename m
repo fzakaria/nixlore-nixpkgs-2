@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree: 2.0.2 -> 2.0.4
-Date: Sat, 01 Oct 2022 11:40:54 +0000
-Message-ID: <193826.merged.1664624454@nixpkgs.nixlore.dev>
-In-Reply-To: <193826@nixpkgs.nixlore.dev>
-References: <193826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvterm-neovim: 0.1.3 -> 0.3
+Date: Sat, 01 Oct 2022 11:41:01 +0000
+Message-ID: <193677.c1264337972@nixpkgs.nixlore.dev>
+In-Reply-To: <193677@nixpkgs.nixlore.dev>
+References: <193677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193826
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193677#issuecomment-1264337972
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 514ac71539601ece497a66dea5ecb8b172d8d6e5.
+no pb, it's not like it's a huge PR ^^
