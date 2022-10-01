@@ -1,26 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdsh: Fix building on aarch64-darwin
-Date: Sat, 01 Oct 2022 16:07:32 +0000
-Message-ID: <193232.rc985116490@nixpkgs.nixlore.dev>
-In-Reply-To: <193232.patch.749fb432008e@nixpkgs.nixlore.dev>
-References: <193232@nixpkgs.nixlore.dev> <193232.patch.749fb432008e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.1.0 -> 1.2.0
+Date: Sat, 01 Oct 2022 17:26:12 +0000
+Message-ID: <193095.merged.1664645172@nixpkgs.nixlore.dev>
+In-Reply-To: <193095@nixpkgs.nixlore.dev>
+References: <193095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193232#discussion_r985116490
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pdsh/default.nix b/pkgs/tools/networking/pdsh/default.nix
-> @@ -12,6 +12,13 @@ stdenv.mkDerivation rec {
->    buildInputs = [ perl readline ssh ]
->      ++ (lib.optional slurmSupport slurm);
->  
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  # Do not use git to derive a version.
-> +  postPatch = ''
-> +    sed -i 's/m4_esyscmd(\[git describe.*/[${version}])/' configure.ac
-
-This postPatch hunk seems unrelated to the commit topic. Split into a new commit?
+Merged into master as efbcfc67591e4fbdfa8c52aa99a1129976f69a50.
