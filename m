@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
-Date: Sat, 01 Oct 2022 13:29:19 +0000
-Message-ID: <193903.c1264366362@nixpkgs.nixlore.dev>
-In-Reply-To: <193903@nixpkgs.nixlore.dev>
-References: <193903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcast: Add macos support
+Date: Sat, 01 Oct 2022 13:32:56 +0000
+Message-ID: <193595.c1264367203@nixpkgs.nixlore.dev>
+In-Reply-To: <193595@nixpkgs.nixlore.dev>
+References: <193595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1264366362
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193595#issuecomment-1264367203
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, I think that would be the most simple fix
+Ooops :) I just pushed a fix
