@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire, unable to set up filter chain via configuration.nix
-Date: Sat, 01 Oct 2022 15:14:36 +0000
-Message-ID: <193176.c1264394687@nixpkgs.nixlore.dev>
-In-Reply-To: <193176@nixpkgs.nixlore.dev>
-References: <193176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 78 fonts: Fix build after #173430 changed postFetch semantics
+Date: Sat, 01 Oct 2022 15:15:30 +0000
+Message-ID: <193478.c1264394909@nixpkgs.nixlore.dev>
+In-Reply-To: <193478@nixpkgs.nixlore.dev>
+References: <193478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193176#issuecomment-1264394687
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193478#issuecomment-1264394909
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wnxkiv85 That log fragment you posted says that it hasn't loaded `libpipewire-module-protocol-native` yet, and filter-chain depends on that. It used to be a very common issue that you had to have the modules listed in your config in a specific order but I got the impression that they had removed that limitation.
-
-Maybe that is what the regression is about. The separate config fragments presumably get processed only after the main config file so the dependencies are already loaded.
+I don't understand why extracting everything into $out and then removing and re-arranging things already in $out is preferable to directly extracting only the desired content exactly where it should go.  It's extra I/O, it's more complex to read and understand, and it's more likey to require updating as the contents of these archives change over time.
