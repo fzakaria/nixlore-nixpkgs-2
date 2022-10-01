@@ -1,27 +1,27 @@
 From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] karma: init at 0.108
-Date: Sat, 01 Oct 2022 19:22:24 +0000
-Message-ID: <191922.rc985135489@nixpkgs.nixlore.dev>
-In-Reply-To: <191922.rc984501447@nixpkgs.nixlore.dev>
-References: <191922@nixpkgs.nixlore.dev> <191922.rc984501447@nixpkgs.nixlore.dev>
+Date: Sat, 01 Oct 2022 19:22:31 +0000
+Message-ID: <191922.rc985135511@nixpkgs.nixlore.dev>
+In-Reply-To: <191922.rc984502613@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev> <191922.rc984502613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985135489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985135511
 X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/karma/generate-dependencies.sh b/pkgs/servers/monitoring/karma/generate-dependencies.sh
-> @@ -0,0 +1,27 @@
+> diff --git a/nixos/modules/services/monitoring/karma.nix b/nixos/modules/services/monitoring/karma.nix
+> @@ -0,0 +1,179 @@
 > [...]
-> +wget -O ./package.json https://raw.githubusercontent.com/prymitive/karma/v$version/ui/package.json
+> +      example = [
+> +        "--alertmanager.timeout 10s"
+> +      ];
+> +    };
 > +
-> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package.json
-> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package-lock.json
-> +
-> +node2nix --development -l ./package-lock.json -i ./package.json -o ./node-packages.nix -c ./node-composition.nix -e ./node-env.nix
-> +
-> +sed -i -e 's/nodejs-12_x/nodejs-18_x/g' ./node-composition.nix
+> +    address = mkOption {
+> +      type = types.str;
+> +      default = "0.0.0.0";
 
-Should I include it in this PR or create a new one for that?
+The upstream author does recommend using this behind a reverse proxy like nginx, makes sense. I'll change it.
