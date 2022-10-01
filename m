@@ -1,81 +1,45 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] maintainers: add libretro team, use it in retroarch/libretro
-Date: Sat, 01 Oct 2022 16:39:55 +0000
-Message-ID: <193939.patch.0eadc3bbf285@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] libretro: remove unnecessary code
+Date: Sat, 01 Oct 2022 16:39:56 +0000
+Message-ID: <193939.patch.49bc117c6c0d@nixpkgs.nixlore.dev>
 In-Reply-To: <193939@nixpkgs.nixlore.dev>
 References: <193939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939/commits/0eadc3bbf285bd6d66ff2071047148534668b563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939/commits/49bc117c6c0d35812065e9895632c2bac8163d2b
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix                         | 11 +++++++++++
- nixos/tests/retroarch.nix                         |  2 +-
- pkgs/applications/emulators/retroarch/cores.nix   |  2 +-
- pkgs/applications/emulators/retroarch/default.nix |  2 +-
- 4 files changed, 14 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/retroarch/cores.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index fbd7972cb2bb..86e8db34c14a 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -364,6 +364,17 @@ with lib.maintainers; {
-     shortName = "Kodi";
-   };
- 
-+  libretro = {
-+    members = [
-+      aanderse
-+      edwtjo
-+      MP2E
-+      thiagokokada
-+    ];
-+    scope = "Maintain Libretro, RetroArch and related packages.";
-+    shortName = "Libretro";
-+  };
-+
-   linux-kernel = {
-     members = [
-       TredwellGit
-diff --git a/nixos/tests/retroarch.nix b/nixos/tests/retroarch.nix
-index 877995486225..f4bf232ea725 100644
---- a/nixos/tests/retroarch.nix
-+++ b/nixos/tests/retroarch.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
- 
-   {
-     name = "retroarch";
--    meta = with pkgs.lib.maintainers; { maintainers = [ j0hax ]; };
-+    meta = with pkgs.lib; { maintainers = teams.libretro.members ++ [ maintainers.j0hax ]; };
- 
-     nodes.machine = { ... }:
- 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index aa4ba17aa21f..d609c1af525f 100644
+index d609c1af525f..1ee2d5b0d60d 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -112,7 +112,7 @@ let
-         meta = with lib; {
-           inherit broken description license platforms;
-           homepage = "https://www.libretro.com/";
--          maintainers = with maintainers; [ edwtjo hrdinka MP2E thiagokokada ];
-+          maintainers = with maintainers; teams.libretro.members ++ [ hrdinka ];
-         };
-       }) // builtins.removeAttrs args [ "core" "src" "description" "license" "makeFlags" ]
-     );
-diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
-index 3dd8bfdf2b76..2e929debc34b 100644
---- a/pkgs/applications/emulators/retroarch/default.nix
-+++ b/pkgs/applications/emulators/retroarch/default.nix
-@@ -144,6 +144,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     changelog = "https://github.com/libretro/RetroArch/blob/v${version}/CHANGES.md";
--    maintainers = with maintainers; [ MP2E edwtjo matthewbauer kolbycrouch thiagokokada ];
-+    maintainers = with maintainers; teams.libretro.members ++ [ matthewbauer kolbycrouch ];
+@@ -450,9 +450,9 @@ in
+     core = "hatari";
+     description = "Port of Hatari to libretro";
+     license = lib.licenses.gpl2Only;
+-    extraBuildInputs = [ zlib ];
+     extraNativeBuildInputs = [ which ];
+     dontConfigure = true;
++    # zlib is already included in mkLibRetroCore as buildInputs
+     makeFlags = [ "EXTERNAL_ZLIB=1" ];
    };
- }
+ 
+@@ -515,11 +515,6 @@ in
+     extraNativeBuildInputs = [ python3 ];
+     extraBuildInputs = [ alsa-lib ];
+     makeFlags = [ "PYTHON_EXECUTABLE=python3" ];
+-    postPatch = ''
+-      # Prevent the failure during the parallel building of:
+-      # make -C 3rdparty/genie/build/gmake.linux -f genie.make obj/Release/src/host/lua-5.3.0/src/lgc.o
+-      mkdir -p 3rdparty/genie/build/gmake.linux/obj/Release/src/host/lua-5.3.0/src
+-    '';
+     enableParallelBuilding = false;
+   };
+ 
