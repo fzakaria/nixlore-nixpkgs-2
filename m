@@ -1,45 +1,21 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.libxcrypt: fix build
-Date: Sat, 01 Oct 2022 14:25:08 +0000
-Message-ID: <193913.patch.ff8794f1b56c@nixpkgs.nixlore.dev>
-In-Reply-To: <193913@nixpkgs.nixlore.dev>
-References: <193913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aioswitcher: 3.0.0 -> 3.0.3
+Date: Sat, 01 Oct 2022 14:28:52 +0000
+Message-ID: <193899.c1264381973@nixpkgs.nixlore.dev>
+In-Reply-To: <193899@nixpkgs.nixlore.dev>
+References: <193899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193913/commits/ff8794f1b56cc756ecd17787bebc4ba2bf03a168
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193899#issuecomment-1264381973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxcrypt/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 193899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 782655ef5ee0..eadf6f91e1e0 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, perl }:
-+{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, perl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "libxcrypt";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Ohf+RCOXnoCxAFnXXV9e2TCqpfZziQl+FGJTGDSQTF0=";
-   };
- 
-+  patches = [
-+    # Fix for tests on musl is being upstreamed:
-+    # https://github.com/besser82/libxcrypt/pull/157
-+    # Applied in all environments to prevent patchrot
-+    (fetchpatch {
-+      url = "https://github.com/besser82/libxcrypt/commit/a4228faa0b96986abc076125cf97d352a063d92f.patch";
-+      sha256 = "sha256-iGNz8eer6OkA0yR74WisE6GbFTYyXKw7koXl/R7DhVE=";
-+    })
-+  ];
-+
-   preConfigure = ''
-     patchShebangs autogen.sh
-     ./autogen.sh
+  3 packages built:
+
+- home-assistant-component-tests.switcher_kis
+- python310Packages.aioswitcher
+- python39Packages.aioswitcher
