@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calls: 42.0 -> 43.0
-Date: Sat, 01 Oct 2022 09:52:52 +0000
-Message-ID: <192611.r1127510462@nixpkgs.nixlore.dev>
-In-Reply-To: <192611@nixpkgs.nixlore.dev>
-References: <192611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tipa: rename name to pname&version
+Date: Sat, 01 Oct 2022 10:01:36 +0000
+Message-ID: <192722.merged.1664618496@nixpkgs.nixlore.dev>
+In-Reply-To: <192722@nixpkgs.nixlore.dev>
+References: <192722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192611#pullrequestreview-1127510462
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192722
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks okay, did not test.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into master as b746456c6f6ef8404ef6011df5eceba8644c49a9.
