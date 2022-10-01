@@ -1,43 +1,32 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "David Baynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] goimapnotify: Add darwin to platforms
-Date: Sat, 01 Oct 2022 00:49:01 +0000
-Message-ID: <193797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] goimapnotify: Add darwin to platforms
+Date: Sat, 01 Oct 2022 00:49:02 +0000
+Message-ID: <193797.patch.6126aee18695@nixpkgs.nixlore.dev>
+In-Reply-To: <193797@nixpkgs.nixlore.dev>
+References: <193797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193797/commits/6126aee1869530886f52afe3ebed44c6faf3a675
 X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The program builds and runs on macos.
-
-###### Description of changes
-
-I've just enabled darwin platforms in the metadata. This should be fine to backport, too.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193797
-base-commit: 3b5295131d4504fa422c45c08c808bf9da656476
+ pkgs/tools/networking/goimapnotify/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
+index c2581fe3485b..4193768c3110 100644
+--- a/pkgs/tools/networking/goimapnotify/default.nix
++++ b/pkgs/tools/networking/goimapnotify/default.nix
+@@ -24,7 +24,7 @@ buildGoModule rec {
+       "Execute scripts on IMAP mailbox changes (new/deleted/updated messages) using IDLE";
+     homepage = "https://gitlab.com/shackra/goimapnotify";
+     license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ wohanley ];
+   };
+ }
