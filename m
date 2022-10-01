@@ -1,39 +1,72 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kuttl: 0.11.1 -> 0.13.0
-Date: Sat, 01 Oct 2022 02:52:59 +0000
-Message-ID: <193823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kuttl: 0.11.1 -> 0.13.0
+Date: Sat, 01 Oct 2022 02:53:00 +0000
+Message-ID: <193823.patch.f9736adfb1cf@nixpkgs.nixlore.dev>
+In-Reply-To: <193823@nixpkgs.nixlore.dev>
+References: <193823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193823/commits/f9736adfb1cfce39474550a4c330c636cfad8c1f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193823
-base-commit: 218e2d183b700240314736c47150cbef7701e386
+ .../networking/cluster/kuttl/default.nix        | 17 +++++++++--------
+ pkgs/top-level/all-packages.nix                 |  5 +----
+ 2 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kuttl/default.nix b/pkgs/applications/networking/cluster/kuttl/default.nix
+index 13a16c6c50c2..5e6ca3a874eb 100644
+--- a/pkgs/applications/networking/cluster/kuttl/default.nix
++++ b/pkgs/applications/networking/cluster/kuttl/default.nix
+@@ -1,23 +1,24 @@
+-{ lib, buildGoModule, fetchFromGitHub}:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "kuttl";
+-  version = "0.11.1";
++  version = "0.13.0";
+   cli = "kubectl-kuttl";
+ 
+   src = fetchFromGitHub {
+-    owner  = "kudobuilder";
+-    repo   = "kuttl";
+-    rev    = "v${version}";
+-    sha256 = "sha256-jvearvhl2fQV5OOVmvf3C4MjE//wkVs8Ly9BIwv15/8=";
++    owner = "kudobuilder";
++    repo = "kuttl";
++    rev = "v${version}";
++    sha256 = "sha256-liuP8ALcPxbU+hZ54KDFj2r2yZpAbVago0IxIv52N3o=";
+   };
+ 
+-  vendorSha256 = "sha256-EytHUfr6RbgXowYlfuajvNt9VwmGmvw9TBRtwYMAIh4=";
++  vendorSha256 = "sha256-u8Ezk78CrAhSeeMVXj09/Hiegtx+ZNKlr/Fg0O7+iOY=";
+ 
+   subPackages = [ "cmd/kubectl-kuttl" ];
+ 
+   ldflags = [
+-    "-s" "-w"
++    "-s"
++    "-w"
+     "-X github.com/kudobuilder/kuttl/pkg/version.gitVersion=${version}"
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 759468f99774..2a17bafad300 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29268,10 +29268,7 @@ with pkgs;
+ 
+   kubebuilder = callPackage ../applications/networking/cluster/kubebuilder { };
+ 
+-  kuttl = callPackage ../applications/networking/cluster/kuttl {
+-    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
+-    buildGoModule = buildGo117Module;
+-  };
++  kuttl = callPackage ../applications/networking/cluster/kuttl { };
+ 
+   kubectl-doctor = callPackage ../applications/networking/cluster/kubectl-doctor {
+     # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
