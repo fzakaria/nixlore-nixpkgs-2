@@ -1,41 +1,76 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocp-index: 1.3.3 -> 1.3.4
-Date: Sat, 01 Oct 2022 12:24:16 +0000
-Message-ID: <193898.c1264349716@nixpkgs.nixlore.dev>
-In-Reply-To: <193898@nixpkgs.nixlore.dev>
-References: <193898@nixpkgs.nixlore.dev>
+Subject: shallot: Segmentation fault
+Date: Sat, 01 Oct 2022 12:27:54 +0000
+Message-ID: <193900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193898#issuecomment-1264349716
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193900
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `ocaml-top`; here is a possible patch:
+### Describe the bug
+shallot throws segfault
 
-~~~
---- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-@@ -4,8 +4,6 @@ with ocamlPackages; buildDunePackage rec {
-   pname = "ocaml-top";
-   version = "1.2.0-rc";
+### Steps To Reproduce
 
--  useDune2 = true;
--
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "ocaml-top";
-@@ -15,6 +13,11 @@ with ocamlPackages; buildDunePackage rec {
+```console
+$ nix-shell -p shallot
 
-   buildInputs = [ ncurses ocp-build lablgtk3-sourceview3 ocp-index ];
+$ shallot somepattern
+Segmentation fault (core dumped)
+```
 
-+  postPatch = ''
-+    substituteInPlace src/completion.ml \
-+    --replace 'LibIndex.load ' 'LibIndex.load ~qualify:false '
-+  '';
-+
-   configurePhase = ''
-     export TERM=xterm
-     ocp-build -init
-~~~
+### Expected behavior
+shallot should generate onion hostnames
+
+### Workaround
+
+https://github.com/search?q=vanity+onion
+
+https://github.com/cathugger/mkp224o
+
+https://github.com/rdkr/oniongen-go (not in nixpkgs)
+
+eschalot 1.2.0 is outdated (produces the old V2 onion address format)
+
+### Additional context
+
+#28715
+#175248
+
+### Notify maintainers
+
+no maintainers
+
+`pkgs/tools/misc/shallot/default.nix`
+
+```nix
+
+  meta = {
+    description = "Allows you to create customized .onion addresses for your hidden service";
+
+    license = lib.licenses.mit;
+    homepage = "https://github.com/katmagic/Shallot";
+    platforms = lib.platforms.linux;
+  };
+```
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.67, NixOS, 22.05 (Quokka), 22.05.20220915.178fea1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(user): `""`
+ - channels(root): `"nixpkgs-unstable-e9545762b032559c27d8ec9141ed63ceca1aa1ac"`
+ - nixpkgs: `/nix/store/k6h78frhk0w6ll4w7dfdh7fa5y0kdxkq-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193900
