@@ -1,34 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
-Date: Sat, 01 Oct 2022 19:22:13 +0000
-Message-ID: <191231.rc985135479@nixpkgs.nixlore.dev>
-In-Reply-To: <191231.patch.4b060d7bb940@nixpkgs.nixlore.dev>
-References: <191231@nixpkgs.nixlore.dev> <191231.patch.4b060d7bb940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
+Date: Sat, 01 Oct 2022 19:22:47 +0000
+Message-ID: <191369.rc985135538@nixpkgs.nixlore.dev>
+In-Reply-To: <191369.rc985134688@nixpkgs.nixlore.dev>
+References: <191369@nixpkgs.nixlore.dev> <191369.rc985134688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r985135479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r985135538
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/birdsitelive.nix b/nixos/modules/services/web-apps/birdsitelive.nix
-> @@ -0,0 +1,447 @@
-> [...]
-> +      else
-> +        builtins.toJSON v;
-> +    in toJsonSec' { };
-> +
-> +  configFile = pkgs.runCommand "appsettings.json" {
-> +      value = toJsonSec cfg.settings;
-> +      passAsFile = [ "value" ];
-> +    } ''${pkgs.jq}/bin/jq . "$valuePath" >$out'';
+> diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
+> @@ -62,7 +62,7 @@ let
+>        return 1
+>      }
+>  
+> -    tags=$($version_lister --pname=$pname --attr-path=$attr_path --file="${fileForGitCommands}") || exit 1
+> +    tags=$(sh -c "$version_lister --pname=$pname --attr-path=$attr_path --file=\"${fileForGitCommands}\"") || exit 1
 
-```suggestion
-  configFile = pkgs.runCommand "appsettings.json" {
-      nativeBuildInputs = with pkgs; [ jq ];
-      value = toJsonSec cfg.settings;
-      passAsFile = [ "value" ];
-    } "jq . "$valuePath" >$out";
+The previous version was incorrect for running shell commands:
+
+```ShellSession
+$ cmd="echo 'foo   bar'"
+
+$ echo "$(sh -c "$cmd")"
+foo   bar
+
+$ echo "$($cmd)"
+'foo bar'
 ```
-this is better for cross.
+
+Maybe there is a nicer way to run commands?
