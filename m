@@ -1,41 +1,79 @@
-From: "okpedersen" <okpedersen@users.noreply.github.com>
+From: "Ole Kristian Pedersen" <okpedersen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-functions-core-tools: Add darwin support, upgrade to v4
-Date: Sat, 01 Oct 2022 12:37:59 +0000
-Message-ID: <193902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-functions-core-tools: Add darwin support, upgrade to v4
+Date: Sat, 01 Oct 2022 12:38:00 +0000
+Message-ID: <193902.patch.5f070790ccdc@nixpkgs.nixlore.dev>
+In-Reply-To: <193902@nixpkgs.nixlore.dev>
+References: <193902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193902/commits/5f070790ccdcc28cf0590ff5b740bec25ca69d75
 X-GitHub-Login: okpedersen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add support for x86_64-darwin. Upgrade to v4, and allow building with non-dotnet function workers (runtimes must be installed separately).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193902
-base-commit: 4f647e91a86ceb863a0e3135ca0c74d7476f9815
+ .../azure-functions-core-tools/default.nix    | 34 +++++++++++++------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/azure-functions-core-tools/default.nix b/pkgs/development/tools/azure-functions-core-tools/default.nix
+index 6693d83e1f14..251493d0deb3 100644
+--- a/pkgs/development/tools/azure-functions-core-tools/default.nix
++++ b/pkgs/development/tools/azure-functions-core-tools/default.nix
+@@ -16,12 +16,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "azure-functions-core-tools";
+-  version = "3.0.3785";
++  version = "4.0.4785";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/Azure/${pname}/releases/download/${version}/Azure.Functions.Cli.linux-x64.${version}.zip";
+-    sha256 = "sha256-NdTEFQaG8eFengjzQr51ezehIHFvQZqmrjpjWk4vZKo=";
+-  };
++  src =
++    if stdenv.isLinux then
++      fetchurl {
++        url = "https://github.com/Azure/${pname}/releases/download/${version}/Azure.Functions.Cli.linux-x64.${version}.zip";
++        sha256 = "sha256-SWvbPEslwhYNd2fTQJWy1+823o1vJR/roPstgelSfnQ=";
++      }
++    else
++      fetchurl {
++        url = "https://github.com/Azure/${pname}/releases/download/${version}/Azure.Functions.Cli.osx-x64.${version}.zip";
++        sha256 = "sha256-m06XeUHVDCxo7sfK4eF1oM6IuaVET9jr/xSO9qzpxSU=";
++      }
++    ;
+ 
+   nativeBuildInputs = [
+     unzip
+@@ -50,13 +58,17 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp -prd *.dll *.so gozip func $out/bin
++    cp -prd . $out/bin/azure-functions-core-tools
++    chmod +x $out/bin/azure-functions-core-tools/{func,gozip}
++  '' + lib.optionalString stdenv.isLinux ''
+     patchelf \
+       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${libPath}" "$out/bin/func"
+-    chmod +x $out/bin/func $out/bin/gozip
+-    find $out/bin -type f -name "*.so" -exec patchelf --set-rpath "${libPath}" {} \;
+-    wrapProgram "$out/bin/func" --prefix LD_LIBRARY_PATH : ${libPath}
++      --set-rpath "${libPath}" "$out/bin/azure-functions-core-tools/func"
++    find $out/bin/azure-functions-core-tools -type f -name "*.so" -exec patchelf --set-rpath "${libPath}" {} \;
++    wrapProgram "$out/bin/azure-functions-core-tools/func" --prefix LD_LIBRARY_PATH : ${libPath}
++  '' + ''
++    ln -s $out/bin/{azure-functions-core-tools,}/func
++    ln -s $out/bin/{azure-functions-core-tools,}/gozip
+   '';
+   dontStrip = true; # Causes rpath patching to break if not set
+ 
+@@ -69,6 +81,6 @@ stdenv.mkDerivation rec {
+     ];
+     license = licenses.mit;
+     maintainers = with maintainers; [ jshcmpbll ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
