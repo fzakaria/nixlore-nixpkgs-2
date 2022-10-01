@@ -1,65 +1,39 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubuntu-font-family: use mkDerivation
-Date: Sat, 01 Oct 2022 17:03:27 +0000
-Message-ID: <193943.patch.73e9cb6a78ed@nixpkgs.nixlore.dev>
-In-Reply-To: <193943@nixpkgs.nixlore.dev>
-References: <193943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.yzhang.markdown-all-in-one: 3.4.0 -> 3.4.4
+Date: Sat, 01 Oct 2022 17:03:46 +0000
+Message-ID: <193944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193943/commits/73e9cb6a78edb3e2d6c460688554e8afcad61d32
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193944
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../data/fonts/ubuntu-font-family/default.nix | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/ubuntu-font-family/default.nix b/pkgs/data/fonts/ubuntu-font-family/default.nix
-index 0f1d5b5a4cc0..4e29f23a158d 100644
---- a/pkgs/data/fonts/ubuntu-font-family/default.nix
-+++ b/pkgs/data/fonts/ubuntu-font-family/default.nix
-@@ -1,26 +1,30 @@
--{ lib, fetchzip }:
-+{ lib, stdenv, fetchzip }:
- 
--fetchzip {
--  name = "ubuntu-font-family-0.83";
-+stdenv.mkDerivation rec {
-+  pname = "ubuntu-font-family";
-+  version = "0.83";
- 
--  url = "https://assets.ubuntu.com/v1/fad7939b-ubuntu-font-family-0.83.zip";
-+  src = fetchzip {
-+    url = "https://assets.ubuntu.com/v1/fad7939b-${pname}-${version}.zip";
-+    hash = "sha256-FAg1xn8Gcbwmuvqtg9SquSet4oTT9nqE+Izeq7ZMVcA=";
-+  };
- 
--  postFetch = ''
--    mkdir -p $out/share/fonts
--    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/ubuntu
-+  installPhase = ''
-+    install -D -m 644 -t "$out/share/fonts/truetype" *.ttf
-   '';
- 
--  sha256 = "090y665h4kf2bi623532l6wiwkwnpd0xds0jr7560xwfwys1hiqh";
-+  outputHashMode = "recursive";
-+  outputHash = "sha256-EEcYtOeOd2DKyRLo1kG7lk8euaFilCFMXMJNAosxHiQ=";
- 
--  meta = {
-+  meta = with lib; {
-     description = "Ubuntu Font Family";
-     longDescription = "The Ubuntu typeface has been specially
-     created to complement the Ubuntu tone of voice. It has a
-     contemporary style and contains characteristics unique to
-     the Ubuntu brand that convey a precise, reliable and free attitude.";
-     homepage = "http://font.ubuntu.com/";
--    license = lib.licenses.free;
--    platforms = lib.platforms.all;
--    maintainers = [ lib.maintainers.antono ];
-+    license = licenses.free;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ antono ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193944
+base-commit: 85106f3741545a818b16e9dd04232115f946948c
