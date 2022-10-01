@@ -1,15 +1,19 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chia: 1.5.1 -> 1.6.0
-Date: Sat, 01 Oct 2022 08:22:04 +0000
-Message-ID: <192142.merged.1664612524@nixpkgs.nixlore.dev>
-In-Reply-To: <192142@nixpkgs.nixlore.dev>
-References: <192142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: fix cross compilation
+Date: Sat, 01 Oct 2022 08:33:47 +0000
+Message-ID: <192173.c1264292010@nixpkgs.nixlore.dev>
+In-Reply-To: <192173@nixpkgs.nixlore.dev>
+References: <192173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192173#issuecomment-1264292010
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c07857498da20ef09a27e27b04344180eb979fe5.
+Result of `nixpkgs-review pr 192173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hugo
