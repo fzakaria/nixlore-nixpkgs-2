@@ -1,35 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] tree-sitter: 0.20.6 -> 0.20.7
-Date: Sat, 01 Oct 2022 14:50:46 +0000
-Message-ID: <193918.patch.6ab84fc18479@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] libtapi: update for cross-compilation
+Date: Sat, 01 Oct 2022 14:50:47 +0000
+Message-ID: <193918.patch.b4dc06bc9e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <193918@nixpkgs.nixlore.dev>
 References: <193918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/6ab84fc184797dd6666b71a4af80f185b77847dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/b4dc06bc9e4f0a0585236f70f7990982b5d5ff42
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In b060076e2125 ("cc-wrapper: broaden explicit libc++abi linking for
+LLVM stdenv"), all packages started to be linked with -lc++abi. When
+cross compiling, the libcxxabi path seemingly needs to be passed to the
+the libtapi derivation; it won't pick it up on its own (perhaps because
+of the bootstrapping?).
 ---
- pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/libtapi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 0db37008ae71..11af21a6e48b 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -30,9 +30,9 @@ let
-   # 2) nix-build -A tree-sitter.updater.update-all-grammars
-   # 3) OPTIONAL: Set GITHUB_TOKEN env variable to avoid api rate limit
-   # 4) run the ./result script that is output by that (it updates ./grammars)
--  version = "0.20.6";
--  sha256 = "sha256-zaxy8VCfJKK8NtfuFFojmmP5a19FP1zO/eB5q1EoQPw=";
--  cargoSha256 = "sha256-sOOhzm2nz+HC6dvT+8hj/wh19o+OB2zQ6Uz+H89txSA=";
-+  version = "0.20.7";
-+  sha256 = "sha256-5ILiN5EfJ7WpeYBiXynfcLucdp8zmxVOj4gLkaFQYts=";
-+  cargoSha256 = "sha256-V4frCaU5QzTx3ujdaplw7vNkosbzyXHQvE+T7ntVOtU=";
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
+diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
+index da0710740973..eba61a15ccb9 100644
+--- a/pkgs/os-specific/darwin/libtapi/default.nix
++++ b/pkgs/os-specific/darwin/libtapi/default.nix
+@@ -40,12 +40,15 @@ stdenv.mkDerivation {
+         let
+           nativeCC = pkgsBuildBuild.stdenv.cc;
+           nativeBintools = nativeCC.bintools.bintools;
++          nativeLibcxxabi = lib.getLib pkgsBuildBuild.libcxxabi;
+           nativeToolchainFlags = [
+             "-DCMAKE_C_COMPILER=${nativeCC}/bin/${nativeCC.targetPrefix}cc"
+             "-DCMAKE_CXX_COMPILER=${nativeCC}/bin/${nativeCC.targetPrefix}c++"
+             "-DCMAKE_AR=${nativeBintools}/bin/${nativeBintools.targetPrefix}ar"
+             "-DCMAKE_STRIP=${nativeBintools}/bin/${nativeBintools.targetPrefix}strip"
+             "-DCMAKE_RANLIB=${nativeBintools}/bin/${nativeBintools.targetPrefix}ranlib"
++            "-DCMAKE_EXE_LINKER_FLAGS=-L${nativeLibcxxabi}/lib"
++            "-DCMAKE_SHARED_LINKER_FLAGS=-L${nativeLibcxxabi}/lib"
+           ];
+         in "-DCROSS_TOOLCHAIN_FLAGS_NATIVE:list=${lib.concatStringsSep ";" nativeToolchainFlags}"
+       )
