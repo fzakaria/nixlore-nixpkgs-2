@@ -1,21 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv6 fixes
-Date: Fri, 30 Sep 2022 23:45:52 +0000
-Message-ID: <193492.r1127433877@nixpkgs.nixlore.dev>
-In-Reply-To: <193492@nixpkgs.nixlore.dev>
-References: <193492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnsmasq: 2.86 -> 2.87
+Date: Sat, 01 Oct 2022 00:19:10 +0000
+Message-ID: <193145.c1264149785@nixpkgs.nixlore.dev>
+In-Reply-To: <193145@nixpkgs.nixlore.dev>
+References: <193145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193492#pullrequestreview-1127433877
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193145#issuecomment-1264149785
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Haven't tested the build, but using my [cross-system](https://github.com/samueldr/cross-system) and this PR's commits on top of current `staging` built the SD image successfully.
-
-Without this PR, it does not build successfully.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+(cherry picked to master for testing) successfully built on macos 10.15 & linux x86_64 with `pkgsStatic` and `pkgsCross.aarch64-multiplatform` variants.
