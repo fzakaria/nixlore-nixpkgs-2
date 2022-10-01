@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.33.0 -> 0.34.0
-Date: Sat, 01 Oct 2022 07:13:39 +0000
-Message-ID: <193341.c1264273813@nixpkgs.nixlore.dev>
-In-Reply-To: <193341@nixpkgs.nixlore.dev>
-References: <193341@nixpkgs.nixlore.dev>
+Subject: Re: rst2pdf
+Date: Sat, 01 Oct 2022 07:52:51 +0000
+Message-ID: <193241.c1264280508@nixpkgs.nixlore.dev>
+In-Reply-To: <193241@nixpkgs.nixlore.dev>
+References: <193241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193341#issuecomment-1264273813
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193241#issuecomment-1264280508
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem to be an issue on darwin but I can reproduce it on nixos at current master. 
-
-Switching to go 1.19 seems to fix it, can someone confirm? https://github.com/NixOS/nixpkgs/pull/193868
+I want to package this - will try to do it in a few hours.
