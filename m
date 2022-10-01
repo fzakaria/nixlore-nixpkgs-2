@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic-2: 2.3.59 -> 2.4.0
-Date: Sat, 01 Oct 2022 19:00:35 +0000
-Message-ID: <191814.merged.1664650835@nixpkgs.nixlore.dev>
-In-Reply-To: <191814@nixpkgs.nixlore.dev>
-References: <191814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karma: init at 0.108
+Date: Sat, 01 Oct 2022 19:13:53 +0000
+Message-ID: <191922.rc985134766@nixpkgs.nixlore.dev>
+In-Reply-To: <191922.rc984501447@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev> <191922.rc984501447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985134766
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfc9bb4a02d5ea5bcc01164308ecaf5b00c28105.
+> diff --git a/pkgs/servers/monitoring/karma/generate-dependencies.sh b/pkgs/servers/monitoring/karma/generate-dependencies.sh
+> @@ -0,0 +1,27 @@
+> [...]
+> +wget -O ./package.json https://raw.githubusercontent.com/prymitive/karma/v$version/ui/package.json
+> +
+> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package.json
+> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package-lock.json
+> +
+> +node2nix --development -l ./package-lock.json -i ./package.json -o ./node-packages.nix -c ./node-composition.nix -e ./node-env.nix
+> +
+> +sed -i -e 's/nodejs-12_x/nodejs-18_x/g' ./node-composition.nix
+
+Can we fetchpatch https://github.com/svanderburg/node2nix/commit/d0384d77543ffe42b572f70cc21d8ee3324b7183 into nixpkgs node2nix?
