@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsmasq: 2.86 -> 2.87
-Date: Sat, 01 Oct 2022 10:22:10 +0000
-Message-ID: <193145.c1264318853@nixpkgs.nixlore.dev>
-In-Reply-To: <193145@nixpkgs.nixlore.dev>
-References: <193145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.10.1-1 -> 0.10.2
+Date: Sat, 01 Oct 2022 11:24:24 +0000
+Message-ID: <193345.c1264334860@nixpkgs.nixlore.dev>
+In-Reply-To: <193345@nixpkgs.nixlore.dev>
+References: <193345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193145#issuecomment-1264318853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193345#issuecomment-1264334860
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #193888 for `staging-22.05`.
+This is presumably https://nvd.nist.gov/vuln/detail/CVE-2022-39264
+
+https://github.com/Nheko-Reborn/nheko/commit/67bee15a389f9b8a9f6c3a340558d1e2319e7199
+
+Though honestly I think graphical applications have relatively few people depending on exact behaviour.
