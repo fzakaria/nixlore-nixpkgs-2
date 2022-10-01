@@ -1,39 +1,40 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.matrix-nio: 0.19.0 -> 0.20.0
-Date: Sat, 01 Oct 2022 11:55:51 +0000
-Message-ID: <193897.patch.f3cf5a091205@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantalaimon: 0.10.4 -> 0.10.5
+Date: Sat, 01 Oct 2022 11:55:52 +0000
+Message-ID: <193897.patch.92ea9b65d820@nixpkgs.nixlore.dev>
 In-Reply-To: <193897@nixpkgs.nixlore.dev>
 References: <193897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193897/commits/f3cf5a091205708247ebf1c4b84bc8ade508664a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193897/commits/92ea9b65d820f398cb572797bdfea284309ee61c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ .../networking/instant-messengers/pantalaimon/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 586f1ef96a1c..1aa838647ad0 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+index 894294ae24c5..41eef4e20457 100644
+--- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+@@ -10,7 +10,7 @@
  
- buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.19.0";
-+  version = "0.20.0";
-   format = "pyproject";
+ buildPythonApplication rec {
+   pname = "pantalaimon";
+-  version = "0.10.4";
++  version = "0.10.5";
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
+   disabled = pythonOlder "3.6";
+ 
+@@ -19,7 +19,7 @@ buildPythonApplication rec {
+     owner = "matrix-org";
+     repo = pname;
      rev = version;
--    hash = "sha256-+WZk2m05y/bYj8zSuWTzm+rnCC0L9H9WNQ2RLXv7hDk=";
-+    hash = "sha256-7bYGMbNLAN48kfckCcNtnymvQHm9CSNsgy/soe14SII=";
+-    sha256 = "sha256-X6DJHH+ZBPw7iWVMa43HvVFh+LDn6shzOU1A2uiAYL4=";
++    sha256 = "sha256-yMhE3wKRbFHoL0vdFR8gMkNU7Su4FHbAwKQYADaaWpk=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
