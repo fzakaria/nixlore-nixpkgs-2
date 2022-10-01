@@ -1,44 +1,50 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] glew110: split out/dev outputs
-Date: Sat, 01 Oct 2022 14:51:58 +0000
-Message-ID: <193918.patch.ee85543dd9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] openalSoft: remove leaked reference to pipewire.dev output
+Date: Sat, 01 Oct 2022 14:51:59 +0000
+Message-ID: <193918.patch.3c0d96a18dbf@nixpkgs.nixlore.dev>
 In-Reply-To: <193918@nixpkgs.nixlore.dev>
 References: <193918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/ee85543dd9b935716094389f747cb096bb3adaef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193918/commits/3c0d96a18dbf5fa018e580a69b88e6c5e952235e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces closure size from 55.9M -> 44.8M by removing propagated
-dependencies to other dev packages in the main output.
+The compiled library ends up containing a path to a pipewire.dev header
+file, which is an unnecessary reference. Manually get rid of it.
 ---
- pkgs/development/libraries/glew/1.10.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openal-soft/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
-index ab2e740cd864..dadab6e610ff 100644
---- a/pkgs/development/libraries/glew/1.10.nix
-+++ b/pkgs/development/libraries/glew/1.10.nix
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-   buildInputs = if stdenv.isDarwin then [ AGL ] else [ xlibsWrapper libXmu libXi ];
-   propagatedBuildInputs = if stdenv.isDarwin then [ OpenGL ] else [ libGLU ]; # GL/glew.h includes GL/glu.h
+diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+index fa1d5af48042..05fcee876f29 100644
+--- a/pkgs/development/libraries/openal-soft/default.nix
++++ b/pkgs/development/libraries/openal-soft/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, removeReferencesTo
+ , alsaSupport ? !stdenv.isDarwin, alsa-lib
+ , dbusSupport ? !stdenv.isDarwin, dbus
+ , pipewireSupport ? !stdenv.isDarwin, pipewire
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
  
-+  outputs = [ "out" "dev" ];
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config removeReferencesTo ];
+ 
+   buildInputs = lib.optional alsaSupport alsa-lib
+     ++ lib.optional dbusSupport dbus
+@@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
+     "-DOSS_INCLUDE_DIR=${stdenv.cc.libc}/include"
+   ];
+ 
++  postInstall = lib.optional pipewireSupport ''
++    remove-references-to -t ${pipewire.dev} $(readlink -f $out/lib/*.so)
++  '';
 +
-   patchPhase = ''
-     sed -i 's|lib64|lib|' config/Makefile.linux
-     ${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -32,8 +34,8 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     mkdir -pv $out/share/doc/glew
--    mkdir -p $out/lib/pkgconfig
--    cp glew*.pc $out/lib/pkgconfig
-+    mkdir -p $dev/lib/pkgconfig
-+    cp glew*.pc $dev/lib/pkgconfig
-     cp -r README.txt LICENSE.txt doc $out/share/doc/glew
-   '';
- 
+   meta = with lib; {
+     description = "OpenAL alternative";
+     homepage = "https://kcat.strangesoft.net/openal.html";
