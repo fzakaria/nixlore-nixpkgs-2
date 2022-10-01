@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: disable obsolete features at compile-time
-Date: Sat, 01 Oct 2022 14:08:51 +0000
-Message-ID: <192877.c1264377061@nixpkgs.nixlore.dev>
-In-Reply-To: <192877@nixpkgs.nixlore.dev>
-References: <192877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prune old aliases
+Date: Sat, 01 Oct 2022 14:42:08 +0000
+Message-ID: <192681.rc985107506@nixpkgs.nixlore.dev>
+In-Reply-To: <192681.rc984739240@nixpkgs.nixlore.dev>
+References: <192681@nixpkgs.nixlore.dev> <192681.rc984739240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192877#issuecomment-1264377061
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192681#discussion_r985107506
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -815,122 +673,82 @@ mapAliases ({
+> [...]
+> -  mumble_git = pkgs.mumble; # Added 2019-08-01
+> -  murmur_git = pkgs.murmur; # Added 2019-08-01
+> +  mumble_git = throw "'mumble_git' has been renamed to/replaced by 'pkgs.mumble'"; # Converted to throw 2022-09-24
+> +  murmur_git = throw "'murmur_git' has been renamed to/replaced by 'pkgs.murmur'"; # Converted to throw 2022-09-24
+>    mutt-with-sidebar = mutt; # Added 2022-09-17
+> -  mysql-client = hiPrio mariadb.client;
+> -  mysql = mariadb; # moved from top-level 2021-03-14
+> +  mysql-client = throw "'mysql-client' has been renamed to/replaced by 'hiPrio'"; # Converted to throw 2022-09-24
+
+I included fixing the generated line in PR #193914
