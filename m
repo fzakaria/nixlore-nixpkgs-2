@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.markad: 2.0.4 -> 3.0.25
-Date: Sat, 01 Oct 2022 08:03:25 +0000
-Message-ID: <191234.merged.1664611405@nixpkgs.nixlore.dev>
-In-Reply-To: <191234@nixpkgs.nixlore.dev>
-References: <191234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] directoryListingUpdater: init; enlightenment.enlightenment: add update script
+Date: Sat, 01 Oct 2022 08:52:40 +0000
+Message-ID: <191369.rc985072511@nixpkgs.nixlore.dev>
+In-Reply-To: <191369.patch.19a47178461e@nixpkgs.nixlore.dev>
+References: <191369@nixpkgs.nixlore.dev> <191369.patch.19a47178461e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191234
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191369#discussion_r985072511
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba3ed650f3608090c9d94647207d370c858d63bf.
+> diff --git a/pkgs/common-updater/scripts/list-directory-versions b/pkgs/common-updater/scripts/list-directory-versions
+> @@ -0,0 +1,47 @@
+> [...]
+> +import os
+> +import subprocess
+> +import re
+> +from bs4 import BeautifulSoup
+> +
+> +parser = argparse.ArgumentParser(description="lists all available versions listed for a package in a site.")
+> +
+> +os.environ.get('UPDATE_NIX_PNAME', '')
+
+This is unneeded.
