@@ -1,30 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! goimapnotify: Add darwin to platforms
-Date: Sat, 01 Oct 2022 00:49:03 +0000
-Message-ID: <193797.patch.b98cbca73176@nixpkgs.nixlore.dev>
-In-Reply-To: <193797@nixpkgs.nixlore.dev>
-References: <193797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimp: fix build on aarch64-darwin
+Date: Sat, 01 Oct 2022 00:49:10 +0000
+Message-ID: <193680.c1264175214@nixpkgs.nixlore.dev>
+In-Reply-To: <193680@nixpkgs.nixlore.dev>
+References: <193680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193797/commits/b98cbca73176728f01426a5753325b02121c21b2
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193680#issuecomment-1264175214
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/goimapnotify/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+I'm guessing from your force-push that we saw the same failure on x86_64 (the same basic test failures from the issue). I came here to link a commit updating the patch, but I think I like selectively applying it as in your most-recent push. :)
 
-diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
-index 4193768c3110..5df6013855a3 100644
---- a/pkgs/tools/networking/goimapnotify/default.nix
-+++ b/pkgs/tools/networking/goimapnotify/default.nix
-@@ -24,7 +24,6 @@ buildGoModule rec {
-       "Execute scripts on IMAP mailbox changes (new/deleted/updated messages) using IDLE";
-     homepage = "https://gitlab.com/shackra/goimapnotify";
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ wohanley ];
-   };
- }
+Edit: hah. Recent push is roughly what I had, though I used `os.uname()` :)
