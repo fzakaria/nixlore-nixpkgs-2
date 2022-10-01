@@ -1,31 +1,26 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: change maintainer to jansol
-Date: Sat, 01 Oct 2022 21:12:18 +0000
-Message-ID: <193984.patch.ad4f73196306@nixpkgs.nixlore.dev>
-In-Reply-To: <193984@nixpkgs.nixlore.dev>
-References: <193984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minidlna: fix build
+Date: Sat, 01 Oct 2022 21:13:17 +0000
+Message-ID: <193758.rc985145428@nixpkgs.nixlore.dev>
+In-Reply-To: <193758.rc984998085@nixpkgs.nixlore.dev>
+References: <193758@nixpkgs.nixlore.dev> <193758.rc984998085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193984/commits/ad4f7319630617ea8869a5416b31d50c71586c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193758#discussion_r985145428
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tauon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libid3tag/default.nix b/pkgs/development/libraries/libid3tag/default.nix
+> @@ -29,6 +20,16 @@ stdenv.mkDerivation rec {
+>      )
+>    '';
+>  
+> +  strictDeps = true;
+> +
+> +  setOutputFlags = false;
+> +
+> +  outputs = [ "out" "dev" ];
 
-diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 31a197071045..48bae2b59bd5 100644
---- a/pkgs/applications/audio/tauon/default.nix
-+++ b/pkgs/applications/audio/tauon/default.nix
-@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
-     description = "The Linux desktop music player from the future";
-     homepage = "https://tauonmusicbox.rocks/";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ SuperSandro2000 ];
-+    maintainers = with maintainers; [ jansol ];
-     platforms = platforms.linux;
-   };
- }
+Hmmm, good question. I don't know.
