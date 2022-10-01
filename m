@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carla: 2.5.0 -> 2.5.1
-Date: Sat, 01 Oct 2022 09:59:23 +0000
-Message-ID: <193885.patch.a31ad3bbf01c@nixpkgs.nixlore.dev>
-In-Reply-To: <193885@nixpkgs.nixlore.dev>
-References: <193885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.weconnect: 0.47.1 -> 0.48.1, python310Packages.weconnect-mqtt: 0.39.2 -> 0.40.1
+Date: Sat, 01 Oct 2022 09:59:27 +0000
+Message-ID: <193883.c1264311008@nixpkgs.nixlore.dev>
+In-Reply-To: <193883@nixpkgs.nixlore.dev>
+References: <193883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193885/commits/a31ad3bbf01c823407625ebe302a5481d4d43383
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193883#issuecomment-1264311008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/carla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 193883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index 291c3875cea8..82259d563ce9 100644
---- a/pkgs/applications/audio/carla/default.nix
-+++ b/pkgs/applications/audio/carla/default.nix
-@@ -15,13 +15,13 @@ assert withGtk3 -> gtk3 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "carla";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "falkTX";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KcwEuiy58wjTr+RWPmpMaPgM0olzxiWp9MMYiKwmIcI=";
-+    sha256 = "sha256-SN+9Q5v0bv+kQcYLBJmSCd9WIGSeQuOZze8LVwF20EA=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- python310Packages.weconnect
+- python310Packages.weconnect-mqtt
+- python39Packages.weconnect
+- python39Packages.weconnect-mqtt
