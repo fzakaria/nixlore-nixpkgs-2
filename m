@@ -1,63 +1,45 @@
-From: "Lahfa Samy" <samy@lahfa.xyz>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add note/warning about wipefsn if older filesystem signatures were left
-Date: Sat, 01 Oct 2022 15:43:42 +0000
-Message-ID: <193929.patch.b827d9dc5f11@nixpkgs.nixlore.dev>
-In-Reply-To: <193929@nixpkgs.nixlore.dev>
-References: <193929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsMusl.vte: fix build
+Date: Sat, 01 Oct 2022 15:48:01 +0000
+Message-ID: <193930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193929/commits/b827d9dc5f1109bcd8c25098b7fbb1ee8d65535f
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193930
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Ran nixos/doc/manual/md-to-db.sh
----
- .../from_md/installation/installing.chapter.xml     | 13 +++++++++++++
- nixos/doc/manual/installation/installing.chapter.md |  8 ++++++++
- 2 files changed, 21 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/installation/installing.chapter.xml b/nixos/doc/manual/from_md/installation/installing.chapter.xml
-index e0ff368b800c..6b3cb074f8d2 100644
---- a/nixos/doc/manual/from_md/installation/installing.chapter.xml
-+++ b/nixos/doc/manual/from_md/installation/installing.chapter.xml
-@@ -209,6 +209,19 @@ OK
- </programlisting>
-         </listitem>
-       </orderedlist>
-+      <note>
-+        <para>
-+          It can be recommended to run a <literal>wipefs -a</literal> on
-+          the boot ESP partition, in order to remove any left
-+          signatures, if any previous mkfs was run on the ESP. Failling
-+          to do so will lead to a failure in any bootloader installation
-+          during <literal>nixos-install</literal>. GRUB will fail when
-+          calling <literal>blkid</literal> with the error
-+          <literal>Unknown filesystem</literal>,
-+          <literal>systemd-boot</literal> also fails with another kind
-+          of error.
-+        </para>
-+      </note>
-       <para>
-         Once complete, you can follow with
-         <xref linkend="sec-installation-partitioning-formatting" />.
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index b1e58b14b783..04fedb7746e9 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -157,6 +157,14 @@ update /etc/fstab.
-     # parted /dev/sda -- set 3 esp on
-     ```
- 
-+::: {.note}
-+It can be recommended to run a `wipefs -a` on the boot ESP partition, in order to
-+remove any left signatures, if any previous mkfs was run on the ESP. Failling to
-+do so will lead to a failure in any bootloader installation during `nixos-install`.
-+GRUB will fail when calling `blkid` with the error `Unknown filesystem`, `systemd-boot`
-+also fails with another kind of error.
-+:::
-+
- Once complete, you can follow with
- [](#sec-installation-partitioning-formatting).
- 
+<del>"Needs GCC ≥10 but aarch64 defaults to GCC 9."</del>
+
+<del>Actually it needs gcc11+, so use gcc11Stdenv explicitly on aarch64, and the default stdenv otherwise.</del>
+
+This fixes pkgsMusl.vte.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/193930
+base-commit: 1a958fae463177e57a2ae6e7d43036809b90883d
