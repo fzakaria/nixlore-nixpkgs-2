@@ -1,80 +1,36 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] plasma-dialer: Fixes for 22.09
-Date: Sat, 01 Oct 2022 06:04:17 +0000
-Message-ID: <193858.patch.67074445e831@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] plasma-nm: Build mobile parts too
+Date: Sat, 01 Oct 2022 06:04:18 +0000
+Message-ID: <193858.patch.d1fa81f702ea@nixpkgs.nixlore.dev>
 In-Reply-To: <193858@nixpkgs.nixlore.dev>
 References: <193858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193858/commits/67074445e831be68e4f50ff1eba2ffed3f27b1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193858/commits/d1fa81f702eace731ee282012d5e22186c6328ef
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://invent.kde.org/plasma-mobile/plasma-dialer/-/commit/51e565a505ae0a8a6d9c5360c180c2ef3dd7903c
+Looking at the implementation, I don't think they'd be a problem on
+stock Plasma.
 ---
- .../plasma-mobile/plasma-dialer.nix           | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/desktops/plasma-5/plasma-nm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/plasma-mobile/plasma-dialer.nix b/pkgs/applications/plasma-mobile/plasma-dialer.nix
-index 1a30977aba9d..9804daa35678 100644
---- a/pkgs/applications/plasma-mobile/plasma-dialer.nix
-+++ b/pkgs/applications/plasma-mobile/plasma-dialer.nix
-@@ -9,15 +9,24 @@
- , kcoreaddons
- , kdbusaddons
- , ki18n
-+, kio
- , kirigami2
- , knotifications
- , kpeople
- , libphonenumber
-+, libselinux
-+, libsepol
- , modemmanager-qt
-+, pcre
-+, plasma-wayland-protocols
- , protobuf
-+, pulseaudio-qt
- , qtfeedback
- , qtmpris
- , qtquickcontrols2
-+, util-linux
-+, wayland
-+, wayland-protocols
- }:
- 
- mkDerivation rec {
-@@ -34,17 +43,31 @@ mkDerivation rec {
-     kcoreaddons
-     kdbusaddons
-     ki18n
-+    kio
-     kirigami2
-     knotifications
-     kpeople
-     libphonenumber
-+    libselinux
-+    libsepol
-     modemmanager-qt
-+    pcre
-+    plasma-wayland-protocols
-     protobuf # Needed by libphonenumber
-+    pulseaudio-qt
-     qtfeedback
-     qtmpris
-     qtquickcontrols2
-+    util-linux
-+    wayland
-+    wayland-protocols
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+index 54c8079cf5f4..9bbb3f153b72 100644
+--- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+@@ -23,6 +23,11 @@ mkDerivation {
+     modemmanager-qt networkmanager-qt qca-qt5
+     mobile-broadband-provider-info openconnect
    ];
- 
-+  postPatch = ''
-+    substituteInPlace plasma-dialer/org.kde.phone.dialer.desktop \
-+      --replace "/usr/bin/" "$out/bin/"
-+  '';
 +
-   meta = with lib; {
-     description = "Dialer for Plasma Mobile";
-     homepage = "https://invent.kde.org/plasma-mobile/plasma-dialer";
++  cmakeFlags = [
++    "-DBUILD_MOBILE=ON"
++  ];
++
+   patches = [
+     (substituteAll {
+       src = ./0002-openvpn-binary-path.patch;
