@@ -1,32 +1,17 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] palemoon: Further drop parallelism
-Date: Sat, 01 Oct 2022 23:42:37 +0000
-Message-ID: <194003.patch.2001f8d1acd9@nixpkgs.nixlore.dev>
-In-Reply-To: <194003@nixpkgs.nixlore.dev>
-References: <194003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.libxcrypt: fix build
+Date: Sat, 01 Oct 2022 23:43:02 +0000
+Message-ID: <193913.r1127576160@nixpkgs.nixlore.dev>
+In-Reply-To: <193913@nixpkgs.nixlore.dev>
+References: <193913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194003/commits/2001f8d1acd9cfdb68570de29b4f041cbea1c096
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193913#pullrequestreview-1127576160
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still not stable on OfBorg.
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index e7cdab519ed7..aa4e5ed47b4b 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -115,7 +115,7 @@ stdenv.mkDerivation rec {
- 
-     # Too many cores can lead to build flakiness
-     # https://forum.palemoon.org/viewtopic.php?f=5&t=28480
--    export jobs=$(($NIX_BUILD_CORES<=20 ? $NIX_BUILD_CORES : 20))
-+    export jobs=$(($NIX_BUILD_CORES<=16 ? $NIX_BUILD_CORES : 16))
-     if [ -z "$enableParallelBuilding" ]; then
-       jobs=1
-     fi
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
