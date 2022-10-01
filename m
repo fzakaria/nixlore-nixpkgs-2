@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsv: 0.9-1 -> 3.0
-Date: Sat, 01 Oct 2022 08:07:50 +0000
-Message-ID: <193491.merged.1664611670@nixpkgs.nixlore.dev>
-In-Reply-To: <193491@nixpkgs.nixlore.dev>
-References: <193491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 78 fonts: Fix build after #173430 changed postFetch semantics
+Date: Sat, 01 Oct 2022 08:09:59 +0000
+Message-ID: <193478.r1127500477@nixpkgs.nixlore.dev>
+In-Reply-To: <193478@nixpkgs.nixlore.dev>
+References: <193478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193491
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193478#pullrequestreview-1127500477
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbfc30393b356f6972159b452023800f5edb0494.
+If you're willing to do it could you please fix them correctly like one of the fixes in https://github.com/NixOS/nixpkgs/pull/175381
+
+if there's something you don't know how to fix like that then leave it like it is currently(with overrideAttrs) and i'll fix it
+
+here's a tip which can be make it easier
+`git diff --name-only @ @~ | xargs vim -p` will open all the files in the latest commit in vim
