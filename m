@@ -1,27 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 6.13 -> 6.14
-Date: Sat, 01 Oct 2022 15:27:47 +0000
-Message-ID: <192615.rc985112508@nixpkgs.nixlore.dev>
-In-Reply-To: <192615.rc980917123@nixpkgs.nixlore.dev>
-References: <192615@nixpkgs.nixlore.dev> <192615.rc980917123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prune old aliases
+Date: Sat, 01 Oct 2022 15:47:37 +0000
+Message-ID: <192681.rc985114550@nixpkgs.nixlore.dev>
+In-Reply-To: <192681.rc984739240@nixpkgs.nixlore.dev>
+References: <192681@nixpkgs.nixlore.dev> <192681.rc984739240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192615#discussion_r985112508
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192681#discussion_r985114550
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-> @@ -84,6 +84,18 @@ let
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -815,122 +673,82 @@ mapAliases ({
 > [...]
-> +      version = "4.1.5";
-> +      src = oldAttrs.src.override {
-> +        inherit version;
-> +        sha256 = "sha256-98jKcHDv/+mls7QVWeGvGcmoYOGCspxM7w5/2RjJxoM=";
-> +      };
-> +      propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [
-> +        pythonPackages.flask_mail
-> +        pythonPackages.pyqrcode
+> -  mumble_git = pkgs.mumble; # Added 2019-08-01
+> -  murmur_git = pkgs.murmur; # Added 2019-08-01
+> +  mumble_git = throw "'mumble_git' has been renamed to/replaced by 'pkgs.mumble'"; # Converted to throw 2022-09-24
+> +  murmur_git = throw "'murmur_git' has been renamed to/replaced by 'pkgs.murmur'"; # Converted to throw 2022-09-24
+>    mutt-with-sidebar = mutt; # Added 2022-09-17
+> -  mysql-client = hiPrio mariadb.client;
+> -  mysql = mariadb; # moved from top-level 2021-03-14
+> +  mysql-client = throw "'mysql-client' has been renamed to/replaced by 'hiPrio'"; # Converted to throw 2022-09-24
 
-hi @SuperSandro2000 pgadmin4 currently fails due to this issue and a build failure of `azure-mgmt-subscription`  (which gets fixed by #193926). I'd love to see this PR get merged quickly, so `pgadmin` builds again
+Thank you.
