@@ -1,17 +1,18 @@
-From: "ramdoys" <ramdoys@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101555
-Date: Sat, 12 Dec 2026 22:57:50 +0000
-Message-ID: <600743.r6316055851@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Module request: Nushell configuration
+Date: Sat, 01 Oct 2022 09:24:19 +0000
+Message-ID: <193880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#pullrequestreview-6316055851
-X-GitHub-Login: ramdoys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193880
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It would be nice to have a `programs.nushell` module that allows to configure nushell, similar to how `programs.fish` from [`nixos/modules/programs/fish.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/nixos/modules/programs/fish.nix) does it.
 
-Reviewed-by: ramdoys <ramdoys@users.noreply.github.com>
+As I understand it this would also be a precondition to allowing other modules, like [`nixos/modules/programs/starship.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/nixos/modules/programs/starship.nix), to set up a default configuration.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/193880
