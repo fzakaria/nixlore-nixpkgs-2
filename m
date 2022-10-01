@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.checkseum:_0.3.4_=E2=86=92_0.4.0?=
-Date: Sat, 01 Oct 2022 21:18:48 +0000
-Message-ID: <193737.rc985145890@nixpkgs.nixlore.dev>
-In-Reply-To: <193737.rc985103408@nixpkgs.nixlore.dev>
-References: <193737@nixpkgs.nixlore.dev> <193737.rc985103408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: change maintainer to jansol
+Date: Sat, 01 Oct 2022 21:21:09 +0000
+Message-ID: <193984.r1127568413@nixpkgs.nixlore.dev>
+In-Reply-To: <193984@nixpkgs.nixlore.dev>
+References: <193984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193737#discussion_r985145890
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193984#pullrequestreview-1127568413
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
-> @@ -6,14 +6,14 @@
-> [...]
->    pname = "checkseum";
->  
->    minimalOCamlVersion = "4.07";
->  
->    src = fetchurl {
->      url = "https://github.com/mirage/checkseum/releases/download/v${version}/checkseum-${version}.tbz";
-> -    sha256 = "sha256-BL4BOwxXORrkOOba4QjRSetm8bF9JmlKHSFPq24+1zg=";
-> +    sha256 = "sha256-K6QPMts5+hxH2a+WQ1N0lwMBoshG2T0bSozNgzRvAlo=";
+Approved.
 
-Something like the updater for the Emacs Lisp packages, that updates the whole MELPA sets.
+Might as well I guess
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
