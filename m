@@ -1,41 +1,68 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
-Date: Sat, 01 Oct 2022 22:21:41 +0000
-Message-ID: <193990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.autograd-gamma: init at 0.4.3
+Date: Sat, 01 Oct 2022 22:21:42 +0000
+Message-ID: <193990.patch.76c19e9e2fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <193990@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990/commits/76c19e9e2fd799e2ba93b71ee8d7ac6c5d98d1a8
 X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`lifelines` is a python library used for survival analysis.  It requires a couple of additional packages which are not yet available in nixpkgs, and so these are packaged as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/193990
-base-commit: 1e00e82f9d195490f84df4eba962c1b8db63d8c4
+ .../python-modules/autograd-gamma/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/autograd-gamma/default.nix
+
+diff --git a/pkgs/development/python-modules/autograd-gamma/default.nix b/pkgs/development/python-modules/autograd-gamma/default.nix
+new file mode 100644
+index 000000000000..bbb5683e0cee
+--- /dev/null
++++ b/pkgs/development/python-modules/autograd-gamma/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, autograd, scipy }:
++
++buildPythonPackage rec {
++  pname = "autograd-gamma";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "CamDavidsonPilon";
++    repo = "autograd-gamma";
++    rev = "v${version}";
++    sha256 = "0v03gly5k3a1hzb54zpw6409m3riak49qd27hkq2f66ai42ivqz2";
++  };
++
++  propagatedBuildInputs = [
++    autograd
++    scipy
++  ];
++
++  pythonImportsCheck = [ "autograd_gamma" ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/CamDavidsonPilon/autograd-gamma";
++    description = "Autograd compatible approximations to the gamma family of functions";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ swflint ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 404786c7aa28..25a920b9ffaf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -812,6 +812,8 @@ self: super: with self; {
+ 
+   autograd = callPackage ../development/python-modules/autograd { };
+ 
++  autograd-gamma = callPackage ../development/python-modules/autograd-gamma { };
++
+   autoit-ripper = callPackage ../development/python-modules/autoit-ripper { };
+ 
+   autologging = callPackage ../development/python-modules/autologging { };
