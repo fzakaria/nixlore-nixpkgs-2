@@ -1,82 +1,40 @@
 From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proggyfonts: rename name to pname&version
-Date: Sat, 01 Oct 2022 16:34:01 +0000
-Message-ID: <193937.patch.a8b3c539777f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proggyfonts: add pre and post install hooks
+Date: Sat, 01 Oct 2022 16:34:02 +0000
+Message-ID: <193937.patch.4d88bdcc52c1@nixpkgs.nixlore.dev>
 In-Reply-To: <193937@nixpkgs.nixlore.dev>
 References: <193937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937/commits/a8b3c539777f89a777f554459cac88553928dfcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937/commits/4d88bdcc52c19333713311adaf6af81b8709fb53
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/proggyfonts/default.nix | 43 ++++++++++++-------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+ pkgs/data/fonts/proggyfonts/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
-index 81ecb7354095..4bcaf31357de 100644
+index 4bcaf31357de..e8881fce3674 100644
 --- a/pkgs/data/fonts/proggyfonts/default.nix
 +++ b/pkgs/data/fonts/proggyfonts/default.nix
-@@ -1,38 +1,37 @@
- { lib, stdenv, fetchurl, mkfontscale }:
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
  
--stdenv.mkDerivation {
--  name = "proggyfonts-0.1";
-+stdenv.mkDerivation rec {
-+  pname = "proggyfonts";
-+  version = "0.1";
+   installPhase = ''
++    runHook preInstall
++
+     # compress pcf fonts
+     mkdir -p $out/share/fonts/misc
+     rm Speedy.pcf # duplicated as Speedy11.pcf
+@@ -28,6 +30,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-0.1.tar.gz";
--    sha256 = "1plcm1sjpa3hdqhhin48fq6zmz3ndm4md72916hd8ff0w6596q0n";
-+    url = "https://web.archive.org/web/20150801042353/http://kaictl.net/software/proggyfonts-${version}.tar.gz";
-+    hash = "sha256-SsLzZdR5icVJNbr5rcCPbagPPtWghbqs2Jxmrtufsa4=";
-   };
- 
-   nativeBuildInputs = [ mkfontscale ];
- 
--  installPhase =
--    ''
--      # compress pcf fonts
--      mkdir -p $out/share/fonts/misc
--      rm Speedy.pcf # duplicated as Speedy11.pcf
--      for f in *.pcf; do
--        gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
--      done
-+  dontConfigure = true;
-+  dontBuild = true;
- 
--      install -D -m 644 *.bdf -t "$out/share/fonts/misc"
--      install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
--      install -D -m 644 Licence.txt -t "$out/share/doc/$name"
-+  installPhase = ''
-+    # compress pcf fonts
-+    mkdir -p $out/share/fonts/misc
-+    rm Speedy.pcf # duplicated as Speedy11.pcf
-+    for f in *.pcf; do
-+      gzip -n -9 -c "$f" > $out/share/fonts/misc/"$f".gz
-+    done
- 
--      mkfontscale "$out/share/fonts/truetype"
--      mkfontdir   "$out/share/fonts/misc"
--    '';
-+    install -D -m 644 *.bdf -t "$out/share/fonts/misc"
-+    install -D -m 644 *.ttf -t "$out/share/fonts/truetype"
-+    install -D -m 644 Licence.txt -t "$out/share/doc/$name"
- 
--  outputHashAlgo = "sha256";
--  outputHashMode = "recursive";
--  outputHash = "1x196rp3wqjd7m57bgp5kfy5jmj97qncxi1vwibs925ji7dqzfgf";
-+    mkfontscale "$out/share/fonts/truetype"
-+    mkfontdir   "$out/share/fonts/misc"
-+  '';
+     mkfontscale "$out/share/fonts/truetype"
+     mkfontdir   "$out/share/fonts/misc"
++
++    runHook postInstall
+   '';
  
    meta = with lib; {
--    homepage = "http://upperbounds.net";
-+    homepage = "http://www.upperbounds.net";
-     description = "A set of fixed-width screen fonts that are designed for code listings";
-     license = licenses.mit;
-     platforms = platforms.all;
