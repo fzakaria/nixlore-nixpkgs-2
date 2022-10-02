@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hadoop: 3.3.3 -> 3.3.4, remove outdated protobuf
-Date: Sun, 02 Oct 2022 12:11:29 +0000
-Message-ID: <193665.merged.1664712689@nixpkgs.nixlore.dev>
-In-Reply-To: <193665@nixpkgs.nixlore.dev>
-References: <193665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mypy: 0.971 -> 0.981
+Date: Sun, 02 Oct 2022 12:12:24 +0000
+Message-ID: <194051.c1264628564@nixpkgs.nixlore.dev>
+In-Reply-To: <194051@nixpkgs.nixlore.dev>
+References: <194051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194051#issuecomment-1264628564
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5485f678b97ffc1ffb8cc6090e8eb4eb4bfa6218.
+> I wonder if this kind of change warrants merging into `staging` instead of `master`.
+
+No, it doesn't. below 500 is still fine.
