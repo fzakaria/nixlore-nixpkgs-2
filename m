@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: usability improvements and cleanup
-Date: Sun, 02 Oct 2022 19:40:48 +0000
-Message-ID: <191718.c1264717886@nixpkgs.nixlore.dev>
-In-Reply-To: <191718@nixpkgs.nixlore.dev>
-References: <191718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: Fix STEP format support
+Date: Sun, 02 Oct 2022 19:41:15 +0000
+Message-ID: <191824.c1264717951@nixpkgs.nixlore.dev>
+In-Reply-To: <191824@nixpkgs.nixlore.dev>
+References: <191824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191718#issuecomment-1264717886
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191824#issuecomment-1264717951
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided to guard the deprecated options with `config.allowAliases` and introduce `mkAppimageDerivation` in a future PR, when I have time to switch over the existing appimage derivations. Other than those I think all reviews have been adressed.
+I've added the changes to my branch: https://github.com/Moredread/nixpkgs/tree/prusa-slicer-step-fix
