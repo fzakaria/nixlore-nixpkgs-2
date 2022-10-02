@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: unstable-2022-08-02 -> unstable-2022-10-03
-Date: Sun, 02 Oct 2022 23:33:36 +0000
-Message-ID: <187449.r1127708629@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 23:37:59 +0000
+Message-ID: <187449.c1264764512@nixpkgs.nixlore.dev>
 In-Reply-To: <187449@nixpkgs.nixlore.dev>
 References: <187449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#pullrequestreview-1127708629
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187449#issuecomment-1264764512
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/622
