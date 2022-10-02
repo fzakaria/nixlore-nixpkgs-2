@@ -1,16 +1,15 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsa-udev-rules: fix compatibility with new Oryx
-Date: Sun, 02 Oct 2022 10:24:44 +0000
-Message-ID: <193912.c1264606204@nixpkgs.nixlore.dev>
-In-Reply-To: <193912@nixpkgs.nixlore.dev>
-References: <193912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.05] dnsmasq: 2.86 -> 2.87
+Date: Sun, 02 Oct 2022 10:25:37 +0000
+Message-ID: <193888.c1264606410@nixpkgs.nixlore.dev>
+In-Reply-To: <193888@nixpkgs.nixlore.dev>
+References: <193888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193912#issuecomment-1264606204
-X-GitHub-Login: jankaifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193888#issuecomment-1264606410
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol, I forgot to enable the option `hardware.keyboard.zsa`. My change works now.
-cc @davidak
+I'm open to patching instead - I think the only reason I didn't is there is no test suite for dnsmasq and only incidental nixpkgs tests.
