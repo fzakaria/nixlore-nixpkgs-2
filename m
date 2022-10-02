@@ -1,38 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/36] python3Packages.drivelib: Use buildPythonPackage
-Date: Sun, 02 Oct 2022 16:54:26 +0000
-Message-ID: <194100.patch.2cf6c1f1b3e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/36] python3Packages.mkdocs-minify: Use buildPythonPackage
+Date: Sun, 02 Oct 2022 16:54:27 +0000
+Message-ID: <194100.patch.91d0e1f87819@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/2cf6c1f1b3e46894c5bfc957c2382cc5ecadd8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/91d0e1f8781983c759edbd31a0e2709bb4318a7d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and enable test suite.
 ---
- pkgs/development/python-modules/drivelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mkdocs-minify/default.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/drivelib/default.nix b/pkgs/development/python-modules/drivelib/default.nix
-index 526e58d14340..7b0a629e8a89 100644
---- a/pkgs/development/python-modules/drivelib/default.nix
-+++ b/pkgs/development/python-modules/drivelib/default.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/development/python-modules/mkdocs-minify/default.nix b/pkgs/development/python-modules/mkdocs-minify/default.nix
+index 0beeb5164160..ee6765d31751 100644
+--- a/pkgs/development/python-modules/mkdocs-minify/default.nix
++++ b/pkgs/development/python-modules/mkdocs-minify/default.nix
+@@ -1,14 +1,15 @@
  { lib
+ , callPackage
 -, buildPythonApplication
 +, buildPythonPackage
- , fetchPypi
- , expiringdict
- , google-auth-httplib2
-@@ -7,7 +7,7 @@
- , google-api-python-client
+ , fetchFromGitHub
+ , mkdocs
+ , csscompressor
+ , htmlmin
+ , jsmin
++, pytestCheckHook
  }:
  
 -buildPythonApplication rec {
 +buildPythonPackage rec {
-   pname = "drivelib";
-   version = "0.3.0";
+   pname = "mkdocs-minify";
+   version = "0.5.0";
  
+@@ -26,6 +27,11 @@ buildPythonApplication rec {
+     mkdocs
+   ];
+ 
++  checkInputs = [
++    mkdocs
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [ "mkdocs" ];
+ 
+   meta = with lib; {
