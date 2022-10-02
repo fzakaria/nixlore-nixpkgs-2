@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpi-server: 6.2.0 -> 6.7.0
-Date: Sun, 02 Oct 2022 15:06:33 +0000
-Message-ID: <194049.merged.1664723193@nixpkgs.nixlore.dev>
-In-Reply-To: <194049@nixpkgs.nixlore.dev>
-References: <194049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.2.6 -> 2.2.9
+Date: Sun, 02 Oct 2022 15:07:17 +0000
+Message-ID: <193991.c1264665091@nixpkgs.nixlore.dev>
+In-Reply-To: <193991@nixpkgs.nixlore.dev>
+References: <193991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194049
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193991#issuecomment-1264665091
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 233a62dfb758d633d6a82e4c938ba0cb2e4ecd19.
+@ofborg build lispPackages.stumpwm
