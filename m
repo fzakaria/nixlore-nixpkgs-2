@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy_models: add updateScript
-Date: Sat, 01 Oct 2022 19:00:05 +0000
-Message-ID: <186633.rc985133382@nixpkgs.nixlore.dev>
-In-Reply-To: <186633.patch.156a3366aebd@nixpkgs.nixlore.dev>
-References: <186633@nixpkgs.nixlore.dev> <186633.patch.156a3366aebd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: build builtins on darwin
+Date: Sun, 02 Oct 2022 10:58:12 +0000
+Message-ID: <186575.c1264613262@nixpkgs.nixlore.dev>
+In-Reply-To: <186575@nixpkgs.nixlore.dev>
+References: <186575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186633#discussion_r985133382
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186575#issuecomment-1264613262
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/models.nix b/pkgs/development/python-modules/spacy/models.nix
-> @@ -32,6 +38,28 @@ let
->  
->      pythonImportsCheck = [ pname ];
->  
-> +    passthru.updateScript = writeScript "update-spacy-models" ''
-> +      #!${stdenv.shell}
-> +      set -o errexit
-
-```suggestion
-      set -eou pipefail
-```
+Ping! Is this okay to merge?
