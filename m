@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotherside: init at 0.9.0
-Date: Sun, 02 Oct 2022 08:56:11 +0000
-Message-ID: <193979.rc985204634@nixpkgs.nixlore.dev>
-In-Reply-To: <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
-References: <193979@nixpkgs.nixlore.dev> <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.27.2 -> 1.28.0
+Date: Sun, 02 Oct 2022 08:56:41 +0000
+Message-ID: <193901.c1264588669@nixpkgs.nixlore.dev>
+In-Reply-To: <193901@nixpkgs.nixlore.dev>
+References: <193901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193979#discussion_r985204634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193901#issuecomment-1264588669
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dotherside/default.nix b/pkgs/development/libraries/dotherside/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  buildInputs = [ qtbase qtquickcontrols2 ];
-> +  nativeBuildInputs = [ cmake wrapQtAppsHook ]; 
-> +
-> +  meta = with lib; {
-> +    description = "A C language library for creating bindings for the Qt QML language";
-> +    homepage = "https://filcuc.github.io/dotherside";
-> +    license = licenses.lgpl3;
+Result of `nixpkgs-review pr 193901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-License seems to be [`LGPLv3+`](https://github.com/filcuc/dotherside/blob/master/lib/src/DOtherSideTypesCpp.cpp#L7-L9)
+  1 package built:
 
-```suggestion
-    license = licenses.lgpl3Plus;
-```
+- zigbee2mqtt
