@@ -1,39 +1,101 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Candy Cloud" <candyc1oud@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hmcl: init at 3.5.3.223
-Date: Sun, 02 Oct 2022 14:48:29 +0000
-Message-ID: <194081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hmcl: init at 3.5.3.223
+Date: Sun, 02 Oct 2022 14:48:30 +0000
+Message-ID: <194081.patch.f99c27e65376@nixpkgs.nixlore.dev>
+In-Reply-To: <194081@nixpkgs.nixlore.dev>
+References: <194081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081/commits/f99c27e6537632a01ef85ba145a1fd27c3855b2f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194081
-base-commit: 16fde6b3487394644da7e3c830bb99c4f0bf4acf
+ pkgs/tools/games/minecraft/hmcl/default.nix | 62 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/tools/games/minecraft/hmcl/default.nix
+
+diff --git a/pkgs/tools/games/minecraft/hmcl/default.nix b/pkgs/tools/games/minecraft/hmcl/default.nix
+new file mode 100644
+index 000000000000..38c3d2a9b2c5
+--- /dev/null
++++ b/pkgs/tools/games/minecraft/hmcl/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchurl
++, jre
++, imagemagick
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++}:
++
++stdenv.mkDerivation rec {
++  pname = "hmcl";
++  version = "3.5.3.223";
++
++  src = fetchurl {
++    url = "https://github.com/huanghongxun/HMCL/releases/download/v${version}/HMCL-${version}.jar";
++    sha256 = "sha256-8g2FMvAiAKfxJUY0G7wl6d44wOpVsknFHGZ85IkOzFc=";
++  };
++
++  icon = fetchurl {
++    url = "https://github.com/huanghongxun/HMCL/raw/v${version}/HMCLauncher/HMCL/HMCL.ico";
++    sha256 = "sha256-MWp78rP4b39Scz5/gpsjwaJhSu+K9q3S2B2cD/V31MA";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper copyDesktopItems imagemagick ];
++
++  desktopItems = lib.toList (makeDesktopItem {
++    name = "hmcl";
++    exec = "hmcl";
++    icon = "hmcl";
++    comment = "A Minecraft Launcher which is multi-functional, cross-platform and popular";
++    desktopName = "HMCL";
++    categories = [ "Game" ];
++  });
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/java/hmcl
++    install -Dm644 $src $out/share/java/hmcl/hmcl.jar
++    magick $icon icon.png
++    install -Dm644 icon.png $out/share/icons/hicolor/32x32/apps/hmcl.png
++    makeWrapper ${jre}/bin/java $out/bin/hmcl \
++      --add-flags "-jar $out/share/java/hmcl/hmcl.jar" \
++      --prefix PATH : ${lib.makeBinPath [ jre ]} \
++      --set JAVA_HOME ${jre.home}
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Minecraft Launcher which is multi-functional, cross-platform and popular";
++    homepage = "https://hmcl.huangyuhui.net";
++    changelog = "https://hmcl.huangyuhui.net/changelog/dev.html";
++    maintainers = with maintainers; [ candyc1oud ];
++    license = licenses.gpl3Only;
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    inherit (jre.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80f7c717a3da..cd898dc37878 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4148,6 +4148,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  hmcl = callPackage ../tools/games/minecraft/hmcl { };
++
+   hocr-tools = with python3Packages; toPythonApplication hocr-tools;
+ 
+   home-manager = callPackage ../tools/package-management/home-manager {};
