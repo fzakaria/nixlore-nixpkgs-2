@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conduktor: init at 2.15.1
-Date: Wed, 28 Sep 2022 22:11:15 +0000
-Message-ID: <107642.merged.1664403075@nixpkgs.nixlore.dev>
-In-Reply-To: <107642@nixpkgs.nixlore.dev>
-References: <107642@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GameConqueror
+Date: Sun, 02 Oct 2022 11:51:42 +0000
+Message-ID: <107650.c1264624632@nixpkgs.nixlore.dev>
+In-Reply-To: <107650@nixpkgs.nixlore.dev>
+References: <107650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107650#issuecomment-1264624632
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88a2353643ab4374d5b9ea238a7c658878abace8.
+@neonfuz sorry for tagging, but any news on this package? No pressure, I also want to try it, might be nice if you have a base that I could work on
