@@ -1,22 +1,43 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsa-udev-rules: fix compatibility with new Oryx
-Date: Sun, 02 Oct 2022 10:42:45 +0000
-Message-ID: <193912.c1264610248@nixpkgs.nixlore.dev>
-In-Reply-To: <193912@nixpkgs.nixlore.dev>
-References: <193912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devpi-server: 6.2.0 -> 6.7.0
+Date: Sun, 02 Oct 2022 10:43:14 +0000
+Message-ID: <194049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193912#issuecomment-1264610248
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194049
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am not really sure about this. there is a quite [recent PR](https://github.com/zsa/wally/pull/113) on the repo which points out that the wiki is not up2date and referencing old plugdev (which this PR also introduces). The wiki updates you are mentioning are older than the commit. And those are the rules the old package do install.
-You are writing that zsa asked you to follow the wiki and create a PR here, is that conversation shareable or was it within an private support ticket/mail conversation? Likely it helps a bit more about the context.
-Would be in general more nice to get the rules then "correct" upstream if they deliver a rule-set, that should be correct.
+###### Description of changes
 
-Tho i can confirm that these udev rules do fix zsa training on chrome. With the old rules it was just stuck after pressing the oryx key. 
-Flashing (via wally-cli) does work for me with all options, having no rules, having the old ones and having the PR ones.
+bump devpi-server to 6.7.0, use tag `server-${version}` instead of commit, replace sha256 with hash, remove pyramid override, disable for python2, add new dependencies `aiohttp`, `platformdirs`,`packaging`, `setuptools` andevaluate package in `all-packages` with `python3Packages.callPackage` to make the dependencies overridable.
 
-edit: if we are merging this and as the udev rules here are now just a file for udev rules, and not even referencing a repo, cant we then not just move all of this to the hardware module like [onlykey](https://github.com/NixOS/nixpkgs/tree/6b13dd0e9e7e0097bf796394386f0e88c33b172e/nixos/modules/hardware/onlykey) is doing?  (just a random example). As the `hardware.keyboard.zsa` just ships the rule, its litterally the only job of it, so it looks nicer for me to have both together. But i dont know, maybe another person can leave a comment on that.
+`devpi-common` is already at `6.7.0`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) - all `devpi-*` tools tested
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194049
+base-commit: 5745e1a01dd9b4f6b2f56ca4b708291d143fc2d6
