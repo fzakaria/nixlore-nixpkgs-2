@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] python3Packages: Use buildPythonPackage within the package set
-Date: Sun, 02 Oct 2022 20:11:17 +0000
-Message-ID: <194100.r1127688164@nixpkgs.nixlore.dev>
-In-Reply-To: <194100@nixpkgs.nixlore.dev>
-References: <194100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwimap: fix build on darwin
+Date: Sun, 02 Oct 2022 20:11:32 +0000
+Message-ID: <194109.rc985290158@nixpkgs.nixlore.dev>
+In-Reply-To: <194109.patch.28fd333c1dcb@nixpkgs.nixlore.dev>
+References: <194109@nixpkgs.nixlore.dev> <194109.patch.28fd333c1dcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100#pullrequestreview-1127688164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194109#discussion_r985290158
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/uwimap/default.nix b/pkgs/tools/networking/uwimap/default.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>    hardeningDisable = [ "format" ];
+>  
+>    buildInputs = [ openssl ]
+> +    ++ lib.optional stdenv.isDarwin libkrb5
+>      ++ lib.optional (!stdenv.isDarwin) pam;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    ++ lib.optional stdenv.isLinux pam;
+```
