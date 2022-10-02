@@ -1,27 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
-Date: Sun, 02 Oct 2022 19:11:27 +0000
-Message-ID: <193033.rc985282832@nixpkgs.nixlore.dev>
-In-Reply-To: <193033.rc985282100@nixpkgs.nixlore.dev>
-References: <193033@nixpkgs.nixlore.dev> <193033.rc985282100@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 19:30:53 +0000
+Message-ID: <193033.r1127684414@nixpkgs.nixlore.dev>
+In-Reply-To: <193033@nixpkgs.nixlore.dev>
+References: <193033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#discussion_r985282832
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#pullrequestreview-1127684414
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-> @@ -188,18 +190,18 @@ stdenvNoCC.mkDerivation (args // {
-> [...]
-> +                echo -e "Path to the source: $tmp/src\nPath to the fake home: $tmp/home"
->              else
-> -                rm -rf "$src" "$HOME"
-> +                rm -rf "$tmp"
->              fi
-> -
-> -            # Since mktemp is used this will be empty if the script didnt succesfully complete
-> -            ! test -s "$depsFile" && rm -rf "$depsFile"
+Approved.
 
-That was a mistake, at one point I had moved the file into $tmp, but put it back and forgot to undo this change.
+Regenerated lockfiles of a few derivations and confirmed they're consistent on darwin. This looks good to me, thanks!
+
+Result of `nixpkgs-review pr 193033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- ArchiSteamFarm
+- baget
+- depotdownloader
+- github-runner
+- jellyfin
+- nuget-to-nix
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- python-language-server
+- ryujinx
+- xivlauncher
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
