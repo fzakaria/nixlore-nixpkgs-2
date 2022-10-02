@@ -1,12 +1,12 @@
 From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] karma: init at 0.108
-Date: Sun, 02 Oct 2022 05:30:21 +0000
-Message-ID: <191922.rc985181322@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 05:40:16 +0000
+Message-ID: <191922.rc985182138@nixpkgs.nixlore.dev>
 In-Reply-To: <191922.rc984501447@nixpkgs.nixlore.dev>
 References: <191922@nixpkgs.nixlore.dev> <191922.rc984501447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985181322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985182138
 X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +sed -i -e 's/nodejs-12_x/nodejs-18_x/g' ./node-composition.nix
 
-I'll build the latest node2nix and generate the deps from there.
+@SuperSandro2000 https://github.com/NixOS/nixpkgs/pull/191922/files#diff-b81d157ce4e259ad822bcc22b41f72aa8c575a446ba0477512fac88d71a063c2R22 works with the master version of node2nix
