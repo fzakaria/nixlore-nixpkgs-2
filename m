@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vimPlugins.nvim-highlight-colors: init at 2022-09-28
-Date: Sun, 02 Oct 2022 23:07:53 +0000
-Message-ID: <194132.patch.eadcfe74dd9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vimPlugins.auto-save-nvim: init at 2022-08-06
+Date: Sun, 02 Oct 2022 23:07:54 +0000
+Message-ID: <194132.patch.4607eebf3a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <194132@nixpkgs.nixlore.dev>
 References: <194132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194132/commits/eadcfe74dd9dabd9f4477f9666568071e2d1d9f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194132/commits/4607eebf3a8bd69c2fb0e1dfe1ce7c6090d7346c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 49416992366f..3966128380b5 100644
+index 3966128380b5..f2476b0412d6 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5469,6 +5469,18 @@ final: prev:
-     meta.homepage = "https://github.com/smiteshp/nvim-gps/";
+@@ -736,6 +736,18 @@ final: prev:
+     meta.homepage = "https://github.com/jiangmiao/auto-pairs/";
    };
  
-+  nvim-highlight-colors = buildVimPluginFrom2Nix {
-+    pname = "nvim-highlight-colors";
-+    version = "2022-09-28";
++  auto-save-nvim = buildVimPluginFrom2Nix {
++    pname = "auto-save.nvim";
++    version = "2022-08-06";
 +    src = fetchFromGitHub {
-+      owner = "brenoprata10";
-+      repo = "nvim-highlight-colors";
-+      rev = "5d20935b99d976ffa0d8226a78a8b2e091f0f699";
-+      sha256 = "0mqczqcrz2iz0k52k5bglad6rbsr8dddm5mvb1gsihbqp0ijyj85";
++      owner = "pocco81";
++      repo = "auto-save.nvim";
++      rev = "2c7a2943340ee2a36c6a61db812418fca1f57866";
++      sha256 = "0zfy1pw39c0zf4mfd8kgl1hj9h1hcbsql32rp0wk0kf714hbxqli";
 +    };
-+    meta.homepage = "https://github.com/brenoprata10/nvim-highlight-colors/";
++    meta.homepage = "https://github.com/pocco81/auto-save.nvim/";
 +  };
 +
-   nvim-highlite = buildVimPluginFrom2Nix {
-     pname = "nvim-highlite";
-     version = "2022-08-22";
+   auto-session = buildVimPluginFrom2Nix {
+     pname = "auto-session";
+     version = "2022-09-19";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index d5abababab68..fc9a83184d14 100644
+index fc9a83184d14..e02ef4471aae 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -460,6 +460,7 @@ https://github.com/vijaymarupudi/nvim-fzf/,,
- https://github.com/vijaymarupudi/nvim-fzf-commands/,,
- https://github.com/sakhnik/nvim-gdb/,,
- https://github.com/smiteshp/nvim-gps/,,
-+https://github.com/brenoprata10/nvim-highlight-colors/,HEAD,
- https://github.com/Iron-E/nvim-highlite/,,
- https://github.com/kevinhwang91/nvim-hlslens/,,
- https://github.com/neovimhaskell/nvim-hs.vim/,,
+@@ -60,6 +60,7 @@ https://github.com/vmchale/ats-vim/,,
+ https://github.com/ray-x/aurora/,,
+ https://github.com/hotwatermorning/auto-git-diff/,,
+ https://github.com/jiangmiao/auto-pairs/,,
++https://github.com/pocco81/auto-save.nvim/,HEAD,
+ https://github.com/rmagatti/auto-session/,,
+ https://github.com/vim-scripts/autoload_cscope.vim/,,
+ https://github.com/rafi/awesome-vim-colorschemes/,,
