@@ -1,21 +1,19 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 2.0.1 -> 2.2.2
-Date: Sun, 02 Oct 2022 22:33:45 +0000
-Message-ID: <193793.r1127702016@nixpkgs.nixlore.dev>
-In-Reply-To: <193793@nixpkgs.nixlore.dev>
-References: <193793@nixpkgs.nixlore.dev>
+Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
+Date: Sun, 02 Oct 2022 22:35:47 +0000
+Message-ID: <193903.c1264748962@nixpkgs.nixlore.dev>
+In-Reply-To: <193903@nixpkgs.nixlore.dev>
+References: <193903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193793#pullrequestreview-1127702016
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1264748962
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Given that the manual explicitly documents `name` (https://nixos.org/manual/nixpkgs/unstable/#what-if-your-favourite-vim-plugin-isnt-already-packaged) I don't think it's a good idea to drop `name` unless absolutely necessary, or this will lead to unnecessary breakages on many private packages.
 
-Thanks for the update! Seems to work well. Approving but also leaving suggestions since 2.2.1 is out and has some fixes.
+The fact that nixpkgs uses `pname` and `version` isn't a good argument for dropping `name`. Nixpkgs uses a higher standard since it's a public package set, but `buildVimPlugin` is a documented api that is also used outside of nixpkgs.
 
-https://github.com/SeaDve/Kooha/releases/tag/v2.2.1
-
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+Using `pname` without a `version` seems like a very bad idea; ideally `buildVimPlugin` should behave like `mkDerivation` regarding package names.
