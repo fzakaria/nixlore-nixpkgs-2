@@ -1,46 +1,44 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file-roller: remove unzip
-Date: Sun, 02 Oct 2022 13:24:28 +0000
-Message-ID: <194064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file-roller: remove unzip
+Date: Sun, 02 Oct 2022 13:24:29 +0000
+Message-ID: <194064.patch.ec7884c35ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <194064@nixpkgs.nixlore.dev>
+References: <194064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194064/commits/ec7884c35ab646814a88b3191fa70f3f7e46e65c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
- Unzip can't handle the filename encoding correctly and fails extracting some files.
-
-Test file: [测试.txt.zip](https://github.com/NixOS/nixpkgs/files/9692632/txt.zip)
-
-No matter 7zip, busybox, unzipNLS or bsdtar can extract the file correctly so look like unzip is just the worst choice. Busybox and unzipNLS can't display the filename correctly though.
-
-@jtojnar Does the issue still exsit?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194064
-base-commit: 61f62685ee8175188230d25ecc5c3340545d49eb
+ pkgs/desktops/gnome/apps/file-roller/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index df8e9548c35e..e0dbf3056a3c 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -21,7 +21,6 @@
+ , libarchive
+ , libnotify
+ , nautilus
+-, unzip
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -69,13 +68,6 @@ stdenv.mkDerivation rec {
+     patchShebangs data/set-mime-type-entry.py
+   '';
+ 
+-  preFixup = ''
+-    # Workaround because of https://gitlab.gnome.org/GNOME/file-roller/issues/40
+-    gappsWrapperArgs+=(
+-      --prefix PATH : ${lib.makeBinPath [ unzip ]}
+-    )
+-  '';
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "file-roller";
