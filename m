@@ -1,25 +1,21 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix buildVimPlugin to use pname instead of name
-Date: Sun, 02 Oct 2022 16:40:03 +0000
-Message-ID: <194065.rc985265022@nixpkgs.nixlore.dev>
-In-Reply-To: <194065.rc985256724@nixpkgs.nixlore.dev>
-References: <194065@nixpkgs.nixlore.dev> <194065.rc985256724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: 2.0.0b13 -> 2.0.0b15
+Date: Sun, 02 Oct 2022 16:41:17 +0000
+Message-ID: <194057.c1264684404@nixpkgs.nixlore.dev>
+In-Reply-To: <194057@nixpkgs.nixlore.dev>
+References: <194057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065#discussion_r985265022
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194057#issuecomment-1264684404
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
-> @@ -9,7 +9,8 @@
->  
->  rec {
->    buildVimPlugin = attrs@{
-> -    name ? "${attrs.pname}-${attrs.version}",
-> +    pname,
-> +    version ? "«version-missing»",
+> @mweinelt Could you please tell me why yutto is not picked in #191333? I'm not familiar with the workflow.
 
-idk, this is what you proposed in the function in the issue. I don't think we want this mandatory because the version should not be tracked by hand. e.g. I get vimPlugins from flake inputs, I don't wanna change versions every time I update those. 
-This is specifically for cases where you don't have an auto-generated plugin. We can have a  different string `"«version-missing»"` though.
+Because we only work on python libraries in `pkgs/development/python-modules`.
+
+>  How can I make sure I get the notificate so that I can update the package in time? Thanks!
+
+Tough. We do bulk updates roughly every two months. I'm annnouncing those in our NixOS Python matrix room.
