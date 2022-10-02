@@ -1,45 +1,72 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Disable checkMeta by default again
-Date: Sun, 02 Oct 2022 12:31:11 +0000
-Message-ID: <194058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Disable checkMeta by default again.
+Date: Sun, 02 Oct 2022 12:31:12 +0000
+Message-ID: <194058.patch.1600cba863b8@nixpkgs.nixlore.dev>
+In-Reply-To: <194058@nixpkgs.nixlore.dev>
+References: <194058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058/commits/1600cba863b8c047f78b3864a0aa09d1d9941d16
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused too many downstream projects to break, so we are reverting this change for now, until further transition fixes are in place.
+This caused too many downstream projects to break, so we are reverting
+this change for now, until further transition fixes are in place.
 
 See discussion in https://github.com/NixOS/nixpkgs/pull/191171
 
 This reverts part of 6762de9a28e248f46bd0810e03c9666289de8e1d
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194058
-base-commit: faacb60b6ed9a63cef1461e594e7a708448fd5bf
+ .../doc/manual/from_md/release-notes/rl-2211.section.xml  | 8 --------
+ nixos/doc/manual/release-notes/rl-2211.section.md         | 3 ---
+ pkgs/top-level/config.nix                                 | 2 +-
+ 3 files changed, 1 insertion(+), 12 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 8494b62e6ff0..ad08caf3ce5c 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -503,14 +503,6 @@
+           maintainer to update the package.
+         </para>
+       </listitem>
+-      <listitem>
+-        <para>
+-          The (previously undocumented) Nixpkgs configuration option
+-          <literal>checkMeta</literal> now defaults to
+-          <literal>true</literal>. This may cause evaluation failures
+-          for packages with incorrect <literal>meta</literal> attribute.
+-        </para>
+-      </listitem>
+       <listitem>
+         <para>
+           xow package removed along with the
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index a5ba4841f549..85c35b993ac4 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -172,9 +172,6 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - riak package removed along with `services.riak` module, due to lack of maintainer to update the package.
+ 
+-- The (previously undocumented) Nixpkgs configuration option `checkMeta` now defaults to `true`. This may cause evaluation
+-  failures for packages with incorrect `meta` attribute.
+-
+ - xow package removed along with the `hardware.xow` module, due to the project being deprecated in favor of `xone`,  which is available via the `hardware.xone` module.
+ 
+ - dd-agent package removed along with the `services.dd-agent` module, due to the project being deprecated in favor of `datadog-agent`,  which is available via the `services.datadog-agent` module.
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 6ddd647a2b1a..5057ca10e105 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -130,7 +130,7 @@ let
+ 
+     checkMeta = mkOption {
+       type = types.bool;
+-      default = true;
++      default = false;
+       description = ''
+         Whether to check that the `meta` attribute of derivations are correct during evaluation time.
+       '';
