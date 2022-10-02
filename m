@@ -1,53 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] python3Packages.python-heatclient: Use buildPythonPackage
-Date: Sun, 02 Oct 2022 16:54:00 +0000
-Message-ID: <194100.patch.974f1ece20a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] python3Packages: Use buildPythonPackage
+Date: Sun, 02 Oct 2022 16:54:01 +0000
+Message-ID: <194100.patch.17b976e99f0d@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/974f1ece20a67a4bc5ae1e7d774833ac75888dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/17b976e99f0d19df7ef5d301c5b31d4f38d53f56
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and expose as top-level attribute.
+Also enables tests and fixes import check module name.
 ---
- pkgs/development/python-modules/python-heatclient/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                               | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/mkdocs-redirects/default.nix     | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-index c51c222dd6fa..df1fc0dc4597 100644
---- a/pkgs/development/python-modules/python-heatclient/default.nix
-+++ b/pkgs/development/python-modules/python-heatclient/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/development/python-modules/mkdocs-redirects/default.nix b/pkgs/development/python-modules/mkdocs-redirects/default.nix
+index 94bf504a76b6..9394692fc5cf 100644
+--- a/pkgs/development/python-modules/mkdocs-redirects/default.nix
++++ b/pkgs/development/python-modules/mkdocs-redirects/default.nix
+@@ -1,11 +1,12 @@
  { lib
- , babel
+ , callPackage
 -, buildPythonApplication
 +, buildPythonPackage
- , cliff
- , fetchPypi
- , iso8601
-@@ -20,7 +20,7 @@
- , testscenarios
+ , fetchFromGitHub
+ , mkdocs
++, pytestCheckHook
  }:
  
 -buildPythonApplication rec {
 +buildPythonPackage rec {
-   pname = "python-heatclient";
-   version = "3.1.0";
-   format = "setuptools";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd1184d1f98b..c65f3321a4b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21178,6 +21178,7 @@ with pkgs;
-   openslp = callPackage ../development/libraries/openslp {};
+   pname = "mkdocs-redirects";
+   version = "1.2.0";
  
-   openstackclient = with python3Packages; toPythonApplication python-openstackclient;
-+  heatclient = with python3Packages; toPythonApplication python-heatclient;
+@@ -20,7 +21,13 @@ buildPythonApplication rec {
+     mkdocs
+   ];
  
-   openvdb = callPackage ../development/libraries/openvdb {};
+-  pythonImportsCheck = [ "mkdocs" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "mkdocs_redirects"
++  ];
  
+   meta = with lib; {
+     description = "Open source plugin for Mkdocs page redirects";
