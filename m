@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
-Date: Sun, 02 Oct 2022 19:04:45 +0000
-Message-ID: <193033.rc985282100@nixpkgs.nixlore.dev>
-In-Reply-To: <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
-References: <193033@nixpkgs.nixlore.dev> <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 19:11:27 +0000
+Message-ID: <193033.rc985282832@nixpkgs.nixlore.dev>
+In-Reply-To: <193033.rc985282100@nixpkgs.nixlore.dev>
+References: <193033@nixpkgs.nixlore.dev> <193033.rc985282100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#discussion_r985282100
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#discussion_r985282832
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            # Since mktemp is used this will be empty if the script didnt succesfully complete
 > -            ! test -s "$depsFile" && rm -rf "$depsFile"
 
-Why was this removed?
+That was a mistake, at one point I had moved the file into $tmp, but put it back and forgot to undo this change.
