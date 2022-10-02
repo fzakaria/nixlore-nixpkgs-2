@@ -1,72 +1,79 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] calcmysky: init at 0.1.0
-Date: Sun, 02 Oct 2022 06:39:55 +0000
-Message-ID: <194031.patch.e5c2ffc28862@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libsForQt5.qxlsx: init at 1.4.4
+Date: Sun, 02 Oct 2022 06:39:56 +0000
+Message-ID: <194031.patch.15bf223df9bb@nixpkgs.nixlore.dev>
 In-Reply-To: <194031@nixpkgs.nixlore.dev>
 References: <194031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194031/commits/e5c2ffc28862bca2668ec2c4d8557bc6cdb73232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194031/commits/15bf223df9bb125de89c7d64c05d68d9dc02137c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/astronomy/calcmysky/default.nix   | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/science/astronomy/calcmysky/default.nix
+ pkgs/development/libraries/qxlsx/default.nix | 40 ++++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix              |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/qxlsx/default.nix
 
-diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
+diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
 new file mode 100644
-index 000000000000..528fc74394f8
+index 000000000000..b077b77517b8
 --- /dev/null
-+++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/libraries/qxlsx/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
-+, wrapQtAppsHook
-+, glm
-+, eigen
 +, qtbase
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "calcmysky";
-+  version = "0.1.0";
++  pname = "qxlsx";
++  version = "1.4.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "10110111";
-+    repo = "CalcMySky";
++    owner = "QtExcel";
++    repo = "QXlsx";
 +    rev = "v${version}";
-+    hash = "sha256-0tHxHek4wqJKLl54zF7wDYN+UPL2y35/YAb6Dtg4k48=";
++    hash = "sha256-01G7eJRrnee/acEeobYAYMY+93y+I0ASOTVRGuO+IcA=";
 +  };
 +
-+  nativeBuildInputs = [ cmake wrapQtAppsHook ];
-+  buildInputs = [ glm eigen qtbase ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ qtbase ];
 +
-+  doCheck = true;
++  # Don't force Qt definitions onto users: https://github.com/QtExcel/QXlsx/commit/8e83402d
++  postPatch = ''
++    substituteInPlace QXlsx/CMakeLists.txt \
++     --replace 'target_compile_definitions(QXlsx PUBLIC' 'target_compile_definitions(QXlsx PRIVATE'
++  '';
++
++  preConfigure = ''
++    cd QXlsx
++  '';
++
++  dontWrapQtApps = true;
 +
 +  meta = with lib;{
-+    description = "Simulator of light scattering by planetary atmospheres";
-+    homepage = "https://github.com/10110111/CalcMySky";
-+    license = licenses.gpl3Only;
++    description = "Excel file(*.xlsx) reader/writer library using Qt 5 or 6";
++    homepage = "https://qtexcel.github.io/QXlsx";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ nickcao ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fff8023f2a27..823ceeb2c283 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27061,6 +27061,8 @@ with pkgs;
-       inherit (gnome2) libglade;
-   };
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 6d66eda3c356..b7398cf0b274 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -225,6 +225,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
  
-+  calcmysky = libsForQt5.callPackage ../applications/science/astronomy/calcmysky { };
+   qwt6_1 = callPackage ../development/libraries/qwt/6_1.nix { };
+ 
++  qxlsx = callPackage ../development/libraries/qxlsx { };
 +
-   calcurse = callPackage ../applications/misc/calcurse { };
+   soqt = callPackage ../development/libraries/soqt { };
  
-   calculix = callPackage ../applications/science/math/calculix {};
+   telepathy = callPackage ../development/libraries/telepathy/qt { };
