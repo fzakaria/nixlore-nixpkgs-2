@@ -1,13 +1,13 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Sun, 02 Oct 2022 14:09:25 +0000
-Message-ID: <182405.rc985245240@nixpkgs.nixlore.dev>
-In-Reply-To: <182405.rc985242745@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev> <182405.rc985242745@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 15:37:29 +0000
+Message-ID: <182405.rc985256941@nixpkgs.nixlore.dev>
+In-Reply-To: <182405.rc985242931@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev> <182405.rc985242931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r985245240
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r985256941
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
+> +    libadwaita
+> +    sqlite
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    appstream-glib
-> +    desktop-file-utils
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    python3
+> +  meta = with lib; {
+> +    description = "Track your time without being tracked";
+> +    homepage = "https://github.com/lakoliu/Furtherance";
+> +    license = licenses.gpl3Only;
 
-You're right, built it without it and works without issues.
+Right, `gpl3Plus`.
