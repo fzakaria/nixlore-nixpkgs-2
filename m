@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fcft: 3.1.4 -> 3.1.5
-Date: Sun, 02 Oct 2022 09:17:47 +0000
-Message-ID: <194038.patch.0c1b92bfaf18@nixpkgs.nixlore.dev>
-In-Reply-To: <194038@nixpkgs.nixlore.dev>
-References: <194038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: 0.7.2 -> 0.8.0
+Date: Sun, 02 Oct 2022 09:19:20 +0000
+Message-ID: <193859.c1264592999@nixpkgs.nixlore.dev>
+In-Reply-To: <193859@nixpkgs.nixlore.dev>
+References: <193859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194038/commits/0c1b92bfaf18a875c3514aa5044b0b53640134c2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193859#issuecomment-1264592999
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://codeberg.org/dnkl/fcft/releases/tag/3.1.5
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-* Adjusts for fixed bug in HarfBuzz 5.2.0
-
-Closes #192731.
----
- pkgs/development/libraries/fcft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 531276b90d79..ecc99092a905 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -20,14 +20,14 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fcft";
-     rev = version;
--    sha256 = "sha256-kSzUZR/5PcYTxPWNh/zAwLQbfeW/44u2elEmGR3NYcM=";
-+    sha256 = "sha256-3gsaXnflGiGOpIkqDQe5u6x8d18x67/dc4Hh1iU89+o=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+https://discourse.nixos.org/t/how-to-get-only-one-program-from-nixpkgs-master/22171/1
