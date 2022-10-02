@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Decoder
-Date: Thu, 29 Sep 2022 07:21:10 +0000
-Message-ID: <162982.c1261870601@nixpkgs.nixlore.dev>
-In-Reply-To: <162982@nixpkgs.nixlore.dev>
-References: <162982@nixpkgs.nixlore.dev>
+Subject: Re: Have IOSurface depend on Libsystem rather than XPC
+Date: Sun, 02 Oct 2022 10:46:51 +0000
+Message-ID: <163052.c1264611075@nixpkgs.nixlore.dev>
+In-Reply-To: <163052@nixpkgs.nixlore.dev>
+References: <163052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162982#issuecomment-1261870601
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163052#issuecomment-1264611075
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+I think this can be closed now that #191235 is merged?
