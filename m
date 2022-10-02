@@ -1,23 +1,20 @@
-From: "nullishamy" <nullishamy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
-Date: Sun, 02 Oct 2022 15:13:50 +0000
-Message-ID: <194070.rc985253721@nixpkgs.nixlore.dev>
-In-Reply-To: <194070.rc985245805@nixpkgs.nixlore.dev>
-References: <194070@nixpkgs.nixlore.dev> <194070.rc985245805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/fail2ban: improve module documentation
+Date: Sun, 02 Oct 2022 15:15:20 +0000
+Message-ID: <194085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r985253721
-X-GitHub-Login: nullishamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194085
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37367,4 +37367,6 @@ with pkgs;
->    swaysettings = callPackage ../applications/misc/swaysettings { };
->  
->    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
-> +
-> +  owofetch = callPackage ../tools/misc/owofetch { };
+Bot-based backport to `release-22.05`, triggered by a label in #194052.
 
-I was trying to decide if it was or not, and as noted it fell apart so i just assumed it was chronological.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194085
+base-commit: 814644ab7b3697dd51b392e02939815ddf6b0c49
