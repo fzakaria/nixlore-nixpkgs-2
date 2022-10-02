@@ -1,70 +1,43 @@
-From: "kickerofelves" <kickerofelves@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Newsboat won't display non-ascii characters
-Date: Sun, 02 Oct 2022 13:04:03 +0000
-Message-ID: <194060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk: move license files to the proper folder
+Date: Sun, 02 Oct 2022 13:07:36 +0000
+Message-ID: <194061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194060
-X-GitHub-Login: kickerofelves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194061
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Newsboat doesn't display characters that are non-ascii. I'm trying out newsboat due to the Debian package being two years out-of-date.
+###### Description of changes
 
-### Steps To Reproduce
-I installed newsboat from the unstable branch using `nix-env -iA nixpkgs.newsboat`
+Fixes #193656
 
-### Expected behavior
-Nix's newsboat should look the same as Debian's.
+Moves `LICENSE.txt` and `ThirdPartyNotices.txt` to `share/dotnet-sdk/<version/` directory.
 
-### Screenshots
-![Picture comparison](https://i.postimg.cc/c1kQ1JWx/newsboat-compare.png)
+###### Things done
 
-### Additional context
-I'm using single-user mode because of [#6966](https://github.com/NixOS/nix/issues/6966). I found #60845 but it doesn't seem relevant.
-
-When I switch back to Debian's newsboat everything appears correctly. Is Nix's newsboat unable to access Debian's system fonts?
-``` 
-$ locale
-LANG=en_US.UTF-8
-LANGUAGE=
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC="en_US.UTF-8"
-LC_TIME="en_US.UTF-8"
-LC_COLLATE=C
-LC_MONETARY="en_US.UTF-8"
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER="en_US.UTF-8"
-LC_NAME="en_US.UTF-8"
-LC_ADDRESS="en_US.UTF-8"
-LC_TELEPHONE="en_US.UTF-8"
-LC_MEASUREMENT="en_US.UTF-8"
-LC_IDENTIFICATION="en_US.UTF-8"
-LC_ALL=
-$ localectl status
-   System Locale: LANG=en_US.UTF-8
-       VC Keymap: n/a
-      X11 Layout: us
-       X11 Model: pc105
-```
-### Notify maintainers
-
-@dotlambda @nicknovitski
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.0-1-amd64, Debian GNU/Linux, noversion, nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(user): `"nixpkgs"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/194060
+GitHub: https://github.com/NixOS/nixpkgs/pull/194061
+base-commit: 61f62685ee8175188230d25ecc5c3340545d49eb
