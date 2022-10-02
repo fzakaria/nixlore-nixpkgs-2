@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: upgrade to Dune 3
-Date: Sun, 02 Oct 2022 12:42:29 +0000
-Message-ID: <193942.merged.1664714549@nixpkgs.nixlore.dev>
-In-Reply-To: <193942@nixpkgs.nixlore.dev>
-References: <193942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.12.0 -> 0.12.1
+Date: Sun, 02 Oct 2022 12:52:44 +0000
+Message-ID: <194005.merged.1664715164@nixpkgs.nixlore.dev>
+In-Reply-To: <194005@nixpkgs.nixlore.dev>
+References: <194005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193942
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194005
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc3552aa1435ed556b7b9f92779a2310e7fcb31.
+Merged into master as 6b5431267acf34946eb37f6254b436769585c9e3.
