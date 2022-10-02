@@ -1,59 +1,100 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] xorg: remove xlibsWrapper attribute, use top-level one instead
-Date: Sun, 02 Oct 2022 10:16:07 +0000
-Message-ID: <194044.patch.f7262e00543b@nixpkgs.nixlore.dev>
-In-Reply-To: <194044@nixpkgs.nixlore.dev>
-References: <194044@nixpkgs.nixlore.dev>
+Subject: python310Packages.openapi-core fails to build
+Date: Sun, 02 Oct 2022 10:22:20 +0000
+Message-ID: <194045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194044/commits/f7262e00543be771654cfbb6525f10bc5f3e1c4d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194045
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed this attribute when tried to override `xorg` scope via
-overlay:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`nix build .#python310Packages.openapi-core` or build [jupyterWith](https://github.com/tweag/jupyterWith) with rust kernel like this 
 
-    final: prev {
-      xorg = prev.xorg.overrideScope' (f: p: {
-        libXfont2 = p.libXfont2.overrideAttrs (oa: {
-          patches = (oa.patches or []) ++ [
-            ../libXfont2/nofollow.patch
-          ];
-        });
-      }) // { inherit (prev) xlibsWrapper; };
-    }
+**flake.nix**
+```
+{
+  description = "JupyterLab Flake for Rust";
 
-As a result I got unexpected `pulseaudio` build failures:
+  inputs = {
+    jupyterWith.url = "github:tweag/jupyterWith";
+    flake-utils.url = "github:numtide/flake-utils";
+    nixgl.url = "github:guibou/nixGL";
+  };
 
-    $ nix build --no-link -f. pulseaudio
-    error: attribute 'xlibsWrapper' missing
+  outputs = {
+    self,
+    nixpkgs,
+    jupyterWith,
+    flake-utils,
+    nixgl,
+  }:
+    flake-utils.lib.eachSystem ["x86_64-linux"] (system: let
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [nixgl.overlay] ++ (nixpkgs.lib.attrValues jupyterWith.overlays);
+        config.allowUnfree = true;
+      };
 
-           at pkgs/servers/pulseaudio/default.nix:79:37:
 
-               78|       ++ lib.optional jackaudioSupport libjack2
-               79|       ++ lib.optionals x11Support [ xorg.xlibsWrapper xorg.libXtst xorg.libXi ]
-                 |                                     ^
-               80|       ++ lib.optional useSystemd systemd
+      iPython = pkgs.kernels.iPythonWith {
+        name = "Python-env";
+        packages = p: with p;
+        [
+        ];
+        ignoreCollisions = true;
+      };
 
-Previous changes in this branch remove references to xorg.xlibsWrapper
-in favour of xlibsWrapper. Let's remove injection of this attribute into
-`xorg.
+       RustKernel = pkgs.kernels.rustWith {
+        name = "Rust";
+        packages = with pkgs; [
+          openssl
+          pkg-config
+        ];
+      };
+
+      jupyterEnvironment = pkgs.jupyterlabWith {
+        kernels = [iPython RustKernel];
+      };
+
+      jupyterWrapped = pkgs.writeShellScriptBin "jupyter" ''
+        #!/bin/sh
+        ${pkgs.nixgl.auto.nixGLDefault}/bin/nixGL ${jupyterEnvironment}/bin/jupyter-lab "$@"
+      '';
+    in rec {
+      apps.jupyterLab = {
+        type = "app";
+        program = "${jupyterWrapped}/bin/jupyter";
+      };
+      apps.default = apps.jupyterLab;
+      devShells.default = jupyterEnvironment.env;
+    });
+}
+```
+
+
+### Build log
+[link to a gist](https://gist.github.com/anpin/1eed9afd016a3a02109f4f1357e5b4d9)
+
+### Additional context
+https://github.com/tweag/jupyterWith/issues/308
+
+### Notify maintainers
+@dotlambda 
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68, NixOS, 22.11 (Raccoon), 22.11.20220925.79d3ca0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fff8023f2a27..cc745cd27c4d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24111,7 +24111,7 @@ with pkgs;
-     libdrm = if stdenv.isLinux then libdrm else null;
-     abiCompat = config.xorg.abiCompat # `config` because we have no `xorg.override`
-       or (if stdenv.isDarwin then "1.18" else null); # 1.19 needs fixing on Darwin
--  }) // { inherit xlibsWrapper; } );
-+  }));
- 
-   xorg-autoconf = callPackage ../development/tools/misc/xorg-autoconf { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/194045
