@@ -1,15 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "bitonic" <bitonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Thu, 29 Sep 2022 19:28:43 +0000
-Message-ID: <100871.c1262720951@nixpkgs.nixlore.dev>
-In-Reply-To: <100871@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12 does not start
+Date: Sun, 02 Oct 2022 17:39:04 +0000
+Message-ID: <100861.c1264695741@nixpkgs.nixlore.dev>
+In-Reply-To: <100861@nixpkgs.nixlore.dev>
+References: <100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-1262720951
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-1264695741
+X-GitHub-Login: bitonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lordcirth, could you please rebase this on top of master or unstable?
+I've upgraded to Mathematica 13.1.0 (not yet in nixpkgs), and got this error again, fixed it by adding a couple of libraries: https://github.com/NixOS/nixpkgs/pull/194102 .
