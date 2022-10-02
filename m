@@ -1,42 +1,82 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tealdeer: 1.5.0 -> 1.6.0
-Date: Sun, 02 Oct 2022 00:27:49 +0000
-Message-ID: <194008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tealdeer: 1.5.0 -> 1.6.0
+Date: Sun, 02 Oct 2022 00:27:50 +0000
+Message-ID: <194008.patch.c5209172f405@nixpkgs.nixlore.dev>
+In-Reply-To: <194008@nixpkgs.nixlore.dev>
+References: <194008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194008/commits/c5209172f405daa7e329ac051d4a6bd035dac53a
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/dbrgn/tealdeer/blob/v1.6.0/CHANGELOG.md
-diff: https://github.com/dbrgn/tealdeer/compare/v1.5.0...v1.6.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194008
-base-commit: 2856c0e9a138efc3518587c8e713fe1cf02382c9
+ pkgs/tools/misc/tealdeer/default.nix | 33 ++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+index 54a5054ec980..f7493e152e5b 100644
+--- a/pkgs/tools/misc/tealdeer/default.nix
++++ b/pkgs/tools/misc/tealdeer/default.nix
+@@ -2,40 +2,45 @@
+ , stdenv
+ , rustPlatform
+ , fetchFromGitHub
+-, pkg-config
+ , installShellFiles
+-, openssl
+ , Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tealdeer";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dbrgn";
+     repo = "tealdeer";
+     rev = "v${version}";
+-    sha256 = "sha256-yF46jCdC4UDswKa/83ZrM9VkZXQqzua2/S7y2bqYa+c=";
++    sha256 = "sha256-c7HYQtNT3e/GRyhS6sVGBw91cIusWmOqQ3i+Gglc/Ks=";
+   };
+ 
+-  cargoSha256 = "sha256-BIMaVeNSdKl2A9613S+wgmb6YmiF5YJU8pTMVQfjDwI=";
++  cargoSha256 = "sha256-CLCY4rKdYX3QZvk18Ty9B3kcC6hXsDTpAFG0S5xusEQ=";
+ 
+-  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
++  buildInputs = lib.optional stdenv.isDarwin Security;
+ 
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+     installShellCompletion --cmd tldr \
+-      --bash bash_tealdeer \
+-      --fish fish_tealdeer \
+-      --zsh zsh_tealdeer
++      --bash completion/bash_tealdeer \
++      --fish completion/fish_tealdeer \
++      --zsh completion/zsh_tealdeer
+   '';
+ 
+-  # disable tests for now since one needs network
+-  # what is unavailable in sandbox build
+-  # and i can't disable just this one
+-  doCheck = false;
++  # Disable tests that require Internet access:
++  checkFlags = [
++    "--skip test_autoupdate_cache"
++    "--skip test_create_cache_directory_path"
++    "--skip test_pager_flag_enable"
++    "--skip test_quiet_cache"
++    "--skip test_quiet_failures"
++    "--skip test_quiet_old_cache"
++    "--skip test_spaces_find_command"
++    "--skip test_update_cache"
++  ];
+ 
+   meta = with lib; {
+     description = "A very fast implementation of tldr in Rust";
