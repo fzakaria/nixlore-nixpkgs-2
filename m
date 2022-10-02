@@ -1,48 +1,33 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: revised tests failing
-Date: Sun, 02 Oct 2022 15:26:24 +0000
-Message-ID: <194088.patch.049c5e902652@nixpkgs.nixlore.dev>
-In-Reply-To: <194088@nixpkgs.nixlore.dev>
-References: <194088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
+Date: Sun, 02 Oct 2022 15:28:58 +0000
+Message-ID: <194070.rc985255859@nixpkgs.nixlore.dev>
+In-Reply-To: <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
+References: <194070@nixpkgs.nixlore.dev> <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194088/commits/049c5e902652601f24768af59fc6510e6da5b797
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r985255859
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 13 -------------
- 1 file changed, 13 deletions(-)
+> diff --git a/pkgs/tools/misc/owofetch/default.nix b/pkgs/tools/misc/owofetch/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "netthier";
+> +    repo = "owofetch-rs";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-I8mzOUvm72KLLBumpgn9gNyx9FKvUrB4ze1iM1+OA18=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-Rd3pMWAnNdUalDc/f1019Tiyn73JukV3K7rrXOf/INk=";
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 65b66b4cf43f..3884807bd719 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -67,25 +67,12 @@ python3Packages.buildPythonApplication rec {
-   '';
- 
-   disabledTests = [
--    # Disable flaky test and a failing one
--    "test_android_manifest"
-     "test_sbin_added_to_path"
-     "test_diff_meta"
-     "test_diff_meta2"
--    "test_obj_no_differences"
- 
-     # fails because it fails to determine llvm version
-     "test_item3_deflate_llvm_bitcode"
--
--    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/pytest-of-nixbld/pytest-0/\xf0(\x8c('
--    "test_non_unicode_filename"
--
--    # disable formatting tests because they can break on black updates
--    "test_code_is_black_clean"
--
--    # fails at 2022-09-30
--    "test_identification"
--    "test_diff"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # Disable flaky tests on Darwin
-     "test_non_unicode_filename"
+Hm, I tried to build this and got a hash mismatch, does this build for you?
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/wny079ma72sn6cbhibsdvh24b7mmhrwc-owofetch-0.3.1-vendor.tar.gz.drv':
+         specified: sha256-Rd3pMWAnNdUalDc/f1019Tiyn73JukV3K7rrXOf/INk=
+            got:    sha256-rfN4QERs1H1G7ZZim//78vlxbYfU4Cx7SYYUz/QLKeU=
+```
