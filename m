@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smlnj: 110.95 -> 110.99.3
-Date: Sat, 01 Oct 2022 20:55:37 +0000
-Message-ID: <190186.c1264477591@nixpkgs.nixlore.dev>
-In-Reply-To: <190186@nixpkgs.nixlore.dev>
-References: <190186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xinetd: 2.3.15 -> 2.3.15.4, switch to openSUSE fork
+Date: Sun, 02 Oct 2022 16:48:49 +0000
+Message-ID: <190323.c1264685920@nixpkgs.nixlore.dev>
+In-Reply-To: <190323@nixpkgs.nixlore.dev>
+References: <190323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190186#issuecomment-1264477591
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190323#issuecomment-1264685920
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin fails to build with `` ../../config/gen-posix-names.sh: line 85: xcrun: command not found``
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1229
