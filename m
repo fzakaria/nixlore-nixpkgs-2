@@ -1,24 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix buildVimPlugin to use pname instead of name
-Date: Sun, 02 Oct 2022 15:35:23 +0000
-Message-ID: <194065.rc985256724@nixpkgs.nixlore.dev>
-In-Reply-To: <194065.patch.baa99f9f47ef@nixpkgs.nixlore.dev>
-References: <194065@nixpkgs.nixlore.dev> <194065.patch.baa99f9f47ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] darkhttpd: 1.13 -> 1.14
+Date: Sun, 02 Oct 2022 15:35:50 +0000
+Message-ID: <194091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065#discussion_r985256724
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194091
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
-> @@ -9,7 +9,8 @@
->  
->  rec {
->    buildVimPlugin = attrs@{
-> -    name ? "${attrs.pname}-${attrs.version}",
-> +    pname,
-> +    version ? "«version-missing»",
+Bot-based backport to `release-22.05`, triggered by a label in #194046.
 
-dont we want to make it mandatory as well ?
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194091
+base-commit: 814644ab7b3697dd51b392e02939815ddf6b0c49
