@@ -1,19 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.packages.ghc942: make it work
-Date: Sun, 02 Oct 2022 11:49:44 +0000
-Message-ID: <191618.r1127629486@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 12:01:46 +0000
+Message-ID: <191618.merged.1664712106@nixpkgs.nixlore.dev>
 In-Reply-To: <191618@nixpkgs.nixlore.dev>
 References: <191618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191618#pullrequestreview-1127629486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191618
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think this is a good basis now, although probably for some of the override a version upgrade may also do the trick at this point. Cleaning up such things would be nice, but is likely not required, since the would need to be cleaned up when we upgrade to 9.2 either way (which is likely not that far away).
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Merged into haskell-updates as 9d97b342de4dcbe74a7413c6497a75a42afbf58d.
