@@ -1,53 +1,22 @@
-From: "Solene Rapenne" <solene.rapenne@tweag.io>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fail2ban: improve module documentation
-Date: Sun, 02 Oct 2022 11:03:11 +0000
-Message-ID: <194052.patch.605a588ea6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <194052@nixpkgs.nixlore.dev>
-References: <194052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indilib: 1.9.6 -> 1.9.8
+Date: Sun, 02 Oct 2022 11:03:25 +0000
+Message-ID: <194050.c1264614314@nixpkgs.nixlore.dev>
+In-Reply-To: <194050@nixpkgs.nixlore.dev>
+References: <194050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194052/commits/605a588ea6d952227fe6554011add1650bfe8eb7
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194050#issuecomment-1264614314
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/fail2ban.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 194050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 29aa49c8aada..e208eed008ae 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -91,8 +91,9 @@ in
-         example = "nftables-multiport";
-         description = lib.mdDoc ''
-           Default banning action (e.g. iptables, iptables-new, iptables-multiport,
--          shorewall, etc) It is used to define action_* variables. Can be overridden
--          globally or per section within jail.local file
-+          iptables-ipset-proto6-allports, shorewall, etc) It is used to
-+          define action_* variables. Can be overridden globally or per
-+          section within jail.local file
-         '';
-       };
- 
-@@ -212,10 +213,18 @@ in
-               filter   = apache-nohome
-               action   = iptables-multiport[name=HTTP, port="http,https"]
-               logpath  = /var/log/httpd/error_log*
-+              backend = auto
-               findtime = 600
-               bantime  = 600
-               maxretry = 5
-             ''';
-+           dovecot = '''
-+             # block IPs which failed to log-in
-+             # aggressive mode add blocking for aborted connections
-+             enabled = true
-+             filter = dovecot[mode=aggressive]
-+             maxretry = 3
-+           ''';
-           }
-         '';
-         type = types.attrsOf types.lines;
+  4 packages built:
+
+- indi-full
+- indilib
+- kstars
+- phd2
