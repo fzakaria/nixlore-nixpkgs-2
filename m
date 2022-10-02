@@ -1,79 +1,83 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libsForQt5.qxlsx: init at 1.4.4
-Date: Sun, 02 Oct 2022 06:39:56 +0000
-Message-ID: <194031.patch.15bf223df9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stellarium: 0.22.2 -> 1.0
+Date: Sun, 02 Oct 2022 06:39:57 +0000
+Message-ID: <194031.patch.ffb43186dc01@nixpkgs.nixlore.dev>
 In-Reply-To: <194031@nixpkgs.nixlore.dev>
 References: <194031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194031/commits/15bf223df9bb125de89c7d64c05d68d9dc02137c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194031/commits/ffb43186dc018f1a83587542bbb6bcefb50dfead
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qxlsx/default.nix | 40 ++++++++++++++++++++
- pkgs/top-level/qt5-packages.nix              |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/qxlsx/default.nix
+ .../science/astronomy/stellarium/default.nix  | 44 +++++++++++++++----
+ 1 file changed, 35 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
-new file mode 100644
-index 000000000000..b077b77517b8
---- /dev/null
-+++ b/pkgs/development/libraries/qxlsx/default.nix
-@@ -0,0 +1,40 @@
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index b157be0fcb75..cabb281551d7 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -1,25 +1,51 @@
+-{ stdenv, lib, fetchFromGitHub
+-, cmake, freetype, libpng, libGLU, libGL, openssl, perl, libiconv
+-, qtscript, qtserialport, qttools, qtcharts
+-, qtmultimedia, qtlocation, qtbase, wrapQtAppsHook
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
++, perl
++, wrapQtAppsHook
 +, qtbase
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qxlsx";
-+  version = "1.4.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "QtExcel";
-+    repo = "QXlsx";
-+    rev = "v${version}";
-+    hash = "sha256-01G7eJRrnee/acEeobYAYMY+93y+I0ASOTVRGuO+IcA=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ qtbase ];
-+
-+  # Don't force Qt definitions onto users: https://github.com/QtExcel/QXlsx/commit/8e83402d
-+  postPatch = ''
-+    substituteInPlace QXlsx/CMakeLists.txt \
-+     --replace 'target_compile_definitions(QXlsx PUBLIC' 'target_compile_definitions(QXlsx PRIVATE'
-+  '';
-+
-+  preConfigure = ''
-+    cd QXlsx
-+  '';
-+
-+  dontWrapQtApps = true;
-+
-+  meta = with lib;{
-+    description = "Excel file(*.xlsx) reader/writer library using Qt 5 or 6";
-+    homepage = "https://qtexcel.github.io/QXlsx";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nickcao ];
-+  };
-+}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 6d66eda3c356..b7398cf0b274 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -225,6 +225,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
++, qtcharts
++, qtlocation
++, qtmultimedia
++, qtscript
++, qtserialport
++, qtwebengine
++, calcmysky
++, qxlsx
++, indilib
++, libnova
+ }:
  
-   qwt6_1 = callPackage ../development/libraries/qwt/6_1.nix { };
+ stdenv.mkDerivation rec {
+   pname = "stellarium";
+-  version = "0.22.2";
++  version = "1.0";
  
-+  qxlsx = callPackage ../development/libraries/qxlsx { };
-+
-   soqt = callPackage ../development/libraries/soqt { };
+   src = fetchFromGitHub {
+     owner = "Stellarium";
+     repo = "stellarium";
+     rev = "v${version}";
+-    sha256 = "sha256-FBH5IB1keMzRP06DQK2e7HX8rwm5/sdTX+cB80uG0vw=";
++    sha256 = "sha256-6EAykJ0yWeU1EBR5+7JjWGUVBE1DKW+W8yJOt0smkaE=";
+   };
  
-   telepathy = callPackage ../development/libraries/telepathy/qt { };
+-  nativeBuildInputs = [ cmake perl wrapQtAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    perl
++    wrapQtAppsHook
++  ];
+ 
+   buildInputs = [
+-    freetype libpng libGLU libGL openssl libiconv qtscript qtserialport qttools
+-    qtmultimedia qtlocation qtbase qtcharts
++    qtbase
++    qtcharts
++    qtlocation
++    qtmultimedia
++    qtscript
++    qtserialport
++    qtwebengine
++    calcmysky
++    qxlsx
++    indilib
++    libnova
+   ];
+ 
+   preConfigure = lib.optionalString stdenv.isDarwin ''
