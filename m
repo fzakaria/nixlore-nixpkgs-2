@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastapi-mail: 1.1.4 -> 1.1.5
-Date: Sun, 02 Oct 2022 19:58:56 +0000
-Message-ID: <194107.merged.1664740736@nixpkgs.nixlore.dev>
-In-Reply-To: <194107@nixpkgs.nixlore.dev>
-References: <194107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] python3Packages: Use buildPythonPackage within the package set
+Date: Sun, 02 Oct 2022 20:11:17 +0000
+Message-ID: <194100.r1127688164@nixpkgs.nixlore.dev>
+In-Reply-To: <194100@nixpkgs.nixlore.dev>
+References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100#pullrequestreview-1127688164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f6ce3aa5e71c7cbf91db29a91d843b2e6e70ae7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
