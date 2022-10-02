@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etesync: add thyol to maintainers
-Date: Sun, 02 Oct 2022 13:55:49 +0000
-Message-ID: <194066.merged.1664718949@nixpkgs.nixlore.dev>
-In-Reply-To: <194066@nixpkgs.nixlore.dev>
-References: <194066@nixpkgs.nixlore.dev>
+Subject: Re: RStudio quarto support version problem
+Date: Sun, 02 Oct 2022 13:57:03 +0000
+Message-ID: <194071.c1264650057@nixpkgs.nixlore.dev>
+In-Reply-To: <194071@nixpkgs.nixlore.dev>
+References: <194071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194066
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194071#issuecomment-1264650057
+X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb6b3251f51704a82a29a40de17db91ecd875c5.
+@alienzj fyi
