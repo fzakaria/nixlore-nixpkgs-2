@@ -1,41 +1,55 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tealdeer:_1.5.0_=E2=86=92_1.6.0?=
-Date: Sun, 02 Oct 2022 01:00:46 +0000
-Message-ID: <194011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tealdeer:_1.5.0_=E2=86=92_1.6.0?=
+Date: Sun, 02 Oct 2022 01:00:47 +0000
+Message-ID: <194011.patch.6a1eb24efb5f@nixpkgs.nixlore.dev>
+In-Reply-To: <194011@nixpkgs.nixlore.dev>
+References: <194011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194011/commits/6a1eb24efb5fc4614366382e3261f916ac2ea31d
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[changelog](https://github.com/dbrgn/tealdeer/blob/main/CHANGELOG.md#v160-2022-10-02)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194011
-base-commit: d9f5a82c8c957de94cb2c66b989bfeccbfc841b1
+ pkgs/tools/misc/tealdeer/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+index 54a5054ec980..9ed193a9ae87 100644
+--- a/pkgs/tools/misc/tealdeer/default.nix
++++ b/pkgs/tools/misc/tealdeer/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tealdeer";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dbrgn";
+     repo = "tealdeer";
+     rev = "v${version}";
+-    sha256 = "sha256-yF46jCdC4UDswKa/83ZrM9VkZXQqzua2/S7y2bqYa+c=";
++    sha256 = "sha256-c7HYQtNT3e/GRyhS6sVGBw91cIusWmOqQ3i+Gglc/Ks=";
+   };
+ 
+-  cargoSha256 = "sha256-BIMaVeNSdKl2A9613S+wgmb6YmiF5YJU8pTMVQfjDwI=";
++  cargoSha256 = "sha256-CLCY4rKdYX3QZvk18Ty9B3kcC6hXsDTpAFG0S5xusEQ=";
+ 
+   buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
+ 
+@@ -27,9 +27,9 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     installShellCompletion --cmd tldr \
+-      --bash bash_tealdeer \
+-      --fish fish_tealdeer \
+-      --zsh zsh_tealdeer
++      --bash completion/bash_tealdeer \
++      --fish completion/fish_tealdeer \
++      --zsh completion/zsh_tealdeer
+   '';
+ 
+   # disable tests for now since one needs network
