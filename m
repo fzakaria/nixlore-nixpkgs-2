@@ -1,17 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "nullishamy" <nullishamy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable checkMeta by default again
-Date: Sun, 02 Oct 2022 15:09:33 +0000
-Message-ID: <194058.c1264665613@nixpkgs.nixlore.dev>
-In-Reply-To: <194058@nixpkgs.nixlore.dev>
-References: <194058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
+Date: Sun, 02 Oct 2022 15:13:50 +0000
+Message-ID: <194070.rc985253721@nixpkgs.nixlore.dev>
+In-Reply-To: <194070.rc985245805@nixpkgs.nixlore.dev>
+References: <194070@nixpkgs.nixlore.dev> <194070.rc985245805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058#issuecomment-1264665613
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r985253721
+X-GitHub-Login: nullishamy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err, nevermind, I think my benchmarks on 26328a694200e2eb370d27b219b2c96f470d5ac6 failed due to the fact that it does not actually check the meta attributes, at least I could not get it to fail with unknown extra meta attributes.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37367,4 +37367,6 @@ with pkgs;
+>    swaysettings = callPackage ../applications/misc/swaysettings { };
+>  
+>    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
+> +
+> +  owofetch = callPackage ../tools/misc/owofetch { };
 
-So please disregard.
+I was trying to decide if it was or not, and as noted it fell apart so i just assumed it was chronological.
