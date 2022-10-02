@@ -1,27 +1,27 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
-Date: Sun, 02 Oct 2022 20:43:20 +0000
-Message-ID: <191231.rc985294123@nixpkgs.nixlore.dev>
-In-Reply-To: <191231.rc982798270@nixpkgs.nixlore.dev>
-References: <191231@nixpkgs.nixlore.dev> <191231.rc982798270@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 20:43:49 +0000
+Message-ID: <191231.rc985294179@nixpkgs.nixlore.dev>
+In-Reply-To: <191231.rc985135432@nixpkgs.nixlore.dev>
+References: <191231@nixpkgs.nixlore.dev> <191231.rc985135432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r985294123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r985294179
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/birdsitelive.nix b/nixos/modules/services/networking/birdsitelive.nix
-> @@ -0,0 +1,442 @@
+> diff --git a/nixos/modules/services/web-apps/birdsitelive.nix b/nixos/modules/services/web-apps/birdsitelive.nix
+> @@ -0,0 +1,447 @@
 > [...]
-> +        packages = with pkgs; [
-> +          dotnetCorePackages.aspnetcore_3_1
-> +        ];
-> +      };
+> +    getSubOptions = prefix: prefix ++ [ "_secret" ];
+> +    nestedTypes = {
+> +      _secret = types.str;
+> +    };
+> +  };
 > +
-> +      description = "BirdsiteLIVE Twitter to ActivityPub bridge";
-> +      bindsTo = [ "birdsitelive-config.service" ];
-> +      after = [ "birdsitelive-config.service" "network-online.target" "postgresql.service" ];
+> +  toJsonSec =
+> +    let toJsonSec' = {}@args: v: with builtins;
 
-Thank you for the explanation.
+Corrected.
