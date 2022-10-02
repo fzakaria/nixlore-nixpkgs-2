@@ -1,17 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.33.0 -> 0.34.0
-Date: Sun, 02 Oct 2022 01:44:52 +0000
-Message-ID: <193341.c1264524880@nixpkgs.nixlore.dev>
-In-Reply-To: <193341@nixpkgs.nixlore.dev>
-References: <193341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] docker: 20.10.17 -> 20.10.18
+Date: Sun, 02 Oct 2022 03:44:25 +0000
+Message-ID: <193197.r1127586932@nixpkgs.nixlore.dev>
+In-Reply-To: <193197@nixpkgs.nixlore.dev>
+References: <193197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193341#issuecomment-1264524880
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193197#pullrequestreview-1127586932
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switching to go 1.19 seems to fix it, can someone confirm? #193868 
+Approved.
 
-Yes, that commit fixes it.
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
