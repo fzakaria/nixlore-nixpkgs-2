@@ -1,23 +1,15 @@
-From: "crutonjohn" <crutonjohn@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
-Date: Sun, 02 Oct 2022 17:55:49 +0000
-Message-ID: <193995.rc985273995@nixpkgs.nixlore.dev>
-In-Reply-To: <193995.rc985224677@nixpkgs.nixlore.dev>
-References: <193995@nixpkgs.nixlore.dev> <193995.rc985224677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim: 0.7.2 -> 0.8.0
+Date: Sun, 02 Oct 2022 17:56:44 +0000
+Message-ID: <193859.c1264699060@nixpkgs.nixlore.dev>
+In-Reply-To: <193859@nixpkgs.nixlore.dev>
+References: <193859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#discussion_r985273995
-X-GitHub-Login: crutonjohn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193859#issuecomment-1264699060
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kns/default.nix b/pkgs/applications/networking/cluster/kns/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenvNoCC, lib, fetchFromGitHub, bash }:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "kns";
-> +  version = "50b6370c88136a580599c913f0fae2cb24981dc1";
-
-resolved in: https://github.com/NixOS/nixpkgs/pull/193995/commits/af41e1d01871ff11c396e1d74be126b508453f15
+I created a PR for the fox for neovim in #194108
