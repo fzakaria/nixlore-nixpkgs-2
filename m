@@ -1,53 +1,43 @@
-From: "Peter Pentchev" <roam@ringlet.net>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tox: drop toml, use tomli for Python < 3.11
-Date: Sun, 02 Oct 2022 02:30:11 +0000
-Message-ID: <194020.patch.3f89c66026d1@nixpkgs.nixlore.dev>
-In-Reply-To: <194020@nixpkgs.nixlore.dev>
-References: <194020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-slicer: use non-EGL version of wxWidgets.
+Date: Sun, 02 Oct 2022 02:32:39 +0000
+Message-ID: <194021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194020/commits/3f89c66026d150be199763c6070bf5f2287b034a
-X-GitHub-Login: ppentchev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194021
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In version 3.26.0, the tox package switched from using the toml library to
-using either tomli or the Python 3.11 built-in tomllib one; see e.g.
-https://github.com/tox-dev/tox/commit/6b76e18fcaa7c9610b642555bcb94aab1d37f2b3
+###### Description of changes
 
-For an example of Tox failing when trying to parse a pyproject.toml file
-without this change, see the tox-delay.nix file at
-https://gitlab.com/ppentchev/utf8-locale/-/commit/fb25e83decb3e349fcced0c368cd25e70c263f2b
-(passing --arg pkgs 'import <nixpkgs> {}' to nix-shell)
+Superslicer currently doesn't work if wxWidgets uses EGL 3D canvasses, and EGL was enabled by default in wxWidgets 3.1.5. This patch makes it possible to build a non-EGL version of wxWidgets, and uses it in superslicer derivations.
+
+Fixes #193135
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/tox/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
-index ea14b92abf5c..574fe0ebb220 100644
---- a/pkgs/development/python-modules/tox/default.nix
-+++ b/pkgs/development/python-modules/tox/default.nix
-@@ -4,10 +4,11 @@
- , packaging
- , pluggy
- , py
-+, python
- , six
- , virtualenv
- , setuptools-scm
--, toml
-+, tomli
- , filelock
- }:
- 
-@@ -16,7 +17,8 @@ buildPythonPackage rec {
-   version = "3.26.0";
- 
-   buildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ packaging pluggy py six virtualenv toml filelock ];
-+  propagatedBuildInputs = [ packaging pluggy py six virtualenv filelock ]
-+    ++ lib.optionals (python.pythonOlder "3.11") [ tomli ];
- 
-   doCheck = false;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/194021
+base-commit: 8e0f159ff2d17faabbce0d60b14f50710e882eab
