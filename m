@@ -1,43 +1,27 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iozone: 3.490 -> 3.493
-Date: Sun, 02 Oct 2022 09:22:29 +0000
-Message-ID: <194039.patch.9bec12c2e768@nixpkgs.nixlore.dev>
-In-Reply-To: <194039@nixpkgs.nixlore.dev>
-References: <194039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: drop warnings to improve evaluation time
+Date: Sun, 02 Oct 2022 09:29:51 +0000
+Message-ID: <193706.rc985209076@nixpkgs.nixlore.dev>
+In-Reply-To: <193706.patch.1fb3cf83c726@nixpkgs.nixlore.dev>
+References: <193706@nixpkgs.nixlore.dev> <193706.patch.1fb3cf83c726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194039/commits/9bec12c2e768f836de2b4fbcc3c87c2ba29bf317
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193706#discussion_r985209076
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/iozone/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -411,30 +411,6 @@ in
+> [...]
+> -            hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
+> -          in
+> -            concatLists [
+> -              (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
+> -                "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'"
+> -              )
+> -              (optional hasDeprecated
+> -                "Service '${name}.service' uses the attribute 'StartLimitInterval' in the Service section, which is deprecated. See https://github.com/NixOS/nixpkgs/issues/45786."
 
-diff --git a/pkgs/development/tools/misc/iozone/default.nix b/pkgs/development/tools/misc/iozone/default.nix
-index ad62d1048732..fd25c767ab0e 100644
---- a/pkgs/development/tools/misc/iozone/default.nix
-+++ b/pkgs/development/tools/misc/iozone/default.nix
-@@ -14,16 +14,16 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "iozone";
--  version = "3.490";
-+  version = "3.493";
- 
-   src = fetchurl {
--    url = "http://www.iozone.org/src/current/iozone${lib.replaceStrings ["."] ["_"] version}.tar";
--    sha256 = "1vagmm2k2bzlpahl2a2arpfmk3cd5nzhxi842a8mdag2b8iv9bay";
-+    url = "http://www.iozone.org/src/current/iozone${lib.replaceStrings ["."] ["_"] version}.tgz";
-+    hash = "sha256-Y0wSNgC0u0LoJ0g/oVsq+uba2ikHt4SxTgFBWTPUMZg=";
-   };
- 
-   license = fetchurl {
-     url = "http://www.iozone.org/docs/Iozone_License.txt";
--    sha256 = "1309sl1rqm8p9gll3z8zfygr2pmbcvzw5byf5ba8y12avk735zrv";
-+    hash = "sha256-O/8yztxKBI/UKs6vwv9mq16Rn3cf/UHpSxdVnAPVCYw=";
-   };
- 
-   preBuild = "pushd src/current";
+I think this warning can be removed without substitution, because man systemd.service do not document this option and we do not check for non existent options.
