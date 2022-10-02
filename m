@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-kusto: 2.2.0 -> 3.0.0
-Date: Sun, 02 Oct 2022 14:10:29 +0000
-Message-ID: <194073.patch.d16b53fbcc36@nixpkgs.nixlore.dev>
-In-Reply-To: <194073@nixpkgs.nixlore.dev>
-References: <194073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable checkMeta by default again
+Date: Sun, 02 Oct 2022 14:12:41 +0000
+Message-ID: <194058.c1264653603@nixpkgs.nixlore.dev>
+In-Reply-To: <194058@nixpkgs.nixlore.dev>
+References: <194058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194073/commits/d16b53fbcc367127d79835cb37d0780c1b3a6b33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058#issuecomment-1264653603
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-kusto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For me it's also slightly faster with `checkMeta` enabled. About 0.02s rounded up. Same method used as @Profpatsch.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-index 26bc4064fb26..615ab0f33e6f 100644
---- a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.2.0";
-+  version = "3.0.0";
-   pname = "azure-mgmt-kusto";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-A369Y5cqKthMz43QUvWQHq5ggz93plGObl7K4xnUdnc=";
-+    sha256 = "sha256-sSE/jN2YWuf81dUsZFLgYUnTv9e1PnO9qszjuHlUcDI=";
-     extension = "zip";
-   };
- 
+output
+<pre>
+❯ bench --output bench.html 'nix-instantiate -E "with import ./. { config.checkMeta = false; }; nixosTests.simple"' 'nix-instantiate -E "with import ./. { config.checkMeta = true; }; nixosTests.simple"'
+benchmarking bench/nix-instantiate -E "with import ./. { config.checkMeta = false; }; nixosTests.simple"
+time                 2.274 s    (2.231 s .. 2.340 s)
+                     1.000 R²   (1.000 R² .. 1.000 R²)
+mean                 2.316 s    (2.295 s .. 2.327 s)
+std dev              22.30 ms   (17.96 ms .. 25.46 ms)
+variance introduced by outliers: 19% (moderately inflated)
+
+benchmarking bench/nix-instantiate -E "with import ./. { config.checkMeta = true; }; nixosTests.simple"
+time                 2.283 s    (2.267 s .. 2.314 s)
+                     1.000 R²   (1.000 R² .. 1.000 R²)
+mean                 2.297 s    (2.289 s .. 2.312 s)
+std dev              14.35 ms   (113.2 μs .. 18.86 ms)
+variance introduced by outliers: 19% (moderately inflated)
+</pre>
