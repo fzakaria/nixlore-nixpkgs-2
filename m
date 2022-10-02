@@ -1,156 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] poetry2conda: Migrate out of python package set
-Date: Sun, 02 Oct 2022 16:54:08 +0000
-Message-ID: <194100.patch.a2b1eaa06390@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] python3Packages.gprof2dot: Use buildPythonPackage
+Date: Sun, 02 Oct 2022 16:54:09 +0000
+Message-ID: <194100.patch.b75d1a480d62@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/a2b1eaa06390979fde2fa396d540405ffb9c51f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/b75d1a480d62b1413dd9619e4f303f7065173db0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and expose as top-level attribute.
 ---
- .../python-modules/poetry2conda/default.nix   | 44 -------------------
- .../poetry2conda/default.nix                  | 38 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 5 files changed, 40 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/development/python-modules/poetry2conda/default.nix
- create mode 100644 pkgs/tools/package-management/poetry2conda/default.nix
+ pkgs/development/python-modules/gprof2dot/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix                       | 2 ++
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poetry2conda/default.nix b/pkgs/development/python-modules/poetry2conda/default.nix
-deleted file mode 100644
-index 7f5268a23dc4..000000000000
---- a/pkgs/development/python-modules/poetry2conda/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
+diff --git a/pkgs/development/python-modules/gprof2dot/default.nix b/pkgs/development/python-modules/gprof2dot/default.nix
+index 4eb3a79e5e87..1536c5fcbdb3 100644
+--- a/pkgs/development/python-modules/gprof2dot/default.nix
++++ b/pkgs/development/python-modules/gprof2dot/default.nix
+@@ -1,13 +1,14 @@
+ { lib
+ , fetchFromGitHub
 -, buildPythonApplication
--, fetchFromGitHub
--, pytest-mock
--, pytestCheckHook
--, toml
--, poetry
--, poetry-semver
--, pyyaml
--}:
--
++, buildPythonPackage
+ , python
+ , graphviz
+ }:
+ 
 -buildPythonApplication rec {
--  pname = "poetry2conda";
--  version = "0.3.0";
--
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "dojeda";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-UqNoEGgStvqtxhYwExk7wO4SvATaM2kGaFbB5ViJa7U=";
--  };
--
--  nativeBuildInputs = [ poetry ];
--
--  propagatedBuildInputs = [
--    poetry-semver
--    toml
--  ];
--
--  checkInputs = [
--    pytest-mock
--    pytestCheckHook
--    pyyaml
--  ];
--
--  meta = with lib; {
--    description = "A script to convert a Python project declared on a pyproject.toml to a conda environment";
--    homepage = "https://github.com/dojeda/poetry2conda";
--    license = licenses.mit;
--    maintainers = with maintainers; [ cpcloud ];
--  };
--}
-diff --git a/pkgs/tools/package-management/poetry2conda/default.nix b/pkgs/tools/package-management/poetry2conda/default.nix
-new file mode 100644
-index 000000000000..1e570156f8c9
---- /dev/null
-+++ b/pkgs/tools/package-management/poetry2conda/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+with python3.pkgs; buildPythonApplication rec {
-+  pname = "poetry2conda";
-+  version = "0.3.0";
-+
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "dojeda";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-UqNoEGgStvqtxhYwExk7wO4SvATaM2kGaFbB5ViJa7U=";
-+  };
-+
-+  nativeBuildInputs = [ poetry ];
-+
-+  propagatedBuildInputs = [
-+    poetry-semver
-+    toml
-+  ];
-+
-+  checkInputs = [
-+    pytest-mock
-+    pytestCheckHook
-+    pyyaml
-+  ];
-+
-+  meta = with lib; {
-+    description = "A script to convert a Python project declared on a pyproject.toml to a conda environment";
-+    homepage = "https://github.com/dojeda/poetry2conda";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cpcloud ];
-+  };
-+}
++buildPythonPackage rec {
+   pname = "gprof2dot";
+   version = "2021.02.21";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "jrfonseca";
+@@ -36,6 +37,6 @@ buildPythonApplication rec {
+     homepage = "https://github.com/jrfonseca/gprof2dot";
+     description = "Python script to convert the output from many profilers into a dot graph";
+     license = licenses.lgpl3Plus;
+-    maintainers = [ maintainers.pmiddend ];
++    maintainers = with maintainers; [ pmiddend ];
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32f37add7ce7..28b98161843b 100644
+index 28b98161843b..3654576eb131 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15500,7 +15500,7 @@ with pkgs;
-     inherit pkgs lib;
+@@ -7241,6 +7241,8 @@ with pkgs;
+     hamlib = hamlib_4;
    };
  
--  poetry2conda = python3Packages.callPackage ../development/python-modules/poetry2conda { };
-+  poetry2conda = callPackage ../tools/package-management/poetry2conda { };
++  gprof2dot = with python3Packages; toPythonApplication gprof2dot;
++
+   gprojector = callPackage ../applications/science/astronomy/gprojector { };
  
-   pip-audit = callPackage ../development/tools/pip-audit {};
- 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e41b075ce710..4333585eb5e6 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -109,6 +109,7 @@ mapAliases ({
-   pathpy = path; # added 2022-04-12
-   pdfminer = pdfminer-six; # added 2022-05-25
-   pep257 = pydocstyle; # added 2022-04-12
-+  poetry2conda = throw "poetry2conda was promoted to a top-level attribute"; # Added 2022-10-02
-   poster3 = throw "poster3 is unmaintained and source is no longer available"; # added 2023-05-29
-   postorius = throw "Please use pkgs.mailmanPackages.postorius"; # added 2022-04-29
-   powerlineMemSegment = powerline-mem-segment; # added 2021-10-08
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fc08d1d688a..c2073057e0e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7157,8 +7157,6 @@ in {
- 
-   poetry-semver = callPackage ../development/python-modules/poetry-semver { };
- 
--  poetry2conda = callPackage ../development/python-modules/poetry2conda { };
--
-   poezio = callPackage ../applications/networking/instant-messengers/poezio { };
- 
-   polars = callPackage ../development/python-modules/polars { };
+   gptfdisk = callPackage ../tools/system/gptfdisk { };
