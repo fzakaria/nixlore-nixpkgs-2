@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xorg: remove xlibsWrapper attribute, use top-level one instead
-Date: Sun, 02 Oct 2022 17:08:03 +0000
-Message-ID: <194044.merged.1664730483@nixpkgs.nixlore.dev>
-In-Reply-To: <194044@nixpkgs.nixlore.dev>
-References: <194044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: 1.1.9 -> 1.2.2
+Date: Sun, 02 Oct 2022 17:08:51 +0000
+Message-ID: <193786.merged.1664730531@nixpkgs.nixlore.dev>
+In-Reply-To: <193786@nixpkgs.nixlore.dev>
+References: <193786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194044
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193786
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfc5af395e57ccec66b7f55531ccbc552da083f0.
+Merged into master as 2b58d6ea3d40afd1eb02db4b4c9bcef2d46a1098.
