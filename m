@@ -1,42 +1,82 @@
-From: "quag" <quag@users.noreply.github.com>
+From: "Quag" <quaggy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libnut: init at unstable-2020-11-06
-Date: Sun, 02 Oct 2022 17:33:32 +0000
-Message-ID: <194104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libnut: init at unstable-2020-11-06
+Date: Sun, 02 Oct 2022 17:33:33 +0000
+Message-ID: <194104.patch.7b71f112e1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <194104@nixpkgs.nixlore.dev>
+References: <194104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104/commits/7b71f112e1d9cf1f01ac49faf3b3addbe01b283b
 X-GitHub-Login: quag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library for reading and writing the nut video container format. The nut container format is like mkv, avi, or mp4 and contains multiple streams of video, audio, and subtitles. Ffmpeg (among others) developed the nut container format, and it provides the widest support for codecs including raw uncompressed video frames making nut a good choice for programs that need to trivially read or write video while letting a separate ffmpeg (or ffplay) process do the encoding/decoding.
-
-https://git.ffmpeg.org/gitweb/nut.git/tree/HEAD:/src/trunk
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) -- no bin files, just a library
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194104
-base-commit: 1711edb3c8510b2fa00124932c5ab33948382c22
+ pkgs/development/libraries/libnut/default.nix | 25 +++++++++++++++++++
+ .../development/libraries/libnut/prefix.patch | 10 ++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/libnut/default.nix
+ create mode 100644 pkgs/development/libraries/libnut/prefix.patch
+
+diff --git a/pkgs/development/libraries/libnut/default.nix b/pkgs/development/libraries/libnut/default.nix
+new file mode 100644
+index 000000000000..629b521516b9
+--- /dev/null
++++ b/pkgs/development/libraries/libnut/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, fetchgit }:
++stdenv.mkDerivation rec {
++  pname = "libnut";
++  version = "unstable-2020-11-06";
++
++  src = fetchgit {
++    url = "https://git.ffmpeg.org/nut.git";
++    rev = "12f6a7af3e0f34fd957cf078b66f072d3dc695b3";
++    sha256 = "1wgl2mb9482c1j3yac0v2ilfjs7gb9mhw9kjnrmlj9kp0whm4l1j";
++  };
++
++  sourceRoot = "${src.name}/src/trunk";
++  patches = [ ./prefix.patch ];
++  dontConfigure = true;
++  makeFlags = [ "prefix=$(out)" ];
++  installTargets = "install-libnut";
++
++  meta = with lib; {
++    description = "A library to read/write the NUT video container format";
++    homepage = "https://git.ffmpeg.org/gitweb/nut.git";
++    license = licenses.mit;
++    maintainers = with maintainers; [ quag ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/development/libraries/libnut/prefix.patch b/pkgs/development/libraries/libnut/prefix.patch
+new file mode 100644
+index 000000000000..f114e0b51a92
+--- /dev/null
++++ b/pkgs/development/libraries/libnut/prefix.patch
+@@ -0,0 +1,10 @@
++diff --git a/config.mak b/config.mak
++index 7d88c34..65aa7b1 100644
++--- a/config.mak
+++++ b/config.mak
++@@ -1,5 +1,3 @@
++-PREFIX = /usr/local
++-prefix = $(DESTDIR)$(PREFIX)
++ 
++ #CFLAGS += -DDEBUG
++ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 194547c2e806..ec4e4c6e127b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20097,6 +20097,8 @@ with pkgs;
+ 
+   libmkv = callPackage ../development/libraries/libmkv { };
+ 
++  libnut = callPackage ../development/libraries/libnut { };
++
+   libmms = callPackage ../development/libraries/libmms { };
+ 
+   libmowgli = callPackage ../development/libraries/libmowgli { };
