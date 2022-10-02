@@ -1,57 +1,56 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.protobuf: fix derivation version
-Date: Sun, 02 Oct 2022 18:30:49 +0000
-Message-ID: <194111.patch.16b4c7f0adbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.sagamaker: relax protobuf and attrs
+Date: Sun, 02 Oct 2022 18:30:50 +0000
+Message-ID: <194111.patch.53dfc2573b48@nixpkgs.nixlore.dev>
 In-Reply-To: <194111@nixpkgs.nixlore.dev>
 References: <194111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111/commits/16b4c7f0adbf63a69554e3954c2bf443e932b090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111/commits/53dfc2573b48664e620dbd140b3dbc8d2c9996ff
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/protobuf/default.nix       | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ .../python-modules/sagemaker/default.nix            | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-index cc7ea3c7bdc3..7034ef322ab5 100644
---- a/pkgs/development/python-modules/protobuf/default.nix
-+++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -6,15 +6,29 @@
- , isPyPy
- }:
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index b35eb7118d57..ebcb42920618 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonRelaxDepsHook
+ , attrs
+ , boto3
+ , google-pasta
+@@ -27,6 +28,13 @@ buildPythonPackage rec {
+     hash = "sha256-hs71bIoByh5S1ncsku+y4X2i0yU65FknJE05lEmnru4=";
+   };
  
-+let
-+  versionMajor = lib.versions.major protobuf.version;
-+  versionMinor = lib.versions.minor protobuf.version;
-+  versionPatch = lib.versions.patch protobuf.version;
-+in
- buildPythonPackage {
--  inherit (protobuf) pname src version;
-+  inherit (protobuf) pname src;
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++  pythonRelaxDeps = [
++    # FIXME: Remove when >= 2.111.0
++    "attrs"
++    "protobuf"
++  ];
 +
-+  # protobuf 3.21 coresponds with its python library 4.21
-+  version =
-+    if lib.versionAtLeast protobuf.version "3.21"
-+    then "${toString (lib.toInt versionMajor + 1)}.${versionMinor}.${versionPatch}"
-+    else protobuf.version;
-+
-   disabled = isPyPy;
+   propagatedBuildInputs = [
+     attrs
+     boto3
+@@ -41,11 +49,6 @@ buildPythonPackage rec {
+     pandas
+   ];
  
-+  sourceRoot = "source/python";
-+
-   prePatch = ''
--    while [ ! -d python ]; do
--      cd *
--    done
--    cd python
-+    if [[ "$(<../version.json)" != *'"python": "'"$version"'"'* ]]; then
-+      echo "Python library version mismatch. Derivation version: $version, actual: $(<../version.json)"
-+      exit 1
-+    fi
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "attrs==20.3.0" "attrs>=20.3.0"
+-  '';
+-
+   postFixup = ''
+     [ "$($out/bin/sagemaker-upgrade-v2 --help 2>&1 | grep -cim1 'pandas failed to import')" -eq "0" ]
    '';
- 
-   nativeBuildInputs = [ pyext ];
