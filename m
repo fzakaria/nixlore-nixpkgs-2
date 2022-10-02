@@ -1,15 +1,15 @@
-From: "shinzui" <shinzui@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk - install additional components: gcloud components install cloud-build-local
-Date: Sun, 02 Oct 2022 15:09:09 +0000
-Message-ID: <99280.c1264665518@nixpkgs.nixlore.dev>
-In-Reply-To: <99280@nixpkgs.nixlore.dev>
-References: <99280@nixpkgs.nixlore.dev>
+Subject: Re: Overlay/overriding improvement plan
+Date: Sun, 02 Oct 2022 19:04:00 +0000
+Message-ID: <99100.c1264711364@nixpkgs.nixlore.dev>
+In-Reply-To: <99100@nixpkgs.nixlore.dev>
+References: <99100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99280#issuecomment-1264665518
-X-GitHub-Login: shinzui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99100#issuecomment-1264711364
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like there is an existing [PR](https://github.com/NixOS/nixpkgs/pull/193554).
+Not stale imho.
