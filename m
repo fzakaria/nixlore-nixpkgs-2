@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
-Date: Sun, 02 Oct 2022 12:14:19 +0000
-Message-ID: <194019.rc985230070@nixpkgs.nixlore.dev>
-In-Reply-To: <194019.patch.c84f0b30b845@nixpkgs.nixlore.dev>
-References: <194019@nixpkgs.nixlore.dev> <194019.patch.c84f0b30b845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mkCoqDerivation: upgrade to Dune 3
+Date: Sun, 02 Oct 2022 12:42:29 +0000
+Message-ID: <193942.merged.1664714549@nixpkgs.nixlore.dev>
+In-Reply-To: <193942@nixpkgs.nixlore.dev>
+References: <193942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#discussion_r985230070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193942
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/exact-audio-copy/default.nix b/pkgs/applications/audio/exact-audio-copy/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A precise CD audio grabber for creating perfect quality rips using CD and DVD drives";
-> +    homepage = "https://www.exactaudiocopy.de/";
-> +    changelog = "https://www.exactaudiocopy.de/en/index.php/resources/whats-new/whats-new/";
-> +    license = licenses.unfree;
-> +    maintainers = [ maintainers.brendanreis ];
-> +    platforms = platforms.all;
-
-```suggestion
-    platforms = wine.meta.platorms;
-```
+Merged into master as 2dc3552aa1435ed556b7b9f92779a2310e7fcb31.
