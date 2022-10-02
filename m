@@ -1,15 +1,18 @@
-From: "boozedog" <boozedog@users.noreply.github.com>
+From: "the-argus" <the-argus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin-6.13 failed to build
-Date: Sun, 02 Oct 2022 16:36:21 +0000
-Message-ID: <194094.c1264683505@nixpkgs.nixlore.dev>
-In-Reply-To: <194094@nixpkgs.nixlore.dev>
-References: <194094@nixpkgs.nixlore.dev>
+Subject: Add mkDefault to environment.etc.issue
+Date: Sun, 02 Oct 2022 16:39:13 +0000
+Message-ID: <194098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194094#issuecomment-1264683505
-X-GitHub-Login: boozedog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194098
+X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK thanks @gador I'll keep using `github:gador/nixpkgs/e5061559f3a7cc1382e980c5c35126725cb965a7` til those get merged to unstable.
+## Issue description
+I would like to be able to customize ``/etc/issue``. Adding mkDefault to its definition [https://github.com/NixOS/nixpkgs/blob/50f9b3107a09ed35bbf3f9ab36ad2683619debd2/nixos/modules/services/ttys/getty.nix#L149](https://github.com/NixOS/nixpkgs/blob/50f9b3107a09ed35bbf3f9ab36ad2683619debd2/nixos/modules/services/ttys/getty.nix#L149)
+would allow for that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194098
