@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] apacheKafka: 2.8.1 -> 2.8.2
-Date: Sun, 02 Oct 2022 21:28:15 +0000
-Message-ID: <193952.merged.1664746095@nixpkgs.nixlore.dev>
-In-Reply-To: <193952@nixpkgs.nixlore.dev>
-References: <193952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: 1.38.2 -> 1.38.4
+Date: Sun, 02 Oct 2022 21:33:47 +0000
+Message-ID: <194053.c1264737920@nixpkgs.nixlore.dev>
+In-Reply-To: <194053@nixpkgs.nixlore.dev>
+References: <194053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193952
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194053#issuecomment-1264737920
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 09c1b4e8a8620f1097fceac523eb8eebe2ba30ef.
+1.37 bumps done in #194124
