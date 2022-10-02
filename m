@@ -1,27 +1,24 @@
-From: "nullishamy" <nullishamy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
-Date: Sun, 02 Oct 2022 15:35:55 +0000
-Message-ID: <194070.rc985256782@nixpkgs.nixlore.dev>
-In-Reply-To: <194070.rc985255859@nixpkgs.nixlore.dev>
-References: <194070@nixpkgs.nixlore.dev> <194070.rc985255859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix buildVimPlugin to use pname instead of name
+Date: Sun, 02 Oct 2022 15:38:25 +0000
+Message-ID: <194065.rc985257069@nixpkgs.nixlore.dev>
+In-Reply-To: <194065.rc985256724@nixpkgs.nixlore.dev>
+References: <194065@nixpkgs.nixlore.dev> <194065.rc985256724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r985256782
-X-GitHub-Login: nullishamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065#discussion_r985257069
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/owofetch/default.nix b/pkgs/tools/misc/owofetch/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "netthier";
-> +    repo = "owofetch-rs";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-I8mzOUvm72KLLBumpgn9gNyx9FKvUrB4ze1iM1+OA18=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-Rd3pMWAnNdUalDc/f1019Tiyn73JukV3K7rrXOf/INk=";
+> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+> @@ -9,7 +9,8 @@
+>  
+>  rec {
+>    buildVimPlugin = attrs@{
+> -    name ? "${attrs.pname}-${attrs.version}",
+> +    pname,
+> +    version ? "«version-missing»",
 
-Pushed a hash change.
+does "«" even work in path ?
