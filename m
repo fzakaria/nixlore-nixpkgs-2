@@ -1,12 +1,12 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hmcl: init at 3.5.3.223
-Date: Sun, 02 Oct 2022 20:15:44 +0000
-Message-ID: <194081.rc985290618@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 20:16:22 +0000
+Message-ID: <194081.rc985290694@nixpkgs.nixlore.dev>
 In-Reply-To: <194081.r1127688586@nixpkgs.nixlore.dev>
 References: <194081@nixpkgs.nixlore.dev> <194081.r1127688586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985290618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985290694
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/hmcl/default.nix b/pkgs/games/hmcl/default.nix
 > @@ -0,0 +1,58 @@
 > [...]
+> +      --set JAVA_HOME ${lib.getBin jre}
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "hmcl";
-> +  version = "3.5.3.223";
-> +
-> +  src = ./.;
-> +
-> +  hmcl = fetchurl {
+> +  meta = with lib; {
+> +    description = "A Minecraft Launcher which is multi-functional, cross-platform and popular";
+> +    homepage = "https://hmcl.huangyuhui.net";
+> +    maintainers = with maintainers; [ candyc1oud ];
+> +    license = licenses.gpl3;
 
-```suggestion
-  src = fetchurl {
-```
+this should be `gpl3Plus` or `gpl3Only`
