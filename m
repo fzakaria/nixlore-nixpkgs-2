@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angelscript: 2.35.1 -> 2.36.0
-Date: Sun, 02 Oct 2022 17:18:09 +0000
-Message-ID: <193872.merged.1664731089@nixpkgs.nixlore.dev>
-In-Reply-To: <193872@nixpkgs.nixlore.dev>
-References: <193872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazycli: init at 0.1.15
+Date: Sun, 02 Oct 2022 17:23:39 +0000
+Message-ID: <193785.merged.1664731419@nixpkgs.nixlore.dev>
+In-Reply-To: <193785@nixpkgs.nixlore.dev>
+References: <193785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193872
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193785
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b424f68cfc9b8f3acf774a477ca69ed05ecf55.
+Merged into master as db8de9eb0330ea2a5c7676b493eeead89aa33105.
