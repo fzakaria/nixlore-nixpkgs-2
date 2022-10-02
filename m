@@ -1,42 +1,82 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tigerbeetle: init at unstable-2022-09-30
-Date: Sun, 02 Oct 2022 16:52:59 +0000
-Message-ID: <194099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tigerbeetle: init at 2023-02-13-weekly
+Date: Sun, 02 Oct 2022 16:53:00 +0000
+Message-ID: <194099.patch.e9a48b35f5ed@nixpkgs.nixlore.dev>
+In-Reply-To: <194099@nixpkgs.nixlore.dev>
+References: <194099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194099/commits/e9a48b35f5ed60e485e3adcffe9354134933eda1
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A distributed financial accounting database designed for mission critical safety and performance.
-
-https://tigerbeetle.com/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194099
-base-commit: db865361bb0934d91901f35786d6f988421cd13d
+ pkgs/servers/tigerbeetle/default.nix | 43 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/tigerbeetle/default.nix
+
+diff --git a/pkgs/servers/tigerbeetle/default.nix b/pkgs/servers/tigerbeetle/default.nix
+new file mode 100644
+index 000000000000..3cad2aa4ee45
+--- /dev/null
++++ b/pkgs/servers/tigerbeetle/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, zig_0_9
++}:
++stdenv.mkDerivation rec {
++  pname = "tigerbeetle";
++  version = "2023-02-13-weekly";
++
++  src = fetchFromGitHub {
++    owner = "tigerbeetledb";
++    repo = "tigerbeetle";
++    rev = version;
++    hash = "sha256-OcVLFnzW140Drx/jQ6p3eW1ZDGXrRSM6eQ47L+Ub54A=";
++  };
++
++  nativeBuildInputs = [ zig_0_9 ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME="$(mktemp -d)"
++    zig build -Dcpu=baseline -Drelease-safe
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv zig-out/bin/tigerbeetle $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A distributed financial accounting database designed for mission critical safety and performance";
++    homepage = "https://github.com/tigerbeetledb/tigerbeetle";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ee84cd2bbd1..8649dc0e873e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25324,6 +25324,8 @@ with pkgs;
+ 
+   thanos = callPackage ../servers/monitoring/thanos { };
+ 
++  tigerbeetle = callPackage ../servers/tigerbeetle { };
++
+   trafficserver = callPackage ../servers/http/trafficserver { };
+ 
+   inherit (callPackages ../servers/http/tomcat { })
