@@ -1,41 +1,64 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
-Date: Sun, 02 Oct 2022 21:53:09 +0000
-Message-ID: <194125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mediathekview: add libglvnd and libnotify as dependencies
+Date: Sun, 02 Oct 2022 21:53:10 +0000
+Message-ID: <194125.patch.b20d4d195c43@nixpkgs.nixlore.dev>
+In-Reply-To: <194125@nixpkgs.nixlore.dev>
+References: <194125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125/commits/b20d4d195c43777d9a8988c18e8f512224ff7837
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mitigation of log4j is included since 13.8.1, so we don't need ours anymore.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194125
-base-commit: aa007170d5f6a966a2b33034672f7c66c627aba0
+ .../video/mediathekview/default.nix            | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
+index 5ad81bc0a768..c267838c7d0d 100644
+--- a/pkgs/applications/video/mediathekview/default.nix
++++ b/pkgs/applications/video/mediathekview/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jre, zip }:
++{ lib, stdenv, fetchurl, makeWrapper, libglvnd, libnotify, jre, zip }:
+ 
+ stdenv.mkDerivation rec {
+   version = "13.8.0";
+@@ -8,9 +8,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0zfkwz5psv7m0881ykgqrxwjhadg39c55aj2wpy7m1jdara86c5q";
+   };
+ 
++
+   nativeBuildInputs = [ makeWrapper zip ];
+ 
+-  installPhase = ''
++  installPhase =
++  let
++    libraryPath = lib.strings.makeLibraryPath [ libglvnd libnotify ];
++  in
++  ''
+     runHook preInstall
+ 
+     mkdir -p $out/{bin,lib}
+@@ -21,13 +26,16 @@ stdenv.mkDerivation rec {
+     install -m644 MediathekView.jar $out/lib
+ 
+     makeWrapper ${jre}/bin/java $out/bin/mediathek \
+-      --add-flags "-jar $out/lib/MediathekView.jar"
++      --add-flags "-jar $out/lib/MediathekView.jar" \
++      --suffix LD_LIBRARY_PATH : "${libraryPath}"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/MediathekView \
+-      --add-flags "-jar $out/lib/MediathekView.jar"
++      --add-flags "-jar $out/lib/MediathekView.jar" \
++      --suffix LD_LIBRARY_PATH : "${libraryPath}"
+ 
+     makeWrapper ${jre}/bin/java $out/bin/MediathekView_ipv4 \
+-      --add-flags "-Djava.net.preferIPv4Stack=true -jar $out/lib/MediathekView.jar"
++      --add-flags "-Djava.net.preferIPv4Stack=true -jar $out/lib/MediathekView.jar" \
++      --suffix LD_LIBRARY_PATH : "${libraryPath}"
+ 
+     runHook postInstall
+   '';
