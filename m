@@ -1,56 +1,36 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sagamaker: relax protobuf and attrs
-Date: Sun, 02 Oct 2022 18:30:50 +0000
-Message-ID: <194111.patch.53dfc2573b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nrfutil: relax protobuf
+Date: Sun, 02 Oct 2022 18:30:51 +0000
+Message-ID: <194111.patch.8bd4d92e2f58@nixpkgs.nixlore.dev>
 In-Reply-To: <194111@nixpkgs.nixlore.dev>
 References: <194111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111/commits/53dfc2573b48664e620dbd140b3dbc8d2c9996ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111/commits/8bd4d92e2f586f3622621a0e5fbf18c81ab3bb55
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sagemaker/default.nix            | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/tools/misc/nrfutil/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index b35eb7118d57..ebcb42920618 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonRelaxDepsHook
- , attrs
- , boto3
- , google-pasta
-@@ -27,6 +28,13 @@ buildPythonPackage rec {
-     hash = "sha256-hs71bIoByh5S1ncsku+y4X2i0yU65FknJE05lEmnru4=";
-   };
- 
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  pythonRelaxDeps = [
-+    # FIXME: Remove when >= 2.111.0
-+    "attrs"
-+    "protobuf"
-+  ];
-+
-   propagatedBuildInputs = [
-     attrs
-     boto3
-@@ -41,11 +49,6 @@ buildPythonPackage rec {
-     pandas
+diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
+index 7d2cbabef40e..5c88bd130599 100644
+--- a/pkgs/development/tools/misc/nrfutil/default.nix
++++ b/pkgs/development/tools/misc/nrfutil/default.nix
+@@ -37,9 +37,12 @@ buildPythonApplication rec {
+     nose
    ];
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "attrs==20.3.0" "attrs>=20.3.0"
--  '';
--
-   postFixup = ''
-     [ "$($out/bin/sagemaker-upgrade-v2 --help 2>&1 | grep -cim1 'pandas failed to import')" -eq "0" ]
++  # Workaround: pythonRelaxDepsHook doesn't work for this.
+   postPatch = ''
+     mkdir test-reports
+-    substituteInPlace requirements.txt --replace "libusb1==1.9.3" "libusb1"
++    substituteInPlace requirements.txt \
++      --replace "libusb1==1.9.3" "libusb1" \
++      --replace "protobuf >=3.17.3, < 4.0.0" "protobuf"
    '';
+ 
+   meta = with lib; {
