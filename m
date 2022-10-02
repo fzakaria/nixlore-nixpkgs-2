@@ -1,27 +1,16 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotherside: init at 0.9.0
-Date: Sun, 02 Oct 2022 08:57:45 +0000
-Message-ID: <193979.rc985204844@nixpkgs.nixlore.dev>
-In-Reply-To: <193979.rc985204634@nixpkgs.nixlore.dev>
-References: <193979@nixpkgs.nixlore.dev> <193979.rc985204634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.05] dnsmasq: 2.86 -> 2.87
+Date: Sun, 02 Oct 2022 09:00:42 +0000
+Message-ID: <193888.c1264589411@nixpkgs.nixlore.dev>
+In-Reply-To: <193888@nixpkgs.nixlore.dev>
+References: <193888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193979#discussion_r985204844
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193888#issuecomment-1264589411
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dotherside/default.nix b/pkgs/development/libraries/dotherside/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  buildInputs = [ qtbase qtquickcontrols2 ];
-> +  nativeBuildInputs = [ cmake wrapQtAppsHook ]; 
-> +
-> +  meta = with lib; {
-> +    description = "A C language library for creating bindings for the Qt QML language";
-> +    homepage = "https://filcuc.github.io/dotherside";
-> +    license = licenses.lgpl3;
-
-Yeah, I wasn't sure just by the `LICENSE` file I looked at.
+There are quite a lot of changes unrelated to the CVE fix.  I hope they won't cause trouble.
+https://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=blob;f=CHANGELOG;h=48ce2dd569a1f07566cb7a12616511d16ed0ca02;hb=c4b9bc63e0029cf1beaf8bdcbd92fa09f33b599d
