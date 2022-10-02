@@ -1,68 +1,60 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
-Date: Sun, 02 Oct 2022 08:36:38 +0000
-Message-ID: <194035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/types: always use `<function body>` instead of `[function body]` to indicate a function inside an option structure
+Date: Sun, 02 Oct 2022 08:36:39 +0000
+Message-ID: <194035.patch.ac48f07282b1@nixpkgs.nixlore.dev>
+In-Reply-To: <194035@nixpkgs.nixlore.dev>
+References: <194035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035/commits/ac48f07282b1e71614f198a241e8f08b252ed509
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Personally, I think that warnings such as
+The motivation is to have a single identifier for that. Useful for the
+next commit where I'll try to escape option-parts correctly (options can
+be any kind of strings, but unless these are Nix identifiers, they must
+be quoted).
 
-    warning: The option `services.redis.enable' defined in `/home/ma27/Projects/nixpkgs/test.nix@node-vm' has been renamed to `services.redis.servers..enable'.
-
-are fairly confusing because of the `..` and it's more correct to actually quote that. With this change the warning now looks like this:
-
-    warning: The option `services.redis.enable' defined in `/home/ma27/Projects/nixpkgs/test.nix@node-vm' has been renamed to `services.redis.servers."".enable'.
-
-While implementing that I realized that you'd have a similar problem whenever you use attribute-names that aren't identifiers, e.g.
-
-    services.nginx.virtualHosts."example.org".locations."/".invalid = 23;
-
-now results in the following error:
-
-    error: The option `interactive.nodes.vm.services.nginx.virtualHosts."example.org".locations."/".invalid' does not exist. Definition values:
-           - In `/home/ma27/Projects/nixpkgs/test.nix@node-vm': 23
-
-Of course there are some corner-cases where this won't work: when generating the manual, you display submodules like this:
-
-    services.nginx.virtualHosts.<name>
-
-Since `<name>` isn't a value, but an indicator for a submodule, it must not be quoted. This also applies to the following identifiers:
-
-* `*` for `listOf submodule`
-* `<function body>` for `functionTo`
-
-This might not be correct if you actually have a submodule with an attribute name called `<name>`, but I think it's an improvement over the current situation and for this you'd probably need to make even more complex changes to the module system.
-
-Closes https://github.com/NixOS/nixpkgs/issues/152649
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since `<function body>` (or `<name>`/`*`) are special identifiers in
+error messages and the manual, we need a unique way to mark an option
+part as function call because these are not to be quoted.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194035
-base-commit: 9bc01704b4c2ac26d90ebe83accd5c0833afbbd3
+ lib/tests/modules.sh | 4 ++--
+ lib/types.nix        | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 57d3b5a76cec..2be9b5835090 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -302,11 +302,11 @@ checkConfigOutput '^"baz"$' config.value.nested.bar.baz ./types-anything/mk-mods
+ ## types.functionTo
+ checkConfigOutput '^"input is input"$' config.result ./functionTo/trivial.nix
+ checkConfigOutput '^"a b"$' config.result ./functionTo/merging-list.nix
+-checkConfigError 'A definition for option .fun.\[function body\]. is not of type .string.. Definition values:\n\s*- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
++checkConfigError 'A definition for option .fun.<function body>. is not of type .string.. Definition values:\n\s*- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
+ checkConfigOutput '^"b a"$' config.result ./functionTo/list-order.nix
+ checkConfigOutput '^"a c"$' config.result ./functionTo/merging-attrs.nix
+ checkConfigOutput '^"a bee"$' config.result ./functionTo/submodule-options.nix
+-checkConfigOutput '^"fun.\[function body\].a fun.\[function body\].b"$' config.optionsResult ./functionTo/submodule-options.nix
++checkConfigOutput '^"fun.<function body>.a fun.<function body>.b"$' config.optionsResult ./functionTo/submodule-options.nix
+ 
+ # moduleType
+ checkConfigOutput '^"a b"$' config.resultFoo ./declare-variants.nix ./define-variant.nix
+diff --git a/lib/types.nix b/lib/types.nix
+index 9b2c5e846ad1..db5ae03d6fe9 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -616,8 +616,8 @@ rec {
+       descriptionClass = "composite";
+       check = isFunction;
+       merge = loc: defs:
+-        fnArgs: (mergeDefinitions (loc ++ [ "[function body]" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
+-      getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "[function body]" ]);
++        fnArgs: (mergeDefinitions (loc ++ [ "<function body>" ]) elemType (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)).mergedValue;
++      getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "<function body>" ]);
+       getSubModules = elemType.getSubModules;
+       substSubModules = m: functionTo (elemType.substSubModules m);
+       functor = (defaultFunctor "functionTo") // { wrapped = elemType; };
