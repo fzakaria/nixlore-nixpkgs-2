@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.ibeacon-ble: init at 0.7.3
-Date: Sun, 02 Oct 2022 14:20:19 +0000
-Message-ID: <194078.patch.4e62f9810aab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.kegtron-ble: init at 0.4.0
+Date: Sun, 02 Oct 2022 14:20:20 +0000
+Message-ID: <194078.patch.e63a3267ca63@nixpkgs.nixlore.dev>
 In-Reply-To: <194078@nixpkgs.nixlore.dev>
 References: <194078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194078/commits/4e62f9810aab1e90229390af3238a3cc5b1f67e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194078/commits/e63a3267ca635b085d61ba130400f10bc4cd8aa5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibeacon-ble/default.nix    | 51 +++++++++++++++++++
+ .../python-modules/kegtron-ble/default.nix    | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/ibeacon-ble/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kegtron-ble/default.nix
 
-diff --git a/pkgs/development/python-modules/ibeacon-ble/default.nix b/pkgs/development/python-modules/ibeacon-ble/default.nix
+diff --git a/pkgs/development/python-modules/kegtron-ble/default.nix b/pkgs/development/python-modules/kegtron-ble/default.nix
 new file mode 100644
-index 000000000000..ad58a7153569
+index 000000000000..4af4817d7f84
 --- /dev/null
-+++ b/pkgs/development/python-modules/ibeacon-ble/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/kegtron-ble/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, bluetooth-data-tools
++, bluetooth-sensor-state-data
 +, buildPythonPackage
 +, fetchFromGitHub
-+, home-assistant-bluetooth
 +, poetry-core
 +, pytestCheckHook
 +, pythonOlder
++, sensor-state-data
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ibeacon-ble";
-+  version = "0.7.3";
++  pname = "kegtron-ble";
++  version = "0.4.0";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.9";
@@ -44,7 +46,7 @@ index 000000000000..ad58a7153569
 +    owner = "Bluetooth-Devices";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-+DPbIIarEAaH1bNzo+FvLp0QpNUPhaJ8nPLdKJKfz0k=";
++    hash = "sha256-O5I5shW8nL2RAQptS2Bp/GI/4L6o0xXXmwYvRq0MM8o=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -52,7 +54,9 @@ index 000000000000..ad58a7153569
 +  ];
 +
 +  propagatedBuildInputs = [
-+    home-assistant-bluetooth
++    bluetooth-data-tools
++    bluetooth-sensor-state-data
++    sensor-state-data
 +  ];
 +
 +  checkInputs = [
@@ -61,30 +65,30 @@ index 000000000000..ad58a7153569
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace " --cov=ibeacon_ble --cov-report=term-missing:skip-covered" ""
++      --replace " --cov=kegtron_ble --cov-report=term-missing:skip-covered" ""
 +  '';
 +
 +  pythonImportsCheck = [
-+    "ibeacon_ble"
++    "kegtron_ble"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for iBeacon BLE devices";
-+    homepage = "https://github.com/Bluetooth-Devices/ibeacon-ble";
++    description = "Library for Kegtron BLE devices";
++    homepage = "https://github.com/Bluetooth-Devices/kegtron-ble";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fc08d1d688a..1a67fbbcccca 100644
+index 1a67fbbcccca..4336b1767bc7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4399,6 +4399,8 @@ in {
+@@ -4988,6 +4988,8 @@ in {
  
-   iaqualink = callPackage ../development/python-modules/iaqualink { };
+   keepkey = callPackage ../development/python-modules/keepkey { };
  
-+  ibeacon-ble = callPackage ../development/python-modules/ibeacon-ble { };
++  kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
 +
-   ibis = callPackage ../development/python-modules/ibis { };
+   keras-applications = callPackage ../development/python-modules/keras-applications { };
  
-   ibis-framework = callPackage ../development/python-modules/ibis-framework { };
+   keras = callPackage ../development/python-modules/keras { };
