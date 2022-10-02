@@ -1,38 +1,25 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsmasq: add patch for CVE-2022-0934
-Date: Sun, 02 Oct 2022 11:24:13 +0000
-Message-ID: <194055.patch.67c6c4368552@nixpkgs.nixlore.dev>
-In-Reply-To: <194055@nixpkgs.nixlore.dev>
-References: <194055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
+Date: Sun, 02 Oct 2022 11:32:55 +0000
+Message-ID: <193995.rc985224677@nixpkgs.nixlore.dev>
+In-Reply-To: <193995.patch.49eee631f4fb@nixpkgs.nixlore.dev>
+References: <193995@nixpkgs.nixlore.dev> <193995.patch.49eee631f4fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194055/commits/67c6c43685528c88a89471d0e92c23a56c60defd
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#discussion_r985224677
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsmasq/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/networking/cluster/kns/default.nix b/pkgs/applications/networking/cluster/kns/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenvNoCC, lib, fetchFromGitHub, bash }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "kns";
+> +  version = "50b6370c88136a580599c913f0fae2cb24981dc1";
 
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index ba17f10e96c7..29827d205ea5 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -24,6 +24,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-KNUs/J4gBKxPhSdPUrMuFke028l2G4Ln3h5BxJkH6wg=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-0934.patch";
-+      url = "https://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=patch;h=03345ecefeb0d82e3c3a4c28f27c3554f0611b39";
-+      excludes = [ "CHANGELOG" ];
-+      sha256 = "sha256-cordOsHQB3g3kEIUYaGastZ2fGKJsJSl+6+AErVdHr0=";
-+    })
-+  ];
-+
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     sed '1i#include <linux/sockios.h>' -i src/dhcp.c
-   '';
+Versions without specific upstream releases should be named like `unstable-YYYY-MM-DD`. 
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming
