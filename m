@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support merging/overriding for unspecified attr-set options within freeformTypes (for e.g. `nixpkgs.config`)
-Date: Sun, 02 Oct 2022 15:30:52 +0000
-Message-ID: <194056.c1264670207@nixpkgs.nixlore.dev>
-In-Reply-To: <194056@nixpkgs.nixlore.dev>
-References: <194056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dale: 20181024 -> 20220411
+Date: Sun, 02 Oct 2022 15:31:47 +0000
+Message-ID: <194062.merged.1664724707@nixpkgs.nixlore.dev>
+In-Reply-To: <194062@nixpkgs.nixlore.dev>
+References: <194062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194056#issuecomment-1264670207
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194062
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh dang, thanks, that works fine %) 
-
-I guess I'll just try it against `nixpkgs.config` and file a PR later.
+Merged into master as f6e1d325d4395e369adfbb5003af018bd5086062.
