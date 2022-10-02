@@ -1,104 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/36] rfc-bibtex: Migrate out of python3Packages
-Date: Sun, 02 Oct 2022 16:54:03 +0000
-Message-ID: <194100.patch.a91ecb2e254c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/36] python3Packages.expiringdict: Use buildPythonPackage
+Date: Sun, 02 Oct 2022 16:54:04 +0000
+Message-ID: <194100.patch.b32cb3b75646@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/a91ecb2e254cab9600babc79848b216f46c72119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/b32cb3b75646e9432d4bcf9b8f26c4ea83fba4d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a commandline tool, that does not advertise itself as as
-consumable library, so it does not belong into the python package set.
-
-Also fetch from git, so we can enable the tests.
+Also some package quality fixes.
 ---
- .../python-modules/rfc-bibtex/default.nix     | 20 -----------
- pkgs/tools/typesetting/rfc-bibtex/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 34 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/development/python-modules/rfc-bibtex/default.nix
- create mode 100644 pkgs/tools/typesetting/rfc-bibtex/default.nix
+ .../python-modules/expiringdict/default.nix       | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rfc-bibtex/default.nix b/pkgs/development/python-modules/rfc-bibtex/default.nix
-deleted file mode 100644
-index b9b7cdb76c4f..000000000000
---- a/pkgs/development/python-modules/rfc-bibtex/default.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--{ lib, buildPythonApplication, fetchPypi, isPy3k }:
--
+diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
+index 942feff4513f..9dfe60aca7e3 100644
+--- a/pkgs/development/python-modules/expiringdict/default.nix
++++ b/pkgs/development/python-modules/expiringdict/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, buildPythonApplication
++, buildPythonPackage
+ , fetchFromGitHub
+ , dill
+ , coverage
+@@ -8,16 +8,17 @@
+ , nose
+ }:
+ 
 -buildPythonApplication rec {
--  pname = "rfc-bibtex";
--  version = "0.3.2";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "60419a2043ef37ac2438f3eae7a3207d0a4cb2dd56ab21697f874a35ee52927f";
--  };
--
--  disabled = !isPy3k;
--
--  meta = with lib; {
--    homepage = "https://github.com/iluxonchik/rfc-bibtex/";
--    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
--    license = licenses.mit;
--    maintainers = with maintainers; [ teto ];
--  };
--}
-diff --git a/pkgs/tools/typesetting/rfc-bibtex/default.nix b/pkgs/tools/typesetting/rfc-bibtex/default.nix
-new file mode 100644
-index 000000000000..de38b4cd29c2
---- /dev/null
-+++ b/pkgs/tools/typesetting/rfc-bibtex/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+with python3.pkgs; buildPythonApplication rec {
-+  pname = "rfc-bibtex";
-+  version = "0.3.2";
++buildPythonPackage rec {
+   pname = "expiringdict";
+   version = "1.2.2";
 +  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "iluxonchik";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-bPCNQqiG50vWVFA6J2kyxftwsXunHTNBdSkoIRYkb0s=";
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    vcrpy
-+  ];
-+
+ 
+   # use fetchFromGitHub instead of fetchPypi because the test suite of
+   # the package is not included into the PyPI tarball
+   src = fetchFromGitHub {
+     owner = "mailgun";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     sha256 = "sha256-vRhJSHIqc51I+s/wndtfANM44CKW3QS1iajqyoSBf0I=";
+   };
+ 
+@@ -30,14 +31,18 @@ buildPythonApplication rec {
+   ];
+ 
+   checkPhase = ''
++    runHook preCheck
+     nosetests -v --with-coverage --cover-package=expiringdict
++    runHook postCheck
+   '';
+ 
+-  pythonImportsCheck = [ "expiringdict" ];
 +  pythonImportsCheck = [
-+    "rfc_bibtex"
++    "expiringdict"
 +  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/iluxonchik/rfc-bibtex/";
-+    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ teto ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b88d696138f6..b7aae58d7333 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36416,7 +36416,7 @@ with pkgs;
  
-   renderizer = callPackage ../development/tools/renderizer {};
- 
--  rfc-bibtex = python3Packages.callPackage ../development/python-modules/rfc-bibtex { };
-+  rfc-bibtex = callPackage ../tools/typesetting/rfc-bibtex { };
- 
-   pick-colour-picker = python3Packages.callPackage ../applications/graphics/pick-colour-picker {
-     inherit glib gtk3 gobject-introspection wrapGAppsHook;
+   meta = with lib; {
+     description = "Dictionary with auto-expiring values for caching purposes";
+-    homepage = "https://pypi.org/project/expiringdict/";
++    homepage = "https://github.com/mailgun/expiringdict";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ gravndal ];
+   };
