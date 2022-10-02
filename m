@@ -1,17 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_tealdeer:_1.5.0_=E2=86=92_1.6.0?=
-Date: Sun, 02 Oct 2022 01:03:49 +0000
-Message-ID: <194011.c1264520111@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 01:06:40 +0000
+Message-ID: <194011.c1264520445@nixpkgs.nixlore.dev>
 In-Reply-To: <194011@nixpkgs.nixlore.dev>
 References: <194011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194011#issuecomment-1264520111
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194011#issuecomment-1264520445
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great minds think alike, I just did a PR for this 30 minutes ago :)
+Oh. I had looked before working on the changes this PR, but didn't look again before posting it.
 
-I suggest using mine, #194008, if we use this one `openssl` should be removed as an input because `tealdeer` switched to `rustls`.
+Closing in favor of #194008.
