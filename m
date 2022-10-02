@@ -1,15 +1,15 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_can=E2=80=98t_compile_frida_from_source_according_to_https:?= =?utf-8?q?//nixos.wiki/wiki/Frida?=
-Date: Sun, 02 Oct 2022 04:53:07 +0000
-Message-ID: <194018.closed.1664686387@nixpkgs.nixlore.dev>
-In-Reply-To: <194018@nixpkgs.nixlore.dev>
-References: <194018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker: 4.10.1 -> 4.11.0
+Date: Sun, 02 Oct 2022 05:04:51 +0000
+Message-ID: <193836.merged.1664687091@nixpkgs.nixlore.dev>
+In-Reply-To: <193836@nixpkgs.nixlore.dev>
+References: <193836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194018
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193836
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ba27dd0af1dece3656d474246b0ad5be8fc20c05.
