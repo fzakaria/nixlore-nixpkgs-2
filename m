@@ -1,46 +1,40 @@
 From: "Dag Harju" <dagharju@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Move build deps to nativeBuildInputs
-Date: Sun, 02 Oct 2022 22:56:43 +0000
-Message-ID: <194130.patch.84103d1e25bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix correct license
+Date: Sun, 02 Oct 2022 22:56:44 +0000
+Message-ID: <194130.patch.544812f6bbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <194130@nixpkgs.nixlore.dev>
 References: <194130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194130/commits/84103d1e25bf2c9507bb4039820675e0d4cd934f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194130/commits/544812f6bbb2c8e2bb292a4bd8329e31ce3919a9
 X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/elektroid/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/elektroid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/elektroid/default.nix b/pkgs/applications/misc/elektroid/default.nix
-index f7addb7278ab..fa82918e8530 100644
+index fa82918e8530..b7831435daf6 100644
 --- a/pkgs/applications/misc/elektroid/default.nix
 +++ b/pkgs/applications/misc/elektroid/default.nix
-@@ -30,16 +30,19 @@ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "dagargo";
+     repo = pname;
+-    rev = "${version}";
++    rev = version;
      sha256 = "sha256-T7jxtmxlFe5WPC2KYDN6jDHwuVkmA6Y/h9qizZFH5rk=";
    };
  
--  buildInputs = [
-+  nativeBuildInputs = [
-     wrapGAppsHook
-     autoreconfHook
--    gtk3
-     pkg-config
--    gettext
--    json-glib
-     automake
-     autoconf
-     libtool
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    gettext
-+    json-glib
-     alsa-lib
-     libpulseaudio
-     libsndfile
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     description = "Transfer application for Elektron devices";
+     homepage = "https://github.com/dagargo/elektroid";
+     maintainers = with maintainers; [ dag-h ];
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+   };
+ }
