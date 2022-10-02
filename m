@@ -1,15 +1,27 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] dotnet: fix some problems with nuget-to-nix and make it deterministic
-Date: Sun, 02 Oct 2022 18:57:17 +0000
-Message-ID: <193033.c1264710206@nixpkgs.nixlore.dev>
-In-Reply-To: <193033@nixpkgs.nixlore.dev>
-References: <193033@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 19:04:45 +0000
+Message-ID: <193033.rc985282100@nixpkgs.nixlore.dev>
+In-Reply-To: <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
+References: <193033@nixpkgs.nixlore.dev> <193033.patch.b60c9fd2fe52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#issuecomment-1264710206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193033#discussion_r985282100
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also prefer for the [`nuget-to-nix: find sources deterministically`](https://github.com/NixOS/nixpkgs/pull/193033/commits/ad152338af6b4161f389e3dc21f8bceb4d8e3125) commit to only contain changes to `nuget-to-nix` itself, the regenerating of lockfiles should be done seperately.
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -188,18 +190,18 @@ stdenvNoCC.mkDerivation (args // {
+> [...]
+> +                echo -e "Path to the source: $tmp/src\nPath to the fake home: $tmp/home"
+>              else
+> -                rm -rf "$src" "$HOME"
+> +                rm -rf "$tmp"
+>              fi
+> -
+> -            # Since mktemp is used this will be empty if the script didnt succesfully complete
+> -            ! test -s "$depsFile" && rm -rf "$depsFile"
+
+Why was this removed?
