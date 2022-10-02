@@ -1,19 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prusa-slicer: Fix STEP format support
-Date: Sun, 02 Oct 2022 21:00:05 +0000
-Message-ID: <191824.c1264732026@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 21:03:45 +0000
+Message-ID: <191824.c1264732638@nixpkgs.nixlore.dev>
 In-Reply-To: <191824@nixpkgs.nixlore.dev>
 References: <191824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191824#issuecomment-1264732026
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191824#issuecomment-1264732638
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you push to this branch or should I pick it?
+No worries.
 
-I tried to push to your branch, but it didn't work. I'm not sure if I have configured it correctly.
-
-It would likely be easiest if you pull it. Sorry :(
+Basically you have to add my remote `git remote add mweinelt git@github.com:mweinelt/nixpkgs.git`, fetch the branch `git fetch mweinelt prusa-slicer-step-fix` and check it out `git checkout prusa-slicer-step-fix`. Then in theory you should have the correct upstream already configured to push.
