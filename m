@@ -2,14 +2,14 @@ From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librem: 2.7.0 -> 2.8.0
 Date: Sun, 02 Oct 2022 10:23:24 +0000
-Message-ID: <194000.c1264605923@nixpkgs.nixlore.dev>
+Message-ID: <194000.closed.1664706204@nixpkgs.nixlore.dev>
 In-Reply-To: <194000@nixpkgs.nixlore.dev>
 References: <194000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194000#issuecomment-1264605923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194000
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/193999
+Closed without merging.
