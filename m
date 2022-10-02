@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
-Date: Sun, 02 Oct 2022 21:42:12 +0000
-Message-ID: <192733.c1264739360@nixpkgs.nixlore.dev>
-In-Reply-To: <192733@nixpkgs.nixlore.dev>
-References: <192733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tree-wide: pass yarn caches as environment variables
+Date: Sun, 02 Oct 2022 21:47:50 +0000
+Message-ID: <193049.merged.1664747270@nixpkgs.nixlore.dev>
+In-Reply-To: <193049@nixpkgs.nixlore.dev>
+References: <193049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1264739360
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193049
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I preferred #193529 since I dont think anyone is using rtp (the warning being just in case) ? I dont remember what but I remember the `overrideAttrs = f: addRtp (drv.overrideAttrs f);` causing some problems, which is why I would like to avoid putting it back.
-a simple:
+Merged into master as aecd4d8349b94f9bd5718c74a5b789f233f67326.
