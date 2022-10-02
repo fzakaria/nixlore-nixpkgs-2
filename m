@@ -1,43 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pulseaudio:_use_xorg.*_packages_directly_instead_of?= =?utf-8?q?_xlibsWrapper_indi=E2=80=A6?=
-Date: Sun, 02 Oct 2022 18:14:47 +0000
-Message-ID: <194110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseaudio: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sun, 02 Oct 2022 18:14:48 +0000
+Message-ID: <194110.patch.31c87e7d7794@nixpkgs.nixlore.dev>
+In-Reply-To: <194110@nixpkgs.nixlore.dev>
+References: <194110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194110/commits/31c87e7d7794cb5e1a755a70721852f64ebbdef0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…rection
-
-Validated as no change in `out` and `dev` outputs with diffoscope on `pulseaudio.override { x11Support = true; }` expression.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Validated as no change in `out` and `dev` outputs with diffoscope on
+`pulseaudio.override { x11Support = true; }` expression.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194110
-base-commit: 465f68a5af0289a913a3a8aff41549b501695825
+ pkgs/servers/pulseaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 6b09105ef20a..f1fc2a3573b7 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, fetchpatch, pkg-config
+ , libsndfile, libtool, makeWrapper, perlPackages
+-, xlibsWrapper, xorg, libcap, alsa-lib, glib, dconf
++, xorg, libcap, alsa-lib, glib, dconf
+ , avahi, libjack2, libasyncns, lirc, dbus
+ , sbc, bluez5, udev, openssl, fftwFloat
+ , soxr, speexdsp, systemd, webrtc-audio-processing
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (!libOnly) (
+       [ libasyncns webrtc-audio-processing ]
+       ++ lib.optional jackaudioSupport libjack2
+-      ++ lib.optionals x11Support [ xlibsWrapper xorg.libXtst xorg.libXi ]
++      ++ lib.optionals x11Support [ xorg.libICE xorg.libSM xorg.libX11 xorg.libXi xorg.libXtst ]
+       ++ lib.optional useSystemd systemd
+       ++ lib.optionals stdenv.isLinux [ alsa-lib udev ]
+       ++ lib.optional airtunesSupport openssl
