@@ -1,51 +1,41 @@
-From: "Craig Hall" <ch9871@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/polkit: Add debug option
-Date: Sun, 02 Oct 2022 09:03:12 +0000
-Message-ID: <194036.patch.a4995b6f0a98@nixpkgs.nixlore.dev>
-In-Reply-To: <194036@nixpkgs.nixlore.dev>
-References: <194036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gamescope: 3.11.45-2 -> 3.11.47
+Date: Sun, 02 Oct 2022 09:07:14 +0000
+Message-ID: <194037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194036/commits/a4995b6f0a9817e74a95005feba10c1f225ffc13
-X-GitHub-Login: gloaming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194037
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/polkit.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index 95a2d4d5377a..f33898578b81 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -14,6 +14,8 @@ in
- 
-     security.polkit.enable = mkEnableOption (lib.mdDoc "polkit");
- 
-+    security.polkit.debug = mkEnableOption (lib.mdDoc "debug logs from polkit. This is required in order to see log messages from rule definitions.");
-+
-     security.polkit.extraConfig = mkOption {
-       type = types.lines;
-       default = "";
-@@ -21,6 +23,7 @@ in
-         ''
-           /* Log authorization checks. */
-           polkit.addRule(function(action, subject) {
-+            // Make sure to set { security.polkit.debug = true; } in configuration.nix
-             polkit.log("user " +  subject.user + " is attempting action " + action.id + " from PID " + subject.pid);
-           });
- 
-@@ -58,6 +61,11 @@ in
- 
-     systemd.packages = [ pkgs.polkit.out ];
- 
-+    systemd.services.polkit.serviceConfig.ExecStart = [
-+      ""
-+      "${pkgs.polkit.out}/lib/polkit-1/polkitd ${optionalString (!cfg.debug) "--no-debug"}"
-+    ];
-+
-     systemd.services.polkit.restartTriggers = [ config.system.path ];
-     systemd.services.polkit.stopIfChanged = false;
- 
+See [diff](https://github.com/Plagman/gamescope/compare/3.11.45...3.11.47) which seems to fix several issues with external displays. Tested on my Steam Deck.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194037
+base-commit: 0a216822d074faa5dd1b7103a8bed1eb883e2100
