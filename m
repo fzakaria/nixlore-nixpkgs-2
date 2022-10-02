@@ -1,15 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchYarnDeps: support passing src attribute
-Date: Sun, 02 Oct 2022 20:41:32 +0000
-Message-ID: <193047.merged.1664743292@nixpkgs.nixlore.dev>
-In-Reply-To: <193047@nixpkgs.nixlore.dev>
-References: <193047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimUtils.buildVimPlugin: prevent building two times
+Date: Sun, 02 Oct 2022 21:42:12 +0000
+Message-ID: <192733.c1264739360@nixpkgs.nixlore.dev>
+In-Reply-To: <192733@nixpkgs.nixlore.dev>
+References: <192733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193047
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192733#issuecomment-1264739360
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3dc6440efbf5ad99b77ccb170f74c3784c17fd.
+I preferred #193529 since I dont think anyone is using rtp (the warning being just in case) ? I dont remember what but I remember the `overrideAttrs = f: addRtp (drv.overrideAttrs f);` causing some problems, which is why I would like to avoid putting it back.
+a simple:
