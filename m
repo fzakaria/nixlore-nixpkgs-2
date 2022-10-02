@@ -1,49 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] python3Packages.pypass: Add top-level attribute
-Date: Sun, 02 Oct 2022 16:54:12 +0000
-Message-ID: <194100.patch.2649e800edab@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] python3Packages.griffe: Use buildPythonPackage
+Date: Sun, 02 Oct 2022 16:54:13 +0000
+Message-ID: <194100.patch.227aec9ac17d@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/2649e800edab06f2fb310e26f90231171ee0cc9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/227aec9ac17dc0d4638c4188e1e8c8091728f2f3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and expose griffe as top-level attribute.
 ---
- pkgs/development/python-modules/pypass/default.nix | 6 ++----
+ pkgs/development/python-modules/griffe/default.nix | 4 ++--
  pkgs/top-level/all-packages.nix                    | 2 ++
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
-index 85d6c9d49bb0..f70e40029992 100644
---- a/pkgs/development/python-modules/pypass/default.nix
-+++ b/pkgs/development/python-modules/pypass/default.nix
-@@ -18,10 +18,8 @@
- , xclip
+diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
+index f7e9fd75855f..43191ca0b892 100644
+--- a/pkgs/development/python-modules/griffe/default.nix
++++ b/pkgs/development/python-modules/griffe/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , aiofiles
+-, buildPythonApplication
++, buildPythonPackage
+ , cached-property
+ , fetchFromGitHub
+ , git
+@@ -9,7 +9,7 @@
+ , pythonOlder
  }:
  
--# NOTE: pypass can also be used as an application, but probably the most
--# important usecase is as a library. So, let's use buildPythonPackage and
--# support any Python version instead of defining it as an application with
--# buildPythonApplication.
-+# Use the `pypass` top-level attribute, if you're interested in the
-+# application
- buildPythonPackage rec {
-   pname = "pypass";
-   version = "0.2.1";
+-buildPythonApplication rec {
++buildPythonPackage rec {
+   pname = "griffe";
+   version = "0.22.0";
+   format = "pyproject";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index abc0e423127a..5c08138a7d4c 100644
+index 5c08138a7d4c..38056324332d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10384,6 +10384,8 @@ with pkgs;
+@@ -16695,6 +16695,8 @@ with pkgs;
  
-   pyocd = python3Packages.callPackage ../development/embedded/pyocd { };
+   graphene = callPackage ../development/libraries/graphene { };
  
-+  pypass = with python3Packages; toPythonApplication pypass;
++  griffe = with python3Packages; toPythonApplication griffe;
 +
-   pyspread = libsForQt5.callPackage ../applications/office/pyspread { };
+   gtk-doc = callPackage ../development/tools/documentation/gtk-doc { };
  
-   teapot = callPackage ../applications/office/teapot { };
+   gtkdialog = callPackage ../development/tools/misc/gtkdialog { };
