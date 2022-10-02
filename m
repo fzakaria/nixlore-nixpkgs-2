@@ -1,15 +1,15 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hatch-nodejs-version: init at 0.3.0
-Date: Sun, 02 Oct 2022 00:14:09 +0000
-Message-ID: <192347.closed.1664669649@nixpkgs.nixlore.dev>
-In-Reply-To: <192347@nixpkgs.nixlore.dev>
-References: <192347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.40 -> 4.0.41
+Date: Sun, 02 Oct 2022 04:20:35 +0000
+Message-ID: <192503.merged.1664684435@nixpkgs.nixlore.dev>
+In-Reply-To: <192503@nixpkgs.nixlore.dev>
+References: <192503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192347
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192503
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9a67aea9e10089e045047a94dc0b88a557efb0a6.
