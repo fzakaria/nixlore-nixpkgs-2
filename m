@@ -1,15 +1,17 @@
-From: "boozedog" <boozedog@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgadmin-6.13 failed to build
-Date: Sun, 02 Oct 2022 15:48:38 +0000
-Message-ID: <194094.c1264673447@nixpkgs.nixlore.dev>
-In-Reply-To: <194094@nixpkgs.nixlore.dev>
-References: <194094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable checkMeta by default again
+Date: Sun, 02 Oct 2022 16:00:31 +0000
+Message-ID: <194058.c1264675958@nixpkgs.nixlore.dev>
+In-Reply-To: <194058@nixpkgs.nixlore.dev>
+References: <194058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194094#issuecomment-1264673447
-X-GitHub-Login: boozedog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058#issuecomment-1264675958
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK this is interesting, I get same error when I try to build from `github:gador/nixpkgs/2cf300385873504337a1af0502d9d10f8f4613df`
+This discussion has totally gotten out of hand, both in content and in tone. I am going to merge this now, so that we may start afresh discussing more proper solutions for this problem.
+
+@Profpatsch I'd appreciate if you abstained from participating in any further discussions of this topic for a while.
