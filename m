@@ -1,45 +1,39 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yutto: 2.0.0b13 -> 2.0.0b15
-Date: Sun, 02 Oct 2022 11:49:54 +0000
-Message-ID: <194057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yutto: 2.0.0b13 -> 2.0.0b15
+Date: Sun, 02 Oct 2022 11:49:55 +0000
+Message-ID: <194057.patch.cff2b7fbb7b0@nixpkgs.nixlore.dev>
+In-Reply-To: <194057@nixpkgs.nixlore.dev>
+References: <194057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194057/commits/cff2b7fbb7b0152e8e46117b7a1baddff6fd002f
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Because biliass is updated, this need to be updated.
-
-@mweinelt Could you please tell me why yutto is not picked in https://github.com/NixOS/nixpkgs/pull/191333? I'm not familiar with the workflow. How can I make sure I get the notificate so that I can update the package in time? Thanks!
-
-I'm also confused why this is not picked by the bot.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194057
-base-commit: f3ec61b6dfe2f23caaa52b2f9d420dc1bd376b5c
+ pkgs/tools/misc/yutto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yutto/default.nix b/pkgs/tools/misc/yutto/default.nix
+index 3d60bad0a4cc..a6ac2604f08f 100644
+--- a/pkgs/tools/misc/yutto/default.nix
++++ b/pkgs/tools/misc/yutto/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "yutto";
+-  version = "2.0.0b13";
++  version = "2.0.0b15";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-XqfbvlaJoRPpwnaUA52KloOsEOIt3YM0cq36DZN6lR8=";
++    hash = "sha256-TOFApMwY2WRYg2H2N0PIjylYFKnTHdszdU+AFgLYYwc=";
+   };
+ 
+   nativeBuildInputs = [
