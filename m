@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "jamesdbrock" <jamesdbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] docker: 20.10.17 -> 20.10.18
-Date: Sun, 02 Oct 2022 10:30:27 +0000
-Message-ID: <193197.merged.1664706627@nixpkgs.nixlore.dev>
-In-Reply-To: <193197@nixpkgs.nixlore.dev>
-References: <193197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxPython: 4.2.0
+Date: Sun, 02 Oct 2022 11:37:01 +0000
+Message-ID: <193452.c1264621825@nixpkgs.nixlore.dev>
+In-Reply-To: <193452@nixpkgs.nixlore.dev>
+References: <193452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193197
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193452#issuecomment-1264621825
+X-GitHub-Login: jamesdbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 749fbb8ce0bc10447efd2371393b3cfc98cf3ce1.
+It looks like this PR might be redundant after #190587
+
+That PR uses wxgtk32.
