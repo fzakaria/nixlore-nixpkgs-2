@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darkhttpd: 1.13 -> 1.14
-Date: Sun, 02 Oct 2022 15:30:32 +0000
-Message-ID: <194046.merged.1664724632@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 15:35:51 +0000
+Message-ID: <194046.c1264671195@nixpkgs.nixlore.dev>
 In-Reply-To: <194046@nixpkgs.nixlore.dev>
 References: <194046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194046
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194046#issuecomment-1264671195
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05c91fcfc932b436269551e4cd3f784300fcda60.
+Successfully created backport PR #194091 for `release-22.05`.
