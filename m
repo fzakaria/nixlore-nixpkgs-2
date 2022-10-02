@@ -1,33 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable checkMeta by default again
-Date: Sun, 02 Oct 2022 14:12:41 +0000
-Message-ID: <194058.c1264653603@nixpkgs.nixlore.dev>
-In-Reply-To: <194058@nixpkgs.nixlore.dev>
-References: <194058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
+Date: Sun, 02 Oct 2022 14:13:31 +0000
+Message-ID: <194070.rc985245805@nixpkgs.nixlore.dev>
+In-Reply-To: <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
+References: <194070@nixpkgs.nixlore.dev> <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194058#issuecomment-1264653603
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r985245805
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it's also slightly faster with `checkMeta` enabled. About 0.02s rounded up. Same method used as @Profpatsch.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37367,4 +37367,6 @@ with pkgs;
+>    swaysettings = callPackage ../applications/misc/swaysettings { };
+>  
+>    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
+> +
+> +  owofetch = callPackage ../tools/misc/owofetch { };
 
-output
-<pre>
-❯ bench --output bench.html 'nix-instantiate -E "with import ./. { config.checkMeta = false; }; nixosTests.simple"' 'nix-instantiate -E "with import ./. { config.checkMeta = true; }; nixosTests.simple"'
-benchmarking bench/nix-instantiate -E "with import ./. { config.checkMeta = false; }; nixosTests.simple"
-time                 2.274 s    (2.231 s .. 2.340 s)
-                     1.000 R²   (1.000 R² .. 1.000 R²)
-mean                 2.316 s    (2.295 s .. 2.327 s)
-std dev              22.30 ms   (17.96 ms .. 25.46 ms)
-variance introduced by outliers: 19% (moderately inflated)
+Generally this list is alphabetical, not sure why it falls apart at the bottom :thinking: 
 
-benchmarking bench/nix-instantiate -E "with import ./. { config.checkMeta = true; }; nixosTests.simple"
-time                 2.283 s    (2.267 s .. 2.314 s)
-                     1.000 R²   (1.000 R² .. 1.000 R²)
-mean                 2.297 s    (2.289 s .. 2.312 s)
-std dev              14.35 ms   (113.2 μs .. 18.86 ms)
-variance introduced by outliers: 19% (moderately inflated)
-</pre>
+This should be moved under `owamp = callPackage ../applications/networking/owamp { };`
