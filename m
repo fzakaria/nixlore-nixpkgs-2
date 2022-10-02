@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xgboost: 1.5.2 -> 1.7.2
-Date: Sun, 02 Oct 2022 01:55:36 +0000
-Message-ID: <184874.c1264526104@nixpkgs.nixlore.dev>
-In-Reply-To: <184874@nixpkgs.nixlore.dev>
-References: <184874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] volatility: 2.6.1 -> unstable-2020-12-12, fix the build
+Date: Sun, 02 Oct 2022 11:40:14 +0000
+Message-ID: <184782.c1264622676@nixpkgs.nixlore.dev>
+In-Reply-To: <184782@nixpkgs.nixlore.dev>
+References: <184782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184874#issuecomment-1264526104
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184782#issuecomment-1264622676
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.6.2 has already been released. Could we update before merging?
++1, volatility2 is still useful, tested this PR and it works well.
