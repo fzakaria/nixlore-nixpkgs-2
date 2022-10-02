@@ -1,41 +1,40 @@
-From: "max-niederman" <max-niederman@users.noreply.github.com>
+From: "Max Niederman" <max@maxniederman.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm-bindgen-cli: 0.2.82 -> 0.2.83
-Date: Sun, 02 Oct 2022 21:10:46 +0000
-Message-ID: <194122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.82 -> 0.2.83
+Date: Sun, 02 Oct 2022 21:10:47 +0000
+Message-ID: <194122.patch.9684fe2c3c52@nixpkgs.nixlore.dev>
+In-Reply-To: <194122@nixpkgs.nixlore.dev>
+References: <194122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194122/commits/9684fe2c3c524dfe5a187339116ff4c036b228e0
 X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/rustwasm/wasm-bindgen/releases/tag/0.2.83
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194122
-base-commit: 71b5df8b6015b0af06fa2967612e543e4751a67e
+ pkgs/development/tools/wasm-bindgen-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+index 1fd0284784c6..adc088baf217 100644
+--- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
++++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
+@@ -12,14 +12,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasm-bindgen-cli";
+-  version = "0.2.82";
++  version = "0.2.83";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-BQ8v3rCLUvyCCdxo5U+NHh30l9Jwvk9Sz8YQv6fa0SU=";
++    sha256 = "sha256-+PWxeRL5MkIfJtfN3/DjaDlqRgBgWZMa6dBt1Q+lpd0=";
+   };
+ 
+-  cargoSha256 = "sha256-mP85+qi2KA0GieaBzbrQOBqYxBZNRJipvd2brCRGyOM=";
++  cargoSha256 = "sha256-GwLeA6xLt7I+NzRaqjwVpt1pzRex1/snq30DPv4FR+g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
