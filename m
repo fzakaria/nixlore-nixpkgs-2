@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.05] wolfssl: 5.3.0 -> 5.5.1
-Date: Sun, 02 Oct 2022 18:36:36 +0000
-Message-ID: <193986.r1127679062@nixpkgs.nixlore.dev>
-In-Reply-To: <193986@nixpkgs.nixlore.dev>
-References: <193986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.vte: fix build
+Date: Sun, 02 Oct 2022 18:37:11 +0000
+Message-ID: <193930.c1264706849@nixpkgs.nixlore.dev>
+In-Reply-To: <193930@nixpkgs.nixlore.dev>
+References: <193930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193986#pullrequestreview-1127679062
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193930#issuecomment-1264706849
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Matrix of where vte is working and where not:
 
-Change looks good to me.
+✅ musl + x86 + gcc
+✅ glibc + x86 + gcc
+❌ musl + aarch64 + gcc
+❌ glibc + aarch64 + gcc
+❌ musl + x86 + clang
+✅ glibc + x86 + clang
+❌ musl + aarch64 + clang
+✅ glibc + aarch64 + clang
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+aarch64 + gcc9 => missing c++20 support
+aarch64 + gcc10|gcc11 => libgcc_s
+
+musl + clang fails for some weird reason where meson thinks the compiler doesn't support the `--std=...`
