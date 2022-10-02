@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
-Date: Sun, 02 Oct 2022 20:52:57 +0000
-Message-ID: <193939.c1264730858@nixpkgs.nixlore.dev>
-In-Reply-To: <193939@nixpkgs.nixlore.dev>
-References: <193939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] palemoon: 31.2.0.1 -> 31.3.0.1
+Date: Sun, 02 Oct 2022 20:53:18 +0000
+Message-ID: <194003.c1264730905@nixpkgs.nixlore.dev>
+In-Reply-To: <194003@nixpkgs.nixlore.dev>
+References: <194003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#issuecomment-1264730858
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194003#issuecomment-1264730905
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build retroarchFull
+Is there any problem with ofborg recently?
