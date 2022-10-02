@@ -1,27 +1,15 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karma: init at 0.108
-Date: Sun, 02 Oct 2022 05:40:16 +0000
-Message-ID: <191922.rc985182138@nixpkgs.nixlore.dev>
-In-Reply-To: <191922.rc984501447@nixpkgs.nixlore.dev>
-References: <191922@nixpkgs.nixlore.dev> <191922.rc984501447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
+Date: Sun, 02 Oct 2022 11:00:42 +0000
+Message-ID: <191974.c1264613784@nixpkgs.nixlore.dev>
+In-Reply-To: <191974@nixpkgs.nixlore.dev>
+References: <191974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r985182138
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#issuecomment-1264613784
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/karma/generate-dependencies.sh b/pkgs/servers/monitoring/karma/generate-dependencies.sh
-> @@ -0,0 +1,27 @@
-> [...]
-> +wget -O ./package.json https://raw.githubusercontent.com/prymitive/karma/v$version/ui/package.json
-> +
-> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package.json
-> +sed -i -e 's/"name": "ui",/"name": "karma-ui",/g' ./package-lock.json
-> +
-> +node2nix --development -l ./package-lock.json -i ./package.json -o ./node-packages.nix -c ./node-composition.nix -e ./node-env.nix
-> +
-> +sed -i -e 's/nodejs-12_x/nodejs-18_x/g' ./node-composition.nix
-
-@SuperSandro2000 https://github.com/NixOS/nixpkgs/pull/191922/files#diff-b81d157ce4e259ad822bcc22b41f72aa8c575a446ba0477512fac88d71a063c2R22 works with the master version of node2nix
+Can't say I've written a nixos test yet in my life. But my guess would be a duplicate of the btrbk test but with doas instead of sudo should be enough?
