@@ -1,30 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.myst-nb: add changelog to meta
-Date: Sun, 02 Oct 2022 22:15:25 +0000
-Message-ID: <194127.patch.182018b835ce@nixpkgs.nixlore.dev>
-In-Reply-To: <194127@nixpkgs.nixlore.dev>
-References: <194127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] mediawiki: 1.37.4 -> 1.37.6
+Date: Sun, 02 Oct 2022 22:29:58 +0000
+Message-ID: <194124.r1127701842@nixpkgs.nixlore.dev>
+In-Reply-To: <194124@nixpkgs.nixlore.dev>
+References: <194124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194127/commits/182018b835ce4d1c586e8f240affe98a00bb6340
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194124#pullrequestreview-1127701842
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/myst-nb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/myst-nb/default.nix b/pkgs/development/python-modules/myst-nb/default.nix
-index 1d9f108225ad..8d9bc3ff72cb 100644
---- a/pkgs/development/python-modules/myst-nb/default.nix
-+++ b/pkgs/development/python-modules/myst-nb/default.nix
-@@ -50,6 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A Jupyter Notebook Sphinx reader built on top of the MyST markdown parser";
-     homepage = "https://github.com/executablebooks/myst-nb";
-+    changelog = "https://github.com/executablebooks/MyST-NB/raw/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ marsam ];
-   };
+Is there not a fix on the 1.37 branch?
