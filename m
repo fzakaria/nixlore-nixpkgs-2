@@ -1,15 +1,27 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Sun, 02 Oct 2022 13:39:15 +0000
-Message-ID: <182405.c1264646569@nixpkgs.nixlore.dev>
-In-Reply-To: <182405@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev>
+Date: Sun, 02 Oct 2022 13:49:26 +0000
+Message-ID: <182405.rc985242745@nixpkgs.nixlore.dev>
+In-Reply-To: <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev> <182405.patch.ff81b059498d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#issuecomment-1264646569
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r985242745
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to the newest release!
+> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    appstream-glib
+> +    desktop-file-utils
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    python3
+
+Is `python3` still necessary?
