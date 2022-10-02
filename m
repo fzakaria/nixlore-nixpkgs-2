@@ -1,78 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/36] python3Packages.filecheck: Use buildPythonPackage
-Date: Sun, 02 Oct 2022 16:54:02 +0000
-Message-ID: <194100.patch.1ec7b00db38c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/36] rfc-bibtex: Migrate out of python3Packages
+Date: Sun, 02 Oct 2022 16:54:03 +0000
+Message-ID: <194100.patch.a91ecb2e254c@nixpkgs.nixlore.dev>
 In-Reply-To: <194100@nixpkgs.nixlore.dev>
 References: <194100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/1ec7b00db38ccc0f126fd453ee55568048d29feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194100/commits/a91ecb2e254cab9600babc79848b216f46c72119
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build using poetry-core, enabled tests, expose as top-level attribute.
----
- .../python-modules/filecheck/default.nix      | 25 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+), 5 deletions(-)
+This is a commandline tool, that does not advertise itself as as
+consumable library, so it does not belong into the python package set.
 
-diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
-index 2480c196881a..9cbd8bde2117 100644
---- a/pkgs/development/python-modules/filecheck/default.nix
-+++ b/pkgs/development/python-modules/filecheck/default.nix
-@@ -1,10 +1,11 @@
- { lib
--, buildPythonApplication
-+, buildPythonPackage
- , fetchFromGitHub
--, poetry
-+, poetry-core
-+, pytestCheckHook
- }:
- 
+Also fetch from git, so we can enable the tests.
+---
+ .../python-modules/rfc-bibtex/default.nix     | 20 -----------
+ pkgs/tools/typesetting/rfc-bibtex/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 34 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/rfc-bibtex/default.nix
+ create mode 100644 pkgs/tools/typesetting/rfc-bibtex/default.nix
+
+diff --git a/pkgs/development/python-modules/rfc-bibtex/default.nix b/pkgs/development/python-modules/rfc-bibtex/default.nix
+deleted file mode 100644
+index b9b7cdb76c4f..000000000000
+--- a/pkgs/development/python-modules/rfc-bibtex/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, buildPythonApplication, fetchPypi, isPy3k }:
+-
 -buildPythonApplication rec {
-+buildPythonPackage rec {
-   pname = "filecheck";
-   version = "0.0.22";
-   format = "pyproject";
-@@ -16,9 +17,23 @@ buildPythonApplication rec {
-     sha256 = "sha256-I2SypKkgcVuLyLiwNw5oWDb9qT56TbC6vbui8PEcziI=";
-   };
- 
--  nativeBuildInputs = [ poetry ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry>=0.12" "poetry-core" \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
- 
--  pythonImportsCheck = [ "filecheck" ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
+-  pname = "rfc-bibtex";
+-  version = "0.3.2";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "60419a2043ef37ac2438f3eae7a3207d0a4cb2dd56ab21697f874a35ee52927f";
+-  };
+-
+-  disabled = !isPy3k;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/iluxonchik/rfc-bibtex/";
+-    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ teto ];
+-  };
+-}
+diff --git a/pkgs/tools/typesetting/rfc-bibtex/default.nix b/pkgs/tools/typesetting/rfc-bibtex/default.nix
+new file mode 100644
+index 000000000000..de38b4cd29c2
+--- /dev/null
++++ b/pkgs/tools/typesetting/rfc-bibtex/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++with python3.pkgs; buildPythonApplication rec {
++  pname = "rfc-bibtex";
++  version = "0.3.2";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "iluxonchik";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-bPCNQqiG50vWVFA6J2kyxftwsXunHTNBdSkoIRYkb0s=";
++  };
 +
 +  checkInputs = [
 +    pytestCheckHook
++    vcrpy
 +  ];
 +
 +  pythonImportsCheck = [
-+    "filecheck"
++    "rfc_bibtex"
 +  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/mull-project/FileCheck.py";
++
++  meta = with lib; {
++    homepage = "https://github.com/iluxonchik/rfc-bibtex/";
++    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
++    license = licenses.mit;
++    maintainers = with maintainers; [ teto ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c65f3321a4b1..b88d696138f6 100644
+index b88d696138f6..b7aae58d7333 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13398,6 +13398,8 @@ with pkgs;
+@@ -36416,7 +36416,7 @@ with pkgs;
  
-   fasmg = callPackage ../development/compilers/fasmg { };
+   renderizer = callPackage ../development/tools/renderizer {};
  
-+  filecheck = with python3Packages; toPythonApplication filecheck;
-+
-   firrtl = callPackage ../development/compilers/firrtl { };
+-  rfc-bibtex = python3Packages.callPackage ../development/python-modules/rfc-bibtex { };
++  rfc-bibtex = callPackage ../tools/typesetting/rfc-bibtex { };
  
-   flasm = callPackage ../development/compilers/flasm { };
+   pick-colour-picker = python3Packages.callPackage ../applications/graphics/pick-colour-picker {
+     inherit glib gtk3 gobject-introspection wrapGAppsHook;
