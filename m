@@ -1,43 +1,56 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "mangoiv" <mail@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fix buildVimPlugin to use pname instead of name
-Date: Sun, 02 Oct 2022 13:26:59 +0000
-Message-ID: <194065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fix buildVimPlugin to use pname instead of name
+Date: Sun, 02 Oct 2022 13:27:00 +0000
+Message-ID: <194065.patch.8cd1a7fab594@nixpkgs.nixlore.dev>
+In-Reply-To: <194065@nixpkgs.nixlore.dev>
+References: <194065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065/commits/8cd1a7fab5941a6406b15586fcf888670d90ef5b
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Change `buildVimPlugin` to take `pname` instead of `name`
-
-Fixes #193903, documentation has been adjusted. cc @teto
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] ~~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~~
-- [ ] ~~Tested, as applicable:~~
-  - ~~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
-  - ~~and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)~~
-  - ~~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~~
-  - ~~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~~
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] ~~Tested basic functionality of all binary files (usually in `./result/bin/`)~~
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
-  - [ ] ~~(Module updates) Added a release notes entry if the change is significant~~
-  - [ ] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
-  - [ ] ~~(Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes~~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194065
-base-commit: 7cb6b3251f51704a82a29a40de17db91ecd875c5
+ doc/languages-frameworks/vim.section.md                    | 2 +-
+ pkgs/applications/editors/vim/plugins/build-vim-plugin.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 087e593086f0..382f436d453f 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -126,7 +126,7 @@ If one of your favourite plugins isn't packaged, you can package it yourself:
+ 
+ let
+   easygrep = pkgs.vimUtils.buildVimPlugin {
+-    name = "vim-easygrep";
++    pname = "vim-easygrep";
+     src = pkgs.fetchFromGitHub {
+       owner = "dkprice";
+       repo = "vim-easygrep";
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index 9e7bb1be2d5c..5984c4e849b3 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -9,7 +9,8 @@
+ 
+ rec {
+   buildVimPlugin = attrs@{
+-    name ? "${attrs.pname}-${attrs.version}",
++    pname,
++    version ? "«version-missing»",
+     namePrefix ? "vimplugin-",
+     src,
+     unpackPhase ? "",
+@@ -22,8 +23,7 @@ rec {
+     ...
+   }:
+     let drv = stdenv.mkDerivation (attrs // {
+-      name = namePrefix + name;
+-
++      name = "${namePrefix}${pname}-${version}";
+       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+ 
+       installPhase = ''
