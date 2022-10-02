@@ -1,60 +1,39 @@
-From: "Quag" <quaggy@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Remove pkgs/development/libraries/libnut/prefix.patch and remove dontConfigure = true
-Date: Sun, 02 Oct 2022 17:33:36 +0000
-Message-ID: <194104.patch.e01226be9ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <194104@nixpkgs.nixlore.dev>
-References: <194104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] noto-fonts-emoji: 2.034 -> 2.038 [Unicode 15.0]
+Date: Sun, 02 Oct 2022 17:33:50 +0000
+Message-ID: <194105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194104/commits/e01226be9ebbba24206abcd0674f460b20c4f55e
-X-GitHub-Login: quag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194105
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnut/default.nix  |  6 ++----
- pkgs/development/libraries/libnut/prefix.patch | 10 ----------
- 2 files changed, 2 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/development/libraries/libnut/prefix.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libnut/default.nix b/pkgs/development/libraries/libnut/default.nix
-index aa4641be780f..401327b0158a 100644
---- a/pkgs/development/libraries/libnut/default.nix
-+++ b/pkgs/development/libraries/libnut/default.nix
-@@ -13,9 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   sourceRoot = "${src.name}/src/trunk";
--  patches = [ ./prefix.patch ];
--  dontConfigure = true;
--  makeFlags = [ "prefix=$(out)" ];
-+  makeFlags = ["prefix=$(out)"];
-   installTargets = [
-     "install-libnut"
-     "install-nututils"
-@@ -25,7 +23,7 @@ stdenv.mkDerivation rec {
-     description = "A library to read/write the NUT video container format";
-     homepage = "https://git.ffmpeg.org/gitweb/nut.git";
-     license = licenses.mit;
--    maintainers = with maintainers; [ quag ];
-+    maintainers = with maintainers; [quag];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/development/libraries/libnut/prefix.patch b/pkgs/development/libraries/libnut/prefix.patch
-deleted file mode 100644
-index f114e0b51a92..000000000000
---- a/pkgs/development/libraries/libnut/prefix.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
--diff --git a/config.mak b/config.mak
--index 7d88c34..65aa7b1 100644
----- a/config.mak
--+++ b/config.mak
--@@ -1,5 +1,3 @@
---PREFIX = /usr/local
---prefix = $(DESTDIR)$(PREFIX)
-- 
-- #CFLAGS += -DDEBUG
-- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194105
+base-commit: 6221ec58af5b7b1b9a71d6ceacf1135285a10263
