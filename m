@@ -1,15 +1,20 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh-mobile-settings: init at 0.21.1
-Date: Mon, 03 Oct 2022 02:26:44 +0000
-Message-ID: <193845.c1264849231@nixpkgs.nixlore.dev>
-In-Reply-To: <193845@nixpkgs.nixlore.dev>
-References: <193845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules-new: bring over changes from recent nix-cl
+Date: Mon, 03 Oct 2022 05:45:58 +0000
+Message-ID: <193754.c1264963783@nixpkgs.nixlore.dev>
+In-Reply-To: <193754@nixpkgs.nixlore.dev>
+References: <193754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193845#issuecomment-1264849231
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193754#issuecomment-1264963783
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, i've got this working on sway now -- another DE that's about as distant from Phosh as is Plasma. i followed the instructions in in <doc/languages-frameworks/gnome.section.md> a bit more closely this time, so i think this shouldn't depend as much on the surrounding environment as before. a lot of the settings i'm guessing won't have an effect on non-phosh environments though (e.g. everything under the "compositor" tab probably only effects the phosh compositor, `phoc`).
+> Maybe let's work on the lisp branch here: https://github.com/nuddyco/nixpkgs/
+
+I added the branch you used for this PR to that Hydra so that it is built too by a separate job. See link at
+https://hydra.nuddy.co/project/nixpkgs-lisp. I am happy to add more branches as needed, just let me know.
+
+Hydra will poll that branch every 5 minutes for a new build. Currently this setup has one 16-core Zen 3 CPU for builds.
