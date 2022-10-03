@@ -1,53 +1,43 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BOINC: wcgrid_opng_autodockgpu_7.28_x86_64 error while loading shared libraries: libz.so.1
-Date: Mon, 03 Oct 2022 19:30:54 +0000
-Message-ID: <194275@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] dotnet: improve rid handling
+Date: Mon, 03 Oct 2022 19:33:40 +0000
+Message-ID: <194276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194275
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-WCG has now GPU WUs.
+###### Description of changes
 
-They fails, because libz is missing. Please add it.
+Some things pulled out of #190129
 
-Also backport to NixOS stable.
-```
-<core_client_version>7.18.1</core_client_version>
-<![CDATA[
-<message>
-process exited with code 127 (0x7f, -129)</message>
-<stderr_txt>
-../../projects/www.worldcommunitygrid.org/wcgrid_opng_autodockgpu_7.28_x86_64-pc-linux-gnu__opencl_ati_102: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
+@IvarWithoutBones
 
-</stderr_txt>
-]]>
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run wcgrid_opng_autodockgpu_7.28_x86_64 WU in BOINC
+###### Things done
 
-### Expected behavior
-It should work out of the box.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@Luflosi
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.70, NixOS, 22.05 (Quokka), 22.05.3389.9cac4585028`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/194275
+GitHub: https://github.com/NixOS/nixpkgs/pull/194276
+base-commit: 2eae2580cf073fb4c4389df3970399c6e8fbe734
