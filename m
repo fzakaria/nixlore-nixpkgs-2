@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flac: build with cmake, fixes cross compilation
-Date: Mon, 03 Oct 2022 01:44:50 +0000
-Message-ID: <193886.c1264823672@nixpkgs.nixlore.dev>
-In-Reply-To: <193886@nixpkgs.nixlore.dev>
-References: <193886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: cherry-pick upstream fix for for mips64*-linux-*abin32
+Date: Mon, 03 Oct 2022 02:20:22 +0000
+Message-ID: <193843.c1264845146@nixpkgs.nixlore.dev>
+In-Reply-To: <193843@nixpkgs.nixlore.dev>
+References: <193843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193886#issuecomment-1264823672
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193843#issuecomment-1264845146
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xiph/flac/blob/2440e19a733f045e50cd7f3dbd706b9ed98fc5ef/configure.ac#L508 sets `-O3`, while it's missing from the cmake build system. AVX is on by default in cmake, ruling out that possibility.
+Edit: nevermind, the darwin builder finished first
+Can anybody explain why ofborg says this?
+
+>  added the 10.rebuild-darwin-stdenv label
+
+It's been five or six years since I owned any Darwin hardware.
