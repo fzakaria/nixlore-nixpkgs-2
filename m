@@ -1,17 +1,23 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts-emoji: 2.034 -> 2.038 [Unicode 15.0]
-Date: Mon, 03 Oct 2022 23:46:23 +0000
-Message-ID: <194105.r1129149264@nixpkgs.nixlore.dev>
-In-Reply-To: <194105@nixpkgs.nixlore.dev>
-References: <194105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: 2022-09-26 -> 2022-10-03
+Date: Mon, 03 Oct 2022 23:53:04 +0000
+Message-ID: <194305.r1129152892@nixpkgs.nixlore.dev>
+In-Reply-To: <194305@nixpkgs.nixlore.dev>
+References: <194305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194105#pullrequestreview-1129149264
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194305#pullrequestreview-1129152892
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
+Result of `nixpkgs-review pr 194305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nil
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
