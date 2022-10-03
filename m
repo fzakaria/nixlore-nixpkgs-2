@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jqp: 0.2.0 -> 0.3.0
-Date: Mon, 03 Oct 2022 16:28:53 +0000
-Message-ID: <194246.patch.ef0c3cfde614@nixpkgs.nixlore.dev>
-In-Reply-To: <194246@nixpkgs.nixlore.dev>
-References: <194246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add puae retroarch core
+Date: Mon, 03 Oct 2022 16:35:54 +0000
+Message-ID: <194247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194246/commits/ef0c3cfde614aa72b6362b4d3da62a6c3c30a9a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194247
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jqp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+PUAE is a libretro core for Amiga emulation.
+[Commodore - Amiga (PUAE) - Libretro Docs](https://docs.libretro.com/library/puae/#external-links)
 
-diff --git a/pkgs/development/tools/jqp/default.nix b/pkgs/development/tools/jqp/default.nix
-index 7563972d0e17..519bef162ac2 100644
---- a/pkgs/development/tools/jqp/default.nix
-+++ b/pkgs/development/tools/jqp/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "jqp";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "noahgorstein";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dVarasXLJrB/akMUvjZn313+bqM39Ji4l91PAxwmfG0=";
-+    sha256 = "sha256-f1HSwo0TwNpw02bNT1dzfovXcRQuP/IxAmomBgKuQxQ=";
-   };
- 
--  vendorSha256 = "sha256-KlnKWeLbmLH6M5+oD/BYuqkTyrV9Xo7ibrNjukFe7ss=";
-+  vendorSha256 = "sha256-cx5esdxAJInxXHXx0xeKQNGTDBjKD3GhnY0Fu/Tzy9U=";
- 
-   subPackages = [ "." ];
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194247
+base-commit: b7a47253e0c8cb04c0a3f8ed3149e90229e62884
