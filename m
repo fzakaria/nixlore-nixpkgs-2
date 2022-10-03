@@ -1,42 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.50 -> 0.0.52
-Date: Mon, 03 Oct 2022 18:16:32 +0000
-Message-ID: <194262.patch.aafe8b96171b@nixpkgs.nixlore.dev>
-In-Reply-To: <194262@nixpkgs.nixlore.dev>
-References: <194262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestral: add missing dbus dependency
+Date: Mon, 03 Oct 2022 18:17:23 +0000
+Message-ID: <194165.c1265846503@nixpkgs.nixlore.dev>
+In-Reply-To: <194165@nixpkgs.nixlore.dev>
+References: <194165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194262/commits/aafe8b96171b68eeeb21a96f95c0c9c14c859ffa
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194165#issuecomment-1265846503
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 3913a2a410f4..795ddd49b2fb 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.50";
-+  version = "0.0.52";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fKpFchiJ5pVEl39onovlB3eIneta5avXjZ0ApEakHzc=";
-+    sha256 = "sha256-x4aP2CZQLd5K2VVk32Cuopd7/CJbNQvqXMHontrNtSE=";
-   };
- 
--  cargoSha256 = "sha256-ezmswwtbuqyeEZ5DrFLAwVySYjQ1EXPZoZdwvMcC2S4=";
-+  cargoSha256 = "sha256-7q+mVu/y/A1+XNTKlxfbAn1s9xWIbdHJxQ2civxjW8o=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+Out of curiosity, how does this dependency work? I don't see it anywhere in the maestral code and the last relevant commit seems to be "remove dbus-next dependency" (https://github.com/samschott/maestral/commit/1d770c038e31600e2bf7f68de368c02720eea7e8)?
