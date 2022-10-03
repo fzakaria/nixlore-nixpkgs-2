@@ -1,46 +1,46 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] vdrPlugins.femon: switch src
-Date: Mon, 03 Oct 2022 08:32:27 +0000
-Message-ID: <194193.patch.0aede75ecf9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] vdrPlugins.markad: 3.0.25 -> 3.0.26
+Date: Mon, 03 Oct 2022 08:32:28 +0000
+Message-ID: <194193.patch.fe181e0f943b@nixpkgs.nixlore.dev>
 In-Reply-To: <194193@nixpkgs.nixlore.dev>
 References: <194193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/0aede75ecf9db5bc07119021fbfb3f51101b5fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/fe181e0f943b41060cd90c777d34b69fb73aa0e2
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/plugins.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/video/vdr/plugins.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index 9d25e03710e7..d4c989182bcf 100644
+index d4c989182bcf..117043e03672 100644
 --- a/pkgs/applications/video/vdr/plugins.nix
 +++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -32,9 +32,11 @@ in {
+@@ -55,12 +55,12 @@ in {
  
-     buildInputs = [ vdr ];
+   markad = stdenv.mkDerivation rec {
+     pname = "vdr-markad";
+-    version = "3.0.25";
++    version = "3.0.26";
  
--    src = fetchurl {
--      url = "http://www.saunalahti.fi/~rahrenbe/vdr/femon/files/${pname}-${version}.tgz";
--      sha256 = "1hra1xslj8s68zbyr8zdqp8yap0aj1p6rxyc6cwy1j122kwcnapp";
-+    src = fetchFromGitHub {
-+      repo = "vdr-plugin-femon";
-+      owner = "rofafor";
-+      sha256 = "sha256-0qBMYgNKk7N9Bj8fAoOokUo+G9gfj16N5e7dhoKRBqs=";
-+      rev = "v${version}";
+     src = fetchFromGitHub {
+       repo = "vdr-plugin-markad";
+       owner = "kfb77";
+-      sha256 = "sha256-m7cUAxwXj62spelHYH6uTIoViSavSR0d4psr7+KLJg8=";
++      sha256 = "sha256-0J6XeLgr9IZSWsheQZWVNRLIxp8iyCvR9Y0z/yrbTnI=";
+       rev = "v${version}";
      };
  
-     postPatch = "substituteInPlace Makefile --replace /bin/true true";
-@@ -42,7 +44,7 @@ in {
-     makeFlags = [ "DESTDIR=$(out)" ];
+@@ -90,7 +90,7 @@ in {
+     installFlags = buildFlags;
  
      meta = with lib; {
--      homepage = "http://www.saunalahti.fi/~rahrenbe/vdr/femon/";
+-      homepage = "https://github.com/kfb77/vdr-plugin-markad";
 +      inherit (src.meta) homepage;
-       description = "DVB Frontend Status Monitor plugin for VDR";
+       description = "MarkAd marks advertisements in VDR recordings.";
        maintainers = [ maintainers.ck3d ];
        license = licenses.gpl2;
