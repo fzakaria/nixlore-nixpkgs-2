@@ -1,21 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add puae retroarch core
-Date: Mon, 03 Oct 2022 17:27:26 +0000
-Message-ID: <194247.r1128764204@nixpkgs.nixlore.dev>
-In-Reply-To: <194247@nixpkgs.nixlore.dev>
-References: <194247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiounifi: 35 -> 36
+Date: Mon, 03 Oct 2022 17:28:13 +0000
+Message-ID: <194252.merged.1664818093@nixpkgs.nixlore.dev>
+In-Reply-To: <194252@nixpkgs.nixlore.dev>
+References: <194252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194247#pullrequestreview-1128764204
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please fix the commit message:
-
-```
-libretro.puae: init at unstable-2022-04-21
-```
+Merged into master as 1abfd19e15cbeef7b78337c8f23a8e8e63a6cb97.
