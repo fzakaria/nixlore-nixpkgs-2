@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate and remove `xlibsWrapper`
-Date: Mon, 03 Oct 2022 20:40:41 +0000
-Message-ID: <194054.c1266021940@nixpkgs.nixlore.dev>
-In-Reply-To: <194054@nixpkgs.nixlore.dev>
-References: <194054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisp-modules-new: bring over changes from recent nix-cl
+Date: Mon, 03 Oct 2022 21:36:11 +0000
+Message-ID: <193754.c1266080161@nixpkgs.nixlore.dev>
+In-Reply-To: <193754@nixpkgs.nixlore.dev>
+References: <193754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194054#issuecomment-1266021940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193754#issuecomment-1266080161
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Great stuff! I'll be pushing to the PR branch
 
-https://discourse.nixos.org/t/call-for-help-to-migrate-packages-from-xlibswrapper/22203/1
+I'd like to figure out hydra myself some day
