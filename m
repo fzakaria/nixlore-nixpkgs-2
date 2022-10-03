@@ -1,38 +1,17 @@
-From: "101v" <101v@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Not immediately apparent what overlays are for
-Date: Mon, 03 Oct 2022 08:59:39 +0000
-Message-ID: <194198@nixpkgs.nixlore.dev>
+Subject: Re: Not immediately apparent what overlays are for
+Date: Mon, 03 Oct 2022 09:00:42 +0000
+Message-ID: <194198.c1265140627@nixpkgs.nixlore.dev>
+In-Reply-To: <194198@nixpkgs.nixlore.dev>
+References: <194198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194198
-X-GitHub-Login: 101v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194198#issuecomment-1265140627
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Even after reading at least the opening paragraphs of the documentation of overlays, it might not be clear what overlays are typically used for.
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual]] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
-
-## Proposal
-
-The documentation section for overlays could provide a short list of goals which overlays are typically used to attain.
-
----
-Co-authored-by: @mightyiam
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194198
+https://discourse.nixos.org/t/usability-study-session-4/21422/1
