@@ -1,33 +1,31 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] omnisharp-roslyn: set runtime flag instead of patching project
-Date: Mon, 03 Oct 2022 19:33:44 +0000
-Message-ID: <194276.patch.f6cb288fff50@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] buildDotnetModule: run tests on projectFile if testProjectFile is unset
+Date: Mon, 03 Oct 2022 19:33:45 +0000
+Message-ID: <194276.patch.62ecb39a1f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <194276@nixpkgs.nixlore.dev>
 References: <194276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276/commits/f6cb288fff50c4bab872f5be76d99cf3ce99eadc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276/commits/62ecb39a1f9a58e0dc4bbaaec84968dc552b80c2
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/omnisharp-roslyn/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-index 88e7fa690db6..0d42c494ce10 100644
---- a/pkgs/development/tools/omnisharp-roslyn/default.nix
-+++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
-@@ -29,8 +29,9 @@ let finalPackage = buildDotnetModule rec {
-     patchelf
-   ];
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+index 0c0e5d310eab..fcb77c063bfc 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+@@ -16,7 +16,7 @@ dotnetCheckHook() {
+         local -r maxCpuFlag="1"
+     fi
  
-+  dotnetRestoreFlags = [ "--runtime ${dotnetCorePackages.systemToDotnetRid stdenv.targetPlatform.system}" ];
-   dotnetInstallFlags = [ "--framework net6.0" ];
--  dotnetBuildFlags = [ "--framework net6.0" ];
-+  dotnetBuildFlags = [ "--framework net6.0" "--no-self-contained" ];
-   dotnetFlags = [
-     # These flags are set by the cake build.
-     "-property:PackageVersion=${version}"
+-    for project in ${testProjectFile[@]-}; do
++    for project in ${testProjectFile[@]-${projectFile[@]}}; do
+         env "LD_LIBRARY_PATH=@libraryPath@" \
+             dotnet test "$project" \
+               -maxcpucount:$maxCpuFlag \
