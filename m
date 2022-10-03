@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py4j: 0.10.9.5 -> 0.10.9.7
-Date: Thu, 29 Sep 2022 22:15:51 +0000
-Message-ID: <186286.closed.1664489751@nixpkgs.nixlore.dev>
-In-Reply-To: <186286@nixpkgs.nixlore.dev>
-References: <186286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Mon, 03 Oct 2022 19:19:54 +0000
+Message-ID: <186112.rc986139986@nixpkgs.nixlore.dev>
+In-Reply-To: <186112.rc962306008@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev> <186112.rc962306008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186286
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#discussion_r986139986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
+> @@ -0,0 +1,78 @@
+> +{ stdenv, fetchFromGitHub, fetchurl, lib, platforms,
+> +  mariadb, mariadb-connector-c,
+> +  boost, cmake, bison, flex, }:
+
+The contributing guide has a section about formatting.
