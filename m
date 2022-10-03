@@ -1,43 +1,34 @@
 From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] inkscape: fix for Poppler 22.09
-Date: Mon, 03 Oct 2022 14:43:55 +0000
-Message-ID: <194232.patch.085e1f9e3f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] scribus: fix for Poppler 22.09
+Date: Mon, 03 Oct 2022 14:43:56 +0000
+Message-ID: <194232.patch.969a4732ff03@nixpkgs.nixlore.dev>
 In-Reply-To: <194232@nixpkgs.nixlore.dev>
 References: <194232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232/commits/085e1f9e3f1c8c3ba9d6e627d2359299fd7f421c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232/commits/969a4732ff033ea83440faef766661c64e47cb43
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/inkscape/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/office/scribus/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index 83fd78c63134..8a40bac446e8 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -5,6 +5,7 @@
- , cairo
- , cmake
- , fetchurl
-+, fetchpatch
- , gettext
- , ghostscript
- , glib
-@@ -78,6 +79,12 @@ stdenv.mkDerivation rec {
-       # e.g., those from the "Effects" menu.
-       python3 = "${python3Env}/bin/python";
+diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+index d40c96ef486a..16e65d283645 100644
+--- a/pkgs/applications/office/scribus/default.nix
++++ b/pkgs/applications/office/scribus/default.nix
+@@ -63,6 +63,11 @@ mkDerivation rec {
+       url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
+       sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
      })
-+
-+    # Fix build with Poppler 22.09
++    # For Poppler 22.09
 +    (fetchpatch {
-+      url = "https://github.com/archlinux/svntogit-packages/raw/b2f65dfb60ae0c8cd6cd9affd3d71064082a6201/trunk/inkscape-1.2.1-poppler-22.09.0.patch";
-+      sha256 = "pArvsS/qoCTMAisF8yj3agZKrb90zRFZkck1TX0KeGc=";
++      url = "https://github.com/archlinux/svntogit-community/raw/ea402a588c65d11973b148cf203b3463213431cf/trunk/scribus-1.5.8-poppler-22.09.0.patch";
++      sha256 = "IRQ6rSzH6ZWln6F13Ayk8k7ADj8l3lIJlGm/zjEURQM=";
 +    })
    ];
  
-   postPatch = ''
+   nativeBuildInputs = [
