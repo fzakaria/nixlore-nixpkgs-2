@@ -1,15 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
-Date: Mon, 03 Oct 2022 13:19:46 +0000
-Message-ID: <194070.r1128353922@nixpkgs.nixlore.dev>
-In-Reply-To: <194070@nixpkgs.nixlore.dev>
-References: <194070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: init at 3.5.3.223
+Date: Mon, 03 Oct 2022 13:21:11 +0000
+Message-ID: <194081.rc985774574@nixpkgs.nixlore.dev>
+In-Reply-To: <194081.rc985724323@nixpkgs.nixlore.dev>
+References: <194081@nixpkgs.nixlore.dev> <194081.rc985724323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#pullrequestreview-1128353922
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985774574
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to build on darwin/MacOS, i left you some suggestions that makes it work :)
+> diff --git a/pkgs/tools/games/minecraft/hmcl/default.nix b/pkgs/tools/games/minecraft/hmcl/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/huanghongxun/HMCL/releases/download/v${version}/HMCL-${version}.jar";
+> +    sha256 = "sha256-8g2FMvAiAKfxJUY0G7wl6d44wOpVsknFHGZ85IkOzFc=";
+> +  };
+> +
+> +  icon = fetchurl {
+> +    url = "https://aur.archlinux.org/cgit/aur.git/plain/craft_table.png?h=hmcl-bin";
+
+Sorry, I can't find `icotool` this tool
