@@ -1,18 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
-Date: Sun, 02 Oct 2022 23:51:54 +0000
-Message-ID: <193903.c1264767072@nixpkgs.nixlore.dev>
-In-Reply-To: <193903@nixpkgs.nixlore.dev>
-References: <193903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
+Date: Mon, 03 Oct 2022 00:51:37 +0000
+Message-ID: <193920.c1264787317@nixpkgs.nixlore.dev>
+In-Reply-To: <193920@nixpkgs.nixlore.dev>
+References: <193920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1264767072
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#issuecomment-1264787317
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that the manual explicitly documents name ([nixos.org/manual/nixpkgs/unstable/#what-if-your-favourite-vim-plugin-isnt-already-packaged](https://nixos.org/manual/nixpkgs/unstable/#what-if-your-favourite-vim-plugin-isnt-already-packaged)) I don't think it's a good idea to drop name unless absolutely necessary, or this will lead to unnecessary breakages on many private packages.
+> the problem is still.
 
-The easy way out is to replace `pname` with `lib.getName` as was done before and update the manual to use pname 
-I wonder how many private plugins are are out there (my guess is few), also I thought I would mention this method to maintain out-of-tree plugins https://nixos.org/manual/nixpkgs/unstable/#id-1.5.8.36.11  .
+Did you run from the command line after installing it or from the desktop item? IIUC the desktop item isn't necessarily reloaded.
