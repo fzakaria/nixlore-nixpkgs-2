@@ -1,17 +1,19 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "jankaifer" <jankaifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-jupyter: init at 0.22.0
-Date: Mon, 03 Oct 2022 14:27:42 +0000
-Message-ID: <193735.r1128501502@nixpkgs.nixlore.dev>
-In-Reply-To: <193735@nixpkgs.nixlore.dev>
-References: <193735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsa-udev-rules: fix compatibility with new Oryx
+Date: Mon, 03 Oct 2022 15:11:31 +0000
+Message-ID: <193912.c1265615780@nixpkgs.nixlore.dev>
+In-Reply-To: <193912@nixpkgs.nixlore.dev>
+References: <193912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193735#pullrequestreview-1128501502
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193912#issuecomment-1265615780
+X-GitHub-Login: jankaifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The solution with the plugdev group would be great. Thanks for checking it.
 
-Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
+If that works, we can just wait for the update if the wally repository.
+
+And I'm not very familiar with nix, would you mind adding a PR that adds the user to the plugdev group when this option is enabled?
