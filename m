@@ -1,59 +1,96 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: enable `nts` flags by default
-Date: Mon, 03 Oct 2022 06:27:23 +0000
-Message-ID: <194172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: switch to `nts` by default
+Date: Mon, 03 Oct 2022 06:27:24 +0000
+Message-ID: <194172.patch.364a7d292006@nixpkgs.nixlore.dev>
+In-Reply-To: <194172@nixpkgs.nixlore.dev>
+References: <194172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194172/commits/364a7d29200602a7ea564cc6e20d96154a03005f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- Is related to #154774
-
-Context:
-
-Currently, to build a `NTS` version of PHP in Nix, 2 flags needs to be updated as such:
-```nix
-ntsFlags = {
-  apxs2Support = false;
-  ztsSupport = false;
-};
-
-ntsPhpDrv = pkgs.php.override ntsFlags;
-```
-In the PR, only one flag is updated because the second flag depends on the first one.
-
-This means that PHP will be built in `ZTS` on darwin and `NTS` on the other platforms. Is this what we want?
-IMHO, I would prefer to not do that and I'll gladly updated this PR based on the maintainers feedback.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194172
-base-commit: 4f740298d95b32ea0cd44176fca7d0902448a13b
+ .../doc/manual/from_md/release-notes/rl-2211.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md        | 4 ++++
+ .../services/web-servers/apache-httpd/default.nix        | 9 ++++++++-
+ pkgs/development/interpreters/php/generic.nix            | 2 +-
+ 4 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 2542f5762fcc..d5cc14a3bdfd 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -130,6 +130,15 @@
+           PHP now defaults to PHP 8.1, updated from 8.0.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          PHP is now built <literal>NTS</literal> (Non-Thread Safe)
++          style by default, for Apache and <literal>mod_php</literal>
++          usage we still enable <literal>ZTS</literal> (Zend Thread
++          Safe). This has been a common practice for a long time in
++          other distributions.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>protonup</literal> has been aliased to and replaced
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index c4bc7e7db09b..d61cf2967553 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -53,6 +53,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - PHP now defaults to PHP 8.1, updated from 8.0.
+ 
++- PHP is now built `NTS` (Non-Thread Safe) style by default, for Apache and
++  `mod_php` usage we still enable `ZTS` (Zend Thread Safe). This has been a
++  common practice for a long time in other distributions.
++
+ - `protonup` has been aliased to and replaced by `protonup-ng` due to upstream not maintaining it.
+ 
+ - Perl has been updated to 5.36, and its core module `HTTP::Tiny` was patched to verify SSL/TLS certificates by default.
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 3ccff8aa5008..588f5ee4d003 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -18,7 +18,7 @@ let
+     sed -i $out/bin/apachectl -e 's|$HTTPD -t|$HTTPD -t -f /etc/httpd/httpd.conf|'
+   '';
+ 
+-  php = cfg.phpPackage.override { apacheHttpd = pkg; };
++  php = cfg.phpPackage.override { apxs2Support = true; apacheHttpd = pkg; };
+ 
+   phpModuleName = let
+     majorVersion = lib.versions.major (lib.getVersion php);
+@@ -660,6 +660,13 @@ in
+           `services.httpd.virtualHosts.<name>.useACMEHost` are mutually exclusive.
+         '';
+       }
++      {
++        assertion = cfg.enablePHP -> php.ztsSupport;
++        message = ''
++          The php package provided by `services.httpd.phpPackage` is not built with zts support. Please
++          ensure the php has zts support by settings `services.httpd.phpPackage = php.override { ztsSupport = true; }`
++        '';
++      }
+     ] ++ map (name: mkCertOwnershipAssertion {
+       inherit (cfg) group user;
+       cert = config.security.acme.certs.${name};
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index d1b7c6829557..e252e011105e 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -43,7 +43,7 @@ let
+     , phpdbgSupport ? true
+ 
+       # Misc flags
+-    , apxs2Support ? !stdenv.isDarwin
++    , apxs2Support ? false
+     , argon2Support ? true
+     , cgotoSupport ? false
+     , embedSupport ? false
