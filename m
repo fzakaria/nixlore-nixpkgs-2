@@ -1,43 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_poppler:_22.09.0_=E2=86=92_22.11.0?=
-Date: Mon, 03 Oct 2022 14:43:58 +0000
-Message-ID: <194232.patch.a06429504b67@nixpkgs.nixlore.dev>
-In-Reply-To: <194232@nixpkgs.nixlore.dev>
-References: <194232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/alacritty: init
+Date: Mon, 03 Oct 2022 14:45:14 +0000
+Message-ID: <194233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232/commits/a06429504b67debf3f50f55d1a6d6d3721031be1
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194233
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.freedesktop.org/archives/poppler/2022-October/015332.html
-https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-22.09.0...poppler-22.10.0
+###### Description of changes
 
-https://lists.freedesktop.org/archives/poppler/2022-November/015346.html
-https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-22.10.0...poppler-22.11.0
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/poppler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index a4311e7fcd05..ccae3037e092 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "poppler-${suffix}";
--  version = "22.09.0"; # beware: updates often break cups-filters build, check texlive and scribus too!
-+  version = "22.11.0"; # beware: updates often break cups-filters build, check texlive and scribus too!
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
--    hash = "sha256-16j3SCETWcrbd0uj4Y7NpkZLNAJwRcBkjrMNWFKkHi4=";
-+    hash = "sha256-CTuphE7XdChVFzYcFeIaMbpN8nikmSY9RAPMp08tqCg=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/194233
+base-commit: 64eafc25d69cd84ed9c41e00b9ab8db3e4a02b6e
