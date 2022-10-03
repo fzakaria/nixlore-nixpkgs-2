@@ -1,38 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "101v" <101v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucx: 1.13.0 -> 1.13.1
-Date: Mon, 03 Oct 2022 08:59:31 +0000
-Message-ID: <194197.patch.1b015cf57b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <194197@nixpkgs.nixlore.dev>
-References: <194197@nixpkgs.nixlore.dev>
+Subject: Not immediately apparent what overlays are for
+Date: Mon, 03 Oct 2022 08:59:39 +0000
+Message-ID: <194198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194197/commits/1b015cf57b6bc1dac2e066ca991153d022dc81b8
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194198
+X-GitHub-Login: 101v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ucx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-index 7a5f57b42299..a6e1b43f5db4 100644
---- a/pkgs/development/libraries/ucx/default.nix
-+++ b/pkgs/development/libraries/ucx/default.nix
-@@ -13,13 +13,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "ucx";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "openucx";
-     repo = "ucx";
-     rev = "v${version}";
--    sha256 = "sha256-DWiOmqxBAAH8DE7H0teoKyp+m3wYEo652ac7ey43Erg=";
-+    sha256 = "sha256-NhtN8xrHc6UnUrMbq9LHpb25JO+/LDGcLLGebCfGnv4=";
-   };
- 
-   patches = [
+Even after reading at least the opening paragraphs of the documentation of overlays, it might not be clear what overlays are typically used for.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual]] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+The documentation section for overlays could provide a short list of goals which overlays are typically used to attain.
+
+---
+Co-authored-by: @mightyiam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194198
