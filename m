@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guile-modules: clean up various packages and add tests
-Date: Mon, 03 Oct 2022 19:22:47 +0000
-Message-ID: <189421.c1265924341@nixpkgs.nixlore.dev>
-In-Reply-To: <189421@nixpkgs.nixlore.dev>
-References: <189421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replibyte: init at 0.9.7
+Date: Mon, 03 Oct 2022 19:24:16 +0000
+Message-ID: <189473.merged.1664825056@nixpkgs.nixlore.dev>
+In-Reply-To: <189473@nixpkgs.nixlore.dev>
+References: <189473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189421#issuecomment-1265924341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189473
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #189428, #189422, and #189423 have been merged here.
-
-Please drop the merge commits. This makes resolving merge conflicts when merging into staging-next/staging sometimes very hard to resolve.
+Merged into master as c98bcc5fbee88cb4f599f9e7db496fcb5c9c3198.
