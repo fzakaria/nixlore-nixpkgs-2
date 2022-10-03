@@ -1,20 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts-emoji: 2.034 -> 2.038 [Unicode 15.0]
-Date: Mon, 03 Oct 2022 11:46:57 +0000
-Message-ID: <194105.c1265323277@nixpkgs.nixlore.dev>
-In-Reply-To: <194105@nixpkgs.nixlore.dev>
-References: <194105@nixpkgs.nixlore.dev>
+Subject: [package request] vita3k
+Date: Mon, 03 Oct 2022 11:56:17 +0000
+Message-ID: <194214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194105#issuecomment-1265323277
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194214
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested all reverse deps locally on x86_64-linux, ofborg failures are timeouts:
+**Project description**
+An experimental PSV emulator
 
-```
-5 packages built:
-deltachat-desktop noto-fonts-emoji python310Packages.nototools python39Packages.nototools twitter-color-emoji
-```
+**Metadata**
+
+* homepage URL: https://vita3k.org/
+* source URL: https://github.com/vita3k/vita3k
+* license: gpl2Only
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194214
