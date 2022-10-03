@@ -1,17 +1,21 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxxabi: remove link with build libcxxabi
-Date: Mon, 03 Oct 2022 17:08:59 +0000
-Message-ID: <185766.c1265764231@nixpkgs.nixlore.dev>
-In-Reply-To: <185766@nixpkgs.nixlore.dev>
-References: <185766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
+Date: Mon, 03 Oct 2022 20:12:43 +0000
+Message-ID: <185825.rc986180530@nixpkgs.nixlore.dev>
+In-Reply-To: <185825.rc975398624@nixpkgs.nixlore.dev>
+References: <185825@nixpkgs.nixlore.dev> <185825.rc975398624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185766#issuecomment-1265764231
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#discussion_r986180530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the Swift PR is ready. I don't have anything to add to it. 👍
+> diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
+> @@ -0,0 +1,98 @@
+> +{ lib
+> +, stdenv
+> +, pkgs
 
-And yes, afaik this PR doesn't block anything else. Should be fine to merge it together with the Swift PR or by itself, whichever we prefer.
+Yes, pkgs should only be used in inputs in special exceptions.
