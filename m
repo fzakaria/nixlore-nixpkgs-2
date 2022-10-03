@@ -1,41 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2022-09-10 -> 2022-10-03
-Date: Mon, 03 Oct 2022 15:02:23 +0000
-Message-ID: <194234.patch.07400e6c09c8@nixpkgs.nixlore.dev>
-In-Reply-To: <194234@nixpkgs.nixlore.dev>
-References: <194234@nixpkgs.nixlore.dev>
+Subject: Cannot use nixops 1.7 from nixos 22.05 channel
+Date: Mon, 03 Oct 2022 15:02:41 +0000
+Message-ID: <194235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194234/commits/07400e6c09c8d5242c3526063b5ec822385d7311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194235
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After migrating nixos channel from `21.11` to `22.05`, `nixops` stop working. The problem happens when trying to upload the keys to the machine:
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index d3e6c5978f8b..49c102afa67d 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2022-09-10";
-+  version = "2022-10-03";
-   pname = "oh-my-zsh";
--  rev = "7dcabbe6826073ef6069c8a4b6f9a943f00d2df0";
-+  rev = "23f3ded92d07184b3611d08c62d7b474a76c956f";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "Mk2GQh7Yh0cyklSEIutIIUEQNMAcPC1i3QT5K6lCEt8=";
-+    sha256 = "s4YwOOog+FxN0Dyyo8Jo7XZE9s0Wg/pexGujhqFxykQ=";
-   };
- 
-   strictDeps = true;
+```console
+mymachine> uploading key ‘mysecret’...
+mymachine> scp: Connection closed
+mymachine> error: Traceback (most recent call last):
+  File "/nix/store/s4c0ra1f4p7y9hv2cljwnfwngid4x5yl-nixops-1.7/lib/python2.7/site-packages/nixops/deployment.py", line 727, in worker
+    m.send_keys()
+  File "/nix/store/s4c0ra1f4p7y9hv2cljwnfwngid4x5yl-nixops-1.7/lib/python2.7/site-packages/nixops/backends/__init__.py", line 243, in send_keys
+    self.upload_file(tmp, tmp_outfile)
+  File "/nix/store/s4c0ra1f4p7y9hv2cljwnfwngid4x5yl-nixops-1.7/lib/python2.7/site-packages/nixops/backends/__init__.py", line 394, in upload_file
+    return self._logged_exec(cmdline)
+  File "/nix/store/s4c0ra1f4p7y9hv2cljwnfwngid4x5yl-nixops-1.7/lib/python2.7/site-packages/nixops/backends/__init__.py", line 324, in _logged_exec
+    return nixops.util.logged_exec(command, self.logger, **kwargs)
+  File "/nix/store/s4c0ra1f4p7y9hv2cljwnfwngid4x5yl-nixops-1.7/lib/python2.7/site-packages/nixops/util.py", line 152, in logged_exec
+    raise CommandFailed(err, res)
+CommandFailed: command ‘['scp', '-P', '22', '-o', 'StrictHostKeyChecking=accept-new', '-i', '/run/user/1000/nixops-tmposzcAx/id_nixops-mymachine', '-oControlPath=/run/user/1000/nixops-ssh-tmpEzTDhl/master-socket', u'/run/user/1000/nixops-tmposzcAx/key-mymachine', u'root@mymachine.example.com:/var/keys/.mysecret.tmp']’ failed on machine ‘mymachine’ (exit code 255)
+```
+
+I believe this due to PR https://github.com/NixOS/nixpkgs/pull/154715.
+
+### Expected behavior
+Should just work as before
+
+### Notify maintainers
+
+@adisbladis: any idea what is happening?
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.70, NixOS, 22.05 (Quokka), 22.05.3389.9cac4585028`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(me): `"home-manager-22.05.tar.gz"`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194235
