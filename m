@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 03 Oct 2022 15:47:54 +0000
-Message-ID: <172736.c1265667642@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2022 23:22:43 +0000
+Message-ID: <172736.c1266190289@nixpkgs.nixlore.dev>
 In-Reply-To: <172736@nixpkgs.nixlore.dev>
 References: <172736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1265667642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1266190289
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've done some updates to this PR:
+- Rebased on top of master and fixed merge conflicts
+- Renamed the function to `buildNixShellImage`, because it's really a `nix-shell` environment at its core, not `nix-build`
+- Added the option to customize the home directory using `homeDirectory`, defaulting to `/build` (and got rid of [the awkward `nix-build` default](https://github.com/NixOS/nix/issues/6379))
+- Added tests for `homeDirectory` and being able to build derivations using `buildDerivation`
 
-https://discourse.nixos.org/t/what-is-the-nix-package-if-i-want-to-pull-nixpkgs-into-my-derivation/22129/14
+This should address all review comments and make this PR mergeable
