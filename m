@@ -1,19 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] betterlockscreen: wrap with dbus and dunst
-Date: Mon, 03 Oct 2022 15:19:43 +0000
-Message-ID: <176335.c1265630233@nixpkgs.nixlore.dev>
-In-Reply-To: <176335@nixpkgs.nixlore.dev>
-References: <176335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tym: init at 3.3.0
+Date: Mon, 03 Oct 2022 20:59:23 +0000
+Message-ID: <176276.merged.1664830763@nixpkgs.nixlore.dev>
+In-Reply-To: <176276@nixpkgs.nixlore.dev>
+References: <176276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176335#issuecomment-1265630233
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-> 
-> https://discourse.nixos.org/t/prs-ready-for-review/3032/1232
-
-Just FYI: I also don't have permissions to merge - would appreciate it 👍🏻
+Merged into master as 4a1fb3a5cc22315e3e974f4a5f48de72073f4e9b.
