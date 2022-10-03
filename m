@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.radicale_infcloud: 2017-07-27 -> 2022-04-18
-Date: Thu, 15 Sep 2022 20:13:35 +0000
-Message-ID: <157922.closed.1663272815@nixpkgs.nixlore.dev>
-In-Reply-To: <157922@nixpkgs.nixlore.dev>
-References: <157922@nixpkgs.nixlore.dev>
+Subject: Re: Wayland packages pkgconfig file in both -bin and -dev
+Date: Mon, 03 Oct 2022 01:25:42 +0000
+Message-ID: <157926.c1264810040@nixpkgs.nixlore.dev>
+In-Reply-To: <157926@nixpkgs.nixlore.dev>
+References: <157926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157922
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157926#issuecomment-1264810040
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any progress on this?
