@@ -1,32 +1,34 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cjdns: hot-fix after python39->python310
-Date: Mon, 03 Oct 2022 08:39:00 +0000
-Message-ID: <194194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cjdns: hot-fix after python39->python310
+Date: Mon, 03 Oct 2022 08:39:01 +0000
+Message-ID: <194194.patch.fdc66e98f432@nixpkgs.nixlore.dev>
+In-Reply-To: <194194@nixpkgs.nixlore.dev>
+References: <194194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194194/commits/fdc66e98f43290690e27a9df2edf6a973485a4ba
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-CJDNS has been failing to build, apparently since the `python3 = python310;` bump: cf. [last successful build](https://hydra.nixos.org/build/180048690#tabs-summary), [first failing build](https://hydra.nixos.org/build/180156993#tabs-summary)
-
-This overrides cjdns to use `python39`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-
-###### Notify the maintainers
-
-@ehmry
-
-P.S. Is there a better tooling to locate the offending patch, than `BAD=2a3df3e7406c07bcf4849fe6a28cbb8002f91e36 ; GOOD=7eb78c6d040df835a754d2abed7760c4da0d5cf0 ; nix-diff $(nix path-info --derivation github:NixOS/nixpkgs/$GOOD#cjdns) $(nix path-info --derivation github:NixOS/nixpkgs/$BAD#cjdns)`?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194194
-base-commit: ecf0f7686607418b256db6e63c9ce59a432c86c8
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d58ecb7625b5..414d5afa14a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5125,8 +5125,9 @@ with pkgs;
+ 
+   cilium-cli = callPackage ../applications/networking/cluster/cilium { };
+ 
+-  cjdns = callPackage ../tools/networking/cjdns { };
+-  cjdns-tools = callPackage ../tools/admin/cjdns-tools { };
++  # TODO: remove the python3 override
++  # 2022-09-30: cjdns fails to build after the python3=python310 bump
++  cjdns = callPackage ../tools/networking/cjdns { python3 = python39; };
+ 
+   cjson = callPackage ../development/libraries/cjson { };
+ 
