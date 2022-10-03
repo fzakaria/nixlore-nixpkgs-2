@@ -1,43 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.X11Protocol: drop unused pkgs.xlibsWrapper build input
-Date: Mon, 03 Oct 2022 07:31:07 +0000
-Message-ID: <194184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.X11Protocol: drop unused pkgs.xlibsWrapper build input
+Date: Mon, 03 Oct 2022 07:31:08 +0000
+Message-ID: <194184.patch.cff9cc73cf88@nixpkgs.nixlore.dev>
+In-Reply-To: <194184@nixpkgs.nixlore.dev>
+References: <194184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194184/commits/cff9cc73cf885ef688a6db682b1b08d68bb2a1d3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`perlPackages.X11Protocol` seems to define serialization format over the UNIX (or TCP) socket. It does not rely on on any X11 libraries and does not install ELF executables.
+`perlPackages.X11Protocol` seems to define serialization format over the
+UNIX (or TCP) socket. It does not rely on on any X11 libraries and does
+not install ELF executables.
 
-Tested the change with diffoscope: the change is a no-on for both "out" and "devdoc" outputs.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested the change with diffoscope: the change is a no-on for both
+"out" and "devdoc" outputs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194184
-base-commit: fd54651f5ffb4a36e8463e0c327a78442b26cbe7
+ pkgs/top-level/perl-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7b2cfb476228..b7507825a012 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -26970,8 +26970,6 @@ let
+       url = "mirror://cpan/authors/id/S/SM/SMCCAM/X11-Protocol-0.56.tar.gz";
+       hash = "sha256-3pbdbHwfJfMoeqevZJAr+ErKqo4MO7dqoWdjZ+BKCLc=";
+     };
+-    buildInputs = [ pkgs.xlibsWrapper ];
+-    NIX_CFLAGS_LINK = "-lX11";
+     doCheck = false; # requires an X server
+     meta = {
+       description = "Perl module for the X Window System Protocol, version 11";
