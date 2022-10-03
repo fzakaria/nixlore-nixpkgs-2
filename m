@@ -1,24 +1,20 @@
-From: "jfaure" <jfaure@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NNUE Trainer for fairy stockfish (train strong evaluation function for chess variants)
-Date: Mon, 03 Oct 2022 15:59:42 +0000
-Message-ID: <194241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rnote, poppler: update
+Date: Mon, 03 Oct 2022 16:00:27 +0000
+Message-ID: <194232.r1128650251@nixpkgs.nixlore.dev>
+In-Reply-To: <194232@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194241
-X-GitHub-Login: jfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#pullrequestreview-1128650251
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-project trains variant NNUE (efficiently updateable neural network) for https://fairy-stockfish.github.io/
-variants can be played live at https://www.pychess.org/, eg https://www.pychess.org/variants/empire
+Changes requested.
 
-**Metadata**
+Changelog sounds fine (signatures refer to cryptographic, not function ones): https://lists.freedesktop.org/archives/poppler/2022-August/015313.html
+https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-22.08.0...poppler-22.09.0
 
-* homepage URL: https://github.com/fairy-stockfish/variant-nnue-pytorch
-* source URL: https://github.com/fairy-stockfish/variant-nnue-pytorch
-* platforms: unix, linux, mac, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194241
+But it still appears to break Inkscape and `scribusUnstable`. Please make sure they build by applying patches from upstream or other distributions.
