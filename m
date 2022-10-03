@@ -1,23 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: *Flags convert to list from str
-Date: Mon, 03 Oct 2022 18:05:35 +0000
-Message-ID: <194256.rc986080798@nixpkgs.nixlore.dev>
-In-Reply-To: <194256.patch.7e4947131637@nixpkgs.nixlore.dev>
-References: <194256@nixpkgs.nixlore.dev> <194256.patch.7e4947131637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openapi-core: 0.14.2 -> 0.15.0
+Date: Mon, 03 Oct 2022 18:08:05 +0000
+Message-ID: <194236.rc986082784@nixpkgs.nixlore.dev>
+In-Reply-To: <194236.rc986063631@nixpkgs.nixlore.dev>
+References: <194236@nixpkgs.nixlore.dev> <194236.rc986063631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194256#discussion_r986080798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194236#discussion_r986082784
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/megahit/default.nix b/pkgs/applications/science/biology/megahit/default.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [ zlib ];
->  
-> -  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic [
-> +  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
+> diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
+> @@ -1,56 +1,55 @@
+> [...]
+> -    lazy-object-proxy
+>      more-itertools
+>      openapi-schema-validator
+>      openapi-spec-validator
+>      parse
+> -    six
+>      werkzeug
+>    ];
 
-on the other hand this was wrong before and should definitely be changed.
+`python38Packages.openapi-core` cannot be built because `jsonschema` needs `pkgutil-resolve-name` which is missing (required dep for Python <3.9).
+I added the missing `propagatedBuildInputs`, thank you!
