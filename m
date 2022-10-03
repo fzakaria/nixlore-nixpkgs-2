@@ -1,10 +1,12 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: drop R_ARM_COPY.patch
-Date: Mon, 03 Oct 2022 17:00:31 +0000
-Message-ID: <194253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: drop R_ARM_COPY.patch
+Date: Mon, 03 Oct 2022 17:00:32 +0000
+Message-ID: <194253.patch.0deec20d46dd@nixpkgs.nixlore.dev>
+In-Reply-To: <194253@nixpkgs.nixlore.dev>
+References: <194253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194253/commits/0deec20d46dd26e5fcfc3ce232ea2de94719d75d
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,126 @@ Content-Transfer-Encoding: 8bit
 
 This reverts commit b3640e024f01453b3c4f720135dc6cff529da8ab.
 
-When applied, the patch causes some dynamic relocations to be missing, even in cases where they are clearly needed.
+When applied, the patch causes some dynamic relocations to be missing,
+even in cases where they are clearly needed.
 
-This causes bugs such as https://github.com/NixOS/nixpkgs/issues/107386 where `fprintf(stderr, ...)` segfaults because the stderr relocation was not added.
-
-After https://github.com/NixOS/nixpkgs/pull/127875 this patch is only applied on armv7l cross builds. Everything that is compiled with the PIC hardening feature enabled is not affected by the bug. However, some packages that have this patch _and_ PIC hardening disabled, like `pkgsCross.armv7l-hf-multiplatform.zfs`, still produce segfaulting binaries.
-
-Originally, this was supposed to fix haskell packages on 32-bit arm ([according to some](https://github.com/NixOS/nixpkgs/issues/107386#issuecomment-862134077), those are broken without this patch regardless of musl or cross), but this will need to be fixed in ghc.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This causes bugs such as https://github.com/NixOS/nixpkgs/issues/107386
+where `fprintf(stderr, ...)` segfaults because the stderr relocation was
+not added.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194253
-base-commit: e21955bc1c4d143c318c2edbfd6fdefaf9612d27
+ .../tools/misc/binutils/2.38/R_ARM_COPY.patch | 29 -------------------
+ .../tools/misc/binutils/2.38/default.nix      |  8 -----
+ .../tools/misc/binutils/R_ARM_COPY.patch      | 29 -------------------
+ .../tools/misc/binutils/default.nix           |  8 -----
+ 4 files changed, 74 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/binutils/2.38/R_ARM_COPY.patch
+ delete mode 100644 pkgs/development/tools/misc/binutils/R_ARM_COPY.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/2.38/R_ARM_COPY.patch b/pkgs/development/tools/misc/binutils/2.38/R_ARM_COPY.patch
+deleted file mode 100644
+index 874809863523..000000000000
+--- a/pkgs/development/tools/misc/binutils/2.38/R_ARM_COPY.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-@@ -, +, @@ 
+----
+- bfd/elf32-arm.c | 8 +++++++-
+- 1 file changed, 7 insertions(+), 1 deletion(-)
+---- a/bfd/elf32-arm.c	
+-+++ a/bfd/elf32-arm.c	
+-@@ -15398,7 +15398,11 @@ elf32_arm_adjust_dynamic_symbol (struct bfd_link_info * info,
+-      linker to copy the initial value out of the dynamic object and into
+-      the runtime process image.  We need to remember the offset into the
+-      .rel(a).bss section we are going to use.  */
+--  if ((h->root.u.def.section->flags & SEC_READONLY) != 0)
+-+  if (info->nocopyreloc == 0
+-+      && (h->root.u.def.section->flags & SEC_ALLOC) != 0
+-+      /* PR 16177: A copy is only needed if the input section is readonly.  */
+-+      && (h->root.u.def.section->flags & SEC_READONLY) != 0
+-+      && h->size != 0)
+-     {
+-       s = globals->root.sdynrelro;
+-       srel = globals->root.sreldynrelro;
+-@@ -15410,6 +15414,8 @@ elf32_arm_adjust_dynamic_symbol (struct bfd_link_info * info,
+-     }
+-   if (info->nocopyreloc == 0
+-       && (h->root.u.def.section->flags & SEC_ALLOC) != 0
+-+      /* PR 16177: A copy is only needed if the input section is readonly.  */
+-+      && (h->root.u.def.section->flags & SEC_READONLY) != 0
+-       && h->size != 0)
+-     {
+-       elf32_arm_allocate_dynrelocs (info, srel, 1);
+-
+diff --git a/pkgs/development/tools/misc/binutils/2.38/default.nix b/pkgs/development/tools/misc/binutils/2.38/default.nix
+index 3ea42ee42299..820f667bf9d0 100644
+--- a/pkgs/development/tools/misc/binutils/2.38/default.nix
++++ b/pkgs/development/tools/misc/binutils/2.38/default.nix
+@@ -90,14 +90,6 @@ stdenv.mkDerivation {
+     ./deterministic-temp-prefixes.patch
+   ]
+   ++ lib.optional targetPlatform.isiOS ./support-ios.patch
+-  # This patch was suggested by Nick Clifton to fix
+-  # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+-  # It can be removed when that 7-year-old bug is closed.
+-  # This binutils bug causes GHC to emit broken binaries on armv7, and indeed
+-  # GHC will refuse to compile with a binutils suffering from it. See this
+-  # comment for more information:
+-  # https://gitlab.haskell.org/ghc/ghc/issues/4210#note_78333
+-  ++ lib.optional (targetPlatform.isAarch32 && hostPlatform.system != targetPlatform.system) ./R_ARM_COPY.patch
+   ++ lib.optional stdenv.targetPlatform.isWindows ./windres-locate-gcc.patch
+   ++ lib.optional stdenv.targetPlatform.isMips64n64
+      # this patch is from debian:
+diff --git a/pkgs/development/tools/misc/binutils/R_ARM_COPY.patch b/pkgs/development/tools/misc/binutils/R_ARM_COPY.patch
+deleted file mode 100644
+index 874809863523..000000000000
+--- a/pkgs/development/tools/misc/binutils/R_ARM_COPY.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-@@ -, +, @@ 
+----
+- bfd/elf32-arm.c | 8 +++++++-
+- 1 file changed, 7 insertions(+), 1 deletion(-)
+---- a/bfd/elf32-arm.c	
+-+++ a/bfd/elf32-arm.c	
+-@@ -15398,7 +15398,11 @@ elf32_arm_adjust_dynamic_symbol (struct bfd_link_info * info,
+-      linker to copy the initial value out of the dynamic object and into
+-      the runtime process image.  We need to remember the offset into the
+-      .rel(a).bss section we are going to use.  */
+--  if ((h->root.u.def.section->flags & SEC_READONLY) != 0)
+-+  if (info->nocopyreloc == 0
+-+      && (h->root.u.def.section->flags & SEC_ALLOC) != 0
+-+      /* PR 16177: A copy is only needed if the input section is readonly.  */
+-+      && (h->root.u.def.section->flags & SEC_READONLY) != 0
+-+      && h->size != 0)
+-     {
+-       s = globals->root.sdynrelro;
+-       srel = globals->root.sreldynrelro;
+-@@ -15410,6 +15414,8 @@ elf32_arm_adjust_dynamic_symbol (struct bfd_link_info * info,
+-     }
+-   if (info->nocopyreloc == 0
+-       && (h->root.u.def.section->flags & SEC_ALLOC) != 0
+-+      /* PR 16177: A copy is only needed if the input section is readonly.  */
+-+      && (h->root.u.def.section->flags & SEC_READONLY) != 0
+-       && h->size != 0)
+-     {
+-       elf32_arm_allocate_dynrelocs (info, srel, 1);
+-
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index e5ecc365d48b..c294dbbb3559 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -93,14 +93,6 @@ stdenv.mkDerivation {
+     ./gas-dwarf-zero-PR29451.patch
+   ]
+   ++ lib.optional targetPlatform.isiOS ./support-ios.patch
+-  # This patch was suggested by Nick Clifton to fix
+-  # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+-  # It can be removed when that 7-year-old bug is closed.
+-  # This binutils bug causes GHC to emit broken binaries on armv7, and indeed
+-  # GHC will refuse to compile with a binutils suffering from it. See this
+-  # comment for more information:
+-  # https://gitlab.haskell.org/ghc/ghc/issues/4210#note_78333
+-  ++ lib.optional (targetPlatform.isAarch32 && hostPlatform.system != targetPlatform.system) ./R_ARM_COPY.patch
+   ++ lib.optional stdenv.targetPlatform.isWindows ./windres-locate-gcc.patch
+   ++ lib.optional stdenv.targetPlatform.isMips64n64
+      # this patch is from debian:
