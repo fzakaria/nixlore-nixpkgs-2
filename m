@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] armv6 fixes
-Date: Mon, 03 Oct 2022 18:12:38 +0000
-Message-ID: <193492.c1265841416@nixpkgs.nixlore.dev>
-In-Reply-To: <193492@nixpkgs.nixlore.dev>
-References: <193492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
+Date: Mon, 03 Oct 2022 18:36:47 +0000
+Message-ID: <193216.c1265872171@nixpkgs.nixlore.dev>
+In-Reply-To: <193216@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193492#issuecomment-1265841416
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#issuecomment-1265872171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I invite you to open new PRs instead of adding fixes to this PR. Either single PRs, or small batches like this one. Or else it might block merging the PR which was already good, like this new h265 change that might require some re-thinking :/.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/51
