@@ -1,24 +1,29 @@
-From: "dinkopehar" <dinkopehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Specifying multiple pythons results in collision
-Date: Mon, 03 Oct 2022 07:44:32 +0000
-Message-ID: <194090.c1265058454@nixpkgs.nixlore.dev>
-In-Reply-To: <194090@nixpkgs.nixlore.dev>
-References: <194090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap: 7.92 -> 7.93
+Date: Mon, 03 Oct 2022 07:46:55 +0000
+Message-ID: <194182.c1265060740@nixpkgs.nixlore.dev>
+In-Reply-To: <194182@nixpkgs.nixlore.dev>
+References: <194182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194090#issuecomment-1265058454
-X-GitHub-Login: dinkopehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194182#issuecomment-1265060740
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova 
+Result of `nixpkgs-review pr 194182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I understand that solution, I will work with that in future.
-What I hoped for, as in `Brew` package manager:
+  11 packages built:
 
-- `python@3.8` -> `Python38` _(nix variant)_
-- `python@3.9` -> `Python39` _(nix variant)_
-- `python@3.10` -> `Python310` _(nix variant)_
-
-is that Brew supports installed all of these Python's together, but only Python 3.10 is marked as Python3. Which results in `python3` pointing to `python3.10`, but `python3.9` is available. I don't see a reason to try to link every python to `python3` ?
+- asn
+- crowbar
+- gnome.gnome-nettool
+- nmap
+- nmapsi4
+- python310Packages.netmap
+- python310Packages.python-nmap
+- python39Packages.netmap
+- python39Packages.python-nmap
+- rmount
+- rustscan
