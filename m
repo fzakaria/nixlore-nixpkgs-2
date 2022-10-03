@@ -1,21 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Mon, 03 Oct 2022 18:04:16 +0000
-Message-ID: <194208.c1265831550@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: *Flags convert to list from str
+Date: Mon, 03 Oct 2022 18:04:39 +0000
+Message-ID: <194256.rc986079891@nixpkgs.nixlore.dev>
+In-Reply-To: <194256@nixpkgs.nixlore.dev>
+References: <194256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1265831550
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194256#discussion_r986079891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a blocker per se (Mobile NixOS still expects unstable outright), but it would be nice to have the help to bring the almost complete Plasma Mobile PR in
+> diff --git a/pkgs/applications/accessibility/dasher/default.nix b/pkgs/applications/accessibility/dasher/default.nix
+> @@ -35,7 +35,7 @@ stdenv.mkDerivation {
+>      echo "true" > build-aux/mkversion
+>    '';
+>  
+> -  configureFlags = lib.optional (!speechSupport) "--disable-speech";
+> +  configureFlags = lib.optionals (!speechSupport) [ "--disable-speech" ];
 
-  - https://github.com/NixOS/nixpkgs/pull/185191 (to fix AArch64 builds)
-  - https://github.com/NixOS/nixpkgs/pull/193858
-  - https://github.com/NixOS/nixpkgs/pull/196047
-
-Main unsolved issue is that plasma phone dialer segfault, everything else has solutions written-up already. So reviewing
+This for example is a noop change and I am not sure if we want stylistic to go that route, or not.
