@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
-Date: Mon, 03 Oct 2022 18:12:59 +0000
-Message-ID: <194205.c1265841803@nixpkgs.nixlore.dev>
-In-Reply-To: <194205@nixpkgs.nixlore.dev>
-References: <194205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestral: add missing dbus dependency
+Date: Mon, 03 Oct 2022 18:14:32 +0000
+Message-ID: <194165.c1265843457@nixpkgs.nixlore.dev>
+In-Reply-To: <194165@nixpkgs.nixlore.dev>
+References: <194165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#issuecomment-1265841803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194165#issuecomment-1265843457
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an eval penalty to this? and if so how high would it be?
+Result of `nixpkgs-review pr 194165` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- maestral (python310Packages.maestral)
+- maestral-gui
+- python39Packages.maestral
