@@ -1,57 +1,40 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.protobuf: fix installation of protoc
-Date: Mon, 03 Oct 2022 06:53:02 +0000
-Message-ID: <194180.patch.41963339b973@nixpkgs.nixlore.dev>
-In-Reply-To: <194180@nixpkgs.nixlore.dev>
-References: <194180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.time-machine: 2.8.1 -> 2.8.2
+Date: Mon, 03 Oct 2022 06:59:53 +0000
+Message-ID: <194181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194180/commits/41963339b973da3e3782e227aee22e3537f21909
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194181
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/protobuf/generic-v3-cmake.nix    |  2 ++
- .../static-executables-have-no-rpath.patch     | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/static-executables-have-no-rpath.patch
+###### Description of changes
+https://github.com/adamchainz/time-machine/blob/main/HISTORY.rst#282-2022-09-29
 
-diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-index 07e84a2ae066..207017b5edd5 100644
---- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-+++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-@@ -53,6 +53,8 @@ let
-         url = "https://github.com/protocolbuffers/protobuf/commit/a7324f88e92bc16b57f3683403b6c993bf68070b.patch";
-         sha256 = "sha256-SmwaUjOjjZulg/wgNmR/F5b8rhYA2wkKAjHIOxjcQdQ=";
-       })
-+    ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-+      ./static-executables-have-no-rpath.patch
-     ];
- 
-     nativeBuildInputs = let
-diff --git a/pkgs/development/libraries/protobuf/static-executables-have-no-rpath.patch b/pkgs/development/libraries/protobuf/static-executables-have-no-rpath.patch
-new file mode 100644
-index 000000000000..cd2474e14590
---- /dev/null
-+++ b/pkgs/development/libraries/protobuf/static-executables-have-no-rpath.patch
-@@ -0,0 +1,18 @@
-+diff --git a/cmake/install.cmake b/cmake/install.cmake
-+index 26a55be8b..b6823c3f9 100644
-+--- a/cmake/install.cmake
-++++ b/cmake/install.cmake
-+@@ -32,13 +32,6 @@ if (protobuf_BUILD_PROTOC_BINARIES)
-+   install(TARGETS protoc EXPORT protobuf-targets
-+     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT protoc
-+     BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT protoc)
-+-  if (UNIX AND NOT APPLE)
-+-    set_property(TARGET protoc
-+-      PROPERTY INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}")
-+-  elseif (APPLE)
-+-    set_property(TARGET protoc
-+-      PROPERTY INSTALL_RPATH "@loader_path/../lib")
-+-  endif()
-+ endif (protobuf_BUILD_PROTOC_BINARIES)
-+ 
-+ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/protobuf.pc ${CMAKE_CURRENT_BINARY_DIR}/protobuf-lite.pc DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194181
+base-commit: 9b9830c41febf82448270d501471e9370472c718
