@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-09-29
-Date: Mon, 03 Oct 2022 16:16:29 +0000
-Message-ID: <193494.c1265703414@nixpkgs.nixlore.dev>
-In-Reply-To: <193494@nixpkgs.nixlore.dev>
-References: <193494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: init 0.3.0
+Date: Mon, 03 Oct 2022 16:43:57 +0000
+Message-ID: <193187.c1265738012@nixpkgs.nixlore.dev>
+In-Reply-To: <193187@nixpkgs.nixlore.dev>
+References: <193187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193494#issuecomment-1265703414
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193187#issuecomment-1265738012
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a few hundred other various regressions, too: https://hydra.nixos.org/eval/1782953?compare=1782933
+> bump for merge
 
-A larger cluster I noticed is due to two rust crates getting broken by rustc update (socket2, mdbook) &ndash; and they're vendored inside many individual packages.  I can't say I know what to do about these.
+You can try posting your PR [here](https://discourse.nixos.org/t/prs-already-reviewed/2617/519). Bumping in here probably won't help because GitHub doesn't sort by activity by default.
