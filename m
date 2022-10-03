@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.x509:_0.16.0_=E2=86=92_0.16.2?=
-Date: Mon, 03 Oct 2022 06:32:36 +0000
-Message-ID: <194173.patch.fb1bc06a028a@nixpkgs.nixlore.dev>
-In-Reply-To: <194173@nixpkgs.nixlore.dev>
-References: <194173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwimap: fix build on darwin
+Date: Mon, 03 Oct 2022 06:36:05 +0000
+Message-ID: <194109.merged.1664778965@nixpkgs.nixlore.dev>
+In-Reply-To: <194109@nixpkgs.nixlore.dev>
+References: <194109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194173/commits/fb1bc06a028a9af974fbe5eaaea76852579f8fdf
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194109
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/x509/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
-index 845581aa7cc5..cea9d79333b4 100644
---- a/pkgs/development/ocaml-modules/x509/default.nix
-+++ b/pkgs/development/ocaml-modules/x509/default.nix
-@@ -8,11 +8,11 @@ buildDunePackage rec {
-   minimalOCamlVersion = "4.08";
- 
-   pname = "x509";
--  version = "0.16.0";
-+  version = "0.16.2";
- 
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-${version}.tbz";
--    sha256 = "sha256:159mhfwsiv08sj0zk7s3k813f0mc9vpziwpf6j9r32y3nizp59k7";
-+    sha256 = "sha256-Zf/ZZjUAkeWe04XLmqMKgbxN/qe/Z1mpKM82veXVf2I=";
-   };
- 
-   checkInputs = [ alcotest cstruct-unix ];
+Merged into master as 9b9830c41febf82448270d501471e9370472c718.
