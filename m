@@ -1,23 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dag-h" <dag-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 251.4 -> 251.5
-Date: Mon, 03 Oct 2022 11:22:03 +0000
-Message-ID: <194211.rc985672073@nixpkgs.nixlore.dev>
-In-Reply-To: <194211.rc985668405@nixpkgs.nixlore.dev>
-References: <194211@nixpkgs.nixlore.dev> <194211.rc985668405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elektroid: init at 2.1
+Date: Mon, 03 Oct 2022 11:22:09 +0000
+Message-ID: <194130.rc985672137@nixpkgs.nixlore.dev>
+In-Reply-To: <194130.rc985481013@nixpkgs.nixlore.dev>
+References: <194130@nixpkgs.nixlore.dev> <194130.rc985481013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194211#discussion_r985672073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194130#discussion_r985672137
+X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -137,7 +137,7 @@ stdenv.mkDerivation {
->      owner = "systemd";
->      repo = "systemd-stable";
->      rev = "v${version}";
-> -    sha256 = "sha256-lfG6flT1k8LZBAdDK+cF9RjmJMkHMJquMjQK3MINFd8=";
-> +    sha256 = "sha256-000000000000000000cF9RjmJMkHMJquMjQK3MINFd8=";
+> diff --git a/pkgs/applications/misc/elektroid/default.nix b/pkgs/applications/misc/elektroid/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    libzip
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Transfer application for Elektron devices";
+> +    homepage = "https://github.com/dagargo/elektroid";
+> +    maintainers = with maintainers; [ dag-h ];
+> +    license = licenses.gpl3;
 
-Silly! Why request me for review anyway?
+Thanks for the review! I fixed up the requested changes. What do I do with the new commits? Should they be squashed into one "elektroid: init at 2.1" commit and force-pushed to my fork?
