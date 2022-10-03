@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
-Date: Mon, 03 Oct 2022 10:36:55 +0000
-Message-ID: <194207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
+Date: Mon, 03 Oct 2022 10:36:56 +0000
+Message-ID: <194207.patch.7b2f9a519663@nixpkgs.nixlore.dev>
+In-Reply-To: <194207@nixpkgs.nixlore.dev>
+References: <194207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207/commits/7b2f9a519663edc78b36d44825055dc63262cc10
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/194056
-Alternative implementation to https://github.com/NixOS/nixpkgs/pull/80582
+Closes #194056
+Alternative implementation to #80582
 
 `nixpkgs.config` is now a freeform-type which imports the
 `<nixpkgs/pkgs/top-level/config.nix>`-module. This brings the following
@@ -67,29 +67,188 @@ e.g. the following expression
 adds an attribute `randomattr` of value `42` to `_module.args.pkgs`.
 
 [1] https://github.com/NixOS/nixpkgs/pull/194207#issuecomment-1267002199
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194207
-base-commit: 8e75832fe987c602958a5b90ec320fd2d8deb127
+ lib/tests/modules.sh                   |  4 +++
+ lib/tests/modules/override-fn-type.nix | 34 ++++++++++++++++++++++++++
+ lib/types.nix                          | 23 +++++++++++++++++
+ nixos/modules/misc/nixpkgs.nix         | 30 +----------------------
+ pkgs/top-level/config.nix              | 18 +++++++++++++-
+ 5 files changed, 79 insertions(+), 30 deletions(-)
+ create mode 100644 lib/tests/modules/override-fn-type.nix
+
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 57d3b5a76cec..d8b3a9e76aa3 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -348,6 +348,10 @@ checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survive
+ # because of an `extendModules` bug, issue 168767.
+ checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-imports.nix
+ 
++checkConfigOutput '^24$' config.result.test ./override-fn-type.nix
++checkConfigOutput '^25$' config.result.test2 ./override-fn-type.nix
++checkConfigOutput '^1$' config.result.test3 ./override-fn-type.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/override-fn-type.nix b/lib/tests/modules/override-fn-type.nix
+new file mode 100644
+index 000000000000..0417d97cf41d
+--- /dev/null
++++ b/lib/tests/modules/override-fn-type.nix
+@@ -0,0 +1,34 @@
++{ lib, config, ... }: with lib; {
++  options.packageOverrides = mkOption {
++    default = const {};
++    type = types.overrideFnType;
++  };
++  options.result = mkOption {
++    type = types.attrs;
++  };
++  config = mkMerge [
++    {
++      packageOverrides = pkgs: {
++        test = pkgs.num + 1;
++      };
++    }
++    {
++      packageOverrides = pkgs: {
++        test2 = pkgs.test + 1;
++      };
++    }
++    {
++      packageOverrides = mkAfter (pkgs: {
++        test3 = 1;
++      });
++    }
++    {
++      packageOverrides = pkgs: {
++        test3 = 2;
++      };
++    }
++    {
++      result = config.packageOverrides { num = 23; };
++    }
++  ];
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index 9b2c5e846ad1..305e08c02adf 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -4,6 +4,7 @@
+ 
+ let
+   inherit (lib)
++    const
+     elem
+     flip
+     isAttrs
+@@ -884,6 +885,28 @@ rec {
+     # Augment the given type with an additional type check function.
+     addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
+ 
++    # EXPERIMENTAL
++    # Known issue:
++    # Overrides composition does not compose symmetrically, exposing the arbitrary
++    # nature of module `imports` ordering in a potentially harmful manner.
++    # TODO
++    #  - Restrict override composition by `throw`-ing when any two layers contain the
++    #    same attribute name, which may create an `imports` ordering dependency.
++    #    (a layer is the result of applying one or more override functions)
++    #  - Apply this restriction only to unordered layers, which means layers that
++    #    have the same `mkOrder` number.
++    #  - Document this type in the NixOS manual
++    overrideFnType = mkOptionType {
++      name = "overrides";
++      check = builtins.isFunction;
++      merge = const
++        (foldl'
++          (final: override: pkgs:
++            let
++              final' = final pkgs;
++            in final' // (override.value (pkgs // final')))
++          (const {}));
++    };
+   };
+ };
+ 
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index e8becb6bf8cc..12cbda70bc9f 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -14,34 +14,6 @@ let
+     then f x
+     else f;
+ 
+-  mergeConfig = lhs_: rhs_:
+-    let
+-      lhs = optCall lhs_ { inherit pkgs; };
+-      rhs = optCall rhs_ { inherit pkgs; };
+-    in
+-    recursiveUpdate lhs rhs //
+-    optionalAttrs (lhs ? packageOverrides) {
+-      packageOverrides = pkgs:
+-        optCall lhs.packageOverrides pkgs //
+-        optCall (attrByPath ["packageOverrides"] ({}) rhs) pkgs;
+-    } //
+-    optionalAttrs (lhs ? perlPackageOverrides) {
+-      perlPackageOverrides = pkgs:
+-        optCall lhs.perlPackageOverrides pkgs //
+-        optCall (attrByPath ["perlPackageOverrides"] ({}) rhs) pkgs;
+-    };
+-
+-  configType = mkOptionType {
+-    name = "nixpkgs-config";
+-    description = "nixpkgs config";
+-    check = x:
+-      let traceXIfNot = c:
+-            if c x then true
+-            else lib.traceSeqN 1 x false;
+-      in traceXIfNot isConfig;
+-    merge = args: foldr (def: mergeConfig def.value) {};
+-  };
+-
+   overlayType = mkOptionType {
+     name = "nixpkgs-overlay";
+     description = "nixpkgs overlay";
+@@ -156,7 +128,7 @@ in
+         ''
+           { allowBroken = true; allowUnfree = true; }
+         '';
+-      type = configType;
++      type = types.submodule ../../../pkgs/top-level/config.nix;
+       description = lib.mdDoc ''
+         The configuration of the Nix Packages collection.  (For
+         details, see the Nixpkgs documentation.)  It allows you to set
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index a47655f11424..c6bf92aea0b6 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -131,10 +131,26 @@ let
+     checkMeta = mkOption {
+       type = types.bool;
+       default = false;
+-      description = ''
++      description = lib.mdDoc ''
+         Whether to check that the `meta` attribute of derivations are correct during evaluation time.
+       '';
+     };
++
++    packageOverrides = mkOption {
++      default = const {};
++      type = types.overrideFnType;
++      description = lib.mdDoc ''
++        **Not recommended.** Use `overlays` instead!
++      '';
++    };
++
++    perlPackageOverrides = mkOption {
++      default = const {};
++      type = types.overrideFnType;
++      description = lib.mdDoc ''
++        A function that takes the final set of Perl packages and returns an attribute set of packages to add or change.
++      '';
++    };
+   };
+ 
+ in {
