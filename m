@@ -1,47 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport: Enable libfido2 support
-Date: Mon, 03 Oct 2022 18:39:19 +0000
-Message-ID: <194271.patch.dba3a8a632b7@nixpkgs.nixlore.dev>
-In-Reply-To: <194271@nixpkgs.nixlore.dev>
-References: <194271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2022-09-16T09-16-47Z -> 2022-10-01T07-56-14Z
+Date: Mon, 03 Oct 2022 18:40:11 +0000
+Message-ID: <194263.merged.1664822411@nixpkgs.nixlore.dev>
+In-Reply-To: <194263@nixpkgs.nixlore.dev>
+References: <194263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194271/commits/dba3a8a632b715f1608bb72e88b9c833ce84c0c4
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194263
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/servers/teleport/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index 243bf451236e..cf6701fba687 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -5,6 +5,7 @@
- , makeWrapper
- , symlinkJoin
- , CoreFoundation
-+, libfido2
- , openssl
- , pkg-config
- , protobuf
-@@ -63,12 +64,12 @@ buildGoModule rec {
-   vendorHash = "sha256-2Zrd3CbZvxns9lNVtwaaor1mi97IhPc+MRJhj3rU760=";
- 
-   subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
--  tags = [ "webassets_embed" ]
-+  tags = [ "libfido2" "webassets_embed" ]
-     ++ lib.optional withRdpClient "desktop_access_rdp";
- 
--  buildInputs = [ openssl ]
-+  buildInputs = [ openssl libfido2 ]
-     ++ lib.optionals (stdenv.isDarwin && withRdpClient) [ CoreFoundation Security ];
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper pkg-config ];
- 
-   patches = [
-     # https://github.com/NixOS/nixpkgs/issues/120738
+Merged into master as 0acceffafe32b72e831bd5f57cc5dce4da401889.
