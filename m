@@ -1,15 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootle: add platforms.linux to meta.platforms
-Date: Mon, 03 Oct 2022 01:33:11 +0000
-Message-ID: <194135.c1264815647@nixpkgs.nixlore.dev>
-In-Reply-To: <194135@nixpkgs.nixlore.dev>
-References: <194135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gophernotes: unpin go1.17
+Date: Mon, 03 Oct 2022 01:35:32 +0000
+Message-ID: <194144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194135#issuecomment-1264815647
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194144
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! The change looks okay, just want to ask do you use this package? This package is really not lucky and was broke by at least three Vala updates (6b7a314be64fa1429775bc92ae1792bb613f7a9f, 32daca577ff8fb90dee238b3ff3073852413d55b, bde65d2eea592dc1860347e5df74127e262e7844) and it is broke by Vala updates again (in the GNOME 43 PR), the error is the same as bde65d2eea592dc1860347e5df74127e262e7844 so likely because some changes are now backported to Vala [0.48](https://gitlab.gnome.org/GNOME/vala/-/compare/0.48.24...0.48.25) and [0.54](https://gitlab.gnome.org/GNOME/vala/-/compare/0.54.8...0.54.9) and pinning Vala no longer works ([log](https://hydra.nixos.org/build/191891708/nixlog/2)) and we will probably mark it as broken very soon (85d5df55cb9c16ac66866024353b067441b7452e) instead of applying more unofficial patches if nobody use it since the upstream was archived.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194144
+base-commit: 05bc63cb8347ffdc4590148714c729827482fc80
