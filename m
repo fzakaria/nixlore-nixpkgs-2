@@ -1,15 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.171.0 -> 1.172.0
-Date: Mon, 03 Oct 2022 11:26:35 +0000
-Message-ID: <194210.merged.1664796395@nixpkgs.nixlore.dev>
-In-Reply-To: <194210@nixpkgs.nixlore.dev>
-References: <194210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
+Date: Mon, 03 Oct 2022 11:32:40 +0000
+Message-ID: <194205.c1265307737@nixpkgs.nixlore.dev>
+In-Reply-To: <194205@nixpkgs.nixlore.dev>
+References: <194205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194210
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#issuecomment-1265307737
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1e3b48edfcd375c1b98b4db3c4d0f49c1d99332.
+Ha, no, this test fails because I forgot about setuphooks. In this case the `wrapPython` hook:
+```
+error: wrapPython should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set.
+```
+I wonder how to exempt those...
+
+We really need types in Nixpkgs so we can check them and filter based on them.
