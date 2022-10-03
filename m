@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hmcl: init at 3.5.3.223
-Date: Mon, 03 Oct 2022 13:21:11 +0000
-Message-ID: <194081.rc985774574@nixpkgs.nixlore.dev>
+Date: Mon, 03 Oct 2022 13:26:21 +0000
+Message-ID: <194081.rc985780042@nixpkgs.nixlore.dev>
 In-Reply-To: <194081.rc985724323@nixpkgs.nixlore.dev>
 References: <194081@nixpkgs.nixlore.dev> <194081.rc985724323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985774574
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985780042
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  icon = fetchurl {
 > +    url = "https://aur.archlinux.org/cgit/aur.git/plain/craft_table.png?h=hmcl-bin";
 
-Sorry, I can't find `icotool` this tool
+Looks like its included with the `icoutils` package in nixpkgs
