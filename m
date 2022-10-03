@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terminus_font: make possible to use variants
-Date: Mon, 03 Oct 2022 21:09:37 +0000
-Message-ID: <190593.rc986231056@nixpkgs.nixlore.dev>
-In-Reply-To: <190593.patch.eb5a46481ce6@nixpkgs.nixlore.dev>
-References: <190593@nixpkgs.nixlore.dev> <190593.patch.eb5a46481ce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meerk40t: init at 0.8.0031
+Date: Mon, 03 Oct 2022 22:15:33 +0000
+Message-ID: <190587.c1266124563@nixpkgs.nixlore.dev>
+In-Reply-To: <190587@nixpkgs.nixlore.dev>
+References: <190587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190593#discussion_r986231056
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190587#issuecomment-1266124563
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/terminus-font/default.nix b/pkgs/data/fonts/terminus-font/default.nix
-> @@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      substituteInPlace Makefile --replace 'fc-cache' '#fc-cache'
->      substituteInPlace Makefile --replace 'gzip'     'gzip -n'
+> This is ready and I'd appreciate a final review by @fleaz and/or @fooker, preferably by checking if interaction with a K40 device actually works.
 
-```suggestion
-    substituteInPlace Makefile \
-      --replace 'fc-cache' '#fc-cache' \
-      --replace 'gzip' 'gzip -n'
-```
+Building/starting/clicking around worked for me (all my previous mentioned bugs are gone) but I'm out of town for 2 weeks so I sadly can't test it with a real K40 until I'm back :(
