@@ -1,19 +1,19 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "bronson" <bronson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.11.4 -> 1.11.5
-Date: Mon, 03 Oct 2022 21:12:55 +0000
-Message-ID: <194282.c1266055175@nixpkgs.nixlore.dev>
-In-Reply-To: <194282@nixpkgs.nixlore.dev>
-References: <194282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Sort /etc/.clean to reduce spurious file changes
+Date: Mon, 03 Oct 2022 21:18:38 +0000
+Message-ID: <194291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194282#issuecomment-1266055175
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194291
+X-GitHub-Login: bronson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Without sorting, the contents of `/etc/.clean` change on almost every nixos-rebuild due to Perl's nondeterministic hash key ordering.
 
-  1 package built:
+If this patch is merged, /etc/.clean will only change when the file contents actually change.
 
-- goreleaser
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194291
+base-commit: 1f4b4981ab881ca53f8f2d01c3a58f8a1313e723
