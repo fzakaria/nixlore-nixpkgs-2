@@ -1,15 +1,15 @@
-From: "utybo" <utybo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages from `nodePackages_latest` don't result in executables in $PATH.
-Date: Sun, 02 Oct 2022 15:08:44 +0000
-Message-ID: <145432.c1264665409@nixpkgs.nixlore.dev>
-In-Reply-To: <145432@nixpkgs.nixlore.dev>
-References: <145432@nixpkgs.nixlore.dev>
+Subject: Re: package/module request: tandoor recipes
+Date: Mon, 03 Oct 2022 18:25:08 +0000
+Message-ID: <145244.closed.1664821508@nixpkgs.nixlore.dev>
+In-Reply-To: <145244@nixpkgs.nixlore.dev>
+References: <145244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145432#issuecomment-1264665409
-X-GitHub-Login: utybo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this is fixed, I no longer need to create symlinks manually for node packages, thank you very much to the devs who fixed this!
+Closed.
