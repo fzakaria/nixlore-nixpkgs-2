@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] dnsmasq: 2.86 -> 2.87
-Date: Mon, 03 Oct 2022 15:48:08 +0000
-Message-ID: <193888.c1265667946@nixpkgs.nixlore.dev>
-In-Reply-To: <193888@nixpkgs.nixlore.dev>
-References: <193888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xp-pen-drivers-deco-01-v2: fix src style
+Date: Mon, 03 Oct 2022 15:58:19 +0000
+Message-ID: <193947.rc985968113@nixpkgs.nixlore.dev>
+In-Reply-To: <193947.rc985255392@nixpkgs.nixlore.dev>
+References: <193947@nixpkgs.nixlore.dev> <193947.rc985255392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193888#issuecomment-1265667946
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193947#discussion_r985968113
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-)  right, I'm honestly not sure which approach is better.  I don't know dnsmasq in particular.
+> diff --git a/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix b/pkgs/os-specific/linux/xp-pen-drivers/deco-01-v2/default.nix
+> @@ -24,8 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    src = fetchzip {
+>      url = "https://www.xp-pen.com/download/file/id/1936/pid/440/ext/gz.html#.tar.gz";
+> -    name = "xp-pen-deco-01-v2-driver-${version}.tar.gz";
+
+Ok! Thank you for the explaination.
