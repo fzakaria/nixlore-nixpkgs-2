@@ -1,20 +1,29 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfy-sh: build and package web UI and docs
-Date: Mon, 03 Oct 2022 18:32:04 +0000
-Message-ID: <194238.rc986102340@nixpkgs.nixlore.dev>
-In-Reply-To: <194238.rc985953119@nixpkgs.nixlore.dev>
-References: <194238@nixpkgs.nixlore.dev> <194238.rc985953119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apache-airflow: 2.3.4 -> 2.4.1
+Date: Mon, 03 Oct 2022 18:32:28 +0000
+Message-ID: <194113.rc986102686@nixpkgs.nixlore.dev>
+In-Reply-To: <194113.patch.988c30258cfa@nixpkgs.nixlore.dev>
+References: <194113@nixpkgs.nixlore.dev> <194113.patch.988c30258cfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194238#discussion_r986102340
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194113#discussion_r986102686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-> @@ -1,5 +1,11 @@
-> -{ lib, buildGoModule, fetchFromGitHub }:
-> +{ pkgs, lib, nodejs, stdenv, buildGoModule, fetchFromGitHub }:
+> diff --git a/pkgs/development/python-modules/configupdater/default.nix b/pkgs/development/python-modules/configupdater/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    inherit version;
+> +    pname = "ConfigUpdater";
+> +    sha256 = "sha256-RvDHTXPvpyN3Z2S0PJc59oBSSV3T1zQxnB0OtYUR8Vs=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.cfg \
+> +      --replace '--cov' '#--cov'
 
-Are you sure? This is exactly how all other packages in nixpkgs that import `node-composition.nix` do it, as far as I could find. And `node-composition.nix` needs `pkgs`... I could change that, but it specifically says "Do not edit!". :)
+```suggestion
+      --replace "--cov configupdater --cov-report term-missing" ""
+```
