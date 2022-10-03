@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tytools: 0.9.7 -> 0.9.8
-Date: Mon, 03 Oct 2022 02:22:05 +0000
-Message-ID: <194154.patch.12be73e5eb3a@nixpkgs.nixlore.dev>
-In-Reply-To: <194154@nixpkgs.nixlore.dev>
-References: <194154@nixpkgs.nixlore.dev>
+Subject: Podman API Service fails to start
+Date: Mon, 03 Oct 2022 02:36:09 +0000
+Message-ID: <194155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194154/commits/12be73e5eb3a6b65cfc5557eb9701ed6d4fdbd73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194155
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/tytools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The podman systemd user service fails to start with the error `Failed to locate executable podman: No such file or directory`
 
-diff --git a/pkgs/development/embedded/tytools/default.nix b/pkgs/development/embedded/tytools/default.nix
-index 23bab058c594..1669ec239ac7 100644
---- a/pkgs/development/embedded/tytools/default.nix
-+++ b/pkgs/development/embedded/tytools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tytools";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "Koromix";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iF2XyWSBBCO23iY/ni+QlpgtOuWKN2JTMTz+9OLEadk=";
-+    sha256 = "sha256-MKhh0ooDZI1Ks8vVuPRiHhpOqStetGaAhE2ulvBstxA=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set the NixOS config option `virtualisation.podman.enable = true;`
+2. Rebuild
+3. Log in to a normal user account and run `systemctl --user start podman`
+4. Run `systemctl --user status podman`
+
+### Expected behavior
+The podman API service to start successfully.
+
+### Additional context
+I am running a ZFS system, and have added `virtualisation.podman.extraPackages = [ pkgs.zfs ];` to my system config.
+
+My user graphical login is via `sx`, and my user profile is using a flake-based `home-manager` config.
+
+### Notify maintainers
+@NixOS/podman 
+
+### Metadata
+(Note: I am using flake-based configurations for system and user profiles, so the channels below are not in use.)
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.70, NixOS, 22.05 (Quokka), 22.05.20220929.13cbe53`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(aidan): `"nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194155
