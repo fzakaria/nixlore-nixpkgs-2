@@ -1,31 +1,20 @@
-From: "davidak" <git@davidak.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage-env: remove xorg.libxshmfence
-Date: Mon, 03 Oct 2022 14:32:12 +0000
-Message-ID: <194230.patch.2d605e1557d1@nixpkgs.nixlore.dev>
-In-Reply-To: <194230@nixpkgs.nixlore.dev>
-References: <194230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] nss: 3.68.4 -> 3.79.1
+Date: Mon, 03 Oct 2022 14:34:34 +0000
+Message-ID: <194231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194230/commits/2d605e1557d1064c25ca121b11fb8ade4b60e0b2
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194231
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was needed for apple-music-electron which is now EOL
----
- pkgs/build-support/appimage/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `staging-22.05`, triggered by a label in #189579.
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index bcda40c800fa..82dbfd32c045 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -204,7 +204,6 @@ rec {
-       # libraries not on the upstream include list, but nevertheless expected
-       # by at least one appimage
-       libtool.lib # for Synfigstudio
--      xorg.libxshmfence # for apple-music-electron
-       at-spi2-core
-     ];
-   };
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194231
+base-commit: a959ce466f1539dded4284bf5d9365a428454d3a
