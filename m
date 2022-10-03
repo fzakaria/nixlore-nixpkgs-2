@@ -1,17 +1,19 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Flutter: 3.0.4 -> 3.3.3, flutter.dart: 2.17.5 -> 2.18.2, add a flutter2 package for "legacy" dependents
-Date: Sun, 02 Oct 2022 21:51:15 +0000
-Message-ID: <189338.r1127697963@nixpkgs.nixlore.dev>
-In-Reply-To: <189338@nixpkgs.nixlore.dev>
-References: <189338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Mon, 03 Oct 2022 02:39:18 +0000
+Message-ID: <189539.c1264857793@nixpkgs.nixlore.dev>
+In-Reply-To: <189539@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189338#pullrequestreview-1127697963
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1264857793
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey, all -- I plan to tidy this up very soon in preparation for 22.11.
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+This will of course mean that I'll have to write documentation. Before I do that, question: does anyone have any suggestions for what the example package should be? Should I maybe include multiple packages (e.g. one CLI program, one web app)? This is somewhat tricky, considering how diverse things are.
+
+Let me know what you think, thanks!
