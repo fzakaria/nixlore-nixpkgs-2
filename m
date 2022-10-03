@@ -1,40 +1,43 @@
-From: "Guanpeng Xu" <herberteuler@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sil-q: use .sil-q to avoid clashing with sil's data
-Date: Mon, 03 Oct 2022 10:20:20 +0000
-Message-ID: <194204.patch.adfb6598af79@nixpkgs.nixlore.dev>
-In-Reply-To: <194204@nixpkgs.nixlore.dev>
-References: <194204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
+Date: Mon, 03 Oct 2022 10:25:43 +0000
+Message-ID: <194205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194204/commits/adfb6598af79447fb7e0ed64a3b857be7afff734
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/sil-q/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds a test to ensure no new uses of `buildPythonApplication` can be added to `python-packages.nix`.
 
-diff --git a/pkgs/games/sil-q/default.nix b/pkgs/games/sil-q/default.nix
-index e4299bd8aca7..6d7fe884ed5d 100644
---- a/pkgs/games/sil-q/default.nix
-+++ b/pkgs/games/sil-q/default.nix
-@@ -41,7 +41,7 @@ in stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp sil $out/bin/sil-q
-     wrapProgram $out/bin/sil-q \
--      --run "export ANGBAND_PATH=\$HOME/.sil" \
-+      --run "export ANGBAND_PATH=\$HOME/.sil-q" \
-       --run "${setup} ${src}/lib"
- 
-     runHook postInstall
-@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
-   passthru.tests = {
-     saveDirCreation = pkgs.runCommand "save-dir-creation" {} ''
-       HOME=$(pwd) ${lib.getExe pkgs.sil-q} --help
--      test -d .sil && touch $out
-+      test -d .sil-q && touch $out
-     '';
-   };
- 
+Python packages can be grouped into two groups: 1) applications and 2) packages providing importable modules. In `python-packages.nix` we only want to have 2). 1) should be in the top-level package set.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194205
+base-commit: bccba76ece00d50231f1337b55582af7feabefbb
