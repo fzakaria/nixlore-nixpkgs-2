@@ -1,39 +1,66 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] rnote, poppler: update
-Date: Mon, 03 Oct 2022 14:43:53 +0000
-Message-ID: <194232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] poppler: 22.08.0 -> 22.09.0
+Date: Mon, 03 Oct 2022 14:43:54 +0000
+Message-ID: <194232.patch.ca9eb8eee377@nixpkgs.nixlore.dev>
+In-Reply-To: <194232@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232/commits/ca9eb8eee37736e4ae2d493136597e1edb3f813d
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://lists.freedesktop.org/archives/poppler/2022-August/015313.html
+https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-22.08.0...poppler-22.09.0
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+CVE-2022-38784
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194232
-base-commit: fdccee28a73a308a61f63597191ea527edc46d65
+ pkgs/development/libraries/poppler/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 8ff218b79316..a4311e7fcd05 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , fetchFromGitLab
+ , cairo
+ , cmake
+@@ -43,28 +42,20 @@ let
+     owner = "poppler";
+     repo = "test";
+     rev = "920c89f8f43bdfe8966c8e397e7f67f5302e9435";
+-    sha256 = "sha256-ySP7zcVI3HW4lk8oqVMPTlFh5pgvBwqcE0EXE71iWos=";
++    hash = "sha256-ySP7zcVI3HW4lk8oqVMPTlFh5pgvBwqcE0EXE71iWos=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: rec {
+   pname = "poppler-${suffix}";
+-  version = "22.08.0"; # beware: updates often break cups-filters build, check texlive and scribus too!
++  version = "22.09.0"; # beware: updates often break cups-filters build, check texlive and scribus too!
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
+-    sha256 = "sha256-tJMyhyFALyXLdSP5zcL318WfRa2Zm951xjyQYE2w8gs=";
++    hash = "sha256-16j3SCETWcrbd0uj4Y7NpkZLNAJwRcBkjrMNWFKkHi4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-38784.patch";
+-      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/27354e9d9696ee2bc063910a6c9a6b27c5184a52.patch";
+-      sha256 = "sha256-M12zaHxcgQB/37tHffllqzd+Juq9BH5gpKVGaRY00vI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
