@@ -1,46 +1,43 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] vdrPlugins.markad: 3.0.25 -> 3.0.26
-Date: Mon, 03 Oct 2022 08:32:28 +0000
-Message-ID: <194193.patch.fe181e0f943b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] vdrPlugins.epgsearch: switch src
+Date: Mon, 03 Oct 2022 08:32:29 +0000
+Message-ID: <194193.patch.2de6316bbfc1@nixpkgs.nixlore.dev>
 In-Reply-To: <194193@nixpkgs.nixlore.dev>
 References: <194193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/fe181e0f943b41060cd90c777d34b69fb73aa0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/2de6316bbfc1028309210aac1f608d8629115b84
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/plugins.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/vdr/plugins.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index d4c989182bcf..117043e03672 100644
+index 117043e03672..e3f0c4a3d8cb 100644
 --- a/pkgs/applications/video/vdr/plugins.nix
 +++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -55,12 +55,12 @@ in {
+@@ -103,8 +103,9 @@ in {
+     pname = "vdr-epgsearch";
+     version = "2.4.1";
  
-   markad = stdenv.mkDerivation rec {
-     pname = "vdr-markad";
--    version = "3.0.25";
-+    version = "3.0.26";
- 
-     src = fetchFromGitHub {
-       repo = "vdr-plugin-markad";
-       owner = "kfb77";
--      sha256 = "sha256-m7cUAxwXj62spelHYH6uTIoViSavSR0d4psr7+KLJg8=";
-+      sha256 = "sha256-0J6XeLgr9IZSWsheQZWVNRLIxp8iyCvR9Y0z/yrbTnI=";
+-    src = fetchgit {
+-      url = "git://projects.vdr-developer.org/vdr-plugin-epgsearch.git";
++    src = fetchFromGitHub {
++      repo = "vdr-plugin-epgsearch";
++      owner = "vdr-projects";
+       sha256 = "sha256-UlbPCkUFN0Gyxjw9xq2STFTDZRVcPPNjadSQd4o2o9U=";
        rev = "v${version}";
      };
- 
-@@ -90,7 +90,7 @@ in {
-     installFlags = buildFlags;
+@@ -138,7 +139,7 @@ in {
+     outputs = [ "out" "man" ];
  
      meta = with lib; {
--      homepage = "https://github.com/kfb77/vdr-plugin-markad";
+-      homepage = "http://winni.vdr-developer.org/epgsearch";
 +      inherit (src.meta) homepage;
-       description = "MarkAd marks advertisements in VDR recordings.";
+       description = "Searchtimer and replacement of the VDR program menu";
        maintainers = [ maintainers.ck3d ];
        license = licenses.gpl2;
