@@ -1,41 +1,46 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ecos: fix test_interface_bb.py tests
-Date: Mon, 03 Oct 2022 16:19:30 +0000
-Message-ID: <194244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ecos: fix test_interface_bb.py tests
+Date: Mon, 03 Oct 2022 16:19:31 +0000
+Message-ID: <194244.patch.42ca804d5f90@nixpkgs.nixlore.dev>
+In-Reply-To: <194244@nixpkgs.nixlore.dev>
+References: <194244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194244/commits/42ca804d5f90ba71ae4b54a3ce600f0be2a4f887
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This patch fixes `python3Packages.ecos` tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194244
-base-commit: f8943b8c74d68f056609793d701ca259723da71d
+ pkgs/development/python-modules/ecos/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ecos/default.nix b/pkgs/development/python-modules/ecos/default.nix
+index da1f9fa51069..0f5ef9c2e1fa 100644
+--- a/pkgs/development/python-modules/ecos/default.nix
++++ b/pkgs/development/python-modules/ecos/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , nose
+ , numpy
+ , pythonOlder
+@@ -22,6 +23,15 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Fix for test_interface_bb.py tests
++    (fetchpatch {
++      name = "test_interface_bb_use_nparray.patch";
++      url = "https://github.com/embotech/ecos-python/commit/4440dcb7ddbd92217bc83d8916b72b61537dffbf.patch";
++      hash = "sha256-pcTPviK916jzCLllRhopbC9wDHv+aS6GmV/92sUwzHc=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     numpy
+     scipy
