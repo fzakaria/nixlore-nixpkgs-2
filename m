@@ -1,46 +1,45 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vdrPlugins.softhddevice: 1.9.0 -> 1.9.2
-Date: Mon, 03 Oct 2022 08:32:31 +0000
-Message-ID: <194193.patch.59bb395f1c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] vdrPlugins: get homepage from src
+Date: Mon, 03 Oct 2022 08:32:32 +0000
+Message-ID: <194193.patch.7fae1d6f7a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <194193@nixpkgs.nixlore.dev>
 References: <194193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/59bb395f1c527afa9e5adbd51c3972183ac1d650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/7fae1d6f7a1c702040133ee04083f9ee08aa8a4f
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/vdr/softhddevice/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/vdr/plugins.nix           | 2 +-
+ pkgs/applications/video/vdr/streamdev/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/vdr/softhddevice/default.nix b/pkgs/applications/video/vdr/softhddevice/default.nix
-index e09e01d1ea7c..187a493b2502 100644
---- a/pkgs/applications/video/vdr/softhddevice/default.nix
-+++ b/pkgs/applications/video/vdr/softhddevice/default.nix
-@@ -12,12 +12,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vdr-softhddevice";
--  version = "1.9.0";
-+  version = "1.9.2";
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+index d43a78a04a4d..28528318c162 100644
+--- a/pkgs/applications/video/vdr/plugins.nix
++++ b/pkgs/applications/video/vdr/plugins.nix
+@@ -225,7 +225,7 @@ in {
+     installFlags = [ "DESTDIR=$(out)" ];
  
-   src = fetchFromGitHub {
-     owner = "ua0lnj";
-     repo = "vdr-plugin-softhddevice";
--    sha256 = "sha256-IqG1Jr+fV4MMyTTOUGY34HNqS8qvAH+CSi2IEyVGVFo=";
-+    sha256 = "sha256-2kh8qMxaAjekvgjMVRmm1nPzlN2wjY/6qYjFyo6CLlg=";
-     rev = "v${version}";
-   };
+     meta = with lib; {
+-      homepage = "https://github.com/jowi24/vdr-fritz";
++      inherit (src.meta) homepage;
+       description = "A plugin for VDR to access AVMs Fritz Box routers";
+       maintainers = [ maintainers.ck3d ];
+       license = licenses.gpl2;
+diff --git a/pkgs/applications/video/vdr/streamdev/default.nix b/pkgs/applications/video/vdr/streamdev/default.nix
+index 6ef00deab096..de45b31d8690 100644
+--- a/pkgs/applications/video/vdr/streamdev/default.nix
++++ b/pkgs/applications/video/vdr/streamdev/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   ];
  
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://github.com/ua0lnj/vdr-plugin-softhddevice";
+   meta = with lib;{
+-    homepage = "https://github.com/vdr-projects/vdr-plugin-streamdev";
 +    inherit (src.meta) homepage;
-     description = "VDR SoftHDDevice Plug-in";
+     description = "This PlugIn is a VDR implementation of the VTP (Video Transfer Protocol) Version 0.0.3 (see file PROTOCOL) and a basic HTTP Streaming Protocol.";
      maintainers = [ maintainers.ck3d ];
      license = licenses.gpl2;
