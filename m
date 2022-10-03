@@ -1,45 +1,32 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vdrPlugins: get homepage from src
-Date: Mon, 03 Oct 2022 08:32:32 +0000
-Message-ID: <194193.patch.7fae1d6f7a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <194193@nixpkgs.nixlore.dev>
-References: <194193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: hot-fix after python39->python310
+Date: Mon, 03 Oct 2022 08:39:00 +0000
+Message-ID: <194194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194193/commits/7fae1d6f7a1c702040133ee04083f9ee08aa8a4f
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194194
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/plugins.nix           | 2 +-
- pkgs/applications/video/vdr/streamdev/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index d43a78a04a4d..28528318c162 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -225,7 +225,7 @@ in {
-     installFlags = [ "DESTDIR=$(out)" ];
- 
-     meta = with lib; {
--      homepage = "https://github.com/jowi24/vdr-fritz";
-+      inherit (src.meta) homepage;
-       description = "A plugin for VDR to access AVMs Fritz Box routers";
-       maintainers = [ maintainers.ck3d ];
-       license = licenses.gpl2;
-diff --git a/pkgs/applications/video/vdr/streamdev/default.nix b/pkgs/applications/video/vdr/streamdev/default.nix
-index 6ef00deab096..de45b31d8690 100644
---- a/pkgs/applications/video/vdr/streamdev/default.nix
-+++ b/pkgs/applications/video/vdr/streamdev/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib;{
--    homepage = "https://github.com/vdr-projects/vdr-plugin-streamdev";
-+    inherit (src.meta) homepage;
-     description = "This PlugIn is a VDR implementation of the VTP (Video Transfer Protocol) Version 0.0.3 (see file PROTOCOL) and a basic HTTP Streaming Protocol.";
-     maintainers = [ maintainers.ck3d ];
-     license = licenses.gpl2;
+CJDNS has been failing to build, apparently since the `python3 = python310;` bump: cf. [last successful build](https://hydra.nixos.org/build/180048690#tabs-summary), [first failing build](https://hydra.nixos.org/build/180156993#tabs-summary)
+
+This overrides cjdns to use `python39`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+###### Notify the maintainers
+
+@ehmry
+
+P.S. Is there a better tooling to locate the offending patch, than `BAD=2a3df3e7406c07bcf4849fe6a28cbb8002f91e36 ; GOOD=7eb78c6d040df835a754d2abed7760c4da0d5cf0 ; nix-diff $(nix path-info --derivation github:NixOS/nixpkgs/$GOOD#cjdns) $(nix path-info --derivation github:NixOS/nixpkgs/$BAD#cjdns)`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194194
+base-commit: ecf0f7686607418b256db6e63c9ce59a432c86c8
