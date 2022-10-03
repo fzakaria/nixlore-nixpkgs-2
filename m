@@ -1,28 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openapi-core: 0.14.2 -> 0.15.0
-Date: Mon, 03 Oct 2022 18:08:05 +0000
-Message-ID: <194236.rc986082784@nixpkgs.nixlore.dev>
-In-Reply-To: <194236.rc986063631@nixpkgs.nixlore.dev>
-References: <194236@nixpkgs.nixlore.dev> <194236.rc986063631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.certifi: 2022.06.15 -> 2022.09.24
+Date: Mon, 03 Oct 2022 18:09:38 +0000
+Message-ID: <194218.merged.1664820578@nixpkgs.nixlore.dev>
+In-Reply-To: <194218@nixpkgs.nixlore.dev>
+References: <194218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194236#discussion_r986082784
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-> @@ -1,56 +1,55 @@
-> [...]
-> -    lazy-object-proxy
->      more-itertools
->      openapi-schema-validator
->      openapi-spec-validator
->      parse
-> -    six
->      werkzeug
->    ];
-
-`python38Packages.openapi-core` cannot be built because `jsonschema` needs `pkgutil-resolve-name` which is missing (required dep for Python <3.9).
-I added the missing `propagatedBuildInputs`, thank you!
+Merged into staging as 6cf0e5029a32e3986bc3bfc41b8f3c3184466a16.
