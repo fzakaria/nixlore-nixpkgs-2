@@ -1,38 +1,45 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/modules/profiles/base.nix: omit zfs if unavailable
-Date: Mon, 03 Oct 2022 01:55:22 +0000
-Message-ID: <194150.patch.82d3c063a373@nixpkgs.nixlore.dev>
-In-Reply-To: <194150@nixpkgs.nixlore.dev>
-References: <194150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers/team-list: Update feature freeze flags on multiple teams
+Date: Mon, 03 Oct 2022 02:01:09 +0000
+Message-ID: <194151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194150/commits/82d3c063a373815b753d66cd62ce4480f8d101b9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194151
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `boot.zfs.enabled` option is marked `readOnly`, so this is the only way to
-successfully build a NixOS installer image for platforms that zfs does not build
-for.
+###### Description of changes
 
-Co-authored-by: Alyssa Ross <hi@alyssa.is>
+This updates the selection of teams pinged during feature freeze. The changes are of course subjective and open for discussion. I hope I'm not stepping on anyones toes here!
+
+My thought was too reduce the scope to teams that maintain large ecosystems or critical components within nixpkgs. Most flags were configured by Janne when he first created that tooling. Two flags were enabled by @SuperSandro2000 and @zimbatm, which is why I requested them for review.
+
+Everyone is of course always welcome to check-in regardless and report important issues, that deserve attention.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/profiles/base.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
-index 33dd80d7c5ab..685008b09b04 100644
---- a/nixos/modules/profiles/base.nix
-+++ b/nixos/modules/profiles/base.nix
-@@ -51,7 +51,9 @@
-   ];
- 
-   # Include support for various filesystems.
--  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "zfs" "ntfs" "cifs" ];
-+  boot.supportedFilesystems =
-+    [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" "cifs" ] ++
-+    lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform config.boot.zfs.package) "zfs";
- 
-   # Configure host id for ZFS to work
-   networking.hostId = lib.mkDefault "8425e349";
+GitHub: https://github.com/NixOS/nixpkgs/pull/194151
+base-commit: 05bc63cb8347ffdc4590148714c729827482fc80
