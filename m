@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioserial: 1.3.0 -> 1.3.1
-Date: Thu, 29 Sep 2022 22:15:50 +0000
-Message-ID: <182896.closed.1664489750@nixpkgs.nixlore.dev>
-In-Reply-To: <182896@nixpkgs.nixlore.dev>
-References: <182896@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
+Date: Mon, 03 Oct 2022 15:32:07 +0000
+Message-ID: <182618.c1265647890@nixpkgs.nixlore.dev>
+In-Reply-To: <182618@nixpkgs.nixlore.dev>
+References: <182618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182896
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#issuecomment-1265647890
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build glib
