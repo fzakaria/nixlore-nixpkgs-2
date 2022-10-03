@@ -1,44 +1,59 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackage.pypcap: 1.2.3 -> 1.3.0
-Date: Mon, 03 Oct 2022 16:39:33 +0000
-Message-ID: <194248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackage.pypcap: 1.2.3 -> 1.3.0
+Date: Mon, 03 Oct 2022 16:39:34 +0000
+Message-ID: <194248.patch.53e7c51ddcac@nixpkgs.nixlore.dev>
+In-Reply-To: <194248@nixpkgs.nixlore.dev>
+References: <194248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194248/commits/53e7c51ddcac1b05d03b2e166101293996e97d1f
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump pypcap to its latest release 1.3.0:
-- https://github.com/pynetwork/pypcap/blob/master/Changelog.md#pypcap-130-2022-09-05
-- https://pypi.org/project/pypcap/1.3.0/
-- https://github.com/pynetwork/pypcap/pull/109
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194248
-base-commit: f8943b8c74d68f056609793d701ca259723da71d
+ .../python-modules/pypcap/default.nix          | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypcap/default.nix b/pkgs/development/python-modules/pypcap/default.nix
+index fbf6769ab4ca..84f94a76294c 100644
+--- a/pkgs/development/python-modules/pypcap/default.nix
++++ b/pkgs/development/python-modules/pypcap/default.nix
+@@ -2,32 +2,22 @@
+ , buildPythonPackage
+ , dpkt
+ , fetchFromGitHub
+-, fetchpatch
+ , libpcap
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pypcap";
+-  version = "1.2.3";
+-
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pynetwork";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1zscfk10jpqwxgc8d84y8bffiwr92qrg2b24afhjwiyr352l67cf";
++    # No release was tagged and PyPI doesn't contain tests.
++    rev = "968859f0ffb5b7c990506dffe82457b7de23a026";
++    sha256 = "sha256-NfyEC3qEBm6TjebcDIsoz8tJWaJ625ZFPfx7AMyynWE=";
+   };
+ 
+-  patches = [
+-    # Support for Python 3.9, https://github.com/pynetwork/pypcap/pull/102
+-    (fetchpatch {
+-      name = "support-python-3.9.patch";
+-      url = "https://github.com/pynetwork/pypcap/pull/102/commits/e22f5d25f0d581d19ef337493434e72cd3a6ae71.patch";
+-      sha256 = "0n1syh1vcplgsf6njincpqphd2w030s3b2jyg86d7kbqv1w5wk0l";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Add the path to libpcap in the nix-store
+     substituteInPlace setup.py --replace "('/usr', sys.prefix)" "'${libpcap}'"
