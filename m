@@ -1,79 +1,44 @@
-From: "vitalii" <vitalii.voloshyn@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.puae: init at unstable-2022-04-21
-Date: Mon, 03 Oct 2022 16:35:55 +0000
-Message-ID: <194247.patch.fbbf9ff6df94@nixpkgs.nixlore.dev>
-In-Reply-To: <194247@nixpkgs.nixlore.dev>
-References: <194247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.pypcap: 1.2.3 -> 1.3.0
+Date: Mon, 03 Oct 2022 16:39:33 +0000
+Message-ID: <194248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194247/commits/fbbf9ff6df94e936ca59b5998de9e273068f71c2
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194248
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/cores.nix      | 12 ++++++++++++
- pkgs/applications/emulators/retroarch/hashes.json    |  6 ++++++
- .../applications/emulators/retroarch/update_cores.py |  1 +
- 3 files changed, 19 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index ed47c579d642..471795df77b2 100644
---- a/pkgs/applications/emulators/retroarch/cores.nix
-+++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -40,6 +40,7 @@
- , xxd
- , xz
- , zlib
-+, fetchpatch
- }:
- 
- let
-@@ -727,6 +728,17 @@ in
-     makefile = "Makefile";
-   };
- 
-+  puae = mkLibRetroCore {
-+    core = "puae";
-+    description = "Amiga emulator based on WinUAE";
-+    license = lib.licenses.gpl2Only;
-+    makefile = "Makefile";
-+    patches = fetchpatch {
-+        url = "https://github.com/libretro/libretro-uae/commit/90ba4c9bb940e566781c3590553270ad69cf212e.patch";
-+        sha256 = "sha256-9xkRravvyFZc0xsIj0OSm2ux5BqYogfQ1TDnH9l6jKw=";
-+    };
-+  };
-+
-   quicknes = mkLibRetroCore {
-     core = "quicknes";
-     description = "QuickNES libretro port";
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 41649cbf4c00..8f710087c051 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -376,6 +376,12 @@
-         "rev": "fbf62c3dacaac694f7ec26cf9be10a51b27271e7",
-         "sha256": "Opb6CUeT/bnaTg4MJo7DNsVyaPa73PLbIor25HHWzZ0="
-     },
-+    "puae": {
-+        "owner": "libretro",
-+        "repo": "libretro-uae",
-+        "rev": "1b7dd443ff89d667d99f8c44454a91ed59bcabd9",
-+        "sha256": "YJiZEtB0rBFffEZj/hB7zEFBUp02kCzblq4CtCmygKo="
-+    },
-     "quicknes": {
-         "owner": "libretro",
-         "repo": "QuickNES_Core",
-diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
-index bb6fd2884a50..eb8ae705af73 100755
---- a/pkgs/applications/emulators/retroarch/update_cores.py
-+++ b/pkgs/applications/emulators/retroarch/update_cores.py
-@@ -71,6 +71,7 @@ CORES = {
-     "ppsspp": {"repo": "ppsspp", "owner": "hrydgard", "fetch_submodules": True},
-     "prboom": {"repo": "libretro-prboom"},
-     "prosystem": {"repo": "prosystem-libretro"},
-+    "puae": {"repo": "libretro-uae"},
-     "quicknes": {"repo": "QuickNES_Core"},
-     "sameboy": {"repo": "sameboy"},
-     "scummvm": {"repo": "scummvm"},
+Bump pypcap to its latest release 1.3.0:
+- https://github.com/pynetwork/pypcap/blob/master/Changelog.md#pypcap-130-2022-09-05
+- https://pypi.org/project/pypcap/1.3.0/
+- https://github.com/pynetwork/pypcap/pull/109
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194248
+base-commit: f8943b8c74d68f056609793d701ca259723da71d
