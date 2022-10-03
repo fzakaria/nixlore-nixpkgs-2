@@ -1,51 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.certifi: 2022.06.15 -> 2022.09.24
-Date: Mon, 03 Oct 2022 12:34:00 +0000
-Message-ID: <194218.patch.f943f70ae757@nixpkgs.nixlore.dev>
-In-Reply-To: <194218@nixpkgs.nixlore.dev>
-References: <194218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: init at 3.5.3.223
+Date: Mon, 03 Oct 2022 12:37:39 +0000
+Message-ID: <194081.rc985733297@nixpkgs.nixlore.dev>
+In-Reply-To: <194081.rc985724323@nixpkgs.nixlore.dev>
+References: <194081@nixpkgs.nixlore.dev> <194081.rc985724323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194218/commits/f943f70ae75702eb36412c9ce3cadd2f558ca55b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081#discussion_r985733297
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certifi/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/games/minecraft/hmcl/default.nix b/pkgs/tools/games/minecraft/hmcl/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/huanghongxun/HMCL/releases/download/v${version}/HMCL-${version}.jar";
+> +    sha256 = "sha256-8g2FMvAiAKfxJUY0G7wl6d44wOpVsknFHGZ85IkOzFc=";
+> +  };
+> +
+> +  icon = fetchurl {
+> +    url = "https://aur.archlinux.org/cgit/aur.git/plain/craft_table.png?h=hmcl-bin";
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 674fc1183d8e..ecf7ed49aa5c 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -7,22 +7,24 @@
- 
- buildPythonPackage rec {
-   pname = "certifi";
--  version = "2022.06.15";
-+  version = "2022.09.24";
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "python-certifi";
-     rev = version;
--    sha256 = "sha256-CKO8wF5FMGLIZbTd7YrKE9OWV9MbfQ2+BMc5IPk1FFU=";
-+    hash = "sha256-B6LO6AfG9cfpyNI7hj3VjmGTFsrrIkDYO4gPMkZY74w=";
-   };
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "certifi" ];
-+  pythonImportsCheck = [
-+    "certifi"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/certifi/python-certifi";
+Looks like an icon is provided inside of the repository, you should use that instead. See this [ico file](https://github.com/huanghongxun/HMCL/blob/3da0c1d8e3339f2713857fa2ee962b8de6212fc1/HMCLauncher/HMCL/HMCL.ico), it can be converted to a PNG using `icotool`.
