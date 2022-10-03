@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] nss: 3.68.4 -> 3.79.1
-Date: Mon, 03 Oct 2022 14:48:21 +0000
-Message-ID: <194231.c1265577584@nixpkgs.nixlore.dev>
-In-Reply-To: <194231@nixpkgs.nixlore.dev>
-References: <194231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-env: remove xorg.libxshmfence
+Date: Mon, 03 Oct 2022 14:56:11 +0000
+Message-ID: <194230.c1265592259@nixpkgs.nixlore.dev>
+In-Reply-To: <194230@nixpkgs.nixlore.dev>
+References: <194230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194231#issuecomment-1265577584
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194230#issuecomment-1265592259
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting so we have a supported version on stable.
+Result of `nixpkgs-review pr 194230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tusk
