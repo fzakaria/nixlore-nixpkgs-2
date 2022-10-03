@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/58] Merge release-22.05 into staging-next-22.05
-Date: Mon, 03 Oct 2022 20:13:04 +0000
-Message-ID: <194284.patch.17decaf263ad@nixpkgs.nixlore.dev>
-In-Reply-To: <194284@nixpkgs.nixlore.dev>
-References: <194284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: revised tests failing
+Date: Mon, 03 Oct 2022 20:14:41 +0000
+Message-ID: <194088.c1265977867@nixpkgs.nixlore.dev>
+In-Reply-To: <194088@nixpkgs.nixlore.dev>
+References: <194088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194284/commits/17decaf263ad64871e5c2f3009ddc6af47d14df2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194088#issuecomment-1265977867
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 17decaf263ad64871e5c2f3009ddc6af47d14df2 is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 194088` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- diffoscopeMinimal
