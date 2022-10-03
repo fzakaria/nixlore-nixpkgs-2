@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Apache Kafka upgrade to 3.x
-Date: Mon, 03 Oct 2022 06:08:38 +0000
-Message-ID: <185169.c1264976764@nixpkgs.nixlore.dev>
-In-Reply-To: <185169@nixpkgs.nixlore.dev>
-References: <185169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell: resolve locale-setting error
+Date: Mon, 03 Oct 2022 19:44:30 +0000
+Message-ID: <185123.c1265947277@nixpkgs.nixlore.dev>
+In-Reply-To: <185123@nixpkgs.nixlore.dev>
+References: <185123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185169#issuecomment-1264976764
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185123#issuecomment-1265947277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we could do with a release note (and probably go straight for 3.3) -- @polynomial are you interested in taking care of the feedback? Otherwise I'll adopt this and finish it up. :smile:
+Then this must be fixed in your installation because this problem will occur with way more packages.
