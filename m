@@ -1,30 +1,27 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: init at 4.0.0
-Date: Mon, 03 Oct 2022 12:55:46 +0000
-Message-ID: <194187.rc985750028@nixpkgs.nixlore.dev>
-In-Reply-To: <194187.patch.21c3a4971e40@nixpkgs.nixlore.dev>
-References: <194187@nixpkgs.nixlore.dev> <194187.patch.21c3a4971e40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesher: init at 0.2.6
+Date: Mon, 03 Oct 2022 12:57:29 +0000
+Message-ID: <194169.rc985751795@nixpkgs.nixlore.dev>
+In-Reply-To: <194169.patch.5cb30bdd97e7@nixpkgs.nixlore.dev>
+References: <194169@nixpkgs.nixlore.dev> <194169.patch.5cb30bdd97e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194187#discussion_r985750028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194169#discussion_r985751795
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/src-cli/default.nix b/pkgs/development/tools/misc/src-cli/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/servers/wesher/default.nix b/pkgs/servers/wesher/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +  ];
 > +
-> +buildGoModule rec {
-> +  pname = "src-cli";
-> +  version = "4.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sourcegraph";
-> +    repo = pname;
+> +  meta = with lib; {
+> +    description = "Wireguard overlay mesh network manager";
+> +    homepage = "https://github.com/costela/wesher";
+> +    license = licenses.gpl3;
 
-For readabilities sake its better to spell this out IMO
-```suggestion
-    repo = "src-cli";
-```
+This should be either `gpl3Plus` or `gpl3Only`
