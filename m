@@ -1,42 +1,38 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/58] libcamera: unstable-2022-09-03 -> unstable-2022-09-15
-Date: Mon, 03 Oct 2022 20:12:47 +0000
-Message-ID: <194284.patch.82b6e4dedc45@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/58] dnsmasq: add patch for CVE-2022-0934
+Date: Mon, 03 Oct 2022 20:12:48 +0000
+Message-ID: <194284.patch.67c6c4368552@nixpkgs.nixlore.dev>
 In-Reply-To: <194284@nixpkgs.nixlore.dev>
 References: <194284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194284/commits/82b6e4dedc4571a323400ed10fc40a7c8bbfc93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194284/commits/67c6c43685528c88a89471d0e92c23a56c60defd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa44ead70018770852bf7978c15dfc366619debc)
-Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit 29a89385c30c13d8cebaad1404ee1035c28e62d9)
-Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/libraries/libcamera/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/dnsmasq/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
-index 7e6185308412..ab2095be8fcd 100644
---- a/pkgs/development/libraries/libcamera/default.nix
-+++ b/pkgs/development/libraries/libcamera/default.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation {
-   pname = "libcamera";
--  version = "unstable-2022-09-03";
-+  version = "unstable-2022-09-15";
- 
-   src = fetchgit {
-     url = "https://git.libcamera.org/libcamera/libcamera.git";
--    rev = "f1776100f55e70320a8938586bc8bf2f242addd4";
--    hash = "sha256-96AMemH+mSyPE26eiucwqUGYbK5uWNDNDgwAyeIAg6g=";
-+    rev = "74ab3f778c848b20cbf8fe299170756ff6ebab1a";
-+    hash = "sha256-w0I4L6xXTBUdqj30LpVW/KZW6bdoUeoW9lnMOW0OLJY=";
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index ba17f10e96c7..29827d205ea5 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -24,6 +24,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-KNUs/J4gBKxPhSdPUrMuFke028l2G4Ln3h5BxJkH6wg=";
    };
  
-   postPatch = ''
++  patches = [
++    (fetchpatch {
++      name = "CVE-2022-0934.patch";
++      url = "https://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=patch;h=03345ecefeb0d82e3c3a4c28f27c3554f0611b39";
++      excludes = [ "CHANGELOG" ];
++      sha256 = "sha256-cordOsHQB3g3kEIUYaGastZ2fGKJsJSl+6+AErVdHr0=";
++    })
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     sed '1i#include <linux/sockios.h>' -i src/dhcp.c
+   '';
