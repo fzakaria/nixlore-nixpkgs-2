@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.19.8 -> 0.19.13
-Date: Mon, 03 Oct 2022 06:22:07 +0000
-Message-ID: <194164.merged.1664778127@nixpkgs.nixlore.dev>
-In-Reply-To: <194164@nixpkgs.nixlore.dev>
-References: <194164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwimap: fix build on darwin
+Date: Mon, 03 Oct 2022 06:22:26 +0000
+Message-ID: <194109.r1127842423@nixpkgs.nixlore.dev>
+In-Reply-To: <194109@nixpkgs.nixlore.dev>
+References: <194109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194109#pullrequestreview-1127842423
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b70152de87267d219802bcd0049c2b2d4191f0a5.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
