@@ -1,27 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openapi-core: 0.14.2 -> 0.15.0
-Date: Mon, 03 Oct 2022 17:46:24 +0000
-Message-ID: <194236.rc986064979@nixpkgs.nixlore.dev>
-In-Reply-To: <194236.rc986063631@nixpkgs.nixlore.dev>
-References: <194236@nixpkgs.nixlore.dev> <194236.rc986063631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/team-list: Update feature freeze flags on multiple teams
+Date: Mon, 03 Oct 2022 18:03:00 +0000
+Message-ID: <194151.r1128805974@nixpkgs.nixlore.dev>
+In-Reply-To: <194151@nixpkgs.nixlore.dev>
+References: <194151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194236#discussion_r986064979
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194151#pullrequestreview-1128805974
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-> @@ -1,56 +1,55 @@
-> [...]
-> -    lazy-object-proxy
->      more-itertools
->      openapi-schema-validator
->      openapi-spec-validator
->      parse
-> -    six
->      werkzeug
->    ];
+Approved.
 
-Does it also require `jsonschema-spec` after applying the patch?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
