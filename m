@@ -1,22 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: drop warnings to improve evaluation time
-Date: Tue, 04 Oct 2022 19:43:01 +0000
-Message-ID: <193706.c1267496374@nixpkgs.nixlore.dev>
-In-Reply-To: <193706@nixpkgs.nixlore.dev>
-References: <193706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubuntu-font-family: use mkDerivation
+Date: Tue, 04 Oct 2022 19:48:52 +0000
+Message-ID: <193943.rc987271071@nixpkgs.nixlore.dev>
+In-Reply-To: <193943.rc986918165@nixpkgs.nixlore.dev>
+References: <193943@nixpkgs.nixlore.dev> <193943.rc986918165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193706#issuecomment-1267496374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193943#discussion_r987271071
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What happens if you move it into a `let`-block at the beginning of the file?
+> diff --git a/pkgs/data/fonts/ubuntu-font-family/default.nix b/pkgs/data/fonts/ubuntu-font-family/default.nix
+> @@ -1,26 +1,30 @@
+> [...]
+> -    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/ubuntu
+> +  installPhase = ''
+> +    install -D -m 644 -t "$out/share/fonts/truetype" *.ttf
+>    '';
+>  
+> -  sha256 = "090y665h4kf2bi623532l6wiwkwnpd0xds0jr7560xwfwys1hiqh";
+> +  outputHashMode = "recursive";
+> +  outputHash = "sha256-EEcYtOeOd2DKyRLo1kG7lk8euaFilCFMXMJNAosxHiQ=";
 
-I just tried doing that but it references local variables so that does not work.
+This will break if the build is not reproducible or does not yield the exact same output on all platforms.
 
----
+While this is very unlikely, it's also very cumbersome to break and fix two hashes.
+Also, ofborg will not touch files with multiple hashes iirc.
 
-Thats the old flamegraph if you want to explore it 
-[nix-function-calls.zip](https://github.com/NixOS/nixpkgs/files/9710088/nix-function-calls.zip)
+The change has no benefits at all while introducing possible issues.
