@@ -1,15 +1,17 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-ch: 2.3.1 -> 2.10.1
-Date: Tue, 04 Oct 2022 08:13:12 +0000
-Message-ID: <193938.r1129476979@nixpkgs.nixlore.dev>
-In-Reply-To: <193938@nixpkgs.nixlore.dev>
-References: <193938@nixpkgs.nixlore.dev>
+Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
+Date: Tue, 04 Oct 2022 08:14:55 +0000
+Message-ID: <193903.c1266567770@nixpkgs.nixlore.dev>
+In-Reply-To: <193903@nixpkgs.nixlore.dev>
+References: <193903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193938#pullrequestreview-1129476979
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1266567770
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+As I encountered the same, I think it's a good idea to add it to the release notes so that everyone is not that much surprised when they will have errors.
+Maybe, we can add an assert with a nice message also? @teto 
+I can PR those.
