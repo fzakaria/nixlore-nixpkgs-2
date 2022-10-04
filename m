@@ -1,25 +1,27 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.7.0_=E2=86=92_1.7.1?=
-Date: Tue, 04 Oct 2022 22:11:01 +0000
-Message-ID: <194481.r1130667397@nixpkgs.nixlore.dev>
-In-Reply-To: <194481@nixpkgs.nixlore.dev>
-References: <194481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reproject: fix tests
+Date: Tue, 04 Oct 2022 22:12:36 +0000
+Message-ID: <194499.c1267636764@nixpkgs.nixlore.dev>
+In-Reply-To: <194499@nixpkgs.nixlore.dev>
+References: <194499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194481#pullrequestreview-1130667397
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194499#issuecomment-1267636764
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 194499` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-:+1: Change LGTM
-:+1: Commit LGTM
-:heavy_check_mark: Builds on NixOS
-:heavy_check_mark: `osm2pgsql --version`, `osm2pgsql --help`, `osm2pgsql --help --verbose` run and seem to work
-:shrug: (I didn't do any tests with actual data and/or with an actual database, though.)
+  4 packages failed to build:
 
-:shipit: Ship it!
+- python310Packages.aplpy
+- python310Packages.spectral-cube
+- python39Packages.aplpy
+- python39Packages.spectral-cube
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.reproject
+- python39Packages.reproject
