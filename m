@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libvirt: Fix build on darwin
-Date: Tue, 04 Oct 2022 16:25:56 +0000
-Message-ID: <194439.merged.1664900756@nixpkgs.nixlore.dev>
-In-Reply-To: <194439@nixpkgs.nixlore.dev>
-References: <194439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
+Date: Tue, 04 Oct 2022 16:26:43 +0000
+Message-ID: <194208.c1267259956@nixpkgs.nixlore.dev>
+In-Reply-To: <194208@nixpkgs.nixlore.dev>
+References: <194208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194439
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1267259956
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5236fdc433c300e0f3dae7bbbb4af0ef761f4680.
+Python up-to-date for https://nixos.org/manual/nixpkgs/unstable/#id-1.5.8.29.7
