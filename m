@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list.nix: add lua team
-Date: Tue, 04 Oct 2022 21:01:11 +0000
-Message-ID: <194486.merged.1664917271@nixpkgs.nixlore.dev>
-In-Reply-To: <194486@nixpkgs.nixlore.dev>
-References: <194486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustypaste: 0.7.1 -> 0.8.2
+Date: Tue, 04 Oct 2022 21:03:47 +0000
+Message-ID: <194460.r1130611067@nixpkgs.nixlore.dev>
+In-Reply-To: <194460@nixpkgs.nixlore.dev>
+References: <194460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194486
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194460#pullrequestreview-1130611067
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 868a6714da40500e22471d60247cef78bb416873.
+Approved.
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
