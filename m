@@ -1,15 +1,17 @@
-From: "573" <573@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: Build fails if overriding
-Date: Tue, 04 Oct 2022 08:47:53 +0000
-Message-ID: <194117.closed.1664873273@nixpkgs.nixlore.dev>
-In-Reply-To: <194117@nixpkgs.nixlore.dev>
-References: <194117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
+Date: Tue, 04 Oct 2022 08:50:20 +0000
+Message-ID: <194148.c1266615180@nixpkgs.nixlore.dev>
+In-Reply-To: <194148@nixpkgs.nixlore.dev>
+References: <194148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194117
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#issuecomment-1266615180
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Sounds like it would be better to list those four platforms explicitly then?
+
+Done: https://github.com/NixOS/nixpkgs/pull/194148#issuecomment-1266538653
