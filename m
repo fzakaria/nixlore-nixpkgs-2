@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.traitsui: 7.4.0 -> 7.4.1
-Date: Tue, 04 Oct 2022 19:18:34 +0000
-Message-ID: <194466.patch.654c7c76e5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <194466@nixpkgs.nixlore.dev>
-References: <194466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.37.3 -> 2.38.0
+Date: Tue, 04 Oct 2022 19:20:31 +0000
+Message-ID: <194301.r1130496183@nixpkgs.nixlore.dev>
+In-Reply-To: <194301@nixpkgs.nixlore.dev>
+References: <194301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194466/commits/654c7c76e5c84d61354c4fa778e6a24b78c8ce88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194301#pullrequestreview-1130496183
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/traitsui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/traitsui/default.nix b/pkgs/development/python-modules/traitsui/default.nix
-index 9fcfafd99e0a..cf5e8bf8302a 100644
---- a/pkgs/development/python-modules/traitsui/default.nix
-+++ b/pkgs/development/python-modules/traitsui/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "traitsui";
--  version = "7.4.0";
-+  version = "7.4.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JTNa/+4jQtR+NcJd9ed4XSKlM1hP4b4JQ8y6Rdwa5Yk=";
-+    hash = "sha256-TFs9Oq6qvR7IGgqMQPnM0o+oy51k7RORfJkNF0ZU+h0=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: colemickens <colemickens@users.noreply.github.com>
