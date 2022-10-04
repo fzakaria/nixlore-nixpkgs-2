@@ -1,19 +1,31 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "Pavel Zolotarevskiy" <contact@flexagoon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: remove flexagoon from hover and dart
-Date: Tue, 04 Oct 2022 20:37:26 +0000
-Message-ID: <194482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hover: remove myself from maintainers
+Date: Tue, 04 Oct 2022 20:37:27 +0000
+Message-ID: <194482.patch.94eb56b8da75@nixpkgs.nixlore.dev>
+In-Reply-To: <194482@nixpkgs.nixlore.dev>
+References: <194482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194482/commits/94eb56b8da7503d7cdd8e22d0d3be19d1c165d7a
 X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I am no longer using NixOS. For now, I'm fine with maintaining other packages where I'm the only maintainer. But Dart and Hover have another people maintaining them, which were more active anyway, so I'm removing myself from those packages.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194482
-base-commit: 70ec3b9f545e9c681e5dfcac10fcde3c4ff1eb87
+ pkgs/development/tools/hover/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
+index 388525db6de5..f42bd44c50e2 100644
+--- a/pkgs/development/tools/hover/default.nix
++++ b/pkgs/development/tools/hover/default.nix
+@@ -41,7 +41,7 @@ let
+       homepage = "https://github.com/go-flutter-desktop/hover";
+       license = licenses.bsd3;
+       platforms = platforms.linux;
+-      maintainers = with maintainers; [ ericdallo flexagoon ];
++      maintainers = with maintainers; [ ericdallo ];
+     };
+ 
+     subPackages = [ "." ];
