@@ -1,27 +1,23 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proggyfonts: rename name to pname&version
-Date: Tue, 04 Oct 2022 15:41:41 +0000
-Message-ID: <193937.rc987052153@nixpkgs.nixlore.dev>
-In-Reply-To: <193937.rc986880106@nixpkgs.nixlore.dev>
-References: <193937@nixpkgs.nixlore.dev> <193937.rc986880106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libertine: rename name to pname&version
+Date: Tue, 04 Oct 2022 15:44:35 +0000
+Message-ID: <193940.rc987055932@nixpkgs.nixlore.dev>
+In-Reply-To: <193940.rc985197167@nixpkgs.nixlore.dev>
+References: <193940@nixpkgs.nixlore.dev> <193940.rc985197167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937#discussion_r987052153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193940#discussion_r987055932
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
-> @@ -1,35 +1,41 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
+> diff --git a/pkgs/data/fonts/libertine/default.nix b/pkgs/data/fonts/libertine/default.nix
+> @@ -38,6 +41,9 @@ stdenv.mkDerivation {
+>      install -m444 -Dt $out/share/texmf/fonts/map       *.map
+>    '';
 >  
-> -  outputHashAlgo = "sha256";
->    outputHashMode = "recursive";
-> -  outputHash = "1x196rp3wqjd7m57bgp5kfy5jmj97qncxi1vwibs925ji7dqzfgf";
-> +  outputHash = "sha256-7rmP24myiKRX5DvEziw+SVZZvJvlvnVKPU1iPm42KfQ=";
+> +  outputHashMode = "recursive";
+> +  outputHash = "sha256-/uFOwccWksnShoOhCnhvNFQFswmupUyFiUNkgF/JuUw=";
 
-Thanks! Sorry for the inconveniance I caused, I thought it would be good practise for a font.
+Fixed, sorry.
