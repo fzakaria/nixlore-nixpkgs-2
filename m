@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-trace: 1.7.1 -> 1.7.2
-Date: Tue, 04 Oct 2022 07:10:48 +0000
-Message-ID: <194326.merged.1664867448@nixpkgs.nixlore.dev>
-In-Reply-To: <194326@nixpkgs.nixlore.dev>
-References: <194326@nixpkgs.nixlore.dev>
+Subject: python310Packages.wxPython_4_1 fails to build
+Date: Tue, 04 Oct 2022 07:12:37 +0000
+Message-ID: <194354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194354
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3c5ef4284da0c75c297485723dd10500df2aa41.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build *python310Packages.wxPython_4_1*
+
+### Build log
+```
+@nix { "action": "setPhase", "phase": "pythonOutputDistPhase" }
+pythonOutputDistPhase
+Executing pythonOutputDistPhase
+mv: cannot stat 'dist': No such file or directory
+```
+
+### Additional context
+
+I think that this is caused by #190487. @FRidh Can you suggest a fix?
+
+I'd prefer fixing the package rather than marking it broken (#193811).
+
+### Notify maintainers
+
+@tfmoraes
+
+### Metadata
+
+nixpkgs 22.05-pre-80690-gfd54651f5ff
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194354
