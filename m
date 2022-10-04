@@ -1,15 +1,15 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs-2.1.6
-Date: Tue, 04 Oct 2022 15:28:43 +0000
-Message-ID: <194311.c1267184419@nixpkgs.nixlore.dev>
-In-Reply-To: <194311@nixpkgs.nixlore.dev>
-References: <194311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perf: Remove the quadratic behavior in haskellPackages.ghcWithPackages
+Date: Tue, 04 Oct 2022 15:29:16 +0000
+Message-ID: <194391.c1267185272@nixpkgs.nixlore.dev>
+In-Reply-To: <194391@nixpkgs.nixlore.dev>
+References: <194391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194311#issuecomment-1267184419
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194391#issuecomment-1267185272
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any way I can track when this hits nixpkgs? either unstable or a stable release branch?
+Yeah, as-is, this now needs to target staging due to the mass rebuilds
