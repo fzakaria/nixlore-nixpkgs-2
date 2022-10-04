@@ -1,32 +1,46 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Tue, 04 Oct 2022 23:03:28 +0000
-Message-ID: <194479.rc987398175@nixpkgs.nixlore.dev>
-In-Reply-To: <194479.patch.7d44e664ca57@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev> <194479.patch.7d44e664ca57@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.lazyFunction: init
+Date: Tue, 04 Oct 2022 23:04:40 +0000
+Message-ID: <194514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987398175
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194514
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  src = fetchzip {
-> +    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
-> +    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
-> +    stripRoot = false;
-> +  };
-> +
-> +  installPhase = ''
-> +    install -vD manifest.json $out/share/google/chrome/WidevineCdm/manifest.json
+###### Description of changes
 
-There isn't really a good reason to have all these subpaths. We can just dump it in lib.
+Adds a function that makes attrset-matching functions lazy using reflection.
+This is similar to what the module system does for module arguments, but not powerful enough to abstract that.
 
-I have a minimal version of this derivation here for example:
-https://github.com/nrdxp/nrdos/blob/master/src/display/packages/widevine.nix
+This isn't used in nixpkgs yet, but may be used in #193336; however, I'd like for this to be reviewed separately.
 
-And it works just fine
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194514
+base-commit: 0aef2032070e06f6d97e0010426638ada3cf2b89
