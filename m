@@ -1,17 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: add libbpf_1 for libbpf 1.0.1
-Date: Tue, 04 Oct 2022 07:18:20 +0000
-Message-ID: <193591.r1129407642@nixpkgs.nixlore.dev>
-In-Reply-To: <193591@nixpkgs.nixlore.dev>
-References: <193591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-ch: 2.3.1 -> 2.10.1
+Date: Tue, 04 Oct 2022 07:30:31 +0000
+Message-ID: <193938.c1266523529@nixpkgs.nixlore.dev>
+In-Reply-To: <193938@nixpkgs.nixlore.dev>
+References: <193938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193591#pullrequestreview-1129407642
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193938#issuecomment-1266523529
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I didn't check marketplace manually, I just moused over the prompt(s) I got in VS Codium.
+> 
+> Can fix in ~1h or so.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Thank you! Can you update the  commit message and the PR message accordingly?
