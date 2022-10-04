@@ -1,27 +1,30 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubuntu-font-family: use mkDerivation
-Date: Tue, 04 Oct 2022 14:09:56 +0000
-Message-ID: <193943.rc986918165@nixpkgs.nixlore.dev>
-In-Reply-To: <193943.patch.73e9cb6a78ed@nixpkgs.nixlore.dev>
-References: <193943@nixpkgs.nixlore.dev> <193943.patch.73e9cb6a78ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pattypan: init at 22.03
+Date: Tue, 04 Oct 2022 14:17:16 +0000
+Message-ID: <193698.rc986927738@nixpkgs.nixlore.dev>
+In-Reply-To: <193698.patch.b401f9f9588d@nixpkgs.nixlore.dev>
+References: <193698@nixpkgs.nixlore.dev> <193698.patch.b401f9f9588d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193943#discussion_r986918165
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193698#discussion_r986927738
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/ubuntu-font-family/default.nix b/pkgs/data/fonts/ubuntu-font-family/default.nix
-> @@ -1,26 +1,30 @@
+> diff --git a/pkgs/applications/misc/pattypan/default.nix b/pkgs/applications/misc/pattypan/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> -    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/ubuntu
-> +  installPhase = ''
-> +    install -D -m 644 -t "$out/share/fonts/truetype" *.ttf
->    '';
->  
-> -  sha256 = "090y665h4kf2bi623532l6wiwkwnpd0xds0jr7560xwfwys1hiqh";
-> +  outputHashMode = "recursive";
-> +  outputHash = "sha256-EEcYtOeOd2DKyRLo1kG7lk8euaFilCFMXMJNAosxHiQ=";
+> +    exec = "pattypan";
+> +    name = "pattypan";
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "pattypan";
+> +  version = "22.03";
+> +  src = fetchFromGitHub {
 
-why is this a fixed output derivation?
+```suggestion
+
+  src = fetchFromGitHub {
+```
