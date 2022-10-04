@@ -1,37 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.{compcert,VST}: enable for Coq 8.16
-Date: Tue, 04 Oct 2022 07:55:16 +0000
-Message-ID: <194362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.compcert: enable for Coq 8.16
+Date: Tue, 04 Oct 2022 07:55:17 +0000
+Message-ID: <194362.patch.006085f2ef32@nixpkgs.nixlore.dev>
+In-Reply-To: <194362@nixpkgs.nixlore.dev>
+References: <194362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194362/commits/006085f2ef32e5f64235919dc25a80e003c7449a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194362
-base-commit: c46bdcbaf299064ca935438b6704a2f99394966c
+ pkgs/development/coq-modules/compcert/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+index 596c059f5018..c8c66395c428 100644
+--- a/pkgs/development/coq-modules/compcert/default.nix
++++ b/pkgs/development/coq-modules/compcert/default.nix
+@@ -16,7 +16,7 @@ let compcert = mkCoqDerivation rec {
+   releaseRev = v: "v${v}";
+ 
+   defaultVersion =  with versions; switch coq.version [
+-      { case = range "8.14" "8.15"; out = "3.11"; }
++      { case = range "8.14" "8.16"; out = "3.11"; }
+       { case = isEq "8.13"        ; out = "3.10"; }
+       { case = isEq "8.12"       ; out = "3.9"; }
+       { case = range "8.8" "8.11"; out = "3.8"; }
+@@ -138,6 +138,15 @@ compcert.overrideAttrs (o:
+           })
+         ];
+       }
++      { cases = [ (isEq "8.16") "3.11" ];
++        out = [
++          # Support for Coq 8.16.0
++          (fetchpatch {
++            url = "https://github.com/AbsInt/CompCert/commit/34be08a23d18d56f2dde24fd24b6dbe3bcb01ec3.patch";
++            sha256 = "sha256-a5YnftGVadVypEqrOYRRxI7YtGOEWyKnO4GqakFhvzI=";
++          })
++        ];
++      }
+     ] [];
+   }
+ )
