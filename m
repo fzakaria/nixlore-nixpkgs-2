@@ -1,17 +1,22 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perf: Remove the quadratic behavior in haskellPackages.ghcWithPackages
-Date: Tue, 04 Oct 2022 14:48:13 +0000
-Message-ID: <194391.c1267124186@nixpkgs.nixlore.dev>
-In-Reply-To: <194391@nixpkgs.nixlore.dev>
-References: <194391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avogadro2: 1.95.1 -> 1.97.0
+Date: Tue, 04 Oct 2022 14:48:46 +0000
+Message-ID: <194421.rc986969694@nixpkgs.nixlore.dev>
+In-Reply-To: <194421.rc986920684@nixpkgs.nixlore.dev>
+References: <194421@nixpkgs.nixlore.dev> <194421.rc986920684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194391#issuecomment-1267124186
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194421#discussion_r986969694
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha, I'm just stupid. Simple mistake when copy pasting (I've refactored the `item.propagatedNativeBuildInputs or [ ]`  and missed the `item.val`).
+> diff --git a/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix b/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "mmtf-cpp";
+> -  version = "1.0.0";
 
-It is a bit slower, `1.2s` to `1.5s`, but nothing dramatic.
+OK, then let's use this version.
