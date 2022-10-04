@@ -1,13 +1,13 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: Treat --forked problems on darwin
-Date: Tue, 04 Oct 2022 03:58:06 +0000
-Message-ID: <194308.rc986412004@nixpkgs.nixlore.dev>
-In-Reply-To: <194308.patch.2ba40b566960@nixpkgs.nixlore.dev>
-References: <194308@nixpkgs.nixlore.dev> <194308.patch.2ba40b566960@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 04:00:07 +0000
+Message-ID: <194308.rc986412755@nixpkgs.nixlore.dev>
+In-Reply-To: <194308.rc986412004@nixpkgs.nixlore.dev>
+References: <194308@nixpkgs.nixlore.dev> <194308.rc986412004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194308#discussion_r986412004
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194308#discussion_r986412755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # enabled. https://github.com/python/cpython/issues/77906
 >      if [[ "$OSTYPE" != "darwin"* ]]; then
 
-I think this condition needs to be inverted now.
+Of course it does, thank you.
