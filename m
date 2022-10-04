@@ -1,39 +1,38 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] avogadrolibs: 1.95.1 -> 1.97.0, disable mmtf-cpp
-Date: Tue, 04 Oct 2022 13:38:21 +0000
-Message-ID: <194421.patch.93c7d8070c30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] avogadro2: 1.95.1 -> 1.97.0
+Date: Tue, 04 Oct 2022 13:38:22 +0000
+Message-ID: <194421.patch.b070c222d137@nixpkgs.nixlore.dev>
 In-Reply-To: <194421@nixpkgs.nixlore.dev>
 References: <194421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194421/commits/93c7d8070c30692d8974fae34f16f54bfe84fb8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194421/commits/b070c222d137ac32d687df7f84997e0e67401ede
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-avogadrolibs: reenable mmtf-cpp
 ---
- .../libraries/science/chemistry/avogadrolibs/default.nix      | 4 ++--
+ pkgs/applications/science/chemistry/avogadro2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-index b7f5f5f6d90e..e23fba7fb0eb 100644
---- a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-@@ -21,13 +21,13 @@ let
+diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
+index 6931c8621c96..2ff0cab1847a 100644
+--- a/pkgs/applications/science/chemistry/avogadro2/default.nix
++++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
+@@ -12,13 +12,13 @@ let
  
  in stdenv.mkDerivation rec {
-   pname = "avogadrolibs";
+   pname = "avogadro2";
 -  version = "1.95.1";
 +  version = "1.97.0";
  
    src = fetchFromGitHub {
      owner = "OpenChemistry";
-     repo = pname;
+     repo = "avogadroapp";
      rev = version;
--    sha256 = "0zzVg8xNqFwDrK8gRkDm3tRgBt7fD4K3Uy/ajUBc+eQ=";
-+    hash = "sha256-ZGFyUlFyI403aw/6GVze/gronT67XlEOKuw5sfHeVy8=";
+-    sha256 = "9GnsxQsMuik6CPDmJbJPF0/+LXbZHf/JLevpSsMEoP0=";
++    hash = "sha256-gZpMgFSPz70QNfd8gH5Jb9RTxQfQalWx33LkgXLEqOQ=";
    };
  
    postUnpack = ''
