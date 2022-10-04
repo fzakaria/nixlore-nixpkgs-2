@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.58 -> 1.59
-Date: Tue, 04 Oct 2022 12:03:19 +0000
-Message-ID: <194387.merged.1664884999@nixpkgs.nixlore.dev>
-In-Reply-To: <194387@nixpkgs.nixlore.dev>
-References: <194387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.identify: 2.5.5 -> 2.5.6
+Date: Tue, 04 Oct 2022 12:06:28 +0000
+Message-ID: <194398.c1266888959@nixpkgs.nixlore.dev>
+In-Reply-To: <194398@nixpkgs.nixlore.dev>
+References: <194398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194387
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194398#issuecomment-1266888959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a097585ef1506f133ecb754c24b231f07cc48832.
+Result of `nixpkgs-review pr 194398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- check-jsonschema
+- pre-commit
+- python310Packages.identify
+- python39Packages.identify
