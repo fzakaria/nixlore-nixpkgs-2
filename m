@@ -1,29 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Tue, 04 Oct 2022 11:19:34 +0000
-Message-ID: <194345.rc986741470@nixpkgs.nixlore.dev>
-In-Reply-To: <194345.r1129729099@nixpkgs.nixlore.dev>
-References: <194345@nixpkgs.nixlore.dev> <194345.r1129729099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 1.9.2 -> 1.9.4
+Date: Tue, 04 Oct 2022 11:20:33 +0000
+Message-ID: <194202.c1266797077@nixpkgs.nixlore.dev>
+In-Reply-To: <194202@nixpkgs.nixlore.dev>
+References: <194202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r986741470
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194202#issuecomment-1266797077
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/binary-cache.nix b/pkgs/build-support/binary-cache.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +{ name ? "binary-cache"
-> +, rootPaths
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  inherit name;
-> +
-> +  __structuredAttrs = true;
+Result of `nixpkgs-review pr 194202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Was `__structuredAttrs` ever stabilized?  I can't find it in the manual and it only seems to be used in two places in nixpkgs, both of which are `build-support` ~~routines that aren't used by anything else (i.e. they are unreachable).~~ Edit, nevermind, `closure-info` is used elsewhere.
+  1 package built:
 
-There are a couple of other comments elsewhere in nixpkgs about `__structuredAttrs` not being available.
+- aws-sso-cli
