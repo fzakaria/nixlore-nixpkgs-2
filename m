@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wander: 0.7.0 -> 0.8.0
-Date: Tue, 04 Oct 2022 21:19:23 +0000
-Message-ID: <189102.rc987339601@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 21:21:21 +0000
+Message-ID: <189102.rc987341095@nixpkgs.nixlore.dev>
 In-Reply-To: <189102.rc987337411@nixpkgs.nixlore.dev>
 References: <189102@nixpkgs.nixlore.dev> <189102.rc987337411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189102#discussion_r987339601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189102#discussion_r987341095
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  ldflags = [ "-X github.com/robinovitch61/wander/cmd.Version=v${version}"
 > +              "-X github.com/robinovitch61/wander/cmd.CommitSHA=${commitSHA}" ];
 
-Also feel free (optional) to add a version test. To future proof for changes in upstream.
-
-Adding the test is actually very simple, like this:
-
-> { ... , testers }:
->
-> passthru.tests.versionTest = testers.testVersion {
->                 package = wander;
-> };
+Notice, `ldflags` is configure phase. `nativeBuildInputs` is buildPhase.
+configure phase comes before build phase.
