@@ -1,19 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: use xorg.* packages directly instead of xlibsWrapper
-Date: Tue, 04 Oct 2022 21:35:24 +0000
-Message-ID: <194491.r1130641227@nixpkgs.nixlore.dev>
-In-Reply-To: <194491@nixpkgs.nixlore.dev>
-References: <194491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.37.3 -> 2.38.0
+Date: Tue, 04 Oct 2022 21:36:05 +0000
+Message-ID: <194301.c1267604627@nixpkgs.nixlore.dev>
+In-Reply-To: <194301@nixpkgs.nixlore.dev>
+References: <194301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194491#pullrequestreview-1130641227
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194301#issuecomment-1267604627
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does this already include scalar?
 
-Confirmed with `diffoscope`: the change does not produce material changes.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Yes.
