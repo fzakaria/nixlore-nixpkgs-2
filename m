@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-iot: 2.6.2 -> 2.6.3
-Date: Tue, 04 Oct 2022 07:24:27 +0000
-Message-ID: <194318.merged.1664868267@nixpkgs.nixlore.dev>
-In-Reply-To: <194318@nixpkgs.nixlore.dev>
-References: <194318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] benthos: 4.8.0 -> 4.9.0
+Date: Tue, 04 Oct 2022 07:26:34 +0000
+Message-ID: <194355.r1129417467@nixpkgs.nixlore.dev>
+In-Reply-To: <194355@nixpkgs.nixlore.dev>
+References: <194355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194318
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194355#pullrequestreview-1129417467
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a17ba2a1a9aad09686ec62c80cc910a1d742a987.
+Approved.
+
+LGTM
+
+Reviewed-by: sagikazarmark <sagikazarmark@users.noreply.github.com>
