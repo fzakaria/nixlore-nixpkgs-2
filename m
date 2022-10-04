@@ -1,29 +1,41 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Tue, 04 Oct 2022 23:18:57 +0000
-Message-ID: <194479.rc987405170@nixpkgs.nixlore.dev>
-In-Reply-To: <194479.rc987398175@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev> <194479.rc987398175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librist: init at v0.2.7
+Date: Tue, 04 Oct 2022 23:20:08 +0000
+Message-ID: <194518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987405170
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  src = fetchzip {
-> +    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
-> +    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
-> +    stripRoot = false;
-> +  };
-> +
-> +  installPhase = ''
-> +    install -vD manifest.json $out/share/google/chrome/WidevineCdm/manifest.json
+###### Description of changes
+Init librist as preparation for obs-studio update (new dependency)
 
-You are right. I copied the package `vivaldi-widevine` (see https://github.com/NixOS/nixpkgs/pull/194479/commits/5ef711b74148e6660b4ed7e97a2c2970adb3fcfd#diff-bde983dda613c89bbc071aec925d51f4fbc5b59a313024c42ec3d0606a188702) and in order to keep BC I should left these paths unmodified.
+###### Things done
+Added package
 
-Maybe I should create a completely new package and revert the changes I have done on `vivaldi-widevine`? What do you think?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194518
+base-commit: bebba4206a7c3eec10928ed495b5385d15b35348
