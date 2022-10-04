@@ -1,30 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] seahub: build with format other
-Date: Tue, 04 Oct 2022 23:01:08 +0000
-Message-ID: <194512.patch.b1d782804589@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.adal: drop cryptography requirement
+Date: Tue, 04 Oct 2022 23:01:09 +0000
+Message-ID: <194512.patch.c7cd9742f493@nixpkgs.nixlore.dev>
 In-Reply-To: <194512@nixpkgs.nixlore.dev>
 References: <194512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512/commits/b1d78280458970bff95fd6a4bbdc1d551de1f542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512/commits/c7cd9742f49363710f4cc52cf256009251200868
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is no usage of cryptography in that library.
 ---
- pkgs/applications/networking/seahub/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/adal/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
-index bf236e179ccd..70cb96ed1364 100644
---- a/pkgs/applications/networking/seahub/default.nix
-+++ b/pkgs/applications/networking/seahub/default.nix
-@@ -21,6 +21,7 @@ in
- python.pkgs.buildPythonApplication rec {
-   pname = "seahub";
-   version = "9.0.6";
-+  format = "other";
+diff --git a/pkgs/development/python-modules/adal/default.nix b/pkgs/development/python-modules/adal/default.nix
+index 45c256b6647b..e944248db17a 100644
+--- a/pkgs/development/python-modules/adal/default.nix
++++ b/pkgs/development/python-modules/adal/default.nix
+@@ -20,6 +20,10 @@ buildPythonPackage rec {
+     hash = "sha256-HE8/P0aohoZNeMdcQVKdz6M31FMrjsd7oVytiaD0idI=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "haiwen";
++  postPatch = ''
++    sed -i '/cryptography/d' setup.py
++  '';
++
+   propagatedBuildInputs = [
+     pyjwt
+     python-dateutil
