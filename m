@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-secret-manager: 2.12.4 -> 2.12.5
-Date: Tue, 04 Oct 2022 01:15:27 +0000
-Message-ID: <194322.patch.5da5e8b220c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-cloud-secret-manager: update disabled
+Date: Tue, 04 Oct 2022 01:15:28 +0000
+Message-ID: <194322.patch.c7f2e5359bab@nixpkgs.nixlore.dev>
 In-Reply-To: <194322@nixpkgs.nixlore.dev>
 References: <194322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194322/commits/5da5e8b220c9c424b5885b788c24c25281bf04b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194322/commits/c7f2e5359babdf02478403a737e479c6f459f99a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-secret-manager/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 6bee80695f0d..90088dff3d37 100644
+index 90088dff3d37..2da04ba2a2ca 100644
 --- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.12.4";
-+  version = "2.12.5";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   version = "2.12.5";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-nbM+uZr7a3RXvtLI7n5XZZD9r9ZVoh5iCSoZAnDIuQQ=";
-+    hash = "sha256-zfDMYUE05rju6Wb6ghEyvv4Mc3m1ehqhWyPWJngFWQ4=";
-   };
- 
-   propagatedBuildInputs = [
