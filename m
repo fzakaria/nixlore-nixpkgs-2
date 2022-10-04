@@ -1,19 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.9.2 -> 1.9.4
-Date: Tue, 04 Oct 2022 11:20:33 +0000
-Message-ID: <194202.c1266797077@nixpkgs.nixlore.dev>
-In-Reply-To: <194202@nixpkgs.nixlore.dev>
-References: <194202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Tue, 04 Oct 2022 11:22:12 +0000
+Message-ID: <194345.rc986743956@nixpkgs.nixlore.dev>
+In-Reply-To: <194345.r1129729099@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev> <194345.r1129729099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194202#issuecomment-1266797077
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r986743956
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/binary-cache.nix b/pkgs/build-support/binary-cache.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    . .attrs.sh
+> +
+> +    export out=''${outputs[out]}
+> +
+> +    mkdir $out
+> +    mkdir $out/nar
+> +
+> +    python <<EOF
 
-  1 package built:
-
-- aws-sso-cli
+Couldn't this python script be put in a separate `.py` file in the same directory as `default.nix`, rather than being a here-doc inside of a multiline string?
