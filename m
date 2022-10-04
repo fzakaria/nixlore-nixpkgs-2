@@ -1,15 +1,27 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "brendanreis" <brendanreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [UPDATE] Neovim 0.7.2 -> 0.8.0
-Date: Mon, 03 Oct 2022 22:41:12 +0000
-Message-ID: <193741.closed.1664836872@nixpkgs.nixlore.dev>
-In-Reply-To: <193741@nixpkgs.nixlore.dev>
-References: <193741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
+Date: Tue, 04 Oct 2022 01:20:20 +0000
+Message-ID: <194019.rc986355680@nixpkgs.nixlore.dev>
+In-Reply-To: <194019.rc985230000@nixpkgs.nixlore.dev>
+References: <194019@nixpkgs.nixlore.dev> <194019.rc985230000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193741
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#discussion_r986355680
+X-GitHub-Login: brendanreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/audio/exact-audio-copy/default.nix b/pkgs/applications/audio/exact-audio-copy/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +  cygwin_dll = fetchurl {
+> +    url = "https://cygwin.com/snapshots/x86/cygwin1-20220301.dll.xz";
+> +    sha256 = "0zxn0r5q69fhciy0mrplhxj1hxwy3sq4k1wdy6n6kyassm4zyz1x";
+> +  };
+> +
+> +  patched_eac = stdenv.mkDerivation {
+> +    name = "patched_eac";
+
+Gotcha, updated to 1.6.0
