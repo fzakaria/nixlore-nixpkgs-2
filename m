@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-xdist: Treat --forked problems on darwin
-Date: Tue, 04 Oct 2022 00:34:45 +0000
-Message-ID: <194308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-xdist: Disable fork safety on darwin
+Date: Tue, 04 Oct 2022 00:34:46 +0000
+Message-ID: <194308.patch.2ba40b566960@nixpkgs.nixlore.dev>
+In-Reply-To: <194308@nixpkgs.nixlore.dev>
+References: <194308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194308/commits/2ba40b566960fbab1e549a792fe4690cd31bb70f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,31 +43,26 @@ https://github.com/python/cpython/issues/77906#issuecomment-1093788352
 http://www.sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html
 
 Closes: #194290
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194308
-base-commit: 101f9143825fdbe0d246d764acaaf92b607ed9c2
+ .../development/python-modules/pytest-xdist/setup-hook.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+index 5523a7f360f5..61d0f64d1a4d 100644
+--- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+@@ -3,6 +3,14 @@ pytestXdistHook() {
+         "--numprocesses=$NIX_BUILD_CORES"
+         "--forked"
+     )
++
++    # Using --forked on darwin leads to crashes when fork safety is
++    # enabled. This often happens when urllib tries to request proxy
++    # settings on MacOS through `urllib.request.getproxies()`
++    # - https://github.com/python/cpython/issues/77906
++    if [[ "$OSTYPE" == "darwin"* ]]; then
++        export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
++    fi
+ }
+ 
+ # the flags should be added before pytestCheckHook runs so
