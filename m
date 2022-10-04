@@ -1,128 +1,41 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] "buildPython*: store dist (wheel/sdist) in dist output
-Date: Tue, 04 Oct 2022 08:53:55 +0000
-Message-ID: <194373.patch.228916b90f91@nixpkgs.nixlore.dev>
-In-Reply-To: <194373@nixpkgs.nixlore.dev>
-References: <194373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tcllib: 1.20 -> 1.21, add fgaz to maintainers
+Date: Tue, 04 Oct 2022 08:57:30 +0000
+Message-ID: <194374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194373/commits/228916b90f91a4f37775e6b60329266fa9ba89ae
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194374
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most packages were fixed on python-unstable.
+###### Description of changes
 
-This reverts commit 0a4898c21a04336bf9919da3ec95050890e77e5b.
+Closes #184735
 
-Note that the hook is NOT added by default so we don't change
-behaviour on a stable branch.
+###### Things done
 
-(cherry picked from commit 86ab83260fa002c3a0bab81d5965b6edff376759)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../development/interpreters/python/hooks/default.nix |  5 +++++
- .../python/hooks/python-output-dist-hook.sh           | 10 ++++++++++
- .../interpreters/python/mk-python-derivation.nix      | 11 ++++++++++-
- pkgs/top-level/python-packages.nix                    |  1 +
- 4 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 34c6a72662d7..0561508d29f8 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -114,6 +114,11 @@ in rec {
-       };
-     } ./python-namespaces-hook.sh) {};
- 
-+  pythonOutputDistHook = callPackage ({ }:
-+    makeSetupHook {
-+      name = "python-output-dist-hook";
-+  } ./python-output-dist-hook.sh ) {};
-+
-   pythonRecompileBytecodeHook = callPackage ({ }:
-     makeSetupHook {
-       name = "python-recompile-bytecode-hook";
-diff --git a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-new file mode 100644
-index 000000000000..e73e45cd597a
---- /dev/null
-+++ b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-@@ -0,0 +1,10 @@
-+# Setup hook for storing dist folder (wheels/sdists) in a separate output
-+echo "Sourcing python-catch-conflicts-hook.sh"
-+
-+pythonOutputDistPhase() {
-+    echo "Executing pythonOutputDistPhase"
-+    mv "dist" "$dist"
-+    echo "Finished executing pythonOutputDistPhase"
-+}
-+
-+preFixupPhases+=" pythonOutputDistPhase"
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 4917b167046e..619f628e2877 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -17,6 +17,7 @@
- , pythonCatchConflictsHook
- , pythonImportsCheckHook
- , pythonNamespacesHook
-+, pythonOutputDistHook
- , pythonRemoveBinBytecodeHook
- , pythonRemoveTestsDirHook
- , setuptoolsBuildHook
-@@ -49,6 +50,8 @@
- # Enabled to detect some (native)BuildInputs mistakes
- , strictDeps ? true
- 
-+, outputs ? [ "out" ]
-+
- # used to disable derivation, useful for specific python versions
- , disabled ? false
- 
-@@ -106,11 +109,13 @@ else
- let
-   inherit (python) stdenv;
- 
-+  withDistOutput = false;
-+
-   name_ = name;
- 
-   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
-     "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
--    "disabledTestPaths"
-+    "disabledTestPaths" "outputs"
-   ]) // {
- 
-     name = namePrefix + name_;
-@@ -144,6 +149,8 @@ let
-     ] ++ lib.optionals (python.pythonAtLeast "3.3") [
-       # Optionally enforce PEP420 for python3
-       pythonNamespacesHook
-+    ] ++ lib.optionals withDistOutput [
-+      pythonOutputDistHook
-     ] ++ nativeBuildInputs;
- 
-     buildInputs = buildInputs ++ pythonPath;
-@@ -172,6 +179,8 @@ let
-     # Python packages built through cross-compilation are always for the host platform.
-     disallowedReferences = lib.optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [ python.pythonForBuild ];
- 
-+    outputs = outputs ++ lib.optional withDistOutput "dist";
-+
-     meta = {
-       # default to python's platforms
-       platforms = python.meta.platforms;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a2354c11de9f..94626cf28845 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -119,6 +119,7 @@ in {
-     pythonCatchConflictsHook
-     pythonImportsCheckHook
-     pythonNamespacesHook
-+    pythonOutputDistHook
-     pythonRecompileBytecodeHook
-     pythonRelaxDepsHook
-     pythonRemoveBinBytecodeHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/194374
+base-commit: b38d7f4b89f6ea8e5eb74bba85cb7bfc48ec3544
