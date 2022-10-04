@@ -1,19 +1,15 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tmate-ssh-server: init module
-Date: Tue, 04 Oct 2022 13:24:57 +0000
-Message-ID: <192270.r1129926320@nixpkgs.nixlore.dev>
-In-Reply-To: <192270@nixpkgs.nixlore.dev>
-References: <192270@nixpkgs.nixlore.dev>
+Subject: Re: Remove Elasticsearch, Logstash, Beats 6.x
+Date: Tue, 04 Oct 2022 13:36:59 +0000
+Message-ID: <192342.c1267014402@nixpkgs.nixlore.dev>
+In-Reply-To: <192342@nixpkgs.nixlore.dev>
+References: <192342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270#pullrequestreview-1129926320
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192342#issuecomment-1267014402
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+See #194420
