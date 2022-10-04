@@ -1,17 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Tue, 04 Oct 2022 08:37:57 +0000
-Message-ID: <189676.c1266600961@nixpkgs.nixlore.dev>
-In-Reply-To: <189676@nixpkgs.nixlore.dev>
-References: <189676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
+Date: Tue, 04 Oct 2022 08:48:18 +0000
+Message-ID: <189582.c1266612955@nixpkgs.nixlore.dev>
+In-Reply-To: <189582@nixpkgs.nixlore.dev>
+References: <189582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#issuecomment-1266600961
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1266612955
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! The test won't work in `staging` since #194254 isn't there yet, but it seems to pass on [`cryptenroll-master`](https://github.com/zhaofengli/nixpkgs/commits/cryptenroll-master).
+> Mysteriously, this only fails inside the `nix-build` / `nix-shell` environment, but otherwise just works?
 
-One weird thing though, if I add `os.unlink("/tmp/canokey-file")` before the second boot the test still passes for some reason. However, the cryptenroll functionality does seem to be used. @oxalica
+This probably has to do with the order in which we monkey-patch those paths, also part of the build.
+
+I would say dropping the selfcheck test entirely is reasonable. It is helpful in the upstream project's CI to make sure the build worked end-to-end, but in the context of the Nix build we can't really do and end to end check since the build isn't the end of the matter. Since anything we do to make the self check work will inherently just be a special patch for that operation, we're not really testing the final result anyway hence defeating the purpose.
