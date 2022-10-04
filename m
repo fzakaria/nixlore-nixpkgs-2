@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.5_=E2=86=92_2.1.6?=
-Date: Tue, 04 Oct 2022 03:19:19 +0000
-Message-ID: <194320.rc986398797@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 03:20:57 +0000
+Message-ID: <194320.rc986399323@nixpkgs.nixlore.dev>
 In-Reply-To: <194320.rc986356786@nixpkgs.nixlore.dev>
 References: <194320@nixpkgs.nixlore.dev> <194320.rc986356786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194320#discussion_r986398797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194320#discussion_r986399323
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    version = "2.1.6";
 > +    rev = "6a6bd493988c75331deab06e5352a9bed035a87d";
 
-It's the same revision. I'm not sure on the protocol here, more I just want to get the ball rolling on support.
+But it looks like I can just skip the revision in this case
