@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
-Date: Tue, 04 Oct 2022 13:36:21 +0000
-Message-ID: <194310.rc986876309@nixpkgs.nixlore.dev>
-In-Reply-To: <194310@nixpkgs.nixlore.dev>
-References: <194310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: add back Darwin makeBinaryWrapper fix
+Date: Tue, 04 Oct 2022 13:36:35 +0000
+Message-ID: <194389.c1267013264@nixpkgs.nixlore.dev>
+In-Reply-To: <194389@nixpkgs.nixlore.dev>
+References: <194389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#discussion_r986876309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194389#issuecomment-1267013264
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl-impersonate/update.py b/pkgs/tools/networking/curl-impersonate/update.py
-> @@ -0,0 +1,104 @@
-> +#!/usr/bin/env nix-shell
-
-Are we doing anything complicated in here that would be not that easy with bash, curl and jq?
+I had intended to move it from the override to the wrapper.nix so splicing will work correctly, but I forgot to add it there.
