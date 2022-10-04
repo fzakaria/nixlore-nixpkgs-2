@@ -1,66 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] Revert "ubuntu-font-family: use mkDerivation"
-Date: Tue, 04 Oct 2022 14:02:55 +0000
-Message-ID: <194425.patch.a4f81e1dbbb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Revert "cooper-hewitt: use mkDerivation"
+Date: Tue, 04 Oct 2022 14:02:56 +0000
+Message-ID: <194425.patch.fc95752d6f7e@nixpkgs.nixlore.dev>
 In-Reply-To: <194425@nixpkgs.nixlore.dev>
 References: <194425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425/commits/a4f81e1dbbb919edcaae495405a4969495a4b74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425/commits/fc95752d6f7edd65d443c9dd5fd28b4a7b54cf4d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 73e9cb6a78edb3e2d6c460688554e8afcad61d32.
+This reverts commit 9debb9217892cca73acc61232f6116fa4da6b045.
 ---
- .../data/fonts/ubuntu-font-family/default.nix | 28 ++++++++-----------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ pkgs/data/fonts/cooper-hewitt/default.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/data/fonts/ubuntu-font-family/default.nix b/pkgs/data/fonts/ubuntu-font-family/default.nix
-index 4e29f23a158d..0f1d5b5a4cc0 100644
---- a/pkgs/data/fonts/ubuntu-font-family/default.nix
-+++ b/pkgs/data/fonts/ubuntu-font-family/default.nix
-@@ -1,30 +1,26 @@
+diff --git a/pkgs/data/fonts/cooper-hewitt/default.nix b/pkgs/data/fonts/cooper-hewitt/default.nix
+index 19c68973a252..8783b1121738 100644
+--- a/pkgs/data/fonts/cooper-hewitt/default.nix
++++ b/pkgs/data/fonts/cooper-hewitt/default.nix
+@@ -1,21 +1,17 @@
 -{ lib, stdenv, fetchzip }:
 +{ lib, fetchzip }:
  
--stdenv.mkDerivation rec {
--  pname = "ubuntu-font-family";
--  version = "0.83";
+-stdenv.mkDerivation {
+-  pname = "cooper-hewitt";
+-  version = "unstable-2014-06-09";
 +fetchzip {
-+  name = "ubuntu-font-family-0.83";
++  name = "cooper-hewitt-2014-06-09";
  
 -  src = fetchzip {
--    url = "https://assets.ubuntu.com/v1/fad7939b-${pname}-${version}.zip";
--    hash = "sha256-FAg1xn8Gcbwmuvqtg9SquSet4oTT9nqE+Izeq7ZMVcA=";
+-    url = "https://www.cooperhewitt.org/wp-content/uploads/fonts/CooperHewitt-OTF-public.zip";
+-    hash = "sha256-bTlEXQeYNNspvnNdvQhJn6CNBrcSKYWuNWF/N6+3Vb0=";
 -  };
-+  url = "https://assets.ubuntu.com/v1/fad7939b-ubuntu-font-family-0.83.zip";
+-
+-  dontConfigure = true;
+-  dontBuild = true;
++  url = "https://www.cooperhewitt.org/wp-content/uploads/fonts/CooperHewitt-OTF-public.zip";
  
 -  installPhase = ''
--    install -D -m 644 -t "$out/share/fonts/truetype" *.ttf
+-    install -D -m 644 -t "$out/share/fonts/opentype" *.otf
 +  postFetch = ''
-+    mkdir -p $out/share/fonts
-+    unzip -j $downloadedFile \*.ttf -d $out/share/fonts/ubuntu
++    mkdir -p $out/share/fonts/opentype
++    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype/
    '';
  
--  outputHashMode = "recursive";
--  outputHash = "sha256-EEcYtOeOd2DKyRLo1kG7lk8euaFilCFMXMJNAosxHiQ=";
-+  sha256 = "090y665h4kf2bi623532l6wiwkwnpd0xds0jr7560xwfwys1hiqh";
- 
--  meta = with lib; {
-+  meta = {
-     description = "Ubuntu Font Family";
-     longDescription = "The Ubuntu typeface has been specially
-     created to complement the Ubuntu tone of voice. It has a
-     contemporary style and contains characteristics unique to
-     the Ubuntu brand that convey a precise, reliable and free attitude.";
-     homepage = "http://font.ubuntu.com/";
--    license = licenses.free;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ antono ];
-+    license = lib.licenses.free;
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.antono ];
-   };
- }
++  sha256 = "01iwqmjvqkc6fmc2r0486vk06s6f51n9wxzl1pf9z48n0igj4gqd";
++
+   meta = with lib; {
+     homepage = "https://www.cooperhewitt.org/open-source-at-cooper-hewitt/cooper-hewitt-the-typeface-by-chester-jenkins/";
+     description = "A contemporary sans serif, with characters composed of modified-geometric curves and arches";
