@@ -1,44 +1,24 @@
-From: "Artur Cygan" <arczicygan@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.webauthn: unbreak
-Date: Tue, 04 Oct 2022 00:08:57 +0000
-Message-ID: <194307.patch.7613878e4ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <194307@nixpkgs.nixlore.dev>
-References: <194307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts-emoji: 2.034 -> 2.038 [Unicode 15.0]
+Date: Tue, 04 Oct 2022 00:10:37 +0000
+Message-ID: <194105.rc986330552@nixpkgs.nixlore.dev>
+In-Reply-To: <194105.rc986321005@nixpkgs.nixlore.dev>
+References: <194105@nixpkgs.nixlore.dev> <194105.rc986321005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194307/commits/7613878e4ee3563a20e289e53351ac6402f86eec
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194105#discussion_r986330552
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -171,8 +171,10 @@ in
+>      enableParallelBuilding = true;
+>  
+>      installPhase = ''
+> +      runHook preInstall
+>        mkdir -p $out/share/fonts/noto
+> -      cp NotoColorEmoji.ttf fonts/NotoEmoji-Regular.ttf $out/share/fonts/noto
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 91d8f697b4f8..eb6712b04e47 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5567,7 +5567,6 @@ broken-packages:
-   - web3-ipfs
-   - webapi
-   - webapp
--  - webauthn
-   - WebBits
-   - webcloud
-   - webcrank
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index aa6c1fc2f186..7b3bdd5220f9 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -305326,8 +305326,6 @@ self: {
-        ];
-        description = "Relying party (server) implementation of the WebAuthn 2 specification";
-        license = lib.licenses.asl20;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "webby" = callPackage
+Good to know! Would be nice to be able to build that from source then, as well.
