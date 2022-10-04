@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wander: 0.7.0 -> 0.8.0
-Date: Tue, 04 Oct 2022 21:16:29 +0000
-Message-ID: <189102.rc987337411@nixpkgs.nixlore.dev>
-In-Reply-To: <189102.patch.f550503e68b5@nixpkgs.nixlore.dev>
-References: <189102@nixpkgs.nixlore.dev> <189102.patch.f550503e68b5@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 21:19:23 +0000
+Message-ID: <189102.rc987339601@nixpkgs.nixlore.dev>
+In-Reply-To: <189102.rc987337411@nixpkgs.nixlore.dev>
+References: <189102@nixpkgs.nixlore.dev> <189102.rc987337411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189102#discussion_r987337411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189102#discussion_r987339601
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  ldflags = [ "-X github.com/robinovitch61/wander/cmd.Version=v${version}"
 > +              "-X github.com/robinovitch61/wander/cmd.CommitSHA=${commitSHA}" ];
 
-```suggestion
-  ldflags = [ "-X github.com/robinovitch61/wander/cmd.Version=v${version}" ];
-```
+Also feel free (optional) to add a version test. To future proof for changes in upstream.
+
+Adding the test is actually very simple, like this:
+
+> { ... , testers }:
+>
+> passthru.tests.versionTest = testers.testVersion {
+>                 package = wander;
+> };
