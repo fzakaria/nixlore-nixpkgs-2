@@ -1,24 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell language server fails to build on aarch64-darwin
-Date: Tue, 04 Oct 2022 09:51:26 +0000
-Message-ID: <194367.c1266691684@nixpkgs.nixlore.dev>
-In-Reply-To: <194367@nixpkgs.nixlore.dev>
-References: <194367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Tue, 04 Oct 2022 09:55:13 +0000
+Message-ID: <194345.c1266696594@nixpkgs.nixlore.dev>
+In-Reply-To: <194345@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194367#issuecomment-1266691684
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#issuecomment-1266696594
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry, I had overlooked the last line of your report.
+> Some discussion on the Nix hackers Matrix channel showed that [NixOS/nix#6835](https://github.com/NixOS/nix/issues/6835) is unlikely to be solvable because of how the Sqlite DB works.
 
-We can try 
-
-```nix
-haskell-language-server = disableCabalFlag "fourmolu" super.haskell-language-server.override { hls-fourmolu-plugin = null; }
-```
-either in a local override of your nixpkgs (be careful to apply it to `haskellPackages.haskell-language-server`
-
-or in nixpkgs in `pkgs/development/haskell-modules/configuration-darwin.nix` after the line saying `} // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin }`.
+What was the reasoning there?  I've used sqlite on readonly-mounted devices before.  You might have to disable locking, which means promising that nothing else has read-write access to the same database.
