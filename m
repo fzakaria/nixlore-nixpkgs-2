@@ -1,73 +1,42 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.lazyFunction: Improve doc
-Date: Tue, 04 Oct 2022 23:04:42 +0000
-Message-ID: <194514.patch.148c0a25e678@nixpkgs.nixlore.dev>
-In-Reply-To: <194514@nixpkgs.nixlore.dev>
-References: <194514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: 2.297.0 -> 2.298.2
+Date: Tue, 04 Oct 2022 23:06:06 +0000
+Message-ID: <194515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194514/commits/148c0a25e67887259fba86d886a5c13fbcd4e4e2
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194515
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index ca38fd153ccc..ac91b24d81ed 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -472,21 +472,30 @@ rec {
-     else k: v;
- 
-   /*
--    Make a function lazy in its arguments.
-+    Make a function lazy in its argument.
- 
--    Normally when you call a function like `{ a, b }: { r = foo a b; }`,
-+    Normally when you call a function `f` like `{ a, b }: { r = foo a b; }`,
-     the attribute names of the argument must be evaluated before the evaluator
-     can return a the (partially evaluated) function body (`{ r = ...; }`).
- 
--    `lazyFunction` uses reflection on the passed in function and it only works
--    for functions defined with a "set pattern".
-+    `lazyFunction` wraps this kind of function in such a way that this strict
-+    behavior is cancelled out. With the example `f` above, `lazyFunction f` returns
-+    `arg: f { a = arg.a; b = arg.b; }`.
- 
--    It makes a function like `{ a, b }: { r = foo a b; }` behave like
--    `args: { r = foo args.a args.b; }`.
-+    You can see that this wrapper function always satisfies `f`'s parameter
-+    attributes `a` and `b`, but the expressions for them may still fail later.
-+    For example `arg` may not contain an attribute `a`, or not even be an
-+    attribute set.
-+
-+    Limitations:
-+
-+    `lazyFunction` only works for functions that are either defined using the
-+    "set pattern" Nix syntax, or returned from `lib` functions that preserve
-+    function argument metadata
- 
-     It is not compatible with ellipsis patterns, `{ ... }:`, because only the
-     explicitly declared parameters are passed through. For example, the
--    following will not work: `lazyFunction(args@{ a, ... }: args.b)`;
-+    following will not work: `lazyFunction(arg@{ a, ... }: arg.b)`;
-     even if the caller provides `b`.
- 
-     It also removes the checks against unexpected arguments.
-@@ -497,10 +506,10 @@ rec {
-   */
-   lazyFunction = f:
-     setFunctionArgs
--      (args:
-+      (arg:
-         f
-           (mapAttrs
--            (k: _: args.${k})
-+            (k: _: arg.${k})
-             (functionArgs f)
-           )
-       )
+Release notes: https://github.com/actions/runner/releases/tag/v2.298.2
+diff: https://github.com/actions/runner/compare/v2.297.0...v2.298.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194515
+base-commit: 6d7136b24d0edd288d4c301126a927289d49e924
