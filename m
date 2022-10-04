@@ -1,15 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.openapi-core fails to build
-Date: Tue, 04 Oct 2022 05:48:21 +0000
-Message-ID: <194045.c1266426454@nixpkgs.nixlore.dev>
-In-Reply-To: <194045@nixpkgs.nixlore.dev>
-References: <194045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.1.1.5 -> 3.2.1
+Date: Tue, 04 Oct 2022 07:02:32 +0000
+Message-ID: <193973.c1266494862@nixpkgs.nixlore.dev>
+In-Reply-To: <193973@nixpkgs.nixlore.dev>
+References: <193973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194045#issuecomment-1266426454
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193973#issuecomment-1266494862
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @rvl as they are maintainer of  `openapi-spec-validator`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1235
