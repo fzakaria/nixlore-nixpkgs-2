@@ -1,30 +1,23 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua: add back Darwin makeBinaryWrapper fix
-Date: Tue, 04 Oct 2022 10:15:10 +0000
-Message-ID: <194389.patch.cf4b44c5e946@nixpkgs.nixlore.dev>
-In-Reply-To: <194389@nixpkgs.nixlore.dev>
-References: <194389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Tue, 04 Oct 2022 10:16:56 +0000
+Message-ID: <194345.c1266724224@nixpkgs.nixlore.dev>
+In-Reply-To: <194345@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194389/commits/cf4b44c5e94606b74e1e7edfcf370f403fc32aa6
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#issuecomment-1266724224
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> disable locking, which means promising that nothing else has read-write access to the same database
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index 39de72785437..7a43b92b2051 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -61,6 +61,7 @@ let
-     in rec {
-         buildEnv = callPackage ./wrapper.nix {
-           lua = self;
-+          makeWrapper = makeBinaryWrapper;
-           inherit (luaPackages) requiredLuaModules;
-         };
-         withPackages = import ./with-packages.nix { inherit buildEnv luaPackages;};
+You're right that SQLite can operate in that mode, but it's not really viable when you're talking about mounting the main store of the CI machine which is busily building other things.
+
+FWIW, I did come up with one (fragile and intricate) solution where you manually create a writable overlay filesystem on `/nix/var/nix/db` and mount that. This allows Nix to work with the DB normally, but probably still leads to undefined behavior if the host database changes unexpectedly. 
+
+There is probably also the possibility for weirdness because IIRC Nix sometimes creates store paths while performing apparently side-effect-free operations, which would not work on the read-only mount--I'm not sure if this is a possibility when the store is being used as a substituter.
+
+Lastly I forgot to mention, but there were also other problems with read-only mounts, like the one I described in the linked issue. I spent a while trying to hack Nix to operate in a read-only mode where it wouldn't try to do things like `chmod` directories, but it was kind of a mess. (I misspoke when I conflated https://github.com/NixOS/nix/issues/6835 with the SQLite DB issues--just edited for clarity.)
