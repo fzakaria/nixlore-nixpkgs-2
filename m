@@ -1,15 +1,15 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: add required argv0 to wrapper.
-Date: Mon, 03 Oct 2022 21:42:36 +0000
-Message-ID: <188108.c1266086622@nixpkgs.nixlore.dev>
-In-Reply-To: <188108@nixpkgs.nixlore.dev>
-References: <188108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: 3.0.7 -> 3.1.1
+Date: Tue, 04 Oct 2022 13:04:40 +0000
+Message-ID: <188170.merged.1664888680@nixpkgs.nixlore.dev>
+In-Reply-To: <188170@nixpkgs.nixlore.dev>
+References: <188170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188108#issuecomment-1266086622
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188170
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `conmon_env_vars` in `containers.conf` with `PATH=<nix-profile-bin>:/bin:/sbin` might help. Dunno why but it solved the issue on my end.
+Merged into staging as 101f9143825fdbe0d246d764acaaf92b607ed9c2.
