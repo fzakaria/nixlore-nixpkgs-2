@@ -1,27 +1,27 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmpc.libmpd: rename name to pname&version
-Date: Tue, 04 Oct 2022 15:37:49 +0000
-Message-ID: <193572.rc987046508@nixpkgs.nixlore.dev>
-In-Reply-To: <193572.rc986881666@nixpkgs.nixlore.dev>
-References: <193572@nixpkgs.nixlore.dev> <193572.rc986881666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proggyfonts: rename name to pname&version
+Date: Tue, 04 Oct 2022 15:41:41 +0000
+Message-ID: <193937.rc987052153@nixpkgs.nixlore.dev>
+In-Reply-To: <193937.rc986880106@nixpkgs.nixlore.dev>
+References: <193937@nixpkgs.nixlore.dev> <193937.rc986880106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193572#discussion_r987046508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193937#discussion_r987052153
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gmpc/default.nix b/pkgs/applications/audio/gmpc/default.nix
-> @@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/data/fonts/proggyfonts/default.nix b/pkgs/data/fonts/proggyfonts/default.nix
+> @@ -1,35 +1,41 @@
 > [...]
+> +
+> +    runHook postInstall
+> +  '';
 >  
->    libmpd = stdenv.mkDerivation {
-> -    name = "libmpd-11.8.17";
-> +    pname = "libmpd";
-> +    version = "11.8.17";
->      src = fetchurl {
-> -      url = "http://download.sarine.nl/Programs/gmpc/11.8/libmpd-11.8.17.tar.gz";
-> +      url = "http://download.sarine.nl/Programs/gmpc/11.8/${pname}-${version}.tar.gz";
+> -  outputHashAlgo = "sha256";
+>    outputHashMode = "recursive";
+> -  outputHash = "1x196rp3wqjd7m57bgp5kfy5jmj97qncxi1vwibs925ji7dqzfgf";
+> +  outputHash = "sha256-7rmP24myiKRX5DvEziw+SVZZvJvlvnVKPU1iPm42KfQ=";
 
-Thanks!
+Thanks! Sorry for the inconveniance I caused, I thought it would be good practise for a font.
