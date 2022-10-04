@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswanTNC: 5.9.7 -> 5.9.8
+Subject: [PATCH 1/1] strongswan: 5.9.7 -> 5.9.8
 Date: Tue, 04 Oct 2022 03:24:24 +0000
-Message-ID: <194341.patch.a69d724050e9@nixpkgs.nixlore.dev>
-In-Reply-To: <194341@nixpkgs.nixlore.dev>
-References: <194341@nixpkgs.nixlore.dev>
+Message-ID: <194342.patch.554317c489b2@nixpkgs.nixlore.dev>
+In-Reply-To: <194342@nixpkgs.nixlore.dev>
+References: <194342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194341/commits/a69d724050e993747a4316b7245439d32d1922c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194342/commits/554317c489b23c4354d14febfc7ae4f8d3b049d6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
