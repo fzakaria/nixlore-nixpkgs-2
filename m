@@ -1,33 +1,27 @@
-From: "Potato Hatsue" <1793913507@qq.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.beta: 2022.1.1.11 -> 2022.1.1.12
-Date: Tue, 04 Oct 2022 01:21:04 +0000
-Message-ID: <194325.patch.438f8bca9220@nixpkgs.nixlore.dev>
-In-Reply-To: <194325@nixpkgs.nixlore.dev>
-References: <194325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.5_=E2=86=92_2.1.6?=
+Date: Tue, 04 Oct 2022 01:23:27 +0000
+Message-ID: <194320.rc986356786@nixpkgs.nixlore.dev>
+In-Reply-To: <194320.patch.b3de4bbd1106@nixpkgs.nixlore.dev>
+References: <194320@nixpkgs.nixlore.dev> <194320.patch.b3de4bbd1106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194325/commits/438f8bca92207a88fbf9cb4989e52b3cd2b3472a
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194320#discussion_r986356786
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -216,13 +216,14 @@ in {
+> [...]
+> -    latestCompatibleLinuxPackages = linuxPackages_5_15;
+> +    kernelCompatible = kernel.kernelOlder "5.20";
+> +    latestCompatibleLinuxPackages = linuxPackages_5_19;
+>  
+>      # this package should point to the latest release.
+> -    version = "2.1.5";
+> +    version = "2.1.6";
+> +    rev = "6a6bd493988c75331deab06e5352a9bed035a87d";
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index c06245b138f2..976cfb95fd0c 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -14,8 +14,8 @@ let
-     sha256Hash = "GnJbWFeG9DuUQzbK9wM2BEbj9LXm4jQFf/Eh5Q75HZo=";
-   };
-   betaVersion = {
--    version = "2022.1.1.11"; # "Android Studio Electic Eel (2022.1.1) Beta 1"
--    sha256Hash = "YQ20VQME9bQ2vOI7RWfA00npewOL3D6y1dGgNnJXnHc=";
-+    version = "2022.1.1.12"; # "Android Studio Electric Eel (2022.1.1) Beta 2"
-+    sha256Hash = "8iSFPH0PTQkzV1t8bEq7CBtOU8pzdnD/PrpVcgPnO6Q=";
-   };
-   latestVersion = { # canary & dev
-     version = "2022.2.1.2"; # "Android Studio Flamingo (2022.2.1) Canary 2"
+Why do you need this? There's a 2.1.6 tag: https://github.com/openzfs/zfs/releases/tag/zfs-2.1.6
