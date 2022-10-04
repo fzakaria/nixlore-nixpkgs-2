@@ -1,43 +1,78 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotman: init at 0.2.0
-Date: Tue, 04 Oct 2022 09:28:19 +0000
-Message-ID: <194378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotman: init at 0.2.0
+Date: Tue, 04 Oct 2022 09:28:20 +0000
+Message-ID: <194378.patch.147a5bb2ded2@nixpkgs.nixlore.dev>
+In-Reply-To: <194378@nixpkgs.nixlore.dev>
+References: <194378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194378/commits/147a5bb2ded2d2a93247c3cc9cf3fdb3c156fedc
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://git.sr.ht/~whynothugo/shotman
-
-Tested works in `sway` and `hyprland`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194378
-base-commit: bcf1085724f62e860f2cddd2c6eaee7dceb22888
+ pkgs/tools/wayland/shotman/default.nix | 39 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/wayland/shotman/default.nix
+
+diff --git a/pkgs/tools/wayland/shotman/default.nix b/pkgs/tools/wayland/shotman/default.nix
+new file mode 100644
+index 000000000000..91742a7c1c28
+--- /dev/null
++++ b/pkgs/tools/wayland/shotman/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchFromSourcehut
++, rustPlatform
++, pkg-config
++, libxkbcommon
++, makeWrapper
++, slurp
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "shotman";
++  version = "0.2.0";
++
++  src = fetchFromSourcehut {
++    owner = "~whynothugo";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-QNRQInFZcB1nqzESTAqYWwqJ0oiJa6UMCpjY3aHBiyA=";
++  };
++
++  cargoHash = "sha256-BfH1HhBbgdCA1IqKNdl4/FEzZxHgJmoSKNVMJUrSHCA=";
++
++  nativeBuildInputs = [ pkg-config makeWrapper ];
++
++  buildInputs = [ libxkbcommon ];
++
++  preFixup = ''
++    wrapProgram $out/bin/shotman \
++      --prefix PATH ":" "${lib.makeBinPath [ slurp ]}";
++  '';
++
++  meta = with lib; {
++    description = "The uncompromising screenshot GUI for Wayland compositors";
++    homepage = "https://git.sr.ht/~whynothugo/shotman";
++    license = licenses.isc;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aff908337054..12f14bcd1b3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3444,6 +3444,8 @@ with pkgs;
+ 
+   oguri = callPackage  ../tools/wayland/oguri { };
+ 
++  shotman = callPackage ../tools/wayland/shotman { };
++
+   slurp = callPackage ../tools/wayland/slurp { };
+ 
+   sov = callPackage ../tools/wayland/sov { };
