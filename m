@@ -1,72 +1,39 @@
-From: "BattleCh1cken" <BattleCh1cken@Larkov.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arduino-language-server: init at 0.7.1
-Date: Tue, 04 Oct 2022 23:49:16 +0000
-Message-ID: <194520.patch.85fa4ac03e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <194520@nixpkgs.nixlore.dev>
-References: <194520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: 2.297.0 -> 2.298.2
+Date: Tue, 04 Oct 2022 23:50:51 +0000
+Message-ID: <194521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520/commits/85fa4ac03e9b26420a90512d5bf6e5c2b9a5d423
-X-GitHub-Login: BattleCh1cken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194521
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../arduino-language-server/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/embedded/arduino/arduino-language-server/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/embedded/arduino/arduino-language-server/default.nix b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
-new file mode 100644
-index 000000000000..cba2e595cf78
---- /dev/null
-+++ b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "arduino-language-server";
-+  version = "0.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "arduino";
-+    repo = "arduino-language-server";
-+    rev = version;
-+    hash = "sha256-FnkXtjktj22LCkmFPxzQ72qiVBC1WR/ZiwMsmZPL578=";
-+  };
-+
-+  subPackages = [ "." ];
-+
-+  vendorHash = "sha256-Xa26ilo95sQ/6dGvl4gB2bb0vzWXr+WPKLezAnZPeqM=";
-+
-+  doCheck = false;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/arduino/arduino-language-server/version.versionString=${version}"
-+    "-X github.com/arduino/arduino-language-server/version.commit=unknown"
-+  ] ++ lib.optionals stdenv.isLinux [ "-extldflags '-static'" ];
-+
-+  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    description = "An Arduino Language Server based on Clangd to Arduino code autocompletion";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ BattleCh1cken ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a09bb50c797..37ae8477ef02 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2063,6 +2063,8 @@ with pkgs;
-   arduino-core = callPackage ../development/embedded/arduino/arduino-core/chrootenv.nix { };
-   arduino-core-unwrapped = callPackage ../development/embedded/arduino/arduino-core { };
- 
-+  arduino-language-server = callPackage ../development/embedded/arduino/arduino-language-server { };
-+
-   arduino-mk = callPackage ../development/embedded/arduino/arduino-mk {};
- 
-   apio = python3Packages.callPackage ../development/embedded/fpga/apio { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194521
+base-commit: bcf1085724f62e860f2cddd2c6eaee7dceb22888
