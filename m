@@ -1,19 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.cctools: 949.0.1 -> 973.0.1
-Date: Tue, 04 Oct 2022 14:04:05 +0000
-Message-ID: <185656.r1129998569@nixpkgs.nixlore.dev>
-In-Reply-To: <185656@nixpkgs.nixlore.dev>
-References: <185656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
+Date: Tue, 04 Oct 2022 15:22:01 +0000
+Message-ID: <185557.rc987021812@nixpkgs.nixlore.dev>
+In-Reply-To: <185557.rc939719733@nixpkgs.nixlore.dev>
+References: <185557@nixpkgs.nixlore.dev> <185557.rc939719733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185656#pullrequestreview-1129998569
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#discussion_r987021812
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
+> @@ -11,6 +11,9 @@ final: prev: let
+>      "11.4" = "082dkk5y34wyvjgj2p5j1d00rk8xaxb9z0mhvz16bd469r1bw2qk";
+>      "11.5" = "sha256-AKRZbke0K59lakhTi8dX2cR2aBuWPZkiQxyKaZTvHrI=";
+>      "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
+> +    # the tag 11.7 does not exists: see https://github.com/NVIDIA/cuda-samples/issues/128
+> +    # maybe fixed by https://github.com/NVIDIA/cuda-samples/pull/133
+> +    "11.7" = prev.lib.fakeSha256;
 
-LGTM
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+done
