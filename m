@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/tests/fcitx: disable
-Date: Mon, 03 Oct 2022 16:00:08 +0000
-Message-ID: <178054.closed.1664812808@nixpkgs.nixlore.dev>
-In-Reply-To: <178054@nixpkgs.nixlore.dev>
-References: <178054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] lua: test the interpreter
+Date: Tue, 04 Oct 2022 23:18:01 +0000
+Message-ID: <177556.rc987404770@nixpkgs.nixlore.dev>
+In-Reply-To: <177556.r1130714040@nixpkgs.nixlore.dev>
+References: <177556@nixpkgs.nixlore.dev> <177556.r1130714040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178054
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177556#discussion_r987404770
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/tests/assert.sh b/lib/tests/assert.sh
+> @@ -0,0 +1,16 @@
+> +# Always failing assertion with a message.
+
+`lib/tests` is for code that supports the testing of `lib` itself. Please move this file near where it's used.
