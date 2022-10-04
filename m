@@ -1,130 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polychromatic: cleanup dependencies
-Date: Tue, 04 Oct 2022 19:32:00 +0000
-Message-ID: <194470.patch.7a494b61e070@nixpkgs.nixlore.dev>
-In-Reply-To: <194470@nixpkgs.nixlore.dev>
-References: <194470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: 3.43.0 -> 3.46.2
+Date: Tue, 04 Oct 2022 19:35:32 +0000
+Message-ID: <194115.r1130513067@nixpkgs.nixlore.dev>
+In-Reply-To: <194115@nixpkgs.nixlore.dev>
+References: <194115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194470/commits/7a494b61e070fd27afc502970eaef87fe6cb27a2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194115#pullrequestreview-1130513067
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/polychromatic/default.nix            | 63 ++++++-------------
- 1 file changed, 19 insertions(+), 44 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
-index f27902a8aac7..fc6b6a1e2d4a 100644
---- a/pkgs/applications/misc/polychromatic/default.nix
-+++ b/pkgs/applications/misc/polychromatic/default.nix
-@@ -1,30 +1,22 @@
- { lib
- , fetchFromGitHub
- , bash
--, cairo
- , glib
--, qt5
--, hicolor-icon-theme
- , gdk-pixbuf
-+, gettext
- , imagemagick
--, desktop-file-utils
- , ninja
- , meson
- , sassc
--, ibus
--, usbutils
--, libxcb
- , python3Packages
- , gobject-introspection
- , gtk3
- , wrapGAppsHook
--, libappindicator-gtk3
- }:
- 
- python3Packages.buildPythonApplication rec {
-   name = "polychromatic";
-   version = "0.7.3";
--
-   format = "other";
- 
-   src = fetchFromGitHub {
-@@ -41,57 +33,40 @@ python3Packages.buildPythonApplication rec {
-       --replace '$(which sassc 2>/dev/null)' '${sassc}/bin/sassc' \
-       --replace '$(which sass 2>/dev/null)' '${sassc}/bin/sass'
- 
--    substituteInPlace pylib/common.py --replace "/usr/share/polychromatic" "$out/share/polychromatic"
-+    substituteInPlace pylib/common.py \
-+      --replace "/usr/share/polychromatic" "$out/share/polychromatic"
-   '';
- 
-   preConfigure = ''
-     scripts/build-styles.sh
-   '';
- 
--  buildInputs = [
--    cairo
--    hicolor-icon-theme
--  ];
--
--  pythonPath = with python3Packages; [
--    openrazer
--    pyqt5
--    pyqtwebengine
-+  nativeBuildInputs = with python3Packages; [
-+    gettext
-+    gobject-introspection
-+    meson
-+    ninja
-+    sassc
-+    wrapGAppsHook
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
--    libxcb
--    colour
-     colorama
--    setproctitle
-+    colour
-+    gtk3
-     openrazer
--    openrazer-daemon
--    requests
--    ibus
--    usbutils
--    pyqt5
--    libappindicator-gtk3
--  ];
--
--  nativeBuildInputs = with python3Packages; [
-+    pygobject3
-     pyqt5
--    desktop-file-utils
--    qt5.wrapQtAppsHook
--    wrapGAppsHook
--    ninja
--    meson
--    sassc
-+    pyqtwebengine
-+    requests
-+    setproctitle
-   ];
- 
--  propagatedNativeBuildInputs = [
--    gobject-introspection
--    gtk3
--    gdk-pixbuf
--    imagemagick
--  ];
-+  dontWrapGapps = true;
-+  dontWrapQtApps = true;
- 
-   makeWrapperArgs = [
--    "\${qtWrapperArgs[@]}"
-+    "\${gappsWrapperArgs[@]}"
-   ];
- 
-   meta = with lib; {
+I was able to build and launch the app on x86_64-darwin. I was also able to launch it on x86_64-linux, but I did need to run `losslesscut --disable-seccomp-filter-sandbox` as described in #176962.
+
+Result of `nixpkgs-review pr 194115` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- losslesscut-bin
+
+Result of `nixpkgs-review pr 194115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- losslesscut-bin
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>
