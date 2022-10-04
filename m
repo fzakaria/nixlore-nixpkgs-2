@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade: 3.1.1.5 -> 3.2.1
-Date: Tue, 04 Oct 2022 08:43:53 +0000
-Message-ID: <193973.rc986596878@nixpkgs.nixlore.dev>
-In-Reply-To: <193973.patch.5be149a0ae10@nixpkgs.nixlore.dev>
-References: <193973@nixpkgs.nixlore.dev> <193973.patch.5be149a0ae10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: drop warnings to improve evaluation time
+Date: Tue, 04 Oct 2022 09:42:05 +0000
+Message-ID: <193706.c1266679362@nixpkgs.nixlore.dev>
+In-Reply-To: <193706@nixpkgs.nixlore.dev>
+References: <193706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193973#discussion_r986596878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193706#issuecomment-1266679362
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slade/default.nix b/pkgs/applications/misc/slade/default.nix
-> @@ -1,18 +1,26 @@
-> [...]
->    nativeBuildInputs = [ cmake pkg-config zip ];
-> -  buildInputs = [ wxGTK gtk2 sfml fluidsynth curl freeimage ftgl glew ];
-> +  buildInputs =
-> +    [ wxGTK gtk2 sfml fluidsynth curl freeimage ftgl glew lua mpg123 ];
-> +
-> +  cmakeFlags = [
-> +    "-DwxWidgets_CONFIG_EXECUTABLE=${wxGTK}/bin/wx-config"
-> +    "-DWX_GTK3=OFF"
+:-1: I think these warnings are useful. We shouldn't be dropping warnings that alert users of footguns, just because Nix Evaluation is slow.
 
-Why not use gtk3? Gtk2 is deprecated.
+@SuperSandro2000 can you check if the proposal from @Profpatsch helps?
