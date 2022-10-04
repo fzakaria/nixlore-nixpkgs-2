@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.rns: 0.3.12 -> 0.3.13, python310Packages.lxmf: 0.1.8 -> 0.1.9, python310Packages.nomadnet: 0.2.2 -> 0.2.3
-Date: Tue, 04 Oct 2022 11:33:25 +0000
-Message-ID: <194396.c1266831145@nixpkgs.nixlore.dev>
-In-Reply-To: <194396@nixpkgs.nixlore.dev>
-References: <194396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Tue, 04 Oct 2022 11:35:18 +0000
+Message-ID: <194345.c1266834904@nixpkgs.nixlore.dev>
+In-Reply-To: <194345@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194396#issuecomment-1266831145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#issuecomment-1266834904
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I initially tried just running `nix copy` inside a derivation but that didn't work well,
 
-  6 packages built:
+What was the failure?
 
-- python310Packages.lxmf
-- python310Packages.nomadnet
-- python310Packages.rns
-- python39Packages.lxmf
-- python39Packages.nomadnet
-- python39Packages.rns
+If `nix copy` can be made to work inside a derivation I think that's a better approach.  This has to be recursive nix in either case, so it's no worse there.  And on the upside, it won't duplicate the narinfo-file-creation code already in nix.
