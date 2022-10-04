@@ -1,31 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Tue, 04 Oct 2022 15:15:42 +0000
-Message-ID: <186975.rc987012227@nixpkgs.nixlore.dev>
-In-Reply-To: <186975.rc985470983@nixpkgs.nixlore.dev>
-References: <186975@nixpkgs.nixlore.dev> <186975.rc985470983@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 15:21:28 +0000
+Message-ID: <186975.rc987020446@nixpkgs.nixlore.dev>
+In-Reply-To: <186975.rc985473892@nixpkgs.nixlore.dev>
+References: <186975@nixpkgs.nixlore.dev> <186975.rc985473892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r987012227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r987020446
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-> @@ -354,7 +354,8 @@ def main():
->          image_json = {
->              "created": datetime.isoformat(created),
->              "architecture": conf["architecture"],
-> -            "os": "linux",
-> +            "variant": conf["variant"],
-> +            "os": conf["os"],
+> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+> @@ -123,7 +123,14 @@ rec {
+> [...]
+> +  # Same example again, but this time specify an os, an arch and a cpu variant
+> +  busyboxFromDockerHub = pkgsCross.armv7l-hf-multiplatform.dockerTools.pullImage {
+> +    imageName = "docker.io/library/busybox";
+> +    imageDigest = "sha256:ef320ff10026a50cf5f0213d35537ce0041ac1d96e9b7800bafd8bc9eff6c693";
+> +    sha256 = "sha256-9T6tP/xnZwaTH+qkbkVuXhCk+qZGE3WBY8T+Ug4qCmc=";
+> +    finalImageName = "docker.io/library/busybox";
+> +    finalImageTag = "stable-uclibc";
+> +  };
 
-Thanks @utdemir for raising this usability problem.
-
-`target` is a bit of an antipattern that's only necessary for compilers that need to be pre-configured for their specific target. This shouldn't be necessary. Similarly, I think that going to a triple for docker is a bit too much.
-Ultimately, any `system` should be capable of streaming any image, because there's nothing system-specific about the streaming script. So instead of returning an executable script that needs a specific platform to run, we could return a data-only specification of the image, which can then be streamed by a tool on any platform. This tool should probably be https://github.com/nlewo/nix2container. Its data format (https://github.com/nlewo/nix2container/blob/master/types/types.go) would become a public interface, so we may have to manage expectations.
-
-I suppose until then we could advise to use two instances of `pkgs` and `pkgs.dockerTools`; one for pulling and building, and one for producing image streaming scripts.
-
-Alternatively, `buildLayeredImage` should "just work" for cross, even before this PR, so switching to that could be a workaround.
+There's `nixos/tests/docker-tools-cross.nix`, which uses a remote builder to cross compile to the system where the test runs. It's a bit mind bending, because the construction of the test starts with the host system rather than the build system, which is a bit unintuitive, but it works. Sadly, ofborg can't run it, because you need an appropriate remote builder to run it yourself. The ofborg builders aren't configured that way. Hydra does run the test and it works. https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.docker-tools-cross.x86_64-linux
