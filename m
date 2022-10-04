@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bitonic" <bitonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wandb: relax protobuf version
-Date: Tue, 04 Oct 2022 20:20:13 +0000
-Message-ID: <194351.c1267531726@nixpkgs.nixlore.dev>
-In-Reply-To: <194351@nixpkgs.nixlore.dev>
-References: <194351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Mathematica 13.1.0
+Date: Tue, 04 Oct 2022 20:20:15 +0000
+Message-ID: <194102.c1267531761@nixpkgs.nixlore.dev>
+In-Reply-To: <194102@nixpkgs.nixlore.dev>
+References: <194102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194351#issuecomment-1267531726
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194102#issuecomment-1267531761
+X-GitHub-Login: bitonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the package was previously failing to build in all configurations and is now only failing to build in some configurations, then I'm in favor of merging. Still, it would be nice to get to the bottom of this discrepancy between local builds and ofborg...
+Sorry about that! Indeed a dupe.
