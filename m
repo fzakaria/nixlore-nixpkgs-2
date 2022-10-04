@@ -1,53 +1,43 @@
-From: "Patrick Jackson" <patrick@jackson.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imlib2: use xorg.* packages directly instead of xlibsWrapper
-Date: Tue, 04 Oct 2022 21:23:31 +0000
-Message-ID: <194491.patch.3c660169e540@nixpkgs.nixlore.dev>
-In-Reply-To: <194491@nixpkgs.nixlore.dev>
-References: <194491@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_x11=5Fssh=5Faskpass_use_xorg.*_packages_directly_in?= =?utf-8?q?stead_of_xlibsWrapper_=E2=80=A6?=
+Date: Tue, 04 Oct 2022 21:24:00 +0000
+Message-ID: <194492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194491/commits/3c660169e540d948dd5f76acddf1d11ac15f1b7b
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194492
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imlib2/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+…indirection
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 12d972390630..38370814b5ac 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -5,7 +5,7 @@
- # imlib2 can load images from ID3 tags.
- , libid3tag, librsvg, libheif
- , freetype , bzip2, pkg-config
--, x11Support ? true, xlibsWrapper ? null
-+, x11Support ? true
- , svgSupport ? false
- , heifSupport ? false
- , webpSupport ? false
-@@ -20,10 +20,11 @@
- , openbox
- , fluxbox
- , enlightenment
-+, xorg
- }:
- 
- let
--  inherit (lib) optional;
-+  inherit (lib) optional optionals;
- in
- stdenv.mkDerivation rec {
-   pname = "imlib2";
-@@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libjpeg libtiff giflib libpng
-     bzip2 freetype libid3tag
--  ] ++ optional x11Support xlibsWrapper
-+  ] ++ optionals x11Support [ xorg.libXft xorg.libXext ]
-     ++ optional heifSupport libheif
-     ++ optional svgSupport librsvg
-     ++ optional webpSupport libwebp
+Validated as no change in `out` and `man` outputs with diffoscope on `x11_ssh_askpass` expression.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194492
+base-commit: 868a6714da40500e22471d60247cef78bb416873
