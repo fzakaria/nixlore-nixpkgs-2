@@ -1,19 +1,17 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
-Date: Tue, 04 Oct 2022 08:48:18 +0000
-Message-ID: <189582.c1266612955@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 08:59:41 +0000
+Message-ID: <189582.c1266626371@nixpkgs.nixlore.dev>
 In-Reply-To: <189582@nixpkgs.nixlore.dev>
 References: <189582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1266612955
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1266626371
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mysteriously, this only fails inside the `nix-build` / `nix-shell` environment, but otherwise just works?
+> But I ran into more issues. One is that a shebang #!/.../bin/lua doesn't work for us, because our lua is a shell script wrapper, and Darwin requires that a shebang point to an actual binary.
 
-This probably has to do with the order in which we monkey-patch those paths, also part of the build.
-
-I would say dropping the selfcheck test entirely is reasonable. It is helpful in the upstream project's CI to make sure the build worked end-to-end, but in the context of the Nix build we can't really do and end to end check since the build isn't the end of the matter. Since anything we do to make the self check work will inherently just be a special patch for that operation, we're not really testing the final result anyway hence defeating the purpose.
+This is an old known issue and it was the original reason for marking sile as broken on Darwin but https://github.com/NixOS/nixpkgs/pull/172749 should have fixed this. @stephank could you test whether https://github.com/NixOS/nixpkgs/pull/172749 actually did something - test whether creating a `lua.withPackages(ps: with ps; [ ])` creates a binary wrapper or not?
