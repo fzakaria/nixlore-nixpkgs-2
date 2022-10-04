@@ -1,30 +1,31 @@
 From: "Solene Rapenne" <solene.rapenne@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] claws-mail: add srapenne as maintainer
-Date: Tue, 04 Oct 2022 20:41:28 +0000
-Message-ID: <194484.patch.9973855a442d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] tig: add srapenne as maintainer
+Date: Tue, 04 Oct 2022 20:41:29 +0000
+Message-ID: <194484.patch.7fee5950abe1@nixpkgs.nixlore.dev>
 In-Reply-To: <194484@nixpkgs.nixlore.dev>
 References: <194484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194484/commits/9973855a442d46ff0b14743301161aa2040f4402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194484/commits/7fee5950abe1a3c90b433326e0696dd0b9f8613a
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/claws-mail/default.nix | 2 +-
+ .../version-management/git-and-tools/tig/default.nix            | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-index 5a580cf0f705..a40e998618a1 100644
---- a/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-@@ -163,6 +163,6 @@ in stdenv.mkDerivation rec {
-     homepage = "https://www.claws-mail.org/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ fpletz globin orivej oxzi ajs124 ];
-+    maintainers = with maintainers; [ fpletz globin orivej oxzi ajs124 srapenne ];
+diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+index f4416dcc1340..344a10cf2ec5 100644
+--- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://jonas.github.io/tig/";
+     description = "Text-mode interface for git";
+-    maintainers = with maintainers; [ bjornfor domenkozar qknight globin ma27 ];
++    maintainers = with maintainers; [ bjornfor domenkozar qknight globin ma27 srapenne ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
    };
- }
