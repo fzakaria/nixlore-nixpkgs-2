@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta.nix, lib/types.nix: type check changes, more documentation
-Date: Tue, 04 Oct 2022 12:24:35 +0000
-Message-ID: <191171.c1266910475@nixpkgs.nixlore.dev>
-In-Reply-To: <191171@nixpkgs.nixlore.dev>
-References: <191171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Libvirtd zfs storage
+Date: Tue, 04 Oct 2022 16:00:22 +0000
+Message-ID: <191552.c1267227247@nixpkgs.nixlore.dev>
+In-Reply-To: <191552@nixpkgs.nixlore.dev>
+References: <191552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1266910475
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191552#issuecomment-1267227247
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixpkgs-architecture-team-meeting-12-agenda/22212/1
+This caused a build failure on darwin; see https://github.com/NixOS/nixpkgs/pull/194439.
+Conditionally removing the patch seems harmless. Could you confirm?
