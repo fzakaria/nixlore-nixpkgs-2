@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
-Date: Tue, 04 Oct 2022 08:14:55 +0000
-Message-ID: <193903.c1266567770@nixpkgs.nixlore.dev>
-In-Reply-To: <193903@nixpkgs.nixlore.dev>
-References: <193903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kooha: 2.0.1 -> 2.2.2
+Date: Tue, 04 Oct 2022 08:20:18 +0000
+Message-ID: <193793.merged.1664871618@nixpkgs.nixlore.dev>
+In-Reply-To: <193793@nixpkgs.nixlore.dev>
+References: <193793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903#issuecomment-1266567770
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193793
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I encountered the same, I think it's a good idea to add it to the release notes so that everyone is not that much surprised when they will have errors.
-Maybe, we can add an assert with a nice message also? @teto 
-I can PR those.
+Merged into master as bd472350e901d41f8132f0df531b4188a91d5b1b.
