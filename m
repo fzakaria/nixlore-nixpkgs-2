@@ -1,17 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adom: mark broken
-Date: Tue, 04 Oct 2022 13:11:30 +0000
-Message-ID: <193803.c1266974521@nixpkgs.nixlore.dev>
-In-Reply-To: <193803@nixpkgs.nixlore.dev>
-References: <193803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimp: fix build on aarch64-darwin
+Date: Tue, 04 Oct 2022 13:12:09 +0000
+Message-ID: <193680.rc986847823@nixpkgs.nixlore.dev>
+In-Reply-To: <193680.rc986752931@nixpkgs.nixlore.dev>
+References: <193680@nixpkgs.nixlore.dev> <193680.rc986752931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193803#issuecomment-1266974521
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193680#discussion_r986847823
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package seems unmaintained: [ancardia.uk.to](https://ancardia.uk.to) has shut down in 2018, while adom is now at [3.3.3](https://www.adom.de/home/downloads.html).
+> diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
+> @@ -15,6 +15,12 @@ buildPythonPackage rec {
+>  
+>    patches = lib.optionals stdenv.isDarwin [
+>      ./pygobject-2.0-fix-darwin.patch
+> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
 
-I'm proposing to mark it as broken. A step forward in removing it.
+Yes, otherwise it bitrots overtime because python-updates are mostly not tested to much on darwin.
