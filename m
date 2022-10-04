@@ -1,40 +1,15 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.297.0 -> 2.298.2
-Date: Tue, 04 Oct 2022 23:06:07 +0000
-Message-ID: <194515.patch.878ccf08c5bb@nixpkgs.nixlore.dev>
-In-Reply-To: <194515@nixpkgs.nixlore.dev>
-References: <194515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils.packDir: fix build in absence of pname
+Date: Tue, 04 Oct 2022 23:07:01 +0000
+Message-ID: <194483.c1267700529@nixpkgs.nixlore.dev>
+In-Reply-To: <194483@nixpkgs.nixlore.dev>
+References: <194483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194515/commits/878ccf08c5bbba3bf06e48379a3887adfc54927f
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194483#issuecomment-1267700529
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 0bfa68e8e30a..928d52dd6bc8 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -46,7 +46,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.297.0";
-+  version = "2.298.2";
- 
-   inherit sdkSource;
- 
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-Bp8uNBnjhP3AR29N7C4cPmOp6FeJ+zny4+5Gmn/PGTA=";
-+    hash = "sha256-ejYNuaijUOG3czW+7i4UmR+ysDnZwXXmS3V8INqeeTg=";
-   };
- 
-   nativeBuildInputs = [
+@teto It allows my `nix build` to get past evaluating the vim plugins derivation, but I'm running into other issues building my full configuration on current nixpkgs so I can't actually test the results. Still, the diff is pretty trivial.
