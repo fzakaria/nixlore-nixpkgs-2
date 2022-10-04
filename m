@@ -1,19 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: build with Go 1.18 instead of 1.17
-Date: Tue, 04 Oct 2022 22:14:03 +0000
-Message-ID: <194495.c1267638078@nixpkgs.nixlore.dev>
-In-Reply-To: <194495@nixpkgs.nixlore.dev>
-References: <194495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix typo
+Date: Tue, 04 Oct 2022 22:14:52 +0000
+Message-ID: <194485.merged.1664921692@nixpkgs.nixlore.dev>
+In-Reply-To: <194485@nixpkgs.nixlore.dev>
+References: <194485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194495#issuecomment-1267638078
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194485
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin failures is why it was pinned to 1.17. https://github.com/NixOS/nixpkgs/pull/185896
-
-cc @knl 
-
-Can we update to 1.10 or 1.9? Otherwise will need to patch it or mark it as broken when we remove 1.17.
+Merged into master as 458a388a616d6ce1f263daee60fa2e60a994d7cc.
