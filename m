@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Tue, 04 Oct 2022 16:26:43 +0000
-Message-ID: <194208.c1267259956@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-env: remove xorg.libxshmfence
+Date: Tue, 04 Oct 2022 16:26:57 +0000
+Message-ID: <194230.c1267260208@nixpkgs.nixlore.dev>
+In-Reply-To: <194230@nixpkgs.nixlore.dev>
+References: <194230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1267259956
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194230#issuecomment-1267260208
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python up-to-date for https://nixos.org/manual/nixpkgs/unstable/#id-1.5.8.29.7
+> I think this would be good for staging since it is not urgend, but i'm unable to rebase... so here we are. If you know which command i have to run to rebase on staging, let me know...
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
