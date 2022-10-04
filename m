@@ -1,210 +1,128 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] onnnxruntime, python3Packages.onnxruntime: improve packaging
-Date: Tue, 04 Oct 2022 08:53:54 +0000
-Message-ID: <194373.patch.668e731db74b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] "buildPython*: store dist (wheel/sdist) in dist output
+Date: Tue, 04 Oct 2022 08:53:55 +0000
+Message-ID: <194373.patch.228916b90f91@nixpkgs.nixlore.dev>
 In-Reply-To: <194373@nixpkgs.nixlore.dev>
 References: <194373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194373/commits/668e731db74be49907cdf6b9f433a293b5b882c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194373/commits/228916b90f91a4f37775e6b60329266fa9ba89ae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Python bindings to onnxruntime were added by me in #193188.
+Most packages were fixed on python-unstable.
 
-Adding Python support this way is not a good way. Here a wheel was
-created (which is fine) and installed in a python output. The
-propagated-build-inputs file is put in the dev output. That's fine,
-except that stdenv.mkDerivation does not automatically add dev when
-python is included, because other outputs are only added when no
-output is explicitly selected. This means that when you want to use
-these bindings in another Python package, pip will complain it cannot
-find the dependencies of the bindings.
+This reverts commit 0a4898c21a04336bf9919da3ec95050890e77e5b.
 
-In this PR, the onnxruntime derivation outputs a wheel in the dist output.
-Then, in python-packages.nix we have a separate onnxruntime package
-which installs the bindings.
+Note that the hook is NOT added by default so we don't change
+behaviour on a stable branch.
 
-The Python bindings have quite some dependencies which, depending on
-your use case, are not required. Thus the dependency relax hook is
-used to remove some of these dependencies.
-
-Note there is also an issue with protobuf versions. The onnxruntime
-bindings require an older protobuf and Python protobuf which we
-cannot offer. Thus protobuf is also removed as Python dependency.
-
-(cherry picked from commit 34d1d336adec65ecd6547924c5149709eec798de)
+(cherry picked from commit 86ab83260fa002c3a0bab81d5965b6edff376759)
 ---
- .../libraries/onnxruntime/default.nix         | 34 ++++++----
- .../python-modules/onnxruntime/default.nix    | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 10 +--
- 3 files changed, 91 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/onnxruntime/default.nix
+ .../development/interpreters/python/hooks/default.nix |  5 +++++
+ .../python/hooks/python-output-dist-hook.sh           | 10 ++++++++++
+ .../interpreters/python/mk-python-derivation.nix      | 11 ++++++++++-
+ pkgs/top-level/python-packages.nix                    |  1 +
+ 4 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
 
-diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 3d22da2ee01b..abbb7d03c5f7 100644
---- a/pkgs/development/libraries/onnxruntime/default.nix
-+++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -14,11 +14,18 @@
- , nlohmann_json
- , boost
- , gtest
--, pythonSupport ? true
-+, pythonSupport ? false
- , nsync
- , flatbuffers
- }:
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 34c6a72662d7..0561508d29f8 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -114,6 +114,11 @@ in rec {
+       };
+     } ./python-namespaces-hook.sh) {};
  
-+# Python Support
-+#
-+# When enabling Python support a wheel is made and stored in a `dist` output.
-+# This wheel is then installed in a separate derivation.
++  pythonOutputDistHook = callPackage ({ }:
++    makeSetupHook {
++      name = "python-output-dist-hook";
++  } ./python-output-dist-hook.sh ) {};
 +
-+assert pythonSupport -> lib.versionOlder protobuf.version "3.20";
-+
- let
-   # prefetch abseil
-   # Note: keep URL in sync with `cmake/external/abseil-cpp.cmake`
-@@ -57,25 +64,25 @@ stdenv.mkDerivation rec {
-     setuptools
-     wheel
-     pip
-+    pythonOutputDistHook
-   ]);
- 
-   buildInputs = [
-     libpng
-     zlib
--    protobuf
-     howard-hinnant-date
-     nlohmann_json
-     boost
--  ] ++ lib.optionals pythonSupport ([
--    flatbuffers
-+    protobuf
-+  ] ++ lib.optionals pythonSupport [
-     nsync
--  ] ++ (with python3Packages; [
--    numpy
--    pybind11
--  ]));
-+    python3Packages.numpy
-+    python3Packages.pybind11
-+  ];
- 
-   # TODO: build server, and move .so's to lib output
--  outputs = [ "out" "dev" ] ++ lib.optionals pythonSupport [ "python" ];
-+  # Python's wheel is stored in a separate dist output
-+  outputs = [ "out" "dev" ] ++ lib.optionals pythonSupport [ "dist" ];
- 
-   enableParallelBuilding = true;
- 
-@@ -111,10 +118,15 @@ stdenv.mkDerivation rec {
-       ../include/onnxruntime/core/framework/provider_options.h \
-       ../include/onnxruntime/core/providers/cpu/cpu_provider_factory.h \
-       ../include/onnxruntime/core/session/onnxruntime_*.h
--  '' + lib.optionalString pythonSupport ''
--    pip install dist/*.whl --no-index --no-warn-script-location --prefix="$python" --no-cache --no-deps
-   '';
- 
-+  passthru = {
-+    inherit protobuf;
-+    tests = lib.optionalAttrs pythonSupport {
-+      python = python3Packages.onnxruntime;
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Cross-platform, high performance scoring engine for ML models";
-     longDescription = ''
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
+   pythonRecompileBytecodeHook = callPackage ({ }:
+     makeSetupHook {
+       name = "python-recompile-bytecode-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
 new file mode 100644
-index 000000000000..96a7704560cd
+index 000000000000..e73e45cd597a
 --- /dev/null
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, buildPythonPackage
-+, autoPatchelfHook
-+, pythonRelaxDepsHook
-+, onnxruntime
-+, coloredlogs
-+, numpy
-+, packaging
++++ b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
+@@ -0,0 +1,10 @@
++# Setup hook for storing dist folder (wheels/sdists) in a separate output
++echo "Sourcing python-catch-conflicts-hook.sh"
 +
-+}:
-+
-+# onnxruntime requires an older protobuf.
-+# Doing an override in protobuf in the python-packages set
-+# can give you a functioning Python package but note not
-+# all Python packages will be compatible then.
-+#
-+# Because protobuf is not always needed we remove it
-+# as a runtime dependency from our wheel.
-+#
-+# We do include here the non-Python protobuf so the shared libs
-+# link correctly. If you do also want to include the Python
-+# protobuf, you can add it to your Python env, but be aware
-+# the version likely mismatches with what is used here.
-+
-+buildPythonPackage {
-+  inherit (onnxruntime) pname version;
-+  format = "wheel";
-+  src = onnxruntime.dist;
-+
-+  unpackPhase = ''
-+    cp -r $src dist
-+    chmod +w dist
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    pythonRelaxDepsHook
-+  ];
-+
-+  # This project requires fairly large dependencies such as sympy which we really don't always need.
-+  pythonRemoveDeps = [
-+    "flatbuffers"
-+    "protobuf"
-+    "sympy"
-+  ];
-+
-+  # Libraries are not linked correctly.
-+  buildInputs = [
-+    onnxruntime.protobuf
-+  ];
-+
-+  propagatedBuildInputs = [
-+    coloredlogs
-+    # flatbuffers
-+    numpy
-+    packaging
-+    # protobuf
-+    # sympy
-+  ];
-+
-+  meta = onnxruntime.meta // { maintainers = with lib.maintainers; [ fridh ]; };
++pythonOutputDistPhase() {
++    echo "Executing pythonOutputDistPhase"
++    mv "dist" "$dist"
++    echo "Finished executing pythonOutputDistPhase"
 +}
++
++preFixupPhases+=" pythonOutputDistPhase"
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 4917b167046e..619f628e2877 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -17,6 +17,7 @@
+ , pythonCatchConflictsHook
+ , pythonImportsCheckHook
+ , pythonNamespacesHook
++, pythonOutputDistHook
+ , pythonRemoveBinBytecodeHook
+ , pythonRemoveTestsDirHook
+ , setuptoolsBuildHook
+@@ -49,6 +50,8 @@
+ # Enabled to detect some (native)BuildInputs mistakes
+ , strictDeps ? true
+ 
++, outputs ? [ "out" ]
++
+ # used to disable derivation, useful for specific python versions
+ , disabled ? false
+ 
+@@ -106,11 +109,13 @@ else
+ let
+   inherit (python) stdenv;
+ 
++  withDistOutput = false;
++
+   name_ = name;
+ 
+   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+     "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
+-    "disabledTestPaths"
++    "disabledTestPaths" "outputs"
+   ]) // {
+ 
+     name = namePrefix + name_;
+@@ -144,6 +149,8 @@ let
+     ] ++ lib.optionals (python.pythonAtLeast "3.3") [
+       # Optionally enforce PEP420 for python3
+       pythonNamespacesHook
++    ] ++ lib.optionals withDistOutput [
++      pythonOutputDistHook
+     ] ++ nativeBuildInputs;
+ 
+     buildInputs = buildInputs ++ pythonPath;
+@@ -172,6 +179,8 @@ let
+     # Python packages built through cross-compilation are always for the host platform.
+     disallowedReferences = lib.optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [ python.pythonForBuild ];
+ 
++    outputs = outputs ++ lib.optional withDistOutput "dist";
++
+     meta = {
+       # default to python's platforms
+       platforms = python.meta.platforms;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 18907c1ec982..a2354c11de9f 100644
+index a2354c11de9f..94626cf28845 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5957,10 +5957,12 @@ in {
- 
-   onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common { };
- 
--  onnxruntime = (toPythonModule (pkgs.onnxruntime.override {
--    python3Packages = self;
--    pythonSupport = true;
--  })).python;
-+  onnxruntime = callPackage ../development/python-modules/onnxruntime {
-+    onnxruntime = pkgs.onnxruntime.override {
-+      python3Packages = self;
-+      pythonSupport = true;
-+    };
-+  };
- 
-   onvif-zeep-async = callPackage ../development/python-modules/onvif-zeep-async { };
- 
+@@ -119,6 +119,7 @@ in {
+     pythonCatchConflictsHook
+     pythonImportsCheckHook
+     pythonNamespacesHook
++    pythonOutputDistHook
+     pythonRecompileBytecodeHook
+     pythonRelaxDepsHook
+     pythonRemoveBinBytecodeHook
