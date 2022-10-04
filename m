@@ -1,50 +1,24 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schema2ldif: Fix ldap-schema-manager not working
-Date: Tue, 04 Oct 2022 11:32:21 +0000
-Message-ID: <194402.patch.7527505f0be4@nixpkgs.nixlore.dev>
-In-Reply-To: <194402@nixpkgs.nixlore.dev>
-References: <194402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rns: 0.3.12 -> 0.3.13, python310Packages.lxmf: 0.1.8 -> 0.1.9, python310Packages.nomadnet: 0.2.2 -> 0.2.3
+Date: Tue, 04 Oct 2022 11:33:25 +0000
+Message-ID: <194396.c1266831145@nixpkgs.nixlore.dev>
+In-Reply-To: <194396@nixpkgs.nixlore.dev>
+References: <194396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194402/commits/7527505f0be45af148e864a51b0430446cda1a24
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194396#issuecomment-1266831145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also minor package fixes to clean it up.
----
- pkgs/tools/text/schema2ldif/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 194396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/schema2ldif/default.nix b/pkgs/tools/text/schema2ldif/default.nix
-index 84196ae11197..fc4a2153d662 100644
---- a/pkgs/tools/text/schema2ldif/default.nix
-+++ b/pkgs/tools/text/schema2ldif/default.nix
-@@ -1,14 +1,23 @@
--{ lib, stdenv, fetchurl, makeWrapper, perlPackages }:
-+{ lib, stdenvNoCC, fetchurl, makeWrapper, perlPackages }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "schema2ldif";
-   version = "1.3";
- 
-   src = fetchurl {
-     url = "https://repos.fusiondirectory.org/sources/schema2ldif/schema2ldif-${version}.tar.gz";
--    sha256 = "00cd9xx9g0mnnfn5lvay3vg166z84jla0ya1x34ljdc8bflxsr9a";
-+    hash = "sha256-KmXdqVuINUnJ6EF5oKgk6BsT3h5ebVqss7aCl3pPjQE=";
-   };
- 
-+  postPatch = ''
-+    # Removes the root check and changes the temporary location
-+    # from the nix store to $PWD
-+    sed -i \
-+      -e '/You have to run this script as root/d' \
-+      -e 's|/\^(\.\*)\\\.schema\$/|/.*\\/(.*)\\.schema$/|g' \
-+      bin/ldap-schema-manager
-+  '';
-+
-   buildInputs = [ perlPackages.perl ];
-   nativeBuildInputs = [ makeWrapper ];
- 
+  6 packages built:
+
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
