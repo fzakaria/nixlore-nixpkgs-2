@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adom: mark broken
-Date: Tue, 04 Oct 2022 15:46:06 +0000
-Message-ID: <193803.merged.1664898366@nixpkgs.nixlore.dev>
-In-Reply-To: <193803@nixpkgs.nixlore.dev>
-References: <193803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add note/warning about wipefs if older filesystem signatures were left during installation
+Date: Tue, 04 Oct 2022 15:48:25 +0000
+Message-ID: <193929.c1267212015@nixpkgs.nixlore.dev>
+In-Reply-To: <193929@nixpkgs.nixlore.dev>
+References: <193929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193803
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193929#issuecomment-1267212015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2380304ae4975ef0d6ba13b64f990e94e8c5fdbb.
+Please squash the commits.
