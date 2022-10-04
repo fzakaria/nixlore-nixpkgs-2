@@ -1,17 +1,17 @@
-From: "brendanreis" <brendanreis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
-Date: Tue, 04 Oct 2022 13:14:11 +0000
-Message-ID: <194019.c1266978083@nixpkgs.nixlore.dev>
-In-Reply-To: <194019@nixpkgs.nixlore.dev>
-References: <194019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.starlette: 0.20.4 -> 0.21.0
+Date: Tue, 04 Oct 2022 13:29:55 +0000
+Message-ID: <193923.r1129935214@nixpkgs.nixlore.dev>
+In-Reply-To: <193923@nixpkgs.nixlore.dev>
+References: <193923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#issuecomment-1266978083
-X-GitHub-Login: brendanreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193923#pullrequestreview-1129935214
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+Approved.
 
-Fixed, I think I misunderstood and assumed the correctly formatted commit message would get added when the PR would get squashed + merged, force of habit I think. Thank you for the thorough review!
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
