@@ -1,42 +1,44 @@
 From: "Eliza Velasquez" <4576666+elizagamedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] anki-bin: fix SSL errors in certain addons
-Date: Tue, 04 Oct 2022 02:06:55 +0000
-Message-ID: <194335.patch.2b949792b7bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] anki-bin: change SSL cert path to cacert package
+Date: Tue, 04 Oct 2022 02:06:56 +0000
+Message-ID: <194335.patch.6eb758422ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <194335@nixpkgs.nixlore.dev>
 References: <194335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194335/commits/2b949792b7bc035435e9bc873c28c9602599df26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194335/commits/6eb758422ca70f6b11f15268b0357cd82ccd558b
 X-GitHub-Login: elizagamedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the Anki addons I've used [1] encounters SSL cert verification
-errors when ran on NixOS. The issue seems to be an interaction between
-the URL request library the addon uses and the state of the FHS
-environment.
-
-Exporting `SSL_CERT_FILE` to point to the /etc-wide SSL file seems to
-fix the issue. This seems to me on the surface to be a very non-nix way
-of approaching the issue, however, ca.nix [2] seemingly implies to me
-that this usage is OK and expected by certain software.
-
-[1] https://ankiweb.net/shared/info/858591644
-[2] https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/ca.nix
 ---
- pkgs/games/anki/bin.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/games/anki/bin.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 45ec432dc7ba..a124dd9d40fd 100644
+index a124dd9d40fd..895ab1ffda2e 100644
 --- a/pkgs/games/anki/bin.nix
 +++ b/pkgs/games/anki/bin.nix
-@@ -58,6 +58,7 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg, zstd }:
++{ fetchurl, stdenv, lib, buildFHSUserEnv, appimageTools, writeShellScript, anki, undmg, zstd, cacert }:
+ 
+ let
+   pname = "anki-bin";
+@@ -57,8 +57,14 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
+   # Dependencies of anki
    targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
  
++  # The run script tests several well-known paths for CA bundles and sets
++  # SSL_CERT_FILE accordingly to the first one it finds. This is done to work
++  # around a bug in certain Anki addons that arises due to an interaction Nix.
++  # See #194335.
    runScript = writeShellScript "anki-wrapper.sh" ''
-+    export SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt
+-    export SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt
++    if [ ! -v SSL_CERT_FILE ]; then
++      export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
++    fi
      exec ${unpacked}/bin/anki
    '';
  
