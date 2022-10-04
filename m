@@ -1,32 +1,23 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perf: Remove the quadratic behavior in haskellPackages.ghcWithPackages
-Date: Tue, 04 Oct 2022 15:03:45 +0000
-Message-ID: <194391.c1267147758@nixpkgs.nixlore.dev>
-In-Reply-To: <194391@nixpkgs.nixlore.dev>
-References: <194391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maigret: 0.4.3 -> 0.4.4
+Date: Tue, 04 Oct 2022 15:06:20 +0000
+Message-ID: <194216.rc986997685@nixpkgs.nixlore.dev>
+In-Reply-To: <194216.rc986900504@nixpkgs.nixlore.dev>
+References: <194216@nixpkgs.nixlore.dev> <194216.rc986900504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194391#issuecomment-1267147758
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194216#discussion_r986997685
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests should now pass (at least they pass locally).
+> diff --git a/pkgs/tools/security/maigret/default.nix b/pkgs/tools/security/maigret/default.nix
+> @@ -82,6 +79,8 @@ python3.pkgs.buildPythonApplication rec {
+>      "test_pdf_report"
+>      "test_self_check_db_negative_enabled"
+>      "test_self_check_db_positive_enable"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    "test_asyncio_progressbar_executor"
 
-As suggested by @FRidh, I replaced the `lib.closePropagation` by the new implementation (with a conditional based on the existence of `builtins.genericClosure`).
-
-Looks like the behavior should be highly similar, except for the ordering of the results. There are not much usage of this function:
-
-```
-nixos/modules/services/audio/mopidy.nix:    paths = closePropagation cfg.extensionPackages;
-pkgs/applications/editors/eclipse/default.nix:            filter (x: x ? isEclipsePlugin) (closePropagation plugins);
-pkgs/development/compilers/yosys/default.nix:      paths = lib.closePropagation plugins;
-pkgs/development/haskell-modules/hoogle.nix:  docPackages = lib.closePropagation
-pkgs/development/haskell-modules/with-packages-wrapper.nix:  paths         = lib.filter (x: x ? isHaskellLibrary) (lib.closePropagation packages);
-pkgs/development/idris-modules/with-packages.nix:let paths = lib.closePropagation packages;
-pkgs/development/tools/misc/hydra/unstable.nix:    paths = with perlPackages; lib.closePropagation
-pkgs/top-level/perl-packages.nix:  makeFullPerlPath = deps: makePerlPath (lib.misc.closePropagation deps);
-```
-
-A quick look makes me think that we may be safe to do this change on the complete nixpkgs. However it may trigger a massive rebuild, so perhaps it should be merged to another branch. What do you think?
+Done, you are right it definitely needed a comment!
