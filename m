@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MaeIsBad" <MaeIsBad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-remote: fix build with neovim 0.8
-Date: Tue, 04 Oct 2022 08:59:09 +0000
-Message-ID: <194108.merged.1664873949@nixpkgs.nixlore.dev>
-In-Reply-To: <194108@nixpkgs.nixlore.dev>
-References: <194108@nixpkgs.nixlore.dev>
+Subject: Re: Mono being built from source when adding steam run to `environment.systemPackages`
+Date: Tue, 04 Oct 2022 09:02:13 +0000
+Message-ID: <194087.c1266629408@nixpkgs.nixlore.dev>
+In-Reply-To: <194087@nixpkgs.nixlore.dev>
+References: <194087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194108
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194087#issuecomment-1266629408
+X-GitHub-Login: MaeIsBad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9af66562a3e2316eef4d021f231a9e9e77e2be2.
+Looks like pkgs.i686Linux.mono wasn't built by hydra for whatever reason
