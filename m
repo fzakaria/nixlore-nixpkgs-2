@@ -1,25 +1,29 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildDotnetModule: allow fetching dependencies at compile time
-Date: Tue, 04 Oct 2022 07:02:21 +0000
-Message-ID: <162548.rc986499979@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 07:03:21 +0000
+Message-ID: <162548.rc986500691@nixpkgs.nixlore.dev>
 In-Reply-To: <162548.patch.bfe6e8baa318@nixpkgs.nixlore.dev>
 References: <162548@nixpkgs.nixlore.dev> <162548.patch.bfe6e8baa318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#discussion_r986499979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#discussion_r986500691
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -34,7 +34,7 @@ mkShell {
->  }
->  ```
+> @@ -71,8 +71,9 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
 >  
-> -This will produce a dotnet installation that has the dotnet 3.1, 3.0, and 2.1 sdk. The first sdk listed will have it's cli utility present in the resulting environment. Example info output:
-> +This will produce a dotnet installation that has the dotnet 3.1, 3.0, and 2.1 sdk. The first sdk listed will have its cli utility present in the resulting environment. Example info output:
+>  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
+>  
+> -* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
+> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. This file can also be generated manually using `nuget-to-nix` tool, which is available in nixpkgs. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
+> +* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be a list of multiple projects as well.
+> +* `nugetSha256` is used to specify the hash of the generated nix-compatible lockfile containing all Nuget dependencies. This depends on no floating version ranges being requested upstream, as we cannot deterministically fetch those. If any unstable version range is requested, an error will be thrown and you will need to use `nugetDeps` instead. This option is mutually exclusive with the `nugetDeps` attribute.
 
 ```suggestion
-This will produce a dotnet installation that has the dotnet 3.1, 3.0, and 2.1 SDK. The first SDK listed will have its CLI utility present in the resulting environment. Example info output:
+* `nugetSha256` is used to specify the hash of the generated Nix-compatible lockfile containing all NuGet dependencies.
+
+  This requires that no floating version ranges are requested upstream, as we cannot deterministically fetch those. If any unstable version range is requested, an error will be thrown and you will need to use `nugetDeps` instead. This option is mutually exclusive with the `nugetDeps` attribute.
 ```
