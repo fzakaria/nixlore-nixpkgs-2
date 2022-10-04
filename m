@@ -1,22 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Tue, 04 Oct 2022 22:56:44 +0000
-Message-ID: <194479.c1267693281@nixpkgs.nixlore.dev>
-In-Reply-To: <194479@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb: build with Go 1.18 instead of 1.17
+Date: Tue, 04 Oct 2022 23:01:02 +0000
+Message-ID: <194495.c1267696306@nixpkgs.nixlore.dev>
+In-Reply-To: <194495@nixpkgs.nixlore.dev>
+References: <194495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#issuecomment-1267693281
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194495#issuecomment-1267696306
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In other words: do I really need to update the platforms of qutebrowser to x84_64-linux (when enableWideVine is true)?
+From what I see in the release notes here https://docs.influxdata.com/enterprise_influxdb/v1.10/about-the-project/release-notes-changelog/#maintenance-updates we probably needs at least 1.10.0.
 
-Nothing stops you from writing 
-```
-  platforms = if enableWideVine
-                then [ "x86_64-linux" ]
-                else backendPackage.meta.platforms
-```
+I tried the upgrade but it looks like we need the flux library like for the InfluxDB 2 so we will need to a bit a refactoring if upgrading is what we want.
+
+For the time being I marked the package as broken on Darwin.
