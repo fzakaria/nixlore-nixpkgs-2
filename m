@@ -1,19 +1,17 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
-Date: Tue, 04 Oct 2022 07:40:47 +0000
-Message-ID: <194125.c1266532732@nixpkgs.nixlore.dev>
-In-Reply-To: <194125@nixpkgs.nixlore.dev>
-References: <194125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] python3Packages.protobuf: fix drv version
+Date: Tue, 04 Oct 2022 07:40:48 +0000
+Message-ID: <194111.r1129435218@nixpkgs.nixlore.dev>
+In-Reply-To: <194111@nixpkgs.nixlore.dev>
+References: <194111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#issuecomment-1266532732
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111#pullrequestreview-1129435218
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- mediathekview
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
