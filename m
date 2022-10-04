@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] allow fetchpatch everywhere, without restrictions
-Date: Tue, 04 Oct 2022 08:12:14 +0000
-Message-ID: <188587.c1266564988@nixpkgs.nixlore.dev>
-In-Reply-To: <188587@nixpkgs.nixlore.dev>
-References: <188587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: make it possible to use the existing backup cache for prune/check
+Date: Tue, 04 Oct 2022 14:06:15 +0000
+Message-ID: <188881.r1130002651@nixpkgs.nixlore.dev>
+In-Reply-To: <188881@nixpkgs.nixlore.dev>
+References: <188881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188587#issuecomment-1266564988
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188881#pullrequestreview-1130002651
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I should draftify this until/if impure-derivations is stabilized.
+Approved.
 
-That may be years in the future, when this patch no longer applies, but I'm cool with that.  I just wanted to prove that this was possible.
+Reviewed-by: otavio <otavio@users.noreply.github.com>
