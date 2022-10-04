@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix typo
-Date: Tue, 04 Oct 2022 22:14:52 +0000
-Message-ID: <194485.merged.1664921692@nixpkgs.nixlore.dev>
-In-Reply-To: <194485@nixpkgs.nixlore.dev>
-References: <194485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rain: build with Go 1.18 instead of 1.17
+Date: Tue, 04 Oct 2022 22:17:01 +0000
+Message-ID: <194497.merged.1664921821@nixpkgs.nixlore.dev>
+In-Reply-To: <194497@nixpkgs.nixlore.dev>
+References: <194497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194485
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194497
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 458a388a616d6ce1f263daee60fa2e60a994d7cc.
+Merged into master as 5662a3075747515e6e1cb5662cb3fa67f8314f10.
