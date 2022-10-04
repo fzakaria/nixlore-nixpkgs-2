@@ -1,40 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.297.0 -> 2.298.2
-Date: Tue, 04 Oct 2022 23:50:52 +0000
-Message-ID: <194521.patch.f2b12f6dfae0@nixpkgs.nixlore.dev>
-In-Reply-To: <194521@nixpkgs.nixlore.dev>
-References: <194521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
+Date: Tue, 04 Oct 2022 23:58:03 +0000
+Message-ID: <194479.rc987421204@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194521/commits/f2b12f6dfae012dd80f016a1f7c2a9ef7f2c3c5e
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987421204
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -123,14 +125,15 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+> [...]
+>      )
+>    '';
+>  
+>    meta = with lib; {
+>      homepage    = "https://github.com/The-Compiler/qutebrowser";
+>      description = "Keyboard-focused browser with a minimal GUI";
+> -    license     = licenses.gpl3Plus;
+> +    license     = if enableWideVine then licenses.unfree else licenses.gpl3Plus;
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 0bfa68e8e30a..928d52dd6bc8 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -46,7 +46,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.297.0";
-+  version = "2.298.2";
- 
-   inherit sdkSource;
- 
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-Bp8uNBnjhP3AR29N7C4cPmOp6FeJ+zny4+5Gmn/PGTA=";
-+    hash = "sha256-ejYNuaijUOG3czW+7i4UmR+ysDnZwXXmS3V8INqeeTg=";
-   };
- 
-   nativeBuildInputs = [
+I'm not sure if this is right: qutebrowser is GPL3+ and the fact that you can dynamically load some proprietary object at runtime shouldn't change that.
+
+However you could say that this package would be distributing a proprietary library along with qutebrowser: this is not allowed by the GPL unless either it has an exception clause specifically for this library or the library is a "System Library", which is probably not this case.
+
+This sort of mess is why I generally don't want anything to do with proprietary software.
