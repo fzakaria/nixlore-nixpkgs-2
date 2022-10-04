@@ -1,47 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wxPython4_0: fix build
-Date: Tue, 04 Oct 2022 12:07:28 +0000
-Message-ID: <194404.patch.1dc15d94243d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wxPython4_1: fix build
+Date: Tue, 04 Oct 2022 12:07:29 +0000
+Message-ID: <194404.patch.f29b2fc6fd64@nixpkgs.nixlore.dev>
 In-Reply-To: <194404@nixpkgs.nixlore.dev>
 References: <194404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194404/commits/1dc15d94243d7cf27344aa9b76b2d14af9685850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194404/commits/f29b2fc6fd644cb3b582bafd75b6ee79d9511723
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wxPython/4.0.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/wxPython/4.1.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-index 3a86ef4c6390..9b4dcd5e6b48 100644
---- a/pkgs/development/python-modules/wxPython/4.0.nix
-+++ b/pkgs/development/python-modules/wxPython/4.0.nix
+diff --git a/pkgs/development/python-modules/wxPython/4.1.nix b/pkgs/development/python-modules/wxPython/4.1.nix
+index 94fb10f113b3..afe961f7323b 100644
+--- a/pkgs/development/python-modules/wxPython/4.1.nix
++++ b/pkgs/development/python-modules/wxPython/4.1.nix
 @@ -2,6 +2,7 @@
  , stdenv
- , buildPythonPackage
  , fetchPypi
+ , buildPythonPackage
 +, setuptools
- , pkg-config
  , which
- , cairo
-@@ -25,6 +26,7 @@
- buildPythonPackage rec {
+ , pkg-config
+ , python
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
    pname = "wxPython";
-   version = "4.0.7.post2";
+   version = "4.1.1";
+   disabled = isPy27;
 +  format = "other";
  
    src = fetchPypi {
      inherit pname version;
-@@ -33,7 +35,7 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
--  nativeBuildInputs = [ pkg-config which doxygen ]
-+  nativeBuildInputs = [ pkg-config which doxygen setuptools ]
-   ++ (if stdenv.isDarwin then [ wxmac ] else [ wxGTK ]);
- 
-   buildInputs = [ ncurses libintl ]
+@@ -48,6 +50,7 @@ buildPythonPackage rec {
+     doxygen
+     wxGTK.gtk
+     pkg-config
++    setuptools
+   ] ++ lib.optionals stdenv.isLinux [
+     autoPatchelfHook
+   ];
