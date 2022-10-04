@@ -1,34 +1,32 @@
-From: "aryeh-looker" <aryeh-looker@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cmake 2.8.12
-Date: Tue, 04 Oct 2022 23:01:35 +0000
-Message-ID: <194513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
+Date: Tue, 04 Oct 2022 23:03:28 +0000
+Message-ID: <194479.rc987398175@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.patch.7d44e664ca57@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.patch.7d44e664ca57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194513
-X-GitHub-Login: aryeh-looker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987398175
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-CMake is an open-source, cross-platform family of tools designed to build, test and package software. CMake is used to control the software compilation process using simple platform and compiler independent configuration files, and generate native makefiles and workspaces that can be used in the compiler environment of your choice. The suite of CMake tools were created by Kitware in response to the need for a powerful, cross-platform build environment for open-source projects such as ITK and VTK.
+> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  src = fetchzip {
+> +    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
+> +    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
+> +    stripRoot = false;
+> +  };
+> +
+> +  installPhase = ''
+> +    install -vD manifest.json $out/share/google/chrome/WidevineCdm/manifest.json
 
-**More info**
-Support for cmake 2.8.12 and lower is being deprecated; thus having an older release available would allow for compilation of older packages
-```
-CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
-  Compatibility with CMake < 2.8.12 will be removed from a future version of
-  CMake.
+There isn't really a good reason to have all these subpaths. We can just dump it in lib.
 
-  Update the VERSION argument <min> value or use a ...<max> suffix to tell
-  CMake that the project does not need compatibility with older versions.
-```
-**Metadata**
+I have a minimal version of this derivation here for example:
+https://github.com/nrdxp/nrdos/blob/master/src/display/packages/widevine.nix
 
-* homepage URL: https://cmake.org/
-* source URL: https://cmake.org/download/
-* license: BSD 3-clause
-* platforms: linux amd64/x86_64
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194513
+And it works just fine
