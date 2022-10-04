@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renderdoc: 1.18 -> 1.19 +
-Date: Mon, 19 Sep 2022 23:23:35 +0000
-Message-ID: <166727.c1251670256@nixpkgs.nixlore.dev>
-In-Reply-To: <166727@nixpkgs.nixlore.dev>
-References: <166727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package mwptools
+Date: Tue, 04 Oct 2022 09:44:54 +0000
+Message-ID: <166862.c1266683119@nixpkgs.nixlore.dev>
+In-Reply-To: <166862@nixpkgs.nixlore.dev>
+References: <166862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166727#issuecomment-1251670256
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166862#issuecomment-1266683119
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Please, consider using `paho-mqtt-c` from https://github.com/NixOS/nixpkgs/pull/194375 after it will be merged.
