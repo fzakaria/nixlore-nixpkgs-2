@@ -1,43 +1,84 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "Jules Lamur" <contact@juleslamur.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] configure widevine for qutebrowser
-Date: Tue, 04 Oct 2022 20:06:55 +0000
-Message-ID: <194479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] widevine-cdm: init at 4.10.2449.0
+Date: Tue, 04 Oct 2022 20:06:56 +0000
+Message-ID: <194479.patch.7d44e664ca57@nixpkgs.nixlore.dev>
+In-Reply-To: <194479@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479/commits/7d44e664ca57801509881a165e8b7ac2ce0c2c23
 X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-1. The package `vivaldi-widevine` has been reused to create a new package `widevine-cdm`. To maintain backward-compatibility, the `vivaldi-widevine` package has been transformed to a derivation that is built on top of `widevine-cdm` by using `overrideAttrs`.
-
-2. `qutebrowser`, when the new option `enableWideVine` is enabled, uses the package `widevine-cdm`. I tried to imitate what was done for `chromium`: I used the same option name and the license of the whole package is now unfree when widevine is enabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194479
-base-commit: 2196a95e686f11c66ccdcee13183e9b9d10d7886
+ maintainers/maintainer-list.nix               |  9 +++++++
+ .../networking/browsers/misc/widevine-cdm.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6019bf4d7117..3e5cefc356cd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6397,6 +6397,15 @@
+     githubId = 1204734;
+     name = "Emil Karlson";
+   };
++  jlamur = {
++    email = "contact@juleslamur.fr";
++    github = "jlamur";
++    githubId = 7054317;
++    name = "Jules Lamur";
++    keys = [{
++      fingerprint = "B768 6CD7 451A 650D 9C54  4204 6710 CF0C 1CBD 7762";
++    }];
++  };
+   jlesquembre = {
+     email = "jl@lafuente.me";
+     github = "jlesquembre";
+diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+new file mode 100644
+index 000000000000..41021cfdaa7c
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchzip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "widevine-cdm";
++  version = "4.10.2449.0";
++
++  src = fetchzip {
++    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
++    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
++    stripRoot = false;
++  };
++
++  installPhase = ''
++    install -vD libwidevinecdm.so $out/libwidevinecdm.so
++  '';
++
++  meta = with lib; {
++    description = "Widevine CDM";
++    homepage = "https://www.widevine.com";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ jlamur ];
++    platforms   = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55321d2458e8..cb963aee7d16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37651,4 +37651,6 @@ with pkgs;
+   swaysettings = callPackage ../applications/misc/swaysettings { };
+ 
+   aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
++
++  widevine-cdm = callPackage ../applications/networking/browsers/misc/widevine-cdm.nix { };
+ }
