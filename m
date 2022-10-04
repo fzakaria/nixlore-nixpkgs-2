@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Mon, 03 Oct 2022 23:26:36 +0000
-Message-ID: <172736.rc986313167@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.rc872059199@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.rc872059199@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 14:11:14 +0000
+Message-ID: <172736.rc986920254@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r986313167
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r986920254
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -994,4 +996,177 @@ rec {
-> [...]
+> diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
+> @@ -394,3 +394,114 @@ buildImage {
+>    };
+>  }
+>  ```
 > +
-> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1040-L1044
-> +          NIX_STORE = storeDir;
+> +## buildNixShellImage {#ssec-pkgs-dockerTools-buildNixShellImage}
 > +
-> +          # https://github.com/NixOS/nix/blob/2.8.0/src/libstore/build/local-derivation-goal.cc#L1046-L1047
-> +          # TODO: Make configurable?
-> +          NIX_BUILD_CORES = "1";
-> +
+> +Create a Docker image that sets up the `nix-shell` environment of a derivation. With Docker, this environment is similarly sandboxed as if the derivation were built with `nix-build`, with a major difference being that access to the internet is allowed. It additionally also behaves like an interactive `nix-shell`, running things like `shellHook` and setting an interactive prompt. If the derivation is fully buildable (i.e. `nix-build` can be used on it), running `buildDerivation` inside such a Docker image will build the derivation, with all its outputs being available in the correct `/nix/store` paths, pointed to by the respective environment variables like `$out`, etc.
 
-Users can't directly customize the `Env`, but they can set an environment variable as a derivation attribute, which would do the job. I think this currently works all as expected.
+_similar - as if_ is a bit too strong. This (like `nix-shell`) is another multi-purpose tool that compromises accuracy for utility. We can strive to make it similar, but succeeding is counter to the other goals.
+
+```suggestion
+Create a Docker image that sets up an environment similar to that of running `nix-shell` on a derivation. When run in Docker, this environment somewhat resembles the Nix sandbox typically used by `nix-build`, with a major difference being that access to the internet is allowed. It additionally also behaves like an interactive `nix-shell`, running things like `shellHook` and setting an interactive prompt. If the derivation is fully buildable (i.e. `nix-build` can be used on it), running `buildDerivation` inside such a Docker image will build the derivation, with all its outputs being available in the correct `/nix/store` paths, pointed to by the respective environment variables like `$out`, etc.
+```
