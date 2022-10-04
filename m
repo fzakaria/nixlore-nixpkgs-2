@@ -1,39 +1,72 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] openssh: 9.0p1 -> 9.1p1
-Date: Tue, 04 Oct 2022 10:55:22 +0000
-Message-ID: <194395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: 9.0p1 -> 9.1p1
+Date: Tue, 04 Oct 2022 10:55:23 +0000
+Message-ID: <194395.patch.a13e1e6277d5@nixpkgs.nixlore.dev>
+In-Reply-To: <194395@nixpkgs.nixlore.dev>
+References: <194395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194395/commits/a13e1e6277d561ea3bcaa30782fd2f81dbcf7756
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194395
-base-commit: 520f8b85819375518e8903b7de979941b7295b31
+ .../manual/from_md/release-notes/rl-2211.section.xml   | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md      |  2 ++
+ pkgs/tools/networking/openssh/default.nix              |  4 ++--
+ 3 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index ad08caf3ce5c..dca3cb33904c 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -436,6 +436,16 @@
+           future Git update without notice.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>openssh</literal> was updated to version 9.1,
++          disabling the generation of DSA keys when using
++          <literal>ssh-keygen -A</literal> as they are insecure. Also,
++          <literal>SetEnv</literal> directives in
++          <literal>ssh_config</literal> and
++          <literal>sshd_config</literal> are now first-match-wins
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>bsp-layout</literal> no longer uses the command
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 85c35b993ac4..517d5d9fa843 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -147,6 +147,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - The `fetchgit` fetcher now uses [cone mode](https://www.git-scm.com/docs/git-sparse-checkout/2.37.0#_internalscone_mode_handling) by default for sparse checkouts. [Non-cone mode](https://www.git-scm.com/docs/git-sparse-checkout/2.37.0#_internalsnon_cone_problems) can be enabled by passing `nonConeMode = true`, but note that non-cone mode is deprecated and this option may be removed alongside a future Git update without notice.
+ 
++- `openssh` was updated to version 9.1, disabling the generation of DSA keys when using `ssh-keygen -A` as they are insecure. Also, `SetEnv` directives in `ssh_config` and `sshd_config` are now first-match-wins
++
+ - `bsp-layout` no longer uses the command `cycle` to switch to other window layouts, as it got replaced by the commands `previous` and `next`.
+ 
+ - The Barco ClickShare driver/client package `pkgs.clickshare-csc1` and the option `programs.clickshare-csc1.enable` have been removed,
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 55aec86bee57..7a2be129b8dd 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -6,11 +6,11 @@ in
+ 
+   openssh = common rec {
+     pname = "openssh";
+-    version = "9.0p1";
++    version = "9.1p1";
+ 
+     src = fetchurl {
+       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
+-      sha256 = "12m2f9czvgmi7akp7xah6y7mrrpi280a3ksk47iwr7hy2q1475q3";
++      hash = "sha256-GfhQCcfj4jeH8CNvuxV4OSq01L+fjsX+a8HNfov90og=";
+     };
+ 
+     extraPatches = [ ./ssh-keysign-8.5.patch ];
