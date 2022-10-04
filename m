@@ -1,17 +1,16 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: Patch op-ssh-sign to work
-Date: Tue, 04 Oct 2022 13:45:51 +0000
-Message-ID: <193454.c1267026800@nixpkgs.nixlore.dev>
-In-Reply-To: <193454@nixpkgs.nixlore.dev>
-References: <193454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update poetry2nix and nixops_unstable
+Date: Tue, 04 Oct 2022 13:50:19 +0000
+Message-ID: <193552.c1267033224@nixpkgs.nixlore.dev>
+In-Reply-To: <193552@nixpkgs.nixlore.dev>
+References: <193552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193454#issuecomment-1267026800
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193552#issuecomment-1267033224
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's also `1Password-HIDHelper`, I'm unclear on its purpose or functionality. We do not currently wrap it.
-
-Good question, can't find sth. about it - maybe @savannidgerinel could help out on this?
+I did get a successful build out of this, but it seems that master has regressed since the fork point of this PR.
+Releasing poetry2nix before mentioned fixes get in would be inappropriate, so this PR should wait for a compatible poetry2nix release, at which point its commits seem rather useless.
