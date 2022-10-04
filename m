@@ -1,37 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.twilio: add cryptography to checkInputs
-Date: Tue, 04 Oct 2022 23:01:12 +0000
-Message-ID: <194512.patch.47beb82a3a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.flask-jwt-extended: set up optional-dependencies
+Date: Tue, 04 Oct 2022 23:01:13 +0000
+Message-ID: <194512.patch.8c79604a2ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <194512@nixpkgs.nixlore.dev>
 References: <194512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512/commits/47beb82a3a6979d4414fd1d9889956513071b385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512/commits/8c79604a2ca80f63fa18c96dec085b6ffa1c8ecb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twilio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/flask-jwt-extended/default.nix         | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index b5ce76c79888..eba5ba75747d 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/development/python-modules/flask-jwt-extended/default.nix b/pkgs/development/python-modules/flask-jwt-extended/default.nix
+index 3764cc36cb0f..464894e9cfdd 100644
+--- a/pkgs/development/python-modules/flask-jwt-extended/default.nix
++++ b/pkgs/development/python-modules/flask-jwt-extended/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
+ , fetchPypi
 +, cryptography
- , django
- , fetchFromGitHub
- , mock
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
+ , flask
+ , pyjwt
+ , pytestCheckHook
+@@ -29,9 +30,14 @@ buildPythonPackage rec {
+     werkzeug
    ];
  
-   checkInputs = [
++  passthru.optional-dependencies.asymmetric_crypto = [
 +    cryptography
-     django
-     mock
-     multidict
++  ];
++
+   checkInputs = [
+     pytestCheckHook
+-  ];
++  ]
++  ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "flask_jwt_extended"
