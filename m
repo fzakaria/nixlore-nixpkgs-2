@@ -1,25 +1,29 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Tue, 04 Oct 2022 23:31:47 +0000
-Message-ID: <194479.c1267718706@nixpkgs.nixlore.dev>
-In-Reply-To: <194479@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntfy-sh: build and package web UI and docs
+Date: Tue, 04 Oct 2022 23:42:50 +0000
+Message-ID: <194238.rc987415449@nixpkgs.nixlore.dev>
+In-Reply-To: <194238.rc987227377@nixpkgs.nixlore.dev>
+References: <194238@nixpkgs.nixlore.dev> <194238.rc987227377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#issuecomment-1267718706
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194238#discussion_r987415449
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > In other words: do I really need to update the platforms of qutebrowser to x84_64-linux (when enableWideVine is true)?
-> 
-> Nothing stops you from writing
-> 
-> ```
->   platforms = if enableWideVine
->                 then [ "x86_64-linux" ]
->                 else backendPackage.meta.platforms
-> ```
+> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+> @@ -15,8 +21,19 @@ buildGoModule rec {
+> [...]
+> +    python3
+> +    python3Packages.mkdocs-material
+> +    python3Packages.mkdocs-minify
+> +  ];
+> +
+>    preBuild = ''
+> -    make cli-deps-static-sites
+> +    sed -i 's# /bin/echo# echo#' Makefile
 
-That is done.
+I don't really have a preference.
+
+An even better solution would be to remove this upstream -- there's no benefit to hardcoding `/bin/echo` over using it from PATH in that context. Feel free to PR yourself, or if you don't want to, I'm happy to :)
