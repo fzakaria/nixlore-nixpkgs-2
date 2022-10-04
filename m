@@ -1,15 +1,22 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix buildVimPlugin to use pname instead of name
-Date: Tue, 04 Oct 2022 10:39:22 +0000
-Message-ID: <194065.c1266750070@nixpkgs.nixlore.dev>
-In-Reply-To: <194065@nixpkgs.nixlore.dev>
-References: <194065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dlib: split name to pname&version
+Date: Tue, 04 Oct 2022 10:40:50 +0000
+Message-ID: <194382.c1266751692@nixpkgs.nixlore.dev>
+In-Reply-To: <194382@nixpkgs.nixlore.dev>
+References: <194382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194065#issuecomment-1266750070
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194382#issuecomment-1266751692
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So is this what we want? change the API of the function to take `pname` and not `name`?
+Result of `nixpkgs-review pr 194382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.dlib
+- python310Packages.face_recognition
+- python39Packages.dlib
+- python39Packages.face_recognition
