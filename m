@@ -1,41 +1,79 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [staging-next] Various python fixes
-Date: Tue, 04 Oct 2022 23:01:05 +0000
-Message-ID: <194512@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.pyjwt: Update various packaging details
+Date: Tue, 04 Oct 2022 23:01:06 +0000
+Message-ID: <194512.patch.d180f4424d6b@nixpkgs.nixlore.dev>
+In-Reply-To: <194512@nixpkgs.nixlore.dev>
+References: <194512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512/commits/d180f4424d6bbda867afdfbb754a0ba6d6fc066c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See individual commit messages for changes.
+- Use pyproject format
+- Remove obsolete types-cryptography dependency
+- Expose optional crypto dependencies
+- Generate documentation
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unbreaks the django-allauth build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194512
-base-commit: 253ca4957d2e59a4d44ea47705c42629b2e133dd
+ .../python-modules/pyjwt/default.nix          | 25 +++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index 68659555ff1c..54df7457a35c 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -2,13 +2,19 @@
+ , buildPythonPackage
+ , fetchPypi
+ , cryptography
++, types-cryptography
+ , pytestCheckHook
+ , pythonOlder
++, sphinxHook
++, sphinx-rtd-theme
++, zope_interface
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyjwt";
+   version = "2.5.0";
++  format = "pyproject";
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+@@ -17,13 +23,28 @@ buildPythonPackage rec {
+     sha256 = "sha256-53q4lICQXYaZhEKsV4jzUzP6hfZQR6U0rcOO3zyI/Ds=";
+   };
+ 
+-  propagatedBuildInputs = [
++  postPatch = ''
++    sed -i '/types-cryptography/d' setup.cfg
++  '';
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    sphinxHook
++    sphinx-rtd-theme
++    zope_interface
++  ];
++
++  passthru.optional-dependencies.crypto = [
+     cryptography
+   ];
+ 
+   checkInputs = [
+     pytestCheckHook
+-  ];
++  ] ++ (lib.flatten (lib.attrValues passthru.optional-dependencies));
+ 
+   pythonImportsCheck = [ "jwt" ];
+ 
