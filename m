@@ -1,22 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avogadro2: 1.95.1 -> 1.97.0
-Date: Tue, 04 Oct 2022 14:11:33 +0000
-Message-ID: <194421.rc986920684@nixpkgs.nixlore.dev>
-In-Reply-To: <194421@nixpkgs.nixlore.dev>
-References: <194421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elk6: remove
+Date: Tue, 04 Oct 2022 14:12:43 +0000
+Message-ID: <194420.rc986922142@nixpkgs.nixlore.dev>
+In-Reply-To: <194420.patch.3acb3d73ae12@nixpkgs.nixlore.dev>
+References: <194420@nixpkgs.nixlore.dev> <194420.patch.3acb3d73ae12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194421#discussion_r986920684
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194420#discussion_r986922142
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix b/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix
-> @@ -2,13 +2,13 @@
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -305,6 +305,7 @@ mapAliases ({
+>    ec2_api_tools = ec2-api-tools; # Added 2021-10-08
+>    ec2-utils = amazon-ec2-utils; # Added 2022-02-01
 >  
->  stdenv.mkDerivation rec {
->    pname = "mmtf-cpp";
-> -  version = "1.0.0";
+> +  elasticsearch-oss = throw "elasticsearch-oss has been removed because nixpkgs currently only has the unfree version of elasticsearch7"; # Added 2022-10-04
 
-`mmtf-cpp` has been removed from the avogadro package (see above). Why its update then in this PR?
+Looks like there is no free variant anymore. Both elastic license and server side public license are unfree.
+
+https://www.elastic.co/pricing/faq/licensing
