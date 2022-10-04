@@ -1,43 +1,42 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ghostscript:_use_xorg.*_packages_directly_instead_o?= =?utf-8?q?f_xlibsWrapper_ind=E2=80=A6?=
-Date: Tue, 04 Oct 2022 19:00:31 +0000
-Message-ID: <194462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Tue, 04 Oct 2022 19:00:32 +0000
+Message-ID: <194462.patch.051228cee406@nixpkgs.nixlore.dev>
+In-Reply-To: <194462@nixpkgs.nixlore.dev>
+References: <194462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194462/commits/051228cee40636904597fa0251cc7772b2b3cb34
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…irection
-
-Validated as no change in `out`, `man`, `doc` outputs with diffoscope on `ghostscript` expression.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Validated as no change in `out`, `man`, `doc` outputs with diffoscope on
+`ghostscript` expression.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194462
-base-commit: 9b630a260009b9eaa3a57066e810f232a89ea667
+ pkgs/misc/ghostscript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 28344c3fc5a3..922941c55e8d 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -2,7 +2,7 @@
+ , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
+ , libiconv, ijs, lcms2, callPackage, bash, buildPackages, openjpeg
+ , cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups
+-, x11Support ? cupsSupport, xlibsWrapper # with CUPS, X11 only adds very little
++, x11Support ? cupsSupport, xorg # with CUPS, X11 only adds very little
+ }:
+ 
+ let
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+     libjpeg libpng libtiff freetype fontconfig libpaper jbig2dec
+     libiconv ijs lcms2 bash openjpeg
+   ]
+-  ++ lib.optional x11Support xlibsWrapper
++  ++ lib.optionals x11Support [ xorg.libICE xorg.libX11 xorg.libXext xorg.libXt ]
+   ++ lib.optional cupsSupport cups
+   ;
+ 
