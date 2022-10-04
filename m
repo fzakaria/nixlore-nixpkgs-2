@@ -1,41 +1,31 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Draft: pysc2: 1.2 -> 4.0
-Date: Tue, 04 Oct 2022 11:41:31 +0000
-Message-ID: <194403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sc2-headless: update hash
+Date: Tue, 04 Oct 2022 11:41:32 +0000
+Message-ID: <194403.patch.be47d5f3f660@nixpkgs.nixlore.dev>
+In-Reply-To: <194403@nixpkgs.nixlore.dev>
+References: <194403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194403/commits/be47d5f3f660bc233a5994d0ee5a8a6a8da3fb95
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Still WIP, need to package `dm_env`, `s2protocol` and `sk-video`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194403
-base-commit: d0637e1a25b7aa04a123d98cff471420d84aa1fe
+ .../science/machine-learning/sc2-headless/default.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/machine-learning/sc2-headless/default.nix b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+index d96d71695e75..dee13b9e9258 100644
+--- a/pkgs/applications/science/machine-learning/sc2-headless/default.nix
++++ b/pkgs/applications/science/machine-learning/sc2-headless/default.nix
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://blzdistsc2-a.akamaihd.net/Linux/SC2.${version}.zip";
+-    sha256 = "0q1ry9bd3dm8y4hvh57yfq7s05hl2k2sxi2wsl6h0r3w690v1kdd";
++    hash = "sha256-YITktcED94PEnVrJFp3Hvm+Q48y2RRK5lGBOCSI3gXc=";
+   };
+ 
+   unpackCmd = ''
