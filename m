@@ -1,41 +1,71 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.rec-def: Unbreak
-Date: Tue, 04 Oct 2022 09:58:06 +0000
-Message-ID: <194386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.rec-def: Unbreak
+Date: Tue, 04 Oct 2022 09:58:07 +0000
+Message-ID: <194386.patch.5ff268a184fa@nixpkgs.nixlore.dev>
+In-Reply-To: <194386@nixpkgs.nixlore.dev>
+References: <194386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194386/commits/5ff268a184fa41ee6c9cf337975fbdec62f8481e
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-unbreak by using newer tasty-dejafu
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194386
-base-commit: ed251f3eb422e9013b8cce924c5f91c6cb3929de
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 +--
+ 4 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 5945737a1530..1f056ac25ef3 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2586,4 +2586,7 @@ in {
+     url = "https://github.com/hackage-trustees/text-format/pull/4/commits/949383aa053497b8c251219c10506136c29b4d32.patch";
+     sha256 = "QzpZ7lDedsz1mZcq6DL4x7LBnn58rx70+ZVvPh9shRo=";
+   }) super.text-format;
++
++  # 2022-10-04: Needs newer tasty-dejafu than (currently) in stackage
++  rec-def = super.rec-def.override { tasty-dejafu = self.tasty-dejafu_2_1_0_0; };
+ })
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 91d8f697b4f8..05d505ec74ff 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4220,7 +4220,6 @@ broken-packages:
+   - reanimate-svg
+   - reasonable-lens
+   - reason-export
+-  - rec-def
+   - record
+   - record-encode
+   - record-impl
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a871d99cc9ab..21009fa9cb21 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -324,6 +324,7 @@ package-maintainers:
+     - leb128-cereal
+     - tasty-expected-failure
+     - lhs2tex
++    - rec-def
+   pacien:
+     - ldgallery-compiler
+   peti:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index aa6c1fc2f186..5db9cec0365c 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -237308,8 +237308,7 @@ self: {
+        ];
+        description = "Recursively defined values";
+        license = lib.licenses.bsd2;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
++       maintainers = [ lib.maintainers.nomeata ];
+      }) {};
+ 
+   "rec-smallarray" = callPackage
