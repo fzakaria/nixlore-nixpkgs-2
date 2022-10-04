@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkosi: init at 13
-Date: Tue, 04 Oct 2022 13:22:22 +0000
-Message-ID: <194412.c1266990642@nixpkgs.nixlore.dev>
-In-Reply-To: <194412@nixpkgs.nixlore.dev>
-References: <194412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: Treat --forked problems on darwin
+Date: Tue, 04 Oct 2022 13:28:04 +0000
+Message-ID: <194308.c1266999536@nixpkgs.nixlore.dev>
+In-Reply-To: <194308@nixpkgs.nixlore.dev>
+References: <194308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194412#issuecomment-1266990642
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194308#issuecomment-1266999536
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently tests fail, possibly because NixOS is not yet supported https://github.com/systemd/mkosi/issues/1215
+I think we should give `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES` a spin and see where it takes us.
