@@ -1,41 +1,45 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitwuzla: build with SymFPU
-Date: Tue, 04 Oct 2022 19:03:29 +0000
-Message-ID: <194463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitwuzla: build with SymFPU
+Date: Tue, 04 Oct 2022 19:03:30 +0000
+Message-ID: <194463.patch.69e6f91ed189@nixpkgs.nixlore.dev>
+In-Reply-To: <194463@nixpkgs.nixlore.dev>
+References: <194463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194463/commits/69e6f91ed189151671c4922658df66ff81c3e161
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This builds Bitwuzla with floating point support. SymFPU has recently become a hard requirement, so I've included a version bump to simplify.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194463
-base-commit: b7a47253e0c8cb04c0a3f8ed3149e90229e62884
+ pkgs/applications/science/logic/bitwuzla/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/bitwuzla/default.nix b/pkgs/applications/science/logic/bitwuzla/default.nix
+index 82bfbd6dc3fe..467eeb5c8d9b 100644
+--- a/pkgs/applications/science/logic/bitwuzla/default.nix
++++ b/pkgs/applications/science/logic/bitwuzla/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , lingeling
+ , btor2tools
++, symfpu
+ , gtest
+ , gmp
+ , cadical
+@@ -35,12 +36,14 @@ stdenv.mkDerivation rec {
+     picosat
+     minisat
+     btor2tools
++    symfpu
+     gmp
+     zlib
+   ] ++ lib.optional withLingeling lingeling;
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
++    "-DUSE_SYMFPU=ON"
+     "-DPicoSAT_INCLUDE_DIR=${lib.getDev picosat}/include/picosat"
+     "-DBtor2Tools_INCLUDE_DIR=${lib.getDev btor2tools}/include/btor2parser"
+     "-DBtor2Tools_LIBRARIES=${lib.getLib btor2tools}/lib/libbtor2parser${stdenv.hostPlatform.extensions.sharedLibrary}"
