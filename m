@@ -1,46 +1,35 @@
-From: "naphta" <naphta@users.noreply.github.com>
+From: "Jake Hill" <jake.hill@control-plane.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opcr-policy: init at 0.1.42
-Date: Tue, 04 Oct 2022 16:37:53 +0000
-Message-ID: <194445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add naphta
+Date: Tue, 04 Oct 2022 16:37:54 +0000
+Message-ID: <194445.patch.3646a7561f06@nixpkgs.nixlore.dev>
+In-Reply-To: <194445@nixpkgs.nixlore.dev>
+References: <194445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194445/commits/3646a7561f064e5bcb84df6d01d13ee101f67ac5
 X-GitHub-Login: naphta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- maintainers: add naphta
-- opcr-policy: init at 0.1.42
-
-###### Description of changes
-
-Packaged opcr-policy for nix
-
-cc: @06kellyjac
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194445
-base-commit: 5236fdc433c300e0f3dae7bbbb4af0ef761f4680
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bae79f73b037..bea204ebbf1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9390,6 +9390,12 @@
+     githubId = 1222539;
+     name = "Roman Naumann";
+   };
++  naphta = {
++    email = "naphta@noreply.github.com";
++    github = "naphta";
++    githubId = 6709831;
++    name = "Jake Hill";
++  };
+   nasirhm = {
+     email = "nasirhussainm14@gmail.com";
+     github = "nasirhm";
