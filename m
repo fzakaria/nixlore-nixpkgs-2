@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove superherointj
-Date: Tue, 04 Oct 2022 17:24:09 +0000
-Message-ID: <194447.merged.1664904249@nixpkgs.nixlore.dev>
-In-Reply-To: <194447@nixpkgs.nixlore.dev>
-References: <194447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireplumber: 0.4.11 -> 0.4.12
+Date: Tue, 04 Oct 2022 17:28:06 +0000
+Message-ID: <194435.c1267327702@nixpkgs.nixlore.dev>
+In-Reply-To: <194435@nixpkgs.nixlore.dev>
+References: <194435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194447
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194435#issuecomment-1267327702
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f31ffc5b653c2befbe57a3c7edcbb990760c090b.
+Runs fine on my nixos-unstable + cherry-picked pipewire 0.3.58
