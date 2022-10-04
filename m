@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler_1: 1.19.12 -> 1.20.0
-Date: Tue, 04 Oct 2022 05:07:51 +0000
-Message-ID: <194348.patch.a95c04154d23@nixpkgs.nixlore.dev>
-In-Reply-To: <194348@nixpkgs.nixlore.dev>
-References: <194348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
+Date: Tue, 04 Oct 2022 05:30:21 +0000
+Message-ID: <194310.r1129316330@nixpkgs.nixlore.dev>
+In-Reply-To: <194310@nixpkgs.nixlore.dev>
+References: <194310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194348/commits/a95c04154d23b106d6bd651da42e4af63758f2eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#pullrequestreview-1129316330
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wrangler_1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is very cool and it does stuff I didn't know about :)
 
-diff --git a/pkgs/development/tools/wrangler_1/default.nix b/pkgs/development/tools/wrangler_1/default.nix
-index 66ad89100908..986be513ca76 100644
---- a/pkgs/development/tools/wrangler_1/default.nix
-+++ b/pkgs/development/tools/wrangler_1/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wrangler";
--  version = "1.19.12";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "wrangler";
-     rev = "v${version}";
--    sha256 = "sha256-HnenF3X/6tvzwlbuOiQAvB76GrdRsqETG+3fp1fx334=";
-+    sha256 = "sha256-miXgzBaqCcFHRlot2uUKyH+GP2JTMOhFrReXZUl0ms0=";
-   };
- 
--  cargoSha256 = "sha256-mJyuqVSiuBKI/x3P865W1/ei5Ya2mV5LVXzaL3peocE=";
-+  cargoSha256 = "sha256-DJefvaUc1quh43q1eZ5B76V3TEv9vNsxuUKaABWiTCo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+1. This built and ran fine on my x86_64 NixOS master, and I didn't see CA issues with either  `-ff` or `-chrome`.
+
+2. I didn't notice anything wrong in `default.nix`, but someone else should take a look.
+
+3. Shell completions (I tested zsh) seem to be missing for `curl-impersonate-ff` and `curl-impersonate-chrome`, but they don't seem important enough to block this.
+
+4. The update script did not work for me on NixOS master:
+```
+nixpkgs/pkgs/tools/networking/curl-impersonate# ./update.py
+Traceback (most recent call last):
+  File "/home/at/trash/nixpkgs/pkgs/tools/networking/curl-impersonate/./update.py", line 86, in <module>
+    pkgpath = findpath(attr)
+  File "/home/at/trash/nixpkgs/pkgs/tools/networking/curl-impersonate/./update.py", line 35, in findpath
+    path = json.loads(subprocess.run(
+  File "/nix/store/ay0kw1fy63pwa8n06wvm89d4p30jsajy-python3-3.10.7/lib/python3.10/subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['nix', '--extra-experimental-features', 'nix-command', 'eval', '--json', '.#curl-impersonate.meta.position']' returned non-zero exit status 1.
+```
