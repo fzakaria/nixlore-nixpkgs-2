@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dlib: split name to pname&version
-Date: Tue, 04 Oct 2022 13:56:30 +0000
-Message-ID: <194382.merged.1664891790@nixpkgs.nixlore.dev>
-In-Reply-To: <194382@nixpkgs.nixlore.dev>
-References: <194382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
+Date: Tue, 04 Oct 2022 13:56:46 +0000
+Message-ID: <194208.c1267044632@nixpkgs.nixlore.dev>
+In-Reply-To: <194208@nixpkgs.nixlore.dev>
+References: <194208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194382
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1267044632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11bb01e7fa509db5a8adce09b5edfc8554f7eee4.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-macos-monthly/12330/33
