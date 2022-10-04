@@ -1,19 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireplumber: 0.4.11 -> 0.4.12
-Date: Tue, 04 Oct 2022 16:24:19 +0000
-Message-ID: <194435.r1130273486@nixpkgs.nixlore.dev>
+Date: Tue, 04 Oct 2022 16:25:55 +0000
+Message-ID: <194435.c1267258989@nixpkgs.nixlore.dev>
 In-Reply-To: <194435@nixpkgs.nixlore.dev>
 References: <194435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194435#pullrequestreview-1130273486
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194435#issuecomment-1267258989
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks OK, upstream changelog does not mention anything that seems particularly dramatic.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Runs fine here, would appreciate some more testing from people with interesting setups though.
