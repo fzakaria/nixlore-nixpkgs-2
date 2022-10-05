@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki-bin: fix SSL errors in certain addons
-Date: Wed, 05 Oct 2022 08:42:00 +0000
-Message-ID: <194335.rc987676979@nixpkgs.nixlore.dev>
-In-Reply-To: <194335.rc986495147@nixpkgs.nixlore.dev>
-References: <194335@nixpkgs.nixlore.dev> <194335.rc986495147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.26.2 -> 0.26.5
+Date: Wed, 05 Oct 2022 08:43:10 +0000
+Message-ID: <194543.c1268133287@nixpkgs.nixlore.dev>
+In-Reply-To: <194543@nixpkgs.nixlore.dev>
+References: <194543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194335#discussion_r987676979
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194543#issuecomment-1268133287
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-> @@ -58,6 +58,7 @@ if stdenv.isLinux then buildFHSUserEnv (appimageTools.defaultFhsEnvArgs // {
->    targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile krb5 ]);
->  
->    runScript = writeShellScript "anki-wrapper.sh" ''
-> +    export SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt
-
-The regular ca-bundle should still work on non-NixOS. It's just data.
+This breaks compilation on macOS. Fixing it on aarch64-darwin should be easy because of the newer SDK but on x86_64 it's going to be difficult. I'll file an issue upstream to hopefully restore compatibility.
