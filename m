@@ -1,123 +1,113 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] llvmPackages_15: apply #211230 to llvmPackages_15
-Date: Wed, 05 Oct 2022 18:33:37 +0000
-Message-ID: <194634.patch.4fabcf49458f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/30] llvmPackages_15.libcxx: use clang 15 instead of the stdenv's compiler
+Date: Wed, 05 Oct 2022 18:33:38 +0000
+Message-ID: <194634.patch.ca59a201ca1d@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/4fabcf49458fc01f89ce494d0e5c18ec9ce167fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/ca59a201ca1dfe77bdd5b6ce98b7ac75142549d2
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the comments here for context: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1089389188
+libc++ has switched to using `__attribute__((using_if_exists))` to handle
+incomplete libc implementations; see: https://github.com/llvm/llvm-project/commit/a9c9183ca42629fa83cdda297d1d30c7bc1d7c91
 
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
+These essentially require a modern C++ compiler (clang gained support in
+LLVM 13: https://github.com/llvm/llvm-project/commit/369c64839946d89cf5697550b6feeea031b2f270,
+gcc appears to not have support yet: https://gcc.gnu.org/bugzilla//show_bug.cgi?id=105584).
+
+Previously this was not an issue for us (despite the transition happening
+around LLVM 13) but something about the changes to the libc++/libc++-abi
+build has made it so that on platforms with incomplete libc impls (i.e.
+Darwin is missing `quick_exit`/`at_quick_exit`) we error during the `libcxx-abi`
+build when the stdenv's (older, not supporting `using_if_exists`) compiler
+tries to import libc symbols that aren't present.
+
+The libc++ docs suggest we use a modern compiler to build libc++ anyways
+(https://releases.llvm.org/15.0.0/projects/libcxx/docs/index.html#platform-and-compiler-support)
+so this commit uses stdenv's containing the package set's clang to build
+libcxx/libcxx-abi.
+
+This is similar to how libc++ bootstrapping builds (https://releases.llvm.org/15.0.0/projects/libcxx/docs/BuildingLibcxx.html#bootstrapping-build)
+work.
 ---
- .../development/compilers/llvm/15/default.nix |  6 +++---
- .../compilers/llvm/15/libcxx/default.nix      | 20 ++++++++++++++-----
- .../compilers/llvm/15/libcxxabi/default.nix   |  4 ++++
- 3 files changed, 22 insertions(+), 8 deletions(-)
+ .../development/compilers/llvm/15/default.nix | 34 +++++++++++++------
+ .../compilers/llvm/15/libcxxabi/default.nix   |  7 ++++
+ 2 files changed, 30 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index 405175838b60..964ec5acd58d 100644
+index 964ec5acd58d..d9b117ee2343 100644
 --- a/pkgs/development/compilers/llvm/15/default.nix
 +++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -114,7 +114,7 @@ let
-       cc = tools.clang-unwrapped;
-       libcxx = targetLlvmLibraries.libcxx;
-       extraPackages = [
--        targetLlvmLibraries.libcxxabi
-+        libcxx.cxxabi
-         targetLlvmLibraries.compiler-rt
-       ];
-       extraBuildCommands = mkExtraBuildCommands cc;
-@@ -154,7 +154,7 @@ let
-       libcxx = targetLlvmLibraries.libcxx;
-       bintools = bintools';
-       extraPackages = [
--        targetLlvmLibraries.libcxxabi
-+        libcxx.cxxabi
-         targetLlvmLibraries.compiler-rt
-       ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
-         targetLlvmLibraries.libunwind
-@@ -167,7 +167,7 @@ let
-         ]
-         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
-         ++ lib.optional
--          (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false)
-+          (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
-           "-lunwind"
-         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
-     };
-diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-index 72563888c2f2..1e3222da6b60 100644
---- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, llvm_meta
- , monorepoSrc, runCommand
- , cmake, python3, fixDarwinDylibNames, version
--, libcxxabi
-+, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
-+, libcxxabi, libcxxrt
- , enableShared ? !stdenv.hostPlatform.isStatic
+@@ -247,27 +247,39 @@ let
  
- # If headersOnly is true, the resulting package would only include the headers.
-@@ -16,6 +17,8 @@ let
-   basename = "libcxx";
- in
+     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
  
-+assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
+-    libcxx = callPackage ./libcxx {
+-      inherit llvm_meta;
+-      stdenv = if stdenv.hostPlatform.useLLVM or false
+-               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
+-               else stdenv;
+-    };
+-
+     libcxxabi = let
+-      stdenv_ = if stdenv.hostPlatform.useLLVM or false
+-               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
+-               else stdenv;
++      # CMake will "require" a compiler capable of compiling C++ programs
++      # cxx-header's build does not actually use one so it doesn't really matter
++      # what stdenv we use here, as long as CMake is happy.
+       cxx-headers = callPackage ./libcxx {
+         inherit llvm_meta;
+-        stdenv = stdenv_;
+         headersOnly = true;
+       };
 +
- stdenv.mkDerivation rec {
-   pname = basename + lib.optionalString headersOnly "-headers";
-   inherit version;
-@@ -59,12 +62,18 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake python3 ]
-     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
++      # `libcxxabi` *doesn't* need a compiler with a working C++ stdlib but it
++      # *does* need a relatively modern C++ compiler (see:
++      # https://releases.llvm.org/15.0.0/projects/libcxx/docs/index.html#platform-and-compiler-support).
++      #
++      # So, we use the clang from this LLVM package set, like libc++
++      # "boostrapping builds" do:
++      # https://releases.llvm.org/15.0.0/projects/libcxx/docs/BuildingLibcxx.html#bootstrapping-build
++      #
++      # We cannot use `clangNoLibcxx` because that contains `compiler-rt` which,
++      # on macOS, depends on `libcxxabi`, thus forming a cycle.
++      stdenv_ = overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc;
+     in callPackage ./libcxxabi {
+       stdenv = stdenv_;
+       inherit llvm_meta cxx-headers;
+     };
  
--  buildInputs = lib.optionals (!headersOnly) [ libcxxabi ];
-+  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
- 
--  cmakeFlags = [
-+  cmakeFlags = let
-+    # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
-+    libcxx_cxx_abi_opt = {
-+      "c++abi" = "system-libcxxabi";
-+      "cxxrt" = "libcxxrt";
-+    }.${cxxabi.libName} or (throw "unknown cxxabi: ${cxxabi.libName} (${cxxabi.pname})");
-+  in [
-     "-DLLVM_ENABLE_RUNTIMES=libcxx"
--    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else "system-libcxxabi"}"
--  ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxxabi.dev}/include/c++/v1"
-+    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
-+  ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
-     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-     ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-     ++ lib.optionals stdenv.hostPlatform.isWasm [
-@@ -78,6 +87,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     isLLVM = true;
-+    inherit cxxabi;
-   };
- 
-   meta = llvm_meta // {
++    # Like `libcxxabi` above, `libcxx` requires a fairly modern C++ compiler,
++    # so: we use the clang from this LLVM package set instead of the regular
++    # stdenv's compiler.
++    libcxx = callPackage ./libcxx {
++      inherit llvm_meta;
++      stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
++    };
++
+     libunwind = callPackage ./libunwind {
+       inherit llvm_meta;
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
 diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-index 6e4f2edee2b8..22fbcc67c935 100644
+index 22fbcc67c935..ea9f7cb0772e 100644
 --- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
 +++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-@@ -83,6 +83,10 @@ stdenv.mkDerivation rec {
-     install -m 644 ../../${pname}/include/${if stdenv.isDarwin then "*" else "cxxabi.h"} "$dev/include"
-   '';
- 
-+  passthru = {
-+    libName = "c++abi";
-+  };
+@@ -58,6 +58,13 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DLLVM_ENABLE_RUNTIMES=libcxxabi"
+     "-DLIBCXXABI_LIBCXX_INCLUDES=${cxx-headers}/include/c++/v1"
 +
-   meta = llvm_meta // {
-     homepage = "https://libcxxabi.llvm.org/";
-     description = "Provides C++ standard library support";
++    # `libcxxabi`'s build does not need a toolchain with a c++ stdlib attached
++    # (we specify the headers it should use explicitly above).
++    #
++    # CMake however checks for this anyways; this flag tells it not to. See:
++    # https://github.com/llvm/llvm-project/blob/4bd3f3759259548e159aeba5c76efb9a0864e6fa/llvm/runtimes/CMakeLists.txt#L243
++    "-DCMAKE_CXX_COMPILER_WORKS=ON"
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
