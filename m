@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim plugins built with `vimUtils.buildVimPlugin` require a `pname` attribute
-Date: Wed, 05 Oct 2022 08:43:42 +0000
-Message-ID: <193903.closed.1664959422@nixpkgs.nixlore.dev>
-In-Reply-To: <193903@nixpkgs.nixlore.dev>
-References: <193903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: 2.5.0 -> 3.0.0
+Date: Wed, 05 Oct 2022 08:47:04 +0000
+Message-ID: <193742.r1131088867@nixpkgs.nixlore.dev>
+In-Reply-To: <193742@nixpkgs.nixlore.dev>
+References: <193742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193903
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193742#pullrequestreview-1131088867
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: GRBurst <GRBurst@users.noreply.github.com>
