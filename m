@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/6.0: init
-Date: Wed, 05 Oct 2022 18:28:30 +0000
-Message-ID: <194192.c1268793977@nixpkgs.nixlore.dev>
-In-Reply-To: <194192@nixpkgs.nixlore.dev>
-References: <194192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.52 -> 0.0.56
+Date: Wed, 05 Oct 2022 18:28:53 +0000
+Message-ID: <194444.merged.1664994533@nixpkgs.nixlore.dev>
+In-Reply-To: <194444@nixpkgs.nixlore.dev>
+References: <194444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194192#issuecomment-1268793977
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194444
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean it's good to backport.
+Merged into master as bbae39138f61d899afa6f9f211bf888babb8e56b.
