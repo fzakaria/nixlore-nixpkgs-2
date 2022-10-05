@@ -1,41 +1,104 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] arangodb: 3.4.8 -> 3.10.0
-Date: Wed, 05 Oct 2022 23:46:35 +0000
-Message-ID: <194670@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] arangodb_3_9: init at 3.9.3
+Date: Wed, 05 Oct 2022 23:46:36 +0000
+Message-ID: <194670.patch.6be6c336ba49@nixpkgs.nixlore.dev>
+In-Reply-To: <194670@nixpkgs.nixlore.dev>
+References: <194670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670/commits/6be6c336ba49417f3ea99af4e5b947066c085335
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`arangodb` was out of date (last commited 2018). This brings it to a more current version.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194670
-base-commit: 4abe8dcd616ad752b20cffd29269948b1db4cf14
+ pkgs/servers/nosql/arangodb/default.nix | 33 +++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+index d9f1892beca9..ee94d8f32ee3 100644
+--- a/pkgs/servers/nosql/arangodb/default.nix
++++ b/pkgs/servers/nosql/arangodb/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, lib, fetchFromGitHub, openssl, zlib, cmake, python2, perl, snappy, lzo, which, catch2, catch }:
++{ stdenv, lib, fetchFromGitHub, openssl, zlib, cmake, python2, python3, perl, snappy, lzo, which, catch2, catch }:
+ 
+ let
+-  common = { version, sha256 }: stdenv.mkDerivation {
++  common = { stdenv, version, sha256 }: stdenv.mkDerivation {
+     pname = "arangodb";
+     inherit version;
+ 
+@@ -12,7 +12,13 @@ let
+       inherit sha256;
+     };
+ 
+-    nativeBuildInputs = [ cmake python2 perl which ];
++    nativeBuildInputs = [
++      cmake
++      perl
++      (if lib.versionAtLeast version "3.9" then python3 else python2)
++      which
++    ];
++
+     buildInputs = [ openssl zlib snappy lzo ];
+ 
+     # prevent failing with "cmake-3.13.4/nix-support/setup-hook: line 10: ./3rdParty/rocksdb/RocksDBConfig.cmake.in: No such file or directory"
+@@ -21,7 +27,9 @@ let
+     preConfigure       = lib.optionalString (lib.versionAtLeast version "3.5") "patchShebangs utils";
+ 
+     postPatch = ''
+-      sed -ie 's!/bin/echo!echo!' 3rdParty/V8/v*/gypfiles/*.gypi
++      ${if lib.versionAtLeast version "3.9"
++        then "sed -ie 's!/bin/echo!echo!' 3rdParty/V8/gypfiles/*.gypi"
++        else "sed -ie 's!/bin/echo!echo!' 3rdParty/V8/v*/gypfiles/*.gypi"}
+ 
+       # with nixpkgs, it has no sense to check for a version update
+       substituteInPlace js/client/client.js --replace "require('@arangodb').checkAvailableVersions();" ""
+@@ -37,32 +45,41 @@ let
+     '';
+ 
+     cmakeFlags = [
+-      # do not set GCC's -march=xxx based on builder's /proc/cpuinfo
+-      "-DUSE_OPTIMIZE_FOR_ARCHITECTURE=OFF"
+       # also avoid using builder's /proc/cpuinfo
+       "-DHAVE_SSE42=${if stdenv.hostPlatform.sse4_2Support then "ON" else "OFF"}"
+       "-DASM_OPTIMIZATIONS=${if stdenv.hostPlatform.sse4_2Support then "ON" else "OFF"}"
+-    ];
++    ]
++    # do not set GCC's -march=xxx based on builder's /proc/cpuinfo
++    # (removed in cc860c333c7f0c1aed9a2179e3e8b926d92b6df4)
++    ++ lib.optional (!lib.versionAtLeast version "3.9") "-DUSE_OPTIMIZE_FOR_ARCHITECTURE=OFF";
+ 
+     meta = with lib; {
+       homepage = "https://www.arangodb.com";
+       description = "A native multi-model database with flexible data models for documents, graphs, and key-values";
+       license = licenses.asl20;
+       platforms = platforms.linux;
+-      maintainers = [ maintainers.flosse ];
++      maintainers = [ maintainers.flosse maintainers.jsoo1 ];
+     };
+   };
+ in {
+   arangodb_3_3 = common {
++    stdenv = gcc8Stdenv;
+     version = "3.3.24";
+     sha256 = "18175789j4y586qvpcsaqxmw7d6vc3s29qm1fja5c7wzimx6ilyp";
+   };
+   arangodb_3_4 = common {
++    stdenv = gcc8Stdenv;
+     version = "3.4.8";
+     sha256 = "0vm94lf1i1vvs04vy68bkkv9q43rsaf1y3kfs6s3jcrs3ay0h0jn";
+   };
+   arangodb_3_5 = common {
++    inherit stdenv;
+     version = "3.5.1";
+     sha256 = "1jw3j7vaq3xgkxiqg0bafn4b2169jq7f3y0l7mrpnrpijn77rkrv";
+   };
++  arangodb_3_9 = common {
++    inherit stdenv;
++    version = "3.9.3";
++    sha256 = "078bs8m045ym0ka0n3n1wvzr8gri09bcs574kdzy8z3rrngvp82m";
++  };
+ }
