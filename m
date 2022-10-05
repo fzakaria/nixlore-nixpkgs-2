@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 106.0.5249.62 -> 106.0.5249.91
-Date: Wed, 05 Oct 2022 18:29:24 +0000
-Message-ID: <194239.c1268795055@nixpkgs.nixlore.dev>
-In-Reply-To: <194239@nixpkgs.nixlore.dev>
-References: <194239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: relax protobuf version
+Date: Wed, 05 Oct 2022 18:59:08 +0000
+Message-ID: <194351.c1268830497@nixpkgs.nixlore.dev>
+In-Reply-To: <194351@nixpkgs.nixlore.dev>
+References: <194351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194239#issuecomment-1268795055
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194351#issuecomment-1268830497
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.05 with exitcode 1
+Ahh thanks so much for explaining @FRidh and @erdnaxe!
