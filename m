@@ -1,30 +1,15 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: build on all platforms
-Date: Wed, 05 Oct 2022 21:24:35 +0000
-Message-ID: <194653.patch.77555e73e58c@nixpkgs.nixlore.dev>
-In-Reply-To: <194653@nixpkgs.nixlore.dev>
-References: <194653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epgstation.updateScript: Fix eval and clean up
+Date: Wed, 05 Oct 2022 21:24:56 +0000
+Message-ID: <194648.c1268993837@nixpkgs.nixlore.dev>
+In-Reply-To: <194648@nixpkgs.nixlore.dev>
+References: <194648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194653/commits/77555e73e58cd0ce6130bca166caef870b32f623
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194648#issuecomment-1268993837
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 5f8074cbdaff..767369123010 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -108,6 +108,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/timberio/vector";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ thoughtpolice happysalada ];
--    platforms = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ];
-+    platforms = with platforms; all;
-   };
- }
+Currently testing the update script with `nix-shell maintainers/scripts/update.nix --argstr commit true --argstr path epgstation` after downgrading the version with `update-source-version epgstation 2.6.19` and committing.
