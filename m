@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-datastore: 2.8.1 -> 2.8.2
-Date: Wed, 05 Oct 2022 16:27:05 +0000
-Message-ID: <194610.patch.516d0ef9dd43@nixpkgs.nixlore.dev>
-In-Reply-To: <194610@nixpkgs.nixlore.dev>
-References: <194610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 1.8-1105 -> 2.0-1128
+Date: Wed, 05 Oct 2022 16:27:17 +0000
+Message-ID: <194605.c1268660505@nixpkgs.nixlore.dev>
+In-Reply-To: <194605@nixpkgs.nixlore.dev>
+References: <194605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194610/commits/516d0ef9dd439bfc7edf42c6d887a9c6ee7d2af3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194605#issuecomment-1268660505
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 194605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index a23716632d02..d5e711498283 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datastore";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-AohJ0TAQy3GFALvzqd4i2BiyaCzfTjMMAVIe1ZUZ5eI=";
-+    sha256 = "sha256-Q/NLGD6ALwJ4mK/LUqovlDQ5lVnf3uMBnpwURya3BEI=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- roon-server
