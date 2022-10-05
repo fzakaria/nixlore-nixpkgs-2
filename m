@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Wed, 05 Oct 2022 07:05:21 +0000
-Message-ID: <189676.c1268033791@nixpkgs.nixlore.dev>
-In-Reply-To: <189676@nixpkgs.nixlore.dev>
-References: <189676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
+Date: Wed, 05 Oct 2022 13:30:53 +0000
+Message-ID: <189868.c1268444475@nixpkgs.nixlore.dev>
+In-Reply-To: <189868@nixpkgs.nixlore.dev>
+References: <189868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676#issuecomment-1268033791
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#issuecomment-1268444475
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cryptsetup.passthru.tests
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-For some reason it failed on x86? maybe flakey? just rerunning before merging
+https://discourse.nixos.org/t/prs-already-reviewed/2617/629
