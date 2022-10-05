@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services.openssh: support freeform settings
-Date: Wed, 05 Oct 2022 14:24:02 +0000
-Message-ID: <193757.r1131492120@nixpkgs.nixlore.dev>
-In-Reply-To: <193757@nixpkgs.nixlore.dev>
-References: <193757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdl-dump: unstable-2021-08-20 -> unstable-2022-09-19
+Date: Wed, 05 Oct 2022 14:45:50 +0000
+Message-ID: <194042.merged.1664981150@nixpkgs.nixlore.dev>
+In-Reply-To: <194042@nixpkgs.nixlore.dev>
+References: <194042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193757#pullrequestreview-1131492120
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194042
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I have only one more comment left, otherwise looks good to me.
+Merged into master as 759910409a3b4255a83e792b2d1a83fec302915b.
