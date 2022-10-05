@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 3.2 -> 3.3
-Date: Wed, 05 Oct 2022 13:43:21 +0000
-Message-ID: <194295.merged.1664977401@nixpkgs.nixlore.dev>
-In-Reply-To: <194295@nixpkgs.nixlore.dev>
-References: <194295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.noice-nvim: init at 2022-10-04
+Date: Wed, 05 Oct 2022 13:48:11 +0000
+Message-ID: <194493.c1268464819@nixpkgs.nixlore.dev>
+In-Reply-To: <194493@nixpkgs.nixlore.dev>
+References: <194493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194295
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194493#issuecomment-1268464819
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0addd9696c52f897756ceea0c023c11747f934fb.
+passes nixpkgs-review
