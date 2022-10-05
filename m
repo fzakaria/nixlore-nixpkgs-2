@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] haskellPackages: update stackage and hackage
-Date: Wed, 05 Oct 2022 21:53:30 +0000
-Message-ID: <193927.c1269020724@nixpkgs.nixlore.dev>
-In-Reply-To: <193927@nixpkgs.nixlore.dev>
-References: <193927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add note/warning about wipefs if older filesystem signatures were left during installation
+Date: Wed, 05 Oct 2022 22:55:01 +0000
+Message-ID: <193929.c1269076613@nixpkgs.nixlore.dev>
+In-Reply-To: <193929@nixpkgs.nixlore.dev>
+References: <193929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193927#issuecomment-1269020724
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193929#issuecomment-1269076613
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not urgent at all, that's perfectly fine :)
-
-https://github.com/NixOS/nixpkgs/pull/194600/commits/d0474997c548c664ed956af903ec20cb054250c3
+@YorikSar did you do something with OpenZFS recently?
