@@ -1,27 +1,41 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ena: 2.7.1 -> 2.8.0
-Date: Wed, 05 Oct 2022 07:16:21 +0000
-Message-ID: <194411.c1268044229@nixpkgs.nixlore.dev>
-In-Reply-To: <194411@nixpkgs.nixlore.dev>
-References: <194411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weston: avoid removed alias `libseat`
+Date: Wed, 05 Oct 2022 07:17:56 +0000
+Message-ID: <194550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194411#issuecomment-1268044229
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194550
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release notes also mention that the ENA drivers requires the "ptp" module. In my own testing, a AWS EC2 instance with enhanced networking will lose network connectivity in stage 1 if the ENA driver is >=2.8 but the ptp module is not present in the initrd.
+Removed in commit d06207386df9 (PR #192681).
 
-In my branch I've changed the assert to check if the ptp module is not added to the boot.initrd.kernelModules and then also added it to that setting in the amazon-image.nix module.
+Fixes #194503
 
-```
-# ptpInitrd = builtins.elem "ptp" config.boot.initrd.kernelModules;
+###### Things done
 
-assertion = versionAtLeast config.boot.kernelPackages.ena.version "2.8" -> ptpInitrd;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-boot.initrd.kernelModules = [ "ptp" "xen-blkfront" "xen-netfront" ];
-```
-
-Unfortunately I didn't have time to test it more thoroughly before creating a PR so I'll just mention it here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194550
+base-commit: 295b093dd91012258522099659c3c08174c721ec
