@@ -1,46 +1,38 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Pogobanane" <aenderboy@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] shellhub-agent: 0.10.1 -> 0.10.2
-Date: Wed, 05 Oct 2022 04:11:27 +0000
-Message-ID: <194536.patch.b8aaee31798a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] cider: 1.4.1.1680 -> 1.5.6
+Date: Wed, 05 Oct 2022 04:11:28 +0000
+Message-ID: <194536.patch.f8e121e3ca28@nixpkgs.nixlore.dev>
 In-Reply-To: <194536@nixpkgs.nixlore.dev>
 References: <194536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/b8aaee31798a4e9e606711aa277bccec08c708a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/f8e121e3ca28b364bae0a8b9994e278438549238
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit f175cb1d8a9b8ebddb4b4aa38eec740e8ff31322)
+(cherry picked from commit 49f8e6388c02038bba2ec677c59aea9e3ea16c8c)
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
+ pkgs/applications/audio/cider/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 2cff80dd7301..bcdfab29a158 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -8,18 +8,18 @@
+diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
+index bb59a6d498c5..7a042f6ceb1e 100644
+--- a/pkgs/applications/audio/cider/default.nix
++++ b/pkgs/applications/audio/cider/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.10.1";
-+  version = "0.10.2";
+ appimageTools.wrapType2 rec {
+   pname = "cider";
+-  version = "1.4.1.1680";
++  version = "1.5.6";
  
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "jeZh1vPXUN/jcf306S6KdIeHygci+4+uky4MXQgRlpA=";
-+    sha256 = "F0kDrucPjjzlSiYDuZBO7xT0hTT0BNpHDCKbzWFQCzo=";
+   src = fetchurl {
+-    url = "https://github.com/ciderapp/cider-releases/releases/download/v${version}/Cider-${builtins.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}-alpha.${builtins.elemAt (lib.splitVersion version) 3}.AppImage";
+-    sha256 = "sha256-hEv+vfMMH+Trwa1UF5R8EtyYeyiRVLP0BrXOK2+1q8M=";
++    url = "https://github.com/ciderapp/cider-releases/releases/download/v${version}/Cider-${version}.AppImage";
++    sha256 = "sha256-gn0dRoPPolujZ1ukuo/esSLwbhiPdcknIe9+W6iRaYw=";
    };
  
-   modRoot = "./agent";
- 
--  vendorSha256 = "sha256-AqtDI1GFw4cduFdWRSh9lYe/OwvEdu5iB0+ud8QPgXM=";
-+  vendorSha256 = "sha256-IYDy3teo+hm+yEfZa9V9MFNGmO2tqeh3lAq+Eh4Ek+A=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
+   extraInstallCommands =
