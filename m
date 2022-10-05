@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sickgear: 0.25.40 -> 0.25.44
-Date: Mon, 03 Oct 2022 01:23:40 +0000
-Message-ID: <183847.c1264808526@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 22:38:25 +0000
+Message-ID: <183847.c1269059944@nixpkgs.nixlore.dev>
 In-Reply-To: <183847@nixpkgs.nixlore.dev>
 References: <183847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183847#issuecomment-1264808526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183847#issuecomment-1269059944
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for sickgear is: ""
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/SickGear/SickGear/releases/tag/release_0.25.42)
+- [Release on GitHub](https://github.com/SickGear/SickGear/releases/tag/release_0.25.43)
 
-- [Compare changes on GitHub](https://github.com/SickGear/SickGear/compare/release_0.25.40...release_0.25.42)
+- [Compare changes on GitHub](https://github.com/SickGear/SickGear/compare/release_0.25.40...release_0.25.43)
 
 ###### Impact
 
@@ -36,8 +36,8 @@ meta.changelog for sickgear is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.25.42 with grep in /nix/store/gxh55k8gwx18d633v8fs6w4p8g2n7qh7-sickgear-0.25.42
-- found 0.25.42 in filename of file in /nix/store/gxh55k8gwx18d633v8fs6w4p8g2n7qh7-sickgear-0.25.42
+- found 0.25.43 with grep in /nix/store/hf8ajf6a54a4m7yvnxx7x4x3zbm5z7sh-sickgear-0.25.43
+- found 0.25.43 in filename of file in /nix/store/hf8ajf6a54a4m7yvnxx7x4x3zbm5z7sh-sickgear-0.25.43
 
 ---
 
@@ -55,7 +55,7 @@ sickgear
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/gxh55k8gwx18d633v8fs6w4p8g2n7qh7-sickgear-0.25.42 \
+nix-store -r /nix/store/hf8ajf6a54a4m7yvnxx7x4x3zbm5z7sh-sickgear-0.25.43 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,12 +67,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A sickgear https://github.com/r-ryantm/nixpkgs/archive/67662c2f8f388f899ff3d19bd73cd3283033058a.tar.gz
+nix-build -A sickgear https://github.com/r-ryantm/nixpkgs/archive/b93207992967a0fe923f78d9d2a7d42df371ac35.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/gxh55k8gwx18d633v8fs6w4p8g2n7qh7-sickgear-0.25.42
-ls -la /nix/store/gxh55k8gwx18d633v8fs6w4p8g2n7qh7-sickgear-0.25.42/bin
+ls -la /nix/store/hf8ajf6a54a4m7yvnxx7x4x3zbm5z7sh-sickgear-0.25.43
+ls -la /nix/store/hf8ajf6a54a4m7yvnxx7x4x3zbm5z7sh-sickgear-0.25.43/bin
 ```
 ---
 
