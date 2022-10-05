@@ -1,43 +1,64 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cotton: init at unstable-2022-10-04
-Date: Wed, 05 Oct 2022 08:33:33 +0000
-Message-ID: <194559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cotton: init at unstable-2022-10-04
+Date: Wed, 05 Oct 2022 08:33:34 +0000
+Message-ID: <194559.patch.953a99b5084c@nixpkgs.nixlore.dev>
+In-Reply-To: <194559@nixpkgs.nixlore.dev>
+References: <194559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194559/commits/953a99b5084c6af1202f2f7885e4d76a8b525d5d
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A package manager for JavaScript projects. With a fast network, `cotton install` runs faster than `rm -rf node_modules`.
-
-https://github.com/danielhuang/cotton
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194559
-base-commit: 1237bfb999d269c46868b34bb4b33b5ff084ac5f
+ pkgs/development/tools/cotton/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/cotton/default.nix
+
+diff --git a/pkgs/development/tools/cotton/default.nix b/pkgs/development/tools/cotton/default.nix
+new file mode 100644
+index 000000000000..34cf19d40fdd
+--- /dev/null
++++ b/pkgs/development/tools/cotton/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cotton";
++  version = "unstable-2022-10-04";
++
++  src = fetchFromGitHub {
++    owner = "danielhuang";
++    repo = pname;
++    rev = "30f3aa7ec6792f3e2dbafc9f4b009b1a6eadc755";
++    sha256 = "sha256-jq5aW6dViHTxh2btP5smtcyUSZ1EoMrQVN7K8zs1jJM=";
++  };
++
++  cargoSha256 = "sha256-qpV3UriOidIk/0di9d8RjXvjcjgD6dXqg7wLAywI66o=";
++
++  meta = with lib; {
++    description = "A package manager for JavaScript projects";
++    homepage = "https://github.com/danielhuang/cotton";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d58ecb7625b5..9b06555a5896 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13336,6 +13336,8 @@ with pkgs;
+ 
+   copper = callPackage ../development/compilers/copper {};
+ 
++  cotton = callPackage ../development/tools/cotton { };
++
+   inherit (callPackages ../development/compilers/crystal {
+     llvmPackages = if stdenv.system == "aarch64-darwin" then llvmPackages_11 else llvmPackages_10;
+   })
