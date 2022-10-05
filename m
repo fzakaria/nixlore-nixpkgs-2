@@ -1,23 +1,25 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changing "libseat" to "seatd"
-Date: Wed, 05 Oct 2022 11:32:07 +0000
-Message-ID: <194508.c1268311965@nixpkgs.nixlore.dev>
-In-Reply-To: <194508@nixpkgs.nixlore.dev>
-References: <194508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add support for pname+version to fetchzip/fetchurl
+Date: Wed, 05 Oct 2022 11:43:53 +0000
+Message-ID: <194425.rc987827815@nixpkgs.nixlore.dev>
+In-Reply-To: <194425.patch.1fd6cf192a84@nixpkgs.nixlore.dev>
+References: <194425@nixpkgs.nixlore.dev> <194425.patch.1fd6cf192a84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194508#issuecomment-1268311965
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425#discussion_r987827815
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hi
-> 
-> Your commit message doesn't fit https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md , it should be something like `weston: rename libseat to seatd`
-> 
-> and a fix was merged #194550
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -57,6 +57,11 @@ in
+>    # first element of `urls').
+>    name ? ""
+>  
+> +  # for versioned downloads optionally take pname + version.
+> +  # if name is set that is preferred
 
-Ok, my bad didn't read contrib file, anyways good its fixed
+What «that» is preferred? Doesn't later code prefer `pname` and `version` by putting them into the first branch to check?
 
-But also the other merge change imports are not alphabetically sorted (they are identical apart from import order), would it be linted automatically? that looks abit messy
+(I agree with what the code does, and I don't have problems with not having this line of the comment at all, I just fail to understand it as written)
