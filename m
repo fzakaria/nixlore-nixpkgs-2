@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grafana fails to compile for armv7l-unknown-linux-gnueabihf
-Date: Wed, 14 Sep 2022 05:26:40 +0000
-Message-ID: <120345.closed.1663133200@nixpkgs.nixlore.dev>
-In-Reply-To: <120345@nixpkgs.nixlore.dev>
-References: <120345@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: oauth2-proxy-7.0.1: 1 advisory [5.5]
+Date: Wed, 05 Oct 2022 10:51:28 +0000
+Message-ID: <120403.c1268269692@nixpkgs.nixlore.dev>
+In-Reply-To: <120403@nixpkgs.nixlore.dev>
+References: <120403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120345
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120403#issuecomment-1268269692
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+oauth2-proxy is now 7.3.0
