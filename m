@@ -1,41 +1,53 @@
-From: "bhootd" <bhootd@users.noreply.github.com>
+From: "Jayesh Bhoot" <jayesh@bhoot.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.chenglou92.rescript-vscode: 1.6.0 -> 1.8.1
-Date: Wed, 05 Oct 2022 11:52:04 +0000
-Message-ID: <194583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.chenglou92.rescript-vscode: 1.6.0 -> 1.8.1
+Date: Wed, 05 Oct 2022 11:52:05 +0000
+Message-ID: <194583.patch.744843416862@nixpkgs.nixlore.dev>
+In-Reply-To: <194583@nixpkgs.nixlore.dev>
+References: <194583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194583/commits/744843416862fb61d2bc7efc50bd194ba727814e
 X-GitHub-Login: bhootd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog: https://github.com/rescript-lang/rescript-vscode/blob/master/CHANGELOG.md#v181
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194583
-base-commit: a2c917865f4939150fef94f2323148e0d1e0e5bb
+ .../editors/vscode/extensions/rescript/default.nix            | 4 ++--
+ .../vscode/extensions/rescript/rescript-editor-analysis.nix   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/rescript/default.nix b/pkgs/applications/editors/vscode/extensions/rescript/default.nix
+index 902bc58f1d14..1f92e600f40f 100644
+--- a/pkgs/applications/editors/vscode/extensions/rescript/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/rescript/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, vscode-utils, callPackage }:
+ let
+-  version = "1.6.0";
++  version = "1.8.1";
+   rescript-editor-analysis = callPackage ./rescript-editor-analysis.nix { inherit version; };
+   arch =
+     if stdenv.isLinux then "linux"
+@@ -13,7 +13,7 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+     name = "rescript-vscode";
+     publisher = "chenglou92";
+     inherit version;
+-    sha256 = "sha256-/Nv+uyTkJQVaPKIDRr1P/Z5vsituXpP48/sDn3FUEeA=";
++    sha256 = "sha256-XZG0PRzc3wyAVq9tQeGDlaUZg5YAgkPxJ3NsrdUHoOk=";
+   };
+   postPatch = ''
+     rm -r ${analysisDir}
+diff --git a/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
+index a0b49f9c44be..a87cd0943428 100644
+--- a/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
++++ b/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+     owner = "rescript-lang";
+     repo = "rescript-vscode";
+     rev = version;
+-    sha256 = "sha256-O5kZCnhtMcevPTs5UxhIXx124WQf1VvF2WMVHjMEQZc=";
++    sha256 = "sha256-a8otK0BxZbl0nOp4QWQRkjb5fM85JA4nVkLuKAz71xU=";
+   };
+ 
+   nativeBuildInputs = [ ocaml dune_3 ];
