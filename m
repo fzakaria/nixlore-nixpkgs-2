@@ -1,53 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] python3Packages.brother: 1.2.3 -> 2.0.0
-Date: Wed, 05 Oct 2022 20:22:35 +0000
-Message-ID: <194640.patch.dc6318b1f3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] python310Packages.bluetooth-adapters: 0.5.2 -> 0.6.0
+Date: Wed, 05 Oct 2022 20:22:36 +0000
+Message-ID: <194640.patch.6b4e339ef684@nixpkgs.nixlore.dev>
 In-Reply-To: <194640@nixpkgs.nixlore.dev>
 References: <194640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/dc6318b1f3c98554ca81f55ce09b196f58aef6d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/6b4e339ef684b766c15789aaeff81102d53101cb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bieniu/brother/releases/tag/2.0.0
----
- pkgs/development/python-modules/brother/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/v0.6.0
+https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/v0.5.3
 
-diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-index 7dbab50b63bf..297f1161fe2a 100644
---- a/pkgs/development/python-modules/brother/default.nix
-+++ b/pkgs/development/python-modules/brother/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, dacite
- , pysnmplib
- , pytest-asyncio
- , pytest-error-for-skips
-@@ -10,7 +11,7 @@
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+---
+ .../development/python-modules/bluetooth-adapters/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index b40b0d3c1265..3d541bfa7bc0 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "brother";
--  version = "1.2.3";
-+  version = "2.0.0";
-   format = "setuptools";
+   pname = "bluetooth-adapters";
+-  version = "0.5.2";
++  version = "0.6.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -19,10 +20,11 @@ buildPythonPackage rec {
-     owner = "bieniu";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-+o6hv63u6FBEu57mD02lss0LQPwgBnXsP8CKQ+/74/Q=";
-+    hash = "sha256-pk9VBFha2NfQWI+fbWwGKcGFa93eKr5Cqh85r1CAXpI=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SyEe/auJaagRl3wg7JjBkLAgHyAeCeesEXvWXE733M4=";
++    hash = "sha256-26w7513h5WWGqKz4OqHob42O0bk1yW8ePPKB2V9+AHs=";
    };
  
-   propagatedBuildInputs = [
-+    dacite
-     pysnmplib
-   ];
- 
+   postPatch = ''
