@@ -1,98 +1,78 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] llvmPackages_15: apply some patches from `llvmPackages_14`, part 2
-Date: Wed, 05 Oct 2022 18:33:34 +0000
-Message-ID: <194634.patch.9bd92679c2e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] llvmPackages_15: updates for LLVM 15
+Date: Wed, 05 Oct 2022 18:33:35 +0000
+Message-ID: <194634.patch.bc4dbee11502@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/9bd92679c2e51784d4f0ada37a35594a6c63244a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/bc4dbee1150281fbd46663ef5e0e80493de9320e
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/194634#issue-1398202534 for
-details.
+None of the patches required any touch-up; the only change of note is:
+  - due to changes in the libc++/libc++abi build
+    (https://reviews.llvm.org/D120719 and https://reviews.llvm.org/D131037)
+    we have to add an extra build option to the libc++ header only
+    build that sidesteps bits of the libc++ build config that assume
+    libc++-abi is present in the build:
+    https://github.com/llvm/llvm-project/blob/4f827318e3e8ccab4ff131e06234caa827e91e4e/libcxx/src/CMakeLists.txt#L255-L256
 
-PRs:
-  - #211401
-  - #211161
-  - #206742
-  - #211687
+Rather than maintaining a precise set of build options that let us dodge
+referencing libc++-abi variables in the libc++ header only build, we set
+`LIBCXX_CXX_ABI` to `none`, as suggested by @lovesegfault.
+
+More discussion about this here: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r990267037
+
+Co-authored-by: Bernardo Meurer <bernardo@meurer.org>
 ---
- .../compilers/llvm/15/bintools/default.nix    | 21 ++++++++++++++-----
- .../development/compilers/llvm/15/default.nix |  2 +-
- .../compilers/llvm/15/llvm/default.nix        |  2 +-
- 3 files changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/llvm/15/default.nix        | 6 +++---
+ pkgs/development/compilers/llvm/15/libcxx/default.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/bintools/default.nix b/pkgs/development/compilers/llvm/15/bintools/default.nix
-index 53f7941e3369..303faf7bbb61 100644
---- a/pkgs/development/compilers/llvm/15/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/15/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-@@ -15,15 +20,21 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
-    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
-+   ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
-+   ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
-    ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
-    ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index 26c0e2394206..8965388ae691 100644
+index 8965388ae691..405175838b60 100644
 --- a/pkgs/development/compilers/llvm/15/default.nix
 +++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -36,7 +36,7 @@ let
+@@ -19,7 +19,7 @@
+ }:
  
-   llvm_meta = {
-     license     = lib.licenses.ncsa;
--    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
-+    maintainers = lib.teams.llvm.members;
-     platforms   = lib.platforms.all;
+ let
+-  release_version = "14.0.6";
++  release_version = "15.0.7";
+   candidate = ""; # empty or "rcN"
+   dash-candidate = lib.optionalString (candidate != "") "-${candidate}";
+   rev = ""; # When using a Git commit
+@@ -31,7 +31,7 @@ let
+     owner = "llvm";
+     repo = "llvm-project";
+     rev = if rev != "" then rev else "llvmorg-${version}";
+-    sha256 = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
++    sha256 = "sha256-wjuZQyXQ/jsmvy6y1aksCcEDXGBjuhpgngF3XQJ/T4s=";
    };
  
-diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
-index 5730006a8985..558c9a4828c3 100644
---- a/pkgs/development/compilers/llvm/15/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/15/llvm/default.nix
-@@ -57,7 +57,7 @@ in stdenv.mkDerivation (rec {
+   llvm_meta = {
+@@ -88,7 +88,7 @@ let
+       python3 = pkgs.python3;  # don't use python-boot
+     });
  
-   propagatedBuildInputs = [ ncurses zlib ];
+-    # TODO: lldb/docs/index.rst:155:toctree contains reference to nonexisting document 'design/structureddataplugins'
++    # Needs package for spinhx-automodapi: https://github.com/astropy/sphinx-automodapi
+     # lldb-manpages = lowPrio (tools.lldb.override {
+     #   enableManpages = true;
+     #   python3 = pkgs.python3;  # don't use python-boot
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index 5e1f875bf338..72563888c2f2 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
  
--  checkInputs = [ which ];
-+  nativeCheckInputs = [ which ];
- 
-   patches = [
-     ./gnu-install-dirs.patch
+   cmakeFlags = [
+     "-DLLVM_ENABLE_RUNTIMES=libcxx"
+-    "-DLIBCXX_CXX_ABI=${lib.optionalString (!headersOnly) "system-"}libcxxabi"
++    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else "system-libcxxabi"}"
+   ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxxabi.dev}/include/c++/v1"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+     ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
