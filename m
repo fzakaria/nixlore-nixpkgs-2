@@ -1,27 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_teleport:_9.1.2_=E2=86=92_10.3.1,_enable_libfid?= =?utf-8?q?o2_support?=
-Date: Wed, 05 Oct 2022 20:28:13 +0000
-Message-ID: <194271.rc988325187@nixpkgs.nixlore.dev>
-In-Reply-To: <194271.rc987786508@nixpkgs.nixlore.dev>
-References: <194271@nixpkgs.nixlore.dev> <194271.rc987786508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: init at v0.2.7
+Date: Wed, 05 Oct 2022 20:31:24 +0000
+Message-ID: <194518.rc988327645@nixpkgs.nixlore.dev>
+In-Reply-To: <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
+References: <194518@nixpkgs.nixlore.dev> <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194271#discussion_r988325187
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r988327645
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -97,31 +82,26 @@ buildGoModule rec {
+> diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> -      make lib/web/build/webassets
-> -
-> -      cp -r ${rustDeps}/. .
-> -    '';
-> +  preBuild = ''
-> +    mkdir -p build
-> +    echo "making webassets"
-> +    cp -r ${webassets}/* webassets/
+> +    hash = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    cmake
 
-Symlinking doesn’t work because it breaks upstream’s expectations about `..` from `webassets`.
+Are you sure we need both `meson` *and* `cmake` here?
