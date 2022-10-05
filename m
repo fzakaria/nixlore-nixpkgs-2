@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwimap packages for darwin
-Date: Wed, 05 Oct 2022 15:10:36 +0000
-Message-ID: <191099.closed.1664982636@nixpkgs.nixlore.dev>
-In-Reply-To: <191099@nixpkgs.nixlore.dev>
-References: <191099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Jetbrains plugins
+Date: Wed, 05 Oct 2022 16:19:33 +0000
+Message-ID: <191341.c1268652920@nixpkgs.nixlore.dev>
+In-Reply-To: <191341@nixpkgs.nixlore.dev>
+References: <191341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191099
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191341#issuecomment-1268652920
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How would that interface get the hash of the api response? Would there be a way to make nix ignore impure derivations if its only dependency is content addressed? As long as updating plugins/adding new plugins isn't too hard, I think the plugin list would work.
