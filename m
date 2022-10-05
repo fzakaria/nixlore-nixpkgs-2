@@ -1,29 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/profiles/base.nix: omit zfs if unavailable
-Date: Wed, 05 Oct 2022 09:23:53 +0000
-Message-ID: <194150.rc987715467@nixpkgs.nixlore.dev>
-In-Reply-To: <194150.patch.82d3c063a373@nixpkgs.nixlore.dev>
-References: <194150@nixpkgs.nixlore.dev> <194150.patch.82d3c063a373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: relax protobuf version
+Date: Wed, 05 Oct 2022 09:25:02 +0000
+Message-ID: <194351.c1268180521@nixpkgs.nixlore.dev>
+In-Reply-To: <194351@nixpkgs.nixlore.dev>
+References: <194351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194150#discussion_r987715467
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194351#issuecomment-1268180521
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
-> @@ -51,7 +51,9 @@
->    ];
->  
->    # Include support for various filesystems.
-> -  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "zfs" "ntfs" "cifs" ];
-> +  boot.supportedFilesystems =
-> +    [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" "cifs" ] ++
-> +    lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.zfs) "zfs";
+See https://github.com/NixOS/nixpkgs/pull/194111. From protobuf 3.21 on the Python major version is no longer connected. The Python version for the package is now 4.21. The `version` in the Python package thus does not match with the actual version of the Python code.
 
-```suggestion
-    lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform config.boot.zfs.package) "zfs";
-```
-
-Just in case e.g. they added a new platform in unstable but it hadn't made it to stable yet.
+I don't think we should force version 4 of the Python bindings for 22.11.
