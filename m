@@ -1,28 +1,34 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix fs-uae-launcher Qt wrapping issue
-Date: Wed, 05 Oct 2022 01:19:23 +0000
-Message-ID: <194206.rc987450400@nixpkgs.nixlore.dev>
-In-Reply-To: <194206.rc985737312@nixpkgs.nixlore.dev>
-References: <194206@nixpkgs.nixlore.dev> <194206.rc985737312@nixpkgs.nixlore.dev>
+Subject: Update to `0.24.0` for performance increase with `hyrule`
+Date: Wed, 05 Oct 2022 01:19:33 +0000
+Message-ID: <194527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194206#discussion_r987450400
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194527
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/fs-uae/launcher.nix b/pkgs/applications/emulators/fs-uae/launcher.nix
-> @@ -1,9 +1,4 @@
-> -{ lib
-> -, stdenv
-> -, fetchurl
-> -, gettext
-> -, makeWrapper
-> -, python3
-> +{ lib, stdenv, fetchurl, gettext, python3, wrapQtAppsHook, wrapGAppsHook, fsuae
+###### Checklist
 
-There are many discussions about nixfmt itself running around.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Especially, I use one attribute per line because it makes it clear what was changed in the diffs.
-I don't need to read a long long line to look that you removed makeWrapper and is now using qt wrappers.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `hy`
+
+current version: `1.0a4`
+desired version: `0.24.0`
+
+###### Notify maintainers
+
+maintainers: @thiagokokada
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194527
