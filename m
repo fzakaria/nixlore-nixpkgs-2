@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
-Date: Wed, 05 Oct 2022 00:39:30 +0000
-Message-ID: <193939.r1130755321@nixpkgs.nixlore.dev>
-In-Reply-To: <193939@nixpkgs.nixlore.dev>
-References: <193939@nixpkgs.nixlore.dev>
+Subject: Re: usbimager: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+Date: Wed, 05 Oct 2022 00:54:37 +0000
+Message-ID: <193985.closed.1664931277@nixpkgs.nixlore.dev>
+In-Reply-To: <193985@nixpkgs.nixlore.dev>
+References: <193985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#pullrequestreview-1130755321
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193985
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes LGTM, though have not tested. As always, thanks @thiagokokada!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Closed.
