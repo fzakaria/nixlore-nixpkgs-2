@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxxabi: remove link with build libcxxabi
-Date: Wed, 05 Oct 2022 10:58:33 +0000
-Message-ID: <185766.merged.1664967513@nixpkgs.nixlore.dev>
-In-Reply-To: <185766@nixpkgs.nixlore.dev>
-References: <185766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
+Date: Wed, 05 Oct 2022 19:02:21 +0000
+Message-ID: <185557.r1131907359@nixpkgs.nixlore.dev>
+In-Reply-To: <185557@nixpkgs.nixlore.dev>
+References: <185557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185766
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#pullrequestreview-1131907359
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6a132cf2f3e8cde05ed2eeca3b52c7f9e99503d3.
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
