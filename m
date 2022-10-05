@@ -1,13 +1,13 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] guestfs-tools: init at 1.48.2
-Date: Wed, 05 Oct 2022 21:20:14 +0000
-Message-ID: <194457.rc988363967@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 21:21:51 +0000
+Message-ID: <194457.rc988365143@nixpkgs.nixlore.dev>
 In-Reply-To: <194457.rc988340243@nixpkgs.nixlore.dev>
 References: <194457@nixpkgs.nixlore.dev> <194457.rc988340243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194457#discussion_r988363967
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194457#discussion_r988365143
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  enableParallelBuilding = true;
 > +
 
-You are correct, I just tested this out and it indeed doesn't parallelize builds by default. This seems wildly inefficient and confusing to have it disabled by default and not just per-package basis. Seems like I must've confused that with another builder.
+They tried to enable this by default a few years ago, and it basically broke so many packages that they decided to just disable it again.
