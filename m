@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: include modprobe confg in initrd
-Date: Wed, 05 Oct 2022 08:40:01 +0000
-Message-ID: <191491.c1268129703@nixpkgs.nixlore.dev>
-In-Reply-To: <191491@nixpkgs.nixlore.dev>
-References: <191491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.0.2 -> 4.0.4
+Date: Wed, 05 Oct 2022 09:23:18 +0000
+Message-ID: <191216.r1131136205@nixpkgs.nixlore.dev>
+In-Reply-To: <191216@nixpkgs.nixlore.dev>
+References: <191216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191491#issuecomment-1268129703
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191216#pullrequestreview-1131136205
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+"Builds" and `nixos/tests/moodle.nix` succeeds.
+
+Fixes CVE-2022-40313, CVE-2022-40314, CVE-2022-40315 and CVE-2022-40316.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
