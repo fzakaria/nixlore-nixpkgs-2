@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinniped: init at 0.17.0
-Date: Tue, 04 Oct 2022 19:19:33 +0000
-Message-ID: <176882.c1267473096@nixpkgs.nixlore.dev>
-In-Reply-To: <176882@nixpkgs.nixlore.dev>
-References: <176882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.10.4 -> unstable-2022-09-06
+Date: Wed, 05 Oct 2022 17:07:14 +0000
+Message-ID: <176895.c1268701548@nixpkgs.nixlore.dev>
+In-Reply-To: <176895@nixpkgs.nixlore.dev>
+References: <176895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176882#issuecomment-1267473096
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176895#issuecomment-1268701548
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-176882-to-release-22.05 origin/release-22.05
-cd .worktree/backport-176882-to-release-22.05
-git checkout -b backport-176882-to-release-22.05
-ancref=$(git merge-base d055d2b83d9c2876cb9831352f2be09a0378eacb cbdd52e5b7d41cc96e711ee9e8cffd1dfb7726a9)
-git cherry-pick -x $ancref..cbdd52e5b7d41cc96e711ee9e8cffd1dfb7726a9
-```
+bump?
