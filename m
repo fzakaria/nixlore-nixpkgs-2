@@ -1,27 +1,27 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: init at v0.2.7
-Date: Wed, 05 Oct 2022 21:51:50 +0000
-Message-ID: <194518.rc988384292@nixpkgs.nixlore.dev>
-In-Reply-To: <194518.rc988327645@nixpkgs.nixlore.dev>
-References: <194518@nixpkgs.nixlore.dev> <194518.rc988327645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptagon: init at 1.05.00
+Date: Wed, 05 Oct 2022 22:08:48 +0000
+Message-ID: <194417.rc988393661@nixpkgs.nixlore.dev>
+In-Reply-To: <194417.rc988377416@nixpkgs.nixlore.dev>
+References: <194417@nixpkgs.nixlore.dev> <194417.rc988377416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r988384292
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194417#discussion_r988393661
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +    hash = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
-> +  };
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    cmake
+> +  postFixup = with ocamlPackages; ''
+> +    wrapProgram $out/bin/hepts \
+> +      --prefix CAML_LD_LIBRARY_PATH : "${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2"
+> +  '';
+> +
+> +  meta = with lib; {
 
-Would be nice if you could approve the PR if there is nothing more todo ✌🏻
+Done. Thanks!
