@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: avoid removed alias `libseat`
-Date: Wed, 05 Oct 2022 08:00:24 +0000
-Message-ID: <194550.merged.1664956824@nixpkgs.nixlore.dev>
-In-Reply-To: <194550@nixpkgs.nixlore.dev>
-References: <194550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add puae retroarch core
+Date: Wed, 05 Oct 2022 08:03:31 +0000
+Message-ID: <194247.r1131029917@nixpkgs.nixlore.dev>
+In-Reply-To: <194247@nixpkgs.nixlore.dev>
+References: <194247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194550
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194247#pullrequestreview-1131029917
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18584a7cf6149bbfb6cb48bc2f83f91dc1f1cada.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
