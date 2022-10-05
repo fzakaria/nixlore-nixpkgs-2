@@ -1,42 +1,123 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] llvmPackages_15.compiler_rt: apply #196909 to LLVM 15
-Date: Wed, 05 Oct 2022 18:33:36 +0000
-Message-ID: <194634.patch.3b6d98d2b0fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] llvmPackages_15: apply #211230 to llvmPackages_15
+Date: Wed, 05 Oct 2022 18:33:37 +0000
+Message-ID: <194634.patch.4fabcf49458f@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/3b6d98d2b0faee93d8a6388bd06e7de1653f49a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/4fabcf49458fc01f89ce494d0e5c18ec9ce167fb
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`llvmPackages_15` originates from `llvmPackages_git` which does
-not include this change
----
- pkgs/development/compilers/llvm/15/compiler-rt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See the comments here for context: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1089389188
 
-diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-index 7b0996845e2e..0a08f4dcf94b 100644
---- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-@@ -9,7 +9,7 @@ let
-   useLLVM = stdenv.hostPlatform.useLLVM or false;
-   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
-   haveLibc = stdenv.cc.libc != null;
--  inherit (stdenv.hostPlatform) isMusl;
-+  inherit (stdenv.hostPlatform) isMusl isGnu;
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
+---
+ .../development/compilers/llvm/15/default.nix |  6 +++---
+ .../compilers/llvm/15/libcxx/default.nix      | 20 ++++++++++++++-----
+ .../compilers/llvm/15/libcxxabi/default.nix   |  4 ++++
+ 3 files changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
+index 405175838b60..964ec5acd58d 100644
+--- a/pkgs/development/compilers/llvm/15/default.nix
++++ b/pkgs/development/compilers/llvm/15/default.nix
+@@ -114,7 +114,7 @@ let
+       cc = tools.clang-unwrapped;
+       libcxx = targetLlvmLibraries.libcxx;
+       extraPackages = [
+-        targetLlvmLibraries.libcxxabi
++        libcxx.cxxabi
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -154,7 +154,7 @@ let
+       libcxx = targetLlvmLibraries.libcxx;
+       bintools = bintools';
+       extraPackages = [
+-        targetLlvmLibraries.libcxxabi
++        libcxx.cxxabi
+         targetLlvmLibraries.compiler-rt
+       ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
+         targetLlvmLibraries.libunwind
+@@ -167,7 +167,7 @@ let
+         ]
+         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
+         ++ lib.optional
+-          (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false)
++          (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
+           "-lunwind"
+         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+     };
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index 72563888c2f2..1e3222da6b60 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, llvm_meta
+ , monorepoSrc, runCommand
+ , cmake, python3, fixDarwinDylibNames, version
+-, libcxxabi
++, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
++, libcxxabi, libcxxrt
+ , enableShared ? !stdenv.hostPlatform.isStatic
  
-   baseName = "compiler-rt";
+ # If headersOnly is true, the resulting package would only include the headers.
+@@ -16,6 +17,8 @@ let
+   basename = "libcxx";
+ in
  
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
-     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
--  ] ++ lib.optionals (haveLibc && !isMusl) [
-+  ] ++ lib.optionals (haveLibc && isGnu) [
-     "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
-   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
-     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
++assert stdenv.isDarwin -> cxxabi.libName == "c++abi";
++
+ stdenv.mkDerivation rec {
+   pname = basename + lib.optionalString headersOnly "-headers";
+   inherit version;
+@@ -59,12 +62,18 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake python3 ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+-  buildInputs = lib.optionals (!headersOnly) [ libcxxabi ];
++  buildInputs = lib.optionals (!headersOnly) [ cxxabi ];
+ 
+-  cmakeFlags = [
++  cmakeFlags = let
++    # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
++    libcxx_cxx_abi_opt = {
++      "c++abi" = "system-libcxxabi";
++      "cxxrt" = "libcxxrt";
++    }.${cxxabi.libName} or (throw "unknown cxxabi: ${cxxabi.libName} (${cxxabi.pname})");
++  in [
+     "-DLLVM_ENABLE_RUNTIMES=libcxx"
+-    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else "system-libcxxabi"}"
+-  ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxxabi.dev}/include/c++/v1"
++    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
++  ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+     ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+     ++ lib.optionals stdenv.hostPlatform.isWasm [
+@@ -78,6 +87,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     isLLVM = true;
++    inherit cxxabi;
+   };
+ 
+   meta = llvm_meta // {
+diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+index 6e4f2edee2b8..22fbcc67c935 100644
+--- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+@@ -83,6 +83,10 @@ stdenv.mkDerivation rec {
+     install -m 644 ../../${pname}/include/${if stdenv.isDarwin then "*" else "cxxabi.h"} "$dev/include"
+   '';
+ 
++  passthru = {
++    libName = "c++abi";
++  };
++
+   meta = llvm_meta // {
+     homepage = "https://libcxxabi.llvm.org/";
+     description = "Provides C++ standard library support";
