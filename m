@@ -1,30 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Wed, 05 Oct 2022 12:05:32 +0000
-Message-ID: <186975.rc987844401@nixpkgs.nixlore.dev>
-In-Reply-To: <186975.rc985470983@nixpkgs.nixlore.dev>
-References: <186975@nixpkgs.nixlore.dev> <186975.rc985470983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: build builtins on darwin
+Date: Wed, 05 Oct 2022 18:48:36 +0000
+Message-ID: <186575.merged.1664995716@nixpkgs.nixlore.dev>
+In-Reply-To: <186575@nixpkgs.nixlore.dev>
+References: <186575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r987844401
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186575
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-> @@ -354,7 +354,8 @@ def main():
->          image_json = {
->              "created": datetime.isoformat(created),
->              "architecture": conf["architecture"],
-> -            "os": "linux",
-> +            "variant": conf["variant"],
-> +            "os": conf["os"],
-
-@utdemir That is a sufficient solution, but I think it would be nice to have a system-independent interface between
- - image contents and config
- - deployment tools
-
-By making it system-independent, details about where the deployment tool runs don't seep into the image expressions.
-
-Until we have that, we should document your solution.
+Merged into staging as 711191ca621ee521fa5a02812cbbc5ec347f2653.
