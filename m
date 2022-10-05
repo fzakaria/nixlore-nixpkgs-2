@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xfce.xfce4-time-out-plugin: init at 1.1.2
-Date: Wed, 05 Oct 2022 09:32:02 +0000
-Message-ID: <193477.c1268187806@nixpkgs.nixlore.dev>
-In-Reply-To: <193477@nixpkgs.nixlore.dev>
-References: <193477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
+Date: Wed, 05 Oct 2022 09:50:02 +0000
+Message-ID: <193216.c1268206620@nixpkgs.nixlore.dev>
+In-Reply-To: <193216@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193477#issuecomment-1268187806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#issuecomment-1268206620
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2022-10-03T18%3A48%3A35Z#submitting-changes) when naming your commits.
+Thanks for the feedback @aanderse, I didn't know `types.path` checks for `null` and that `types.enum` exists, that's much cleaner than what I was doing.
 
-This must be fixed before we can think about merging this PR after romildo gave a green light.
+I've addressed most point aside from the user creation, which I think is necessary since the user has to manage their validator files permissions and for that a static user is necessary, so we can't use the `DynamicUser` option like some services.
