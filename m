@@ -1,15 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/37] Merge master into haskell-updates
-Date: Wed, 05 Oct 2022 15:18:51 +0000
-Message-ID: <194600.patch.7e82e2594ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/37] git-annex: update sha256 for 10.20221003
+Date: Wed, 05 Oct 2022 15:18:52 +0000
+Message-ID: <194600.patch.da5ca3c24539@nixpkgs.nixlore.dev>
 In-Reply-To: <194600@nixpkgs.nixlore.dev>
 References: <194600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/7e82e2594ec15ec8c2a6d6824b2df05908f9fc1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/da5ca3c24539083f7156103a06ef35f1e759dd00
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7e82e2594ec15ec8c2a6d6824b2df05908f9fc1e is a merge and has no patch of its own.]
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f83e6713cc4a..22e0152547ed 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -106,7 +106,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "0dw89528kzbisbilyx6ggrh25vslivyylr8xk4dc4cikhd6dkm7p";
++      sha256 = "09ksaaf5kxpskq2hmi1ad35k15cnhn86j795iw6nk86gbvx5hrap";
+       # delete android and Android directories which cause issues on
+       # darwin (case insensitive directory). Since we don't need them
+       # during the build process, we can delete it to prevent a hash
