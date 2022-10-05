@@ -1,25 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/udev: allow marking firmware as not compressible
-Date: Wed, 05 Oct 2022 21:36:31 +0000
-Message-ID: <194063.r1132077319@nixpkgs.nixlore.dev>
-In-Reply-To: <194063@nixpkgs.nixlore.dev>
-References: <194063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: don't disable rav1e
+Date: Wed, 05 Oct 2022 21:36:40 +0000
+Message-ID: <194547.c1269005666@nixpkgs.nixlore.dev>
+In-Reply-To: <194547@nixpkgs.nixlore.dev>
+References: <194547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194063#pullrequestreview-1132077319
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194547#issuecomment-1269005666
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Rebased with nixpkgs-unstable and tested on my own system:
-```console
-[    5.124749] NVRM: loading NVIDIA UNIX Open Kernel Module for x86_64  515.76  Release Build  (nixbld@)  Sun Oct  2 22:21:17 UTC 2022
-[    5.593178] nvidia-modeset: Loading NVIDIA UNIX Open Kernel Mode Setting Driver for x86_64  515.76  Release Build  (nixbld@)  Sun Oct  2 22:21:44 UTC 2022
-```
-
-Booted, spawned my Wayland session and ran vkcube without issues.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Packages that failed to build required manually downloading specific files, which I didn't have the time to do.
