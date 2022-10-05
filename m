@@ -1,27 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owofetch: init at 0.3.1
-Date: Wed, 05 Oct 2022 12:46:35 +0000
-Message-ID: <194070.rc987880561@nixpkgs.nixlore.dev>
-In-Reply-To: <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
-References: <194070@nixpkgs.nixlore.dev> <194070.patch.ace9a4895445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk*: fix darwin eval failure
+Date: Wed, 05 Oct 2022 12:50:07 +0000
+Message-ID: <194255.rc987884112@nixpkgs.nixlore.dev>
+In-Reply-To: <194255.rc987869522@nixpkgs.nixlore.dev>
+References: <194255@nixpkgs.nixlore.dev> <194255.rc987869522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194070#discussion_r987880561
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194255#discussion_r987884112
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/owofetch/default.nix b/pkgs/tools/misc/owofetch/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "owofetch";
-> +
-> +  buildInputs = lib.optionals stdenvNoCC.isDarwin [
-> +    Foundation
-> +    DiskArbitration
-> +  ];
+> diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+> @@ -45,7 +45,11 @@ in {
+>      mkBootstrap = adoptopenjdk: path: args:
+>        /* adoptopenjdk not available for i686, so fall back to our old builds for bootstrapping */
+>        if   adoptopenjdk.jdk-hotspot.meta.available
+> -      then adoptopenjdk.jdk-hotspot.override { gtkSupport = false; }
+> +      then
+> +        # only linux has the gtkSupport option
+> +        if stdenv.isLinux
+> +        then adoptopenjdk.jdk-hotspot.override { gtkSupport = false; }
 
-Could you move this to below the `src`/`cargoSha256` definitions?
+Or could it take `headless ? false`?
+While adoptopenjdk does not implement a headless optimization on darwin, a missing disk space optimization is harmless to ignore, so that would remove the need for a warning (unlike enabling a non-existing component, which I agree would need a warning).
