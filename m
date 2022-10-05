@@ -1,15 +1,15 @@
-From: "jstranik" <jstranik@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'master' into feature/libcoro
-Date: Wed, 05 Oct 2022 23:42:38 +0000
-Message-ID: <194669.patch.3d23c5fbb641@nixpkgs.nixlore.dev>
-In-Reply-To: <194669@nixpkgs.nixlore.dev>
-References: <194669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2022.9.2 -> 2022.9.3
+Date: Wed, 05 Oct 2022 23:43:30 +0000
+Message-ID: <194651.merged.1665013410@nixpkgs.nixlore.dev>
+In-Reply-To: <194651@nixpkgs.nixlore.dev>
+References: <194651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194669/commits/3d23c5fbb641dd79c4b685b18e280d56f0fa7549
-X-GitHub-Login: jstranik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194651
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3d23c5fbb641dd79c4b685b18e280d56f0fa7549 is a merge and has no patch of its own.]
+Merged into master as 9731661e4482d5d84284107bb0244065ce73cf8b.
