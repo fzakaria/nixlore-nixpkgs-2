@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.7.1 -> 1.7.2
-Date: Wed, 05 Oct 2022 14:55:52 +0000
-Message-ID: <194300.merged.1664981752@nixpkgs.nixlore.dev>
-In-Reply-To: <194300@nixpkgs.nixlore.dev>
-References: <194300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.category-theory:_20211213_=E2=86=92?= =?utf-8?q?_1.0.0?=
+Date: Wed, 05 Oct 2022 15:10:53 +0000
+Message-ID: <194539.r1131609606@nixpkgs.nixlore.dev>
+In-Reply-To: <194539@nixpkgs.nixlore.dev>
+References: <194539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194300
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194539#pullrequestreview-1131609606
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14abeff728ec0b7ac619fb6424a1c3a24d165060.
+Approved.
+
+Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
