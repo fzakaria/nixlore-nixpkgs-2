@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 11.3.0 -> 11.4.0
-Date: Wed, 05 Oct 2022 19:28:38 +0000
-Message-ID: <194631.r1131937494@nixpkgs.nixlore.dev>
-In-Reply-To: <194631@nixpkgs.nixlore.dev>
-References: <194631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 106.0.5249.61 -> 106.0.5249.91
+Date: Wed, 05 Oct 2022 19:34:37 +0000
+Message-ID: <194632.c1268872033@nixpkgs.nixlore.dev>
+In-Reply-To: <194632@nixpkgs.nixlore.dev>
+References: <194632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194631#pullrequestreview-1131937494
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194632#issuecomment-1268872033
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+@primeos m2 released so they switched from m1 to arm64, use mac_arm64
