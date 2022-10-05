@@ -1,78 +1,42 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/30] llvmPackages_15: updates for LLVM 15
-Date: Wed, 05 Oct 2022 18:33:35 +0000
-Message-ID: <194634.patch.bc4dbee11502@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/30] llvmPackages_15.compiler_rt: apply #196909 to LLVM 15
+Date: Wed, 05 Oct 2022 18:33:36 +0000
+Message-ID: <194634.patch.3b6d98d2b0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/bc4dbee1150281fbd46663ef5e0e80493de9320e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/3b6d98d2b0faee93d8a6388bd06e7de1653f49a7
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None of the patches required any touch-up; the only change of note is:
-  - due to changes in the libc++/libc++abi build
-    (https://reviews.llvm.org/D120719 and https://reviews.llvm.org/D131037)
-    we have to add an extra build option to the libc++ header only
-    build that sidesteps bits of the libc++ build config that assume
-    libc++-abi is present in the build:
-    https://github.com/llvm/llvm-project/blob/4f827318e3e8ccab4ff131e06234caa827e91e4e/libcxx/src/CMakeLists.txt#L255-L256
-
-Rather than maintaining a precise set of build options that let us dodge
-referencing libc++-abi variables in the libc++ header only build, we set
-`LIBCXX_CXX_ABI` to `none`, as suggested by @lovesegfault.
-
-More discussion about this here: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r990267037
-
-Co-authored-by: Bernardo Meurer <bernardo@meurer.org>
+`llvmPackages_15` originates from `llvmPackages_git` which does
+not include this change
 ---
- pkgs/development/compilers/llvm/15/default.nix        | 6 +++---
- pkgs/development/compilers/llvm/15/libcxx/default.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/llvm/15/compiler-rt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index 8965388ae691..405175838b60 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -19,7 +19,7 @@
- }:
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+index 7b0996845e2e..0a08f4dcf94b 100644
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+@@ -9,7 +9,7 @@ let
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
+   haveLibc = stdenv.cc.libc != null;
+-  inherit (stdenv.hostPlatform) isMusl;
++  inherit (stdenv.hostPlatform) isMusl isGnu;
  
- let
--  release_version = "14.0.6";
-+  release_version = "15.0.7";
-   candidate = ""; # empty or "rcN"
-   dash-candidate = lib.optionalString (candidate != "") "-${candidate}";
-   rev = ""; # When using a Git commit
-@@ -31,7 +31,7 @@ let
-     owner = "llvm";
-     repo = "llvm-project";
-     rev = if rev != "" then rev else "llvmorg-${version}";
--    sha256 = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
-+    sha256 = "sha256-wjuZQyXQ/jsmvy6y1aksCcEDXGBjuhpgngF3XQJ/T4s=";
-   };
+   baseName = "compiler-rt";
  
-   llvm_meta = {
-@@ -88,7 +88,7 @@ let
-       python3 = pkgs.python3;  # don't use python-boot
-     });
- 
--    # TODO: lldb/docs/index.rst:155:toctree contains reference to nonexisting document 'design/structureddataplugins'
-+    # Needs package for spinhx-automodapi: https://github.com/astropy/sphinx-automodapi
-     # lldb-manpages = lowPrio (tools.lldb.override {
-     #   enableManpages = true;
-     #   python3 = pkgs.python3;  # don't use python-boot
-diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-index 5e1f875bf338..72563888c2f2 100644
---- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DLLVM_ENABLE_RUNTIMES=libcxx"
--    "-DLIBCXX_CXX_ABI=${lib.optionalString (!headersOnly) "system-"}libcxxabi"
-+    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else "system-libcxxabi"}"
-   ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxxabi.dev}/include/c++/v1"
-     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-     ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+-  ] ++ lib.optionals (haveLibc && !isMusl) [
++  ] ++ lib.optionals (haveLibc && isGnu) [
+     "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
