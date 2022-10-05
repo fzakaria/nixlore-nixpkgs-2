@@ -1,18 +1,16 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cudatoolkit: reintroduce version 11.7.0 to master
-Date: Wed, 05 Oct 2022 04:17:43 +0000
-Message-ID: <185557.c1267916716@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 05:31:45 +0000
+Message-ID: <185557.c1267962275@nixpkgs.nixlore.dev>
 In-Reply-To: <185557@nixpkgs.nixlore.dev>
 References: <185557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#issuecomment-1267916716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185557#issuecomment-1267962275
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-EDIT: this run is a little wonky since NIXPKGS_ALLOW_BROKEN was not set, running a new nixpkgs-review now.
 
 Result of `nixpkgs-review pr 185557` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
