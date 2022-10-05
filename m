@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [DRAFT] monica: init at 3.7.0 & nixos-module
-Date: Wed, 05 Oct 2022 12:50:32 +0000
-Message-ID: <162775.rc987884539@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 12:51:51 +0000
+Message-ID: <162775.rc987885779@nixpkgs.nixlore.dev>
 In-Reply-To: <162775.rc987883686@nixpkgs.nixlore.dev>
 References: <162775@nixpkgs.nixlore.dev> <162775.rc987883686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775#discussion_r987884539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775#discussion_r987885779
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      ];
 > +    };
 
-A cursory search seems to indicate that, while it is not the recommended setup, it is supported (e.g: https://github.com/monicahq/monica/issues/687).
+I would personally suggest letting the user set-up the DB entirely, or let them configure different types of database engines.
+
+Not sure what the usual solution is in the larger NixOS ecosystem however.
