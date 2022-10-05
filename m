@@ -1,15 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lispPackages_new: import Quicklisp dist 2022-04-01
-Date: Fri, 30 Sep 2022 17:39:44 +0000
-Message-ID: <172234.closed.1664559584@nixpkgs.nixlore.dev>
-In-Reply-To: <172234@nixpkgs.nixlore.dev>
-References: <172234@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: asterisk-16.19.1: 6 advisories [9.8]
+Date: Wed, 05 Oct 2022 12:26:26 +0000
+Message-ID: <172472.closed.1664972786@nixpkgs.nixlore.dev>
+In-Reply-To: <172472@nixpkgs.nixlore.dev>
+References: <172472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172234
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172472
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
