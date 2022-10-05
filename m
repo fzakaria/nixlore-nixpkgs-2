@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.23.3 -> 1.24.2
-Date: Wed, 05 Oct 2022 07:06:22 +0000
-Message-ID: <191056.merged.1664953582@nixpkgs.nixlore.dev>
-In-Reply-To: <191056@nixpkgs.nixlore.dev>
-References: <191056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-stage-1: include modprobe confg in initrd
+Date: Wed, 05 Oct 2022 08:39:58 +0000
+Message-ID: <191491.merged.1664959198@nixpkgs.nixlore.dev>
+In-Reply-To: <191491@nixpkgs.nixlore.dev>
+References: <191491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191056
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191491
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1febdfe3340971f3b6d9c7f3eabd627eff161084.
+Merged into master as c1c406bc875a4b482c0bc3517b5a9be20fb82493.
