@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.noice-nvim: init at 2022-10-04
-Date: Wed, 05 Oct 2022 13:48:16 +0000
-Message-ID: <194493.merged.1664977696@nixpkgs.nixlore.dev>
-In-Reply-To: <194493@nixpkgs.nixlore.dev>
-References: <194493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add support for pname+version to fetchzip/fetchurl
+Date: Wed, 05 Oct 2022 13:54:50 +0000
+Message-ID: <194425.rc987952971@nixpkgs.nixlore.dev>
+In-Reply-To: <194425.rc987827815@nixpkgs.nixlore.dev>
+References: <194425@nixpkgs.nixlore.dev> <194425.rc987827815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194493
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425#discussion_r987952971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0a4495169ac65e87a52be632e675965ca4203c6.
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -57,6 +57,11 @@ in
+>    # first element of `urls').
+>    name ? ""
+>  
+> +  # for versioned downloads optionally take pname + version.
+> +  # if name is set that is preferred
+
+```suggestion
+```
+Good catch.
