@@ -1,97 +1,69 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] llvmPackages_15: update licenses
-Date: Wed, 05 Oct 2022 18:33:59 +0000
-Message-ID: <194634.patch.386aba311517@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] llvmPackages_15.llvm: add checks for the LLVM version
+Date: Wed, 05 Oct 2022 18:34:00 +0000
+Message-ID: <194634.patch.8afa321b8ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/386aba3115176b11eb49a0606e9dd17506273776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/8afa321b8ac7a52c479c5226364c48c544038c06
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1073157093
+this is in preparation for the next commit which exposes the release
+information and monorepo source as overridable args (which makes it
+easier for users to use their own LLVM in nixpkgs)
 
-All the subprojects seem to be uniformly licensed under NCSA and the
-LLVM license now (with the exception of openmp which has an additional
-Intel license that doesn't seem to be in SPDX?); see:
- - https://github.com/llvm/llvm-project/blob/llvmorg-15.0.7/compiler-rt/LICENSE.TXT
- - https://github.com/llvm/llvm-project/blob/llvmorg-15.0.7/libcxx/LICENSE.TXT
- - https://github.com/llvm/llvm-project/blob/llvmorg-15.0.7/libcxxabi/LICENSE.TXT
- - https://github.com/llvm/llvm-project/blob/llvmorg-15.0.7/openmp/LICENSE.TXT
+this commit only adds a check in the `llvm` package's postConfigure that
+makes sure the LLVM source provided matches the version we were given;
+the actual machinery (functionally just a cosmetic change; causes no
+rebuilds) is in the next commit
 ---
- pkgs/development/compilers/llvm/15/compiler-rt/default.nix | 3 ---
- pkgs/development/compilers/llvm/15/default.nix             | 2 +-
- pkgs/development/compilers/llvm/15/libcxx/default.nix      | 3 ---
- pkgs/development/compilers/llvm/15/libcxxabi/default.nix   | 3 ---
- pkgs/development/compilers/llvm/15/openmp/default.nix      | 3 ---
- 5 files changed, 1 insertion(+), 13 deletions(-)
+ .../compilers/llvm/15/llvm/default.nix        | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-index bc7195b836a1..722a5bd90cbd 100644
---- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
-@@ -152,8 +152,5 @@ stdenv.mkDerivation {
-       implementations of run-time libraries for dynamic testing tools such as
-       AddressSanitizer, ThreadSanitizer, MemorySanitizer, and DataFlowSanitizer.
-     '';
--    # "All of the code in the compiler-rt project is dual licensed under the MIT
--    # license and the UIUC License (a BSD-like license)":
--    license = with lib.licenses; [ mit ncsa ];
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index b72dc3f18281..08647a736f1a 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -35,7 +35,7 @@ let
-   };
+diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
+index 40fb105cdc52..e0b79a9acfef 100644
+--- a/pkgs/development/compilers/llvm/15/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/15/llvm/default.nix
+@@ -255,6 +255,38 @@ in stdenv.mkDerivation (rec {
+     )
+   '';
  
-   llvm_meta = {
--    license     = lib.licenses.ncsa;
-+    license     = with lib.licenses; [ ncsa llvm-exception ];
-     maintainers = lib.teams.llvm.members;
-     platforms   = lib.platforms.all;
-   };
-diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-index 94374c8a312d..7762df29386e 100644
---- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
-@@ -103,8 +103,5 @@ stdenv.mkDerivation rec {
-       libc++ is an implementation of the C++ standard library, targeting C++11,
-       C++14 and above.
-     '';
--    # "All of the code in libc++ is dual licensed under the MIT license and the
--    # UIUC License (a BSD-like license)":
--    license = with lib.licenses; [ mit ncsa ];
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-index cb5fa44f0700..fd99f4553c0c 100644
---- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-@@ -100,9 +100,6 @@ stdenv.mkDerivation rec {
-     longDescription = ''
-       libc++abi is a new implementation of low level support for a standard C++ library.
-     '';
--    # "All of the code in libc++abi is dual licensed under the MIT license and
--    # the UIUC License (a BSD-like license)":
--    license = with lib.licenses; [ mit ncsa ];
-     maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/15/openmp/default.nix b/pkgs/development/compilers/llvm/15/openmp/default.nix
-index d51335436ad2..8047cb1122de 100644
---- a/pkgs/development/compilers/llvm/15/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/15/openmp/default.nix
-@@ -67,8 +67,5 @@ stdenv.mkDerivation rec {
-       "clang -fopenmp" must be linked before it can run and the library that
-       supports offload to target devices.
-     '';
--    # "All of the code is dual licensed under the MIT license and the UIUC
--    # License (a BSD-like license)":
--    license = with lib.licenses; [ mit ncsa ];
-   };
- }
++  # Defensive check: some paths (that we make symlinks to) depend on the release
++  # version, for example:
++  #  - https://github.com/llvm/llvm-project/blob/406bde9a15136254f2b10d9ef3a42033b3cb1b16/clang/lib/Headers/CMakeLists.txt#L185
++  #
++  # So we want to sure that the version in the source matches the release
++  # version we were given.
++  #
++  # We do this check here, in the LLVM build, because it happens early.
++  postConfigure = let
++    v = lib.versions;
++    major = v.major release_version;
++    minor = v.minor release_version;
++    patch = v.patch release_version;
++  in ''
++    # $1: part, $2: expected
++    check_version() {
++      part="''${1^^}"
++      part="$(cat include/llvm/Config/llvm-config.h  | grep "#define LLVM_VERSION_''${part} " | cut -d' ' -f3)"
++
++      if [[ "$part" != "$2" ]]; then
++        echo >&2 \
++          "mismatch in the $1 version! we have version ${release_version}" \
++          "and expected the $1 version to be '$2'; the source has '$part' instead"
++        exit 3
++      fi
++    }
++
++    check_version major ${major}
++    check_version minor ${minor}
++    check_version patch ${patch}
++  '';
++
+   # E.g. mesa.drivers use the build-id as a cache key (see #93946):
+   LDFLAGS = optionalString (enableSharedLibraries && !stdenv.isDarwin) "-Wl,--build-id=sha1";
+ 
