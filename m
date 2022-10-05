@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add support for pname+version to fetchzip/fetchurl
-Date: Wed, 05 Oct 2022 16:40:28 +0000
-Message-ID: <194425.r1131737498@nixpkgs.nixlore.dev>
-In-Reply-To: <194425@nixpkgs.nixlore.dev>
-References: <194425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
+Date: Wed, 05 Oct 2022 16:41:18 +0000
+Message-ID: <194125.c1268675452@nixpkgs.nixlore.dev>
+In-Reply-To: <194125@nixpkgs.nixlore.dev>
+References: <194125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425#pullrequestreview-1131737498
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#issuecomment-1268675452
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I've added the dependencies
