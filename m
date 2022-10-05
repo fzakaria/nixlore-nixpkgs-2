@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safety-cli: 2.2.0 -> 2.2.1
-Date: Wed, 05 Oct 2022 22:12:39 +0000
-Message-ID: <194657.patch.e3f7c50a73e3@nixpkgs.nixlore.dev>
-In-Reply-To: <194657@nixpkgs.nixlore.dev>
-References: <194657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbpf: disable auto updates for 0.8 branch
+Date: Wed, 05 Oct 2022 22:17:33 +0000
+Message-ID: <194658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194657/commits/e3f7c50a73e3b4a7526bd3099409452063be7fe3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194658
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 1f777501bee1..20f0beecb70f 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Z0XeEqy9YKWAAf5my1QDVRh9e5kbMBBNnvFP9OSCYHM=";
-+    hash = "sha256-2LSMRqxmKLuDRBt93cR1bP4lgqvhOhEu5uTvGjSq0DI=";
-   };
- 
-   postPatch = ''
+update bot keeps opening update to 1.0.1 PRs despite libbpf_1 being available, disable autoupdates for the old branch instead as per this comment:
+https://github.com/NixOS/nixpkgs/pull/193996#issuecomment-1264508493
+
+it might be possible to restrict the version in a pattern instead so we'd get later 0.8.x? But upstream release rate for it should be near nil, so not bothering to look.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194658
+base-commit: a989aa4619162ff37bcbb8c2fb1e502658647fb2
