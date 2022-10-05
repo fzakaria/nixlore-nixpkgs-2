@@ -1,39 +1,54 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] abc-verifier: 2022.07.27 -> unstable-2022-09-08
-Date: Wed, 05 Oct 2022 14:07:20 +0000
-Message-ID: <194591.patch.3901a2d320da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yosys: 0.20 -> 0.22
+Date: Wed, 05 Oct 2022 14:07:21 +0000
+Message-ID: <194591.patch.a863606ac013@nixpkgs.nixlore.dev>
 In-Reply-To: <194591@nixpkgs.nixlore.dev>
 References: <194591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591/commits/3901a2d320da0fbed7be9c3fb76c6de2e78d75a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591/commits/a863606ac013b86b91ca1e3fcd4a1712c3ab911d
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/YosysHQ/yosys/releases/tag/yosys-0.22
 ---
- pkgs/applications/science/logic/abc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/yosys/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-index 4f37651a171c..bf7bffd11591 100644
---- a/pkgs/applications/science/logic/abc/default.nix
-+++ b/pkgs/applications/science/logic/abc/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 44f56d366022..34c76b48384e 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -72,18 +72,27 @@ let
  
- stdenv.mkDerivation rec {
-   pname   = "abc-verifier";
--  version = "2022.07.27";
-+  version = "unstable-2022-09-08";
+ in stdenv.mkDerivation rec {
+   pname   = "yosys";
+-  version = "0.20";
++  version = "0.22";
  
    src = fetchFromGitHub {
-     owner = "yosyshq";
-     repo  = "abc";
--    rev   = "7cc11f7f0c49d4ce7e0ed88950d1c4c8abb1cba4";
--    hash  = "sha256-6m8XpSYWT0uMpYHXm3ExnH7RMg923YqZAJPTBeFXMzg=";
-+    rev   = "ab5b16ede2ff3a4ab5209df24db2c76700899684";
-+    hash  = "sha256-G4MnBViwIosFDiPfUimGqf6fq1KJlxj+LozmgoKaH3A=";
+     owner = "YosysHQ";
+     repo  = "yosys";
+     rev   = "${pname}-${version}";
+-    hash  = "sha256-0oDF6wLcWlDG2hWFjIL+oQmICQl/H6YAwDzgTiuF298=";
++    hash  = "sha256-us4GiulqkzcwD2iuNXB5eTd3iqgUdvj9Nd2p/9TJerQ=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ pkg-config bison flex ];
+-  buildInputs = [ tcl readline libffi python3 protobuf zlib ];
++  buildInputs = [
++    tcl
++    readline
++    libffi
++    protobuf
++    zlib
++    (python3.withPackages (pp: with pp; [
++      click
++    ]))
++  ];
+ 
+   makeFlags = [ "ENABLE_PROTOBUF=1" "PREFIX=${placeholder "out"}"];
+ 
