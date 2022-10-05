@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: only set mainProgram if isExecutable
-Date: Wed, 27 Jul 2022 09:39:24 +0000
-Message-ID: <172094.c1196499833@nixpkgs.nixlore.dev>
-In-Reply-To: <172094@nixpkgs.nixlore.dev>
-References: <172094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: add git-jump to PATH
+Date: Wed, 05 Oct 2022 13:37:53 +0000
+Message-ID: <172091.c1268453738@nixpkgs.nixlore.dev>
+In-Reply-To: <172091@nixpkgs.nixlore.dev>
+References: <172091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172094#issuecomment-1196499833
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172091#issuecomment-1268453738
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking now that it's probably better to add a check that `mainProgram` exists to `fixupPhase` which would be reliable. The whole updating the generated metadata deal is a bit tricky…
+@ofborg eval
+
+---
+
+I am planning to merge this in the next days. Another symlink is not going to make a difference and I am currently not planning to majorly refactor the git package.
