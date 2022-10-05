@@ -1,15 +1,17 @@
-From: "ethnt" <ethnt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixopsUnstable` does not build on `x86_64-darwin` because of `zfs-user-2.1.5`
-Date: Wed, 05 Oct 2022 14:50:59 +0000
-Message-ID: <194333.c1268550941@nixpkgs.nixlore.dev>
-In-Reply-To: <194333@nixpkgs.nixlore.dev>
-References: <194333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linux_xanmod: update latest to 6.0.0
+Date: Wed, 05 Oct 2022 14:51:08 +0000
+Message-ID: <194545.r1131569847@nixpkgs.nixlore.dev>
+In-Reply-To: <194545@nixpkgs.nixlore.dev>
+References: <194545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194333#issuecomment-1268550941
-X-GitHub-Login: ethnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194545#pullrequestreview-1131569847
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Should I file an issue with poetry2nix?
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
