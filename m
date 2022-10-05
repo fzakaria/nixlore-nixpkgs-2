@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: 5.19.12 -> 5.19.14
-Date: Wed, 05 Oct 2022 16:32:00 +0000
-Message-ID: <194541.c1268665945@nixpkgs.nixlore.dev>
-In-Reply-To: <194541@nixpkgs.nixlore.dev>
-References: <194541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.32.75 -> 14.32.76
+Date: Wed, 05 Oct 2022 16:38:27 +0000
+Message-ID: <194542.r1131735045@nixpkgs.nixlore.dev>
+In-Reply-To: <194542@nixpkgs.nixlore.dev>
+References: <194542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194541#issuecomment-1268665945
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194542#pullrequestreview-1131735045
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consideirng that we're having now a bunch of kernels to update, I'd prepare a *complete* PR now to replace this.
+Approved.
+
+Reviewed-by: collares <collares@users.noreply.github.com>
