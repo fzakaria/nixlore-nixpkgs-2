@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptagon: init at 1.05.00
-Date: Wed, 05 Oct 2022 21:14:02 +0000
-Message-ID: <194417.rc988359704@nixpkgs.nixlore.dev>
-In-Reply-To: <194417.rc988346418@nixpkgs.nixlore.dev>
-References: <194417@nixpkgs.nixlore.dev> <194417.rc988346418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: 5.9.7 -> 5.9.8
+Date: Wed, 05 Oct 2022 21:14:04 +0000
+Message-ID: <194342.c1268983636@nixpkgs.nixlore.dev>
+In-Reply-To: <194342@nixpkgs.nixlore.dev>
+References: <194342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194417#discussion_r988359704
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194342#issuecomment-1268983636
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitLab
-> +, makeWrapper
-> +, ocamlPackages
-> +}:
-> +
-> +with ocamlPackages;
-> +
-
-Done.
+CVE-2022-40617
