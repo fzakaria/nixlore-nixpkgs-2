@@ -1,13 +1,13 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dockerTools: update cross compilation support of the pullImage function
-Date: Wed, 05 Oct 2022 08:40:02 +0000
-Message-ID: <186975.rc987674854@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 12:05:32 +0000
+Message-ID: <186975.rc987844401@nixpkgs.nixlore.dev>
 In-Reply-To: <186975.rc985470983@nixpkgs.nixlore.dev>
 References: <186975@nixpkgs.nixlore.dev> <186975.rc985470983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r987674854
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186975#discussion_r987844401
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +            "variant": conf["variant"],
 > +            "os": conf["os"],
 
-> Ultimately, any system should be capable of streaming any image, because there's nothing system-specific about the streaming script
+@utdemir That is a sufficient solution, but I think it would be nice to have a system-independent interface between
+ - image contents and config
+ - deployment tools
 
-I completely agree! That's why I think like `streamLayeredImage` itself shouldn't come from `pkgsCross`, its contents should. This PR embeds the `os` and `variant` from `pkgsCross`. I think it means that where `streamLayeredImage` runs should also be the target.
+By making it system-independent, details about where the deployment tool runs don't seep into the image expressions.
+
+Until we have that, we should document your solution.
