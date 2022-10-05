@@ -1,44 +1,50 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] mdbook-man: unstable-2021-08-26 -> unstable-2022-11-05
-Date: Wed, 05 Oct 2022 22:56:35 +0000
-Message-ID: <194665.patch.4a99a449ca42@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] mdbook-mermaid: patch to work with rust 1.64
+Date: Wed, 05 Oct 2022 22:56:36 +0000
+Message-ID: <194665.patch.c10927773fc5@nixpkgs.nixlore.dev>
 In-Reply-To: <194665@nixpkgs.nixlore.dev>
 References: <194665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194665/commits/4a99a449ca4205b5d712694250ca12d8cd935223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194665/commits/c10927773fc55a32195b525d5731bee556fc373a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes patch to work with Rust 1.64.
 ---
- pkgs/tools/text/mdbook-man/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/text/mdbook-mermaid/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook-man/default.nix b/pkgs/tools/text/mdbook-man/default.nix
-index 7783be1ccac2..541e27eb7e06 100644
---- a/pkgs/tools/text/mdbook-man/default.nix
-+++ b/pkgs/tools/text/mdbook-man/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/text/mdbook-mermaid/default.nix b/pkgs/tools/text/mdbook-mermaid/default.nix
+index bf666d36cb6d..1977fcd4efe8 100644
+--- a/pkgs/tools/text/mdbook-mermaid/default.nix
++++ b/pkgs/tools/text/mdbook-mermaid/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, rustPlatform, CoreServices }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "mdbook-man";
--  version = "unstable-2021-08-26";
-+  version = "unstable-2022-11-05";
- 
-   src = fetchFromGitHub {
-     owner = "vv9k";
+   pname = "mdbook-mermaid";
+@@ -8,10 +8,19 @@ rustPlatform.buildRustPackage rec {
+     owner = "badboy";
      repo = pname;
--    rev = "419c91db0fcfcce65a6006ed9ec8415a8b705186";
--    sha256 = "sha256-NOPyDPQms/YJzjkXjVAFR60gLK4zqOuFSdRvFkZRRxQ=";
-+    rev = "b9537dfbb241d7456835ed7e9d27ab8c8184e5f6";
-+    hash = "sha256-ssAk60jnwYzAjseL26/3FaDv1vBAylgdE+vLhWZ8It4=";
+     rev = "v${version}";
+-    sha256 = "sha256-zXgXgcMF7MOa9Vx3rhv9aavqRCfMcyRLtaWEvYlyaTs=";
++    hash = "sha256-zXgXgcMF7MOa9Vx3rhv9aavqRCfMcyRLtaWEvYlyaTs=";
    };
  
--  cargoSha256 = "sha256-NyeB2vI9Za5T1SKrjqwTi8LXX7A+M+2r/n1u2qtnK5g=";
-+  cargoHash = "sha256-cR86eFhP9Swh+Ff8FNbAfWpWMkliOAyPwDQ6lRvU+nk=";
+-  cargoSha256 = "sha256-sV/1caeXq/he92cvAajDL7pZJNiXCzf/DDXKnPKU4XQ=";
++  cargoPatches = [
++    # https://github.com/badboy/mdbook-mermaid/pull/23
++    (fetchpatch {
++      name = "update-mdbook-for-rust-1.64.patch";
++      url = "https://github.com/badboy/mdbook-mermaid/commit/5a3432d1b28ef9a065dd37aa77b82a3593358793.patch";
++      hash = "sha256-NkCxGmRdwJ+jdkgxp5gWfGpgpLpEpKUd44LyPx0kyEE=";
++    })
++  ];
++
++  cargoHash = "sha256-IkMBnBuobrJzR6+030/Wfbu2ZCjvFnjBV+6sSWdiNUw=";
  
-   meta = with lib; {
-     description = "Generate manual pages from mdBooks";
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
