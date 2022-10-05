@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 106.0.5249.62 -> 106.0.5249.91
-Date: Wed, 05 Oct 2022 18:28:25 +0000
-Message-ID: <194239.c1268793888@nixpkgs.nixlore.dev>
-In-Reply-To: <194239@nixpkgs.nixlore.dev>
-References: <194239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux/6.0: init
+Date: Wed, 05 Oct 2022 18:28:30 +0000
+Message-ID: <194192.c1268793977@nixpkgs.nixlore.dev>
+In-Reply-To: <194192@nixpkgs.nixlore.dev>
+References: <194192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194239#issuecomment-1268793888
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194192#issuecomment-1268793977
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #194633 for `release-22.05`.
+I mean it's good to backport.
