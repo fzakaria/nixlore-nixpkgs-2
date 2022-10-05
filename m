@@ -1,41 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weston: avoid removed alias `libseat`
-Date: Wed, 05 Oct 2022 07:17:56 +0000
-Message-ID: <194550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weston: avoid removed alias `libseat`
+Date: Wed, 05 Oct 2022 07:17:57 +0000
+Message-ID: <194550.patch.d745231c7780@nixpkgs.nixlore.dev>
+In-Reply-To: <194550@nixpkgs.nixlore.dev>
+References: <194550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194550/commits/d745231c7780ec5e3a336a7b03b7b7739d197ed9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Removed in commit d06207386df9 (PR #192681).
-
-Fixes #194503
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194550
-base-commit: 295b093dd91012258522099659c3c08174c721ec
+ pkgs/applications/window-managers/weston/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index f383e3c85aeb..177e185d8273 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl
+ , meson, ninja, pkg-config, python3, wayland-scanner
+ , cairo, colord, dbus, lcms2, libGL, libXcursor, libdrm, libevdev, libinput
+-, libjpeg, libseat, libxcb, libxkbcommon, mesa, mtdev, pam, udev, wayland
++, libjpeg, seatd, libxcb, libxkbcommon, mesa, mtdev, pam, udev, wayland
+ , wayland-protocols, xlibsWrapper
+ , pipewire ? null, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null
+ , libva ? null, libwebp ? null, xwayland ? null
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson ninja pkg-config python3 wayland-scanner ];
+   buildInputs = [
+     cairo colord dbus freerdp lcms2 libGL libXcursor libdrm libevdev libinput
+-    libjpeg libseat libunwind libva libwebp libxcb libxkbcommon mesa mtdev pam
++    libjpeg seatd libunwind libva libwebp libxcb libxkbcommon mesa mtdev pam
+     pango pipewire udev vaapi wayland wayland-protocols xlibsWrapper
+   ];
+ 
