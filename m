@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptagon: init at 1.05.00
-Date: Wed, 05 Oct 2022 22:09:20 +0000
-Message-ID: <194417.rc988393968@nixpkgs.nixlore.dev>
-In-Reply-To: <194417.rc988375961@nixpkgs.nixlore.dev>
-References: <194417@nixpkgs.nixlore.dev> <194417.rc988375961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: 5.9.7 -> 5.9.8
+Date: Wed, 05 Oct 2022 22:11:12 +0000
+Message-ID: <194342.c1269033667@nixpkgs.nixlore.dev>
+In-Reply-To: <194342@nixpkgs.nixlore.dev>
+References: <194342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194417#discussion_r988393968
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194342#issuecomment-1269033667
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    ocamlbuild
-> +  ];
-> +
-> +  propagatedBuildInputs = with ocamlPackages; [
-> +    lablgtk
-> +    ocamlgraph
-> +  ];
-> +
+> `# Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!`
 
-The executable bits are now disabled.
+Only new mention of a new option appears to be `charon.rsa_pss_trailerfield`. Does this need to be added?
