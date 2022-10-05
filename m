@@ -1,18 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perf: Remove the quadratic behavior in haskellPackages.ghcWithPackages
-Date: Wed, 05 Oct 2022 12:10:21 +0000
-Message-ID: <194391.c1268352759@nixpkgs.nixlore.dev>
-In-Reply-To: <194391@nixpkgs.nixlore.dev>
-References: <194391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: init at v0.2.7
+Date: Wed, 05 Oct 2022 12:19:03 +0000
+Message-ID: <194518.rc987855532@nixpkgs.nixlore.dev>
+In-Reply-To: <194518@nixpkgs.nixlore.dev>
+References: <194518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194391#issuecomment-1268352759
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r987855532
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guibou Please add a changelog entry for this to the release notes for 21.11, since it is a breaking change (which is probably not too worrysome, since probably very few downstream users will be using it without having an `outPath` attribute). It should mention:
+> diff --git a/pkgs/os-specific/linux/librist/default.nix b/pkgs/os-specific/linux/librist/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    owner = "nanake";
+> +    repo = "librist";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
+> +  };
+> +
+> +  mesonFlags = [
+> +    "--default-library=static"
 
-1. Improved performance of `lib.closePropagation` for e.g. `ghcWithPackages`.
-2. The breakage, i.e. that every set needs an `outPath` now.
+Any reason for adding this flag? It's not obvious to me.
