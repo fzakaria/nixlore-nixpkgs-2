@@ -1,15 +1,15 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
-Date: Wed, 05 Oct 2022 15:43:01 +0000
-Message-ID: <190921.c1268610960@nixpkgs.nixlore.dev>
-In-Reply-To: <190921@nixpkgs.nixlore.dev>
-References: <190921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldb: Add Lua support
+Date: Wed, 05 Oct 2022 18:46:03 +0000
+Message-ID: <190908.merged.1664995563@nixpkgs.nixlore.dev>
+In-Reply-To: <190908@nixpkgs.nixlore.dev>
+References: <190908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1268610960
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190908
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to head to resolve merge conflicts
+Merged into master as 1723d25c72a17f7de419a229e6f24707d7e4066c.
