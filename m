@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package mwptools
-Date: Tue, 04 Oct 2022 09:44:54 +0000
-Message-ID: <166862.c1266683119@nixpkgs.nixlore.dev>
-In-Reply-To: <166862@nixpkgs.nixlore.dev>
-References: <166862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: overhaul of how we package cuda packages
+Date: Wed, 05 Oct 2022 16:04:10 +0000
+Message-ID: <167016.c1268632504@nixpkgs.nixlore.dev>
+In-Reply-To: <167016@nixpkgs.nixlore.dev>
+References: <167016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166862#issuecomment-1266683119
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167016#issuecomment-1268632504
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, consider using `paho-mqtt-c` from https://github.com/NixOS/nixpkgs/pull/194375 after it will be merged.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-install-a-specific-version-of-cuda-and-cudnn/21725/4
