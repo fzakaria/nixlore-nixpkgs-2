@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adrgen: fix darwin build
-Date: Wed, 05 Oct 2022 08:54:24 +0000
-Message-ID: <194552.rc987688684@nixpkgs.nixlore.dev>
-In-Reply-To: <194552.patch.e98d79062d4b@nixpkgs.nixlore.dev>
-References: <194552@nixpkgs.nixlore.dev> <194552.patch.e98d79062d4b@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 09:14:28 +0000
+Message-ID: <194552.rc987706876@nixpkgs.nixlore.dev>
+In-Reply-To: <194552.rc987688684@nixpkgs.nixlore.dev>
+References: <194552@nixpkgs.nixlore.dev> <194552.rc987688684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194552#discussion_r987688684
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194552#discussion_r987706876
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    repo = "adrgen";
 > +    repo = pname;
 
-I'd prefer for this to stay as it was before, its nicer to read IMO.
+Sure, I reverted this change.
