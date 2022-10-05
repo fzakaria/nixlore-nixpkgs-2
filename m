@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk: set -DENABLE_JOURNALD_LOG=OFF if !systemdSupport
-Date: Wed, 05 Oct 2022 06:15:29 +0000
-Message-ID: <179391.c1267990088@nixpkgs.nixlore.dev>
-In-Reply-To: <179391@nixpkgs.nixlore.dev>
-References: <179391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracee: 0.7.0 -> 0.8.3
+Date: Wed, 05 Oct 2022 14:36:10 +0000
+Message-ID: <179449.c1268526854@nixpkgs.nixlore.dev>
+In-Reply-To: <179449@nixpkgs.nixlore.dev>
+References: <179449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179391#issuecomment-1267990088
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179449#issuecomment-1268526854
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did not test, can we also [remove `-DUSE_SYSTEMD=OFF`](https://github.com/WebKit/WebKit/commit/f1ff3cc0f546a69f2869447bb583f2a5e1d0b755)?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/24
