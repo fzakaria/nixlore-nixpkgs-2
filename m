@@ -1,15 +1,21 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytest-xdist --forked can break on darwin
-Date: Wed, 05 Oct 2022 00:11:47 +0000
-Message-ID: <194290.closed.1664928707@nixpkgs.nixlore.dev>
-In-Reply-To: <194290@nixpkgs.nixlore.dev>
-References: <194290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: fix build with gcc11
+Date: Wed, 05 Oct 2022 00:14:01 +0000
+Message-ID: <194461.c1267753915@nixpkgs.nixlore.dev>
+In-Reply-To: <194461@nixpkgs.nixlore.dev>
+References: <194461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194290
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194461#issuecomment-1267753915
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks!
+
+Please change the commit message and PR title to match the contributing guidelines: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches
+
+E.g. `build2: fix build with gcc11`
+
+LGTM otherwise!
