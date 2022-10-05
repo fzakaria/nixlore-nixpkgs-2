@@ -1,12 +1,12 @@
 From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librist: init at v0.2.7
-Date: Wed, 05 Oct 2022 12:23:05 +0000
-Message-ID: <194518.rc987859156@nixpkgs.nixlore.dev>
+Date: Wed, 05 Oct 2022 12:27:42 +0000
+Message-ID: <194518.rc987863203@nixpkgs.nixlore.dev>
 In-Reply-To: <194518@nixpkgs.nixlore.dev>
 References: <194518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r987859156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r987863203
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/librist/default.nix b/pkgs/os-specific/linux/librist/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +  version = "0.2.6";
+> +    ninja
+> +    pkg-config
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "nanake";
-> +    repo = "librist";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
-> +  };
+> +  meta = with lib; {
+> +    description = "A library that can be used to easily add the RIST protocol to your application.";
+> +    homepage = "https://code.videolan.org/rist/librist";
+> +    license = with licenses; [ lgpl21Plus gpl2Plus ];
 
-```suggestion
-  src = fetchFromGitLab {
-    domain = "code.videolan.org";
-    owner = "rist";
-    repo = "librist";
-    rev = "v${version}";
-    hash = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
-  };
-```
+librist itself uses the BSD 2-clause license: https://code.videolan.org/rist/librist/-/blob/master/COPYING
+
+However, there's a bunch of stuff in the `contrib` directory: https://code.videolan.org/rist/librist/-/tree/master/contrib ... Not sure how much of it ends up in the build, or how it's licensed.
