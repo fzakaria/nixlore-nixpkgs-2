@@ -1,25 +1,31 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextflow : fails to query SGE queue
-Date: Tue, 04 Oct 2022 20:54:13 +0000
-Message-ID: <192396.c1267567637@nixpkgs.nixlore.dev>
-In-Reply-To: <192396@nixpkgs.nixlore.dev>
-References: <192396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tmate-ssh-server: init module
+Date: Wed, 05 Oct 2022 00:37:31 +0000
+Message-ID: <192270.rc987435556@nixpkgs.nixlore.dev>
+In-Reply-To: <192270.patch.3ded2110c110@nixpkgs.nixlore.dev>
+References: <192270@nixpkgs.nixlore.dev> <192270.patch.3ded2110c110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192396#issuecomment-1267567637
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270#discussion_r987435556
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: I have the same issue with both nextflow executable and nextflow script.  It looks like Java cannot get the user name properly with nix. 
-A workaround is to enforce the username to nextflow by prefixing nextflow runs with `NFX_OPTS=-D"user.name=apraga"`
+> diff --git a/nixos/modules/services/networking/tmate-ssh-server.nix b/nixos/modules/services/networking/tmate-ssh-server.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +      description = mdDoc "Directory containing ssh keys, defaulting to auto-generation";
+> +      default = null;
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ cfg.port ] else [ ];
 
-I've tried to change the derivation with a wrapper like 
+Entirely fine as is, but can also be written as:
+
+```suggestion
+    networking.firewall.allowedTCPPorts = optionals cfg.openFirewall [ cfg.port ];
 ```
-
-    wrapProgram $out/bin/nextflow --prefix PATH : ${pkgs.lib.makeBinPath oldAttrs.buildInputs} \
---set NXF_OPTS '-D"user.name='"`id -u -n`"
-```
-
-But it does not work
