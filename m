@@ -1,29 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Wed, 05 Oct 2022 00:42:46 +0000
-Message-ID: <194479.rc987437501@nixpkgs.nixlore.dev>
-In-Reply-To: <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev> <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbimager: Fix filechooser dialog
+Date: Wed, 05 Oct 2022 00:54:36 +0000
+Message-ID: <194523.merged.1664931276@nixpkgs.nixlore.dev>
+In-Reply-To: <194523@nixpkgs.nixlore.dev>
+References: <194523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987437501
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194523
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -7,6 +7,8 @@
->  , backend            ? "webengine"
->  , pipewireSupport    ? stdenv.isLinux
->  , pipewire_0_2
-> +, enableWideVine     ? false
-> +, widevine-cdm
-
-Here's something to consider.
-
-There are two attributes, `enableWideVine` and `widevine-cdm`, which could be replaced with:
-
-`widevine-cdm ? null`
-
-This makes it explicit that `widevine-cdm` is not used by default. The equivalent of `if enableWideVine then this else that` would be `if widevine-cdm != null then this else that`
+Merged into master as 728ebb50a898afaa56c286b2b06ff93932ca9ea5.
