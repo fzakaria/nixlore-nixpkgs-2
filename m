@@ -1,15 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: init at 3.5.3.223
-Date: Wed, 05 Oct 2022 07:18:37 +0000
-Message-ID: <194081.closed.1664954317@nixpkgs.nixlore.dev>
-In-Reply-To: <194081@nixpkgs.nixlore.dev>
-References: <194081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pahole: 1.23 -> 1.24
+Date: Wed, 05 Oct 2022 07:19:56 +0000
+Message-ID: <194551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194081
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194551
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Description of changes
+
+upstream changelog: https://git.kernel.org/pub/scm/devel/pahole/pahole.git/tag/?h=v1.24
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194551
+base-commit: 295b093dd91012258522099659c3c08174c721ec
