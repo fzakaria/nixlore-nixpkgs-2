@@ -1,40 +1,39 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yosys: 0.20 -> 0.22
-Date: Wed, 05 Oct 2022 14:07:19 +0000
-Message-ID: <194591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] abc-verifier: 2022.07.27 -> unstable-2022-09-08
+Date: Wed, 05 Oct 2022 14:07:20 +0000
+Message-ID: <194591.patch.3901a2d320da@nixpkgs.nixlore.dev>
+In-Reply-To: <194591@nixpkgs.nixlore.dev>
+References: <194591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591/commits/3901a2d320da0fbed7be9c3fb76c6de2e78d75a0
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/YosysHQ/yosys/releases/tag/yosys-0.22
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194591
-base-commit: ac181c2752cba42833cfbf5e4707692f02e73972
+ pkgs/applications/science/logic/abc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
+index 4f37651a171c..bf7bffd11591 100644
+--- a/pkgs/applications/science/logic/abc/default.nix
++++ b/pkgs/applications/science/logic/abc/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "abc-verifier";
+-  version = "2022.07.27";
++  version = "unstable-2022-09-08";
+ 
+   src = fetchFromGitHub {
+     owner = "yosyshq";
+     repo  = "abc";
+-    rev   = "7cc11f7f0c49d4ce7e0ed88950d1c4c8abb1cba4";
+-    hash  = "sha256-6m8XpSYWT0uMpYHXm3ExnH7RMg923YqZAJPTBeFXMzg=";
++    rev   = "ab5b16ede2ff3a4ab5209df24db2c76700899684";
++    hash  = "sha256-G4MnBViwIosFDiPfUimGqf6fq1KJlxj+LozmgoKaH3A=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
