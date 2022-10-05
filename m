@@ -1,44 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.zwave-js-server-python: 0.41.1 -> 0.43.0
-Date: Wed, 05 Oct 2022 20:22:29 +0000
-Message-ID: <194640.patch.89b7fb516cf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.zha-quirks: 0.0.80 -> 0.0.82
+Date: Wed, 05 Oct 2022 20:22:30 +0000
+Message-ID: <194640.patch.408617b6282b@nixpkgs.nixlore.dev>
 In-Reply-To: <194640@nixpkgs.nixlore.dev>
 References: <194640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/89b7fb516cf2eda3deae89b409e19cb3f0a645a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/408617b6282beb38b14eba601eeef5e5a416f1ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.43.0
-https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.42.0
+https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.82
+https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.81
 ---
- .../python-modules/zwave-js-server-python/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index 1800e5a6d6bb..dcbeca33f827 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 2b85a66853f1..0f5601bd4851 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.41.1";
-+  version = "0.43.0";
+   pname = "zha-quirks";
+-  version = "0.0.80";
++  version = "0.0.82";
    format = "setuptools";
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = pname;
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
      rev = "refs/tags/${version}";
--    hash = "sha256-V4QEsHkakqYsZ09Q8BJG9fhREdGboirF5sNxm8t+dAQ=";
-+    hash = "sha256-qzAM3vcVySJB6OfOHKXYYXDR+xOSbGpyH7b9TaYkOLM=";
+-    hash = "sha256-tmXOkOUW2d3Kntx1wgzN3J4l5jrSfz2q9YT1gfHjtro=";
++    hash = "sha256-2pm0fLPw/ROjYwvaL1wyZ39ZAbAjwc1TPsbYsO0+vcI=";
    };
  
    propagatedBuildInputs = [
