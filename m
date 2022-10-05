@@ -1,15 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `mdbook-man`
-Date: Tue, 04 Oct 2022 19:48:18 +0000
-Message-ID: <185197.closed.1664912898@nixpkgs.nixlore.dev>
-In-Reply-To: <185197@nixpkgs.nixlore.dev>
-References: <185197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-containers: Fix ineffective warning
+Date: Wed, 05 Oct 2022 13:46:49 +0000
+Message-ID: <185153.c1268462992@nixpkgs.nixlore.dev>
+In-Reply-To: <185153@nixpkgs.nixlore.dev>
+References: <185153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185197
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185153#issuecomment-1268462992
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just enabling podman triggers this warning for me. That doesn't seem reasonable. Can someone look into this? cc @adisbladis
