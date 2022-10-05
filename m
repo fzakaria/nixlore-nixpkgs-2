@@ -1,47 +1,41 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonk: init at 0.3.2
-Date: Wed, 05 Oct 2022 20:18:18 +0000
-Message-ID: <194560.c1268926289@nixpkgs.nixlore.dev>
-In-Reply-To: <194560@nixpkgs.nixlore.dev>
-References: <194560@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] home-assistant: 2022.9.7 -> 2022.10.0
+Date: Wed, 05 Oct 2022 20:22:22 +0000
+Message-ID: <194640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560#issuecomment-1268926289
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://www.home-assistant.io/blog/2022/10/05/release-202210/
 
-  1 package built:
+###### Description of changes
 
-- bonk
+###### Things done
 
-It builds and works if you pass a path to a file... But panics if there are no arguments, which is really weird. Must be related to [this](https://github.com/elliot40404/bonk/issues/5).
-```
-[azahi@melian:~/.cache/nixpkgs-review/pr-194560]$ RUST_BACKTRACE=full ./results/bonk/bin/bonk
-thread 'main' panicked at 'called `Option::unwrap()` on a `None` value', src/main.rs:27:28
-stack backtrace:
-   0:     0x5609d12211ce - <unknown>
-   1:     0x5609d12087ae - <unknown>
-   2:     0x5609d122ab20 - <unknown>
-   3:     0x5609d122d69c - <unknown>
-   4:     0x5609d122de39 - <unknown>
-   5:     0x5609d1221e0b - <unknown>
-   6:     0x5609d1221da6 - <unknown>
-   7:     0x5609d122d822 - <unknown>
-   8:     0x5609d1201382 - <unknown>
-   9:     0x5609d120145c - <unknown>
-  10:     0x5609d1203977 - <unknown>
-  11:     0x5609d120296c - <unknown>
-  12:     0x5609d1203f9d - <unknown>
-  13:     0x7f7a20e2924e - __libc_start_call_main
-  14:     0x7f7a20e29309 - __libc_start_main@@GLIBC_2.34
-  15:     0x5609d12028a5 - <unknown>
-  16:                0x0 - <unknown>
-Aborted (core dumped)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[azahi@melian:~/.cache/nixpkgs-review/pr-194560]$ echo $?
-134
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194640
+base-commit: 8e2d88af1ab3563cee80ecf2add3f933fdfb4fa3
