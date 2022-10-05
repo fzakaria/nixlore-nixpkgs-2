@@ -1,41 +1,65 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bonk: init at 0.3.2
-Date: Wed, 05 Oct 2022 08:39:37 +0000
-Message-ID: <194560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bonk: init at 0.3.2
+Date: Wed, 05 Oct 2022 08:39:38 +0000
+Message-ID: <194560.patch.75c8b4cf2889@nixpkgs.nixlore.dev>
+In-Reply-To: <194560@nixpkgs.nixlore.dev>
+References: <194560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560/commits/75c8b4cf2889fe72d62f1224f6f4e6f560b33e8f
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The blazingly fast touch alternative written in rust.
-https://github.com/elliot40404/bonk
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194560
-base-commit: 146f7f8fde8308b4bab36966f01fea8f25fc1f53
+ pkgs/tools/misc/bonk/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/bonk/default.nix
+
+diff --git a/pkgs/tools/misc/bonk/default.nix b/pkgs/tools/misc/bonk/default.nix
+new file mode 100644
+index 000000000000..e7dab4f657e1
+--- /dev/null
++++ b/pkgs/tools/misc/bonk/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "bonk";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "elliot40404";
++    repo = "bonk";
++    rev = "v${version}";
++    hash = "sha256-Y6Hia+B7kIvdvpuZwWGJBsn+pOBmMynXai4KWkNs4ck=";
++  };
++
++  cargoHash = "sha256-XphSjB49zFB3zXYpdjjcVRdTAW2Bvg91aZkxDLvFy3M=";
++
++  meta = {
++    description = "The blazingly fast touch alternative written in Rust";
++    homepage = "https://github.com/elliot40404/bonk";
++    license = lib.licenses.mit;
++    mainProgram = "bonk";
++    maintainers = with lib.maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3f69dc95745..3019e7f07e84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4322,6 +4322,8 @@ with pkgs;
+ 
+   buildpack = callPackage ../development/tools/buildpack { };
+ 
++  bonk = callPackage ../tools/misc/bonk { };
++
+   bottom-rs = callPackage ../tools/misc/bottom-rs { };
+ 
+   bsp-layout = callPackage ../tools/misc/bsp-layout { };
