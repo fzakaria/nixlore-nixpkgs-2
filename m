@@ -1,49 +1,50 @@
 From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] arangodb: 3.9.3 -> 3.10.0
-Date: Wed, 05 Oct 2022 23:46:43 +0000
-Message-ID: <194670.patch.6c75f9621db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] arangodb: note removal of old versions in rl-2211 notes
+Date: Wed, 05 Oct 2022 23:46:44 +0000
+Message-ID: <194670.patch.86e1247a47fa@nixpkgs.nixlore.dev>
 In-Reply-To: <194670@nixpkgs.nixlore.dev>
 References: <194670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670/commits/6c75f9621db94bee9ccebbe72102f8c6ad8d0a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670/commits/86e1247a47faf84a87c308050d6455db60c9f735
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/arangodb/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 ++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
-index d59af74897e2..303a2fddd21d 100644
---- a/pkgs/servers/nosql/arangodb/default.nix
-+++ b/pkgs/servers/nosql/arangodb/default.nix
-@@ -1,4 +1,5 @@
- { gcc10Stdenv
-+, git
- , lib
- , fetchFromGitHub
- , openssl
-@@ -13,16 +14,17 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 1eff64df933b..ac8d59e76267 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -746,6 +746,13 @@
+           </listitem>
+         </itemizedlist>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>arangodb</literal> versions 3.3, 3.4, and 3.5 have
++          been removed because they are at EOL upstream. The default is
++          now 3.10.0.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>meta.mainProgram</literal> attribute of packages
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index a71a1c23c037..3b13c7b8c486 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -236,6 +236,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+    * `systemd.network.networks.<name>.dhcpV6Config` no longer accepts the `ForceDHCPv6PDOtherInformation=` setting. Please use the `WithoutRA=` and `UseDelegatedPrefix=` settings in your `systemd.network.networks.<name>.dhcpV6Config` and the `DHCPv6Client=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` to control when the DHCPv6 client is started and how the delegated prefixes are handled by the DHCPv6 client.
+    * `systemd.network.networks.<name>.networkConfig` no longer accepts the `IPv6Token=` setting. Use the `Token=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` instead. The `systemd.network.networks.<name>.ipv6Prefixes.*.ipv6PrefixConfig` now also accepts the `Token=` setting.
  
- gcc10Stdenv.mkDerivation rec {
-   pname = "arangodb";
--  version = "3.9.3";
-+  version = "3.10.0";
++- `arangodb` versions 3.3, 3.4, and 3.5 have been removed because they are at EOL upstream. The default is now 3.10.0.
++
+ - The `meta.mainProgram` attribute of packages in `wineWowPackages` now defaults to `"wine64"`.
  
-   src = fetchFromGitHub {
-     repo = "arangodb";
-     owner = "arangodb";
-     rev = "v${version}";
--    sha256 = "078bs8m045ym0ka0n3n1wvzr8gri09bcs574kdzy8z3rrngvp82m";
-+    sha256 = "0vjdiarfnvpfl4hnqgr7jigxgq3b3zhx88n8liv1zqa1nlvykfrb";
-+    fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ cmake perl python3 which ];
-+  nativeBuildInputs = [ cmake git perl python3 which ];
- 
-   buildInputs = [ openssl zlib snappy lzo ];
- 
+ - The `paperless` module now defaults `PAPERLESS_TIME_ZONE` to your configured system timezone.
