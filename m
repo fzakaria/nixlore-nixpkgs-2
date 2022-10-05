@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: add automatic nilfs2 detection
-Date: Wed, 05 Oct 2022 21:13:23 +0000
-Message-ID: <193773.c1268983007@nixpkgs.nixlore.dev>
-In-Reply-To: <193773@nixpkgs.nixlore.dev>
-References: <193773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add note/warning about wipefs if older filesystem signatures were left during installation
+Date: Wed, 05 Oct 2022 21:25:54 +0000
+Message-ID: <193929.c1268994669@nixpkgs.nixlore.dev>
+In-Reply-To: <193929@nixpkgs.nixlore.dev>
+References: <193929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193773#issuecomment-1268983007
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193929#issuecomment-1268994669
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/solene-linux-nilfs-file-system-automatic-continuous-snapshots/22246/1
+@fricklerhandwerk You are correct, where this change should be put isn't well-defined for now, and it isn't quite clear yet too.
+Which NixOS maintainers should we tag here ? Maybe ZFS's NixOS package maintainer? Also, maybe this should be in OpenZFS documentation ? Or, as you've said in, perhaps a knowledge base on common pitfalls of formatting partitions ?
