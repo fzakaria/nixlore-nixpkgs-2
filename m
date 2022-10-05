@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmpc.libmpd: rename name to pname&version
-Date: Wed, 05 Oct 2022 12:39:18 +0000
-Message-ID: <193572.merged.1664973558@nixpkgs.nixlore.dev>
-In-Reply-To: <193572@nixpkgs.nixlore.dev>
-References: <193572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] services.openssh: support freeform settings
+Date: Wed, 05 Oct 2022 14:05:20 +0000
+Message-ID: <193757.rc987964744@nixpkgs.nixlore.dev>
+In-Reply-To: <193757.patch.c1078e1720db@nixpkgs.nixlore.dev>
+References: <193757@nixpkgs.nixlore.dev> <193757.patch.c1078e1720db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193757#discussion_r987964744
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f87ac8d869712d348ce5d5a37161ff782dbb2a17.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -12,8 +12,23 @@ let
+> [...]
+> +  /* reports boolean as yes / no and dont use the "=" operator
+> +  */
+> +  mkValueStringSshd = v:
+> +        if isInt           v then toString v
+> +        else if isString   v then v
+> +        else if true  ==   v then "yes"
+> +        else if false ==   v then "no"
+> +        else if isSecret   v then hashString "sha256" v._secret
+
+Function isSecret is not defined in this file. For which ssh configuration should we use this type?
