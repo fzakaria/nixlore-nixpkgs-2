@@ -1,19 +1,18 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "cor" <cor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 1.8-1105 -> 2.0-1128
-Date: Wed, 05 Oct 2022 16:27:17 +0000
-Message-ID: <194605.c1268660505@nixpkgs.nixlore.dev>
-In-Reply-To: <194605@nixpkgs.nixlore.dev>
-References: <194605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: Fix aarch64 source hash
+Date: Wed, 05 Oct 2022 16:29:00 +0000
+Message-ID: <194611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194605#issuecomment-1268660505
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194611
+X-GitHub-Login: cor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Fix outdated `sha256` for 1password
 
-  1 package built:
-
-- roon-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194611
+base-commit: a66492cf0bb4f2738018cdbb174ad785f4f9b66d
