@@ -1,40 +1,36 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/hidpi: Harmonise default with documented recommendations
-Date: Wed, 05 Oct 2022 14:24:49 +0000
-Message-ID: <194594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/hidpi: Disable anti-aliasing
+Date: Wed, 05 Oct 2022 14:24:50 +0000
+Message-ID: <194594.patch.f03716715f66@nixpkgs.nixlore.dev>
+In-Reply-To: <194594@nixpkgs.nixlore.dev>
+References: <194594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594/commits/f03716715f663f1c45056b7df450cf1b7386181b
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-In the NixOS `hidpi` module:
-- Disable anti-aliasing and font hinting, as per documented recommendations for hiDPI screens;
-- Don't set subpixel order (irrelevant with subpixel rendering disabled)
-- Minor refactor
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - ~~x86_64-darwin~~
-  - ~~aarch64-darwin~~
-- ~~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~~
-- [x] Tested, manually (no applicable NixOS tests)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- ~~Tested basic functionality of all binary files (usually in `./result/bin/`)~~
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - ~~(Package updates) Added a release notes entry if the change is major or breaking~~
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Per the documentation:
+> At high resolution (> 200 DPI), antialiasing has no visible effect;
+> users of such displays may want to disable this option.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194594
-base-commit: 5a1dc8acd977ff3dccd1328b7c4a6995429a656b
+ nixos/modules/hardware/video/hidpi.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/hidpi.nix b/nixos/modules/hardware/video/hidpi.nix
+index 8c8f8bc0c265..8936b92230b2 100644
+--- a/nixos/modules/hardware/video/hidpi.nix
++++ b/nixos/modules/hardware/video/hidpi.nix
+@@ -12,8 +12,8 @@ with lib;
+     boot.loader.systemd-boot.consoleMode = mkDefault "1";
+ 
+ 
+-    # Grayscale anti-aliasing for fonts
+-    fonts.fontconfig.antialias = mkDefault true;
++    # Disable font anti-aliasing & sub-pixel rendering by default
++    fonts.fontconfig.antialias = mkDefault false;
+     fonts.fontconfig.subpixel = {
+       rgba = mkDefault "none";
+       lcdfilter = mkDefault "none";
