@@ -1,80 +1,108 @@
 From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wn: init at 0.9.2
-Date: Wed, 05 Oct 2022 11:30:47 +0000
-Message-ID: <194581.patch.195f48cb7884@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wordbook: init at unstable-2022-11-02
+Date: Wed, 05 Oct 2022 11:30:48 +0000
+Message-ID: <194581.patch.242949ca5f47@nixpkgs.nixlore.dev>
 In-Reply-To: <194581@nixpkgs.nixlore.dev>
 References: <194581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581/commits/195f48cb7884e22cfb70f1a4ad6bdfc18b990692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581/commits/242949ca5f47129aa630a782de2e5f154d7e0b96
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/wn/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/wn/default.nix
+ pkgs/applications/misc/wordbook/default.nix | 69 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/applications/misc/wordbook/default.nix
 
-diff --git a/pkgs/development/python-modules/wn/default.nix b/pkgs/development/python-modules/wn/default.nix
+diff --git a/pkgs/applications/misc/wordbook/default.nix b/pkgs/applications/misc/wordbook/default.nix
 new file mode 100644
-index 000000000000..21f0ec0d08c8
+index 000000000000..757fed5265f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/wn/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/applications/misc/wordbook/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, flit-core
-+, requests
-+, tomli
++, fetchFromGitHub
++, python3
++, meson
++, ninja
++, pkg-config
++, glib
++, gtk4
++, libadwaita
++, librsvg
++, espeak-ng
++, gobject-introspection
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "wn";
-+  version = "0.9.2";
-+  format = "pyproject";
++python3.pkgs.buildPythonApplication rec {
++  pname = "wordbook";
++  version = "unstable-2022-11-02";
++  format = "other";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-TghCKPKLxRTpvojmZi8tPGmU/D2W+weZl64PArAwDCE=";
++  src = fetchFromGitHub {
++    owner = "fushinari";
++    repo = "Wordbook";
++    rev = "2d79e9e9ef21ba4b54d0b46c764a1481a06f0f1b";
++    hash = "sha256-ktusZEQ7m8P0kiH09r3XC6q9bQCWVCn543IMLKmULDo=";
 +  };
 +
-+  nativeBuildInputs = [ flit-core ];
-+
-+  propagatedBuildInputs = [
-+    requests
-+    tomli
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++    gobject-introspection
 +  ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  buildInputs = [
++    glib
++    gtk4
++    librsvg
++    libadwaita
++  ];
 +
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
++  propagatedBuildInputs = with python3.pkgs; [
++    pygobject3
++    wn
++  ];
++
++  # prevent double wrapping
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      --prefix PATH ":" "${lib.makeBinPath [ espeak-ng ]}"
++      "''${gappsWrapperArgs[@]}"
++    )
 +  '';
 +
-+  pythonImportsCheck = [ "wn" ];
-+
 +  meta = with lib; {
-+    description = "A modern, interlingual wordnet interface for Python";
-+    homepage = "https://github.com/goodmami/wn";
-+    license = licenses.mit;
++    description = "Offline English-English dictionary application built for GNOME";
++    homepage = "https://github.com/fushinari/Wordbook";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ zendo ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4336b1767bc7..54a6fbb61860 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11844,6 +11844,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aff908337054..5c684801e1b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32344,6 +32344,8 @@ with pkgs;
  
-   wled = callPackage ../development/python-modules/wled { };
+   cl-wordle = callPackage ../games/cl-wordle { };
  
-+  wn = callPackage ../development/python-modules/wn { };
++  wordbook = callPackage ../applications/misc/wordbook { };
 +
-   woob = callPackage ../development/python-modules/woob { };
- 
-   woodblock = callPackage ../development/python-modules/woodblock { };
+   wordnet = callPackage ../applications/misc/wordnet {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
