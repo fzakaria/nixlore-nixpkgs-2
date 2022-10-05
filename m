@@ -1,34 +1,35 @@
-From: "Philipp" <philipp+dev@xndr.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] element-{web,desktop}: 1.11.5 -> 1.11.7
-Date: Wed, 05 Oct 2022 04:12:07 +0000
-Message-ID: <194536.patch.27ab93500adc@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] protobuf3_19: 3.19.4 -> 3.19.5
+Date: Wed, 05 Oct 2022 04:12:08 +0000
+Message-ID: <194536.patch.0621122787fd@nixpkgs.nixlore.dev>
 In-Reply-To: <194536@nixpkgs.nixlore.dev>
 References: <194536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/27ab93500adc8adddd3cffee5d625e202c8845e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/0621122787fd1e9ceed95fb21727ae7f48781b2e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11ec6f92e77cfcd86981affe371255c8d2bb6a67)
----
- .../networking/instant-messengers/element/pin.json        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/protocolbuffers/protobuf/security/advisories/GHSA-8gq9-2x98-w8hf
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index 471e6bbc9f2c..d2ab08b1d97b 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+Fixes: CVE-2022-1941
+(cherry picked from commit c9b98fe8b18d90d37b2316712ae61099a6bf3707)
+---
+ pkgs/development/libraries/protobuf/3.19.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/3.19.nix b/pkgs/development/libraries/protobuf/3.19.nix
+index e47bb62e736a..8e8674f15041 100644
+--- a/pkgs/development/libraries/protobuf/3.19.nix
++++ b/pkgs/development/libraries/protobuf/3.19.nix
 @@ -1,6 +1,6 @@
- {
--  "version": "1.11.5",
--  "desktopSrcHash": "JbkB+J2KgHcT8rYv8ovC1r325U5NIHo8Wkh0BogLB+w=",
--  "desktopYarnHash": "1bfpd4a0xrlhm7zq2xz5f184mfp6w4glgyfm4r0y3bi06i4my8vc",
--  "webHash": "144sj9z5yvl27mz69czadai1nxa4gqla2039y7qaha3vmznpaibx"
-+  "version": "1.11.7",
-+  "desktopSrcHash": "0UwcA+i4vmtrmF50O+8Bfzc9n5i1O+/iQYHG3lLerUY=",
-+  "desktopYarnHash": "105xj2xwc9g8cfiby0x93gy8w8w5c76mzzxck5mgvawcc6qpvmrc",
-+  "webHash": "sha256-3+Q6DwwDVFTFWeC2rAjCfPWP03OyieqgwiU6EYntsGk="
+ { callPackage, ... }:
+ 
+ callPackage ./generic-v3.nix {
+-  version = "3.19.4";
+-  sha256 = "sha256-mxQ8XonVgctfaNAyd3vqQHMLHVnkjBa9EObk47vxH24=";
++  version = "3.19.5";
++  sha256 = "sha256-C5ZfPXHtUtNjPGS4tbswCwVH1gjd6A64KtIR16DgHzQ=";
  }
