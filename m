@@ -1,32 +1,49 @@
 From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] arangodb: drop boost patch
-Date: Wed, 05 Oct 2022 23:46:42 +0000
-Message-ID: <194670.patch.a6ffb2d9cb46@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] arangodb: 3.9.3 -> 3.10.0
+Date: Wed, 05 Oct 2022 23:46:43 +0000
+Message-ID: <194670.patch.6c75f9621db9@nixpkgs.nixlore.dev>
 In-Reply-To: <194670@nixpkgs.nixlore.dev>
 References: <194670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670/commits/a6ffb2d9cb46dbb2f051767b3baa765cf5eeb8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670/commits/6c75f9621db94bee9ccebbe72102f8c6ad8d0a36
 X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to apply
 ---
- pkgs/servers/nosql/arangodb/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/servers/nosql/arangodb/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
-index 3d8aed017ed3..d59af74897e2 100644
+index d59af74897e2..303a2fddd21d 100644
 --- a/pkgs/servers/nosql/arangodb/default.nix
 +++ b/pkgs/servers/nosql/arangodb/default.nix
-@@ -37,8 +37,6 @@ gcc10Stdenv.mkDerivation rec {
-     # with nixpkgs, it has no sense to check for a version update
-     substituteInPlace js/client/client.js --replace "require('@arangodb').checkAvailableVersions();" ""
-     substituteInPlace js/server/server.js --replace "require('@arangodb').checkAvailableVersions();" ""
--
--    (cd 3rdParty/boost/1.69.0 && patch -p1 < ${../../../development/libraries/boost/pthread-stack-min-fix.patch})
-   '';
+@@ -1,4 +1,5 @@
+ { gcc10Stdenv
++, git
+ , lib
+ , fetchFromGitHub
+ , openssl
+@@ -13,16 +14,17 @@
  
-   cmakeFlags = [
+ gcc10Stdenv.mkDerivation rec {
+   pname = "arangodb";
+-  version = "3.9.3";
++  version = "3.10.0";
+ 
+   src = fetchFromGitHub {
+     repo = "arangodb";
+     owner = "arangodb";
+     rev = "v${version}";
+-    sha256 = "078bs8m045ym0ka0n3n1wvzr8gri09bcs574kdzy8z3rrngvp82m";
++    sha256 = "0vjdiarfnvpfl4hnqgr7jigxgq3b3zhx88n8liv1zqa1nlvykfrb";
++    fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ cmake perl python3 which ];
++  nativeBuildInputs = [ cmake git perl python3 which ];
+ 
+   buildInputs = [ openssl zlib snappy lzo ];
+ 
