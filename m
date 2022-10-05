@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
-Date: Wed, 05 Oct 2022 10:35:49 +0000
-Message-ID: <194148.rc987775892@nixpkgs.nixlore.dev>
-In-Reply-To: <194148.rc987717125@nixpkgs.nixlore.dev>
-References: <194148@nixpkgs.nixlore.dev> <194148.rc987717125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
+Date: Wed, 05 Oct 2022 10:37:06 +0000
+Message-ID: <194479.rc987776918@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.rc987437501@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.rc987437501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#discussion_r987775892
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987776918
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -202,7 +202,21 @@ let
-> [...]
-> +        # It is important that `meta.availableOn` fails for platforms where zfs
-> +        # does not build, because this is the only way to produce a NixOS
-> +        # installer on those platforms (the `boot.zfs.enabled` property is
-> +        # `readOnly`).
-> +        #
-> +        platforms =
-> +          with lib.systems.inspect.patterns;
-> +          map (p: p // isLinux) [ isx86_32 isx86_64 isPower isAarch64 isSparc ];
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -7,6 +7,8 @@
+>  , backend            ? "webengine"
+>  , pipewireSupport    ? stdenv.isLinux
+>  , pipewire_0_2
+> +, enableWideVine     ? false
+> +, widevine-cdm
 
-IMHO platform doubles are sort of a crude last resort, like colon-separated $PATH strings instead of a list of strings, but maybe that's just my personal taste.
+Are you sure it works this way? I tried to implement that but nix somehow always set the variable `widevine-cdm`. In order to *not* install widevine-cdm, I must override qutebrowser and set the `widevine-cdm` variable explicitely to `null` in my nixpkgs overlays (eg. `nixpkgs.overlays =  [ (final: prev: { qutebrowser = prev.qutebrowser.override { widevine-cdm = null; }; }) ];`).
 
-Once you expand out all the 32-bit/64-bit and endianness possibilities the list gets longer since the ZFS configury uses shell globbing for this.  Latest push c5138fd1faeb does this.  If you like it it's okay with me; if not let me know and I will roll it back.
+Did I miss something?
+
+[You can see my implementation here](https://github.com/jlamur/nixpkgs/commit/e3429b664a59e06134bb2b1a5c9e7d3bc4d486aa).
