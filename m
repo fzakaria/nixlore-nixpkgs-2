@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] python3Packages.zigpy-deconz: 0.18.1 -> 0.19.0
-Date: Wed, 05 Oct 2022 20:22:25 +0000
-Message-ID: <194640.patch.b31ec0ee3345@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] python3Packages.zigpy-xbee: 0.15.0 -> 0.16.0
+Date: Wed, 05 Oct 2022 20:22:26 +0000
+Message-ID: <194640.patch.4bc5b7aff644@nixpkgs.nixlore.dev>
 In-Reply-To: <194640@nixpkgs.nixlore.dev>
 References: <194640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/b31ec0ee33457b47c36480d49bb2791d4a7dbf67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194640/commits/4bc5b7aff6443bbc59e6727ce88d09ae5280c5b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-deconz/default.nix | 4 ++--
+ pkgs/development/python-modules/zigpy-xbee/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
-index 30a08a37a628..de08bb59320c 100644
---- a/pkgs/development/python-modules/zigpy-deconz/default.nix
-+++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
+index 43cab32768c0..1077703d1607 100644
+--- a/pkgs/development/python-modules/zigpy-xbee/default.nix
++++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy-deconz";
--  version = "0.18.1";
-+  version = "0.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   pname = "zigpy-xbee";
+-  version = "0.15.0";
++  version = "0.16.0";
+   # https://github.com/Martiusweb/asynctest/issues/152
+   # broken by upstream python bug with asynctest and
+   # is used exclusively by home-assistant with python 3.8
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-in40vbSupz0DhYZQYkGo5nUBt8sEwJ15wZCMVq4YRbA=";
-+    hash = "sha256-HYLL+1o133Is40wVCPJoUGZO1B/43p+V8K2rJ/mdMFQ=";
+     repo = "zigpy-xbee";
+     rev = version;
+-    sha256 = "sha256-NT7d5JWaVZOrk32uYh0z0sI9RA4eJYYIa2D/Ei81KjY=";
++    sha256 = "sha256-0Eg+XaMDEB3Zh0Ksn8Nsaf7AYdhRqzpscuZIz19DxCI=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
