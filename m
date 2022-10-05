@@ -1,35 +1,41 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsrt: init at 20210918
-Date: Wed, 05 Oct 2022 10:23:38 +0000
-Message-ID: <194571.c1268242994@nixpkgs.nixlore.dev>
-In-Reply-To: <194571@nixpkgs.nixlore.dev>
-References: <194571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libajantv2: init at 16.2-bugfix5
+Date: Wed, 05 Oct 2022 10:31:11 +0000
+Message-ID: <194572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194571#issuecomment-1268242994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194572
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  /nix/store/iyygljx5wid0d4m7sjlvl8w753bc2bik-libsrt-20210918.drv
-building '/nix/store/iyygljx5wid0d4m7sjlvl8w753bc2bik-libsrt-20210918.drv'...
-unpacking sources
-unpacking source archive /nix/store/x8d4xyhairxm7dn94libz6cmyrkw84rc-source
-source root is source
-patching sources
-configuring
-fixing cmake files...
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/share/doc/libsrt -DCMAKE_INSTALL_INFODIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/include -DCMAKE_INSTALL_SBINDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/j061mvdxw70xz20r2r0lr5lk0rcsjf9i-gcc-wrapper-11.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/j061mvdxw70xz20r2r0lr5lk0rcsjf9i-gcc-wrapper-11.3.0/bin/ranlib -DCMAKE_AR=/nix/store/j061mvdxw70xz20r2r0lr5lk0rcsjf9i-gcc-wrapper-11.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/dy8mnssy6wvs683sxqv622cny753kw6p-libsrt-20210918
-CMake Warning:
-  Ignoring extra path from command line:
+###### Description of changes
 
-   ".."
+Init libajantv2 as preparation for obs-studio update (new dependency)
 
+###### Things done
 
-CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
-Specify --help for usage, or press the help button on the CMake GUI.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Currently not building, due to cmake error like #194518 with cmake (trying to get help in matrix/discourse)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194572
+base-commit: a989aa4619162ff37bcbb8c2fb1e502658647fb2
