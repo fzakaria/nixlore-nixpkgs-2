@@ -1,27 +1,36 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: init at v0.2.7
-Date: Wed, 05 Oct 2022 21:01:14 +0000
-Message-ID: <194518.c1268970967@nixpkgs.nixlore.dev>
-In-Reply-To: <194518@nixpkgs.nixlore.dev>
-References: <194518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guestfs-tools: init at 1.48.2
+Date: Wed, 05 Oct 2022 21:06:19 +0000
+Message-ID: <194457.rc988353946@nixpkgs.nixlore.dev>
+In-Reply-To: <194457.rc988340243@nixpkgs.nixlore.dev>
+References: <194457@nixpkgs.nixlore.dev> <194457.rc988340243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#issuecomment-1268970967
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194457#discussion_r988353946
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Only it seems that `mbedtls` (is it the package providing mbedcrypto?) does not get recognized during the build
+> diff --git a/pkgs/tools/virtualization/guestfs-tools/default.nix b/pkgs/tools/virtualization/guestfs-tools/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/virt-win-reg \
+> +      --prefix PERL5LIB : ${with perlPackages; makeFullPerlPath [ hivex libintl-perl libguestfs ]}
+> +  '';
+> +
+> +  enableParallelBuilding = true;
+> +
 
-I think it does:
+No, at least not for `stdenv.mkDerivation` (some builders does set it to default):
+
 ```
-**Run-time dependency mbedcrypto found: NO (tried pkgconfig and cmake)**
-Has header "mbedtls/aes.h" : YES
-Library mbedcrypto found: YES
+# Without
+build flags: SHELL=/nix/store/2ispfz80kmwrsvwndxkxs56irn86h43p-bash-5.1-p16/bin/bash
+# With
+build flags: -j16 -l16 SHELL=/nix/store/2ispfz80kmwrsvwndxkxs56irn86h43p-bash-5.1-p16/bin/bash
 ```
-The error message is weird, but the 2nd line after that says that the library was found, so I think it's fine.
 
-> would you be maybe be ok to add you also as maintainer?
-
-Yeah, no problem, I'm an OBS user anyway.
+Also I can see all my CPUs being used, while without this flag this isn't true.
