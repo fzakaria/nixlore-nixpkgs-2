@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numactl: 2.0.15 -> 2.0.16
-Date: Wed, 05 Oct 2022 08:26:29 +0000
-Message-ID: <194423.merged.1664958389@nixpkgs.nixlore.dev>
-In-Reply-To: <194423@nixpkgs.nixlore.dev>
-References: <194423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Wed, 05 Oct 2022 08:27:55 +0000
+Message-ID: <194345.rc987663407@nixpkgs.nixlore.dev>
+In-Reply-To: <194345.rc986743956@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev> <194345.rc986743956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194423
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r987663407
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c49f75482de19fa8639d83e2dce303a175e07dab.
+> diff --git a/pkgs/build-support/binary-cache.nix b/pkgs/build-support/binary-cache.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    . .attrs.sh
+> +
+> +    export out=''${outputs[out]}
+> +
+> +    mkdir $out
+> +    mkdir $out/nar
+> +
+> +    python <<EOF
+
+Store paths are cheap.
