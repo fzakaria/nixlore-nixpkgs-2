@@ -1,25 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add support for pname+version to fetchzip/fetchurl
-Date: Wed, 05 Oct 2022 11:43:53 +0000
-Message-ID: <194425.rc987827815@nixpkgs.nixlore.dev>
-In-Reply-To: <194425.patch.1fd6cf192a84@nixpkgs.nixlore.dev>
-References: <194425@nixpkgs.nixlore.dev> <194425.patch.1fd6cf192a84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perf: Remove the quadratic behavior in haskellPackages.ghcWithPackages
+Date: Wed, 05 Oct 2022 12:10:21 +0000
+Message-ID: <194391.c1268352759@nixpkgs.nixlore.dev>
+In-Reply-To: <194391@nixpkgs.nixlore.dev>
+References: <194391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194425#discussion_r987827815
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194391#issuecomment-1268352759
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-> @@ -57,6 +57,11 @@ in
->    # first element of `urls').
->    name ? ""
->  
-> +  # for versioned downloads optionally take pname + version.
-> +  # if name is set that is preferred
+@guibou Please add a changelog entry for this to the release notes for 21.11, since it is a breaking change (which is probably not too worrysome, since probably very few downstream users will be using it without having an `outPath` attribute). It should mention:
 
-What «that» is preferred? Doesn't later code prefer `pname` and `version` by putting them into the first branch to check?
-
-(I agree with what the code does, and I don't have problems with not having this line of the comment at all, I just fail to understand it as written)
+1. Improved performance of `lib.closePropagation` for e.g. `ghcWithPackages`.
+2. The breakage, i.e. that every set needs an `outPath` now.
