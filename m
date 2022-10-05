@@ -1,75 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: 4.7 -> 4.8
-Date: Wed, 05 Oct 2022 21:42:32 +0000
-Message-ID: <194655.patch.f288df00cb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <194655@nixpkgs.nixlore.dev>
-References: <194655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parsec-bin: init at 150_28
+Date: Wed, 05 Oct 2022 21:46:59 +0000
+Message-ID: <194656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194655/commits/f288df00cb9c3cee955196e176aa788bf061d981
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194656
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this also fixes DNSSEC support, which was enabled but not working
-due to the (most likely) missing DNS root file.
----
- pkgs/tools/networking/libreswan/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 7c500d509258..25ad29b1cfe7 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -30,6 +30,7 @@
- , docbook_xml_dtd_412
- , docbook_xsl
- , findXMLCatalogs
-+, dns-root-data
- }:
- 
- let
-@@ -43,11 +44,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libreswan";
--  version = "4.7";
-+  version = "4.8";
- 
-   src = fetchurl {
-     url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
--    sha256 = "0i7wyfgkaq6kcfhh1yshb1v7q42n3zvdkhq10f3ks1h075xk7mnx";
-+    sha256 = "sha256-gEy5EX1/tBGYE7FVrJF+NFZY41ehOBim9t/Oikch4gs=";
-   };
- 
-   strictDeps = true;
-@@ -77,9 +78,9 @@ stdenv.mkDerivation rec {
-         -e 's|/bin/bash|${runtimeShell}|g' \
-         -i initsystems/systemd/ipsec.service.in \
-            programs/barf/barf.in \
--           programs/verify/verify.in
-+           programs/verify.linux/verify.in
-     sed -e 's|\([[:blank:]]\)\(ip6\?tables\(-save\)\? -\)|\1${iptables}/bin/\2|' \
--        -i programs/verify/verify.in
-+        -i programs/verify.linux/verify.in
- 
-     # Prevent the makefile from trying to
-     # reload the systemd daemon or create tmpfiles
-@@ -92,7 +93,7 @@ stdenv.mkDerivation rec {
- 
-     # Fix python script to use the correct python
-     sed -e 's/^\(\W*\)installstartcheck()/\1sscmd = "ss"\n\0/' \
--        -i programs/verify/verify.in
-+        -i programs/verify.linux/verify.in
- 
-     # Replace wget with curl to save a dependency
-     curlArgs='-s --remote-name-all --output-dir'
-@@ -113,6 +114,7 @@ stdenv.mkDerivation rec {
-     "UNITDIR=$(out)/etc/systemd/system/"
-     "TMPFILESDIR=$(out)/lib/tmpfiles.d/"
-     "LINUX_VARIANT=nixos"
-+    "DEFAULT_DNSSEC_ROOTKEY_FILE=${dns-root-data}/root.key"
-   ];
- 
-   # Hack to make install work
+Consider this a continuation of #165954.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194656
+base-commit: f77a8a1df0cb83542be93f7d7ae962ab5a3ee78b
