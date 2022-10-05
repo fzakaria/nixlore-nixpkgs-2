@@ -1,12 +1,12 @@
 From: "Deniz Alp Durmaz" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] haskellPackages.espial: Apply patch to work with GHC 9.X
-Date: Wed, 05 Oct 2022 15:18:44 +0000
-Message-ID: <194600.patch.26e666d33ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] haskellPackages.snaplet-purescript: GHC9 compatibility
+Date: Wed, 05 Oct 2022 15:18:45 +0000
+Message-ID: <194600.patch.903b57513e96@nixpkgs.nixlore.dev>
 In-Reply-To: <194600@nixpkgs.nixlore.dev>
 References: <194600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/26e666d33ce5351061bff37aafe15d3cb3a365e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/903b57513e96a761a3efccdaef1f02f6b83c25ac
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,45 +19,45 @@ Content-Transfer-Encoding: 8bit
  3 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4d3ab525ef78..fbc72ab16270 100644
+index 4d3ab525ef78..2dffdd144584 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1380,6 +1380,13 @@ self: super: {
-     })
-   ] super.svgcairo;
+@@ -60,6 +60,13 @@ self: super: {
+   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
+   ghc-vis = disableLibraryProfiling super.ghc-vis;
  
-+  # Espial is waiting for a hackage release to be compatible with GHC 9.X.
-+  espial = appendPatch (fetchpatch {
-+    url = "https://github.com/jonschoning/espial/commit/70177f9efb9666c3616e8a474681d3eb763d0e84.patch";
-+    sha256 = "sha256-aJtwZGp9DUpACBV0WYRL7k32m6qWf5vq6eKBFq/G23s=";
-+    excludes = ["package.yaml" "stack.yaml" "stack.yaml.lock"];
-+  }) super.espial;
++  # Patch providing GHC9 compat, can be removed once the following gets released:
++  # > https://github.com/adinapoli/snaplet-purescript/pull/25
++  snaplet-purescript = appendPatch (fetchpatch {
++    url = "https://github.com/adinapoli/snaplet-purescript/commit/4c7457d9357558524d4d19ff7c7f13f85b442539.patch";
++    sha256 = "sha256-wpNvCO6txEvSv8LjQaaEIbBBPJnFaMpFx5ER8BT9lXo=";
++  }) super.snaplet-purescript;
 +
-   # Missing -Iinclude parameter to doc-tests (pull has been accepted, so should be resolved when 0.5.3 released)
-   # https://github.com/lehins/massiv/pull/104
-   massiv = dontCheck super.massiv;
+   # The latest release on hackage has an upper bound on containers which
+   # breaks the build, though it works with the version of containers present
+   # and the upper bound doesn't exist in code anymore:
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b6c31d273939..11c95037d3b2 100644
+index b6c31d273939..5f885038aca8 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1341,7 +1341,6 @@ broken-packages:
-   - ert
-   - escape-artist
-   - escoger
--  - espial
-   - esqueleto-pgcrypto
-   - ess
-   - essence-of-live-coding-gloss-example
+@@ -4725,7 +4725,6 @@ broken-packages:
+   - snaplet-mandrill
+   - snaplet-mongodb-minimalistic
+   - snaplet-postgresql-simple
+-  - snaplet-purescript
+   - snaplet-redis
+   - snaplet-sass
+   - snaplet-scoped-session
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9e4f568fe942..4b3c13ede1e8 100644
+index 9e4f568fe942..7214cd566c56 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -92409,8 +92409,6 @@ self: {
+@@ -264035,8 +264035,6 @@ self: {
         ];
-        description = "Espial is an open-source, web-based bookmarking server";
-        license = lib.licenses.agpl3Only;
+        description = "Automatic (re)compilation of purescript projects";
+        license = lib.licenses.mit;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "esqueleto" = callPackage
+   "snaplet-recaptcha" = callPackage
