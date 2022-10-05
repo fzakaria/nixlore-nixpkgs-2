@@ -1,20 +1,19 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: unstable-2022-08-07 -> unstable-2022-10-02
-Date: Wed, 05 Oct 2022 11:08:01 +0000
-Message-ID: <194565.r1131256683@nixpkgs.nixlore.dev>
-In-Reply-To: <194565@nixpkgs.nixlore.dev>
-References: <194565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.browser-cookie3: 0.16.1 -> 0.16.2
+Date: Wed, 05 Oct 2022 11:12:35 +0000
+Message-ID: <194570.r1131261266@nixpkgs.nixlore.dev>
+In-Reply-To: <194570@nixpkgs.nixlore.dev>
+References: <194570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194565#pullrequestreview-1131256683
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194570#pullrequestreview-1131261266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested and it works
-![discord about info](https://user-images.githubusercontent.com/1368952/194046738-0db6c274-ff6d-494d-a3d0-f3d82cabdb1d.png)
+Change looks good to me.
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
