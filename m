@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] haskellPackages: update stackage and hackage
-Date: Wed, 05 Oct 2022 10:40:22 +0000
-Message-ID: <193927.c1268259302@nixpkgs.nixlore.dev>
-In-Reply-To: <193927@nixpkgs.nixlore.dev>
-References: <193927@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs#poetry is broken at nixpkgs-unstable
+Date: Wed, 05 Oct 2022 10:57:09 +0000
+Message-ID: <193657.c1268275501@nixpkgs.nixlore.dev>
+In-Reply-To: <193657@nixpkgs.nixlore.dev>
+References: <193657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193927#issuecomment-1268259302
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193657#issuecomment-1268275501
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not urgent at all, that's perfectly fine :)
+Yep!
