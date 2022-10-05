@@ -1,30 +1,29 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] blightmud: remove unused derivation arg.
-Date: Wed, 05 Oct 2022 00:39:07 +0000
-Message-ID: <194525.patch.deed43a7257e@nixpkgs.nixlore.dev>
-In-Reply-To: <194525@nixpkgs.nixlore.dev>
-References: <194525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
+Date: Wed, 05 Oct 2022 00:42:46 +0000
+Message-ID: <194479.rc987437501@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.patch.ae83ba7b41af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194525/commits/deed43a7257ea861e00d627b98f0e62d2072d790
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987437501
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/blightmud/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -7,6 +7,8 @@
+>  , backend            ? "webengine"
+>  , pipewireSupport    ? stdenv.isLinux
+>  , pipewire_0_2
+> +, enableWideVine     ? false
+> +, widevine-cdm
 
-diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
-index b1c92f32b299..1937f84f88f7 100644
---- a/pkgs/games/blightmud/default.nix
-+++ b/pkgs/games/blightmud/default.nix
-@@ -6,7 +6,6 @@
- , alsa-lib
- , openssl
- , withTTS ? false
--, llvmPackages
- , speechd
- }:
- 
+Here's something to consider.
+
+There are two attributes, `enableWideVine` and `widevine-cdm`, which could be replaced with:
+
+`widevine-cdm ? null`
+
+This makes it explicit that `widevine-cdm` is not used by default. The equivalent of `if enableWideVine then this else that` would be `if widevine-cdm != null then this else that`
