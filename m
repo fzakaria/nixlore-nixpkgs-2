@@ -1,27 +1,36 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: init at v0.2.7
-Date: Wed, 05 Oct 2022 20:31:24 +0000
-Message-ID: <194518.rc988327645@nixpkgs.nixlore.dev>
-In-Reply-To: <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
-References: <194518@nixpkgs.nixlore.dev> <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortune-mod: create fortuneExtensions
+Date: Wed, 05 Oct 2022 20:33:25 +0000
+Message-ID: <194516.rc988329222@nixpkgs.nixlore.dev>
+In-Reply-To: <194516.patch.2cee8a2a324d@nixpkgs.nixlore.dev>
+References: <194516@nixpkgs.nixlore.dev> <194516.patch.2cee8a2a324d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r988327645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194516#discussion_r988329222
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/misc/fortune/default.nix b/pkgs/tools/misc/fortune/default.nix
+> @@ -1,4 +1,29 @@
 > [...]
-> +    hash = "sha256-EgWEMRiBJGq7ILmRqdL7Ok6/FhZNmYgiYyWHUhTZqCA=";
-> +  };
+> +      postBuild = ''
+> +      files=$(find $out/share/fortunes -type f -exec readlink -f {} \;)
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    cmake
+> +      for i in $files; do
+> +        if ! [ "$(readlink -f "$out/share/fortunes/$(basename $i)")" = "$i" ]; then
+> +          ln -sf $i $out/share/fortunes/$(basename $i)
+> +        fi
+> +      done
 
-Are you sure we need both `meson` *and* `cmake` here?
+```suggestion
+        files=$(find $out/share/fortunes -type f -exec readlink -f {} \;)
+
+        for i in $files; do
+          name="$(basename $i)"
+          if ! [ "$(readlink -f "$out/share/fortunes/$name")" = "$i" ]; then
+            ln -sf "$i" "$out/share/fortunes/$name"
+          fi
+        done
+```
