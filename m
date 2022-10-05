@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.84.0 -> 2.85.0
-Date: Wed, 05 Oct 2022 23:31:12 +0000
-Message-ID: <194667.patch.3be8a41cf84d@nixpkgs.nixlore.dev>
-In-Reply-To: <194667@nixpkgs.nixlore.dev>
-References: <194667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: add libunwind
+Date: Wed, 05 Oct 2022 23:36:14 +0000
+Message-ID: <194668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194667/commits/3be8a41cf84d35fcfbf8b5e4723920c539fd59e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194668
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+For support of Overwatch 2
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 3377d44ae936..11525c710382 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.84.0";
-+  version = "2.85.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nG8bml9mTlKz48PhQjrLmAYYznb1qlrEI+XgvpM9zlk=";
-+    hash = "sha256-NaVD7oWdKrUC0wjoFTbRg02tCFMlRyNIRHciTtyra7w=";
-   };
- 
-   propagatedBuildInputs = [
+https://www.reddit.com/r/NixOS/comments/xwn7fv/wine_dependency_issues/
+
+To test:
+```
+NIXPKGS_ALLOW_UNFREE=1 nix run --impure --experimental-features "nix-command flakes" github:jonringer/nixpkgs/lutris-ow2#lutris
+# launch overwatch
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194668
+base-commit: 8e2d88af1ab3563cee80ecf2add3f933fdfb4fa3
